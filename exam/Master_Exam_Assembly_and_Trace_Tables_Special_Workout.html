@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 - Assembly Language & Trace Tables Master Examination Workout</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1060px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #091e42 0%, #1e3a8a 50%, #1e1b4b 100%); color: white; padding: 28px 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.16); }
+h1 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+.timer-display { font-size: 24px; font-weight: 800; color: #1e3a8a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e3a8a; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 12px; padding: 24px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #1e3a8a; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS - ZERO HINTS IN PLACEHOLDER */
+textarea.input-text { width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.45; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+input.input-line { width: 100%; max-width: 480px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+input.cell-input { width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px; font-family: ui-monospace, Menlo, monospace; text-align: center; }
+input.cell-input:focus { border-color: var(--primary-light); outline: none; background: #eff6ff; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e293b; color: white; padding: 9px 10px; border: 1px solid #334155; text-align: left; }
+.exam-table td { padding: 8px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* TRACE TABLE SPECIFIC STYLING */
+.trace-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; font-family: ui-monospace, Menlo, monospace; }
+.trace-table th { background: #0f172a; color: #f8fafc; padding: 8px 6px; border: 1px solid #334155; text-align: center; }
+.trace-table td { padding: 4px 6px; border: 1px solid #cbd5e1; text-align: center; vertical-align: middle; }
+.trace-table tr:nth-child(even) { background: #f1f5f9; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #f8fafc; padding: 14px 18px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.5; margin: 10px 0; overflow-x: auto; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #172554; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MS */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f0fdf4; border-left: 4px solid var(--success); padding: 14px; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: #14532d; }
+
+/* REPORT MODAL */
+.report-modal { background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--primary); margin-top: 26px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.export-box { background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 14px; border-radius: 8px; width: 100%; height: 240px; overflow-y: auto; margin-top: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>⚡ Cambridge 9618: Master Trace Tables & Assembly Language Workout</h1>
+    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Chuyên Đề Tuyển Chọn Đỉnh Cao: Bảng Chạy Tay (Trace Tables) & Tập Lệnh Hợp Ngữ (LDD, LDX, LDI, LDM, LDR)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🎓 Candidate: <strong>MAI ĐĂNG THÀNH</strong></span>
+      <span class="meta-tag">🎯 Chuyên đề: <strong>Trace Tables (Paper 1 & Paper 2) & Addressing Modes</strong></span>
+      <span class="meta-tag">⏱️ Gợi ý thời gian làm bài: <strong>90 Phút</strong></span>
+      <span class="meta-tag">🌟 Tổng điểm chuyên đề: <strong>60 Marks</strong></span>
+      <span class="meta-tag">📚 Ngân hàng đề: <strong>Cambridge 9618 Past Papers 2021 – 2024</strong></span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="control-bar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-weight: 700; color: #475569;">CHUYÊN ĐỀ TIMER:</span>
+      <span class="timer-display" id="timer">01:30:00</span>
+      <button class="btn btn-secondary" id="btn-timer" onclick="toggleTimer()" style="padding: 6px 14px; font-size: 13px;">Pause</button>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button class="btn" onclick="submitExam()">✅ Submit & View Mark Schemes</button>
+      <button class="btn btn-secondary" onclick="toggleAllMarkSchemes()">👁️ Toggle Mark Schemes</button>
+    </div>
+  </div>
+
+  <div class="notice-box">
+    <strong>📌 Hướng Dẫn & Quy Tắc Làm Bài Chuyên Đề:</strong>
+    <ul style="margin-left: 20px; margin-top: 4px; line-height: 1.5;">
+      <li>Bộ đề tổng hợp toàn bộ các dạng bài tập thực chiến về <strong>Trace Table</strong> và <strong>Addressing Modes (Chế độ định địa chỉ: Immediate, Direct, Indirect, Indexed)</strong> trích từ đề thi thật Cambridge 9618.</li>
+      <li>Gồm 2 phân hệ lớn:
+        <strong>Phần 1: Assembly Language Register Tracing & Dry-run Tables</strong> (LDD, LDX, LDI, LDM, LDR, CMP, JPE, JPN, JMP, OUT).<br>
+        <strong>Phần 2: Algorithm & Pseudocode Trace Tables</strong> (Vòng lặp, mảng, chuỗi, toán tử DIV/MOD).
+      </li>
+      <li><strong>Quy tắc thi thật:</strong> Không có gợi ý trong placeholder (100% để trống). Điền giá trị thanh ghi, địa chỉ bộ nhớ và xuất màn hình vào từng ô trace table.</li>
+    </ul>
+  </div>
+
+  <!-- QUESTION 1: ADDRESSING MODES TRACING (2024 V12) -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Assembly Addressing Modes Tracing & Bit Manipulation</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/12/M/J/24 Q5]</span>
+      </div>
+      <span class="marks-badge">[7 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Part of the instruction set for a processor with Accumulator (ACC) and Index Register (IX):</div>
+      <table class="exam-table">
+        <thead>
+          <tr><th style="width: 15%;">Opcode</th><th style="width: 20%;">Operand</th><th>Explanation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>LDM</code></td><td><code>#n</code></td><td>Immediate addressing. Load number n to ACC.</td></tr>
+          <tr><td><code>LDD</code></td><td><code>&lt;address&gt;</code></td><td>Direct addressing. Load contents of given address to ACC.</td></tr>
+          <tr><td><code>LDI</code></td><td><code>&lt;address&gt;</code></td><td>Indirect addressing. The address to be used is at given address. Load contents of this second address to ACC.</td></tr>
+          <tr><td><code>LDX</code></td><td><code>&lt;address&gt;</code></td><td>Indexed addressing. Form address from &lt;address&gt; + IX. Copy contents of calculated address to ACC.</td></tr>
+          <tr><td><code>LDR</code></td><td><code>#n</code></td><td>Immediate addressing. Load number n to IX.</td></tr>
+          <tr><td><code>ADD</code></td><td><code>#n / &lt;address&gt;</code></td><td>Add number n or contents of given address to ACC.</td></tr>
+          <tr><td><code>SUB</code></td><td><code>#n / &lt;address&gt;</code></td><td>Subtract number n or contents of given address from ACC.</td></tr>
+          <tr><td><code>INC</code></td><td><code>&lt;register&gt;</code></td><td>Add 1 to contents of register (ACC or IX).</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 13px; color: #64748b;"><em># denotes denary number (e.g. #123), B denotes binary (e.g. B01001010), & denotes hex.</em></p>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) The current contents of primary memory and processor registers are:</div>
+      <div style="display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 12px;">
+        <table class="exam-table" style="max-width: 240px;">
+          <thead><tr><th>Address</th><th>Data</th></tr></thead>
+          <tbody>
+            <tr><td>10</td><td>1</td></tr>
+            <tr><td>11</td><td>3</td></tr>
+            <tr><td>12</td><td>5</td></tr>
+            <tr><td>13</td><td>11</td></tr>
+            <tr><td>14</td><td>10</td></tr>
+            <tr><td>15</td><td>16</td></tr>
+            <tr><td>16</td><td>12</td></tr>
+          </tbody>
+        </table>
+        <div style="background: #f1f5f9; padding: 14px 20px; border-radius: 8px; border: 1px solid var(--border); height: fit-content;">
+          <p style="font-weight: 700; color: #1e3a8a; margin-bottom: 6px;">Initial Register Contents:</p>
+          <p><strong>ACC:</strong> 10</p>
+          <p><strong>IX:</strong> 0</p>
+          <p style="font-size: 12.5px; color: #64748b; margin-top: 6px;"><em>Each program runs independently with the initial state reset.</em></p>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">Trace each program and state the final content of the <strong>ACC</strong> (in denary):</p>
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 15%;">Prog No.</th>
+            <th style="width: 50%;">Assembly Code</th>
+            <th>Final ACC Content</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><code>LDI 15<br>SUB #1</code></td>
+            <td><input type="text" class="input-line" style="max-width: 140px;" id="q1_a_p1" placeholder=""></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><code>LDD 14<br>ADD 11</code></td>
+            <td><input type="text" class="input-line" style="max-width: 140px;" id="q1_a_p2" placeholder=""></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><code>LDM #11<br>ADD #3<br>SUB 16</code></td>
+            <td><input type="text" class="input-line" style="max-width: 140px;" id="q1_a_p3" placeholder=""></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><code>LDR #2<br>LDX 14<br>ADD #2</code></td>
+            <td><input type="text" class="input-line" style="max-width: 140px;" id="q1_a_p4" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Bit Manipulation Instructions on ACC:</div>
+      <div style="display: flex; gap: 24px; flex-wrap: wrap; margin: 10px 0;">
+        <table class="exam-table" style="max-width: 240px;">
+          <thead><tr><th>Address</th><th>Binary Data</th></tr></thead>
+          <tbody>
+            <tr><td>25</td><td>1100 0110</td></tr>
+            <tr><td>26</td><td>1110 0001</td></tr>
+            <tr><td>27</td><td>1000 0001</td></tr>
+            <tr><td>28</td><td>1100 1101</td></tr>
+            <tr><td>29</td><td>0000 1111</td></tr>
+          </tbody>
+        </table>
+        <div style="background: #f1f5f9; padding: 14px 20px; border-radius: 8px; border: 1px solid var(--border); height: fit-content;">
+          <p style="font-weight: 700; color: #1e3a8a; margin-bottom: 6px;">Initial ACC Content:</p>
+          <p style="font-family: monospace; font-size: 16px; font-weight: 700;">0 1 0 0 0 1 1 0</p>
+          <p style="font-size: 12px; color: #64748b; margin-top: 6px;"><em>The value 0100 0110 is reloaded into ACC before each instruction.</em></p>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">Write the 8-bit binary contents of the ACC after each instruction has run:</p>
+      <table class="exam-table">
+        <thead>
+          <tr><th style="width: 15%;">Prog No.</th><th style="width: 50%;">Instruction</th><th>Final 8-bit ACC Content</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><code>XOR 29</code></td><td><input type="text" class="input-line" style="max-width: 200px; font-family: monospace;" id="q1_b_p1" placeholder=""></td></tr>
+          <tr><td>2</td><td><code>AND #29</code></td><td><input type="text" class="input-line" style="max-width: 200px; font-family: monospace;" id="q1_b_p2" placeholder=""></td></tr>
+          <tr><td>3</td><td><code>OR B11111111</code></td><td><input type="text" class="input-line" style="max-width: 200px; font-family: monospace;" id="q1_b_p3" placeholder=""></td></tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q1">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [7 Marks]:</strong><br>
+        <strong>(a) [4 Marks]:</strong><br>
+        • Prog 1: <code>LDI 15</code> (Mem[15]=16 → Mem[16]=12), <code>SUB #1</code> gives 12 - 1 = <strong>11</strong>.<br>
+        • Prog 2: <code>LDD 14</code> (Mem[14]=10), <code>ADD 11</code> (Mem[11]=3) gives 10 + 3 = <strong>13</strong>.<br>
+        • Prog 3: <code>LDM #11</code> (11), <code>ADD #3</code> (14), <code>SUB 16</code> (Mem[16]=12) gives 14 - 12 = <strong>2</strong>.<br>
+        • Prog 4: <code>LDR #2</code> (IX=2), <code>LDX 14</code> (Mem[14+2]=Mem[16]=12), <code>ADD #2</code> gives 12 + 2 = <strong>14</strong>.<br>
+        <strong>(b) [3 Marks]:</strong><br>
+        • Prog 1: <code>0100 0110 XOR 0000 1111</code> = <strong>0100 1001</strong>.<br>
+        • Prog 2: Denary 29 is <code>0001 1101</code>. <code>0100 0110 AND 0001 1101</code> = <strong>0000 0100</strong>.<br>
+        • Prog 3: <code>0100 0110 OR 1111 1111</code> = <strong>1111 1111</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2: ADDRESSING MODES TRACING (2024 V11) -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Addressing Modes & Bit Manipulation Tracing Variant 11</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/M/J/24 Q4]</span>
+      </div>
+      <span class="marks-badge">[7 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) The current contents of memory and registers are:</div>
+      <div style="display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 12px;">
+        <table class="exam-table" style="max-width: 240px;">
+          <thead><tr><th>Address</th><th>Data</th></tr></thead>
+          <tbody>
+            <tr><td>19</td><td>24</td></tr>
+            <tr><td>20</td><td>2</td></tr>
+            <tr><td>21</td><td>1</td></tr>
+            <tr><td>22</td><td>3</td></tr>
+            <tr><td>23</td><td>5</td></tr>
+            <tr><td>24</td><td>4</td></tr>
+            <tr><td>25</td><td>22</td></tr>
+          </tbody>
+        </table>
+        <div style="background: #f1f5f9; padding: 14px 20px; border-radius: 8px; border: 1px solid var(--border); height: fit-content;">
+          <p style="font-weight: 700; color: #1e3a8a; margin-bottom: 6px;">Initial Register Contents:</p>
+          <p><strong>ACC:</strong> 12</p>
+          <p><strong>IX:</strong> 1</p>
+          <p style="font-size: 12.5px; color: #64748b; margin-top: 6px;"><em>Each program runs independently with initial state reset.</em></p>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">Trace each program and state the final content of the <strong>ACC</strong> (in denary):</p>
+      <table class="exam-table">
+        <thead>
+          <tr><th style="width: 15%;">Prog No.</th><th style="width: 50%;">Assembly Code</th><th>Final ACC Content</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><code>LDD 20<br>ADD #2</code></td><td><input type="text" class="input-line" style="max-width: 140px;" id="q2_a_p1" placeholder=""></td></tr>
+          <tr><td>2</td><td><code>LDX 22</code></td><td><input type="text" class="input-line" style="max-width: 140px;" id="q2_a_p2" placeholder=""></td></tr>
+          <tr><td>3</td><td><code>LDI 25<br>INC ACC<br>SUB 22</code></td><td><input type="text" class="input-line" style="max-width: 140px;" id="q2_a_p3" placeholder=""></td></tr>
+          <tr><td>4</td><td><code>LDD 19<br>LDM #5<br>LDM #25</code></td><td><input type="text" class="input-line" style="max-width: 140px;" id="q2_a_p4" placeholder=""></td></tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Bit Manipulation on ACC with initial content: <code>1001 1010</code>:</div>
+      <div style="display: flex; gap: 24px; flex-wrap: wrap; margin: 10px 0;">
+        <table class="exam-table" style="max-width: 240px;">
+          <thead><tr><th>Address</th><th>Binary Data</th></tr></thead>
+          <tbody>
+            <tr><td>30</td><td>0111 0101</td></tr>
+            <tr><td>31</td><td>1111 1111</td></tr>
+            <tr><td>32</td><td>0000 0000</td></tr>
+            <tr><td>33</td><td>1100 1100</td></tr>
+            <tr><td>34</td><td>1010 1010</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">Write the 8-bit binary contents of the ACC after each instruction has run (value <code>1001 1010</code> reloaded before each):</p>
+      <table class="exam-table">
+        <thead>
+          <tr><th style="width: 15%;">Prog No.</th><th style="width: 50%;">Instruction</th><th>Final 8-bit ACC Content</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><code>AND 31</code></td><td><input type="text" class="input-line" style="max-width: 200px; font-family: monospace;" id="q2_b_p1" placeholder=""></td></tr>
+          <tr><td>2</td><td><code>XOR B01001111</code></td><td><input type="text" class="input-line" style="max-width: 200px; font-family: monospace;" id="q2_b_p2" placeholder=""></td></tr>
+          <tr><td>3</td><td><code>OR #30</code></td><td><input type="text" class="input-line" style="max-width: 200px; font-family: monospace;" id="q2_b_p3" placeholder=""></td></tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q2">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [7 Marks]:</strong><br>
+        <strong>(a) [4 Marks]:</strong><br>
+        • Prog 1: <code>LDD 20</code> (loads 2), <code>ADD #2</code> gives 2 + 2 = <strong>4</strong>.<br>
+        • Prog 2: <code>LDX 22</code> (forms 22 + IX = 22 + 1 = 23; Mem[23]=5) gives <strong>5</strong>.<br>
+        • Prog 3: <code>LDI 25</code> (Mem[25]=22 → Mem[22]=3). <code>INC ACC</code> (4). <code>SUB 22</code> (Mem[22]=3) gives 4 - 3 = <strong>1</strong>.<br>
+        • Prog 4: <code>LDD 19</code> (24), <code>LDM #5</code> (5), <code>LDM #25</code> overrides to <strong>25</strong>.<br>
+        <strong>(b) [3 Marks]:</strong><br>
+        • Prog 1: <code>1001 1010 AND 1111 1111</code> = <strong>1001 1010</strong>.<br>
+        • Prog 2: <code>1001 1010 XOR 0100 1111</code> = <strong>1101 0101</strong>.<br>
+        • Prog 3: Denary 30 is <code>0001 1110</code>. <code>1001 1010 OR 0001 1110</code> = <strong>1001 1110</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3: FULL ASSEMBLY LOOP TRACE TABLE (2022 W11) -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Complete Assembly Loop Trace Table & Memory Swap</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/O/N/22 Q6]</span>
+      </div>
+      <span class="marks-badge">[9 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">The following program is stored in main memory. The processor has registers ACC and IX.</div>
+
+      <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px;">
+        <div class="code-box" style="flex: 1; min-width: 260px;">
+<strong>Address  Instruction</strong>
+77       LDR #0
+78       LDX 110
+79       CMP #35
+80       JPE 92
+81       ADD 100
+82       STO 101
+83       LDM #1
+84       ADD 100
+85       STO 100
+86       INC IX
+87       LDX 110
+88       CMP #35
+89       JPN 81
+90       LDD 100
+91       ADD #48
+92       OUT
+93       END</div>
+
+        <div style="flex: 1; min-width: 260px;">
+          <table class="exam-table">
+            <thead><tr><th>Address</th><th>Initial Data</th></tr></thead>
+            <tbody>
+              <tr><td>100</td><td>0</td></tr>
+              <tr><td>101</td><td>0</td></tr>
+              <tr><td>110</td><td>66 (ASCII 'B')</td></tr>
+              <tr><td>111</td><td>65 (ASCII 'A')</td></tr>
+              <tr><td>112</td><td>35 (ASCII '#')</td></tr>
+            </tbody>
+          </table>
+
+          <table class="exam-table">
+            <thead><tr><th>ASCII Value</th><th>Character</th></tr></thead>
+            <tbody>
+              <tr><td>48</td><td>'0'</td></tr>
+              <tr><td>49</td><td>'1'</td></tr>
+              <tr><td>50</td><td>'2'</td></tr>
+              <tr><td>65</td><td>'A'</td></tr>
+              <tr><td>66</td><td>'B'</td></tr>
+              <tr><td>35</td><td>'#'</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">(a) Complete the <strong>Trace Table</strong> by dry-running the assembly program from start to finish:</p>
+
+      <div style="overflow-x: auto;">
+        <table class="trace-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width: 14%;">Instruction address</th>
+              <th rowspan="2" style="width: 10%;">ACC</th>
+              <th rowspan="2" style="width: 10%;">IX</th>
+              <th colspan="5">Memory address</th>
+              <th rowspan="2" style="width: 12%;">Output</th>
+            </tr>
+            <tr>
+              <th style="width: 9%;">100</th>
+              <th style="width: 9%;">101</th>
+              <th style="width: 9%;">110</th>
+              <th style="width: 9%;">111</th>
+              <th style="width: 9%;">112</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #e2e8f0; font-weight: 700;">
+              <td>-- Initial</td><td>--</td><td>--</td><td>0</td><td>0</td><td>66</td><td>65</td><td>35</td><td>--</td>
+            </tr>
+            <tr>
+              <td>77</td><td></td><td><input type="text" class="cell-input" id="q3_r1_ix"></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>78</td><td><input type="text" class="cell-input" id="q3_r2_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>81</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>82</td><td></td><td></td><td></td><td><input type="text" class="cell-input" id="q3_r4_m101"></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>83</td><td><input type="text" class="cell-input" id="q3_r5_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>84</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>85</td><td></td><td></td><td><input type="text" class="cell-input" id="q3_r7_m100"></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>86</td><td></td><td><input type="text" class="cell-input" id="q3_r8_ix"></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>87</td><td><input type="text" class="cell-input" id="q3_r9_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>81</td><td><input type="text" class="cell-input" id="q3_r10_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>82</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>83</td><td><input type="text" class="cell-input" id="q3_r12_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>84</td><td><input type="text" class="cell-input" id="q3_r13_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>85</td><td></td><td></td><td><input type="text" class="cell-input" id="q3_r14_m100"></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>86</td><td></td><td><input type="text" class="cell-input" id="q3_r15_ix"></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>87</td><td><input type="text" class="cell-input" id="q3_r16_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>90</td><td><input type="text" class="cell-input" id="q3_r17_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>91</td><td><input type="text" class="cell-input" id="q3_r18_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td>92</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><input type="text" class="cell-input" id="q3_r19_out"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[5 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) State the purpose of the following snippet of assembly code:</div>
+      <div class="code-box">LDD 100
+STO 165
+LDD 101
+STO 100
+LDD 165
+STO 101</div>
+      <input type="text" class="input-line" id="q3_b_purpose" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Two-Pass Assembler Tasks: Tick (✓) whether each task is carried out during the First Pass or Second Pass:</div>
+      <table class="exam-table">
+        <thead>
+          <tr><th>Task</th><th style="text-align: center;">First pass</th><th style="text-align: center;">Second pass</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Remove comments</td><td style="text-align: center;"><input type="checkbox" id="q3_c_t1_p1"></td><td style="text-align: center;"><input type="checkbox" id="q3_c_t1_p2"></td></tr>
+          <tr><td>Generate the object code</td><td style="text-align: center;"><input type="checkbox" id="q3_c_t2_p1"></td><td style="text-align: center;"><input type="checkbox" id="q3_c_t2_p2"></td></tr>
+          <tr><td>Build the symbol table of labels and addresses</td><td style="text-align: center;"><input type="checkbox" id="q3_c_t3_p1"></td><td style="text-align: center;"><input type="checkbox" id="q3_c_t3_p2"></td></tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q3">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [9 Marks]:</strong><br>
+        <strong>(a) [5 Marks]:</strong><br>
+        • Row 77: IX = 0.<br>
+        • Row 78: ACC = 66.<br>
+        • Row 82: Mem[101] = 66.<br>
+        • Row 83: ACC = 1; Row 85: Mem[100] = 1; Row 86: IX = 1.<br>
+        • Row 87: ACC = 65.<br>
+        • Row 81: ACC = 66; Row 83: ACC = 1; Row 84: ACC = 2; Row 85: Mem[100] = 2; Row 86: IX = 2.<br>
+        • Row 87: ACC = 35 ('#'); Row 90: ACC = 2; Row 91: ACC = 50; Row 92: Output = <strong>'2'</strong>.<br>
+        <strong>(b) [1 Mark]:</strong> Swaps / interchanges the contents of memory address 100 and memory address 101 (using address 165 as temporary storage).<br>
+        <strong>(c) [3 Marks]:</strong><br>
+        • Remove comments: First pass.<br>
+        • Generate object code: Second pass.<br>
+        • Build symbol table: First pass.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4: INDIRECT COMPARISON & INPUT LOOP (2023 W12) -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Indirect Comparison (CMI), Search Loop & Trace Table</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/12/O/N/23 Q9]</span>
+      </div>
+      <span class="marks-badge">[8 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Identify the instruction group (e.g. <em>Arithmetic operations, Data transfer, Input/Output, Unconditional/Conditional jump, Compare instructions</em>) for each opcode:</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 6px;">
+        <div>
+          <label style="font-size: 13px; font-weight: 600;"><code>IN</code>:</label>
+          <input type="text" class="input-line" id="q4_a_in" placeholder="">
+        </div>
+        <div>
+          <label style="font-size: 13px; font-weight: 600;"><code>ADD</code>:</label>
+          <input type="text" class="input-line" id="q4_a_add" placeholder="">
+        </div>
+        <div>
+          <label style="font-size: 13px; font-weight: 600;"><code>JPE</code>:</label>
+          <input type="text" class="input-line" id="q4_a_jpe" placeholder="">
+        </div>
+        <div>
+          <label style="font-size: 13px; font-weight: 600;"><code>CMI</code>:</label>
+          <input type="text" class="input-line" id="q4_a_cmi" placeholder="">
+        </div>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) The following program is loaded into memory. Trace the program when the user keys in input '1' (ASCII 49):</div>
+
+      <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px;">
+        <div class="code-box" style="flex: 1; min-width: 240px;">
+<strong>Address  Instruction</strong>
+10       LDR #0
+11       IN
+12       STO 101
+13       LDX 110
+14       CMP 100
+15       JPE 21
+16       LDD 101
+17       ADD #16
+18       INC IX
+19       STO 100
+20       JMP 13
+21       OUT
+22       END</div>
+
+        <div style="flex: 1; min-width: 240px;">
+          <table class="exam-table">
+            <thead><tr><th>Address</th><th>Data</th></tr></thead>
+            <tbody>
+              <tr><td>100</td><td>0</td></tr>
+              <tr><td>101</td><td>0</td></tr>
+              <tr><td>110</td><td>51 (ASCII '3')</td></tr>
+              <tr><td>111</td><td>65 (ASCII 'A')</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size: 12.5px; color: #64748b;"><em>ASCII table: 49='1', 50='2', 51='3', 65='A'. Input character entered is '1'.</em></p>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="trace-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width: 16%;">Instruction address</th>
+              <th rowspan="2" style="width: 12%;">ACC</th>
+              <th rowspan="2" style="width: 12%;">IX</th>
+              <th colspan="4">Memory address</th>
+              <th rowspan="2" style="width: 14%;">Output</th>
+            </tr>
+            <tr>
+              <th style="width: 11%;">100</th>
+              <th style="width: 11%;">101</th>
+              <th style="width: 11%;">110</th>
+              <th style="width: 11%;">111</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #e2e8f0; font-weight: 700;">
+              <td>-- Initial</td><td>--</td><td>--</td><td>0</td><td>0</td><td>51</td><td>65</td><td>--</td>
+            </tr>
+            <tr><td>10</td><td></td><td><input type="text" class="cell-input" id="q4_b_r1_ix"></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>11</td><td><input type="text" class="cell-input" id="q4_b_r2_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>12</td><td></td><td></td><td></td><td><input type="text" class="cell-input" id="q4_b_r3_m101"></td><td></td><td></td><td></td></tr>
+            <tr><td>13</td><td><input type="text" class="cell-input" id="q4_b_r4_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>16</td><td><input type="text" class="cell-input" id="q4_b_r5_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>17</td><td><input type="text" class="cell-input" id="q4_b_r6_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>18</td><td></td><td><input type="text" class="cell-input" id="q4_b_r7_ix"></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>19</td><td></td><td></td><td><input type="text" class="cell-input" id="q4_b_r8_m100"></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>13</td><td><input type="text" class="cell-input" id="q4_b_r9_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>21</td><td></td><td></td><td></td><td></td><td></td><td></td><td><input type="text" class="cell-input" id="q4_b_r10_out"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q4">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [8 Marks]:</strong><br>
+        <strong>(a) [4 Marks]:</strong><br>
+        • <code>IN</code>: Input and output of data (I/O).<br>
+        • <code>ADD</code>: Arithmetic operations.<br>
+        • <code>JPE</code>: Unconditional and conditional jump / transfer instructions.<br>
+        • <code>CMI</code>: Compare instructions.<br>
+        <strong>(b) [4 Marks]:</strong><br>
+        • Row 10: IX = 0; Row 11: ACC = 49 (ASCII '1'); Row 12: Mem[101] = 49.<br>
+        • Row 13: ACC = 51 (from Mem[110+0]); Row 14: CMP 100 compares 51 with 0 (False, no jump).<br>
+        • Row 16: ACC = 49; Row 17: ADD #16 gives ACC = 65 (49 + 16 = 65); Row 18: IX = 1; Row 19: Mem[100] = 65.<br>
+        • Row 13 (second loop): ACC = 65 (from Mem[110+1] = Mem[111] = 65).<br>
+        • Row 14: CMP 100 compares 65 with Mem[100] (65) → <strong>True!</strong><br>
+        • Row 15: JPE 21 jumps to 21!<br>
+        • Row 21: OUT prints character whose ASCII is 65: <strong>'A'</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5: CHARACTER STREAM TRACE TABLE (2021 S11) -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Character Streaming, Register Transfer & Trace Table</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/M/J/21 Q3]</span>
+      </div>
+      <span class="marks-badge">[7 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">The following program is stored in main memory. Address 365 holds an index counter, 366 holds a limit value, and addresses 367–368 hold ASCII character codes:</div>
+
+      <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px;">
+        <div class="code-box" style="flex: 1; min-width: 240px;">
+<strong>Address  Instruction</strong>
+200      LDD 365
+201      CMP 366
+202      JPE 209
+203      INC ACC
+204      STO 365
+205      MOV IX
+206      LDX 365
+207      OUT
+208      JMP 200
+209      END</div>
+
+        <div style="flex: 1; min-width: 240px;">
+          <table class="exam-table">
+            <thead><tr><th>Address</th><th>Data</th></tr></thead>
+            <tbody>
+              <tr><td>365</td><td>1</td></tr>
+              <tr><td>366</td><td>3</td></tr>
+              <tr><td>367</td><td>65 (ASCII 'A')</td></tr>
+              <tr><td>368</td><td>66 (ASCII 'B')</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size: 13px; color: #475569;"><em>Note: <code>MOV IX</code> copies the contents of ACC into the Index Register IX.</em></p>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="trace-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width: 15%;">Instruction address</th>
+              <th rowspan="2" style="width: 12%;">ACC</th>
+              <th colspan="4">Memory address</th>
+              <th rowspan="2" style="width: 12%;">IX</th>
+              <th rowspan="2" style="width: 13%;">Output</th>
+            </tr>
+            <tr>
+              <th style="width: 10%;">365</th>
+              <th style="width: 10%;">366</th>
+              <th style="width: 10%;">367</th>
+              <th style="width: 10%;">368</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #e2e8f0; font-weight: 700;">
+              <td>-- Initial</td><td>--</td><td>1</td><td>3</td><td>65</td><td>66</td><td>0</td><td>--</td>
+            </tr>
+            <tr><td>200</td><td><input type="text" class="cell-input" id="q5_r1_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>203</td><td><input type="text" class="cell-input" id="q5_r2_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>204</td><td></td><td><input type="text" class="cell-input" id="q5_r3_m365"></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>205</td><td></td><td></td><td></td><td></td><td></td><td><input type="text" class="cell-input" id="q5_r4_ix"></td><td></td></tr>
+            <tr><td>206</td><td><input type="text" class="cell-input" id="q5_r5_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>207</td><td></td><td></td><td></td><td></td><td></td><td></td><td><input type="text" class="cell-input" id="q5_r6_out"></td></tr>
+            <tr><td>200</td><td><input type="text" class="cell-input" id="q5_r7_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>203</td><td><input type="text" class="cell-input" id="q5_r8_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>204</td><td></td><td><input type="text" class="cell-input" id="q5_r9_m365"></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>205</td><td></td><td></td><td></td><td></td><td></td><td><input type="text" class="cell-input" id="q5_r10_ix"></td><td></td></tr>
+            <tr><td>206</td><td><input type="text" class="cell-input" id="q5_r11_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td>207</td><td></td><td></td><td></td><td></td><td></td><td></td><td><input type="text" class="cell-input" id="q5_r12_out"></td></tr>
+            <tr><td>200</td><td><input type="text" class="cell-input" id="q5_r13_acc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[6 Marks]</span>
+
+      <p style="font-size: 14px; margin: 12px 0 4px 0;">(b) The processor also supports Logical Shift Left (<code>LSL #n</code>) and Logical Shift Right (<code>LSR #n</code>). State the arithmetic effect of executing <code>LSL #2</code> on an unsigned binary integer in the ACC:</p>
+      <input type="text" class="input-line" id="q5_b_lsl" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q5">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [7 Marks]:</strong><br>
+        <strong>(a) [6 Marks]:</strong><br>
+        • Row 200: ACC = 1.<br>
+        • Row 203: ACC = 2; Row 204: Mem[365] = 2; Row 205: IX = 2.<br>
+        • Row 206: ACC = 65 (from Mem[365+2] = Mem[367]); Row 207: Output = <strong>'A'</strong>.<br>
+        • Row 200: ACC = 2.<br>
+        • Row 203: ACC = 3; Row 204: Mem[365] = 3; Row 205: IX = 3.<br>
+        • Row 206: ACC = 66 (from Mem[365+3] = Mem[368]); Row 207: Output = <strong>'B'</strong>.<br>
+        • Row 200: ACC = 3; Row 201: CMP 366 compares 3 with 3 (True); Row 202: JPE 209 jumps to 209 (END).<br>
+        <strong>(b) [1 Mark]:</strong> Multiplies the value by 4 ($2^2 = 4$).
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 6: ALGORITHM DRY-RUN TRACE TABLE (PAPER 2 VALIDATION) -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Algorithm Trace Table - String Validation (Paper 2)</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/21/O/N/22 Q6(b)]</span>
+      </div>
+      <span class="marks-badge">[6 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">The following pseudocode algorithm validates an email-like string format:</div>
+      <div class="code-box">FUNCTION IsValid(Address : STRING) RETURNS BOOLEAN
+   DECLARE Index, Dots, Ats, Others : INTEGER
+   DECLARE NextChar : CHAR
+   DECLARE Valid : BOOLEAN
+
+   Dots ← 0
+   Ats ← 0
+   Others ← 0
+   Valid ← TRUE
+
+   FOR Index ← 1 TO LENGTH(Address)
+      NextChar ← MID(Address, Index, 1)
+      IF NextChar = "." THEN
+         Dots ← Dots + 1
+      ELSE
+         IF NextChar = "@" THEN
+            Ats ← Ats + 1
+         ELSE
+            Others ← Others + 1
+         ENDIF
+      ENDIF
+   NEXT Index
+
+   IF Dots = 1 AND Ats = 1 THEN
+      Valid ← TRUE
+   ELSE
+      Valid ← FALSE
+   ENDIF
+
+   RETURN Valid
+ENDFUNCTION</div>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">(a) Complete the trace table when called with: <code>Result ← IsValid("Liz.123@big@net")</code>:</p>
+      
+      <div style="overflow-x: auto;">
+        <table class="trace-table">
+          <thead>
+            <tr>
+              <th style="width: 14%;">Index</th>
+              <th style="width: 14%;">NextChar</th>
+              <th style="width: 14%;">Dots</th>
+              <th style="width: 14%;">Ats</th>
+              <th style="width: 14%;">Others</th>
+              <th style="width: 14%;">Valid</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #e2e8f0; font-weight: 700;">
+              <td>-- Initial</td><td>--</td><td>0</td><td>0</td><td>0</td><td>TRUE</td>
+            </tr>
+            <tr><td>1</td><td>'L'</td><td></td><td></td><td>1</td><td></td></tr>
+            <tr><td>2</td><td>'i'</td><td></td><td></td><td>2</td><td></td></tr>
+            <tr><td>3</td><td>'z'</td><td></td><td></td><td>3</td><td></td></tr>
+            <tr><td>4</td><td>'.'</td><td><input type="text" class="cell-input" id="q6_r4_dots"></td><td></td><td></td><td></td></tr>
+            <tr><td>5..7 ('123')</td><td>'3'</td><td></td><td></td><td>6</td><td></td></tr>
+            <tr><td>8</td><td>'@'</td><td></td><td><input type="text" class="cell-input" id="q6_r8_ats"></td><td></td><td></td></tr>
+            <tr><td>9..11 ('big')</td><td>'g'</td><td></td><td></td><td>9</td><td></td></tr>
+            <tr><td>12</td><td>'@'</td><td></td><td><input type="text" class="cell-input" id="q6_r12_ats"></td><td></td><td></td></tr>
+            <tr><td>13..15 ('net')</td><td>'t'</td><td></td><td></td><td>12</td><td></td></tr>
+            <tr style="background: #fef3c7;">
+              <td>After loop</td><td>--</td><td></td><td></td><td></td><td><input type="text" class="cell-input" id="q6_r_final_valid"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[5 Marks]</span>
+
+      <p style="font-size: 14px; margin: 12px 0 4px 0;">(b) State the final boolean return value returned by <code>IsValid()</code>:</p>
+      <input type="text" class="input-line" id="q6_b_ret" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q6">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [6 Marks]:</strong><br>
+        <strong>(a) [5 Marks]:</strong><br>
+        • Dots increments to 1 at Index 4.<br>
+        • Ats increments to 1 at Index 8.<br>
+        • Ats increments to 2 at Index 12.<br>
+        • Others reaches 12 at Index 15.<br>
+        • At conclusion of loop: Dots=1, Ats=2; condition <code>Dots = 1 AND Ats = 1</code> is FALSE, so <code>Valid</code> is updated to <strong>FALSE</strong>.<br>
+        <strong>(b) [1 Mark]:</strong> <strong>FALSE</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7: ALGORITHM DRY-RUN TRACE TABLE (PAPER 2 PRIME FACTORS) -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Algorithm Trace Table - Prime Factorisation (Paper 2)</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/21/M/J/24 Q3]</span>
+      </div>
+      <span class="marks-badge">[6 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">The following pseudocode algorithm finds the prime factors of an integer input value:</div>
+      <div class="code-box">DECLARE Number, Factor, Rem : INTEGER
+OUTPUT "Enter number: "
+INPUT Number
+Factor ← 2
+
+WHILE Number &gt; 1
+   Rem ← Number MOD Factor
+   IF Rem = 0 THEN
+      OUTPUT Factor
+      Number ← Number DIV Factor
+   ELSE
+      Factor ← Factor + 1
+   ENDIF
+ENDWHILE</div>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">Complete the trace table below for the execution of the algorithm when the input <code>Number</code> is <strong>84</strong>:</p>
+
+      <div style="overflow-x: auto;">
+        <table class="trace-table">
+          <thead>
+            <tr>
+              <th style="width: 20%;">Number</th>
+              <th style="width: 20%;">Factor</th>
+              <th style="width: 20%;">Rem</th>
+              <th style="width: 40%;">OUTPUT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: #e2e8f0; font-weight: 700;">
+              <td>84</td><td>2</td><td>--</td><td>--</td>
+            </tr>
+            <tr>
+              <td></td><td></td><td><input type="text" class="cell-input" id="q7_r1_rem"></td><td><input type="text" class="cell-input" id="q7_r1_out"></td>
+            </tr>
+            <tr>
+              <td><input type="text" class="cell-input" id="q7_r2_num"></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td></td><td></td><td><input type="text" class="cell-input" id="q7_r3_rem"></td><td><input type="text" class="cell-input" id="q7_r3_out"></td>
+            </tr>
+            <tr>
+              <td><input type="text" class="cell-input" id="q7_r4_num"></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td></td><td><input type="text" class="cell-input" id="q7_r5_factor"></td><td><input type="text" class="cell-input" id="q7_r5_rem"></td><td></td>
+            </tr>
+            <tr>
+              <td></td><td><input type="text" class="cell-input" id="q7_r6_factor"></td><td><input type="text" class="cell-input" id="q7_r6_rem"></td><td><input type="text" class="cell-input" id="q7_r6_out"></td>
+            </tr>
+            <tr>
+              <td><input type="text" class="cell-input" id="q7_r7_num"></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+              <td></td><td><input type="text" class="cell-input" id="q7_r8_factor"></td><td><input type="text" class="cell-input" id="q7_r8_rem"></td><td><input type="text" class="cell-input" id="q7_r8_out"></td>
+            </tr>
+            <tr>
+              <td><input type="text" class="cell-input" id="q7_r9_num"></td><td></td><td></td><td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[6 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q7">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [6 Marks]:</strong><br>
+        • Step 1: <code>84 MOD 2 = 0</code> → Output <strong>2</strong>; <code>Number ← 84 DIV 2 = 42</code>.<br>
+        • Step 2: <code>42 MOD 2 = 0</code> → Output <strong>2</strong>; <code>Number ← 42 DIV 2 = 21</code>.<br>
+        • Step 3: <code>21 MOD 2 = 1</code> (Rem ≠ 0) → <code>Factor ← 3</code>.<br>
+        • Step 4: <code>21 MOD 3 = 0</code> → Output <strong>3</strong>; <code>Number ← 21 DIV 3 = 7</code>.<br>
+        • Step 5: <code>7 MOD 3 = 1</code> → <code>Factor ← 4</code>; <code>7 MOD 4 = 3</code> → <code>Factor ← 5</code>; <code>7 MOD 5 = 2</code> → <code>Factor ← 6</code>; <code>7 MOD 6 = 1</code> → <code>Factor ← 7</code>.<br>
+        • Step 6: <code>7 MOD 7 = 0</code> → Output <strong>7</strong>; <code>Number ← 7 DIV 7 = 1</code>.<br>
+        • Step 7: <code>Number = 1</code> terminates the WHILE loop.<br>
+        • <strong>Complete Output Stream:</strong> <code>2, 2, 3, 7</code> (Prime factors: $2 \times 2 \times 3 \times 7 = 84$).
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMISSION & GRADING SUMMARY MODAL -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="color: #1e3a8a; margin-bottom: 8px;">📋 Diagnostic Examination Report & Submission</h2>
+    <p style="font-size: 14px; color: #475569;">Candidate: <strong>MAI ĐĂNG THÀNH</strong> | Exam: <strong>Cambridge 9618 Trace Tables & Assembly Workout (60 Marks)</strong></p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="summary-answered">0</div>
+        <div class="stat-label">Fields Completed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="summary-blanks" style="color: #dc2626;">0</div>
+        <div class="stat-label">Blank Fields Left</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="summary-time">00:00</div>
+        <div class="stat-label">Elapsed Time</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color: #059669;">60 Marks</div>
+        <div class="stat-label">Workout Total</div>
+      </div>
+    </div>
+
+    <p style="font-size: 13.5px; color: #334155; margin-top: 10px;">
+      💾 <strong>Submission Record Generated:</strong> A clean diagnostic text file has been created. Download it below to send to your teacher for official grading.
+    </p>
+
+    <textarea class="export-box" id="export-text" readonly></textarea>
+
+    <div style="display: flex; gap: 12px; margin-top: 14px;">
+      <button class="btn" onclick="downloadSubmissionFile()">📥 Download Submission (.txt)</button>
+      <button class="btn btn-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Review All Questions & Mark Schemes</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// TIMER LOGIC (90 MINUTES)
+let totalSeconds = 90 * 60;
+let timerInterval = null;
+let isPaused = false;
+let elapsedSeconds = 0;
+
+function updateTimerDisplay() {
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  document.getElementById('timer').innerText = 
+    `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (!isPaused && totalSeconds > 0) {
+      totalSeconds--;
+      elapsedSeconds++;
+      updateTimerDisplay();
+      if (totalSeconds === 0) {
+        clearInterval(timerInterval);
+        alert('⏱️ Time is up! 90 minutes have elapsed. Please submit your workout exam now.');
+      }
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  isPaused = !isPaused;
+  document.getElementById('btn-timer').innerText = isPaused ? 'Resume' : 'Pause';
+}
+
+startTimer();
+
+// TOGGLE ALL MARK SCHEMES
+let msVisible = false;
+function toggleAllMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 7; i++) {
+    let fb = document.getElementById(`fb-q${i}`);
+    if (fb) {
+      if (msVisible) fb.classList.add('show');
+      else fb.classList.remove('show');
+    }
+  }
+}
+
+// SUBMISSION & REPORT GENERATION
+function submitExam() {
+  isPaused = true;
+  document.getElementById('btn-timer').innerText = 'Resume';
+
+  // Show all mark schemes
+  msVisible = true;
+  for (let i = 1; i <= 7; i++) {
+    let fb = document.getElementById(`fb-q${i}`);
+    if (fb) fb.classList.add('show');
+  }
+
+  // Count answered vs blank
+  let inputs = document.querySelectorAll('input.input-line, input.cell-input, textarea.input-text');
+  let blankCount = 0;
+  let filledCount = 0;
+
+  inputs.forEach(inp => {
+    if (!inp.value.trim()) blankCount++;
+    else filledCount++;
+  });
+
+  let elHrs = Math.floor(elapsedSeconds / 3600);
+  let elMins = Math.floor((elapsedSeconds % 3600) / 60);
+  let elSecs = elapsedSeconds % 60;
+  let timeStr = `${elHrs}h ${elMins}m ${elSecs}s`;
+
+  document.getElementById('summary-answered').innerText = `${filledCount} Fields`;
+  document.getElementById('summary-blanks').innerText = blankCount;
+  document.getElementById('summary-time').innerText = timeStr;
+
+  // Generate Submission Text File
+  let sub = `================================================================================
+CAMBRIDGE INTERNATIONAL AS LEVEL COMPUTER SCIENCE (9618)
+SPECIAL THEMATIC WORKOUT: ASSEMBLY LANGUAGE & TRACE TABLES MASTER EXAM
+Candidate: MAI ĐĂNG THÀNH
+Exam Date: 2026-09-28
+Time Elapsed: ${timeStr}
+Total Questions: 7 Questions (60 Marks)
+================================================================================\n\n`;
+
+  // Q1
+  sub += `--- QUESTION 1: ASSEMBLY ADDRESSING MODES (2024 V12) [7 Marks] ---\n`;
+  sub += `1(a) Prog 1 (LDI 15 / SUB #1) ACC: ${document.getElementById('q1_a_p1').value.trim() || '[No Answer]'}\n`;
+  sub += `1(a) Prog 2 (LDD 14 / ADD 11) ACC: ${document.getElementById('q1_a_p2').value.trim() || '[No Answer]'}\n`;
+  sub += `1(a) Prog 3 (LDM #11 / ADD #3 / SUB 16) ACC: ${document.getElementById('q1_a_p3').value.trim() || '[No Answer]'}\n`;
+  sub += `1(a) Prog 4 (LDR #2 / LDX 14 / ADD #2) ACC: ${document.getElementById('q1_a_p4').value.trim() || '[No Answer]'}\n`;
+  sub += `1(b) Prog 1 (XOR 29) ACC: ${document.getElementById('q1_b_p1').value.trim() || '[No Answer]'}\n`;
+  sub += `1(b) Prog 2 (AND #29) ACC: ${document.getElementById('q1_b_p2').value.trim() || '[No Answer]'}\n`;
+  sub += `1(b) Prog 3 (OR B11111111) ACC: ${document.getElementById('q1_b_p3').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q2
+  sub += `--- QUESTION 2: ASSEMBLY ADDRESSING MODES (2024 V11) [7 Marks] ---\n`;
+  sub += `2(a) Prog 1 (LDD 20 / ADD #2) ACC: ${document.getElementById('q2_a_p1').value.trim() || '[No Answer]'}\n`;
+  sub += `2(a) Prog 2 (LDX 22) ACC: ${document.getElementById('q2_a_p2').value.trim() || '[No Answer]'}\n`;
+  sub += `2(a) Prog 3 (LDI 25 / INC ACC / SUB 22) ACC: ${document.getElementById('q2_a_p3').value.trim() || '[No Answer]'}\n`;
+  sub += `2(a) Prog 4 (LDD 19 / LDM #5 / LDM #25) ACC: ${document.getElementById('q2_a_p4').value.trim() || '[No Answer]'}\n`;
+  sub += `2(b) Prog 1 (AND 31) ACC: ${document.getElementById('q2_b_p1').value.trim() || '[No Answer]'}\n`;
+  sub += `2(b) Prog 2 (XOR B01001111) ACC: ${document.getElementById('q2_b_p2').value.trim() || '[No Answer]'}\n`;
+  sub += `2(b) Prog 3 (OR #30) ACC: ${document.getElementById('q2_b_p3').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q3
+  sub += `--- QUESTION 3: ASSEMBLY LOOP TRACE TABLE (2022 W11) [9 Marks] ---\n`;
+  sub += `Row 77 IX: ${document.getElementById('q3_r1_ix').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 78 ACC: ${document.getElementById('q3_r2_acc').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 82 Mem[101]: ${document.getElementById('q3_r4_m101').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 83 ACC: ${document.getElementById('q3_r5_acc').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 85 Mem[100]: ${document.getElementById('q3_r7_m100').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 86 IX: ${document.getElementById('q3_r8_ix').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 87 ACC: ${document.getElementById('q3_r9_acc').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 81 ACC: ${document.getElementById('q3_r10_acc').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 83 ACC: ${document.getElementById('q3_r12_acc').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 84 ACC: ${document.getElementById('q3_r13_acc').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 85 Mem[100]: ${document.getElementById('q3_r14_m100').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 86 IX: ${document.getElementById('q3_r15_ix').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 87 ACC: ${document.getElementById('q3_r16_acc').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 90 ACC: ${document.getElementById('q3_r17_acc').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 91 ACC: ${document.getElementById('q3_r18_acc').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 92 Output: ${document.getElementById('q3_r19_out').value.trim() || '[No Answer]'}\n`;
+  sub += `3(b) Purpose of Swap Snippet: ${document.getElementById('q3_b_purpose').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q4
+  sub += `--- QUESTION 4: INDIRECT COMPARISON (CMI) & SEARCH TRACE TABLE (2023 W12) [8 Marks] ---\n`;
+  sub += `4(a) IN Group: ${document.getElementById('q4_a_in').value.trim() || '[No Answer]'}\n`;
+  sub += `4(a) ADD Group: ${document.getElementById('q4_a_add').value.trim() || '[No Answer]'}\n`;
+  sub += `4(a) JPE Group: ${document.getElementById('q4_a_jpe').value.trim() || '[No Answer]'}\n`;
+  sub += `4(a) CMI Group: ${document.getElementById('q4_a_cmi').value.trim() || '[No Answer]'}\n`;
+  sub += `4(b) Output: ${document.getElementById('q4_b_r10_out').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q5
+  sub += `--- QUESTION 5: CHARACTER STREAM TRACE TABLE (2021 S11) [7 Marks] ---\n`;
+  sub += `Row 207 Output 1: ${document.getElementById('q5_r6_out').value.trim() || '[No Answer]'}\n`;
+  sub += `Row 207 Output 2: ${document.getElementById('q5_r12_out').value.trim() || '[No Answer]'}\n`;
+  sub += `5(b) LSL #2 Effect: ${document.getElementById('q5_b_lsl').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q6
+  sub += `--- QUESTION 6: STRING VALIDATION TRACE TABLE (PAPER 2) [6 Marks] ---\n`;
+  sub += `6(a) Dots @ Index 4: ${document.getElementById('q6_r4_dots').value.trim() || '[No Answer]'}\n`;
+  sub += `6(a) Ats @ Index 8: ${document.getElementById('q6_r8_ats').value.trim() || '[No Answer]'}\n`;
+  sub += `6(a) Ats @ Index 12: ${document.getElementById('q6_r12_ats').value.trim() || '[No Answer]'}\n`;
+  sub += `6(a) Final Valid: ${document.getElementById('q6_r_final_valid').value.trim() || '[No Answer]'}\n`;
+  sub += `6(b) Return Value: ${document.getElementById('q6_b_ret').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q7
+  sub += `--- QUESTION 7: PRIME FACTORISATION TRACE TABLE (PAPER 2) [6 Marks] ---\n`;
+  sub += `Factor outputs: ${document.getElementById('q7_r1_out').value.trim()}, ${document.getElementById('q7_r3_out').value.trim()}, ${document.getElementById('q7_r6_out').value.trim()}, ${document.getElementById('q7_r8_out').value.trim()}\n`;
+
+  document.getElementById('export-text').value = sub;
+  let modal = document.getElementById('report-modal');
+  modal.style.display = 'block';
+  modal.scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadSubmissionFile() {
+  let content = document.getElementById('export-text').value;
+  let blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Trace_Table_Master_Workout_MaiDangThanh_2026-09-28.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// RENDER ALL MATH WITH KATEX
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+</script>
+</body>
+</html>

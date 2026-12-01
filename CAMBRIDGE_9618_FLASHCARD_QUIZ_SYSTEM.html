@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge 9618 Master Flashcard & Quiz System - Ôn Luyện Từ Khóa Mark Scheme</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --accent: #0284c7;
+            --success: #059669;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            padding: 24px 16px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 28px 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 20px -5px rgba(15,23,42,0.2);
+            text-align: center;
+        }
+
+        .app-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            color: #38bdf8;
+            padding: 4px 14px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .app-subtitle {
+            font-size: 14.5px;
+            color: #cbd5e1;
+        }
+
+        /* Mode Tabs */
+        .tab-bar {
+            display: flex;
+            gap: 10px;
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: transparent;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(30,58,138,0.25);
+        }
+
+        /* Filter Row */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-right: 6px;
+        }
+
+        .filter-chip {
+            padding: 6px 14px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .filter-chip.active {
+            background: var(--primary-light);
+            color: #ffffff;
+            border-color: var(--primary-light);
+        }
+
+        /* Flashcard Container */
+        .flashcard-wrapper {
+            perspective: 1000px;
+            margin-bottom: 20px;
+            min-height: 380px;
+        }
+
+        .flashcard {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 16px -4px rgba(0,0,0,0.06);
+            padding: 32px 28px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .card-top-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-chapter {
+            font-size: 13px;
+            font-weight: 750;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-marks {
+            background: #eff6ff;
+            color: var(--primary-light);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 750;
+        }
+
+        .card-question {
+            font-size: 18px;
+            font-weight: 750;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            line-height: 1.45;
+        }
+
+        /* Answer Reveal Box */
+        .answer-box {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .answer-box.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .answer-heading {
+            font-size: 13.5px;
+            font-weight: 750;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .keyword-list {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        .keyword-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            font-size: 14.5px;
+            color: #1e293b;
+        }
+
+        .keyword-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .kw-green {
+            background: #dcfce7;
+            color: #15803d;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .trap-box {
+            background: #fef2f2;
+            border-left: 4px solid var(--danger);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            font-size: 13px;
+            color: #991b1b;
+            margin-top: 14px;
+        }
+
+        /* Controls */
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.92;
+        }
+
+        .btn-reveal {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(5,150,105,0.25);
+        }
+
+        .counter-badge {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        /* Quiz Mode View */
+        .quiz-view {
+            display: none;
+        }
+
+        .quiz-view.active {
+            display: block;
+        }
+
+        .quiz-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 28px 24px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+            margin-bottom: 20px;
+        }
+
+        .quiz-q-num {
+            font-size: 13px;
+            font-weight: 750;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .quiz-question {
+            font-size: 17px;
+            font-weight: 750;
+            color: var(--text-main);
+            margin-bottom: 18px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 14px 18px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-light);
+            background: #eff6ff;
+        }
+
+        .quiz-option.correct {
+            background: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #14532d !important;
+            font-weight: 700;
+        }
+
+        .quiz-option.wrong {
+            background: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+        }
+
+        .quiz-feedback {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+    </style>
+    <!-- KaTeX LaTeX Formula Rendering Library -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="app-header">
+        <div class="app-badge">Cambridge AS Level 9618 • Master Revision Tool</div>
+        <h1 class="app-title">HỆ THỐNG QUIZ & FLASHCARD TỪ KHÓA MARK SCHEME</h1>
+        <p class="app-subtitle">Nắm chắc 100% từ khóa chấm điểm (Keywords) & Bẫy loại trừ (Do Not Accept) cho học sinh <strong>Mai Đăng Thành</strong></p>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+        <button class="tab-btn active" id="tab-flashcard-btn" onclick="switchTab('flashcard')">
+            📇 Chế Độ Flashcard Tự Luyện
+        </button>
+        <button class="tab-btn" id="tab-quiz-btn" onclick="switchTab('quiz')">
+            📝 Chế Độ Trắc Nghiệm Barem Thi
+        </button>
+    </div>
+
+    <!-- FLASHCARD VIEW -->
+    <div id="flashcard-view">
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <span class="filter-label">Chọn Chương:</span>
+            <button class="filter-chip active" onclick="filterChapter('all', this)">Tất Cả</button>
+            <button class="filter-chip" onclick="filterChapter('Ch 1', this)">Ch 1: Info</button>
+            <button class="filter-chip" onclick="filterChapter('Ch 2', this)">Ch 2: Comm</button>
+            <button class="filter-chip" onclick="filterChapter('Ch 3', this)">Ch 3: Hardware</button>
+            <button class="filter-chip" onclick="filterChapter('Ch 4', this)">Ch 4: Logic</button>
+            <button class="filter-chip" onclick="filterChapter('Ch 5', this)">Ch 5: Processor</button>
+            <button class="filter-chip" onclick="filterChapter('Ch 6', this)">Ch 6: Assembly</button>
+            <button class="filter-chip" onclick="filterChapter('Ch 7', this)">Ch 7: System SW</button>
+            <button class="filter-chip" onclick="filterChapter('Ch 8', this)">Ch 8: Security</button>
+            <button class="filter-chip" onclick="filterChapter('Ch 9', this)">Ch 9: Ethics</button>
+            <button class="filter-chip" onclick="filterChapter('Ch 10', this)">Ch 10: Database</button>
+            <button class="filter-chip" onclick="filterChapter('Paper 2', this)">Paper 2: Code</button>
+        </div>
+
+        <!-- Flashcard -->
+        <div class="flashcard-wrapper">
+            <div class="flashcard">
+                <div class="card-top-info">
+                    <span class="card-chapter" id="card-chapter-text">Chapter 1: Information Representation</span>
+                    <span class="card-marks" id="card-marks-text">[2 Marks]</span>
+                </div>
+
+                <h2 class="card-question" id="card-question-text">Loading question...</h2>
+
+                <div style="text-align: center; margin: 24px 0 12px 0;">
+                    <button class="btn btn-reveal" id="btn-reveal-answer" onclick="toggleAnswer()">
+                        👁️ Xem Đáp Án & Từ Khóa Barem
+                    </button>
+                </div>
+
+                <!-- Answer Content -->
+                <div class="answer-box" id="answer-box">
+                    <div class="answer-heading">
+                        <span>🎯 Từ Khóa Bắt Buộc (Mark Scheme Key Points)</span>
+                    </div>
+                    <ul class="keyword-list" id="answer-points-list"></ul>
+
+                    <div class="trap-box" id="answer-trap-box">
+                        <strong>⚠️ Bẫy Giám Khảo (Do Not Accept):</strong> <span id="answer-trap-text"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar">
+            <button class="btn btn-outline" onclick="prevCard()">⬅️ Câu Trước</button>
+            <span class="counter-badge" id="card-counter">Thẻ 1 / 15</span>
+            <button class="btn btn-primary" onclick="nextCard()">Câu Kế Tiếp ➡️</button>
+        </div>
+    </div>
+
+    <!-- QUIZ VIEW -->
+    <div id="quiz-view" class="quiz-view">
+        <div id="quiz-container"></div>
+    </div>
+
+</div>
+
+<script>
+const flashcardsData = [
+    {
+        chapter: "Ch 1: Information Representation",
+        marks: "[2 Marks]",
+        question: "Explain how overflow occurs when adding two signed binary integers.",
+        points: [
+            "Kết quả phép tính <span class='kw-green'>vượt quá dung lượng lưu trữ (range / storage capacity)</span> của số bit được cấp phát. [1 mark]",
+            "Dẫn đến <span class='kw-green'>bit cực trái / bit dấu (MSB / sign bit) bị sai lệch (corrupted / flipped)</span> (từ 0 thành 1 hoặc từ 1 thành 0). [1 mark]"
+        ],
+        trap: "Chỉ viết 'number is too big' mà không nhắc tới allocated bits hoặc MSB/sign bit."
+    },
+    {
+        chapter: "Ch 1: Information Representation",
+        marks: "[2 Marks]",
+        question: "State the Nyquist Theorem and its significance in digital audio recording.",
+        points: [
+            "Tần số lấy mẫu phải <span class='kw-green'>lớn hơn hoặc bằng hai lần tần số âm thanh cao nhất (at least twice highest frequency)</span>. [1 mark]",
+            "Cho phép <span class='kw-green'>tái tạo lại sóng âm liên tục chính xác (accurate reconstruction)</span> và chống méo tiếng / vỡ âm (prevents distortion/aliasing). [1 mark]"
+        ],
+        trap: "Nói 'takes a lot of samples' mà không nêu rõ tỷ lệ 'at least 2x highest frequency'."
+    },
+    {
+        chapter: "Ch 2: Communication & Internet",
+        marks: "[4 Marks]",
+        question: "Describe the steps of the CSMA/CD protocol when a collision occurs on a bus network.",
+        points: [
+            "<strong>1. Carrier Sense:</strong> Thiết bị lắng nghe kiểm tra đường truyền bus có rỗi không trước khi truyền. [1 mark]",
+            "<strong>2. Collision Detection:</strong> Nếu có xung đột điện áp, thiết bị nhận biết ngay lập tức. [1 mark]",
+            "<strong>3. Jamming Signal:</strong> Lập tức truyền đi <span class='kw-green'>tín hiệu kẹt mạng (jam signal)</span> để cảnh báo toàn bộ các nút mạng. [1 mark]",
+            "<strong>4. Random Backoff:</strong> Tất cả các máy dừng truyền và <span class='kw-green'>chờ một khoảng thời gian ngẫu nhiên (random period)</span> trước khi phát lại. [1 mark]"
+        ],
+        trap: "Ghi 'waits for a fixed time' (Sai! Bắt buộc phải là RANDOM wait time)."
+    },
+    {
+        chapter: "Ch 2: Communication & Internet",
+        marks: "[3 Marks]",
+        question: "Explain the role and operation of the Domain Name System (DNS).",
+        points: [
+            "Lưu trữ cơ sở dữ liệu phân tán <span class='kw-green'>ánh xạ Tên miền (Domain Name) thành Địa chỉ IP (IP Address)</span>. [1 mark]",
+            "Máy khách (Client) gửi truy vấn tên miền tới máy chủ DNS Resolver. [1 mark]",
+            "Tìm kiếm theo cấu trúc phân cấp (Root -> TLD -> Authoritative) hoặc <span class='kw-green'>trả về địa chỉ IP từ bộ nhớ đệm (DNS Cache)</span>. [1 mark]"
+        ],
+        trap: "Ghi nhầm 'converts IP into URL' (Chiều đúng là Domain -> IP)."
+    },
+    {
+        chapter: "Ch 3: Hardware & Storage",
+        marks: "[4 Marks]",
+        question: "Explain the differences between SRAM and DRAM.",
+        points: [
+            "<strong>DRAM:</strong> Cấu tạo từ 1 tụ điện (capacitor) + 1 bóng bán dẫn (transistor). Tụ bị rò rỉ điện nên <span class='kw-green'>cần làm mới định kỳ (needs periodic refreshing)</span>. [2 marks]",
+            "<strong>SRAM:</strong> Cấu tạo từ mạch chốt lật (flip-flops), <span class='kw-green'>không cần làm mới (no refreshing)</span>, tốc độ nhanh hơn, dùng làm bộ nhớ Cache CPU. [2 marks]"
+        ],
+        trap: "Quên từ khóa 'refresh' hoặc ghi DRAM dùng pin."
+    },
+    {
+        chapter: "Ch 3: Hardware & Storage",
+        marks: "[3 Marks]",
+        question: "Describe how data is stored in a Solid State Drive (NAND Flash).",
+        points: [
+            "Dùng điện áp để <span class='kw-green'>bẫy hoặc giải phóng electron (trap electrons)</span> vào lớp cổng trôi (Floating Gate). [1 mark]",
+            "Trạng thái điện tích làm thay đổi điện thế ngưỡng, quy định bit <span class='kw-green'>0 hoặc 1</span>. [1 mark]",
+            "Là bộ nhớ bán dẫn không bay hơi, <span class='kw-green'>hoàn toàn không có bộ phận cơ học chuyển động (no moving parts)</span>. [1 mark]"
+        ],
+        trap: "Nhầm lẫn cơ chế từ tính (Magnetic) của ổ đĩa HDD."
+    },
+    {
+        chapter: "Ch 4: Logic Gates & Circuits",
+        marks: "[2 Marks]",
+        question: "Describe the output condition of an XOR (Exclusive OR) logic gate.",
+        points: [
+            "Đầu ra bằng 1 khi <span class='kw-green'>hai đầu vào khác nhau / duy nhất một đầu vào là 1 (inputs are different)</span>. [1 mark]",
+            "Đầu ra bằng 0 khi <span class='kw-green'>hai đầu vào giống hệt nhau (both inputs are identical / both 0 or both 1)</span>. [1 mark]"
+        ],
+        trap: "Chỉ viết 'output is 1 when input is 1' (không đủ ý độc quyền exclusive)."
+    },
+    {
+        chapter: "Ch 5: Processor Fundamentals",
+        marks: "[4 Marks]",
+        question: "Write the Register Transfer Notation (RTN) for the Fetch stage of the F-E cycle.",
+        points: [
+            "<code>MAR <- [PC]</code> (Sao chép địa chỉ lệnh từ PC sang MAR) [1 mark]",
+            "<code>PC <- [PC] + 1</code> (Tự động tăng bộ đếm chương trình lên 1) [1 mark]",
+            "<code>MDR <- [[MAR]]</code> (Đọc dữ liệu từ ô nhớ có địa chỉ trong MAR vào MDR) [1 mark]",
+            "<code>CIR <- [MDR]</code> (Chuyển lệnh từ MDR vào CIR để chuẩn bị giải mã) [1 mark]"
+        ],
+        trap: "Quên dấu ngoặc vuông <code>[...]</code> biểu thị nội dung thanh ghi/ô nhớ."
+    },
+    {
+        chapter: "Ch 6: Assembly Language",
+        marks: "[3 Marks]",
+        question: "Explain the difference between Direct, Indirect, and Indexed addressing.",
+        points: [
+            "<strong>Direct:</strong> Toán hạng là <span class='kw-green'>địa chỉ bộ nhớ trực tiếp (memory address)</span> chứa dữ liệu. [1 mark]",
+            "<strong>Indirect:</strong> Toán hạng là địa chỉ trỏ tới một địa chỉ ô nhớ khác chứa dữ liệu thực sự (pointer to address). [1 mark]",
+            "<strong>Indexed:</strong> Địa chỉ thực tế = <span class='kw-green'>Địa chỉ cơ sở + Nội dung thanh ghi chỉ số IX (Base address + IX)</span>. [1 mark]"
+        ],
+        trap: "Nhầm lẫn giữa giá trị dữ liệu và địa chỉ ô nhớ."
+    },
+    {
+        chapter: "Ch 7: System Software",
+        marks: "[3 Marks]",
+        question: "Explain how disk defragmentation software improves magnetic HDD performance.",
+        points: [
+            "Gom các khối phân mảnh của file lại thành các <span class='kw-green'>sector liền kề nhau (contiguous sectors)</span>. [1 mark]",
+            "Gom toàn bộ vùng trống thành một khối liên tục. [1 mark]",
+            "Giảm <span class='kw-green'>chuyển động cơ học của đầu đọc/ghi (reduces mechanical head movement)</span>, tăng tốc độ truy xuất file. [1 mark]"
+        ],
+        trap: "Viết 'deletes virus' hoặc 'cleans temp files' (Sai hoàn toàn bản chất)."
+    },
+    {
+        chapter: "Ch 8: Data Security & Integrity",
+        marks: "[3 Marks]",
+        question: "Explain the function and operation of a packet-filtering firewall.",
+        points: [
+            "Giám sát toàn bộ các <span class='kw-green'>gói tin đến và đi (inspects incoming and outgoing packets)</span>. [1 mark]",
+            "So sánh thông tin tiêu đề (IP, Cổng Port, Giao thức) với <span class='kw-green'>bộ quy tắc an ninh định trước (predefined security rules)</span>. [1 mark]",
+            "Chặn (block) hoặc cho phép (allow) gói tin đi qua để ngăn chặn truy cập trái phép. [1 mark]"
+        ],
+        trap: "Nói chung chung 'protects the computer' mà không nhắc tới packet header inspection."
+    },
+    {
+        chapter: "Ch 9: Ethics and Ownership",
+        marks: "[3 Marks]",
+        question: "Compare Commercial software and Free & Open Source Software (FOSS).",
+        points: [
+            "<strong>Commercial:</strong> Trả phí mua bản quyền, <span class='kw-green'>mã nguồn đóng (closed source)</span>, nghiêm cấm chỉnh sửa/sao chép/phân phối lại. [1.5 marks]",
+            "<strong>FOSS:</strong> <span class='kw-green'>Mã nguồn mở tự do (source code freely available)</span>; người dùng có quyền tự do nghiên cứu, chỉnh sửa và phân phối lại mã. [1.5 marks]"
+        ],
+        trap: "Nhầm lẫn giữa Freeware (miễn phí nhưng đóng mã) và Open Source."
+    },
+    {
+        chapter: "Ch 10: Database & Data Modelling",
+        marks: "[3 Marks]",
+        question: "Define First, Second, and Third Normal Form (1NF, 2NF, 3NF).",
+        points: [
+            "<strong>1NF:</strong> Mọi thuộc tính là nguyên tử (<span class='kw-green'>atomic, no repeating groups</span>) và đã có Primary Key. [1 mark]",
+            "<strong>2NF:</strong> Ở 1NF VÀ <span class='kw-green'>không có phụ thuộc hàm một phần (no partial functional dependencies)</span>. [1 mark]",
+            "<strong>3NF:</strong> Ở 2NF VÀ <span class='kw-green'>không có phụ thuộc bắc cầu (no transitive dependencies)</span>. [1 mark]"
+        ],
+        trap: "Không nhắc đến điều kiện tiên quyết 'must be in 1NF/2NF' khi định nghĩa dạng chuẩn cao hơn."
+    },
+    {
+        chapter: "Paper 2: Programming Skills",
+        marks: "[3 Marks]",
+        question: "What are the 3 mandatory steps required when processing a sequential text file in Pseudocode?",
+        points: [
+            "<strong>1. Mở file:</strong> <code>OPENFILE &lt;Filename&gt; FOR READ / WRITE</code> [1 mark]",
+            "<strong>2. Đọc file theo vòng lặp:</strong> <code>WHILE NOT EOF(&lt;Filename&gt;) ... READFILE ... ENDWHILE</code> [1 mark]",
+            "<strong>3. Đóng file bắt buộc:</strong> <code>CLOSEFILE &lt;Filename&gt;</code> [1 mark]"
+        ],
+        trap: "Quên lệnh <code>CLOSEFILE</code> ở cuối chương trình (mất đứt 1 mark)."
+    }
+];
+
+const quizQuestions = [
+    {
+        chapter: "Chapter 1 • Representation",
+        question: "Hiện tượng tràn số bù hai (Two's complement overflow) xảy ra khi nào?",
+        options: [
+            "Khi cộng hai số khác dấu nhau tạo ra số 0",
+            "Khi kết quả vượt quá dung lượng bit cấp phát làm đảo bit dấu cực trái (MSB)",
+            "Khi một số âm được chuyển thành số dương",
+            "Khi người dùng nhập vào số thực có dấu phẩy động"
+        ],
+        correct: 1,
+        explanation: "Barem Cambridge: Overflow occurs when result exceeds the range of allocated bits, causing the Most Significant Bit (sign bit) to flip from positive to negative or vice versa."
+    },
+    {
+        chapter: "Chapter 2 • Networks",
+        question: "Trong giao thức CSMA/CD, khi phát hiện xung đột, các thiết bị trên cáp bus sẽ làm gì?",
+        options: [
+            "Gửi tín hiệu Jam signal và mỗi máy chờ một khoảng thời gian CỐ ĐỊNH (fixed time)",
+            "Lập tức ngắt kết nối mạng và khởi động lại router",
+            "Gửi tín hiệu Jam signal và mỗi máy chờ một khoảng thời gian NGẪU NHIÊN (random period)",
+            "Tự động tăng gấp đôi điện áp trên đường cáp mạng"
+        ],
+        correct: 2,
+        explanation: "Barem Cambridge: Bắt buộc phải là RANDOM backoff wait time để tránh hai thiết bị tiếp tục va chạm lần thứ hai."
+    },
+    {
+        chapter: "Chapter 3 • Hardware",
+        question: "Vì sao bộ nhớ DRAM bắt buộc phải được nạp điện định kỳ (periodic refreshing)?",
+        options: [
+            "Vì DRAM không có xung nhịp đồng hồ hệ thống",
+            "Vì ô nhớ DRAM cấu tạo từ tụ điện (capacitor) bị rò rỉ điện tích theo thời gian",
+            "Vì DRAM dùng mạch chốt lật flip-flop tiêu tốn nhiều điện năng",
+            "Vì hệ điều hành cần xóa RAM liên tục để đa nhiệm"
+        ],
+        correct: 1,
+        explanation: "Barem Cambridge: DRAM is made of a capacitor and transistor. Capacitors leak charge and therefore require periodic refreshing."
+    },
+    {
+        chapter: "Chapter 5 • Processor",
+        question: "Trong chu kỳ Fetch (F-E Cycle), lệnh nào diễn tả đúng việc đọc dữ liệu từ ô nhớ có địa chỉ trong MAR vào thanh ghi MDR?",
+        options: [
+            "MAR <- [MDR]",
+            "MDR <- [MAR]",
+            "MDR <- [[MAR]]",
+            "CIR <- [MAR]"
+        ],
+        correct: 2,
+        explanation: "Barem Cambridge: Dấu hai ngoặc vuông <code>MDR <- [[MAR]]</code> biểu thị việc lấy dữ liệu NẰM TRONG ô nhớ có địa chỉ được lưu trong thanh ghi MAR."
+    },
+    {
+        chapter: "Chapter 10 • Database",
+        question: "Một bảng cơ sở dữ liệu đạt chuẩn Dạng chuẩn 3 (3NF) khi thỏa mãn điều kiện nào?",
+        options: [
+            "Đã ở 2NF và không còn phụ thuộc bắc cầu (no transitive dependencies)",
+            "Chỉ cần tất cả các trường dữ liệu là nguyên tử (atomic)",
+            "Có ít nhất 3 bảng và 3 khóa ngoại",
+            "Không có khóa chính phức hợp (composite key)"
+        ],
+        correct: 0,
+        explanation: "Barem Cambridge: 3NF requires the table to be in 2NF AND have no transitive dependencies (non-key attributes depend ONLY on the primary key)."
+    }
+];
+
+let currentCardIndex = 0;
+let filteredCards = [...flashcardsData];
+
+function renderCard() {
+    if (filteredCards.length === 0) {
+        document.getElementById("card-question-text").innerText = "Không có thẻ nào trong chương này.";
+        document.getElementById("answer-box").classList.remove("show");
+        document.getElementById("card-counter").innerText = "0 / 0";
+        return;
+    }
+    const card = filteredCards[currentCardIndex];
+    document.getElementById("card-chapter-text").innerText = card.chapter;
+    document.getElementById("card-marks-text").innerText = card.marks;
+    document.getElementById("card-question-text").innerText = card.question;
+
+    const listEl = document.getElementById("answer-points-list");
+    listEl.innerHTML = card.points.map(p => `<li>${p}</li>`).join("");
+
+    document.getElementById("answer-trap-text").innerText = card.trap;
+    document.getElementById("answer-box").classList.remove("show");
+    document.getElementById("card-counter").innerText = `Thẻ ${currentCardIndex + 1} / ${filteredCards.length}`;
+}
+
+function toggleAnswer() {
+    const box = document.getElementById("answer-box");
+    box.classList.toggle("show");
+}
+
+function nextCard() {
+    if (currentCardIndex < filteredCards.length - 1) {
+        currentCardIndex++;
+        renderCard();
+    }
+}
+
+function prevCard() {
+    if (currentCardIndex > 0) {
+        currentCardIndex--;
+        renderCard();
+    }
+}
+
+function filterChapter(ch, chipEl) {
+    document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+    chipEl.classList.add("active");
+
+    if (ch === "all") {
+        filteredCards = [...flashcardsData];
+    } else {
+        filteredCards = flashcardsData.filter(c => c.chapter.includes(ch));
+    }
+    currentCardIndex = 0;
+    renderCard();
+}
+
+function switchTab(mode) {
+    if (mode === "flashcard") {
+        document.getElementById("flashcard-view").style.display = "block";
+        document.getElementById("quiz-view").classList.remove("active");
+        document.getElementById("tab-flashcard-btn").classList.add("active");
+        document.getElementById("tab-quiz-btn").classList.remove("active");
+    } else {
+        document.getElementById("flashcard-view").style.display = "none";
+        document.getElementById("quiz-view").classList.add("active");
+        document.getElementById("tab-flashcard-btn").classList.remove("active");
+        document.getElementById("tab-quiz-btn").classList.add("active");
+        renderQuiz();
+    }
+}
+
+function renderQuiz() {
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = quizQuestions.map((q, idx) => `
+        <div class="quiz-card" id="quiz-card-${idx}">
+            <div class="quiz-q-num">${q.chapter} • Câu ${idx + 1}</div>
+            <div class="quiz-question">${q.question}</div>
+            <div class="quiz-options">
+                ${q.options.map((opt, oIdx) => `
+                    <button class="quiz-option" onclick="checkQuizAnswer(${idx}, ${oIdx})">
+                        <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+                    </button>
+                `).join("")}
+            </div>
+            <div class="quiz-feedback" id="quiz-feedback-${idx}"></div>
+        </div>
+    `).join("");
+}
+
+function checkQuizAnswer(qIdx, selectedOpt) {
+    const q = quizQuestions[qIdx];
+    const cardEl = document.getElementById(`quiz-card-${qIdx}`);
+    const btns = cardEl.querySelectorAll(".quiz-option");
+    const feedbackEl = document.getElementById(`quiz-feedback-${qIdx}`);
+
+    btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) {
+            btn.classList.add("correct");
+        } else if (idx === selectedOpt) {
+            btn.classList.add("wrong");
+        }
+    });
+
+    feedbackEl.classList.add("show");
+    if (selectedOpt === q.correct) {
+        feedbackEl.style.background = "#dcfce7";
+        feedbackEl.style.color = "#14532d";
+        feedbackEl.innerHTML = `<strong>✓ CHÍNH XÁC!</strong> ${q.explanation}`;
+    } else {
+        feedbackEl.style.background = "#fee2e2";
+        feedbackEl.style.color = "#991b1b";
+        feedbackEl.innerHTML = `<strong>✗ CHƯA ĐÚNG!</strong> ${q.explanation}`;
+    }
+}
+
+// Initial render
+renderCard();
+</script>
+
+</body>
+</html>

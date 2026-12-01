@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Chapter 8 Coursebook Review: Data Security, Privacy & Integrity</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+/* CHECKLIST */
+.checklist-item { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14.5px; }
+.checklist-item input { margin-top: 4px; cursor: pointer; }
+
+/* WORKED EXAMPLE BOX */
+.worked-example { background: #f0fdf4; border-left: 5px solid var(--accent-green); padding: 18px; border-radius: 6px; margin: 16px 0; font-size: 14.5px; }
+.we-title { font-weight: 800; color: #166534; font-size: 15px; margin-bottom: 8px; }
+
+/* MINI KNOWLEDGE-CHECK */
+.kc-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 8px; padding: 18px; margin: 18px 0; }
+.kc-title { font-weight: 800; color: #1e40af; font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.kc-toggle-btn { background: #2563eb; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.kc-answer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #93c5fd; font-size: 14px; color: #1e3a8a; }
+
+/* TABLE */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level 9618: Coursebook Chapter Review</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Chapter 8: Data Security, Privacy & Integrity</div>
+    <div class="header-meta">
+      <span class="meta-tag">📚 Comprehensive Textbook Review</span>
+      <span class="meta-tag">🔒 Threats, Firewalls & Validation</span>
+      <span class="meta-tag">💡 Interactive Self-Check Questions</span>
+      <span class="meta-tag">🎯 Syllabus 9618 Target Checklist</span>
+    </div>
+  </header>
+
+  <!-- ==================== LEARNING OBJECTIVES ==================== -->
+  <div class="card">
+    <h2>🎯 Learning Objectives Checklist (Self-Evaluation)</h2>
+    <label class="checklist-item"><input type="checkbox"> Distinguish between Data Security, Data Privacy, and Data Integrity.</label>
+    <label class="checklist-item"><input type="checkbox"> Identify security threats (Viruses, Worms, Trojans, Spyware, Phishing, Pharming, DoS).</label>
+    <label class="checklist-item"><input type="checkbox"> Describe security defence mechanisms (Firewalls, Biometrics, Multi-Factor Authentication).</label>
+    <label class="checklist-item"><input type="checkbox"> Contrast Symmetric Encryption (shared key) and Asymmetric Encryption (Public and Private keys).</label>
+    <label class="checklist-item"><input type="checkbox"> Distinguish between Data Validation and Data Verification.</label>
+    <label class="checklist-item"><input type="checkbox"> Apply validation checks (Range, Length, Format, Type, Presence, Check Digit).</label>
+    <label class="checklist-item"><input type="checkbox"> Understand verification methods: Entry (Double entry, Visual check) and Transmission (Parity block check, Checksum).</label>
+  </div>
+
+  <!-- ==================== SECTION 1: SECURITY VS PRIVACY VS INTEGRITY ==================== -->
+  <div class="card">
+    <h2>1. Data Security vs Data Privacy vs Data Integrity</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Concept</th>
+        <th>Official Cambridge Definition</th>
+        <th>Threat Example</th>
+      </tr>
+      <tr>
+        <td><strong>Data Security</strong></td>
+        <td>The protection of data against <span class="highlight-term">unauthorised access, corruption, damage, or theft</span>.</td>
+        <td>Hacker intercepting financial data or ransomware encrypting files.</td>
+      </tr>
+      <tr>
+        <td><strong>Data Privacy</strong></td>
+        <td>Ensuring that personal data is <span class="ms-point">collected, stored, and used lawfully</span> in compliance with data protection regulations and user consent.</td>
+        <td>A company selling user browsing history to third-party advertisers without permission.</td>
+      </tr>
+      <tr>
+        <td><strong>Data Integrity</strong></td>
+        <td>Ensuring that data remains <span class="kw-green">accurate, complete, and consistent</span> throughout its entire lifecycle (storage, processing, transmission).</td>
+        <td>Transmission noise flipping a 0 to a 1 in a bank balance.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 2: SECURITY THREATS ==================== -->
+  <div class="card">
+    <h2>2. Threats to Computer Systems & Data</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Threat</th>
+        <th>Mechanism of Operation</th>
+        <th>Primary Prevention / Countermeasure</th>
+      </tr>
+      <tr>
+        <td><strong>Virus</strong></td>
+        <td>Malicious program that <span class="kw-red">attaches itself to an existing host file</span> and replicates when executed.</td>
+        <td>Up-to-date antivirus software with real-time heuristic scanning.</td>
+      </tr>
+      <tr>
+        <td><strong>Worm</strong></td>
+        <td><span class="kw-red">Standalone self-replicating program</span> that spreads across networks without needing a host file or user interaction.</td>
+        <td>Network firewalls, operating system security patches.</td>
+      </tr>
+      <tr>
+        <td><strong>Phishing</strong></td>
+        <td>Fraudulent emails disguised as legitimate institutions containing malicious links or attachments to harvest credentials.</td>
+        <td>User security awareness training, email spam filters.</td>
+      </tr>
+      <tr>
+        <td><strong>Pharming</strong></td>
+        <td>Malicious code installed on a user's machine or DNS server cache poisoning that <span class="highlight-term">redirects a legitimate URL to a bogus web server</span>.</td>
+        <td>DNSSEC, checking digital certificates (HTTPS/TLS padlock).</td>
+      </tr>
+    </table>
+
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 1: How a Firewall Protects Data</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc1')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> Explain how a network firewall protects confidential corporate data from unauthorised external access.</p>
+      <div class="kc-answer" id="kc1">
+        <strong>Answer & Explanation:</strong><br>
+        1. A firewall acts as a barrier between a trusted internal network and an untrusted external network.<br>
+        2. It <span class="ms-point">inspects incoming and outgoing network packets</span> (examines source IP, destination IP, and port numbers) [1].<br>
+        3. It matches packets against a pre-configured set of <span class="kw-green">security rules / access criteria</span> [1].<br>
+        4. It automatically <span class="kw-red">blocks and drops unauthorised or suspicious traffic</span>, preventing unauthorized network intrusion [1].
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3: VALIDATION VS VERIFICATION ==================== -->
+  <div class="card">
+    <h2>3. Data Integrity: Validation vs Verification</h2>
+
+    <div class="worked-example">
+      <div class="we-title">📐 Key Distinction: Validation vs Verification</div>
+      <ul>
+        <li><strong>Validation:</strong> An automated software check to confirm data is <span class="kw-blue">reasonable, sensible, and follows predefined rules</span> before processing. <em>(Note: Validation CANNOT verify whether the entered data is factually correct!)</em></li>
+        <li><strong>Verification:</strong> A process that checks whether data has been <span class="kw-green">accurately copied from the original source without errors</span> during entry or transmission.</li>
+      </ul>
+    </div>
+
+    <h3>A. Validation Methods (Input Controls)</h3>
+    <table class="review-table">
+      <tr>
+        <th>Validation Check</th>
+        <th>Description</th>
+        <th>Example Scenario</th>
+      </tr>
+      <tr>
+        <td><strong>Range Check</strong></td>
+        <td>Verifies data falls within an acceptable upper and lower numerical limit.</td>
+        <td>Month number between 1 and 12; student exam mark between 0 and 100.</td>
+      </tr>
+      <tr>
+        <td><strong>Length Check</strong></td>
+        <td>Ensures the input contains an exact or maximum/minimum number of characters.</td>
+        <td>Password must have at least 8 characters; phone number exactly 10 digits.</td>
+      </tr>
+      <tr>
+        <td><strong>Format / Picture Check</strong></td>
+        <td>Checks input matches a specific pattern of letters and digits.</td>
+        <td>UK Postal code (e.g. `LLNN NLL`); Date format (`DD/MM/YYYY`).</td>
+      </tr>
+      <tr>
+        <td><strong>Presence Check</strong></td>
+        <td>Ensures a mandatory field is not left blank.</td>
+        <td>Surname cannot be null during account registration.</td>
+      </tr>
+      <tr>
+        <td><strong>Check Digit</strong></td>
+        <td>A calculated mathematical digit appended to an identification code (e.g. ISBN, barcode) to detect transcription/transposition errors.</td>
+        <td>Modulo 11 check digit on 10-digit ISBN; Modulo 10 on EAN-13 barcodes.</td>
+      </tr>
+    </table>
+
+    <h3>B. Verification Methods (Transmission & Entry Controls)</h3>
+    <table class="review-table">
+      <tr>
+        <th>Verification Category</th>
+        <th>Method</th>
+        <th>How it Works</th>
+      </tr>
+      <tr>
+        <td rowspan="2"><strong>During Data Entry</strong></td>
+        <td><strong>Double Entry</strong></td>
+        <td>Data is entered independently twice (e.g. creating a new password). The computer compares both entries and rejects them if they do not match.</td>
+      </tr>
+      <tr>
+        <td><strong>Visual Check</strong></td>
+        <td>The user visually compares the entered text displayed on the screen against the original paper source document.</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><strong>During Data Transmission</strong></td>
+        <td><strong>Parity Check (Byte & Block)</strong></td>
+        <td>Appends a parity bit to each byte (Even or Odd parity). In a <strong>Parity Block check</strong>, bytes are arranged in a grid with row parity bits and a parity block byte at the bottom; this allows the exact bit position of a flipped bit error to be <span class="ms-point">both detected and automatically corrected</span>.</td>
+      </tr>
+      <tr>
+        <td><strong>Checksum</strong></td>
+        <td>The sender calculates a numerical hash sum from the data bytes and transmits it with the packet. The receiver re-calculates the sum; if the sums differ, data corruption has occurred and retransmission is requested.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== VOCABULARY GLOSSARY ==================== -->
+  <div class="card">
+    <h2>📚 Chapter 8 Vocabulary & Glossary</h2>
+    <table class="review-table">
+      <tr>
+        <th>Term</th>
+        <th>Official CAIE Definition</th>
+      </tr>
+      <tr>
+        <td><strong>Asymmetric Encryption</strong></td>
+        <td>A cryptographic method using mathematically linked key pairs: a Public key known to anyone to encrypt data, and a Private key kept confidential to decrypt data.</td>
+      </tr>
+      <tr>
+        <td><strong>Biometric Authentication</strong></td>
+        <td>An identity verification method based on unique physiological biological characteristics of an individual (e.g. fingerprint, facial recognition, iris pattern).</td>
+      </tr>
+      <tr>
+        <td><strong>Check Digit</strong></td>
+        <td>An additional digit appended to a numeric sequence calculated using a specific mathematical algorithm to verify data accuracy during entry.</td>
+      </tr>
+      <tr>
+        <td><strong>Parity Block</strong></td>
+        <td>A 2-dimensional parity checking technique that groups bytes into a grid, calculating parity for both rows and columns to identify and correct single-bit transmission errors.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

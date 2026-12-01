@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Structure Charts Master Guide & Interactive Visualizer</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV TABS */
+.nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; position: sticky; top: 10px; z-index: 100; background: var(--bg); padding: 6px 0; }
+.tab-btn { background: var(--card-bg); border: 1.5px solid var(--border); padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; color: var(--text-muted); font-size: 13.5px; }
+.tab-btn.active { background: var(--primary-light); color: white; border-color: var(--primary-light); box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+
+/* CONTENT SECTION */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* CALLOUTS */
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-trap { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-ms { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLES */
+.chart-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.chart-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.chart-table td { padding: 12px; border: 1px solid var(--border); vertical-align: middle; }
+.chart-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #38bdf8; font-family: "Courier New", monospace; font-size: 13.5px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.45; white-space: pre-wrap; }
+
+/* SVG DIAGRAM CONTAINER */
+.diagram-canvas { background: white; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 20px; margin: 16px 0; text-align: center; overflow-x: auto; }
+.diagram-caption { font-size: 13px; font-weight: 700; color: #475569; margin-top: 8px; text-align: center; }
+
+/* INTERACTIVE PRACTICE */
+.quiz-card { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 10px; padding: 20px; margin: 20px 0; }
+.btn { background: var(--primary-light); color: white; border: none; padding: 9px 20px; border-radius: 6px; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #1d4ed8; }
+.quiz-fb { margin-top: 12px; padding: 12px; border-radius: 6px; display: none; font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📊 Cambridge International AS Level Computer Science (9618)</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Structure Charts Master Guide & Interactive Visualizer (Paper 2)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🏛️ Section 15.02 & 15.03 Official Coursebook Alignment</span>
+      <span class="meta-tag">📐 Complete Visual Symbol Dictionary</span>
+      <span class="meta-tag">🔄 Two-Way Pseudocode Conversion Workshop</span>
+      <span class="meta-tag">🎯 High-Yield Cambridge Past Paper Exam Traps</span>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('fundamentals')">1. Core Fundamentals</button>
+    <button class="tab-btn" onclick="showTab('symbols')">2. Symbol Dictionary</button>
+    <button class="tab-btn" onclick="showTab('interactive')">3. Interactive Visual Diagrams</button>
+    <button class="tab-btn" onclick="showTab('conversion')">4. Conversion: Charts &harr; Pseudocode</button>
+    <button class="tab-btn" onclick="showTab('traps')">5. Examiner Traps & Case Studies</button>
+    <button class="tab-btn" onclick="showTab('practice')">6. Practice Drills & Quiz</button>
+  </div>
+
+  <!-- ==================== TAB 1: FUNDAMENTALS ==================== -->
+  <div id="tab-fundamentals" class="tab-content active">
+    <div class="card">
+      <h2>1. What is a Structure Chart?</h2>
+      <p>A <strong>Structure Chart</strong> is a top-down graphical modeling tool used in software engineering to visualize the <strong>modular architecture</strong> of a software solution. It illustrates how a large program is decomposed into smaller, self-contained subroutines (procedures and functions) and precisely depicts how <strong>data</strong> and <strong>control signals</strong> flow between them.</p>
+
+      <h3>Why Are Structure Charts Vitally Important in Cambridge Paper 2?</h3>
+      <div class="callout-ms">
+        📋 <strong>CAMBRIDGE MARK SCHEME BENEFIT POINTS:</strong><br>
+        1. <strong>Visual Hierarchy:</strong> Shows clear parent-child relationships and calling structures between modules [1].<br>
+        2. <strong>Interface Clarity:</strong> Explicitly identifies what parameters must be passed in and returned from each module [1].<br>
+        3. <strong>Parallel Team Development:</strong> Enables different software developers to work on separate modules concurrently without collision [1].<br>
+        4. <strong>Independent Testing:</strong> Each leaf module can be isolated, stub-tested, and debugged before system integration [1].
+      </div>
+
+      <h3>Flowchart vs Structure Chart (Frequent Cambridge Exam Question):</h3>
+      <table class="chart-table">
+        <tr>
+          <th>Feature</th>
+          <th>Flowchart (ISO 5807)</th>
+          <th>Structure Chart</th>
+        </tr>
+        <tr>
+          <td><strong>Primary Purpose</strong></td>
+          <td>Shows the <strong>step-by-step operational sequence and logic</strong> of an individual process or algorithm.</td>
+          <td>Shows the <strong>hierarchical organization and interface relationships</strong> between modules.</td>
+        </tr>
+        <tr>
+          <td><strong>Scope</strong></td>
+          <td>Detailed internal execution paths (statements, loops, conditions).</td>
+          <td>High-level architectural view (does not show internal line-by-line code statements).</td>
+        </tr>
+        <tr>
+          <td><strong>Data Representation</strong></td>
+          <td>Variables are assigned and modified in Process rectangles.</td>
+          <td>Data parameters and control flags flow along connecting lines between module boxes.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: SYMBOL DICTIONARY ==================== -->
+  <div id="tab-symbols" class="tab-content">
+    <div class="card">
+      <h2>2. Complete Cambridge 9618 Symbol Dictionary</h2>
+      <p>Cambridge examiners strictly enforce the following 5 graphic symbols on Paper 2 exams:</p>
+
+      <table class="chart-table">
+        <tr>
+          <th>Graphic Symbol</th>
+          <th>Name</th>
+          <th>Technical Meaning & Cambridge Definition</th>
+          <th>Exam Example</th>
+        </tr>
+        <tr>
+          <td style="text-align:center;">
+            <svg width="120" height="40">
+              <rect x="10" y="5" width="100" height="30" rx="3" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="60" y="24" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Module</text>
+            </svg>
+          </td>
+          <td><strong>Module Box</strong></td>
+          <td>Represents an independent subroutine (procedure, function, or main executive routine).</td>
+          <td><code>InputMaxNumbers</code>, <code>CalculateAverage</code></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">
+            <svg width="120" height="40">
+              <circle cx="20" cy="20" r="4" fill="none" stroke="#2563eb" stroke-width="2"/>
+              <line x1="24" y1="20" x2="95" y2="20" stroke="#2563eb" stroke-width="2"/>
+              <polygon points="95,16 103,20 95,24" fill="#2563eb"/>
+            </svg>
+          </td>
+          <td><strong>Data Parameter</strong></td>
+          <td>An arrow with an <strong>open circle (&cir;)</strong> at its tail. Represents raw variable data passed into or returned out of a module.</td>
+          <td><code>Score</code>, <code>Total</code>, <code>Radius</code></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">
+            <svg width="120" height="40">
+              <circle cx="20" cy="20" r="4.5" fill="#dc2626" stroke="#dc2626"/>
+              <line x1="25" y1="20" x2="95" y2="20" stroke="#dc2626" stroke-width="2"/>
+              <polygon points="95,16 103,20 95,24" fill="#dc2626"/>
+            </svg>
+          </td>
+          <td><strong>Control Flag</strong></td>
+          <td>An arrow with a <strong>solid/filled circle (&bull;)</strong> at its tail. Represents a Boolean or status signal that directs execution flow or decision making.</td>
+          <td><code>Valid</code>, <code>Found</code>, <code>IsGameOver</code>, <code>EOF</code></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">
+            <svg width="120" height="50">
+              <rect x="20" y="5" width="80" height="25" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+              <polygon points="60,30 68,38 60,46 52,38" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+            </svg>
+          </td>
+          <td><strong>Selection (Decision)</strong></td>
+          <td>A <strong>diamond shape</strong> placed at the lower border of a calling module box. Indicates conditional invocation of subordinate modules (e.g. either Module A OR Module B is called depending on condition).</td>
+          <td>Decision to call <code>DisplayWin</code> or <code>DisplayLoss</code></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">
+            <svg width="120" height="50">
+              <line x1="60" y1="0" x2="60" y2="50" stroke="#475569" stroke-width="2"/>
+              <path d="M 45,35 A 18,18 0 1,1 75,35" fill="none" stroke="#059669" stroke-width="2.5"/>
+              <polygon points="73,38 80,33 77,27" fill="#059669"/>
+            </svg>
+          </td>
+          <td><strong>Iteration (Repetition)</strong></td>
+          <td>A <strong>curved semi-circular arrow</strong> looping around connections to subordinate modules. Indicates that the child module(s) are called repeatedly in a loop.</td>
+          <td>Repeatedly calling <code>InputGuess</code> until secret number matched</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: INTERACTIVE DIAGRAMS ==================== -->
+  <div id="tab-interactive" class="tab-content">
+    <div class="card">
+      <h2>3. Authentic Cambridge Structure Chart Models</h2>
+      <p>Below are clean, full-vector diagrams representing the classic scenarios from Cambridge Past Papers and the Coursebook:</p>
+
+      <h3>Diagram A: Number-Guessing Game with Single Guess (Selection Diamond)</h3>
+      <div class="diagram-canvas">
+        <svg width="680" height="220" viewBox="0 0 680 220">
+          <!-- Main Module -->
+          <rect x="250" y="15" width="180" height="40" rx="4" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/>
+          <text x="340" y="40" fill="white" font-weight="bold" font-size="14" text-anchor="middle">GuessGame</text>
+
+          <!-- Selection Diamond -->
+          <polygon points="340,55 350,65 340,75 330,65" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+
+          <!-- Connecting Lines -->
+          <line x1="120" y1="140" x2="340" y2="55" stroke="#334155" stroke-width="2"/>
+          <line x1="340" y1="75" x2="340" y2="140" stroke="#334155" stroke-width="2"/>
+          <line x1="560" y1="140" x2="340" y2="75" stroke="#334155" stroke-width="2"/>
+
+          <!-- Child Module 1 -->
+          <rect x="30" y="140" width="180" height="45" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="120" y="167" fill="#1e3a8a" font-weight="bold" font-size="13" text-anchor="middle">InputUserGuess</text>
+
+          <!-- Child Module 2 -->
+          <rect x="250" y="140" width="180" height="45" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="340" y="167" fill="#065f46" font-weight="bold" font-size="13" text-anchor="middle">OutputSuccessMessage</text>
+
+          <!-- Child Module 3 -->
+          <rect x="470" y="140" width="180" height="45" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="560" y="167" fill="#991b1b" font-weight="bold" font-size="13" text-anchor="middle">OutputTryAgainMessage</text>
+
+          <!-- Data Parameter: Guess (Upward open circle) -->
+          <circle cx="190" cy="85" r="4" fill="none" stroke="#2563eb" stroke-width="2"/>
+          <line x1="192" y1="83" x2="225" y2="60" stroke="#2563eb" stroke-width="2"/>
+          <polygon points="220,58 230,56 226,65" fill="#2563eb"/>
+          <text x="220" y="96" fill="#1d4ed8" font-size="11" font-weight="bold">UserGuess</text>
+        </svg>
+        <div class="diagram-caption">Figure 1: GuessGame calls InputUserGuess (returns UserGuess), then branches conditionally to either Success or TryAgain module via Selection Diamond.</div>
+      </div>
+
+      <h3>Diagram B: Structure Chart with Repetition & Control Flag (Connect 4 / Login System)</h3>
+      <div class="diagram-canvas">
+        <svg width="720" height="230" viewBox="0 0 720 230">
+          <!-- Main Module -->
+          <rect x="270" y="15" width="180" height="40" rx="4" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/>
+          <text x="360" y="40" fill="white" font-weight="bold" font-size="14" text-anchor="middle">LoginController</text>
+
+          <!-- Iteration Arc -->
+          <path d="M 330,85 A 32,32 0 1,1 390,85" fill="none" stroke="#059669" stroke-width="3"/>
+          <polygon points="386,88 396,82 392,75" fill="#059669"/>
+          <text x="435" y="88" fill="#047857" font-size="11" font-weight="bold">Attempts &le; 3</text>
+
+          <!-- Connecting Lines -->
+          <line x1="130" y1="150" x2="360" y2="55" stroke="#334155" stroke-width="2"/>
+          <line x1="360" y1="55" x2="360" y2="150" stroke="#334155" stroke-width="2"/>
+          <line x1="590" y1="150" x2="360" y2="55" stroke="#334155" stroke-width="2"/>
+
+          <!-- Modules -->
+          <rect x="40" y="150" width="180" height="45" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="130" y="177" fill="#1e3a8a" font-weight="bold" font-size="13" text-anchor="middle">ReadCredentials</text>
+
+          <rect x="270" y="150" width="180" height="45" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="360" y="177" fill="#1e3a8a" font-weight="bold" font-size="13" text-anchor="middle">VerifyPassword</text>
+
+          <rect x="500" y="150" width="180" height="45" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="590" y="177" fill="#065f46" font-weight="bold" font-size="13" text-anchor="middle">GrantAccess</text>
+
+          <!-- Data Parameter: Downward UserID & Pass -->
+          <circle cx="280" cy="90" r="4" fill="none" stroke="#2563eb" stroke-width="2"/>
+          <line x1="284" y1="92" x2="310" y2="115" stroke="#2563eb" stroke-width="2"/>
+          <polygon points="305,116 315,119 312,110" fill="#2563eb"/>
+          <text x="250" y="125" fill="#1d4ed8" font-size="11" font-weight="bold">UserID, Pass</text>
+
+          <!-- Control Flag: Upward Solid Circle for ValidLogin -->
+          <circle cx="410" cy="118" r="4.5" fill="#dc2626" stroke="#dc2626"/>
+          <line x1="408" y1="114" x2="385" y2="88" stroke="#dc2626" stroke-width="2"/>
+          <polygon points="383,94 380,84 390,88" fill="#dc2626"/>
+          <text x="415" y="105" fill="#b91c1c" font-size="11" font-weight="bold">Valid (FLAG &bull;)</text>
+        </svg>
+        <div class="diagram-caption">Figure 2: Structure chart showing Iteration loop, downward Data Parameter (&cir;), and upward Control Flag (&bull;).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: CONVERSION WORKSHOP ==================== -->
+  <div id="tab-conversion" class="tab-content">
+    <div class="card">
+      <h2>4. Two-Way Conversion: Structure Charts &harr; Pseudocode</h2>
+      <p>In Paper 2, Cambridge tests candidates on converting seamlessly between a Structure Chart and Cambridge Pseudocode:</p>
+
+      <h3>Rules for Deriving Pseudocode from a Structure Chart:</h3>
+      <ol style="margin-left: 24px; line-height: 1.8;">
+        <li><strong>Main Module:</strong> Represented by <code>MODULE &lt;Name&gt; ... ENDMODULE</code>.</li>
+        <li><strong>Calling Subroutines:</strong> Each subordinate box is invoked with a <code>CALL SubroutineName(Parameters)</code> statement.</li>
+        <li><strong>Selection Diamond:</strong> Translates directly into an <code>IF ... THEN ... ELSE ... ENDIF</code> block.</li>
+        <li><strong>Iteration Arc:</strong> Translates into a <code>WHILE ... DO</code> or <code>REPEAT ... UNTIL</code> loop.</li>
+        <li><strong>Parameter Passing:</strong>
+          <ul>
+            <li>Arrow entering module from parent &rarr; <em>Input parameter</em>.</li>
+            <li>Arrow returning to parent &rarr; <em>Output parameter (or Function return)</em>.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>Worked Conversion Example (Figure 1: GuessGame):</h3>
+      <div class="code-box">// 1. Main Executive Module
+MODULE GuessGame
+    DECLARE UserGuess : INTEGER
+    DECLARE SecretNum : INTEGER
+    SecretNum &larr; 42
+    
+    // Call InputUserGuess (Data parameter returned)
+    CALL InputUserGuess(UserGuess)
+    
+    // Selection Diamond translated into IF-THEN-ELSE
+    IF UserGuess = SecretNum THEN
+        CALL OutputSuccessMessage()
+    ELSE
+        CALL OutputTryAgainMessage()
+    ENDIF
+ENDMODULE
+
+// 2. Subordinate Procedure with Pass-By-Reference Data Parameter
+PROCEDURE InputUserGuess(BYREF Guess : INTEGER)
+    OUTPUT "Please enter your guess: "
+    INPUT Guess
+ENDPROCEDURE
+
+PROCEDURE OutputSuccessMessage()
+    OUTPUT "Congratulations! You guessed correctly!"
+ENDPROCEDURE
+
+PROCEDURE OutputTryAgainMessage()
+    OUTPUT "Incorrect guess. Better luck next time!"
+ENDPROCEDURE</div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 5: EXAMINER TRAPS ==================== -->
+  <div id="tab-traps" class="tab-content">
+    <div class="card">
+      <h2>5. Examiner Secrets & Common Marking Traps</h2>
+
+      <div class="callout-trap">
+        ⚠️ <strong>TRAP 1: Confusing Open Circles with Solid Circles</strong><br>
+        • <strong>Open Circle (&cir;&rarr;):</strong> DATA PARAMETER ONLY. Carries numbers, text, dates (e.g. <code>TotalScore</code>, <code>CandidateName</code>).<br>
+        • <strong>Solid Circle (&bull;&rarr;):</strong> CONTROL FLAG ONLY. Carries a Boolean status signal used to make decisions in the caller (e.g. <code>Found</code>, <code>ErrorFlag</code>, <code>ValidPassword</code>).<br>
+        <em>Examiner Penalty: Drawing an open circle for a Boolean flag costs 1 Mark immediately!</em>
+      </div>
+
+      <div class="callout-trap">
+        ⚠️ <strong>TRAP 2: Diamond Placement</strong><br>
+        The selection diamond must be drawn at the <strong>lower edge of the calling (parent) module</strong>, NEVER at the top of the subordinate modules.
+      </div>
+
+      <div class="callout-trap">
+        ⚠️ <strong>TRAP 3: Forgetting Arrow Direction</strong><br>
+        • Arrow pointing <strong>downward</strong> means data is passed into the subroutine (input).<br>
+        • Arrow pointing <strong>upward</strong> means data is returned from the subroutine back to the caller (output).
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 6: PRACTICE DRILLS ==================== -->
+  <div id="tab-practice" class="tab-content">
+    <div class="card">
+      <h2>6. Interactive Structure Chart Knowledge Drills</h2>
+
+      <div class="quiz-card">
+        <h3>Drill 1: Symbol & Purpose Check</h3>
+        <p>A module <code>CheckEligibility</code> receives a candidate's age and returns a Boolean result <code>IsEligible</code> to the parent module.</p>
+        <p><strong>Question:</strong> How should the parameter <code>IsEligible</code> be drawn on the structure chart?</p>
+        <button class="btn" onclick="toggleAns('ans-d1')">Show Cambridge Answer</button>
+        <div id="ans-d1" class="quiz-fb" style="background:#ecfdf5; border-left:4px solid #059669;">
+          <strong>Mark Scheme Answer:</strong><br>
+          An arrow pointing <strong>upwards</strong> towards the parent module with a <strong>solid/filled circle (&bull;)</strong> at its tail, because <code>IsEligible</code> is a Boolean control flag [2 Marks].
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <h3>Drill 2: Selection vs Iteration Identification</h3>
+        <p>A structure chart contains two child modules connected to a parent module. What visual symbol indicates that:</p>
+        <p>(a) Only one of the two child modules will be executed depending on an outcome? <br>
+           (b) A child module will be executed 100 times in a loop?</p>
+        <button class="btn" onclick="toggleAns('ans-d2')">Show Cambridge Answer</button>
+        <div id="ans-d2" class="quiz-fb" style="background:#ecfdf5; border-left:4px solid #059669;">
+          <strong>Mark Scheme Answer:</strong><br>
+          (a) A <strong>Diamond shape</strong> at the base of the parent module [1 Mark].<br>
+          (b) A <strong>Curved semi-circular loop arrow</strong> around the connection line [1 Mark].
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

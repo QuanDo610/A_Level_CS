@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Pseudocode & Flowchart Master Guide</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --code-bg: #0f172a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); padding: 20px 16px; line-height: 1.6; }
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e1b4b 50%, #0f172a 100%);
+  color: white;
+  padding: 34px 28px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+h1 { font-size: 28px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5px; }
+.header-sub { font-size: 16px; font-weight: 500; color: #93c5fd; margin-bottom: 14px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 20px; backdrop-filter: blur(4px); font-weight: 600; }
+
+/* STICKY QUICK NAVIGATION BAR */
+.nav-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid #cbd5e1;
+  padding: 10px 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+.nav-label { font-weight: 800; font-size: 12.5px; color: var(--primary); text-transform: uppercase; margin-right: 4px; }
+.nav-link {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  border: 1px solid #e2e8f0;
+}
+.nav-link:hover { background: var(--primary-light); color: white; border-color: var(--primary-light); transform: translateY(-1px); }
+
+/* MAIN CARD */
+.section-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 28px;
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+.section-num {
+  background: var(--primary-light);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+.section-title { font-size: 22px; color: var(--primary); font-weight: 800; }
+
+/* 3-COLUMN TRIPLE LEARNING GRID: FLOWCHART | PSEUDOCODE | PYTHON */
+.triple-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr 1fr;
+  gap: 16px;
+  margin: 18px 0;
+  align-items: stretch;
+}
+@media (max-width: 1024px) {
+  .triple-grid { grid-template-columns: 1fr; }
+}
+
+/* FLOWCHART CONTAINER */
+.fc-card {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+}
+.fc-badge {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  align-self: flex-start;
+}
+
+/* CODE PANELS */
+.code-panel {
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 16px;
+  font-family: "Fira Code", "Courier New", monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  border: 1px solid #334155;
+}
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #334155;
+}
+.header-pseudo { color: #38bdf8; }
+.header-python { color: #4ade80; }
+
+.code-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  flex-grow: 1;
+}
+
+/* SYNTAX HIGHLIGHTING COLORS */
+.kw { color: #38bdf8; font-weight: 700; }         /* Keywords (DECLARE, IF, FOR, PROCEDURE) */
+.typ { color: #c084fc; font-weight: 600; }        /* Types (INTEGER, STRING, REAL) */
+.str { color: #fde047; }                           /* Strings ("Hello") */
+.num { color: #fb923c; font-weight: 600; }        /* Numbers (42, 3.14) */
+.com { color: #64748b; font-style: italic; }       /* Comments (//, #) */
+.op { color: #f43f5e; font-weight: 700; }         /* Arrow <-, =, +, - */
+.fn { color: #34d399; font-weight: 600; }         /* Functions (LENGTH, MID) */
+
+/* TABLES */
+.styled-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+.styled-table th { background: #1e293b; color: white; padding: 12px 14px; text-align: left; border: 1px solid #334155; }
+.styled-table td { padding: 12px 14px; border: 1px solid var(--border); vertical-align: middle; }
+.styled-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CALLOUT BOXES */
+.callout-trap {
+  background: #fef2f2;
+  border-left: 5px solid var(--accent-red);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.callout-trap-title { color: #991b1b; font-weight: 800; font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+
+.callout-rule {
+  background: #fffbeb;
+  border-left: 5px solid var(--accent-amber);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.callout-rule-title { color: #92400e; font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+
+.callout-tip {
+  background: #ecfdf5;
+  border-left: 5px solid var(--accent-green);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.callout-tip-title { color: #065f46; font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+
+/* INTERACTIVE PRACTICE BOX */
+.practice-box {
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 24px 0;
+}
+.practice-title { font-weight: 800; color: #1e40af; font-size: 16px; margin-bottom: 6px; }
+.practice-task { font-size: 14px; color: #1e293b; margin-bottom: 12px; }
+textarea.practice-editor {
+  width: 100%;
+  min-height: 110px;
+  background: #0f172a;
+  color: #38bdf8;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #60a5fa;
+  font-family: "Fira Code", monospace;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre;
+  resize: vertical;
+}
+textarea.practice-editor:focus { outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.3); }
+.btn-check {
+  background: var(--primary-light);
+  color: white;
+  border: none;
+  padding: 9px 22px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.2s;
+}
+.btn-check:hover { background: #1d4ed8; }
+.practice-feedback {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ==================== MAIN HEADER ==================== -->
+  <header>
+    <h1>📘 Cambridge AS Level Computer Science (9618)</h1>
+    <div class="header-sub">Master Pseudocode Syntax & Flowchart Visual Companion (Paper 2)</div>
+    <div class="header-meta">
+      <span class="meta-tag">📜 Continuous 1-Page Master Guide</span>
+      <span class="meta-tag">🎨 Visual ISO Flowcharts Side-by-Side</span>
+      <span class="meta-tag">🐍 Triple View: Flowchart &bull; Pseudocode &bull; Python</span>
+      <span class="meta-tag">⚠️ High-Yield Cambridge Exam Barem</span>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY NAV BAR ==================== -->
+  <div class="nav-bar">
+    <span class="nav-label">Jump to:</span>
+    <a href="#sec-vars" class="nav-link">1. Variables & Types</a>
+    <a href="#sec-assign" class="nav-link">2. Assignment &larr;</a>
+    <a href="#sec-selection" class="nav-link">3. Selection (IF / CASE)</a>
+    <a href="#sec-loops" class="nav-link">4. The 3 Loops</a>
+    <a href="#sec-modules" class="nav-link">5. Procedures & Functions</a>
+    <a href="#sec-params" class="nav-link">6. BYVAL vs BYREF</a>
+    <a href="#sec-arrays" class="nav-link">7. 1D/2D Arrays & Records</a>
+    <a href="#sec-files" class="nav-link">8. Text Files</a>
+    <a href="#sec-strings" class="nav-link">9. String Functions</a>
+    <a href="#sec-operators" class="nav-link">10. DIV & MOD</a>
+    <a href="#sec-drills" class="nav-link">🧪 Interactive Drills</a>
+  </div>
+
+  <!-- ==================== SECTION 1: VARIABLES & TYPES ==================== -->
+  <div class="section-card" id="sec-vars">
+    <div class="section-header">
+      <span class="section-num">Part 1</span>
+      <h2 class="section-title">Variable Declarations & Standard Data Types</h2>
+    </div>
+
+    <p>In Cambridge 9618 pseudocode, variables <strong>must be explicitly declared</strong> before use using the <code>DECLARE</code> keyword. Identifiers should be meaningful CamelCase names.</p>
+
+    <table class="styled-table">
+      <tr>
+        <th style="width: 15%;">Data Type</th>
+        <th style="width: 35%;">Cambridge Definition & Permitted Values</th>
+        <th style="width: 30%;">Official Pseudocode Declaration</th>
+        <th style="width: 20%;">Python Equivalent</th>
+      </tr>
+      <tr>
+        <td><strong>INTEGER</strong></td>
+        <td>Whole numbers without fractional parts (positive, zero, or negative).</td>
+        <td><code><span class="kw">DECLARE</span> Count : <span class="typ">INTEGER</span></code></td>
+        <td><code>count = 0  # int</code></td>
+      </tr>
+      <tr>
+        <td><strong>REAL</strong></td>
+        <td>Numbers with fractional or decimal components.</td>
+        <td><code><span class="kw">DECLARE</span> Average : <span class="typ">REAL</span></code></td>
+        <td><code>average = 0.0  # float</code></td>
+      </tr>
+      <tr>
+        <td><strong>CHAR</strong></td>
+        <td>A single alphanumeric character enclosed in single quotes.</td>
+        <td><code><span class="kw">DECLARE</span> Grade : <span class="typ">CHAR</span></code></td>
+        <td><code>grade = 'A'</code></td>
+      </tr>
+      <tr>
+        <td><strong>STRING</strong></td>
+        <td>A sequence of zero or more characters in double quotes.</td>
+        <td><code><span class="kw">DECLARE</span> StudentName : <span class="typ">STRING</span></code></td>
+        <td><code>student_name = "Thanh"</code></td>
+      </tr>
+      <tr>
+        <td><strong>BOOLEAN</strong></td>
+        <td>Logical values: <code>TRUE</code> or <code>FALSE</code>.</td>
+        <td><code><span class="kw">DECLARE</span> IsFound : <span class="typ">BOOLEAN</span></code></td>
+        <td><code>is_found = False</code></td>
+      </tr>
+      <tr>
+        <td><strong>DATE</strong></td>
+        <td>Calendar date in format <code>DD/MM/YYYY</code>.</td>
+        <td><code><span class="kw">DECLARE</span> ExamDate : <span class="typ">DATE</span></code></td>
+        <td><code>import datetime</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 2: ASSIGNMENT OPERATOR ==================== -->
+  <div class="section-card" id="sec-assign">
+    <div class="section-header">
+      <span class="section-num">Part 2</span>
+      <h2 class="section-title">The Assignment Operator (&larr;) vs Comparison (=)</h2>
+    </div>
+
+    <div class="callout-trap">
+      <div class="callout-trap-title">⚠️ RED ALERT: NUMBER 1 CAUSE OF LOST MARKS IN PAPER 2</div>
+      In Cambridge 9618 Pseudocode:
+      <ul style="margin-left: 20px; margin-top: 6px;">
+        <li><strong><code>&larr;</code> (Assignment Arrow):</strong> Used exclusively to store a value into a variable (e.g. <code>Total &larr; 0</code>).</li>
+        <li><strong><code>=</code> (Equal Sign):</strong> Used exclusively as a comparison operator to test for equality (e.g. <code>IF Score = 100 THEN</code>).</li>
+      </ul>
+      <em>Writing <code>Total = 0</code> on an exam Paper 2 is an automatic syntax penalty!</em>
+    </div>
+
+    <div class="triple-grid">
+      <!-- Flowchart -->
+      <div class="fc-card">
+        <div class="fc-badge">ISO Flowchart: Process</div>
+        <svg width="220" height="150" viewBox="0 0 220 150">
+          <rect x="25" y="15" width="170" height="42" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="110" y="41" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Score &larr; 95</text>
+          
+          <line x1="110" y1="57" x2="110" y2="85" stroke="#475569" stroke-width="2"/>
+          <polygon points="106,85 110,95 114,85" fill="#475569"/>
+
+          <rect x="25" y="95" width="170" height="42" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="110" y="121" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Total &larr; Total + Score</text>
+        </svg>
+      </div>
+
+      <!-- Pseudocode -->
+      <div class="code-panel">
+        <div class="panel-header header-pseudo">Cambridge 9618 Pseudocode</div>
+        <div class="code-content"><span class="com">// Variable Declaration & Assignment</span>
+<span class="kw">DECLARE</span> Score : <span class="typ">INTEGER</span>
+<span class="kw">DECLARE</span> Total : <span class="typ">INTEGER</span>
+
+Score <span class="op">&larr;</span> <span class="num">95</span>
+Total <span class="op">&larr;</span> Total <span class="op">+</span> Score
+
+<span class="com">// Constants use CONSTANT keyword</span>
+<span class="kw">CONSTANT</span> MaxScore <span class="op">=</span> <span class="num">100</span>
+<span class="kw">CONSTANT</span> School <span class="op">=</span> <span class="str">"Cambridge AS"</span></div>
+      </div>
+
+      <!-- Python -->
+      <div class="code-panel">
+        <div class="panel-header header-python">Python 3 Equivalent</div>
+        <div class="code-content"><span class="com"># Python uses '=' for assignment</span>
+score = 95
+total = total + score
+
+<span class="com"># Python constants by uppercase convention</span>
+MAX_SCORE = 100
+SCHOOL = "Cambridge AS"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3: SELECTION ==================== -->
+  <div class="section-card" id="sec-selection">
+    <div class="section-header">
+      <span class="section-num">Part 3</span>
+      <h2 class="section-title">Selection: IF - THEN - ELSE and CASE OF</h2>
+    </div>
+
+    <h3>A. IF - THEN - ELSE Structure</h3>
+    <div class="triple-grid">
+      <!-- Flowchart -->
+      <div class="fc-card">
+        <div class="fc-badge">Decision Flowchart</div>
+        <svg width="250" height="200" viewBox="0 0 250 200">
+          <!-- Diamond -->
+          <polygon points="125,20 185,55 125,90 65,55" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="125" y="58" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">Score &ge; 50?</text>
+
+          <!-- True Branch (Right) -->
+          <line x1="185" y1="55" x2="215" y2="55" stroke="#059669" stroke-width="2"/>
+          <line x1="215" y1="55" x2="215" y2="105" stroke="#059669" stroke-width="2"/>
+          <polygon points="211,105 215,115 219,105" fill="#059669"/>
+          <text x="195" y="48" font-size="11" font-weight="bold" fill="#059669">TRUE</text>
+
+          <rect x="165" y="115" width="80" height="35" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="205" y="136" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">"Pass"</text>
+
+          <!-- False Branch (Left) -->
+          <line x1="65" y1="55" x2="35" y2="55" stroke="#dc2626" stroke-width="2"/>
+          <line x1="35" y1="55" x2="35" y2="105" stroke="#dc2626" stroke-width="2"/>
+          <polygon points="31,105 35,115 39,105" fill="#dc2626"/>
+          <text x="42" y="48" font-size="11" font-weight="bold" fill="#dc2626">FALSE</text>
+
+          <rect x="5" y="115" width="70" height="35" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="40" y="136" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle">"Fail"</text>
+
+          <!-- Merge -->
+          <line x1="205" y1="150" x2="205" y2="180" stroke="#64748b" stroke-width="2"/>
+          <line x1="40" y1="150" x2="40" y2="180" stroke="#64748b" stroke-width="2"/>
+          <line x1="40" y1="180" x2="205" y2="180" stroke="#64748b" stroke-width="2"/>
+          <line x1="125" y1="180" x2="125" y2="198" stroke="#64748b" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- Pseudocode -->
+      <div class="code-panel">
+        <div class="panel-header header-pseudo">Cambridge 9618 Pseudocode</div>
+        <div class="code-content"><span class="kw">IF</span> Score <span class="op">&gt;=</span> <span class="num">50</span> <span class="kw">THEN</span>
+    <span class="kw">OUTPUT</span> <span class="str">"Pass"</span>
+<span class="kw">ELSE</span>
+    <span class="kw">OUTPUT</span> <span class="str">"Fail"</span>
+<span class="kw">ENDIF</span>
+
+<span class="com">// Nested IF example</span>
+<span class="kw">IF</span> Score <span class="op">&gt;=</span> <span class="num">80</span> <span class="kw">THEN</span>
+    <span class="kw">OUTPUT</span> <span class="str">"Grade A"</span>
+<span class="kw">ELSE</span>
+    <span class="kw">IF</span> Score <span class="op">&gt;=</span> <span class="num">50</span> <span class="kw">THEN</span>
+        <span class="kw">OUTPUT</span> <span class="str">"Grade C"</span>
+    <span class="kw">ELSE</span>
+        <span class="kw">OUTPUT</span> <span class="str">"Ungraded"</span>
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDIF</span></div>
+      </div>
+
+      <!-- Python -->
+      <div class="code-panel">
+        <div class="panel-header header-python">Python 3 Equivalent</div>
+        <div class="code-content">if score >= 50:
+    print("Pass")
+else:
+    print("Fail")
+
+<span class="com"># elif syntax in Python</span>
+if score >= 80:
+    print("Grade A")
+elif score >= 50:
+    print("Grade C")
+else:
+    print("Ungraded")</div>
+      </div>
+    </div>
+
+    <h3>B. CASE OF (Multi-way Selection)</h3>
+    <div class="triple-grid">
+      <div class="fc-card">
+        <div class="fc-badge">Multiple Branches</div>
+        <svg width="240" height="150" viewBox="0 0 240 150">
+          <polygon points="120,10 170,40 120,70 70,40" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="120" y="44" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">Choice?</text>
+          
+          <line x1="70" y1="40" x2="30" y2="85" stroke="#3b82f6" stroke-width="2"/>
+          <line x1="120" y1="70" x2="120" y2="85" stroke="#3b82f6" stroke-width="2"/>
+          <line x1="170" y1="40" x2="210" y2="85" stroke="#3b82f6" stroke-width="2"/>
+
+          <rect x="5" y="85" width="50" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="30" y="104" font-size="10" font-weight="bold" text-anchor="middle">Opt 1</text>
+
+          <rect x="95" y="85" width="50" height="30" rx="3" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="120" y="104" font-size="10" font-weight="bold" text-anchor="middle">Opt 2</text>
+
+          <rect x="185" y="85" width="50" height="30" rx="3" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="210" y="104" font-size="10" font-weight="bold" text-anchor="middle">Other</text>
+        </svg>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-pseudo">Cambridge 9618 Pseudocode</div>
+        <div class="code-content"><span class="kw">CASE OF</span> Grade
+    <span class="str">'A'</span> : <span class="kw">OUTPUT</span> <span class="str">"Distinction"</span>
+    <span class="str">'B'</span> : <span class="kw">OUTPUT</span> <span class="str">"Merit"</span>
+    <span class="str">'C'</span> : <span class="kw">OUTPUT</span> <span class="str">"Credit"</span>
+    <span class="kw">OTHERWISE</span> : <span class="kw">OUTPUT</span> <span class="str">"Retake required"</span>
+<span class="kw">ENDCASE</span></div>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-python">Python 3 (match - case)</div>
+        <div class="code-content">match grade:
+    case 'A':
+        print("Distinction")
+    case 'B':
+        print("Merit")
+    case 'C':
+        print("Credit")
+    case _:
+        print("Retake required")</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 4: THE 3 LOOPS ==================== -->
+  <div class="section-card" id="sec-loops">
+    <div class="section-header">
+      <span class="section-num">Part 4</span>
+      <h2 class="section-title">The 3 Iteration Loops (FOR, WHILE, REPEAT)</h2>
+    </div>
+
+    <!-- LOOP 1: FOR -->
+    <h3>1. Count-Controlled Loop (FOR ... TO ... NEXT)</h3>
+    <p>Used when the number of iterations is known in advance.</p>
+    <div class="triple-grid">
+      <div class="fc-card">
+        <div class="fc-badge">Count-Controlled Loop</div>
+        <svg width="220" height="170" viewBox="0 0 220 170">
+          <rect x="40" y="10" width="140" height="30" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="110" y="29" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">i &larr; 1 TO 5</text>
+
+          <line x1="110" y1="40" x2="110" y2="60" stroke="#475569" stroke-width="2"/>
+          <polygon points="106,60 110,70 114,60" fill="#475569"/>
+
+          <rect x="30" y="70" width="160" height="35" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+          <text x="110" y="92" font-size="11" font-weight="bold" fill="#15803d" text-anchor="middle">OUTPUT i * 10</text>
+
+          <path d="M 190,88 C 215,88 215,25 180,25" fill="none" stroke="#2563eb" stroke-width="2"/>
+          <polygon points="182,21 172,25 182,29" fill="#2563eb"/>
+          <text x="210" y="60" font-size="10" font-weight="bold" fill="#2563eb">NEXT i</text>
+
+          <line x1="110" y1="105" x2="110" y2="140" stroke="#475569" stroke-width="2"/>
+          <polygon points="106,140 110,150 114,140" fill="#475569"/>
+          <text x="135" y="130" font-size="10" font-weight="bold" fill="#64748b">Exit</text>
+        </svg>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-pseudo">Cambridge 9618 Pseudocode</div>
+        <div class="code-content"><span class="kw">DECLARE</span> i : <span class="typ">INTEGER</span>
+
+<span class="kw">FOR</span> i <span class="op">&larr;</span> <span class="num">1</span> <span class="kw">TO</span> <span class="num">5</span>
+    <span class="kw">OUTPUT</span> i <span class="op">*</span> <span class="num">10</span>
+<span class="kw">NEXT</span> i
+
+<span class="com">// Stepping downwards</span>
+<span class="kw">FOR</span> i <span class="op">&larr;</span> <span class="num">10</span> <span class="kw">TO</span> <span class="num">1</span> <span class="kw">STEP</span> <span class="num">-1</span>
+    <span class="kw">OUTPUT</span> i
+<span class="kw">NEXT</span> i</div>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-python">Python 3 Equivalent</div>
+        <div class="code-content"><span class="com"># 1 to 5 inclusive</span>
+for i in range(1, 6):
+    print(i * 10)
+
+<span class="com"># Countdown</span>
+for i in range(10, 0, -1):
+    print(i)</div>
+      </div>
+    </div>
+
+    <!-- LOOP 2: WHILE -->
+    <h3>2. Pre-Condition Loop (WHILE ... DO ... ENDWHILE)</h3>
+    <p>Condition is evaluated <strong>before</strong> the loop body executes. May execute <strong>0 times</strong> if condition is initially FALSE.</p>
+    <div class="triple-grid">
+      <div class="fc-card">
+        <div class="fc-badge">Pre-Condition (Top Check)</div>
+        <svg width="230" height="180" viewBox="0 0 230 180">
+          <polygon points="115,15 175,45 115,75 55,45" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="115" y="48" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">Count &gt; 0?</text>
+
+          <!-- True -> Execute -->
+          <line x1="115" y1="75" x2="115" y2="105" stroke="#059669" stroke-width="2"/>
+          <polygon points="111,105 115,115 119,105" fill="#059669"/>
+          <text x="125" y="95" font-size="10" font-weight="bold" fill="#059669">TRUE</text>
+
+          <rect x="35" y="115" width="160" height="35" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+          <text x="115" y="137" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Count &larr; Count - 1</text>
+
+          <!-- Loop back -->
+          <path d="M 35,132 C 10,132 10,45 50,45" fill="none" stroke="#059669" stroke-width="2"/>
+          <polygon points="45,41 55,45 45,49" fill="#059669"/>
+
+          <!-- False -> Exit -->
+          <line x1="175" y1="45" x2="215" y2="45" stroke="#dc2626" stroke-width="2"/>
+          <line x1="215" y1="45" x2="215" y2="160" stroke="#dc2626" stroke-width="2"/>
+          <text x="180" y="38" font-size="10" font-weight="bold" fill="#dc2626">FALSE</text>
+        </svg>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-pseudo">Cambridge 9618 Pseudocode</div>
+        <div class="code-content"><span class="kw">DECLARE</span> Count : <span class="typ">INTEGER</span>
+Count <span class="op">&larr;</span> <span class="num">5</span>
+
+<span class="kw">WHILE</span> Count <span class="op">&gt;</span> <span class="num">0</span> <span class="kw">DO</span>
+    <span class="kw">OUTPUT</span> Count
+    Count <span class="op">&larr;</span> Count <span class="op">-</span> <span class="num">1</span>
+<span class="kw">ENDWHILE</span></div>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-python">Python 3 Equivalent</div>
+        <div class="code-content">count = 5
+
+while count > 0:
+    print(count)
+    count -= 1</div>
+      </div>
+    </div>
+
+    <!-- LOOP 3: REPEAT UNTIL -->
+    <h3>3. Post-Condition Loop (REPEAT ... UNTIL)</h3>
+    <p>Condition evaluated <strong>after</strong> loop body. Always executes <strong>at least once</strong>.</p>
+    <div class="callout-trap">
+      <div class="callout-trap-title">⚠️ ULTRA CRITICAL CAMBRIDGE TRAP: TERMINATION LOGIC</div>
+      • <code>WHILE &lt;Condition&gt; DO</code> continues running while condition is <strong>TRUE</strong> and stops on <strong>FALSE</strong>.<br>
+      • <code>REPEAT ... UNTIL &lt;Condition&gt;</code> continues running while condition is <strong>FALSE</strong> and stops when condition becomes <strong>TRUE</strong>!
+    </div>
+
+    <div class="triple-grid">
+      <div class="fc-card">
+        <div class="fc-badge">Post-Condition (Bottom Check)</div>
+        <svg width="230" height="180" viewBox="0 0 230 180">
+          <rect x="35" y="15" width="160" height="35" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="115" y="37" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">INPUT Password</text>
+
+          <line x1="115" y1="50" x2="115" y2="75" stroke="#475569" stroke-width="2"/>
+          <polygon points="111,75 115,85 119,75" fill="#475569"/>
+
+          <polygon points="115,85 180,115 115,145 50,115" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="115" y="119" font-size="10" font-weight="bold" fill="#92400e" text-anchor="middle">Pass = Correct?</text>
+
+          <!-- False -> Repeat loop -->
+          <path d="M 50,115 C 15,115 15,32 30,32" fill="none" stroke="#dc2626" stroke-width="2"/>
+          <polygon points="28,28 35,32 28,36" fill="#dc2626"/>
+          <text x="22" y="70" font-size="10" font-weight="bold" fill="#dc2626">FALSE</text>
+
+          <!-- True -> Exit -->
+          <line x1="115" y1="145" x2="115" y2="170" stroke="#059669" stroke-width="2"/>
+          <polygon points="111,165 115,175 119,165" fill="#059669"/>
+          <text x="125" y="162" font-size="10" font-weight="bold" fill="#059669">TRUE (Exit)</text>
+        </svg>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-pseudo">Cambridge 9618 Pseudocode</div>
+        <div class="code-content"><span class="kw">DECLARE</span> Guess : <span class="typ">INTEGER</span>
+<span class="kw">CONSTANT</span> Secret <span class="op">=</span> <span class="num">7</span>
+
+<span class="kw">REPEAT</span>
+    <span class="kw">OUTPUT</span> <span class="str">"Enter secret number: "</span>
+    <span class="kw">INPUT</span> Guess
+<span class="kw">UNTIL</span> Guess <span class="op">=</span> Secret</div>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-python">Python 3 (Emulated do-while)</div>
+        <div class="code-content">SECRET = 7
+
+while True:
+    guess = int(input("Enter secret number: "))
+    if guess == SECRET:
+        break  <span class="com"># Exit on True</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 5: PROCEDURES & FUNCTIONS ==================== -->
+  <div class="section-card" id="sec-modules">
+    <div class="section-header">
+      <span class="section-num">Part 5</span>
+      <h2 class="section-title">Subroutines: Procedures vs Functions</h2>
+    </div>
+
+    <table class="styled-table">
+      <tr>
+        <th>Subroutine Type</th>
+        <th>Header Syntax</th>
+        <th>Calling Statement</th>
+        <th>Return Mechanism</th>
+      </tr>
+      <tr>
+        <td><strong>PROCEDURE</strong></td>
+        <td><code><span class="kw">PROCEDURE</span> Name(Param : Type)</code></td>
+        <td><code><span class="kw">CALL</span> Name(Arg)</code> (Standalone statement)</td>
+        <td>Does <strong>NOT</strong> return a direct value. Ends with <code><span class="kw">ENDPROCEDURE</span></code>.</td>
+      </tr>
+      <tr>
+        <td><strong>FUNCTION</strong></td>
+        <td><code><span class="kw">FUNCTION</span> Name(Param : Type) <span class="kw">RETURNS</span> Type</code></td>
+        <td><code>Result <span class="op">&larr;</span> Name(Arg)</code> (Called inside expression)</td>
+        <td>Must return a single value via <code><span class="kw">RETURN</span> &lt;value&gt;</code>. Ends with <code><span class="kw">ENDFUNCTION</span></code>.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 6: BYVAL VS BYREF ==================== -->
+  <div class="section-card" id="sec-params">
+    <div class="section-header">
+      <span class="section-num">Part 6</span>
+      <h2 class="section-title">Parameter Passing: BYVAL vs BYREF</h2>
+    </div>
+
+    <div class="callout-rule">
+      <div class="callout-rule-title">📌 THE MECHANICS IN CAMBRIDGE PSEUDOCODE:</div>
+      • <strong>BYVAL (Pass By Value - Default):</strong> A local copy of the variable is created inside the subroutine. Any change made to the parameter affects only the local copy and is discarded upon exit. The caller's variable remains completely unchanged.<br>
+      • <strong>BYREF (Pass By Reference):</strong> The memory address (pointer) of the caller's variable is passed. Any change inside the subroutine directly alters the original variable in the caller!
+    </div>
+
+    <div class="triple-grid">
+      <div class="fc-card">
+        <div class="fc-badge">Subroutine Call Box</div>
+        <svg width="220" height="140" viewBox="0 0 220 140">
+          <rect x="20" y="20" width="180" height="50" rx="4" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+          <line x1="32" y1="20" x2="32" y2="70" stroke="#1e3a8a" stroke-width="2"/>
+          <line x1="188" y1="20" x2="188" y2="70" stroke="#1e3a8a" stroke-width="2"/>
+          <text x="110" y="49" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">CALL Swap(X, Y)</text>
+
+          <text x="110" y="100" font-size="11" font-weight="bold" fill="#dc2626" text-anchor="middle">&bull; Must use BYREF</text>
+          <text x="110" y="118" font-size="11" fill="#475569" text-anchor="middle">to swap caller variables!</text>
+        </svg>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-pseudo">Cambridge 9618 Pseudocode</div>
+        <div class="code-content"><span class="kw">PROCEDURE</span> Swap(<span class="kw">BYREF</span> A : <span class="typ">INTEGER</span>, <span class="kw">BYREF</span> B : <span class="typ">INTEGER</span>)
+    <span class="kw">DECLARE</span> Temp : <span class="typ">INTEGER</span>
+    Temp <span class="op">&larr;</span> A
+    A <span class="op">&larr;</span> B
+    B <span class="op">&larr;</span> Temp
+<span class="kw">ENDPROCEDURE</span>
+
+<span class="com">// Main Program</span>
+<span class="kw">DECLARE</span> Num1, Num2 : <span class="typ">INTEGER</span>
+Num1 <span class="op">&larr;</span> <span class="num">10</span>
+Num2 <span class="op">&larr;</span> <span class="num">50</span>
+<span class="kw">CALL</span> Swap(Num1, Num2)
+<span class="kw">OUTPUT</span> Num1, Num2  <span class="com">// Outputs 50, 10</span></div>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-python">Python 3 Equivalent</div>
+        <div class="code-content"><span class="com"># Python returns tuple to swap</span>
+def swap(a, b):
+    return b, a
+
+num1 = 10
+num2 = 50
+num1, num2 = swap(num1, num2)
+print(num1, num2)  <span class="com"># 50 10</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 7: ARRAYS & RECORDS ==================== -->
+  <div class="section-card" id="sec-arrays">
+    <div class="section-header">
+      <span class="section-num">Part 7</span>
+      <h2 class="section-title">Data Structures: 1D Arrays, 2D Arrays & Records</h2>
+    </div>
+
+    <div class="triple-grid">
+      <div class="fc-card">
+        <div class="fc-badge">1D Array Traversal</div>
+        <svg width="220" height="160" viewBox="0 0 220 160">
+          <rect x="30" y="10" width="160" height="30" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="110" y="29" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">i &larr; 1 TO UpperBound</text>
+
+          <line x1="110" y1="40" x2="110" y2="60" stroke="#475569" stroke-width="2"/>
+          <polygon points="106,60 110,70 114,60" fill="#475569"/>
+
+          <rect x="30" y="70" width="160" height="35" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+          <text x="110" y="92" font-size="11" font-weight="bold" fill="#15803d" text-anchor="middle">Process MyList[i]</text>
+
+          <path d="M 190,88 C 215,88 215,25 180,25" fill="none" stroke="#2563eb" stroke-width="2"/>
+          <polygon points="182,21 172,25 182,29" fill="#2563eb"/>
+          <text x="210" y="60" font-size="10" font-weight="bold" fill="#2563eb">NEXT i</text>
+        </svg>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-pseudo">Cambridge 9618 Pseudocode</div>
+        <div class="code-content"><span class="com">// 1. 1D Array Declaration</span>
+<span class="kw">DECLARE</span> Scores : <span class="typ">ARRAY</span>[<span class="num">1</span>:<span class="num">5</span>] <span class="kw">OF</span> <span class="typ">INTEGER</span>
+
+<span class="com">// 2. 2D Array (Row x Col)</span>
+<span class="kw">DECLARE</span> Grid : <span class="typ">ARRAY</span>[<span class="num">1</span>:<span class="num">3</span>, <span class="num">1</span>:<span class="num">4</span>] <span class="kw">OF</span> <span class="typ">INTEGER</span>
+
+<span class="com">// 3. User-Defined Record Type</span>
+<span class="kw">TYPE</span> StudentRecord
+    <span class="kw">DECLARE</span> ID : <span class="typ">STRING</span>
+    <span class="kw">DECLARE</span> Marks : <span class="typ">INTEGER</span>
+    <span class="kw">DECLARE</span> Passed : <span class="typ">BOOLEAN</span>
+<span class="kw">ENDTYPE</span>
+
+<span class="kw">DECLARE</span> Pupil : StudentRecord
+Pupil.ID <span class="op">&larr;</span> <span class="str">"ST101"</span>
+Pupil.Marks <span class="op">&larr;</span> <span class="num">92</span></div>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-python">Python 3 Equivalent</div>
+        <div class="code-content"><span class="com"># 1D List in Python</span>
+scores = [0] * 5
+
+<span class="com"># 2D Matrix (3 rows, 4 cols)</span>
+grid = [[0 for _ in range(4)] for _ in range(3)]
+
+<span class="com"># Class / Dataclass for Record</span>
+from dataclasses import dataclass
+
+@dataclass
+class StudentRecord:
+    id: str
+    marks: int
+    passed: bool
+
+pupil = StudentRecord("ST101", 92, True)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 8: TEXT FILES ==================== -->
+  <div class="section-card" id="sec-files">
+    <div class="section-header">
+      <span class="section-num">Part 8</span>
+      <h2 class="section-title">Text File Processing Protocol</h2>
+    </div>
+
+    <div class="callout-rule">
+      <div class="callout-rule-title">📌 THE 4-STEP TEXT FILE PROTOCOL:</div>
+      1. <code>OPENFILE &lt;Filename&gt; FOR READ / WRITE / APPEND</code><br>
+      2. <code>WHILE NOT EOF(&lt;Filename&gt;) DO</code><br>
+      3. &nbsp;&nbsp;&nbsp;&nbsp;<code>READFILE &lt;Filename&gt;, &lt;Variable&gt;</code><br>
+      4. <code>CLOSEFILE &lt;Filename&gt;</code> (Marks deducted if missing!)
+    </div>
+
+    <div class="triple-grid">
+      <div class="fc-card">
+        <div class="fc-badge">File Loop Flowchart</div>
+        <svg width="220" height="180" viewBox="0 0 220 180">
+          <rect x="35" y="10" width="150" height="28" rx="3" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="110" y="28" font-size="10" font-weight="bold" text-anchor="middle">OPENFILE FOR READ</text>
+
+          <polygon points="110,48 170,75 110,102 50,75" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="110" y="79" font-size="10" font-weight="bold" fill="#92400e" text-anchor="middle">NOT EOF?</text>
+
+          <rect x="25" y="112" width="170" height="28" rx="3" fill="#ecfdf5" stroke="#059669"/>
+          <text x="110" y="130" font-size="10" font-weight="bold" text-anchor="middle">READFILE &amp; OUTPUT</text>
+
+          <path d="M 25,126 C 5,126 5,75 45,75" fill="none" stroke="#059669" stroke-width="2"/>
+          <polygon points="40,71 50,75 40,79" fill="#059669"/>
+
+          <rect x="35" y="148" width="150" height="28" rx="3" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="110" y="166" font-size="10" font-weight="bold" text-anchor="middle">CLOSEFILE</text>
+        </svg>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-pseudo">Cambridge 9618 Pseudocode</div>
+        <div class="code-content"><span class="kw">DECLARE</span> NextLine : <span class="typ">STRING</span>
+
+<span class="kw">OPENFILE</span> <span class="str">"Data.txt"</span> <span class="kw">FOR READ</span>
+
+<span class="kw">WHILE NOT EOF</span>(<span class="str">"Data.txt"</span>) <span class="kw">DO</span>
+    <span class="kw">READFILE</span> <span class="str">"Data.txt"</span>, NextLine
+    <span class="kw">OUTPUT</span> NextLine
+<span class="kw">ENDWHILE</span>
+
+<span class="kw">CLOSEFILE</span> <span class="str">"Data.txt"</span></div>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-header header-python">Python 3 Equivalent</div>
+        <div class="code-content">with open("Data.txt", "r") as f:
+    for next_line in f:
+        print(next_line.strip())
+
+<span class="com"># with block automatically closes file</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 9: STRING FUNCTIONS ==================== -->
+  <div class="section-card" id="sec-strings">
+    <div class="section-header">
+      <span class="section-num">Part 9</span>
+      <h2 class="section-title">Built-In String Functions Reference (1-INDEXED)</h2>
+    </div>
+
+    <div class="callout-trap">
+      <div class="callout-trap-title">⚠️ CAMBRIDGE 1-BASED STRING INDEXING RULE</div>
+      In Cambridge 9618 Pseudocode, the first character of a string is at index <strong>1</strong> (NOT 0 as in Python).<br>
+      Example: <code>MID("CAMBRIDGE", 1, 1) &rarr; "C"</code>.
+    </div>
+
+    <table class="styled-table">
+      <tr>
+        <th>Function Signature</th>
+        <th>Description</th>
+        <th>Example Call</th>
+        <th>Return Value</th>
+      </tr>
+      <tr>
+        <td><code>LENGTH(ThisString : STRING)</code></td>
+        <td>Returns number of characters in the string.</td>
+        <td><code>LENGTH("Computer")</code></td>
+        <td><code>8</code> (INTEGER)</td>
+      </tr>
+      <tr>
+        <td><code>MID(Str, Start, Length)</code></td>
+        <td>Extracts substring starting at position <code>Start</code> for <code>Length</code> characters.</td>
+        <td><code>MID("Cambridge", 4, 3)</code></td>
+        <td><code>"bri"</code> (STRING)</td>
+      </tr>
+      <tr>
+        <td><code>LEFT(ThisString, Length)</code></td>
+        <td>Extracts the first <code>Length</code> characters from the left.</td>
+        <td><code>LEFT("Cambridge", 4)</code></td>
+        <td><code>"Camb"</code> (STRING)</td>
+      </tr>
+      <tr>
+        <td><code>RIGHT(ThisString, Length)</code></td>
+        <td>Extracts the last <code>Length</code> characters from the right.</td>
+        <td><code>RIGHT("Cambridge", 5)</code></td>
+        <td><code>"ridge"</code> (STRING)</td>
+      </tr>
+      <tr>
+        <td><code>UCASE(s) / LCASE(s)</code></td>
+        <td>Converts all letters to upper / lower case.</td>
+        <td><code>UCASE("hello")</code></td>
+        <td><code>"HELLO"</code></td>
+      </tr>
+      <tr>
+        <td><code>ASC(ThisChar : CHAR)</code></td>
+        <td>Returns ASCII integer code of a character.</td>
+        <td><code>ASC('A')</code></td>
+        <td><code>65</code> (INTEGER)</td>
+      </tr>
+      <tr>
+        <td><code>CHR(ThisCode : INTEGER)</code></td>
+        <td>Returns character corresponding to ASCII code.</td>
+        <td><code>CHR(66)</code></td>
+        <td><code>'B'</code> (CHAR)</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 10: DIV & MOD ==================== -->
+  <div class="section-card" id="sec-operators">
+    <div class="section-header">
+      <span class="section-num">Part 10</span>
+      <h2 class="section-title">Arithmetic Operators: Division, DIV, and MOD</h2>
+    </div>
+
+    <table class="styled-table">
+      <tr>
+        <th>Operator</th>
+        <th>Operation Name</th>
+        <th>Description</th>
+        <th>Worked Example</th>
+      </tr>
+      <tr>
+        <td><code>/</code></td>
+        <td>Real Division</td>
+        <td>Standard floating-point division (returns decimal).</td>
+        <td><code>29 / 6 &rarr; 4.8333...</code></td>
+      </tr>
+      <tr>
+        <td><code>DIV</code></td>
+        <td>Integer Division</td>
+        <td>Returns whole integer quotient; discards fractional remainder.</td>
+        <td><code>29 DIV 6 &rarr; 4</code></td>
+      </tr>
+      <tr>
+        <td><code>MOD</code></td>
+        <td>Modulo</td>
+        <td>Returns the integer remainder after division.</td>
+        <td><code>29 MOD 6 &rarr; 5</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 11: INTERACTIVE DRILLS ==================== -->
+  <div class="section-card" id="sec-drills">
+    <div class="section-header">
+      <span class="section-num">Part 11</span>
+      <h2 class="section-title">Interactive Pseudocode Sandboxes & Instant Checker</h2>
+    </div>
+
+    <!-- Drill 1 -->
+    <div class="practice-box">
+      <div class="practice-title">🧪 Challenge 1: The Assignment Arrow & Variable Loop</div>
+      <div class="practice-task">
+        Write a Cambridge 9618 FOR loop that prints all even numbers from 2 to 10 inclusive.<br>
+        <em>Remember: Use uppercase <code>FOR</code>, <code>TO</code>, <code>STEP</code>, <code>NEXT</code>, and <code>&larr;</code>!</em>
+      </div>
+      <textarea id="dr-code1" class="practice-editor" placeholder="FOR i <- 2 TO 10 STEP 2
+    OUTPUT i
+NEXT i"></textarea>
+      <button class="btn-check" onclick="checkDrill1()">Verify Pseudocode</button>
+      <div id="dr-fb1" class="practice-feedback"></div>
+    </div>
+
+    <!-- Drill 2 -->
+    <div class="practice-box">
+      <div class="practice-title">🧪 Challenge 2: String Extraction Function</div>
+      <div class="practice-task">
+        Write the header for a FUNCTION named <code>GetInitials</code> that takes a <code>STRING</code> parameter <code>FullName</code> and returns a <code>STRING</code>.
+      </div>
+      <textarea id="dr-code2" class="practice-editor" placeholder="FUNCTION GetInitials(FullName : STRING) RETURNS STRING"></textarea>
+      <button class="btn-check" onclick="checkDrill2()">Verify Function Header</button>
+      <div id="dr-fb2" class="practice-feedback"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function checkDrill1() {
+  const code = document.getElementById('dr-code1').value;
+  const fb = document.getElementById('dr-fb1');
+  const upper = code.toUpperCase();
+  
+  if ((upper.includes('FOR') && upper.includes('NEXT')) && (code.includes('<-') || code.includes('&larr;')) && upper.includes('OUTPUT')) {
+    fb.style.display = 'block';
+    fb.style.background = '#ecfdf5';
+    fb.style.borderLeft = '4px solid #059669';
+    fb.innerHTML = '<strong>🌟 EXCELLENT! 100% Valid Cambridge Pseudocode!</strong><br>• Correct loop syntax with <code>FOR ... NEXT</code>.<br>• Proper assignment arrow <code>&larr;</code>.<br>• Correct output statement.';
+  } else {
+    fb.style.display = 'block';
+    fb.style.background = '#fef2f2';
+    fb.style.borderLeft = '4px solid #dc2626';
+    fb.innerHTML = '<strong>⚠️ SYNTAX ALERT:</strong><br>Ensure you include <code>FOR i &larr; 2 TO 10 STEP 2</code>, <code>OUTPUT i</code>, and terminate with <code>NEXT i</code>.';
+  }
+}
+
+function checkDrill2() {
+  const code = document.getElementById('dr-code2').value.trim();
+  const fb = document.getElementById('dr-fb2');
+  const upper = code.toUpperCase();
+
+  if (upper.includes('FUNCTION') && upper.includes('GETINITIALS') && upper.includes('FULLNAME') && upper.includes('STRING') && upper.includes('RETURNS STRING')) {
+    fb.style.display = 'block';
+    fb.style.background = '#ecfdf5';
+    fb.style.borderLeft = '4px solid #059669';
+    fb.innerHTML = '<strong>🌟 PERFECT CAMBRIDGE SYNTAX!</strong><br>• Correct <code>FUNCTION</code> keyword and parameter definition.<br>• Explicit <code>RETURNS STRING</code> return type clause.';
+  } else {
+    fb.style.display = 'block';
+    fb.style.background = '#fef2f2';
+    fb.style.borderLeft = '4px solid #dc2626';
+    fb.innerHTML = '<strong>⚠️ SYNTAX ALERT:</strong><br>Official format: <code>FUNCTION GetInitials(FullName : STRING) RETURNS STRING</code>';
+  }
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

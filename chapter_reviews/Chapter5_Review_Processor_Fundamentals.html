@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Chapter 5 Coursebook Review: Processor Fundamentals</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+/* CHECKLIST */
+.checklist-item { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14.5px; }
+.checklist-item input { margin-top: 4px; cursor: pointer; }
+
+/* WORKED EXAMPLE BOX */
+.worked-example { background: #f0fdf4; border-left: 5px solid var(--accent-green); padding: 18px; border-radius: 6px; margin: 16px 0; font-size: 14.5px; }
+.we-title { font-weight: 800; color: #166534; font-size: 15px; margin-bottom: 8px; }
+
+/* MINI KNOWLEDGE-CHECK */
+.kc-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 8px; padding: 18px; margin: 18px 0; }
+.kc-title { font-weight: 800; color: #1e40af; font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.kc-toggle-btn { background: #2563eb; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.kc-answer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #93c5fd; font-size: 14px; color: #1e3a8a; }
+
+/* TABLE */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level 9618: Coursebook Chapter Review</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Chapter 5: Processor Fundamentals & Architecture</div>
+    <div class="header-meta">
+      <span class="meta-tag">📚 Comprehensive Textbook Review</span>
+      <span class="meta-tag">⚙️ Von Neumann, F-E Cycle & Interrupts</span>
+      <span class="meta-tag">💡 Interactive Self-Check Questions</span>
+      <span class="meta-tag">🎯 Syllabus 9618 Target Checklist</span>
+    </div>
+  </header>
+
+  <!-- ==================== LEARNING OBJECTIVES ==================== -->
+  <div class="card">
+    <h2>🎯 Learning Objectives Checklist (Self-Evaluation)</h2>
+    <label class="checklist-item"><input type="checkbox"> Describe the fundamental features of the Von Neumann architecture and the Stored Program Concept.</label>
+    <label class="checklist-item"><input type="checkbox"> Identify the roles of CPU components: Control Unit (CU), Arithmetic Logic Unit (ALU), System Clock, and Registers.</label>
+    <label class="checklist-item"><input type="checkbox"> Distinguish between general and special-purpose registers (PC, MAR, MDR, CIR, ACC, Status Register, IX).</label>
+    <label class="checklist-item"><input type="checkbox"> Explain the characteristics of System Buses (Address Bus, Data Bus, Control Bus: width, directionality).</label>
+    <label class="checklist-item"><input type="checkbox"> Master the stages of the Fetch-Execute (F-E) Cycle using Register Transfer Notation (RTN).</label>
+    <label class="checklist-item"><input type="checkbox"> Describe the full Interrupt handling sequence involving the Stack and Interrupt Service Routines (ISR).</label>
+    <label class="checklist-item"><input type="checkbox"> Understand factors affecting processor performance (Clock speed, Bus width, Cache size, Cores, Pipelining).</label>
+    <label class="checklist-item"><input type="checkbox"> Describe the characteristics and benefits of the Universal Serial Bus (USB) port.</label>
+  </div>
+
+  <!-- ==================== SECTION 1: VON NEUMANN ARCHITECTURE ==================== -->
+  <div class="card">
+    <h2>1. The Von Neumann Architecture & CPU Registers</h2>
+    <p>The <strong>Von Neumann Architecture</strong> is founded upon the <span class="highlight-term">Stored Program Concept</span>: both program instructions and data are stored together as binary values in a <span class="ms-point">single shared primary memory (RAM)</span> and executed sequentially by a central processor.</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Special Purpose Register</th>
+        <th>Abbreviation</th>
+        <th>Primary Function in the Processor</th>
+      </tr>
+      <tr>
+        <td><strong>Program Counter</strong></td>
+        <td><strong>PC</strong></td>
+        <td>Holds the <span class="kw-blue">memory address of the NEXT instruction</span> to be fetched from memory. Automatically increments after fetch.</td>
+      </tr>
+      <tr>
+        <td><strong>Memory Address Register</strong></td>
+        <td><strong>MAR</strong></td>
+        <td>Holds the <span class="kw-blue">memory address currently being read from or written to</span> via the address bus.</td>
+      </tr>
+      <tr>
+        <td><strong>Memory Data Register</strong></td>
+        <td><strong>MDR</strong></td>
+        <td>Temporarily holds <span class="ms-point">data or instructions recently fetched from RAM</span>, or data waiting to be written to RAM via the data bus.</td>
+      </tr>
+      <tr>
+        <td><strong>Current Instruction Register</strong></td>
+        <td><strong>CIR</strong></td>
+        <td>Holds the <span class="highlight-term">current instruction while it is being decoded and executed</span> by the Control Unit.</td>
+      </tr>
+      <tr>
+        <td><strong>Accumulator</strong></td>
+        <td><strong>ACC</strong></td>
+        <td>A general-purpose register that <span class="kw-green">stores the intermediate results of calculations</span> performed by the ALU.</td>
+      </tr>
+      <tr>
+        <td><strong>Index Register</strong></td>
+        <td><strong>IX</strong></td>
+        <td>Used in <span class="ms-point">indexed addressing</span> to modify base memory addresses ($Target = Base + IX$) for array traversal.</td>
+      </tr>
+      <tr>
+        <td><strong>Status / Flag Register</strong></td>
+        <td><strong>SR</strong></td>
+        <td>Contains individual condition flag bits (Zero flag $Z$, Carry flag $C$, Overflow flag $V$, Negative flag $N$) updated after comparisons/arithmetic.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 2: SYSTEM BUSES ==================== -->
+  <div class="card">
+    <h2>2. System Buses: Address, Data & Control Buses</h2>
+    <p>A <strong>System Bus</strong> is a parallel collection of microscopic conductive tracks that transfer electrical signals between the CPU, RAM, and I/O controllers.</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Bus Name</th>
+        <th>Directionality</th>
+        <th>Function & Performance Impact</th>
+      </tr>
+      <tr>
+        <td><strong>Address Bus</strong></td>
+        <td><span class="kw-red">Unidirectional</span> (CPU &rarr; Memory/IO)</td>
+        <td>Carries physical memory addresses. Its width ($n$ bits) determines the <span class="ms-point">maximum addressable memory capacity</span>: $$\text{Max Memory Space} = 2^n \text{ bytes}$$ (e.g. 32-bit bus = $2^{32} = 4\text{ GiB}$; 64-bit bus = $2^{64} = 16\text{ EiB}$).</td>
+      </tr>
+      <tr>
+        <td><strong>Data Bus</strong></td>
+        <td><span class="kw-green">Bidirectional</span> (CPU &harr; Memory/IO)</td>
+        <td>Transfers raw data and instructions. Its width determines the <span class="ms-point">word size</span> (number of bits transferred in a single clock cycle).</td>
+      </tr>
+      <tr>
+        <td><strong>Control Bus</strong></td>
+        <td><span class="kw-green">Bidirectional</span> (Dedicated lines)</td>
+        <td>Transmits timing and synchronisation control signals to coordinate components (Memory Read/Write, Bus Request/Grant, Clock pulses, Reset, Interrupts).</td>
+      </tr>
+    </table>
+
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 1: Address Bus Width Calculation</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc1')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> A computer system has a 36-bit address bus. Calculate the maximum physical memory (in GiB) that this processor can directly address.</p>
+      <div class="kc-answer" id="kc1">
+        <strong>Answer & Explanation:</strong><br>
+        1. Max addressable bytes $= 2^{36} \text{ bytes}$.<br>
+        2. Since $1\text{ GiB} = 2^{30} \text{ bytes}$:<br>
+        $$\text{Capacity in GiB} = \frac{2^{36}}{2^{30}} = 2^{36-30} = 2^6 = \mathbf{64\text{ GiB}}$$
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3: THE FETCH-EXECUTE CYCLE ==================== -->
+  <div class="card">
+    <h2>3. The Fetch-Execute (F-E) Cycle & Register Transfer Notation</h2>
+    <p>The processor continuously executes the <strong>Fetch-Decode-Execute Cycle</strong> to process machine code instructions.</p>
+
+    <div class="worked-example">
+      <div class="we-title">📐 Standard Cambridge Register Transfer Notation (RTN) for the Fetch Stage</div>
+      <table class="review-table">
+        <tr>
+          <th>Step</th>
+          <th>Register Transfer Notation (RTN)</th>
+          <th>Physical Operation Description</th>
+        </tr>
+        <tr>
+          <td><strong>1</strong></td>
+          <td><code>MAR &larr; [PC]</code></td>
+          <td>The address in the Program Counter is copied into the Memory Address Register via the internal bus.</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td><code>PC &larr; [PC] + 1</code></td>
+          <td>The Program Counter is incremented by 1 to point to the next instruction.</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td><code>MDR &larr; [[MAR]]</code></td>
+          <td>The instruction at the memory address currently held in the MAR is fetched from RAM across the data bus into the MDR.</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td><code>CIR &larr; [MDR]</code></td>
+          <td>The instruction stored in the MDR is copied into the Current Instruction Register.</td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td><code>Decode & Execute</code></td>
+          <td>The Control Unit decodes the opcode in the CIR and sends control signals to ALU/registers to execute the instruction.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 4: INTERRUPTS ==================== -->
+  <div class="card">
+    <h2>4. Interrupts & The Complete Interrupt Handling Sequence</h2>
+    <p>An <strong>Interrupt</strong> is a hardware or software signal sent to the CPU requesting immediate processor attention (e.g. keyboard keypress, disk I/O finished, printer out of paper, division by zero).</p>
+
+    <div class="worked-example">
+      <div class="we-title">⚙️ Step-by-Step Interrupt Handling Mechanism</div>
+      <ol style="margin-left: 20px; font-size: 14.5px;">
+        <li><strong>Detection:</strong> At the <span class="ms-point">end of each F-E cycle</span>, the processor checks the interrupt status register / interrupt lines.</li>
+        <li><strong>Priority Check:</strong> If an interrupt is detected with higher priority than the currently running process:</li>
+        <li><strong>Save Context:</strong> The current contents of the <span class="kw-red">Program Counter (PC) and all CPU registers are pushed onto the Stack</span> in memory [1].</li>
+        <li><strong>Load ISR Address:</strong> The memory address of the appropriate <span class="kw-blue">Interrupt Service Routine (ISR)</span> is loaded into the Program Counter [1].</li>
+        <li><strong>Execute ISR:</strong> The processor executes the ISR code to service the requesting device [1].</li>
+        <li><strong>Restore Context:</strong> Upon completion, the saved register values and original return address are <span class="kw-green">popped off the Stack back into the CPU registers and PC</span> [1].</li>
+        <li><strong>Resume:</strong> The interrupted program resumes execution exactly where it left off without data loss.</li>
+      </ol>
+    </div>
+
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 2: Stack in Interrupt Handling</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc2')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> Why must CPU register values be saved to a Stack during interrupt handling rather than a single fixed memory variable?</p>
+      <div class="kc-answer" id="kc2">
+        <strong>Answer & Explanation:</strong><br>
+        Because interrupts can be <span class="highlight-term">nested</span> (a higher-priority interrupt can interrupt an ongoing lower-priority ISR). The Stack operates on a **Last-In, First-Out (LIFO)** basis, allowing multiple interrupted execution states to be preserved and cleanly restored in reverse order.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 5: PERFORMANCE FACTORS & USB ==================== -->
+  <div class="card">
+    <h2>5. Processor Performance Factors & Universal Serial Bus (USB)</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Performance Factor</th>
+        <th>How it Improves Processor Performance</th>
+      </tr>
+      <tr>
+        <td><strong>System Clock Speed</strong></td>
+        <td>Measured in GHz. Faster clock produces more clock pulses per second, enabling more F-E cycles to execute per second. (Limited by thermal heat generation).</td>
+      </tr>
+      <tr>
+        <td><strong>Bus Width</strong></td>
+        <td>Wider data bus (e.g. 64-bit vs 32-bit) transfers double the data volume per cycle; wider address bus allows larger directly accessible RAM.</td>
+      </tr>
+      <tr>
+        <td><strong>Cache Memory (SRAM)</strong></td>
+        <td>High-speed SRAM located on CPU die storing frequently used instructions/data, avoiding slow RAM fetch delays (reduces latency).</td>
+      </tr>
+      <tr>
+        <td><strong>Number of Cores</strong></td>
+        <td>Multiple independent CPUs on a single chip allow true parallel processing of multiple threads simultaneously.</td>
+      </tr>
+      <tr>
+        <td><strong>Instruction Pipelining</strong></td>
+        <td>Allows the Fetch, Decode, and Execute stages of consecutive instructions to occur concurrently in parallel across separate pipeline stages.</td>
+      </tr>
+    </table>
+
+    <h3>Universal Serial Bus (USB) Characteristics:</h3>
+    <ul>
+      <li><span class="ms-point">Serial packet-based transmission</span> using 4 shielded wires (VBUS +5V, Data+, Data-, Ground).</li>
+      <li><span class="ms-point">Plug-and-Play</span>: Automatically detects device connection and negotiates speed/drivers.</li>
+      <li>Provides electrical power to external devices eliminating separate power bricks.</li>
+      <li>Uses backward-compatible standardized connectors (USB-A, USB-C).</li>
+    </ul>
+  </div>
+
+  <!-- ==================== VOCABULARY GLOSSARY ==================== -->
+  <div class="card">
+    <h2>📚 Chapter 5 Vocabulary & Glossary</h2>
+    <table class="review-table">
+      <tr>
+        <th>Term</th>
+        <th>Official CAIE Definition</th>
+      </tr>
+      <tr>
+        <td><strong>Stored Program Concept</strong></td>
+        <td>The principle that program instructions and data are both stored together in binary format in the same shared main memory.</td>
+      </tr>
+      <tr>
+        <td><strong>Interrupt Service Routine (ISR)</strong></td>
+        <td>A dedicated software routine executed by the CPU to handle a specific hardware or software interrupt event.</td>
+      </tr>
+      <tr>
+        <td><strong>Pipelining</strong></td>
+        <td>A CPU performance technique where multiple instructions are overlapped in execution across separate hardware pipeline stages (Fetch, Decode, Execute).</td>
+      </tr>
+      <tr>
+        <td><strong>Control Unit (CU)</strong></td>
+        <td>The processor component that fetches, decodes, and manages the execution of instructions by emitting control bus signals.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

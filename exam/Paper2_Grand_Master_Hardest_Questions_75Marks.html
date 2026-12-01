@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Paper 2 Problem-Solving & Programming • GRAND MASTER EXAM (Hardest Questions Edition - 75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e1b4b;
+  --primary-light: #4338ca;
+  --accent: #6366f1;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #09090b 0%, #1e1b4b 50%, #312e81 100%); color: white; padding: 28px 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 18px rgba(0,0,0,0.18); border-bottom: 3px solid #818cf8; }
+h1 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.14); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+.timer-display { font-size: 24px; font-weight: 800; color: #1e1b4b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #eef2ff; border-left: 4px solid #4f46e5; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e1b4b; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 12px; padding: 24px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #1e1b4b; }
+.q-citation { font-size: 12px; font-weight: 700; color: #3730a3; background: #e0e7ff; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS - ZERO HINTS IN PLACEHOLDER */
+textarea.input-text { width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.45; }
+textarea.input-text:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); }
+
+textarea.code-editor { width: 100%; min-height: 190px; padding: 12px; border: 1px solid #475569; background: #090d16; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.5; border-radius: 6px; margin-top: 6px; resize: vertical; tab-size: 4; }
+textarea.code-editor:focus { outline: none; border-color: #818cf8; box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25); }
+
+input.input-line { width: 100%; max-width: 520px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--accent); outline: none; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e1b4b; color: white; padding: 9px 10px; border: 1px solid #312e81; text-align: left; }
+.exam-table td { padding: 9px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #090d16; color: #f8fafc; padding: 14px 18px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.55; margin: 10px 0; overflow-x: auto; border: 1px solid #1e293b; white-space: pre-wrap; tab-size: 4; }
+
+/* BUTTONS */
+.btn { background: var(--primary-light); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #312e81; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MS */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f0fdf4; border-left: 4px solid var(--success); padding: 14px; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: #14532d; }
+
+/* REPORT MODAL */
+.report-modal { background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--primary-light); margin-top: 26px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary-light); }
+.stat-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.export-box { background: #090d16; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 14px; border-radius: 8px; width: 100%; height: 250px; overflow-y: auto; margin-top: 12px; white-space: pre-wrap; border: 1px solid #334155; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🏛️ Cambridge International AS & A Level Computer Science (9618)</h1>
+    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Paper 2 Problem-Solving & Programming Skills • GRAND MASTER EXAM (The Hardest Questions Edition)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🎓 Candidate: <strong>MAI ĐĂNG THÀNH</strong></span>
+      <span class="meta-tag">📅 Exam Date: 13/10/2026 (Final Hardest Master Workout)</span>
+      <span class="meta-tag">⏱️ Official Exam Duration: 2 Hours 00 Minutes (120 Mins)</span>
+      <span class="meta-tag">🎯 Total Score: <strong>75 Marks</strong></span>
+      <span class="meta-tag">⚡ Difficulty Level: <strong>Extreme / Grand Master Edition</strong></span>
+    </div>
+  </header>
+
+  <!-- CONTROL BAR -->
+  <div class="control-bar">
+    <div>
+      <span style="font-size: 13px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Time Elapsed / Remaining</span>
+      <div class="timer-display" id="exam-timer">02:00:00</div>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <button class="btn btn-secondary" onclick="toggleTimer()" id="timer-toggle-btn">⏸️ Pause</button>
+      <button class="btn btn-secondary" onclick="resetTimer()">🔄 Reset</button>
+      <button class="btn btn-secondary" onclick="toggleMarkSchemes()" id="ms-toggle-btn">👁️ Toggle Mark Schemes</button>
+      <button class="btn" onclick="submitExamAndGenerateReport()">🏁 Submit Final Exam (Nộp Bài)</button>
+    </div>
+  </div>
+
+  <!-- NOTICE BOX -->
+  <div class="notice-box">
+    <strong>⚠️ CHỈ DẪN DÀNH RIÊNG CHO KỲ THI GRAND MASTER PAPER 2:</strong><br>
+    • Đây là đề thi tổng hợp các dạng bài toán có độ phân hóa cao nhất trong lịch sử các kỳ thi Cambridge AS Level 9618 Paper 2 từ 2021 đến 2024.<br>
+    • Toàn bộ các trường nhập liệu <strong>hoàn toàn không có gợi ý (Zero hints in placeholders)</strong> nhằm kiểm tra chính xác năng lực giải quyết vấn đề độc lập của thí sinh.<br>
+    • Hãy phân bổ thời gian hợp lý cho các câu lập trình thuật toán phức tạp (Recursion, Circular Queue, Sequential File Merge, 2D Spatial Search).
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 1: EXPRESSIONS, TYPE CASTING & DATA VALIDATION (8 MARKS)        -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Data Representation, Expression Precedence & Error Mechanics</div>
+        <span class="q-citation">Source: Cambridge 9618/23/M/J/23 Q1 & 9618/23/O/N/23 Q1</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">1(a) Evaluate the following expressions and state the exact evaluated result and resulting data type.</div>
+      <p style="font-size: 13.5px; color: #475569; margin-bottom: 8px;">Assume standard Cambridge operator precedence rules apply (Arithmetic $\rightarrow$ Relational $\rightarrow$ Logical NOT $\rightarrow$ AND $\rightarrow$ OR).</p>
+      
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 50%;">Expression</th>
+            <th style="width: 25%;">Evaluated Result</th>
+            <th style="width: 25%;">Data Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>17 MOD 5 * 2 + 19 DIV 4 > 6 AND NOT (8 - 3 = 5)</code></td>
+            <td><input type="text" class="input-line" id="q1_a1_res" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q1_a1_type" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>CHR(ASC("D") + 3) & NUM_TO_STR(INT(8.75) * 2)</code></td>
+            <td><input type="text" class="input-line" id="q1_a2_res" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q1_a2_type" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>MID("CAMBRIDGE_9618", 11, 4) & "X" > "9600"</code></td>
+            <td><input type="text" class="input-line" id="q1_a3_res" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q1_a3_type" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">1(b) Explain the difference between Type Coercion (Implicit Conversion) and Type Casting (Explicit Conversion). State one hazard associated with implicit type conversion in programming. [2 Marks]</div>
+      <textarea class="input-text" id="q1_b_casting" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">1(c) A student writes the following pseudocode segment intending to calculate the average mark:</div>
+      <div class="code-box">DECLARE TotalMarks : INTEGER
+DECLARE NumStudents : INTEGER
+DECLARE Average : REAL
+
+TotalMarks &larr; 245
+NumStudents &larr; 50
+Average &larr; TotalMarks / NumStudents</div>
+      <p style="font-size: 14px; margin-top: 6px;">In some high-level programming languages, <code>Average</code> evaluates to <code>4.0</code> instead of <code>4.9</code>.</p>
+      <p style="font-size: 14px; margin-top: 4px;"><strong>(i)</strong> Identify the category of programming error causing this outcome and explain why it occurs. [2 Marks]</p>
+      <textarea class="input-text" id="q1_c1_error" placeholder=""></textarea>
+      <p style="font-size: 14px; margin-top: 8px;"><strong>(ii)</strong> Write the corrected pseudocode assignment statement to guarantee an accurate real number result without silent integer truncation. [1 Mark]</p>
+      <input type="text" class="input-line" id="q1_c2_fix" placeholder="">
+    </div>
+
+    <!-- MARK SCHEME Q1 -->
+    <div class="feedback-box" id="ms-q1">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 1 - 8 Marks]:</strong><br>
+        • <strong>1(a) [3 Marks]:</strong><br>
+        &nbsp;&nbsp;Row 1: <code>17 MOD 5 = 2</code>, <code>2 * 2 = 4</code>. <code>19 DIV 4 = 4</code>. <code>4 + 4 = 8 > 6</code> is <code>TRUE</code>. <code>8 - 3 = 5</code> is <code>TRUE</code>, <code>NOT TRUE</code> is <code>FALSE</code>. <code>TRUE AND FALSE</code> evaluates to <strong><code>FALSE</code></strong> | Type: <strong><code>BOOLEAN</code></strong> [1m].<br>
+        &nbsp;&nbsp;Row 2: <code>ASC("D") = 68</code>, <code>68 + 3 = 71</code>, <code>CHR(71) = "G"</code>. <code>INT(8.75) = 8</code>, <code>8 * 2 = 16</code>, <code>NUM_TO_STR(16) = "16"</code>. Concatenation evaluates to <strong><code>"G16"</code></strong> | Type: <strong><code>STRING</code></strong> [1m].<br>
+        &nbsp;&nbsp;Row 3: <code>MID("CAMBRIDGE_9618", 11, 4)</code> extracts <code>"9618"</code>. Concatenates <code>"X"</code> &rarr; <code>"9618X"</code>. Lexicographical string comparison <code>"9618X" > "9600"</code> compares characters: '9'='9', '6'='6', '1'>'0' &rarr; evaluates to <strong><code>TRUE</code></strong> | Type: <strong><code>BOOLEAN</code></strong> [1m].<br>
+        • <strong>1(b) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;- Implicit conversion (coercion) is performed automatically by compiler/interpreter without programmer instruction [1m]; explicit casting is explicitly instructed by programmer using conversion functions/syntax [1m].<br>
+        &nbsp;&nbsp;- Hazard: Unexpected loss of precision / silent data truncation / unexpected runtime overflow / incorrect comparison semantics [1m max 2m total].<br>
+        • <strong>1(c) [3 Marks]:</strong><br>
+        &nbsp;&nbsp;- (i) Logic error [1m]. Explanation: Integer division (both operands are INTEGER) performs floor division yielding integer 4 before being assigned/widened to REAL variable Average [1m].<br>
+        &nbsp;&nbsp;- (ii) <code>Average <- INT_TO_REAL(TotalMarks) / NumStudents</code> OR <code>Average <- TotalMarks / 50.0</code> OR <code>Average <- (TotalMarks * 1.0) / NumStudents</code> [1m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 2: RECURSION, CALL STACK & DRY-RUN TRACE TABLE (10 MARKS)       -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Recursive Algorithms, Trace Table & Efficiency Analysis</div>
+        <span class="q-citation">Source: Cambridge 9618/23/O/N/23 Q3 & 9618/22/M/J/22 Q5</span>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">2(a) Define what is meant by a recursive algorithm. State the two essential components that must exist within every valid recursive function to prevent infinite execution. [2 Marks]</div>
+      <textarea class="input-text" id="q2_a_definition" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">2(b) Examine the following recursive function definition:</div>
+      <div class="code-box">FUNCTION FastPower(Base : INTEGER, Exp : INTEGER) RETURNS INTEGER
+    IF Exp = 0
+        THEN
+            RETURN 1
+        ELSE
+            IF Exp MOD 2 = 0
+                THEN
+                    RETURN FastPower(Base * Base, Exp DIV 2)
+                ELSE
+                    RETURN Base * FastPower(Base, Exp - 1)
+            ENDIF
+    ENDIF
+ENDFUNCTION</div>
+      <p style="font-size: 14px; margin-top: 6px;">Dry-run the function call <code>FastPower(3, 5)</code> by completing the trace table below. Show each recursive call in sequence, the parameters passed, and the return value returned by each call as the call stack unwinds. [6 Marks]</p>
+      
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 15%;">Call Level</th>
+            <th style="width: 20%;">Function Invocation</th>
+            <th style="width: 15%;"><code>Base</code></th>
+            <th style="width: 15%;"><code>Exp</code></th>
+            <th style="width: 35%;">Action Taken / Value Returned</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Level 1</td>
+            <td><code>FastPower(3, 5)</code></td>
+            <td>3</td>
+            <td>5</td>
+            <td><input type="text" class="input-line" id="q2_b_l1" placeholder=""></td>
+          </tr>
+          <tr>
+            <td>Level 2</td>
+            <td><input type="text" class="input-line" id="q2_b_l2_call" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l2_base" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l2_exp" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l2_act" placeholder=""></td>
+          </tr>
+          <tr>
+            <td>Level 3</td>
+            <td><input type="text" class="input-line" id="q2_b_l3_call" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l3_base" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l3_exp" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l3_act" placeholder=""></td>
+          </tr>
+          <tr>
+            <td>Level 4</td>
+            <td><input type="text" class="input-line" id="q2_b_l4_call" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l4_base" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l4_exp" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l4_act" placeholder=""></td>
+          </tr>
+          <tr>
+            <td>Level 5</td>
+            <td><input type="text" class="input-line" id="q2_b_l5_call" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l5_base" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l5_exp" placeholder=""></td>
+            <td><input type="text" class="input-line" id="q2_b_l5_act" placeholder=""></td>
+          </tr>
+          <tr>
+            <td colspan="4"><strong>Final Returned Value of <code>FastPower(3, 5)</code>:</strong></td>
+            <td><input type="text" class="input-line" id="q2_b_final" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">2(c) State the mathematical purpose of <code>FastPower</code> and explain the algorithmic efficiency advantage of using <code>Exp DIV 2</code> compared to a standard iterative multiplication loop that repeats <code>Exp</code> times. [2 Marks]</div>
+      <textarea class="input-text" id="q2_c_efficiency" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q2 -->
+    <div class="feedback-box" id="ms-q2">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 2 - 10 Marks]:</strong><br>
+        • <strong>2(a) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;- Definition: A function/subroutine that calls itself directly or indirectly [1m].<br>
+        &nbsp;&nbsp;- Two components: Base case (terminating condition) AND Recursive step/case (moving towards base case) [1m].<br>
+        • <strong>2(b) [6 Marks]:</strong><br>
+        &nbsp;&nbsp;- Level 1: <code>Base=3, Exp=5</code>. Odd exponent &rarr; Returns <code>3 * FastPower(3, 4)</code> [1m].<br>
+        &nbsp;&nbsp;- Level 2: Call <code>FastPower(3, 4)</code>, <code>Base=3, Exp=4</code>. Even exponent &rarr; Returns <code>FastPower(9, 2)</code> [1m].<br>
+        &nbsp;&nbsp;- Level 3: Call <code>FastPower(9, 2)</code>, <code>Base=9, Exp=2</code>. Even exponent &rarr; Returns <code>FastPower(81, 1)</code> [1m].<br>
+        &nbsp;&nbsp;- Level 4: Call <code>FastPower(81, 1)</code>, <code>Base=81, Exp=1</code>. Odd exponent &rarr; Returns <code>81 * FastPower(81, 0)</code> [1m].<br>
+        &nbsp;&nbsp;- Level 5: Call <code>FastPower(81, 0)</code>, <code>Base=81, Exp=0</code>. Base case met &rarr; Returns <code>1</code> [1m].<br>
+        &nbsp;&nbsp;- Unwinding: Level 4 returns $81 \times 1 = 81$; Level 3 returns 81; Level 2 returns 81; Level 1 returns $3 \times 81 = 243$. Final Return = <strong><code>243</code></strong> [1m].<br>
+        • <strong>2(c) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;- Purpose: Computes $Base^{Exp}$ ($3^5 = 243$) [1m].<br>
+        &nbsp;&nbsp;- Efficiency: Reduces time complexity from linear $O(N)$ / $N$ multiplications to logarithmic $O(\log_2 N)$ / halving the exponent each step, requiring drastically fewer multiplications [1m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 3: CIRCULAR QUEUE ADT IMPLEMENTATION (11 MARKS)                  -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Abstract Data Types • Circular Queue Array Implementation</div>
+        <span class="q-citation">Source: Cambridge 9618/22/M/J/23 Q6 & 9618/22/F/M/24 Q7</span>
+      </div>
+      <span class="marks-badge">11 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">3(a) A linear queue implemented on a static 1D array suffers from the problem of unusable memory slots as elements are repeatedly dequeued from the front. Explain how a Circular Queue solves this problem and state the formula used to calculate pointer advancement. [3 Marks]</div>
+      <textarea class="input-text" id="q3_a_circular_sol" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">3(b) A circular queue storing customer IDs is implemented using the following global variables:</div>
+      <div class="code-box">CONSTANT MaxQueueSize = 10
+DECLARE QueueData : ARRAY[1 : MaxQueueSize] OF STRING
+DECLARE HeadPointer : INTEGER
+DECLARE TailPointer : INTEGER
+DECLARE NumberOfItems : INTEGER</div>
+      <p style="font-size: 14px; margin-top: 6px;">Write pseudocode for the procedure <code>Enqueue(NewID : STRING, BYREF Success : BOOLEAN)</code>.</p>
+      <ul style="font-size: 13.5px; margin-left: 20px; color: #475569; margin-bottom: 8px;">
+        <li>Check whether the circular queue is full. If full, set <code>Success</code> to <code>FALSE</code> and output an error message.</li>
+        <li>If not full:
+          <ul>
+            <li>If the queue is currently empty, initialize <code>HeadPointer</code> and <code>TailPointer</code> to 1.</li>
+            <li>Otherwise, advance <code>TailPointer</code> using wrap-around pointer arithmetic (if <code>TailPointer = MaxQueueSize</code>, it wraps back to 1).</li>
+            <li>Store <code>NewID</code> into <code>QueueData[TailPointer]</code>.</li>
+            <li>Increment <code>NumberOfItems</code> and set <code>Success</code> to <code>TRUE</code>.</li>
+          </ul>
+        </li>
+      </ul>
+      <textarea class="code-editor" id="q3_b_enqueue_code" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">3(c) Write pseudocode for the function <code>Dequeue() RETURNS STRING</code>. [3 Marks]</div>
+      <ul style="font-size: 13.5px; margin-left: 20px; color: #475569; margin-bottom: 8px;">
+        <li>Check whether the queue is empty. If empty, return <code>"EMPTY"</code>.</li>
+        <li>Retrieve the item stored at <code>HeadPointer</code>.</li>
+        <li>Decrement <code>NumberOfItems</code>.</li>
+        <li>If <code>NumberOfItems = 0</code>, reset <code>HeadPointer <- 0</code> and <code>TailPointer <- 0</code>. Otherwise, advance <code>HeadPointer</code> wrapping around if necessary.</li>
+        <li>Return the dequeued item string.</li>
+      </ul>
+      <textarea class="code-editor" id="q3_c_dequeue_code" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q3 -->
+    <div class="feedback-box" id="ms-q3">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 3 - 11 Marks]:</strong><br>
+        • <strong>3(a) [3 Marks]:</strong><br>
+        &nbsp;&nbsp;- In a linear queue, elements leaving the front leave empty slots that cannot be reused without shifting all elements ($O(N)$ overhead) [1m].<br>
+        &nbsp;&nbsp;- A circular queue connects the logical end of the array back to the beginning [1m].<br>
+        &nbsp;&nbsp;- Formula: <code>Pointer <- (Pointer MOD MaxQueueSize) + 1</code> OR <code>IF Pointer = MaxQueueSize THEN Pointer <- 1 ELSE Pointer <- Pointer + 1</code> [1m].<br><br>
+        • <strong>3(b) [5 Marks Criteria & Complete Solution]:</strong><br>
+        &nbsp;&nbsp;1 mark: Header <code>PROCEDURE Enqueue(NewID : STRING, BYREF Success : BOOLEAN)</code> and <code>ENDPROCEDURE</code>.<br>
+        &nbsp;&nbsp;1 mark: Queue full check: <code>IF NumberOfItems = MaxQueueSize</code> &rarr; <code>Success <- FALSE</code>.<br>
+        &nbsp;&nbsp;1 mark: Empty queue handling: <code>IF NumberOfItems = 0 THEN HeadPointer <- 1; TailPointer <- 1</code>.<br>
+        &nbsp;&nbsp;1 mark: Circular pointer advance: <code>TailPointer <- (TailPointer MOD MaxQueueSize) + 1</code>.<br>
+        &nbsp;&nbsp;1 mark: Storing item <code>QueueData[TailPointer] <- NewID</code>, incrementing <code>NumberOfItems <- NumberOfItems + 1</code>, and setting <code>Success <- TRUE</code>.<br>
+        <div class="code-box">PROCEDURE Enqueue(NewID : STRING, BYREF Success : BOOLEAN)
+    IF NumberOfItems = MaxQueueSize
+        THEN
+            Success &larr; FALSE
+            OUTPUT "Error: Queue is full"
+        ELSE
+            IF NumberOfItems = 0
+                THEN
+                    HeadPointer &larr; 1
+                    TailPointer &larr; 1
+                ELSE
+                    TailPointer &larr; (TailPointer MOD MaxQueueSize) + 1
+            ENDIF
+            QueueData[TailPointer] &larr; NewID
+            NumberOfItems &larr; NumberOfItems + 1
+            Success &larr; TRUE
+    ENDIF
+ENDPROCEDURE</div>
+
+        • <strong>3(c) [3 Marks Criteria & Complete Solution]:</strong><br>
+        &nbsp;&nbsp;1 mark: Header <code>FUNCTION Dequeue() RETURNS STRING</code>, check <code>IF NumberOfItems = 0 THEN RETURN "EMPTY"</code>.<br>
+        &nbsp;&nbsp;1 mark: Retrieve item <code>Item <- QueueData[HeadPointer]</code>, decrement <code>NumberOfItems <- NumberOfItems - 1</code>.<br>
+        &nbsp;&nbsp;1 mark: Update <code>HeadPointer</code> (reset to 0 if count is 0, else wrap-around advance) and <code>RETURN Item</code>.<br>
+        <div class="code-box">FUNCTION Dequeue() RETURNS STRING
+    DECLARE RemovedItem : STRING
+    IF NumberOfItems = 0
+        THEN
+            RETURN "EMPTY"
+        ELSE
+            RemovedItem &larr; QueueData[HeadPointer]
+            NumberOfItems &larr; NumberOfItems - 1
+            IF NumberOfItems = 0
+                THEN
+                    HeadPointer &larr; 0
+                    TailPointer &larr; 0
+                ELSE
+                    HeadPointer &larr; (HeadPointer MOD MaxQueueSize) + 1
+            ENDIF
+            RETURN RemovedItem
+    ENDIF
+ENDFUNCTION</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 4: STRING PARSING & MODULO 11 CHECKSUM ALGORITHM (10 MARKS)     -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: String Parsing, Tokenisation & Weighted Modulo 11 Check Digit Algorithm</div>
+        <span class="q-citation">Source: Cambridge 9618/23/M/J/24 Q4 & 9618/23/M/J/23 Q5</span>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">4(a) State the difference between Validation and Verification in computer systems. Give one real-world example of each when registering an account online. [2 Marks]</div>
+      <textarea class="input-text" id="q4_a_val_ver" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">4(b) An e-commerce system uses a formatted Product Code string with the exact specification: <code>LL-DDDD-C</code></div>
+      <div style="background: #f1f5f9; padding: 12px 16px; border-radius: 6px; font-size: 13.5px; margin: 8px 0;">
+        • <strong>Length:</strong> Exactly 9 characters in total.<br>
+        • <strong>Prefix (Chars 1..2):</strong> Exactly two uppercase alphabetic characters (<code>'A'..'Z'</code>).<br>
+        • <strong>Separators (Chars 3 and 8):</strong> Hyphen characters (<code>'-'</code>).<br>
+        • <strong>Body Digits (Chars 4..7):</strong> Exactly four numeric digits $d_1, d_2, d_3, d_4$ (<code>'0'..'9'</code>).<br>
+        • <strong>Check Character (Char 9):</strong> Calculated using a <strong>Weighted Modulo 11 Algorithm</strong>:<br>
+        $$\text{WeightedSum} = (d_1 \times 5) + (d_2 \times 4) + (d_3 \times 3) + (d_4 \times 2)$$
+        $$\text{Remainder} = \text{WeightedSum MOD } 11$$
+        $$\text{CheckVal} = 11 - \text{Remainder}$$
+        - If $\text{CheckVal} = 10$, the expected check character is <code>'X'</code>.<br>
+        - If $\text{CheckVal} = 11$, the expected check character is <code>'0'</code>.<br>
+        - Otherwise, the expected check character is the single digit character of $\text{CheckVal}$ (e.g. <code>'7'</code>).
+      </div>
+      <p style="font-size: 14px; margin-top: 6px;">Write pseudocode for <code>FUNCTION ValidateProductCode(Code : STRING) RETURNS BOOLEAN</code>.</p>
+      <p style="font-size: 13.5px; color: #475569; margin-bottom: 8px;">The function returns <code>TRUE</code> if and only if all formatting, character type, and check digit rules are satisfied; otherwise returns <code>FALSE</code>.</p>
+      <textarea class="code-editor" id="q4_b_code" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q4 -->
+    <div class="feedback-box" id="ms-q4">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 4 - 10 Marks]:</strong><br>
+        • <strong>4(a) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;- Validation: Automatic software check that input data conforms to defined criteria/rules (e.g. length check, presence check on password) [1m].<br>
+        &nbsp;&nbsp;- Verification: Check that data entered matches original source / entered accurately without copying errors (e.g. double entry of email or OTP verification code) [1m].<br>
+        • <strong>4(b) [8 Marks Criteria & Complete Solution]:</strong><br>
+        &nbsp;&nbsp;1 mark: Function header <code>FUNCTION ValidateProductCode(Code : STRING) RETURNS BOOLEAN</code> & <code>ENDFUNCTION</code>.<br>
+        &nbsp;&nbsp;1 mark: Length check: <code>IF LENGTH(Code) <> 9 THEN RETURN FALSE</code>.<br>
+        &nbsp;&nbsp;1 mark: Separator check: <code>IF MID(Code, 3, 1) <> "-" OR MID(Code, 8, 1) <> "-" THEN RETURN FALSE</code>.<br>
+        &nbsp;&nbsp;1 mark: Prefix check: Loop or individual check that chars 1 and 2 are uppercase (<code>ASC(c) >= 65 AND ASC(c) <= 90</code>).<br>
+        &nbsp;&nbsp;1 mark: Digits extraction & type check: Loop chars 4 to 7 verifying <code>c >= '0' AND c <= '9'</code>.<br>
+        &nbsp;&nbsp;1 mark: Weighted sum calculation: Converting digits to numbers and computing $(d_1 \times 5) + (d_2 \times 4) + (d_3 \times 3) + (d_4 \times 2)$.<br>
+        &nbsp;&nbsp;1 mark: Check character calculation: Modulo 11 arithmetic and mapping 10 &rarr; 'X', 11 &rarr; '0', else single digit.<br>
+        &nbsp;&nbsp;1 mark: Final comparison of expected check character with <code>MID(Code, 9, 1)</code> and returning appropriate boolean.<br>
+        <div class="code-box">FUNCTION ValidateProductCode(Code : STRING) RETURNS BOOLEAN
+    DECLARE i : INTEGER
+    DECLARE c : CHAR
+    DECLARE d1, d2, d3, d4 : INTEGER
+    DECLARE WeightedSum : INTEGER
+    DECLARE Remainder : INTEGER
+    DECLARE CheckVal : INTEGER
+    DECLARE ExpectedChar : CHAR
+
+    // 1. Validate length is exactly 9 characters
+    IF LENGTH(Code) &lt;&gt; 9
+        THEN
+            RETURN FALSE
+    ENDIF
+
+    // 2. Validate hyphen separators at positions 3 and 8
+    IF MID(Code, 3, 1) &lt;&gt; "-" OR MID(Code, 8, 1) &lt;&gt; "-"
+        THEN
+            RETURN FALSE
+    ENDIF
+
+    // 3. Validate first two characters are uppercase letters ('A'..'Z')
+    FOR i &larr; 1 TO 2
+        c &larr; MID(Code, i, 1)
+        IF ASC(c) &lt; 65 OR ASC(c) &gt; 90
+            THEN
+                RETURN FALSE
+        ENDIF
+    NEXT i
+
+    // 4. Validate body characters (positions 4 to 7) are digits ('0'..'9')
+    FOR i &larr; 4 TO 7
+        c &larr; MID(Code, i, 1)
+        IF c &lt; '0' OR c &gt; '9'
+            THEN
+                RETURN FALSE
+        ENDIF
+    NEXT i
+
+    // 5. Extract digit numeric values
+    d1 &larr; STR_TO_NUM(MID(Code, 4, 1))
+    d2 &larr; STR_TO_NUM(MID(Code, 5, 1))
+    d3 &larr; STR_TO_NUM(MID(Code, 6, 1))
+    d4 &larr; STR_TO_NUM(MID(Code, 7, 1))
+
+    // 6. Calculate Weighted Modulo 11 Checksum
+    WeightedSum &larr; (d1 * 5) + (d2 * 4) + (d3 * 3) + (d4 * 2)
+    Remainder &larr; WeightedSum MOD 11
+    CheckVal &larr; 11 - Remainder
+
+    IF CheckVal = 10
+        THEN
+            ExpectedChar &larr; 'X'
+        ELSE
+            IF CheckVal = 11
+                THEN
+                    ExpectedChar &larr; '0'
+                ELSE
+                    ExpectedChar &larr; NUM_TO_STR(CheckVal)
+            ENDIF
+    ENDIF
+
+    // 7. Verify expected check digit against position 9
+    IF MID(Code, 9, 1) = ExpectedChar
+        THEN
+            RETURN TRUE
+        ELSE
+            RETURN FALSE
+    ENDIF
+ENDFUNCTION</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 5: DECISION TABLES & TEST PATH COVERAGE (8 MARKS)               -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Software Engineering • Decision Tables & White-Box Path Coverage</div>
+        <span class="q-citation">Source: Cambridge 9618/21/M/J/23 Q4 & 9618/22/O/N/23 Q4</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">5(a) An automated loan risk underwriting system processes applications according to three conditions:</div>
+      <ul style="font-size: 13.5px; margin-left: 20px; color: #475569; margin-bottom: 8px;">
+        <li>$C_1$: Credit Score $\ge 700$ (Y/N)</li>
+        <li>$C_2$: Annual Income $\ge \$50,000$ (Y/N)</li>
+        <li>$C_3$: Existing Debt $\le \$20,000$ (Y/N)</li>
+      </ul>
+      <p style="font-size: 13.5px; margin-bottom: 6px;">The underwriting business rules state:</p>
+      <ul style="font-size: 13.5px; margin-left: 20px; color: #475569; margin-bottom: 10px;">
+        <li>If all three conditions are satisfied, <strong>Approve Instantly</strong>.</li>
+        <li>If Credit Score is $\ge 700$ and Annual Income is $\ge \$50,000$ but Existing Debt $> \$20,000$, refer to <strong>Manual Review</strong>.</li>
+        <li>If Credit Score is $< 700$, but Annual Income $\ge \$50,000$ and Existing Debt $\le \$20,000$, refer to <strong>Manual Review</strong>.</li>
+        <li>In all other circumstances, <strong>Reject Application</strong>.</li>
+      </ul>
+      <p style="font-size: 14px;">Complete the Decision Table below by placing an <code>X</code> in the corresponding action row for each rule (Rule 1 to Rule 8). [4 Marks]</p>
+
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">Rule</th>
+            <th style="text-align: center;">1</th>
+            <th style="text-align: center;">2</th>
+            <th style="text-align: center;">3</th>
+            <th style="text-align: center;">4</th>
+            <th style="text-align: center;">5</th>
+            <th style="text-align: center;">6</th>
+            <th style="text-align: center;">7</th>
+            <th style="text-align: center;">8</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>$C_1$: Credit Score $\ge 700$</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">N</td>
+            <td style="text-align: center;">N</td>
+            <td style="text-align: center;">N</td>
+            <td style="text-align: center;">N</td>
+          </tr>
+          <tr>
+            <td>$C_2$: Annual Income $\ge \$50,000$</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">N</td>
+            <td style="text-align: center;">N</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">N</td>
+            <td style="text-align: center;">N</td>
+          </tr>
+          <tr>
+            <td>$C_3$: Existing Debt $\le \$20,000$</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">N</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">N</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">N</td>
+            <td style="text-align: center;">Y</td>
+            <td style="text-align: center;">N</td>
+          </tr>
+          <tr style="background: #eef2ff; font-weight: bold;">
+            <td colspan="9">ACTIONS (Place 'X' where action applies):</td>
+          </tr>
+          <tr>
+            <td>$A_1$: Approve Instantly</td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r1_a1" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r2_a1" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r3_a1" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r4_a1" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r5_a1" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r6_a1" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r7_a1" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r8_a1" placeholder=""></td>
+          </tr>
+          <tr>
+            <td>$A_2$: Manual Review</td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r1_a2" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r2_a2" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r3_a2" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r4_a2" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r5_a2" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r6_a2" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r7_a2" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r8_a2" placeholder=""></td>
+          </tr>
+          <tr>
+            <td>$A_3$: Reject Application</td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r1_a3" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r2_a3" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r3_a3" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r4_a3" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r5_a3" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r6_a3" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r7_a3" placeholder=""></td>
+            <td><input type="text" class="input-line" style="width: 32px; text-align: center;" id="q5_a_r8_a3" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">5(b) Identify which rules can be simplified using the "Don't Care" symbol (<code>-</code>) and write down the simplified rule set for Rejection. [2 Marks]</div>
+      <textarea class="input-text" id="q5_b_simplification" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">5(c) In white-box software testing, distinguish between Statement Coverage and Branch Coverage. Explain why 100% statement coverage does NOT guarantee 100% branch coverage. [2 Marks]</div>
+      <textarea class="input-text" id="q5_c_coverage" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q5 -->
+    <div class="feedback-box" id="ms-q5">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 5 - 8 Marks]:</strong><br>
+        • <strong>5(a) [4 Marks]:</strong><br>
+        &nbsp;&nbsp;- Rule 1 (Y, Y, Y): Action $A_1$ (Approve Instantly) [1m].<br>
+        &nbsp;&nbsp;- Rule 2 (Y, Y, N): Action $A_2$ (Manual Review) [1m].<br>
+        &nbsp;&nbsp;- Rule 5 (N, Y, Y): Action $A_2$ (Manual Review) [1m].<br>
+        &nbsp;&nbsp;- Rules 3, 4, 6, 7, 8: All receive Action $A_3$ (Reject Application) [1m].<br>
+        • <strong>5(b) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;- Rules 3 and 4 combine: When $C_1=Y$ and $C_2=N$, $C_3=-$ (don't care) &rarr; Reject [1m].<br>
+        &nbsp;&nbsp;- Rules 7 and 8 combine: When $C_1=N$ and $C_2=N$, $C_3=-$ &rarr; Reject. (Or overall: if $C_2=N$, then $C_1=-, C_3=-$ &rarr; Reject) [1m].<br>
+        • <strong>5(c) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;- Statement coverage verifies every line of executable code has been executed at least once; Branch coverage verifies every decision outcome (both TRUE and FALSE paths of every conditional branch) has been tested [1m].<br>
+        &nbsp;&nbsp;- An <code>IF ... THEN</code> without an <code>ELSE</code> clause can achieve 100% statement coverage simply by executing the TRUE condition, completely bypassing and leaving untested the FALSE branch [1m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 6: 2D GRID MATRIX & SPATIAL SEARCHING ALGORITHM (12 MARKS)      -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: 2D Array Matrix Algorithms • Aircraft Seating Reservation</div>
+        <span class="q-citation">Source: Cambridge 9618/23/O/N/24 Q8 & 9618/22/M/J/24 Q8</span>
+      </div>
+      <span class="marks-badge">12 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">6(a) An airline passenger cabin has 30 rows of seats with 6 seats in each row:</div>
+      <p style="font-size: 13.5px; color: #475569; margin-bottom: 8px;">
+        Seats in columns 1 to 3 represent the Left Bank (Seats <code>'A'</code>, <code>'B'</code>, <code>'C'</code>).<br>
+        Seats in columns 4 to 6 represent the Right Bank (Seats <code>'D'</code>, <code>'E'</code>, <code>'F'</code>).<br>
+        An aisle separates column 3 and column 4.<br>
+        The status of each seat is stored in a 2D array: <code>'E'</code> for Empty and <code>'O'</code> for Occupied.
+      </p>
+      <p style="font-size: 14px;">Write pseudocode declarations for:</p>
+      <ul style="font-size: 13.5px; margin-left: 20px; color: #475569; margin-bottom: 8px;">
+        <li>A 2D array <code>Cabin</code> storing 30 rows and 6 columns of character data.</li>
+        <li>A 1D array <code>SeatLetter</code> of size 6 storing the character letters <code>['A', 'B', 'C', 'D', 'E', 'F']</code>.</li>
+      </ul>
+      <textarea class="code-editor" style="min-height: 90px;" id="q6_a_declaration" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">6(b) Consecutive Seating Algorithm:</div>
+      <p style="font-size: 13.5px; margin-bottom: 8px;">
+        A booking agent requires a function <code>BookAdjacentSeats(NumSeats : INTEGER, PreferredRow : INTEGER) RETURNS STRING</code>.
+      </p>
+      <ul style="font-size: 13.5px; margin-left: 20px; color: #475569; margin-bottom: 8px;">
+        <li><code>NumSeats</code> is either 2 or 3 (number of adjacent seats required).</li>
+        <li>Adjacent seats <strong>MUST be in the same bank</strong> (they cannot cross the aisle between column 3 and column 4). For example, seats (C, D) are separated by the aisle and do NOT count as adjacent.</li>
+        <li>The function first inspects <code>PreferredRow</code> (if valid, between 1 and 30).
+          <ul>
+            <li>It checks Left Bank (columns 1..3) then Right Bank (columns 4..6).</li>
+            <li>If enough consecutive empty (<code>'E'</code>) seats are found, update their status in <code>Cabin</code> to <code>'O'</code> and return a confirmation string, e.g., <code>"Allocated Row 12: A B"</code>.</li>
+          </ul>
+        </li>
+        <li>If <code>PreferredRow</code> does not have enough consecutive empty seats, iterate through all other rows from row 1 to 30. Allocate the first suitable block found, update <code>Cabin</code>, and return the confirmation string.</li>
+        <li>If no such adjacent seats exist anywhere in the cabin, return <code>"NONE_AVAILABLE"</code>.</li>
+      </ul>
+      <p style="font-size: 14px; margin-top: 6px;">Write complete pseudocode for <code>FUNCTION BookAdjacentSeats</code>. [10 Marks]</p>
+      <textarea class="code-editor" style="min-height: 250px;" id="q6_b_algorithm" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q6 -->
+    <div class="feedback-box" id="ms-q6">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 6 - 12 Marks]:</strong><br>
+        • <strong>6(a) [2 Marks]:</strong><br>
+        <div class="code-box">DECLARE Cabin : ARRAY[1 : 30, 1 : 6] OF CHAR
+DECLARE SeatLetter : ARRAY[1 : 6] OF CHAR</div>
+
+        • <strong>6(b) [10 Marks Criteria & Complete Solution]:</strong><br>
+        &nbsp;&nbsp;1 mark: Header <code>FUNCTION BookAdjacentSeats(NumSeats : INTEGER, PreferredRow : INTEGER) RETURNS STRING</code> & <code>ENDFUNCTION</code>.<br>
+        &nbsp;&nbsp;1 mark: Declaration of local tracking variables (Row, StartCol, Found boolean, ReturnString).<br>
+        &nbsp;&nbsp;1 mark: Structured prioritization: checks <code>PreferredRow</code> first, followed by outer search loop across rows 1..30.<br>
+        &nbsp;&nbsp;1 mark: Aisle boundary isolation: Checks Bank 1 (columns 1 to 3) separately from Bank 2 (columns 4 to 6).<br>
+        &nbsp;&nbsp;1 mark: Consecutive empty detection for Left Bank: loops start index from 1 to $4 - NumSeats$, verifying all consecutive seats are <code>'E'</code>.<br>
+        &nbsp;&nbsp;1 mark: Consecutive empty detection for Right Bank: loops start index from 4 to $7 - NumSeats$, verifying all consecutive seats are <code>'E'</code>.<br>
+        &nbsp;&nbsp;1 mark: Updating <code>Cabin[r, c] <- 'O'</code> for all allocated seat indices.<br>
+        &nbsp;&nbsp;1 mark: Constructing formatted output string using <code>SeatLetter</code> array and <code>PreferredRow</code>/<code>Row</code>.<br>
+        &nbsp;&nbsp;1 mark: Immediate loop termination once allocation is successful.<br>
+        &nbsp;&nbsp;1 mark: Fallback return: returns <code>"NONE_AVAILABLE"</code> if no matching adjacent seats exist in any row.<br>
+        <div class="code-box">FUNCTION BookAdjacentSeats(NumSeats : INTEGER, PreferredRow : INTEGER) RETURNS STRING
+    DECLARE r, StartCol, k : INTEGER
+    DECLARE IsAvailable : BOOLEAN
+    DECLARE Confirmed : STRING
+
+    // 1. Try PreferredRow first if valid (1..30)
+    IF PreferredRow &gt;= 1 AND PreferredRow &lt;= 30
+        THEN
+            // Check Left Bank (cols 1..3)
+            FOR StartCol &larr; 1 TO (4 - NumSeats)
+                IsAvailable &larr; TRUE
+                FOR k &larr; 0 TO (NumSeats - 1)
+                    IF Cabin[PreferredRow, StartCol + k] &lt;&gt; 'E'
+                        THEN
+                            IsAvailable &larr; FALSE
+                    ENDIF
+                NEXT k
+                IF IsAvailable = TRUE
+                    THEN
+                        Confirmed &larr; "Allocated Row " &amp; NUM_TO_STR(PreferredRow) &amp; ":"
+                        FOR k &larr; 0 TO (NumSeats - 1)
+                            Cabin[PreferredRow, StartCol + k] &larr; 'O'
+                            Confirmed &larr; Confirmed &amp; " " &amp; SeatLetter[StartCol + k]
+                        NEXT k
+                        RETURN Confirmed
+                ENDIF
+            NEXT StartCol
+
+            // Check Right Bank (cols 4..6)
+            FOR StartCol &larr; 4 TO (7 - NumSeats)
+                IsAvailable &larr; TRUE
+                FOR k &larr; 0 TO (NumSeats - 1)
+                    IF Cabin[PreferredRow, StartCol + k] &lt;&gt; 'E'
+                        THEN
+                            IsAvailable &larr; FALSE
+                    ENDIF
+                NEXT k
+                IF IsAvailable = TRUE
+                    THEN
+                        Confirmed &larr; "Allocated Row " &amp; NUM_TO_STR(PreferredRow) &amp; ":"
+                        FOR k &larr; 0 TO (NumSeats - 1)
+                            Cabin[PreferredRow, StartCol + k] &larr; 'O'
+                            Confirmed &larr; Confirmed &amp; " " &amp; SeatLetter[StartCol + k]
+                        NEXT k
+                        RETURN Confirmed
+                ENDIF
+            NEXT StartCol
+    ENDIF
+
+    // 2. Search other rows across cabin (1 to 30)
+    FOR r &larr; 1 TO 30
+        IF r &lt;&gt; PreferredRow
+            THEN
+                // Check Left Bank
+                FOR StartCol &larr; 1 TO (4 - NumSeats)
+                    IsAvailable &larr; TRUE
+                    FOR k &larr; 0 TO (NumSeats - 1)
+                        IF Cabin[r, StartCol + k] &lt;&gt; 'E'
+                            THEN
+                                IsAvailable &larr; FALSE
+                        ENDIF
+                    NEXT k
+                    IF IsAvailable = TRUE
+                        THEN
+                            Confirmed &larr; "Allocated Row " &amp; NUM_TO_STR(r) &amp; ":"
+                            FOR k &larr; 0 TO (NumSeats - 1)
+                                Cabin[r, StartCol + k] &larr; 'O'
+                                Confirmed &larr; Confirmed &amp; " " &amp; SeatLetter[StartCol + k]
+                            NEXT k
+                            RETURN Confirmed
+                    ENDIF
+                NEXT StartCol
+
+                // Check Right Bank
+                FOR StartCol &larr; 4 TO (7 - NumSeats)
+                    IsAvailable &larr; TRUE
+                    FOR k &larr; 0 TO (NumSeats - 1)
+                        IF Cabin[r, StartCol + k] &lt;&gt; 'E'
+                            THEN
+                                IsAvailable &larr; FALSE
+                        ENDIF
+                    NEXT k
+                    IF IsAvailable = TRUE
+                        THEN
+                            Confirmed &larr; "Allocated Row " &amp; NUM_TO_STR(r) &amp; ":"
+                            FOR k &larr; 0 TO (NumSeats - 1)
+                                Cabin[r, StartCol + k] &larr; 'O'
+                                Confirmed &larr; Confirmed &amp; " " &amp; SeatLetter[StartCol + k]
+                            NEXT k
+                            RETURN Confirmed
+                    ENDIF
+                NEXT StartCol
+        ENDIF
+    NEXT r
+
+    RETURN "NONE_AVAILABLE"
+ENDFUNCTION</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 7: SEQUENTIAL MASTER-TRANSACTION MERGING ALGORITHM (16 MARKS)   -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Advanced File Processing • Master & Transaction Two-Stream Sequential Merge</div>
+        <span class="q-citation">Source: Cambridge 9618/22/M/J/23 Q8 & 9618/21/O/N/23 Q8</span>
+      </div>
+      <span class="marks-badge">16 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">7(a) Two sequential files, <code>Master.txt</code> and <code>Transaction.txt</code>, contain customer financial records sorted in ascending order of <code>CustomerID</code>.</div>
+      <p style="font-size: 14px;"><strong>(i)</strong> Explain why both files MUST be sorted in identical key order for the two-stream file merge algorithm to execute in linear $O(M + T)$ time. [2 Marks]</p>
+      <textarea class="input-text" id="q7_a1_linear_time" placeholder=""></textarea>
+      <p style="font-size: 14px; margin-top: 8px;"><strong>(ii)</strong> State what would happen to time complexity and file head movement if <code>Transaction.txt</code> was unsorted. [2 Marks]</p>
+      <textarea class="input-text" id="q7_a2_unsorted_impact" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">7(b) File Specifications:</div>
+      <ul style="font-size: 13.5px; margin-left: 20px; color: #475569; margin-bottom: 8px;">
+        <li><code>OldMaster.txt</code>: Each line has format <code>CustomerID,Name,CurrentBalance</code> (e.g. <code>"10045,Alice,450.50"</code>).</li>
+        <li><code>Transactions.txt</code>: Each line has format <code>CustomerID,Type,Amount</code> (e.g. <code>"10045,D,50.00"</code>).
+          <ul>
+            <li><code>Type</code> is either <code>'D'</code> (Deposit: adds to balance) or <code>'W'</code> (Withdrawal: subtracts from balance).</li>
+            <li>A customer may have zero, one, or multiple transactions.</li>
+          </ul>
+        </li>
+        <li><code>NewMaster.txt</code>: Stores all updated customer records in identical comma-separated format.</li>
+        <li><code>AuditErrors.txt</code>: Records any transaction that could not be processed, with format <code>CustomerID,Reason,Amount</code>:
+          <ul>
+            <li>If a withdrawal causes <code>CurrentBalance</code> to drop below $0.00$, the withdrawal is declined, balance remains unchanged, and an entry is written to <code>AuditErrors.txt</code> with reason <code>"INSUFFICIENT_FUNDS"</code>.</li>
+            <li>If a transaction exists with a <code>CustomerID</code> that does not exist in <code>OldMaster.txt</code>, write to <code>AuditErrors.txt</code> with reason <code>"CUSTOMER_NOT_FOUND"</code>.</li>
+          </ul>
+        </li>
+      </ul>
+      <p style="font-size: 14px; margin-top: 6px;">Write complete pseudocode for <code>PROCEDURE UpdateCustomerAccounts()</code>.</p>
+      <p style="font-size: 13.5px; color: #475569; margin-bottom: 8px;">You may assume a helper function <code>SplitString(Line : STRING, Index : INTEGER) RETURNS STRING</code> exists that extracts the $n$-th comma-delimited field from a CSV string.</p>
+      <textarea class="code-editor" style="min-height: 320px;" id="q7_b_merge_code" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q7 -->
+    <div class="feedback-box" id="ms-q7">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 7 - 16 Marks]:</strong><br>
+        • <strong>7(a)(i) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;Because both files are sorted on CustomerID, the algorithm can advance both file read pointers in a single coordinated forward pass without ever rewinding or seeking backwards [1m], ensuring each record in OldMaster ($M$) and Transactions ($T$) is read exactly once ($O(M+T)$ linear time) [1m].<br>
+        • <strong>7(a)(ii) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;If unsorted, the master file would have to be closed and reopened / rewound from the beginning for every single transaction record [1m], degrading performance to quadratic $O(M \times T)$ with severe disk head thrashing and latency [1m].<br>
+        • <strong>7(b) [12 Marks Criteria & Complete Solution]:</strong><br>
+        &nbsp;&nbsp;1 mark: Header <code>PROCEDURE UpdateCustomerAccounts()</code> and <code>ENDPROCEDURE</code>.<br>
+        &nbsp;&nbsp;1 mark: Open all 4 files with correct modes (<code>OldMaster.txt</code> and <code>Transactions.txt</code> in <code>READ</code> mode; <code>NewMaster.txt</code> and <code>AuditErrors.txt</code> in <code>WRITE</code> mode).<br>
+        &nbsp;&nbsp;1 mark: Priming reads: Reads first line from both files and extracts initial <code>MasterID</code> and <code>TransID</code>.<br>
+        &nbsp;&nbsp;1 mark: Main while loop checking neither file has reached EOF (<code>WHILE NOT EOF("OldMaster.txt") AND NOT EOF("Transactions.txt")</code>).<br>
+        &nbsp;&nbsp;1 mark: Case 1: <code>MasterID < TransID</code>: Writes current master line unmodified to <code>NewMaster.txt</code> and reads next line from <code>OldMaster.txt</code>.<br>
+        &nbsp;&nbsp;1 mark: Case 2: <code>MasterID = TransID</code>: Applies transaction logic.<br>
+        &nbsp;&nbsp;1 mark: Deposit handling: If <code>Type = 'D'</code>, adds <code>Amount</code> to <code>Balance</code>.<br>
+        &nbsp;&nbsp;1 mark: Withdrawal validation: If <code>Type = 'W'</code>, checks if <code>Balance >= Amount</code>; if so, deducts; else writes error line to <code>AuditErrors.txt</code> with <code>"INSUFFICIENT_FUNDS"</code>.<br>
+        &nbsp;&nbsp;1 mark: Inner loop or continuous read advancing transactions as long as subsequent transactions share the same <code>CustomerID</code>.<br>
+        &nbsp;&nbsp;1 mark: Writing updated master record to <code>NewMaster.txt</code> and advancing to next master record.<br>
+        &nbsp;&nbsp;1 mark: Case 3: <code>MasterID > TransID</code>: Transaction ID not found in master &rarr; writes to <code>AuditErrors.txt</code> with <code>"CUSTOMER_NOT_FOUND"</code> and reads next transaction.<br>
+        &nbsp;&nbsp;1 mark: Cleanup: Drains any remaining master records to <code>NewMaster.txt</code>, drains remaining invalid transactions to <code>AuditErrors.txt</code>, and closes all 4 files.<br>
+        <div class="code-box">PROCEDURE UpdateCustomerAccounts()
+    DECLARE MasterLine, TransLine : STRING
+    DECLARE MasterID, TransID, CustomerName : STRING
+    DECLARE Balance, TransAmount : REAL
+    DECLARE TransType : CHAR
+    DECLARE MoreMaster, MoreTrans : BOOLEAN
+
+    OPENFILE "OldMaster.txt" FOR READ
+    OPENFILE "Transactions.txt" FOR READ
+    OPENFILE "NewMaster.txt" FOR WRITE
+    OPENFILE "AuditErrors.txt" FOR WRITE
+
+    MoreMaster &larr; NOT EOF("OldMaster.txt")
+    MoreTrans &larr; NOT EOF("Transactions.txt")
+
+    IF MoreMaster = TRUE
+        THEN
+            READFILE "OldMaster.txt", MasterLine
+            MasterID &larr; SplitString(MasterLine, 1)
+            CustomerName &larr; SplitString(MasterLine, 2)
+            Balance &larr; STR_TO_NUM(SplitString(MasterLine, 3))
+    ENDIF
+
+    IF MoreTrans = TRUE
+        THEN
+            READFILE "Transactions.txt", TransLine
+            TransID &larr; SplitString(TransLine, 1)
+            TransType &larr; SplitString(TransLine, 2)
+            TransAmount &larr; STR_TO_NUM(SplitString(TransLine, 3))
+    ENDIF
+
+    // Coordinated two-stream traversal loop
+    WHILE MoreMaster = TRUE AND MoreTrans = TRUE
+        IF MasterID &lt; TransID
+            THEN
+                // Master has no transaction: copy unchanged to NewMaster
+                WRITEFILE "NewMaster.txt", MasterID &amp; "," &amp; CustomerName &amp; "," &amp; NUM_TO_STR(Balance)
+                IF NOT EOF("OldMaster.txt")
+                    THEN
+                        READFILE "OldMaster.txt", MasterLine
+                        MasterID &larr; SplitString(MasterLine, 1)
+                        CustomerName &larr; SplitString(MasterLine, 2)
+                        Balance &larr; STR_TO_NUM(SplitString(MasterLine, 3))
+                    ELSE
+                        MoreMaster &larr; FALSE
+                ENDIF
+            ELSE
+                IF MasterID = TransID
+                    THEN
+                        // Apply all consecutive transactions for this CustomerID
+                        WHILE MoreTrans = TRUE AND MasterID = TransID
+                            IF TransType = 'D'
+                                THEN
+                                    Balance &larr; Balance + TransAmount
+                                ELSE
+                                    IF TransType = 'W'
+                                        THEN
+                                            IF Balance &gt;= TransAmount
+                                                THEN
+                                                    Balance &larr; Balance - TransAmount
+                                                ELSE
+                                                    WRITEFILE "AuditErrors.txt", TransID &amp; ",INSUFFICIENT_FUNDS," &amp; NUM_TO_STR(TransAmount)
+                                            ENDIF
+                                    ENDIF
+                            ENDIF
+
+                            IF NOT EOF("Transactions.txt")
+                                THEN
+                                    READFILE "Transactions.txt", TransLine
+                                    TransID &larr; SplitString(TransLine, 1)
+                                    TransType &larr; SplitString(TransLine, 2)
+                                    TransAmount &larr; STR_TO_NUM(SplitString(TransLine, 3))
+                                ELSE
+                                    MoreTrans &larr; FALSE
+                            ENDIF
+                        ENDWHILE
+
+                        // Write final updated balance record to NewMaster
+                        WRITEFILE "NewMaster.txt", MasterID &amp; "," &amp; CustomerName &amp; "," &amp; NUM_TO_STR(Balance)
+                        IF NOT EOF("OldMaster.txt")
+                            THEN
+                                READFILE "OldMaster.txt", MasterLine
+                                MasterID &larr; SplitString(MasterLine, 1)
+                                CustomerName &larr; SplitString(MasterLine, 2)
+                                Balance &larr; STR_TO_NUM(SplitString(MasterLine, 3))
+                            ELSE
+                                MoreMaster &larr; FALSE
+                        ENDIF
+                    ELSE
+                        // MasterID > TransID: Transaction ID does not exist in master
+                        WRITEFILE "AuditErrors.txt", TransID &amp; ",CUSTOMER_NOT_FOUND," &amp; NUM_TO_STR(TransAmount)
+                        IF NOT EOF("Transactions.txt")
+                            THEN
+                                READFILE "Transactions.txt", TransLine
+                                TransID &larr; SplitString(TransLine, 1)
+                                TransType &larr; SplitString(TransLine, 2)
+                                TransAmount &larr; STR_TO_NUM(SplitString(TransLine, 3))
+                            ELSE
+                                MoreTrans &larr; FALSE
+                        ENDIF
+                ENDIF
+        ENDIF
+    ENDWHILE
+
+    // Drain remaining master accounts
+    WHILE MoreMaster = TRUE
+        WRITEFILE "NewMaster.txt", MasterID &amp; "," &amp; CustomerName &amp; "," &amp; NUM_TO_STR(Balance)
+        IF NOT EOF("OldMaster.txt")
+            THEN
+                READFILE "OldMaster.txt", MasterLine
+                MasterID &larr; SplitString(MasterLine, 1)
+                CustomerName &larr; SplitString(MasterLine, 2)
+                Balance &larr; STR_TO_NUM(SplitString(MasterLine, 3))
+            ELSE
+                MoreMaster &larr; FALSE
+        ENDIF
+    ENDWHILE
+
+    // Drain remaining unmatched transactions
+    WHILE MoreTrans = TRUE
+        WRITEFILE "AuditErrors.txt", TransID &amp; ",CUSTOMER_NOT_FOUND," &amp; NUM_TO_STR(TransAmount)
+        IF NOT EOF("Transactions.txt")
+            THEN
+                READFILE "Transactions.txt", TransLine
+                TransID &larr; SplitString(TransLine, 1)
+                TransType &larr; SplitString(TransLine, 2)
+                TransAmount &larr; STR_TO_NUM(SplitString(TransLine, 3))
+            ELSE
+                MoreTrans &larr; FALSE
+        ENDIF
+    ENDWHILE
+
+    CLOSEFILE "OldMaster.txt"
+    CLOSEFILE "Transactions.txt"
+    CLOSEFILE "NewMaster.txt"
+    CLOSEFILE "AuditErrors.txt"
+ENDPROCEDURE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- FINAL SUBMISSION & REPORT MODAL                                          -->
+  <!-- ========================================================================= -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="color: var(--primary-light); margin-bottom: 10px;">📋 Grand Master Paper 2 Candidate Submission & Diagnostic Transcript</h2>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">
+      Candidate: <strong>MAI ĐĂNG THÀNH</strong> | Exam: <strong>Cambridge 9618/22 Final Grand Master Paper 2 (75 Marks)</strong>
+    </p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="stat-answered">0 / 7</div>
+        <div class="stat-label">Questions Attempted</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-time">00:00:00</div>
+        <div class="stat-label">Total Time Elapsed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color: var(--success);" id="stat-status">READY</div>
+        <div class="stat-label">Submission Status</div>
+      </div>
+    </div>
+
+    <textarea class="export-box" id="export-text" readonly></textarea>
+
+    <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="btn" onclick="downloadSubmissionFile()">💾 Download Submission (.txt)</button>
+      <button class="btn btn-secondary" onclick="window.print()">🖨️ Print Exam / PDF</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('report-modal').style.display='none'">✖ Close Modal</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==========================================
+// EXAM TIMER (2 HOURS = 7200 SECONDS)
+// ==========================================
+let totalSeconds = 7200;
+let timerRunning = true;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  let formatted = 
+    String(hrs).padStart(2, '0') + ':' + 
+    String(mins).padStart(2, '0') + ':' + 
+    String(secs).padStart(2, '0');
+  let el = document.getElementById('exam-timer');
+  if (el) el.textContent = formatted;
+
+  if (totalSeconds <= 600) {
+    if (el) el.style.color = '#dc2626';
+  }
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (timerRunning) {
+      if (totalSeconds > 0) {
+        totalSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        alert('⏰ Official Exam Time Expired (2 Hours)! Please submit your exam.');
+      }
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  let btn = document.getElementById('timer-toggle-btn');
+  if (btn) btn.textContent = timerRunning ? '⏸️ Pause' : '▶️ Resume';
+}
+
+function resetTimer() {
+  if (confirm('Are you sure you want to reset the exam timer back to 02:00:00?')) {
+    totalSeconds = 7200;
+    timerRunning = true;
+    updateTimerDisplay();
+    let btn = document.getElementById('timer-toggle-btn');
+    if (btn) btn.textContent = '⏸️ Pause';
+  }
+}
+
+startTimer();
+
+// ==========================================
+// TOGGLE MARK SCHEMES
+// ==========================================
+let msVisible = false;
+function toggleMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 7; i++) {
+    let el = document.getElementById('ms-q' + i);
+    if (el) {
+      if (msVisible) el.classList.add('show');
+      else el.classList.remove('show');
+    }
+  }
+  let btn = document.getElementById('ms-toggle-btn');
+  if (btn) btn.textContent = msVisible ? '🙈 Hide Mark Schemes' : '👁️ Toggle Mark Schemes';
+}
+
+// ==========================================
+// SUBMIT EXAM & GENERATE TRANSCRIPT
+// ==========================================
+function submitExamAndGenerateReport() {
+  let timeSpentSecs = 7200 - totalSeconds;
+  let spentHrs = Math.floor(timeSpentSecs / 3600);
+  let spentMins = Math.floor((timeSpentSecs % 3600) / 60);
+  let spentSecs = timeSpentSecs % 60;
+  let timeStr = `${String(spentHrs).padStart(2, '0')}:${String(spentMins).padStart(2, '0')}:${String(spentSecs).padStart(2, '0')}`;
+
+  let answeredCount = 0;
+  for (let i = 1; i <= 7; i++) {
+    let card = document.getElementById('card-q' + i);
+    if (card) {
+      let inputs = card.querySelectorAll('input, textarea');
+      let hasAns = false;
+      inputs.forEach(inp => {
+        if (inp.value && inp.value.trim().length > 0) hasAns = true;
+      });
+      if (hasAns) answeredCount++;
+    }
+  }
+
+  document.getElementById('stat-answered').textContent = `${answeredCount} / 7`;
+  document.getElementById('stat-time').textContent = timeStr;
+
+  let sub = `================================================================================
+CAMBRIDGE INTERNATIONAL AS LEVEL COMPUTER SCIENCE (9618)
+PAPER 2: PROBLEM-SOLVING & PROGRAMMING SKILLS (GRAND MASTER HARDEST EDITION)
+OFFICIAL CANDIDATE SUBMISSION TRANSCRIPT
+================================================================================
+Candidate Name: MAI ĐĂNG THÀNH
+Date of Examination: 13/10/2026
+Standard Time Limit: 2 Hours 00 Minutes (120 Mins)
+Candidate Time Taken: ${timeStr}
+Questions Attempted: ${answeredCount} / 7 Questions
+Total Marks: 75 Marks
+================================================================================
+
+`;
+
+  // Q1
+  sub += `--- QUESTION 1: EXPRESSIONS & ERROR MECHANICS [8 Marks] ---
+`;
+  sub += `1(a) Table Evaluations:
+`;
+  sub += `  Expr 1 Result: ${document.getElementById('q1_a1_res').value.trim() || '[No Answer]'} | Type: ${document.getElementById('q1_a1_type').value.trim() || '[No Answer]'}
+`;
+  sub += `  Expr 2 Result: ${document.getElementById('q1_a2_res').value.trim() || '[No Answer]'} | Type: ${document.getElementById('q1_a2_type').value.trim() || '[No Answer]'}
+`;
+  sub += `  Expr 3 Result: ${document.getElementById('q1_a3_res').value.trim() || '[No Answer]'} | Type: ${document.getElementById('q1_a3_type').value.trim() || '[No Answer]'}
+`;
+  sub += `1(b) Coercion vs Casting:
+${document.getElementById('q1_b_casting').value.trim() || '[No Answer]'}
+`;
+  sub += `1(c)(i) Error Category & Cause:
+${document.getElementById('q1_c1_error').value.trim() || '[No Answer]'}
+`;
+  sub += `1(c)(ii) Corrected Statement:
+${document.getElementById('q1_c2_fix').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q2
+  sub += `--- QUESTION 2: RECURSION & TRACE TABLE [10 Marks] ---
+`;
+  sub += `2(a) Recursion Definition & Components:
+${document.getElementById('q2_a_definition').value.trim() || '[No Answer]'}
+`;
+  sub += `2(b) Trace Table for FastPower(3, 5):
+`;
+  sub += `  Level 1 (FastPower(3, 5)): Action = ${document.getElementById('q2_b_l1').value.trim() || '-'}
+`;
+  sub += `  Level 2: Call=${document.getElementById('q2_b_l2_call').value.trim() || '-'} | Base=${document.getElementById('q2_b_l2_base').value.trim() || '-'} | Exp=${document.getElementById('q2_b_l2_exp').value.trim() || '-'} | Action=${document.getElementById('q2_b_l2_act').value.trim() || '-'}
+`;
+  sub += `  Level 3: Call=${document.getElementById('q2_b_l3_call').value.trim() || '-'} | Base=${document.getElementById('q2_b_l3_base').value.trim() || '-'} | Exp=${document.getElementById('q2_b_l3_exp').value.trim() || '-'} | Action=${document.getElementById('q2_b_l3_act').value.trim() || '-'}
+`;
+  sub += `  Level 4: Call=${document.getElementById('q2_b_l4_call').value.trim() || '-'} | Base=${document.getElementById('q2_b_l4_base').value.trim() || '-'} | Exp=${document.getElementById('q2_b_l4_exp').value.trim() || '-'} | Action=${document.getElementById('q2_b_l4_act').value.trim() || '-'}
+`;
+  sub += `  Level 5: Call=${document.getElementById('q2_b_l5_call').value.trim() || '-'} | Base=${document.getElementById('q2_b_l5_base').value.trim() || '-'} | Exp=${document.getElementById('q2_b_l5_exp').value.trim() || '-'} | Action=${document.getElementById('q2_b_l5_act').value.trim() || '-'}
+`;
+  sub += `  Final Returned Value: ${document.getElementById('q2_b_final').value.trim() || '[No Answer]'}
+`;
+  sub += `2(c) Efficiency Analysis:
+${document.getElementById('q2_c_efficiency').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q3
+  sub += `--- QUESTION 3: CIRCULAR QUEUE ADT [11 Marks] ---
+`;
+  sub += `3(a) Circular Solution Explanation:
+${document.getElementById('q3_a_circular_sol').value.trim() || '[No Answer]'}
+`;
+  sub += `3(b) Enqueue() Pseudocode:
+${document.getElementById('q3_b_enqueue_code').value.trim() || '[No Answer]'}
+`;
+  sub += `3(c) Dequeue() Pseudocode:
+${document.getElementById('q3_c_dequeue_code').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q4
+  sub += `--- QUESTION 4: STRING PARSING & CHECKSUM ALGORITHM [10 Marks] ---
+`;
+  sub += `4(a) Validation vs Verification:
+${document.getElementById('q4_a_val_ver').value.trim() || '[No Answer]'}
+`;
+  sub += `4(b) ValidateProductCode() Pseudocode:
+${document.getElementById('q4_b_code').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q5
+  sub += `--- QUESTION 5: DECISION TABLES & TEST COVERAGE [8 Marks] ---
+`;
+  sub += `5(a) Decision Table Actions:
+`;
+  sub += `  Rule 1: A1=${document.getElementById('q5_a_r1_a1').value.trim()} A2=${document.getElementById('q5_a_r1_a2').value.trim()} A3=${document.getElementById('q5_a_r1_a3').value.trim()}
+`;
+  sub += `  Rule 2: A1=${document.getElementById('q5_a_r2_a1').value.trim()} A2=${document.getElementById('q5_a_r2_a2').value.trim()} A3=${document.getElementById('q5_a_r2_a3').value.trim()}
+`;
+  sub += `  Rule 3: A1=${document.getElementById('q5_a_r3_a1').value.trim()} A2=${document.getElementById('q5_a_r3_a2').value.trim()} A3=${document.getElementById('q5_a_r3_a3').value.trim()}
+`;
+  sub += `  Rule 4: A1=${document.getElementById('q5_a_r4_a1').value.trim()} A2=${document.getElementById('q5_a_r4_a2').value.trim()} A3=${document.getElementById('q5_a_r4_a3').value.trim()}
+`;
+  sub += `  Rule 5: A1=${document.getElementById('q5_a_r5_a1').value.trim()} A2=${document.getElementById('q5_a_r5_a2').value.trim()} A3=${document.getElementById('q5_a_r5_a3').value.trim()}
+`;
+  sub += `  Rule 6: A1=${document.getElementById('q5_a_r6_a1').value.trim()} A2=${document.getElementById('q5_a_r6_a2').value.trim()} A3=${document.getElementById('q5_a_r6_a3').value.trim()}
+`;
+  sub += `  Rule 7: A1=${document.getElementById('q5_a_r7_a1').value.trim()} A2=${document.getElementById('q5_a_r7_a2').value.trim()} A3=${document.getElementById('q5_a_r7_a3').value.trim()}
+`;
+  sub += `  Rule 8: A1=${document.getElementById('q5_a_r8_a1').value.trim()} A2=${document.getElementById('q5_a_r8_a2').value.trim()} A3=${document.getElementById('q5_a_r8_a3').value.trim()}
+`;
+  sub += `5(b) Rule Simplification:
+${document.getElementById('q5_b_simplification').value.trim() || '[No Answer]'}
+`;
+  sub += `5(c) Statement vs Branch Coverage:
+${document.getElementById('q5_c_coverage').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q6
+  sub += `--- QUESTION 6: 2D GRID AIRCRAFT SEATING ALGORITHM [12 Marks] ---
+`;
+  sub += `6(a) Array Declarations:
+${document.getElementById('q6_a_declaration').value.trim() || '[No Answer]'}
+`;
+  sub += `6(b) BookAdjacentSeats() Pseudocode:
+${document.getElementById('q6_b_algorithm').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q7
+  sub += `--- QUESTION 7: MASTER-TRANSACTION TWO-STREAM MERGE [16 Marks] ---
+`;
+  sub += `7(a)(i) Linear Time Justification:
+${document.getElementById('q7_a1_linear_time').value.trim() || '[No Answer]'}
+`;
+  sub += `7(a)(ii) Unsorted File Impact:
+${document.getElementById('q7_a2_unsorted_impact').value.trim() || '[No Answer]'}
+`;
+  sub += `7(b) UpdateCustomerAccounts() Pseudocode:
+${document.getElementById('q7_b_merge_code').value.trim() || '[No Answer]'}
+`;
+
+  document.getElementById('export-text').value = sub;
+  let modal = document.getElementById('report-modal');
+  modal.style.display = 'block';
+  modal.scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadSubmissionFile() {
+  let content = document.getElementById('export-text').value;
+  let blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Paper2_GrandMaster_MaiDangThanh_2026-10-13.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// RENDER ALL MATH WITH KATEX
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+</script>
+</body>
+</html>

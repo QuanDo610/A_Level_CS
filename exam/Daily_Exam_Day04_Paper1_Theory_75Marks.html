@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Paper 1 Theory Fundamentals Official Examination (75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #091e42 0%, #1e3a8a 60%, #1e293b 100%); color: white; padding: 28px 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
+h1 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+.timer-display { font-size: 24px; font-weight: 800; color: #1e3a8a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e3a8a; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 12px; padding: 24px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #1e3a8a; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS - ZERO HINTS IN PLACEHOLDER */
+textarea.input-text { width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.45; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+textarea.code-editor { width: 100%; min-height: 120px; padding: 12px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.5; border-radius: 6px; margin-top: 6px; resize: vertical; tab-size: 4; }
+textarea.code-editor:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+
+input.input-line { width: 100%; max-width: 480px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e293b; color: white; padding: 9px 10px; border: 1px solid #334155; text-align: left; }
+.exam-table td { padding: 9px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #f8fafc; padding: 14px 18px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.5; margin: 10px 0; overflow-x: auto; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #172554; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MS */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f0fdf4; border-left: 4px solid var(--success); padding: 14px; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: #14532d; }
+
+/* REPORT MODAL */
+.report-modal { background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--primary); margin-top: 26px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.export-box { background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 14px; border-radius: 8px; width: 100%; height: 240px; overflow-y: auto; margin-top: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🏛️ Cambridge International AS & A Level Computer Science (9618/11)</h1>
+    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Paper 1: Theory Fundamentals • Official Examination (Series October/November 2024)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🎓 Candidate: <strong>MAI ĐĂNG THÀNH</strong></span>
+      <span class="meta-tag">📅 Exam Date: 01/10/2026</span>
+      <span class="meta-tag">⏱️ Official Exam Duration: 1 Hour 30 Minutes (90 Mins)</span>
+      <span class="meta-tag">🎯 Total Marks: 75 Marks (Full Standard Paper 1)</span>
+      <span class="meta-tag">🌟 Target: Grade A* (≥ 58/75 Marks)</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="control-bar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-weight: 700; color: #475569;">OFFICIAL EXAM TIMER:</span>
+      <span class="timer-display" id="timer">01:30:00</span>
+      <button class="btn btn-secondary" id="btn-timer" onclick="toggleTimer()" style="padding: 6px 14px; font-size: 13px;">Pause</button>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button class="btn" onclick="submitExam()">✅ Submit & Grade Exam</button>
+      <button class="btn btn-secondary" onclick="toggleAllMarkSchemes()">👁️ Toggle Mark Schemes</button>
+    </div>
+  </div>
+
+  <div class="notice-box">
+    <strong>📌 Examination Instructions:</strong>
+    <ul style="margin-left: 20px; margin-top: 4px; line-height: 1.5;">
+      <li>Answer <strong>ALL 8 questions</strong>. Calculators are <strong>NOT</strong> permitted.</li>
+      <li>Write your answers in academic English using precise Cambridge technical terminology.</li>
+      <li><strong>Special reminder from your tutor:</strong> Do NOT leave any blank questions! For calculations (Question 1), show complete intermediate steps including carry/borrow lines. For Question 2 (Databases), write full SQL syntax.</li>
+      <li>When finished, click <strong>"Submit & Grade Exam"</strong> to evaluate your work, view the official Cambridge mark schemes, and download your submission record.</li>
+    </ul>
+  </div>
+
+  <!-- QUESTION 1: DATA REPRESENTATION & BINARY ARITHMETIC -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Data Representation, Number Systems & Binary Subtraction</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/O/N/24 Q1]</span>
+      </div>
+      <span class="marks-badge">[7 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) State one difference between a <strong>tebibyte (TiB)</strong> and a <strong>gigabyte (GB)</strong>.</div>
+      <input type="text" class="input-line" id="q1_a" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Number system conversions:</div>
+      <p style="font-size: 14px; margin-top: 6px;">(i) Convert the unsigned binary integer <code>110001100111</code> into <strong>hexadecimal</strong>:</p>
+      <input type="text" class="input-line" style="max-width: 200px; font-family: monospace;" id="q1_b_i" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+
+      <p style="font-size: 14px; margin-top: 10px;">(ii) Convert the 12-bit two’s complement binary number <code>100110010111</code> into <strong>denary</strong>:</p>
+      <input type="text" class="input-line" style="max-width: 200px; font-family: monospace;" id="q1_b_ii" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+
+      <p style="font-size: 14px; margin-top: 10px;">(iii) Convert the Binary Coded Decimal (BCD) number <code>010101110011</code> into <strong>denary</strong>:</p>
+      <input type="text" class="input-line" style="max-width: 200px; font-family: monospace;" id="q1_b_iii" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Subtract the denary number <strong>23</strong> from the two’s complement binary number <code>01001010</code>. Perform this calculation using binary arithmetic. <strong>Show your working clearly including all carry or borrow bits:</strong></div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Working steps (Show binary conversion of 23, Two's complement of -23, addition and carry line):</label>
+        <textarea class="input-text" style="min-height: 90px; font-family: monospace;" id="q1_c_work" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Final 8-bit Binary Answer:</label>
+        <input type="text" class="input-line" style="font-family: monospace;" id="q1_c_ans" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) State one reason why binary addition and subtraction can result in <strong>overflow</strong>.</div>
+      <input type="text" class="input-line" id="q1_d" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q1">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [7 Marks]:</strong><br>
+        <strong>(a) [1 Mark]:</strong> A tebibyte is a binary prefix ($1 \text{ TiB} = 2^{40} \text{ bytes} = 1,024 \text{ GiB}$) whereas a gigabyte is a denary prefix ($1 \text{ GB} = 10^9 \text{ bytes} = 1,000 \text{ MB}$).<br>
+        <strong>(b)(i) [1 Mark]:</strong> <code>1100 0110 0111</code> → <strong>C67</strong>.<br>
+        <strong>(b)(ii) [1 Mark]:</strong> MSB has weight $-2048$. $-2048 + 256 + 128 + 16 + 4 + 2 + 1 = $ <strong>-1641</strong>.<br>
+        <strong>(b)(iii) [1 Mark]:</strong> <code>0101 0111 0011</code> = <strong>573</strong>.<br>
+        <strong>(c) [2 Marks]:</strong><br>
+        • 1 mark for working: Denary 23 = <code>0001 0111</code>; $-23$ in Two's complement = <code>1110 1001</code>.<br>
+        • Adding $74 + (-23)$:<br>
+        &nbsp;&nbsp;<code>&nbsp;&nbsp;0100 1010</code> (+74)<br>
+        &nbsp;&nbsp;<code>+ 1110 1001</code> (-23)<br>
+        &nbsp;&nbsp;<code>= (1) 0011 0011</code> with carry line <code>1 1 0 0 1 0 0 0</code>.<br>
+        • 1 mark for correct final 8-bit answer: <strong>0011 0011</strong> (denary 51).<br>
+        <strong>(d) [1 Mark]:</strong> The result of the calculation is too large to fit in the allocated number of bits / exceeds the maximum positive or negative limit that can be stored in the register.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2: RELATIONAL DATABASES, NORMALIZATION & SQL -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Relational Databases vs File-Based Approach & SQL DDL/DML</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/O/N/24 Q2]</span>
+      </div>
+      <span class="marks-badge">[17 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A repair shop repairs electronic devices (e.g. mobile phones, tablet computers). The shop owner currently stores the repair data using a <strong>file-based approach</strong>.</div>
+      
+      <p style="font-size: 14px; margin-top: 6px;">(a) Give <strong>one limitation</strong> of using a file-based approach to store the data, and explain how a <strong>relational database</strong> addresses this limitation:</p>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Limitation of file-based approach:</label>
+        <input type="text" class="input-line" id="q2_a_lim" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">How relational database addresses this limitation:</label>
+        <textarea class="input-text" id="q2_a_sol" placeholder=""></textarea>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) The repair database <code>FIXIT</code> is designed to include the following four tables:</div>
+      <div class="code-box">PART(PartID, Description, Price, SupplierID)
+CUSTOMER(CustomerID, FirstName, LastName, ContactNumber)
+REPAIR(RepairNumber, StartDate, EndDate, CustomerID, Device)
+REPAIR_PART(PartID, RepairNumber, Quantity)</div>
+
+      <p style="font-size: 14px; margin-top: 8px;">(i) State the relationship between:</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-bottom: 8px;">
+        <div>
+          <label style="font-size: 13px; font-weight: 600;"><code>CUSTOMER</code> and <code>REPAIR</code>:</label>
+          <input type="text" class="input-line" id="q2_b_i_cr" placeholder="">
+        </div>
+        <div>
+          <label style="font-size: 13px; font-weight: 600;"><code>REPAIR</code> and <code>REPAIR_PART</code>:</label>
+          <input type="text" class="input-line" id="q2_b_i_rrp" placeholder="">
+        </div>
+        <div>
+          <label style="font-size: 13px; font-weight: 600;"><code>PART</code> and <code>REPAIR_PART</code>:</label>
+          <input type="text" class="input-line" id="q2_b_i_prp" placeholder="">
+        </div>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+
+      <p style="font-size: 14px; margin: 12px 0 6px 0;">(ii) Sample data for the table <code>REPAIR_PART</code> is shown below:</p>
+      <table class="exam-table" style="max-width: 480px;">
+        <thead><tr><th>PartID</th><th>RepairNumber</th><th>Quantity</th></tr></thead>
+        <tbody>
+          <tr><td>ACD128SA</td><td>0022</td><td>3</td></tr>
+          <tr><td>PPOR543DWW</td><td>0022</td><td>1</td></tr>
+          <tr><td>TR453</td><td>0023</td><td>1</td></tr>
+          <tr><td>PPOR543DWW</td><td>0023</td><td>2</td></tr>
+          <tr><td>WED5</td><td>0024</td><td>5</td></tr>
+        </tbody>
+      </table>
+
+      <p style="font-size: 14px; margin-bottom: 4px;">Write an SQL script to <strong>define and create</strong> the table <code>REPAIR_PART</code>. Include appropriate data types, constraints (e.g. <code>NOT NULL</code>), and a <strong>composite primary key</strong>:</p>
+      <textarea class="code-editor" id="q2_b_ii_sql" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[5 Marks]</span>
+
+      <p style="font-size: 14px; margin: 12px 0 6px 0;">(iii) A new table <code>INVOICE</code> stores data about supplier invoices:</p>
+      <div class="code-box">INVOICE(InvoiceID, SupplierID, AmountDue, Paid, DatePaid)</div>
+      <table class="exam-table" style="max-width: 580px;">
+        <thead><tr><th>InvoiceID</th><th>SupplierID</th><th>AmountDue</th><th>Paid</th><th>DatePaid</th></tr></thead>
+        <tbody>
+          <tr><td>000001</td><td>JK675</td><td>22.50</td><td>TRUE</td><td>01/01/2024</td></tr>
+          <tr><td>000002</td><td>WR443</td><td>358.99</td><td>FALSE</td><td></td></tr>
+          <tr><td>000003</td><td>JK675</td><td>10.21</td><td>FALSE</td><td></td></tr>
+        </tbody>
+      </table>
+
+      <p style="font-size: 14px; margin-bottom: 4px;">Write an SQL query to return the <strong>total amount due</strong> (sum of <code>AmountDue</code>) to the supplier with ID <code>'JK675'</code> for all invoices that have <strong>not currently been paid</strong>:</p>
+      <textarea class="code-editor" style="min-height: 80px;" id="q2_b_iii_sql" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Write an academic definition for each of the following relational database terms:</div>
+      <div style="margin-bottom: 8px;">
+        <label style="font-size: 13px; font-weight: 600;">Referential integrity:</label>
+        <textarea class="input-text" style="min-height: 50px;" id="q2_c_ref" placeholder=""></textarea>
+      </div>
+      <div style="margin-bottom: 8px;">
+        <label style="font-size: 13px; font-weight: 600;">Candidate key:</label>
+        <textarea class="input-text" style="min-height: 50px;" id="q2_c_cand" placeholder=""></textarea>
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Tuple:</label>
+        <textarea class="input-text" style="min-height: 50px;" id="q2_c_tup" placeholder=""></textarea>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q2">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [17 Marks]:</strong><br>
+        <strong>(a) [3 Marks]:</strong><br>
+        • <em>Limitation:</em> Data redundancy / duplication (OR Data inconsistency / poor data integrity, OR Program-data dependence).<br>
+        • <em>Explanation:</em> Relational databases split entities into normalized linked tables where each data item is stored only once, ensuring data consistency and enabling DBMS independence.<br>
+        <strong>(b)(i) [3 Marks]:</strong><br>
+        • CUSTOMER to REPAIR: <strong>One-to-many (1:M)</strong>.<br>
+        • REPAIR to REPAIR_PART: <strong>One-to-many (1:M)</strong>.<br>
+        • PART to REPAIR_PART: <strong>One-to-many (1:M)</strong>.<br>
+        <strong>(b)(ii) [5 Marks]:</strong><br>
+        • 1 mark: <code>CREATE TABLE REPAIR_PART (...)</code>.<br>
+        • 1 mark: <code>PartID VARCHAR(20) NOT NULL</code> and <code>RepairNumber VARCHAR(4) NOT NULL</code>.<br>
+        • 1 mark: <code>Quantity INTEGER NOT NULL</code>.<br>
+        • 1 mark: Constraints (<code>NOT NULL</code> on key attributes).<br>
+        • 1 mark: <code>PRIMARY KEY (PartID, RepairNumber)</code> designated as composite key.<br>
+        <em>Model Script:</em><br>
+        <code>CREATE TABLE REPAIR_PART (<br>
+        &nbsp;&nbsp;PartID VARCHAR(20) NOT NULL,<br>
+        &nbsp;&nbsp;RepairNumber VARCHAR(10) NOT NULL,<br>
+        &nbsp;&nbsp;Quantity INTEGER NOT NULL,<br>
+        &nbsp;&nbsp;PRIMARY KEY (PartID, RepairNumber)<br>
+        );</code><br>
+        <strong>(b)(iii) [3 Marks]:</strong><br>
+        • 1 mark: <code>SELECT SUM(AmountDue)</code>.<br>
+        • 1 mark: <code>FROM INVOICE</code>.<br>
+        • 1 mark: <code>WHERE SupplierID = "JK675" AND Paid = FALSE;</code>.<br>
+        <strong>(c) [3 Marks]:</strong><br>
+        • <strong>Referential integrity:</strong> The rule that ensures relationships between tables remain consistent; any foreign key value must match an existing primary key value in the referenced table or be null.<br>
+        • <strong>Candidate key:</strong> An attribute or minimal set of attributes that uniquely identifies each tuple in a relation, eligible to be selected as the primary key.<br>
+        • <strong>Tuple:</strong> A single row / record in a relational database table, representing one instance of an entity.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3: CPU ARCHITECTURE, PORTS, MEMORY & OPTICAL STORAGE -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Processor Architecture, Ports, RAM Types & Optical Media</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/O/N/24 Q3]</span>
+      </div>
+      <span class="marks-badge">[16 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) State the primary purpose of the <strong>system clock</strong> and the <strong>Control Unit (CU)</strong> in a CPU:</div>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">System clock:</label>
+        <input type="text" class="input-line" id="q3_a_clock" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Control Unit (CU):</label>
+        <input type="text" class="input-line" id="q3_a_cu" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Processor performance & hardware ports:</div>
+      <p style="font-size: 14px; margin-bottom: 4px;">(i) The number of cores affects computer performance. Identify <strong>one other feature of a processor</strong> that affects performance and state why it affects performance:</p>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Feature:</label>
+        <input type="text" class="input-line" id="q3_b_i_feat" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Why it affects performance:</label>
+        <textarea class="input-text" style="min-height: 50px;" id="q3_b_i_reason" placeholder=""></textarea>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+
+      <p style="font-size: 14px; margin: 12px 0 4px 0;">(ii) A solid-state flash memory drive is automatically recognised by the computer when plugged into a port. Identify an appropriate port, and explain how this port provides an <strong>automatic plug-and-play connection</strong>:</p>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Port type:</label>
+        <input type="text" class="input-line" id="q3_b_ii_port" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Explanation of automatic connection:</label>
+        <textarea class="input-text" id="q3_b_ii_exp" placeholder=""></textarea>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Identify <strong>two disadvantages</strong> of using Dynamic RAM (DRAM) instead of Static RAM (SRAM) in a computer system:</div>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Disadvantage 1:</label>
+        <input type="text" class="input-line" id="q3_c_d1" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Disadvantage 2:</label>
+        <input type="text" class="input-line" id="q3_c_d2" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) Optical disc storage & buffers:</div>
+      <p style="font-size: 14px; margin-bottom: 4px;">(i) Describe the <strong>principal operation of an optical disc reader/writer</strong> (CD/DVD/Blu-ray):</p>
+      <textarea class="input-text" style="min-height: 100px;" id="q3_d_i" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+
+      <p style="font-size: 14px; margin: 12px 0 4px 0;">(ii) The computer uses a <strong>buffer</strong> when writing streaming temperature data to the optical disc. Explain the use of a buffer during optical disc writing:</p>
+      <textarea class="input-text" id="q3_d_ii" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q3">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [16 Marks]:</strong><br>
+        <strong>(a) [2 Marks]:</strong><br>
+        • <em>System clock:</em> Generates continuous timing electrical pulses on the control bus to synchronize CPU operations and the Fetch-Execute cycle.<br>
+        • <em>Control Unit:</em> Coordinates and synchronizes the activities of CPU components; fetches, decodes instructions, and directs data flow along buses.<br>
+        <strong>(b)(i) [2 Marks]:</strong><br>
+        • <em>Feature:</em> Clock speed (Higher clock speed → more F-E cycles executed per second / higher throughput). OR Bus width (wider bus transfers more data/address bits simultaneously). OR Cache size.<br>
+        <strong>(b)(ii) [3 Marks]:</strong><br>
+        • <em>Port:</em> <strong>USB (Universal Serial Bus)</strong> (or USB-C).<br>
+        • <em>Explanation:</em> A voltage change occurs on data lines when plugged in; the computer detects this voltage change; device sends its device descriptor code to the host; OS looks up the device ID and loads the matching device driver.<br>
+        <strong>(c) [2 Marks]:</strong><br>
+        • DRAM requires constant refresh cycles (thousands of times per second) as charge leaks from capacitors.<br>
+        • Slower access / read-write times compared to SRAM.<br>
+        <strong>(d)(i) [4 Marks]:</strong><br>
+        • A motor spins the disc at a constant linear/angular velocity.<br>
+        • A laser diode shines a focused light beam onto the reflective surface spiral track.<br>
+        • Disc surface contains pits (indentations) and lands (flat surfaces).<br>
+        • When light hits a pit or land transition, light is scattered / reflected differently.<br>
+        • A photodiode/light sensor detects reflected light intensity and converts transitions into binary 1s and 0s.<br>
+        <strong>(d)(ii) [3 Marks]:</strong><br>
+        • Temporary memory storage compensating for the speed difference between processor and slow mechanical optical drive.<br>
+        • Prevents buffer underrun errors (which would ruin the optical disc burn).<br>
+        • Sends interrupt signals when the buffer needs more data or is full.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4: OS TASKS, BACKUP, COMPRESSION & IDE TOOLS -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: OS File Management, Backup, Compression & IDE Features</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/O/N/24 Q4]</span>
+      </div>
+      <span class="marks-badge">[17 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Operating System utility & file management:</div>
+      <p style="font-size: 14px; margin-bottom: 4px;">(i) Describe the <strong>file management tasks</strong> carried out by an OS:</p>
+      <textarea class="input-text" id="q4_a_i" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(ii) Explain the need for <strong>back-up software</strong>:</p>
+      <textarea class="input-text" id="q4_a_ii" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) File compression:</div>
+      <p style="font-size: 14px; margin-bottom: 4px;">(i) A student compresses a file before emailing it to a teacher. Explain <strong>three benefits to the teacher</strong> of receiving a compressed file attachment:</p>
+      <textarea class="input-text" id="q4_b_i" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(ii) Describe <strong>one lossless compression method</strong> used on text files (e.g. Run-Length Encoding or Huffman coding or Dictionary-based):</p>
+      <textarea class="input-text" id="q4_b_ii" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain the benefits to a student of using <strong>program library routines</strong> when developing software:</div>
+      <textarea class="input-text" id="q4_c" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) IDE Features:</div>
+      <p style="font-size: 14px; margin-bottom: 4px;">(i) One presentation feature in an IDE is <em>prettyprint</em>. Identify and describe <strong>one other presentation feature</strong>:</p>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Feature:</label>
+        <input type="text" class="input-line" id="q4_d_i_feat" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Description:</label>
+        <input type="text" class="input-line" id="q4_d_i_desc" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(ii) One debugging feature is <em>single stepping</em>. Identify and describe <strong>one other debugging feature</strong>:</p>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Feature:</label>
+        <input type="text" class="input-line" id="q4_d_ii_feat" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Description:</label>
+        <input type="text" class="input-line" id="q4_d_ii_desc" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q4">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [17 Marks]:</strong><br>
+        <strong>(a)(i) [2 Marks]:</strong> Manages directory/folder hierarchies; manages file access permissions (read/write/execute); allocates clusters/sectors in FAT/NTFS; maintains file attributes.<br>
+        <strong>(a)(ii) [2 Marks]:</strong> Creates copies of data to protect against hardware failure, accidental deletion, or ransomware corruption, enabling system restoration.<br>
+        <strong>(b)(i) [3 Marks]:</strong> Faster download time over internet; uses less bandwidth; takes up less storage space on teacher's email server / drive.<br>
+        <strong>(b)(ii) [3 Marks]:</strong> <em>Dictionary-based compression:</em> Scans text file for repeated words/phrases; creates a dictionary mapping each unique phrase to a short binary token/index; replaces occurrences with the token; original text reconstructed perfectly without any loss of data.<br>
+        <strong>(c) [3 Marks]:</strong> Code is pre-written and thoroughly tested (more reliable/robust); saves development and debugging time; allows use of complex routines without needing specialist expertise.<br>
+        <strong>(d)(i) [2 Marks]:</strong> <strong>Code folding / expand-collapse blocks:</strong> Hides blocks of code not currently being worked on. OR Auto-indentation.<br>
+        <strong>(d)(ii) [2 Marks]:</strong> <strong>Breakpoints:</strong> Pauses code execution at a set point so variables and memory can be inspected. OR Variable watch window.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5: SENSORS, LOGIC CRITERIA & MONITORING VS CONTROL -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Sensors, Boolean Logic Expressions & System Classification</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/O/N/24 Q5]</span>
+      </div>
+      <span class="marks-badge">[6 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Identify the most appropriate type of sensor for each scenario:</div>
+      <table class="exam-table">
+        <thead><tr><th style="width: 50%;">Scenario</th><th>Appropriate Type of Sensor</th></tr></thead>
+        <tbody>
+          <tr><td>A door is open.</td><td><input type="text" class="input-line" id="q5_a_s1" placeholder=""></td></tr>
+          <tr><td>The external daylight level is below a set amount.</td><td><input type="text" class="input-line" id="q5_a_s2" placeholder=""></td></tr>
+          <tr><td>A person is detected within 2 metres.</td><td><input type="text" class="input-line" id="q5_a_s3" placeholder=""></td></tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A security system operates a floodlight (X) and an audio alarm (Y) based on binary parameters:</div>
+      <table class="exam-table" style="max-width: 580px;">
+        <thead><tr><th>Parameter</th><th>Description</th><th>Binary 1</th><th>Binary 0</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>External daylight level</td><td>Low</td><td>High</td></tr>
+          <tr><td>B</td><td>Front door</td><td>Open</td><td>Closed</td></tr>
+          <tr><td>C</td><td>Person detected within 2 m</td><td>Detected</td><td>Not detected</td></tr>
+          <tr><td>D</td><td>Back door</td><td>Open</td><td>Closed</td></tr>
+          <tr><td>E</td><td>Security system master switch</td><td>Switched on</td><td>Switched off</td></tr>
+        </tbody>
+      </table>
+
+      <ul style="margin-left: 20px; font-size: 14px; margin-bottom: 8px;">
+        <li>Floodlight turns on ($X = 1$) if: <em>the security system is switched on AND the external daylight level is low AND a person is detected within 2 m.</em></li>
+        <li>Audio alarm turns on ($Y = 1$) if: <em>the security system is switched on AND (one or more doors are open, OR a person is detected within 2 m).</em></li>
+      </ul>
+
+      <p style="font-size: 14px; margin-bottom: 4px;">Write the Boolean logic expressions for $X$ and $Y$:</p>
+      <div style="margin-bottom: 8px;">
+        <label style="font-size: 13.5px; font-weight: 600;">X = </label>
+        <input type="text" class="input-line" id="q5_b_x" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13.5px; font-weight: 600;">Y = </label>
+        <input type="text" class="input-line" id="q5_b_y" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain whether the security system is an example of a <strong>monitoring system</strong> or a <strong>control system</strong>. Justify your answer using Cambridge criteria:</div>
+      <textarea class="input-text" id="q5_c_just" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q5">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [6 Marks]:</strong><br>
+        <strong>(a) [1 Mark]:</strong><br>
+        • Door open: Magnetic / Reed switch (or proximity sensor / contact switch).<br>
+        • Daylight: Light sensor / LDR / photodiode.<br>
+        • Person within 2m: Passive Infrared (PIR) sensor / motion sensor / ultrasonic sensor.<br>
+        <strong>(b) [2 Marks]:</strong><br>
+        • $X = E \text{ AND } A \text{ AND } C$<br>
+        • $Y = E \text{ AND } (B \text{ OR } D \text{ OR } C)$<br>
+        <strong>(c) [3 Marks]:</strong><br>
+        • <strong>Control system.</strong><br>
+        • The system does not just record/display values, it takes direct automated action based on sensor inputs.<br>
+        • Microprocessor outputs signals to actuators (switches on the floodlight and sounds the audio siren) without human intervention.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 6: ARTIFICIAL INTELLIGENCE IN AUTOMATED SYSTEMS -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Artificial Intelligence & Computer Vision in ANPR</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/O/N/24 Q6]</span>
+      </div>
+      <span class="marks-badge">[4 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A car park system uses a digital camera to record the registration number plate of each car as it enters and leaves the car park (Automatic Number Plate Recognition - ANPR). Explain how <strong>artificial intelligence (AI)</strong> is used in the car park system to identify the car’s registration number:</div>
+      <textarea class="input-text" style="min-height: 120px;" id="q6_resp" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q6">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [4 Marks]:</strong> (1 mark each to max 4)<br>
+        • Camera captures video/still image frames of approaching vehicle.<br>
+        • Computer vision algorithm locates and segments the rectangular plate area (edge detection / contrast analysis).<br>
+        • AI normalises the image (adjusts brightness, contrast, angle, and tilt).<br>
+        • Optical Character Recognition (OCR) / Deep Neural Network segments individual characters.<br>
+        • Machine learning model compares character features against trained datasets to recognize alphanumeric characters.<br>
+        • System performs syntax checking (matches recognized format against national license plate rules).
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7: SOFTWARE LICENCES -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Software Licences - Shareware vs Commercial</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/O/N/24 Q7]</span>
+      </div>
+      <span class="marks-badge">[4 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Give <strong>two benefits</strong> of distributing software using a <strong>shareware software licence</strong>:</div>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Benefit 1:</label>
+        <input type="text" class="input-line" id="q7_a_b1" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Benefit 2:</label>
+        <input type="text" class="input-line" id="q7_a_b2" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Give <strong>two benefits</strong> of distributing software using a <strong>commercial software licence</strong>:</div>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Benefit 1:</label>
+        <input type="text" class="input-line" id="q7_b_b1" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Benefit 2:</label>
+        <input type="text" class="input-line" id="q7_b_b2" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q7">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [4 Marks]:</strong><br>
+        <strong>(a) [2 Marks]:</strong><br>
+        • Users can try software before purchasing (trial period), increasing product adoption.<br>
+        • Acts as free viral advertising / widespread organic distribution without heavy marketing costs.<br>
+        <strong>(b) [2 Marks]:</strong><br>
+        • Generates guaranteed direct revenue for the software company / creators.<br>
+        • Source code is kept proprietary and protected against unauthorized copying or reverse engineering.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 8: PROCESSOR REGISTERS & VON NEUMANN MODEL -->
+  <div class="q-card" id="card-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Von Neumann Architecture & Processor Registers</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/O/N/24 Q8]</span>
+      </div>
+      <span class="marks-badge">[4 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe the purpose of the <strong>Status Register (SR)</strong> in a processor:</div>
+      <textarea class="input-text" id="q8_a_sr" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify <strong>two differences</strong> between <strong>general-purpose registers</strong> and <strong>special-purpose registers</strong>:</div>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Difference 1:</label>
+        <input type="text" class="input-line" id="q8_b_d1" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Difference 2:</label>
+        <input type="text" class="input-line" id="q8_b_d2" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q8">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [4 Marks]:</strong><br>
+        <strong>(a) [2 Marks]:</strong><br>
+        • Contains individual 1-bit condition flags that record the outcome of arithmetic and logic operations (e.g. Zero flag Z, Carry flag C, Negative flag N, Overflow flag V).<br>
+        • Used by conditional branch/jump instructions (e.g. <code>JPE</code>, <code>JPN</code>) and interrupt handling mechanisms.<br>
+        <strong>(b) [2 Marks]:</strong><br>
+        • General-purpose registers (e.g. ACC, IX) can store arbitrary temporary data or addresses manipulated directly by the programmer.<br>
+        • Special-purpose registers (e.g. PC, CIR, MAR, MDR, SR) have a dedicated hardware function in executing the Fetch-Execute cycle and cannot be used for general variable storage.
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMISSION & GRADING SUMMARY MODAL -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="color: #1e3a8a; margin-bottom: 8px;">📋 Diagnostic Examination Report & Submission</h2>
+    <p style="font-size: 14px; color: #475569;">Candidate: <strong>MAI ĐĂNG THÀNH</strong> | Exam: <strong>Cambridge AS Level 9618/11 Paper 1 (75 Marks)</strong></p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="summary-answered">0 / 8</div>
+        <div class="stat-label">Fields Completed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="summary-blanks" style="color: #dc2626;">0</div>
+        <div class="stat-label">Blank Fields Left</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="summary-time">00:00</div>
+        <div class="stat-label">Elapsed Time</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color: #059669;">75 Marks</div>
+        <div class="stat-label">Paper Total</div>
+      </div>
+    </div>
+
+    <p style="font-size: 13.5px; color: #334155; margin-top: 10px;">
+      💾 <strong>Submission Record Generated:</strong> A clean diagnostic text file has been created. Download it below to send to your teacher for official grading.
+    </p>
+
+    <textarea class="export-box" id="export-text" readonly></textarea>
+
+    <div style="display: flex; gap: 12px; margin-top: 14px;">
+      <button class="btn" onclick="downloadSubmissionFile()">📥 Download Submission (.txt)</button>
+      <button class="btn btn-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Review All Questions & Mark Schemes</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// TIMER LOGIC (90 MINUTES)
+let totalSeconds = 90 * 60;
+let timerInterval = null;
+let isPaused = false;
+let elapsedSeconds = 0;
+
+function updateTimerDisplay() {
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  document.getElementById('timer').innerText = 
+    `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (!isPaused && totalSeconds > 0) {
+      totalSeconds--;
+      elapsedSeconds++;
+      updateTimerDisplay();
+      if (totalSeconds === 0) {
+        clearInterval(timerInterval);
+        alert('⏱️ Time is up! 90 minutes have elapsed. Please submit your Paper 1 exam now.');
+      }
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  isPaused = !isPaused;
+  document.getElementById('btn-timer').innerText = isPaused ? 'Resume' : 'Pause';
+}
+
+startTimer();
+
+// TOGGLE ALL MARK SCHEMES
+let msVisible = false;
+function toggleAllMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 8; i++) {
+    let fb = document.getElementById(`fb-q${i}`);
+    if (fb) {
+      if (msVisible) fb.classList.add('show');
+      else fb.classList.remove('show');
+    }
+  }
+}
+
+// SUBMISSION & REPORT GENERATION
+function submitExam() {
+  isPaused = true;
+  document.getElementById('btn-timer').innerText = 'Resume';
+
+  // Show all mark schemes
+  msVisible = true;
+  for (let i = 1; i <= 8; i++) {
+    let fb = document.getElementById(`fb-q${i}`);
+    if (fb) fb.classList.add('show');
+  }
+
+  // Count answered vs blank
+  let inputs = document.querySelectorAll('input.input-line, textarea.input-text, textarea.code-editor');
+  let blankCount = 0;
+  let filledCount = 0;
+
+  inputs.forEach(inp => {
+    if (!inp.value.trim()) blankCount++;
+    else filledCount++;
+  });
+
+  let elHrs = Math.floor(elapsedSeconds / 3600);
+  let elMins = Math.floor((elapsedSeconds % 3600) / 60);
+  let elSecs = elapsedSeconds % 60;
+  let timeStr = `${elHrs}h ${elMins}m ${elSecs}s`;
+
+  document.getElementById('summary-answered').innerText = `${filledCount} Fields`;
+  document.getElementById('summary-blanks').innerText = blankCount;
+  document.getElementById('summary-time').innerText = timeStr;
+
+  // Generate Submission Text File
+  let sub = `================================================================================
+CAMBRIDGE INTERNATIONAL AS LEVEL COMPUTER SCIENCE (9618/11)
+PAPER 1: THEORY FUNDAMENTALS - OFFICIAL EXAMINATION SUBMISSION
+Candidate: MAI ĐĂNG THÀNH
+Exam Date: 2026-10-01
+Series: October/November 2024 (Variant 11)
+Time Elapsed: ${timeStr}
+Total Questions: 8 Questions (75 Marks)
+================================================================================\n\n`;
+
+  // Q1
+  sub += `--- QUESTION 1: DATA REPRESENTATION & BINARY SUBTRACTION [7 Marks] ---\n`;
+  sub += `1(a) TiB vs GB Difference: ${document.getElementById('q1_a').value.trim() || '[No Answer]'}\n`;
+  sub += `1(b)(i) Binary to Hex: ${document.getElementById('q1_b_i').value.trim() || '[No Answer]'}\n`;
+  sub += `1(b)(ii) Two's Comp to Denary: ${document.getElementById('q1_b_ii').value.trim() || '[No Answer]'}\n`;
+  sub += `1(b)(iii) BCD to Denary: ${document.getElementById('q1_b_iii').value.trim() || '[No Answer]'}\n`;
+  sub += `1(c) Working (Two's complement subtraction 01001010 - 23):\n${document.getElementById('q1_c_work').value.trim() || '[No Answer]'}\n`;
+  sub += `1(c) Final Binary Answer: ${document.getElementById('q1_c_ans').value.trim() || '[No Answer]'}\n`;
+  sub += `1(d) Reason for Overflow: ${document.getElementById('q1_d').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q2
+  sub += `--- QUESTION 2: RELATIONAL DATABASES, ER & SQL [17 Marks] ---\n`;
+  sub += `2(a) File-based Limitation: ${document.getElementById('q2_a_lim').value.trim() || '[No Answer]'}\n`;
+  sub += `    Relational DB Solution: ${document.getElementById('q2_a_sol').value.trim() || '[No Answer]'}\n`;
+  sub += `2(b)(i) CUSTOMER to REPAIR: ${document.getElementById('q2_b_i_cr').value.trim() || '[No Answer]'}\n`;
+  sub += `        REPAIR to REPAIR_PART: ${document.getElementById('q2_b_i_rrp').value.trim() || '[No Answer]'}\n`;
+  sub += `        PART to REPAIR_PART: ${document.getElementById('q2_b_i_prp').value.trim() || '[No Answer]'}\n`;
+  sub += `2(b)(ii) CREATE TABLE REPAIR_PART SQL Script:\n${document.getElementById('q2_b_ii_sql').value.trim() || '[No Answer]'}\n`;
+  sub += `2(b)(iii) Total Amount Due SQL Query:\n${document.getElementById('q2_b_iii_sql').value.trim() || '[No Answer]'}\n`;
+  sub += `2(c) Referential Integrity Definition: ${document.getElementById('q2_c_ref').value.trim() || '[No Answer]'}\n`;
+  sub += `    Candidate Key Definition: ${document.getElementById('q2_c_cand').value.trim() || '[No Answer]'}\n`;
+  sub += `    Tuple Definition: ${document.getElementById('q2_c_tup').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q3
+  sub += `--- QUESTION 3: CPU ARCHITECTURE, PORTS & STORAGE [16 Marks] ---\n`;
+  sub += `3(a) System Clock Purpose: ${document.getElementById('q3_a_clock').value.trim() || '[No Answer]'}\n`;
+  sub += `    Control Unit Purpose: ${document.getElementById('q3_a_cu').value.trim() || '[No Answer]'}\n`;
+  sub += `3(b)(i) Performance Feature: ${document.getElementById('q3_b_i_feat').value.trim() || '[No Answer]'}\n`;
+  sub += `        Reason: ${document.getElementById('q3_b_i_reason').value.trim() || '[No Answer]'}\n`;
+  sub += `3(b)(ii) Port: ${document.getElementById('q3_b_ii_port').value.trim() || '[No Answer]'}\n`;
+  sub += `         Auto Connection Explanation: ${document.getElementById('q3_b_ii_exp').value.trim() || '[No Answer]'}\n`;
+  sub += `3(c) DRAM Disadvantage 1: ${document.getElementById('q3_c_d1').value.trim() || '[No Answer]'}\n`;
+  sub += `    DRAM Disadvantage 2: ${document.getElementById('q3_c_d2').value.trim() || '[No Answer]'}\n`;
+  sub += `3(d)(i) Optical Disc Operation: ${document.getElementById('q3_d_i').value.trim() || '[No Answer]'}\n`;
+  sub += `3(d)(ii) Buffer Explanation: ${document.getElementById('q3_d_ii').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q4
+  sub += `--- QUESTION 4: OS TASKS, BACKUP, COMPRESSION & IDE [17 Marks] ---\n`;
+  sub += `4(a)(i) OS File Management: ${document.getElementById('q4_a_i').value.trim() || '[No Answer]'}\n`;
+  sub += `4(a)(ii) Back-up Need: ${document.getElementById('q4_a_ii').value.trim() || '[No Answer]'}\n`;
+  sub += `4(b)(i) Benefits of Compressed Attachment: ${document.getElementById('q4_b_i').value.trim() || '[No Answer]'}\n`;
+  sub += `4(b)(ii) Lossless Text Compression: ${document.getElementById('q4_b_ii').value.trim() || '[No Answer]'}\n`;
+  sub += `4(c) Program Library Benefits: ${document.getElementById('q4_c').value.trim() || '[No Answer]'}\n`;
+  sub += `4(d)(i) Presentation Feature: ${document.getElementById('q4_d_i_feat').value.trim() || '[No Answer]'}\n`;
+  sub += `4(d)(ii) Debugging Feature: ${document.getElementById('q4_d_ii_feat').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q5
+  sub += `--- QUESTION 5: SENSORS, LOGIC CRITERIA & MONITORING/CONTROL [6 Marks] ---\n`;
+  sub += `5(a) Door Sensor: ${document.getElementById('q5_a_s1').value.trim() || '[No Answer]'}\n`;
+  sub += `5(a) Daylight Sensor: ${document.getElementById('q5_a_s2').value.trim() || '[No Answer]'}\n`;
+  sub += `5(a) Person Sensor: ${document.getElementById('q5_a_s3').value.trim() || '[No Answer]'}\n`;
+  sub += `5(b) Floodlight X: ${document.getElementById('q5_b_x').value.trim() || '[No Answer]'}\n`;
+  sub += `5(b) Audio Alarm Y: ${document.getElementById('q5_b_y').value.trim() || '[No Answer]'}\n`;
+  sub += `5(c) Monitoring vs Control Justification:\n${document.getElementById('q5_c_just').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q6
+  sub += `--- QUESTION 6: ARTIFICIAL INTELLIGENCE IN ANPR [4 Marks] ---\n`;
+  sub += `${document.getElementById('q6_resp').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q7
+  sub += `--- QUESTION 7: SOFTWARE LICENCES [4 Marks] ---\n`;
+  sub += `7(a) Shareware Benefit 1: ${document.getElementById('q7_a_b1').value.trim() || '[No Answer]'}\n`;
+  sub += `7(a) Shareware Benefit 2: ${document.getElementById('q7_a_b2').value.trim() || '[No Answer]'}\n`;
+  sub += `7(b) Commercial Benefit 1: ${document.getElementById('q7_b_b1').value.trim() || '[No Answer]'}\n`;
+  sub += `7(b) Commercial Benefit 2: ${document.getElementById('q7_b_b2').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q8
+  sub += `--- QUESTION 8: PROCESSOR REGISTERS & VON NEUMANN [4 Marks] ---\n`;
+  sub += `8(a) Status Register (SR) Purpose:\n${document.getElementById('q8_a_sr').value.trim() || '[No Answer]'}\n`;
+  sub += `8(b) General vs Special Purpose Register Differences:\nDiff 1: ${document.getElementById('q8_b_d1').value.trim() || '[No Answer]'}\nDiff 2: ${document.getElementById('q8_b_d2').value.trim() || '[No Answer]'}\n`;
+
+  document.getElementById('export-text').value = sub;
+  let modal = document.getElementById('report-modal');
+  modal.style.display = 'block';
+  modal.scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadSubmissionFile() {
+  let content = document.getElementById('export-text').value;
+  let blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Exam_Paper1_MaiDangThanh_2026-10-01.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// RENDER ALL MATH WITH KATEX
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+</script>
+</body>
+</html>

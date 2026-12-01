@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Chapter 6 Coursebook Review: Assembly Language Programming</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+/* CHECKLIST */
+.checklist-item { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14.5px; }
+.checklist-item input { margin-top: 4px; cursor: pointer; }
+
+/* WORKED EXAMPLE BOX */
+.worked-example { background: #f0fdf4; border-left: 5px solid var(--accent-green); padding: 18px; border-radius: 6px; margin: 16px 0; font-size: 14.5px; }
+.we-title { font-weight: 800; color: #166534; font-size: 15px; margin-bottom: 8px; }
+
+/* CODE BOX */
+.code-block { background: #0f172a; color: #38bdf8; font-family: monospace; font-size: 13.5px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.5; white-space: pre-wrap; }
+
+/* MINI KNOWLEDGE-CHECK */
+.kc-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 8px; padding: 18px; margin: 18px 0; }
+.kc-title { font-weight: 800; color: #1e40af; font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.kc-toggle-btn { background: #2563eb; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.kc-answer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #93c5fd; font-size: 14px; color: #1e3a8a; }
+
+/* TABLE */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level 9618: Coursebook Chapter Review</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Chapter 6: Assembly Language Programming</div>
+    <div class="header-meta">
+      <span class="meta-tag">📚 Comprehensive Textbook Review</span>
+      <span class="meta-tag">💻 Addressing Modes & Bit Manipulation</span>
+      <span class="meta-tag">💡 Interactive Self-Check Questions</span>
+      <span class="meta-tag">🎯 Syllabus 9618 Target Checklist</span>
+    </div>
+  </header>
+
+  <!-- ==================== LEARNING OBJECTIVES ==================== -->
+  <div class="card">
+    <h2>🎯 Learning Objectives Checklist (Self-Evaluation)</h2>
+    <label class="checklist-item"><input type="checkbox"> Distinguish between Machine Code (binary) and Assembly Language (mnemonics, opcode + operand).</label>
+    <label class="checklist-item"><input type="checkbox"> Explain the two passes of a Two-Pass Assembler and the construction of the Symbol Table.</label>
+    <label class="checklist-item"><input type="checkbox"> Master the 5 Addressing Modes: Immediate, Direct, Indirect, Indexed, and Relative.</label>
+    <label class="checklist-item"><input type="checkbox"> Use the Cambridge 9618 Assembly instruction set (Data transfer, Arithmetic, Logic, Jumps, I/O).</label>
+    <label class="checklist-item"><input type="checkbox"> Perform Bit Masking using AND (isolate/test), OR (force set to 1), XOR (toggle bits), and Shifts (LSL / LSR).</label>
+    <label class="checklist-item"><input type="checkbox"> Dry-run and complete Assembly Language Trace Tables tracking ACC, IX, Memory, and Status Flags.</label>
+  </div>
+
+  <!-- ==================== SECTION 1: TWO-PASS ASSEMBLER ==================== -->
+  <div class="card">
+    <h2>1. Assembly Language & The Two-Pass Assembler</h2>
+    <p>An <strong>Assembler</strong> translates low-level assembly language mnemonics into binary machine code. Most assemblers perform <span class="highlight-term">two complete passes</span> over the source code to resolve forward memory references.</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Assembler Pass</th>
+        <th>Main Tasks & Key Operations</th>
+      </tr>
+      <tr>
+        <td><strong>Pass 1</strong></td>
+        <td>
+          • Scans through code, removes comments and unnecessary whitespace.<br>
+          • Checks for syntax errors in mnemonics.<br>
+          • <span class="kw-green">Builds the Symbol Table</span>: records all symbolic labels and their corresponding memory addresses.<br>
+          • Resolves assembler directives (e.g. reserving space for variables).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Pass 2</strong></td>
+        <td>
+          • Replaces mnemonics with their binary/hex <span class="ms-point">machine code opcodes</span>.<br>
+          • Replaces symbolic labels/variable names with <span class="ms-point">actual memory addresses from the Symbol Table</span>.<br>
+          • Generates executable object code (machine code binary file) and outputs error diagnostics.
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 2: ADDRESSING MODES ==================== -->
+  <div class="card">
+    <h2>2. The 5 Cambridge 9618 Addressing Modes</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Addressing Mode</th>
+        <th>Syntax Pattern</th>
+        <th>How the Operand is Interpreted</th>
+        <th>Example Instruction</th>
+      </tr>
+      <tr>
+        <td><strong>Immediate Addressing</strong></td>
+        <td><code>#n</code> or <code>#B...</code></td>
+        <td>The operand <strong>is the actual data value</strong> to be used directly in the operation.</td>
+        <td><code>LDM #25</code><br><span style="color:var(--text-muted); font-size:12.5px;">(Loads the denary number 25 directly into ACC)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Direct / Absolute Addressing</strong></td>
+        <td><code>&lt;address&gt;</code></td>
+        <td>The operand <strong>is the memory address</strong> holding the target data value.</td>
+        <td><code>LDD 100</code><br><span style="color:var(--text-muted); font-size:12.5px;">(Loads the value stored at memory location 100 into ACC)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Indirect Addressing</strong></td>
+        <td><code>@&lt;address&gt;</code> or <code>LDI</code></td>
+        <td>The operand holds a memory address that <strong>contains a pointer to the true target address</strong>.</td>
+        <td><code>LDI 100</code><br><span style="color:var(--text-muted); font-size:12.5px;">(If location 100 holds '250', it loads the data from location 250)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Indexed Addressing</strong></td>
+        <td><code>&lt;address&gt;</code> + IX</td>
+        <td>The target address is calculated by <strong>adding the base address to the contents of Index Register (IX)</strong>.</td>
+        <td><code>LDX 200</code><br><span style="color:var(--text-muted); font-size:12.5px;">(If IX = 5, loads data from address $200 + 5 = 205$)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Relative Addressing</strong></td>
+        <td><code>+n / -n</code></td>
+        <td>Target address is calculated <strong>relative to the current Program Counter (PC)</strong>.</td>
+        <td><code>JMR +4</code><br><span style="color:var(--text-muted); font-size:12.5px;">(Jumps 4 instructions ahead from current PC)</span></td>
+      </tr>
+    </table>
+
+    <div class="worked-example">
+      <div class="we-title">📐 Worked Example 1: Differentiating Addressing Modes</div>
+      <p>Given memory state: <code>Address 100 contains 150</code>, <code>Address 150 contains 77</code>, and <code>Index Register (IX) contains 3</code>:</p>
+      <ul>
+        <li><code>LDM #100</code> &rarr; ACC becomes <span class="kw-blue">100</span> (Immediate value).</li>
+        <li><code>LDD 100</code> &rarr; ACC becomes <span class="kw-blue">150</span> (Value stored at address 100).</li>
+        <li><code>LDI 100</code> &rarr; ACC becomes <span class="kw-green">77</span> (Indirect: goes to address 100 &rarr; finds pointer 150 &rarr; fetches 77).</li>
+        <li><code>LDX 100</code> &rarr; ACC fetches from address $100 + 3 = 103$.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3: BIT MASKING & SHIFTS ==================== -->
+  <div class="card">
+    <h2>3. Bit Manipulation: Masking (AND, OR, XOR) & Shift Operations (LSL, LSR)</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Operation</th>
+        <th>Bit Masking Technique</th>
+        <th>Practical Assembly Application</th>
+      </tr>
+      <tr>
+        <td><strong>AND Masking</strong></td>
+        <td><code>AND #B...</code> (0s clear bits, 1s preserve bits)</td>
+        <td><span class="ms-point">Testing / Isolating specific bit flags</span>. (e.g. To check if bit 3 is high: <code>AND #B00001000</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>OR Masking</strong></td>
+        <td><code>OR #B...</code> (1s force bits to 1, 0s preserve bits)</td>
+        <td><span class="ms-point">Setting specific bits to 1</span> without altering other bits in the register.</td>
+      </tr>
+      <tr>
+        <td><strong>XOR Masking</strong></td>
+        <td><code>XOR #B...</code> (1s toggle bits, 0s preserve bits)</td>
+        <td><span class="ms-point">Inverting / Toggling specific bits</span> (e.g. <code>XOR #B11111111</code> inverts all 8 bits).</td>
+      </tr>
+      <tr>
+        <td><strong>Logical Shift Left (LSL #n)</strong></td>
+        <td>Shifts all bits left by $n$ positions, filling empty right bits with 0s.</td>
+        <td><span class="kw-green">Multiplies an unsigned integer by $2^n$</span> (e.g. <code>LSL #2</code> multiplies by 4).</td>
+      </tr>
+      <tr>
+        <td><strong>Logical Shift Right (LSR #n)</strong></td>
+        <td>Shifts all bits right by $n$ positions, filling empty left bits with 0s.</td>
+        <td><span class="kw-green">Divides an unsigned integer by $2^n$</span> (e.g. <code>LSR #1</code> integer divides by 2).</td>
+      </tr>
+    </table>
+
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 1: Bitwise XOR Operation</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc1')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> The Accumulator contains <code>0101 1010</code>. What is the value in ACC after running the instruction <code>XOR #B11110000</code>?</p>
+      <div class="kc-answer" id="kc1">
+        <strong>Answer & Explanation:</strong><br>
+        • Bitwise XOR rule: Output is 1 if bits are different.<br>
+        <pre style="font-family: monospace; font-weight: bold; background: #f1f5f9; padding: 8px; border-radius: 4px; width: fit-content;">
+  ACC:  0 1 0 1 1 0 1 0
+  Mask: 1 1 1 1 0 0 0 0
+  ---------------------
+  Res:  1 0 1 0 1 0 1 0  (&AA in Hex)</pre>
+        The top 4 bits are inverted; the bottom 4 bits remain unchanged. Result: <span class="kw-blue">10101010</span>.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 4: TRACE TABLE ==================== -->
+  <div class="card">
+    <h2>4. Assembly Program Trace Table (Dry-Running Code)</h2>
+    
+    <div class="code-block">
+        LDM #0       ; Initialize ACC with 0
+        LDR #3       ; Load count 3 into Index Register (IX)
+LOOP:   ADD #10      ; Add 10 to ACC
+        DEC IX       ; Decrement Index Register (IX)
+        CMP #0       ; Compare IX with 0
+        JPN LOOP     ; Jump to LOOP if IX != 0
+        STO 200      ; Store final result into memory address 200
+        END</div>
+
+    <table class="review-table" style="text-align: center;">
+      <tr>
+        <th>Instruction</th>
+        <th>ACC</th>
+        <th>IX</th>
+        <th>Address 200</th>
+        <th>Notes / Flag Condition</th>
+      </tr>
+      <tr><td><code>LDM #0</code></td><td>0</td><td>-</td><td>-</td><td>ACC set to 0</td></tr>
+      <tr><td><code>LDR #3</code></td><td>0</td><td>3</td><td>-</td><td>IX set to 3</td></tr>
+      <tr><td><code>ADD #10</code></td><td>10</td><td>3</td><td>-</td><td>First iteration</td></tr>
+      <tr><td><code>DEC IX</code></td><td>10</td><td>2</td><td>-</td><td>IX = 2</td></tr>
+      <tr><td><code>JPN LOOP</code></td><td>10</td><td>2</td><td>-</td><td>IX != 0 &rarr; Jump taken</td></tr>
+      <tr><td><code>ADD #10</code></td><td>20</td><td>2</td><td>-</td><td>Second iteration</td></tr>
+      <tr><td><code>DEC IX</code></td><td>20</td><td>1</td><td>-</td><td>IX = 1</td></tr>
+      <tr><td><code>JPN LOOP</code></td><td>20</td><td>1</td><td>-</td><td>IX != 0 &rarr; Jump taken</td></tr>
+      <tr><td><code>ADD #10</code></td><td>30</td><td>1</td><td>-</td><td>Third iteration</td></tr>
+      <tr><td><code>DEC IX</code></td><td>30</td><td>0</td><td>-</td><td>IX = 0</td></tr>
+      <tr><td><code>JPN LOOP</code></td><td>30</td><td>0</td><td>-</td><td>IX == 0 &rarr; Jump NOT taken</td></tr>
+      <tr><td><code>STO 200</code></td><td>30</td><td>0</td><td><strong>30</strong></td><td>Result 30 stored to memory</td></tr>
+    </table>
+  </div>
+
+  <!-- ==================== VOCABULARY GLOSSARY ==================== -->
+  <div class="card">
+    <h2>📚 Chapter 6 Vocabulary & Glossary</h2>
+    <table class="review-table">
+      <tr>
+        <th>Term</th>
+        <th>Official CAIE Definition</th>
+      </tr>
+      <tr>
+        <td><strong>Opcode</strong></td>
+        <td>The operational code mnemonic specifying the machine action to be executed (e.g. <code>LDD</code>, <code>ADD</code>, <code>STO</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Operand</strong></td>
+        <td>The data or memory address parameter upon which the opcode operates.</td>
+      </tr>
+      <tr>
+        <td><strong>Symbol Table</strong></td>
+        <td>A data structure generated during Pass 1 of an assembler that maps user-defined labels and variable identifiers to their resolved memory addresses.</td>
+      </tr>
+      <tr>
+        <td><strong>Directive</strong></td>
+        <td>An instruction in assembly code that gives commands to the assembler itself (e.g. reserving memory) rather than generating CPU machine code.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

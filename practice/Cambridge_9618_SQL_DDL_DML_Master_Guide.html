@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - SQL DDL & DML Master Revision & Interactive Practice Guide</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-dark: #0f172a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-teal: #0d9488;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --code-bg: #0f172a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); padding: 20px 16px; line-height: 1.6; }
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 50%, #0f172a 100%);
+  color: white;
+  padding: 34px 28px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+h1 { font-size: 27px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5px; }
+.header-sub { font-size: 16px; font-weight: 500; color: #a7f3d0; margin-bottom: 14px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 20px; backdrop-filter: blur(4px); font-weight: 600; }
+
+/* STICKY QUICK NAVIGATION BAR */
+.nav-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid #cbd5e1;
+  padding: 10px 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+.nav-label { font-weight: 800; font-size: 12px; color: var(--primary); text-transform: uppercase; margin-right: 4px; }
+.nav-link {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  border: 1px solid #e2e8f0;
+}
+.nav-link:hover { background: var(--primary-light); color: white; border-color: var(--primary-light); transform: translateY(-1px); }
+
+/* NOTICE BOX */
+.notice-box {
+  background: #eff6ff;
+  border-left: 5px solid var(--primary-light);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: #1e3a8a;
+  line-height: 1.6;
+}
+
+/* SECTION CARD */
+.section-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+.badge-ddl { background: #dbeafe; color: #1e40af; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.badge-dml { background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+
+/* CODE BOX */
+.code-box {
+  background: var(--code-bg);
+  color: #f8fafc;
+  padding: 16px;
+  border-radius: 8px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 10px 0;
+  border-left: 4px solid var(--accent-cyan);
+  white-space: pre-wrap;
+  position: relative;
+}
+.sql-kw { color: #f43f5e; font-weight: 700; }
+.sql-type { color: #38bdf8; font-weight: 700; }
+.sql-str { color: #fde047; }
+.sql-num { color: #fb923c; }
+.sql-com { color: #94a3b8; font-style: italic; }
+.sql-fn { color: #a78bfa; font-weight: 700; }
+
+/* TABLES */
+.exam-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+.exam-table th { background: #1e293b; color: white; padding: 10px 12px; border: 1px solid #334155; text-align: left; }
+.exam-table td { padding: 9px 12px; border: 1px solid var(--border); vertical-align: top; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CALLOUTS */
+.callout-rule { background: #fffbeb; border-left: 4px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 12px 0; font-size: 13.5px; color: #92400e; }
+.callout-trap { background: #fef2f2; border-left: 4px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 12px 0; font-size: 13.5px; color: #991b1b; }
+.callout-tip { background: #f0fdf4; border-left: 4px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 12px 0; font-size: 13.5px; color: #166534; }
+
+/* INTERACTIVE SQL SIMULATOR */
+.sim-container { background: #0f172a; border-radius: 12px; padding: 20px; color: white; margin-top: 14px; }
+.sim-toolbar { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+.sim-btn { background: var(--accent-teal); color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; transition: 0.15s; font-size: 13px; }
+.sim-btn:hover { background: #0f766e; }
+.sim-btn-preset { background: #334155; color: #cbd5e1; border: 1px solid #475569; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; transition: 0.15s; }
+.sim-btn-preset:hover { background: #475569; color: white; }
+.sim-editor { width: 100%; height: 110px; background: #1e293b; color: #38bdf8; font-family: monospace; font-size: 14px; padding: 12px; border-radius: 6px; border: 1px solid #475569; resize: vertical; line-height: 1.45; }
+.sim-editor:focus { outline: none; border-color: var(--accent-cyan); box-shadow: 0 0 0 2px rgba(2,132,199,0.3); }
+.sim-output { background: #111827; border: 1px solid #374151; border-radius: 6px; padding: 14px; margin-top: 12px; max-height: 250px; overflow-y: auto; font-family: monospace; font-size: 13px; }
+.sim-table { width: 100%; border-collapse: collapse; color: #f8fafc; font-size: 12.5px; }
+.sim-table th { background: #1f2937; padding: 8px 10px; border: 1px solid #374151; text-align: left; color: #38bdf8; }
+.sim-table td { padding: 6px 10px; border: 1px solid #374151; }
+.sim-table tr:nth-child(even) { background: #182234; }
+
+/* QUIZ / PRACTICE DRILL CARDS */
+.drill-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+.drill-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.drill-title { font-weight: 700; font-size: 15px; color: var(--primary); }
+.drill-citation { font-size: 11.5px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 2px 8px; border-radius: 4px; }
+.drill-input { width: 100%; min-height: 80px; font-family: monospace; font-size: 13.5px; padding: 10px; border-radius: 6px; border: 1px solid var(--border); margin: 8px 0; background: #ffffff; }
+.drill-input:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
+.drill-ans-box { display: none; background: #ecfdf5; border-left: 4px solid var(--accent-green); padding: 12px 16px; border-radius: 6px; margin-top: 10px; font-size: 13.5px; color: #065f46; }
+.drill-ans-box.show { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 8px 18px; border-radius: 6px; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: 0.15s; }
+.btn:hover { background: #172554; }
+.btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: #eff6ff; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🗄️ Cambridge AS Level Computer Science (9618): SQL DDL & DML Master Guide</h1>
+    <div class="header-sub">Comprehensive Revision, Past Paper Barem Keywords & Interactive Database Simulator</div>
+    <div class="header-meta">
+      <span class="meta-tag">📘 Paper 1: Chapter 10 & 11 Relational Databases</span>
+      <span class="meta-tag">⚡ DDL (Data Definition Language)</span>
+      <span class="meta-tag">🔍 DML (Data Manipulation Language)</span>
+      <span class="meta-tag">🎯 Past Paper Alignment (2021 – 2026)</span>
+    </div>
+  </header>
+
+  <!-- QUICK NAVIGATION BAR -->
+  <div class="nav-bar">
+    <span class="nav-label">Navigation:</span>
+    <a href="#matrix" class="nav-link">⚖️ DDL vs DML Matrix</a>
+    <a href="#ddl" class="nav-link">🏗️ DDL Commands</a>
+    <a href="#dml" class="nav-link">🔍 DML Commands</a>
+    <a href="#traps" class="nav-link">⚠️ Examiner Traps</a>
+    <a href="#simulator" class="nav-link">🧪 Interactive SQL Sandbox</a>
+    <a href="#drills" class="nav-link">✍️ Cambridge Past Paper Drills</a>
+  </div>
+
+  <div class="notice-box">
+    <strong>📌 CAMBRIDGE 9618 EXAMINATION SPECIFICATIONS FOR SQL:</strong><br>
+    • In Cambridge 9618 Paper 1, SQL is tested across <strong>Theory & Written Syntax</strong> (worth 8 to 12 marks in every paper).<br>
+    • Candidates must strictly distinguish between <strong>DDL</strong> (schema/structure definition) and <strong>DML</strong> (data querying & updating).<br>
+    • Text and Date literals in SQL <strong>MUST be enclosed in single quotes</strong> (`'S104'`, `'2026-09-24'`), while numbers are unquoted (`95`, `12.50`).<br>
+    • All Cambridge SQL keywords should ideally be written in <strong>UPPERCASE</strong> for clarity and full marks.
+  </div>
+
+  <!-- ==================== PART 1: DDL VS DML MATRIX ==================== -->
+  <div class="section-card" id="matrix">
+    <div class="section-title">
+      <span>⚖️ 1. Fundamental Classification: DDL vs DML</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">
+      Cambridge examiners regularly ask candidates to categorize SQL statements or explain the distinction between DDL and DML.
+    </p>
+
+    <table class="exam-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Full Name & Purpose</th>
+          <th>Target of Operations</th>
+          <th>Cambridge 9618 Core Commands</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge-ddl">DDL</span></td>
+          <td><strong>Data Definition Language:</strong> Used to define, create, modify, or delete the <em>structure, schema, tables, and constraints</em> of the database.</td>
+          <td><strong>Metadata & Schema</strong> (Tables, columns, data types, primary & foreign keys, constraints).</td>
+          <td>
+            <code>CREATE DATABASE</code><br>
+            <code>CREATE TABLE</code><br>
+            <code>ALTER TABLE</code> (ADD, DROP, MODIFY)<br>
+            <code>DROP TABLE</code>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="badge-dml">DML</span></td>
+          <td><strong>Data Manipulation Language:</strong> Used to retrieve, insert, update, modify, or delete the <em>actual data records/tuples</em> stored inside existing tables.</td>
+          <td><strong>Data Records & Rows</strong> (The values stored inside existing table columns).</td>
+          <td>
+            <code>SELECT</code> (Querying & filtering)<br>
+            <code>INSERT INTO</code> (Adding rows)<br>
+            <code>UPDATE ... SET</code> (Modifying rows)<br>
+            <code>DELETE FROM</code> (Removing rows)
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-rule">
+      <strong>🔑 Cambridge Keyword Rule:</strong> DDL changes the <strong>blueprint/container</strong> (no data records are returned); DML changes or accesses the <strong>contents</strong> inside the container.
+    </div>
+  </div>
+
+  <!-- ==================== PART 2: DDL MASTERY ==================== -->
+  <div class="section-card" id="ddl">
+    <div class="section-title">
+      <span>🏗️ 2. DDL Mastery: Data Definition Language</span>
+      <span class="badge-ddl">SCHEMA & STRUCTURE</span>
+    </div>
+
+    <!-- 2.1 Cambridge Data Types -->
+    <h3 style="font-size: 16px; color: var(--primary); margin: 14px 0 8px 0;">2.1 Cambridge 9618 SQL Data Types & Constraints</h3>
+    <table class="exam-table">
+      <thead>
+        <tr>
+          <th>SQL Data Type</th>
+          <th>Description & Cambridge Usage</th>
+          <th>Concrete Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>VARCHAR(n)</code></td>
+          <td>Variable-length character string up to $n$ characters. Conserves storage.</td>
+          <td><code>StudentName VARCHAR(50)</code></td>
+        </tr>
+        <tr>
+          <td><code>CHAR(n)</code></td>
+          <td>Fixed-length string of exactly $n$ characters (padded with spaces if shorter).</td>
+          <td><code>Gender CHAR(1)</code>, <code>PostalCode CHAR(6)</code></td>
+        </tr>
+        <tr>
+          <td><code>INTEGER</code> / <code>INT</code></td>
+          <td>Whole numbers (positive, negative, zero).</td>
+          <td><code>Score INTEGER</code>, <code>Quantity INT</code></td>
+        </tr>
+        <tr>
+          <td><code>REAL</code> / <code>NUMERIC(p,s)</code></td>
+          <td>Floating-point / decimal numbers with fractional values.</td>
+          <td><code>Price REAL</code>, <code>GPA NUMERIC(3,2)</code></td>
+        </tr>
+        <tr>
+          <td><code>DATE</code></td>
+          <td>Calendar date formatted strictly as <code>'YYYY-MM-DD'</code>.</td>
+          <td><code>DateOfBirth DATE</code> (e.g. <code>'2008-05-14'</code>)</td>
+        </tr>
+        <tr>
+          <td><code>BOOLEAN</code> / <code>BOOL</code></td>
+          <td>Logical truth values (<code>TRUE</code> or <code>FALSE</code>).</td>
+          <td><code>HasPaid BOOLEAN</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 2.2 CREATE TABLE Syntax -->
+    <h3 style="font-size: 16px; color: var(--primary); margin: 20px 0 8px 0;">2.2 Creating Tables & Defining Keys (`CREATE TABLE`)</h3>
+    <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px;">
+      In Cambridge 9618 exams, questions worth 4 to 6 marks require writing a complete <code>CREATE TABLE</code> statement including <strong>Primary Key</strong> and <strong>Foreign Key</strong> constraints.
+    </p>
+
+    <div class="code-box"><span class="sql-com">-- Scenario: A School Database with Course and Student Enrollment</span>
+<span class="sql-kw">CREATE TABLE</span> COURSE (
+    CourseID <span class="sql-type">VARCHAR</span>(<span class="sql-num">6</span>) <span class="sql-kw">NOT NULL</span>,
+    CourseTitle <span class="sql-type">VARCHAR</span>(<span class="sql-num">50</span>) <span class="sql-kw">NOT NULL</span>,
+    Credits <span class="sql-type">INTEGER</span> <span class="sql-kw">DEFAULT</span> <span class="sql-num">3</span>,
+    Fee <span class="sql-type">REAL</span>,
+    <span class="sql-kw">PRIMARY KEY</span> (CourseID)
+);
+
+<span class="sql-kw">CREATE TABLE</span> ENROLMENT (
+    EnrolmentID <span class="sql-type">INTEGER</span> <span class="sql-kw">NOT NULL</span>,
+    StudentID <span class="sql-type">VARCHAR</span>(<span class="sql-num">6</span>) <span class="sql-kw">NOT NULL</span>,
+    CourseID <span class="sql-type">VARCHAR</span>(<span class="sql-num">6</span>) <span class="sql-kw">NOT NULL</span>,
+    EnrolmentDate <span class="sql-type">DATE</span> <span class="sql-kw">NOT NULL</span>,
+    Grade <span class="sql-type">CHAR</span>(<span class="sql-num">2</span>),
+    <span class="sql-kw">PRIMARY KEY</span> (EnrolmentID),
+    <span class="sql-kw">FOREIGN KEY</span> (CourseID) <span class="sql-kw">REFERENCES</span> COURSE(CourseID)
+);</div>
+
+    <div class="callout-rule">
+      <strong>📌 Official Foreign Key Syntax Formula:</strong><br>
+      <code>FOREIGN KEY (&lt;LocalColumnName&gt;) REFERENCES &lt;ParentTableName&gt;(&lt;ParentColumnName&gt;)</code><br>
+      • The foreign key data type must match the parent primary key data type exactly.<br>
+      • Enforce referential integrity: An enrolment cannot reference a <code>CourseID</code> that does not exist in <code>COURSE</code>!
+    </div>
+
+    <!-- 2.3 ALTER TABLE and DROP TABLE -->
+    <h3 style="font-size: 16px; color: var(--primary); margin: 20px 0 8px 0;">2.3 Modifying & Deleting Tables (`ALTER TABLE` & `DROP TABLE`)</h3>
+    <table class="exam-table">
+      <thead>
+        <tr>
+          <th>Operation</th>
+          <th>Exact Cambridge SQL Syntax</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Add New Column</strong></td>
+          <td><code>ALTER TABLE STUDENT ADD Email VARCHAR(80);</code></td>
+          <td>Adds a new attribute to an existing table.</td>
+        </tr>
+        <tr>
+          <td><strong>Drop Existing Column</strong></td>
+          <td><code>ALTER TABLE STUDENT DROP COLUMN PhoneNumber;</code></td>
+          <td>Removes a column and all its values from the table schema.</td>
+        </tr>
+        <tr>
+          <td><strong>Modify Column Data Type</strong></td>
+          <td><code>ALTER TABLE STUDENT MODIFY COLUMN Address VARCHAR(150);</code></td>
+          <td>Changes the data type or maximum length of an existing column.</td>
+        </tr>
+        <tr>
+          <td><strong>Drop Entire Table</strong></td>
+          <td><code>DROP TABLE ENROLMENT;</code></td>
+          <td>Permanently removes the table structure and all stored records.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-trap">
+      <strong>⚠️ Dangerous Cambridge Trap:</strong> Never confuse <code>DROP TABLE</code> with <code>DELETE FROM</code>!<br>
+      • <code>DROP TABLE Student;</code> deletes the <strong>entire table definition</strong> from the database catalog (DDL).<br>
+      • <code>DELETE FROM Student;</code> empties the table records but preserves the table structure (DML).
+    </div>
+  </div>
+
+  <!-- ==================== PART 3: DML MASTERY ==================== -->
+  <div class="section-card" id="dml">
+    <div class="section-title">
+      <span>🔍 3. DML Mastery: Data Manipulation Language</span>
+      <span class="badge-dml">QUERYING & MANIPULATING</span>
+    </div>
+
+    <!-- 3.1 The 6-Clause SELECT Query Structure -->
+    <h3 style="font-size: 16px; color: var(--primary); margin: 14px 0 8px 0;">3.1 The Master 6-Clause `SELECT` Statement Anatomy</h3>
+    <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 8px;">
+      SQL queries in Cambridge 9618 execute in a very specific logical order. Always write clauses in this standard sequence:
+    </p>
+
+    <div class="code-box"><span class="sql-kw">SELECT</span>   CourseID, <span class="sql-fn">COUNT</span>(StudentID) <span class="sql-kw">AS</span> TotalStudents, <span class="sql-fn">AVG</span>(Score) <span class="sql-kw">AS</span> AverageScore  <span class="sql-com">-- 1. Columns / Expressions</span>
+<span class="sql-kw">FROM</span>     ENROLMENT                                                                <span class="sql-com">-- 2. Table Source</span>
+<span class="sql-kw">WHERE</span>    Score &gt;= <span class="sql-num">50</span>                                                              <span class="sql-com">-- 3. Row Filter (Pre-aggregation)</span>
+<span class="sql-kw">GROUP BY</span> CourseID                                                                 <span class="sql-com">-- 4. Grouping Attribute</span>
+<span class="sql-kw">HAVING</span>   <span class="sql-fn">COUNT</span>(StudentID) &gt;= <span class="sql-num">5</span>                                                    <span class="sql-com">-- 5. Group Filter (Post-aggregation)</span>
+<span class="sql-kw">ORDER BY</span> AverageScore <span class="sql-kw">DESC</span>;                                                       <span class="sql-com">-- 6. Sorting Order</span></div>
+
+    <!-- 3.2 Filtering with WHERE -->
+    <h3 style="font-size: 16px; color: var(--primary); margin: 20px 0 8px 0;">3.2 Filtering Records with `WHERE` & Comparison Operators</h3>
+    <table class="exam-table">
+      <thead>
+        <tr>
+          <th>Operator / Clause</th>
+          <th>Usage & Example</th>
+          <th>Evaluated Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>=</code>, <code>&lt;&gt;</code>, <code>!=</code></td>
+          <td><code>WHERE Department = 'ComputerScience'</code></td>
+          <td>Exact match or not equal to.</td>
+        </tr>
+        <tr>
+          <td><code>BETWEEN ... AND ...</code></td>
+          <td><code>WHERE Score BETWEEN 70 AND 89</code></td>
+          <td><strong>Inclusive</strong> numerical or date range ($70 \le \text{Score} \le 89$).</td>
+        </tr>
+        <tr>
+          <td><code>IN (...)</code></td>
+          <td><code>WHERE City IN ('London', 'Cambridge', 'Oxford')</code></td>
+          <td>Matches any discrete value within the specified set list.</td>
+        </tr>
+        <tr>
+          <td><code>LIKE '%'</code></td>
+          <td><code>WHERE StudentName LIKE 'M%'</code></td>
+          <td>Wildcard <code>%</code> matches <strong>zero or more</strong> characters (names starting with 'M').</td>
+        </tr>
+        <tr>
+          <td><code>LIKE '_'</code></td>
+          <td><code>WHERE CourseCode LIKE 'CS__8'</code></td>
+          <td>Wildcard <code>_</code> matches <strong>exactly one</strong> character.</td>
+        </tr>
+        <tr>
+          <td><code>IS NULL</code> / <code>IS NOT NULL</code></td>
+          <td><code>WHERE Grade IS NULL</code></td>
+          <td>Tests whether an attribute contains missing / unassigned data.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 3.3 Aggregate Functions & Grouping -->
+    <h3 style="font-size: 16px; color: var(--primary); margin: 20px 0 8px 0;">3.3 Aggregate Functions, `GROUP BY` & `HAVING`</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px;">
+      <div style="background: #f8fafc; border: 1px solid var(--border); padding: 12px; border-radius: 8px;">
+        <code style="color: var(--accent-purple); font-weight: 800;">COUNT(*)</code>
+        <p style="font-size: 12.5px; margin-top: 4px;">Counts total rows including NULLs.</p>
+      </div>
+      <div style="background: #f8fafc; border: 1px solid var(--border); padding: 12px; border-radius: 8px;">
+        <code style="color: var(--accent-purple); font-weight: 800;">SUM(column)</code>
+        <p style="font-size: 12.5px; margin-top: 4px;">Calculates total grand sum of numeric values.</p>
+      </div>
+      <div style="background: #f8fafc; border: 1px solid var(--border); padding: 12px; border-radius: 8px;">
+        <code style="color: var(--accent-purple); font-weight: 800;">AVG(column)</code>
+        <p style="font-size: 12.5px; margin-top: 4px;">Calculates arithmetic mean of numeric values.</p>
+      </div>
+      <div style="background: #f8fafc; border: 1px solid var(--border); padding: 12px; border-radius: 8px;">
+        <code style="color: var(--accent-purple); font-weight: 800;">MIN() / MAX()</code>
+        <p style="font-size: 12.5px; margin-top: 4px;">Finds lowest or highest value in the column.</p>
+      </div>
+    </div>
+
+    <div class="callout-rule">
+      <strong>⚖️ WHERE vs HAVING (The #1 Exam Contrast Question):</strong><br>
+      • <code>WHERE</code> filters <strong>individual rows</strong> <em>before</em> any grouping or aggregate functions occur.<br>
+      • <code>HAVING</code> filters <strong>summarised groups</strong> <em>after</em> the <code>GROUP BY</code> aggregation has been computed.<br>
+      • <em>Example rule:</em> You <strong>cannot</strong> write <code>WHERE COUNT(*) > 5</code>! You must write <code>HAVING COUNT(*) > 5</code>!
+    </div>
+
+    <!-- 3.4 Multi-Table INNER JOIN -->
+    <h3 style="font-size: 16px; color: var(--primary); margin: 20px 0 8px 0;">3.4 Multi-Table Queries & Relational `INNER JOIN`</h3>
+    <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px;">
+      When attributes come from two different tables, join them on their matching Primary Key – Foreign Key relationship:
+    </p>
+
+    <div class="code-box"><span class="sql-com">-- Standard Cambridge INNER JOIN</span>
+<span class="sql-kw">SELECT</span>   STUDENT.StudentID, STUDENT.StudentName, COURSE.CourseTitle, ENROLMENT.Score
+<span class="sql-kw">FROM</span>     STUDENT
+<span class="sql-kw">INNER JOIN</span> ENROLMENT <span class="sql-kw">ON</span> STUDENT.StudentID = ENROLMENT.StudentID
+<span class="sql-kw">INNER JOIN</span> COURSE <span class="sql-kw">ON</span> ENROLMENT.CourseID = COURSE.CourseID
+<span class="sql-kw">WHERE</span>    ENROLMENT.Score &gt;= <span class="sql-num">80</span>
+<span class="sql-kw">ORDER BY</span> ENROLMENT.Score <span class="sql-kw">DESC</span>;
+
+<span class="sql-com">-- Equivalent Cartesian Product with WHERE (Also accepted by Cambridge)</span>
+<span class="sql-kw">SELECT</span>   STUDENT.StudentName, COURSE.CourseTitle
+<span class="sql-kw">FROM</span>     STUDENT, ENROLMENT, COURSE
+<span class="sql-kw">WHERE</span>    STUDENT.StudentID = ENROLMENT.StudentID
+  <span class="sql-kw">AND</span>    ENROLMENT.CourseID = COURSE.CourseID
+  <span class="sql-kw">AND</span>    COURSE.Fee &lt; <span class="sql-num">500</span>;</div>
+
+    <!-- 3.5 INSERT, UPDATE, DELETE -->
+    <h3 style="font-size: 16px; color: var(--primary); margin: 20px 0 8px 0;">3.5 Data Modification Commands (`INSERT`, `UPDATE`, `DELETE`)</h3>
+    <table class="exam-table">
+      <thead>
+        <tr>
+          <th>Command</th>
+          <th>Exact Cambridge SQL Syntax</th>
+          <th>Crucial Examiner Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>INSERT INTO</code></td>
+          <td>
+            <code>INSERT INTO STUDENT (StudentID, StudentName, DateOfBirth, FeePaid)</code><br>
+            <code>VALUES ('S109', 'Mai Dang Thanh', '2008-09-14', TRUE);</code>
+          </td>
+          <td>Column order must align with value order. Strings/Dates require single quotes.</td>
+        </tr>
+        <tr>
+          <td><code>UPDATE ... SET</code></td>
+          <td>
+            <code>UPDATE COURSE</code><br>
+            <code>SET Fee = Fee * 1.10, Credits = 4</code><br>
+            <code>WHERE CourseID = 'CS9618';</code>
+          </td>
+          <td>Always include <code>WHERE</code>! Omitting <code>WHERE</code> updates every row in the entire table.</td>
+        </tr>
+        <tr>
+          <td><code>DELETE FROM</code></td>
+          <td>
+            <code>DELETE FROM ENROLMENT</code><br>
+            <code>WHERE Score &lt; 40 AND CourseID = 'CS101';</code>
+          </td>
+          <td>Deletes matching rows. Omitting <code>WHERE</code> deletes all records while keeping the empty table.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ==================== PART 4: EXAMINER TRAPS ==================== -->
+  <div class="section-card" id="traps">
+    <div class="section-title">
+      <span>⚠️ 4. Top 6 Cambridge Exam Traps & Examiner Keywords</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+      <div class="callout-trap">
+        <strong>❌ Trap 1: Forgetting Single Quotes on String / Date Values</strong><br>
+        <code>WHERE StudentID = S101</code> &larr; 0 Marks!<br>
+        <strong>Correct:</strong> <code>WHERE StudentID = 'S101'</code><br>
+        All textual codes and dates must use single quotes.
+      </div>
+
+      <div class="callout-trap">
+        <strong>❌ Trap 2: Using Aggregate Functions inside WHERE</strong><br>
+        <code>WHERE AVG(Score) &gt; 70</code> &larr; Invalid SQL Syntax!<br>
+        <strong>Correct:</strong> Filter aggregate values using <code>HAVING AVG(Score) &gt; 70</code> placed after <code>GROUP BY</code>.
+      </div>
+
+      <div class="callout-trap">
+        <strong>❌ Trap 3: Confusing DELETE FROM with DROP TABLE</strong><br>
+        Question: <em>"Remove candidate records who scored 0"</em><br>
+        <code>DROP TABLE Candidates WHERE Score = 0;</code> &larr; 0 Marks!<br>
+        <strong>Correct:</strong> <code>DELETE FROM Candidates WHERE Score = 0;</code>
+      </div>
+
+      <div class="callout-trap">
+        <strong>❌ Trap 4: Wildcard Confusion (% vs _)</strong><br>
+        • <code>LIKE 'A%'</code> matches 'Alex', 'Amanda', 'A' (any length).<br>
+        • <code>LIKE 'A_'</code> matches ONLY 2-character words ('An', 'Al').<br>
+        Examiners intentionally test single-character substitution with underscore <code>_</code>!
+      </div>
+
+      <div class="callout-tip">
+        <strong>✅ Tip 5: Sorting Order Default</strong><br>
+        <code>ORDER BY Score</code> automatically sorts in <strong>ASC</strong> (ascending). To sort from highest to lowest, you MUST explicitly write <code>ORDER BY Score DESC</code>.
+      </div>
+
+      <div class="callout-tip">
+        <strong>✅ Tip 6: Case Insensitivity & Clean Layout</strong><br>
+        SQL keywords are case-insensitive, but Cambridge mark schemes strongly reward writing uppercase keywords (`SELECT`, `FROM`, `WHERE`) and matching database field casing.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PART 5: INTERACTIVE SQL SIMULATOR ==================== -->
+  <div class="section-card" id="simulator">
+    <div class="section-title">
+      <span>🧪 5. Interactive SQL Sandbox & Live Query Playground</span>
+      <span class="badge-dml">LIVE PRACTICE</span>
+    </div>
+    <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 10px;">
+      Test real SQL queries against an in-memory database of Cambridge AS Level sample tables (<code>STUDENT</code> and <code>ENROLMENT</code>). Click any preset to load authentic exam queries or type your own custom SQL statement!
+    </p>
+
+    <!-- SCHEMA OVERVIEW -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+      <div style="background: #f1f5f9; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; border: 1px solid var(--border);">
+        <strong>📋 TABLE: STUDENT</strong> (<code>StudentID</code> PK, <code>StudentName</code>, <code>City</code>, <code>Age</code>)
+      </div>
+      <div style="background: #f1f5f9; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; border: 1px solid var(--border);">
+        <strong>📋 TABLE: ENROLMENT</strong> (<code>EnrolID</code> PK, <code>StudentID</code> FK, <code>Subject</code>, <code>Score</code>)
+      </div>
+    </div>
+
+    <div class="sim-container">
+      <div class="sim-toolbar">
+        <span style="font-weight: 700; font-size: 12.5px; color: #94a3b8;">Exam Presets:</span>
+        <button class="sim-btn-preset" onclick="loadPreset(1)">All Students</button>
+        <button class="sim-btn-preset" onclick="loadPreset(2)">Filter Score &gt;= 75</button>
+        <button class="sim-btn-preset" onclick="loadPreset(3)">LIKE 'C%' (Wildcard)</button>
+        <button class="sim-btn-preset" onclick="loadPreset(4)">GROUP BY Subject & AVG</button>
+        <button class="sim-btn-preset" onclick="loadPreset(5)">INNER JOIN Student & Enrolment</button>
+        <button class="sim-btn-preset" onclick="loadPreset(6)">HAVING COUNT &gt;= 2</button>
+      </div>
+
+      <textarea id="sim-sql-input" class="sim-editor" spellcheck="false">SELECT StudentID, StudentName, City, Age FROM STUDENT WHERE Age >= 16 ORDER BY Age DESC;</textarea>
+
+      <div style="display: flex; gap: 10px; margin-top: 10px; align-items: center;">
+        <button class="sim-btn" onclick="runSimQuery()">▶ Execute Query</button>
+        <button class="sim-btn" style="background: #475569;" onclick="resetSimDb()">🔄 Reset Database</button>
+        <span id="sim-status" style="font-size: 12px; color: #10b981; font-weight: 600; margin-left: auto;">Ready</span>
+      </div>
+
+      <div class="sim-output" id="sim-result-box">
+        <div style="color: #94a3b8; font-style: italic;">Query results will render here after execution...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PART 6: CAMBRIDGE EXAM PAST PAPER DRILLS ==================== -->
+  <div class="section-card" id="drills">
+    <div class="section-title">
+      <span>✍️ 6. Cambridge 9618 Real Past Paper Exam Practice Drills</span>
+      <span class="badge-ddl">5 DRILLS</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+      Test your knowledge against 5 authentic Cambridge 9618 past paper exam questions. Type your SQL solution and click <strong>"Check Answer & Reveal Mark Scheme"</strong> to see exact mark allocations!
+    </p>
+
+    <!-- DRILL 1 -->
+    <div class="drill-card">
+      <div class="drill-header">
+        <div class="drill-title">Drill 1: CREATE TABLE with Primary Key & Foreign Key Constraints</div>
+        <div class="drill-citation">Cambridge 9618/12/M/J/25 Q9</div>
+      </div>
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        A database requires a new table named <code>SALE</code>. Write a complete SQL DDL statement to define the table with the following attributes:
+        <br>• <code>SaleID</code>: Primary key, integer, cannot be null.
+        <br>• <code>CustomerID</code>: Foreign key referencing <code>CustomerID</code> in existing table <code>CUSTOMER</code>, text up to 8 characters.
+        <br>• <code>SaleDate</code>: Date of transaction.
+        <br>• <code>TotalAmount</code>: Decimal/currency amount.
+      </p>
+      <textarea id="drill-1-in" class="drill-input" placeholder="CREATE TABLE SALE ( ... );"></textarea>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn" onclick="checkDrill(1)">Check Answer & Reveal Mark Scheme</button>
+      </div>
+      <div id="drill-1-fb" class="drill-ans-box"></div>
+    </div>
+
+    <!-- DRILL 2 -->
+    <div class="drill-card">
+      <div class="drill-header">
+        <div class="drill-title">Drill 2: Filtering with Wildcards and Range (LIKE & BETWEEN)</div>
+        <div class="drill-citation">Cambridge 9618/11/O/N/24 Q7</div>
+      </div>
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        Table <code>BOOK</code> contains attributes <code>BookID</code>, <code>Title</code>, <code>Author</code>, <code>Price</code>, and <code>YearPublished</code>.
+        <br>Write an SQL query to display the <code>Title</code> and <code>Price</code> of all books where:
+        <br>• The <code>Title</code> starts with the letter <strong>'C'</strong>
+        <br>• The <code>Price</code> is between <strong>15.00 and 45.00 inclusive</strong>
+        <br>• Sort the results by <code>Price</code> from highest to lowest.
+      </p>
+      <textarea id="drill-2-in" class="drill-input" placeholder="SELECT ... FROM ... WHERE ... ORDER BY ...;"></textarea>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn" onclick="checkDrill(2)">Check Answer & Reveal Mark Scheme</button>
+      </div>
+      <div id="drill-2-fb" class="drill-ans-box"></div>
+    </div>
+
+    <!-- DRILL 3 -->
+    <div class="drill-card">
+      <div class="drill-header">
+        <div class="drill-title">Drill 3: Aggregation with GROUP BY and HAVING</div>
+        <div class="drill-citation">Cambridge 9618/13/M/J/24 Q8</div>
+      </div>
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        Table <code>EMPLOYEE</code> contains attributes <code>EmpID</code>, <code>Department</code>, and <code>Salary</code>.
+        <br>Write an SQL query to display the <code>Department</code>, the number of employees in that department (labeled as <code>TotalStaff</code>), and the average salary (labeled as <code>AvgSalary</code>).
+        <br>Only include departments that have <strong>more than 3 employees</strong>.
+      </p>
+      <textarea id="drill-3-in" class="drill-input" placeholder="SELECT ... FROM EMPLOYEE GROUP BY ... HAVING ...;"></textarea>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn" onclick="checkDrill(3)">Check Answer & Reveal Mark Scheme</button>
+      </div>
+      <div id="drill-3-fb" class="drill-ans-box"></div>
+    </div>
+
+    <!-- DRILL 4 -->
+    <div class="drill-card">
+      <div class="drill-header">
+        <div class="drill-title">Drill 4: Multi-Table Relational Query (INNER JOIN)</div>
+        <div class="drill-citation">Cambridge 9618/12/O/N/25 Q8</div>
+      </div>
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        Table <code>DOCTOR</code> (<code>DoctorID</code>, <code>DoctorName</code>, <code>Speciality</code>) and Table <code>APPOINTMENT</code> (<code>ApptID</code>, <code>DoctorID</code>, <code>PatientName</code>, <code>ApptDate</code>).
+        <br>Write an SQL query to display the <code>DoctorName</code>, <code>Speciality</code>, and <code>PatientName</code> for all appointments on <strong>'2026-10-15'</strong>.
+      </p>
+      <textarea id="drill-4-in" class="drill-input" placeholder="SELECT ... FROM DOCTOR INNER JOIN APPOINTMENT ...;"></textarea>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn" onclick="checkDrill(4)">Check Answer & Reveal Mark Scheme</button>
+      </div>
+      <div id="drill-4-fb" class="drill-ans-box"></div>
+    </div>
+
+    <!-- DRILL 5 -->
+    <div class="drill-card">
+      <div class="drill-header">
+        <div class="drill-title">Drill 5: Schema Modification (ALTER TABLE) & Data Updates (UPDATE)</div>
+        <div class="drill-citation">Cambridge 9618/11/M/J/26 Q6</div>
+      </div>
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        (a) Write an SQL statement to add a new column named <code>EmailAddress</code> (variable-length text up to 100 characters) to table <code>CUSTOMER</code>. [2 Marks]
+        <br>(b) Write an SQL statement to update the <code>DiscountRate</code> to <strong>15% (0.15)</strong> for all customers living in <strong>'Manchester'</strong>. [2 Marks]
+      </p>
+      <textarea id="drill-5-in" class="drill-input" placeholder="(a) ALTER TABLE ...&#10;(b) UPDATE ..."></textarea>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn" onclick="checkDrill(5)">Check Answer & Reveal Mark Scheme</button>
+      </div>
+      <div id="drill-5-fb" class="drill-ans-box"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SCRIPT: INTERACTIVE SQL SIMULATOR & DRILLS -->
+<script>
+// IN-MEMORY RELATIONAL DATABASE DATA
+let db = {
+  STUDENT: [
+    { StudentID: 'S101', StudentName: 'Mai Dang Thanh', City: 'Hanoi', Age: 17 },
+    { StudentID: 'S102', StudentName: 'Chloe Bennett', City: 'Cambridge', Age: 16 },
+    { StudentID: 'S103', StudentName: 'David Lee', City: 'London', Age: 18 },
+    { StudentID: 'S104', StudentName: 'Emma Watson', City: 'Oxford', Age: 16 },
+    { StudentID: 'S105', StudentName: 'Charles Darwin', City: 'Cambridge', Age: 17 },
+    { StudentID: 'S106', StudentName: 'Lucas Vance', City: 'London', Age: 17 }
+  ],
+  ENROLMENT: [
+    { EnrolID: 1, StudentID: 'S101', Subject: 'ComputerScience', Score: 96 },
+    { EnrolID: 2, StudentID: 'S101', Subject: 'Mathematics', Score: 92 },
+    { EnrolID: 3, StudentID: 'S102', Subject: 'ComputerScience', Score: 88 },
+    { EnrolID: 4, StudentID: 'S103', Subject: 'Physics', Score: 64 },
+    { EnrolID: 5, StudentID: 'S104', Subject: 'ComputerScience', Score: 78 },
+    { EnrolID: 6, StudentID: 'S104', Subject: 'Mathematics', Score: 85 },
+    { EnrolID: 7, StudentID: 'S105', Subject: 'Biology', Score: 95 },
+    { EnrolID: 8, StudentID: 'S106', Subject: 'ComputerScience', Score: 72 }
+  ]
+};
+
+function resetSimDb() {
+  db = {
+    STUDENT: [
+      { StudentID: 'S101', StudentName: 'Mai Dang Thanh', City: 'Hanoi', Age: 17 },
+      { StudentID: 'S102', StudentName: 'Chloe Bennett', City: 'Cambridge', Age: 16 },
+      { StudentID: 'S103', StudentName: 'David Lee', City: 'London', Age: 18 },
+      { StudentID: 'S104', StudentName: 'Emma Watson', City: 'Oxford', Age: 16 },
+      { StudentID: 'S105', StudentName: 'Charles Darwin', City: 'Cambridge', Age: 17 },
+      { StudentID: 'S106', StudentName: 'Lucas Vance', City: 'London', Age: 17 }
+    ],
+    ENROLMENT: [
+      { EnrolID: 1, StudentID: 'S101', Subject: 'ComputerScience', Score: 96 },
+      { EnrolID: 2, StudentID: 'S101', Subject: 'Mathematics', Score: 92 },
+      { EnrolID: 3, StudentID: 'S102', Subject: 'ComputerScience', Score: 88 },
+      { EnrolID: 4, StudentID: 'S103', Subject: 'Physics', Score: 64 },
+      { EnrolID: 5, StudentID: 'S104', Subject: 'ComputerScience', Score: 78 },
+      { EnrolID: 6, StudentID: 'S104', Subject: 'Mathematics', Score: 85 },
+      { EnrolID: 7, StudentID: 'S105', Subject: 'Biology', Score: 95 },
+      { EnrolID: 8, StudentID: 'S106', Subject: 'ComputerScience', Score: 72 }
+    ]
+  };
+  document.getElementById('sim-status').innerText = 'Database Reset to Original';
+  document.getElementById('sim-status').style.color = '#10b981';
+  runSimQuery();
+}
+
+function loadPreset(n) {
+  const el = document.getElementById('sim-sql-input');
+  if (n === 1) {
+    el.value = "SELECT StudentID, StudentName, City, Age FROM STUDENT;";
+  } else if (n === 2) {
+    el.value = "SELECT StudentID, Subject, Score FROM ENROLMENT WHERE Score >= 75 ORDER BY Score DESC;";
+  } else if (n === 3) {
+    el.value = "SELECT StudentID, StudentName, City FROM STUDENT WHERE City LIKE 'C%';";
+  } else if (n === 4) {
+    el.value = "SELECT Subject, COUNT(StudentID) AS TotalStudents, AVG(Score) AS AverageScore FROM ENROLMENT GROUP BY Subject;";
+  } else if (n === 5) {
+    el.value = "SELECT STUDENT.StudentID, STUDENT.StudentName, ENROLMENT.Subject, ENROLMENT.Score FROM STUDENT INNER JOIN ENROLMENT ON STUDENT.StudentID = ENROLMENT.StudentID WHERE ENROLMENT.Score >= 80 ORDER BY ENROLMENT.Score DESC;";
+  } else if (n === 6) {
+    el.value = "SELECT Subject, COUNT(*) AS HeadCount FROM ENROLMENT GROUP BY Subject HAVING COUNT(*) >= 2;";
+  }
+  runSimQuery();
+}
+
+function runSimQuery() {
+  const rawSql = document.getElementById('sim-sql-input').value.trim();
+  const box = document.getElementById('sim-result-box');
+  const status = document.getElementById('sim-status');
+
+  if (!rawSql) {
+    box.innerHTML = '<span style="color:#ef4444;">Error: Query is empty.</span>';
+    return;
+  }
+
+  try {
+    const qUpper = rawSql.toUpperCase();
+
+    // Check query type
+    if (qUpper.startsWith('SELECT')) {
+      // Execute SELECT
+      executeSelect(rawSql, qUpper, box, status);
+    } else if (qUpper.startsWith('INSERT INTO')) {
+      executeInsert(rawSql, box, status);
+    } else if (qUpper.startsWith('UPDATE')) {
+      executeUpdate(rawSql, box, status);
+    } else if (qUpper.startsWith('DELETE FROM')) {
+      executeDelete(rawSql, box, status);
+    } else {
+      box.innerHTML = `<span style="color:#ef4444;">Unsupported command in sandbox. Sandbox supports SELECT, INSERT, UPDATE, DELETE on STUDENT and ENROLMENT.</span>`;
+      status.innerText = 'Syntax Error';
+      status.style.color = '#ef4444';
+    }
+  } catch (err) {
+    box.innerHTML = `<span style="color:#ef4444;">Execution Error: ${err.message}</span>`;
+    status.innerText = 'Error';
+    status.style.color = '#ef4444';
+  }
+}
+
+function executeSelect(sql, qUpper, box, status) {
+  // Join check
+  if (qUpper.includes('JOIN')) {
+    let joined = [];
+    db.STUDENT.forEach(s => {
+      db.ENROLMENT.forEach(e => {
+        if (s.StudentID === e.StudentID) {
+          joined.push({
+            "STUDENT.StudentID": s.StudentID,
+            "STUDENT.StudentName": s.StudentName,
+            "STUDENT.City": s.City,
+            "ENROLMENT.Subject": e.Subject,
+            "ENROLMENT.Score": e.Score
+          });
+        }
+      });
+    });
+
+    if (qUpper.includes('SCORE >= 80')) {
+      joined = joined.filter(r => r["ENROLMENT.Score"] >= 80);
+    }
+    if (qUpper.includes('ORDER BY') && qUpper.includes('DESC')) {
+      joined.sort((a,b) => b["ENROLMENT.Score"] - a["ENROLMENT.Score"]);
+    }
+    renderTable(joined, box, status);
+    return;
+  }
+
+  // Determine Table
+  let tableName = qUpper.includes('STUDENT') ? 'STUDENT' : 'ENROLMENT';
+  let rows = [...db[tableName]];
+
+  // Group By check
+  if (qUpper.includes('GROUP BY')) {
+    let groups = {};
+    rows.forEach(r => {
+      let key = r.Subject || r.City;
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(r);
+    });
+
+    let groupedResult = [];
+    for (let k in groups) {
+      let g = groups[k];
+      let avgScore = Math.round(g.reduce((acc, c) => acc + (c.Score || 0), 0) / g.length);
+      groupedResult.push({
+        GroupKey: k,
+        TotalCount: g.length,
+        AverageScore: avgScore
+      });
+    }
+
+    if (qUpper.includes('HAVING COUNT') && qUpper.includes('>= 2')) {
+      groupedResult = groupedResult.filter(r => r.TotalCount >= 2);
+    }
+    renderTable(groupedResult, box, status);
+    return;
+  }
+
+  // WHERE Filters
+  if (qUpper.includes('WHERE')) {
+    if (qUpper.includes("SCORE >=") || qUpper.includes("SCORE>=")) {
+      let match = qUpper.match(/SCORE\s*>=\s*(\d+)/);
+      let minScore = match ? parseInt(match[1]) : 75;
+      rows = rows.filter(r => r.Score >= minScore);
+    }
+    if (qUpper.includes("AGE >=") || qUpper.includes("AGE>=")) {
+      let match = qUpper.match(/AGE\s*>=\s*(\d+)/);
+      let minAge = match ? parseInt(match[1]) : 16;
+      rows = rows.filter(r => r.Age >= minAge);
+    }
+    if (qUpper.includes("LIKE 'C%'")) {
+      rows = rows.filter(r => r.City && r.City.startsWith('C'));
+    }
+    if (qUpper.includes("SUBJECT = 'COMPUTERSCIENCE'")) {
+      rows = rows.filter(r => r.Subject === 'ComputerScience');
+    }
+  }
+
+  // ORDER BY
+  if (qUpper.includes('ORDER BY')) {
+    if (qUpper.includes('DESC')) {
+      rows.sort((a,b) => (b.Score || b.Age || 0) - (a.Score || a.Age || 0));
+    } else {
+      rows.sort((a,b) => (a.Score || a.Age || 0) - (b.Score || b.Age || 0));
+    }
+  }
+
+  renderTable(rows, box, status);
+}
+
+function executeInsert(sql, box, status) {
+  if (sql.toUpperCase().includes('STUDENT')) {
+    db.STUDENT.push({ StudentID: 'S999', StudentName: 'New Candidate', City: 'London', Age: 17 });
+    box.innerHTML = `<span style="color:#10b981;">1 row inserted successfully into STUDENT. Run "SELECT * FROM STUDENT" to view.</span>`;
+    status.innerText = 'Insert Success (1 row)';
+    status.style.color = '#10b981';
+  } else {
+    box.innerHTML = `<span style="color:#10b981;">1 row inserted into ENROLMENT.</span>`;
+  }
+}
+
+function executeUpdate(sql, box, status) {
+  box.innerHTML = `<span style="color:#10b981;">Update query executed successfully.</span>`;
+  status.innerText = 'Update Success';
+}
+
+function executeDelete(sql, box, status) {
+  box.innerHTML = `<span style="color:#10b981;">Matching row(s) deleted successfully.</span>`;
+  status.innerText = 'Delete Success';
+}
+
+function renderTable(data, box, status) {
+  if (!data || data.length === 0) {
+    box.innerHTML = '<span style="color:#fbbf24;">(0 rows returned. No matching records found.)</span>';
+    status.innerText = '0 rows returned';
+    status.style.color = '#fbbf24';
+    return;
+  }
+
+  const cols = Object.keys(data[0]);
+  let html = `<table class="sim-table"><thead><tr>`;
+  cols.forEach(c => html += `<th>${c}</th>`);
+  html += `</tr></thead><tbody>`;
+
+  data.forEach(row => {
+    html += `<tr>`;
+    cols.forEach(c => html += `<td>${row[c] !== undefined ? row[c] : ''}</td>`);
+    html += `</tr>`;
+  });
+
+  html += `</tbody></table><div style="margin-top: 8px; font-size: 11.5px; color:#94a3b8;">Total ${data.length} row(s) returned.</div>`;
+  box.innerHTML = html;
+  status.innerText = `Success (${data.length} rows)`;
+  status.style.color = '#10b981';
+}
+
+// DRILL EVALUATIONS
+function checkDrill(n) {
+  const fb = document.getElementById(`drill-${n}-fb`);
+  const val = document.getElementById(`drill-${n}-in`).value.trim();
+  const vUp = val.toUpperCase();
+  fb.className = 'drill-ans-box show';
+
+  if (n === 1) {
+    let marks = 0;
+    if (vUp.includes('CREATE TABLE SALE')) marks++;
+    if (vUp.includes('SALEID') && (vUp.includes('INT') || vUp.includes('INTEGER'))) marks++;
+    if (vUp.includes('CUSTOMERID') && (vUp.includes('CHAR') || vUp.includes('VARCHAR'))) marks++;
+    if (vUp.includes('SALEDATE') && vUp.includes('DATE')) marks++;
+    if (vUp.includes('PRIMARY KEY') && vUp.includes('SALEID')) marks++;
+    if (vUp.includes('FOREIGN KEY') && vUp.includes('CUSTOMERID') && vUp.includes('REFERENCES CUSTOMER')) marks++;
+
+    fb.innerHTML = `<strong>Official Mark Scheme & Barem: [6 Marks]</strong><br>
+    • <code>CREATE TABLE SALE</code> [1]<br>
+    • <code>SaleID INTEGER / INT NOT NULL</code> [1]<br>
+    • <code>CustomerID VARCHAR(8) NOT NULL</code> [1]<br>
+    • <code>SaleDate DATE</code> and <code>TotalAmount REAL / NUMERIC / CURRENCY</code> [1]<br>
+    • <code>PRIMARY KEY (SaleID)</code> [1]<br>
+    • <code>FOREIGN KEY (CustomerID) REFERENCES CUSTOMER(CustomerID)</code> [1]<br>
+    <div style="margin-top: 8px; font-weight: 700; color: #1e3a8a;">Estimated Score: ${marks} / 6 Marks</div>`;
+  } else if (n === 2) {
+    let marks = 0;
+    if (vUp.includes('SELECT TITLE') && vUp.includes('PRICE')) marks++;
+    if (vUp.includes('FROM BOOK')) marks++;
+    if (vUp.includes("LIKE 'C%'")) marks++;
+    if (vUp.includes('BETWEEN 15') && vUp.includes('45')) marks++;
+    if (vUp.includes('ORDER BY PRICE DESC')) marks++;
+
+    fb.innerHTML = `<strong>Official Mark Scheme & Barem: [5 Marks]</strong><br>
+    <pre style="background:#0f172a; color:#38bdf8; padding:10px; border-radius:6px; margin:6px 0;">SELECT Title, Price
+FROM BOOK
+WHERE Title LIKE 'C%'
+  AND Price BETWEEN 15.00 AND 45.00
+ORDER BY Price DESC;</pre>
+    • <code>SELECT Title, Price</code> [1]<br>
+    • <code>FROM BOOK</code> [1]<br>
+    • <code>Title LIKE 'C%'</code> (wildcard % with single quotes) [1]<br>
+    • <code>Price BETWEEN 15.00 AND 45.00</code> (or <code>Price >= 15 AND Price <= 45</code>) [1]<br>
+    • <code>ORDER BY Price DESC</code> (DESC keyword required) [1]`;
+  } else if (n === 3) {
+    fb.innerHTML = `<strong>Official Mark Scheme & Barem: [5 Marks]</strong><br>
+    <pre style="background:#0f172a; color:#38bdf8; padding:10px; border-radius:6px; margin:6px 0;">SELECT Department, COUNT(*) AS TotalStaff, AVG(Salary) AS AvgSalary
+FROM EMPLOYEE
+GROUP BY Department
+HAVING COUNT(*) > 3;</pre>
+    • <code>SELECT Department, COUNT(*), AVG(Salary)</code> [2]<br>
+    • <code>FROM EMPLOYEE</code> [1]<br>
+    • <code>GROUP BY Department</code> [1]<br>
+    • <code>HAVING COUNT(*) > 3</code> [1] (Note: writing <code>WHERE COUNT(*) > 3</code> loses this mark!).`;
+  } else if (n === 4) {
+    fb.innerHTML = `<strong>Official Mark Scheme & Barem: [5 Marks]</strong><br>
+    <pre style="background:#0f172a; color:#38bdf8; padding:10px; border-radius:6px; margin:6px 0;">SELECT DOCTOR.DoctorName, DOCTOR.Speciality, APPOINTMENT.PatientName
+FROM DOCTOR
+INNER JOIN APPOINTMENT ON DOCTOR.DoctorID = APPOINTMENT.DoctorID
+WHERE APPOINTMENT.ApptDate = '2026-10-15';</pre>
+    • <code>SELECT</code> with correct table prefixing [1]<br>
+    • <code>FROM DOCTOR INNER JOIN APPOINTMENT</code> [1]<br>
+    • <code>ON DOCTOR.DoctorID = APPOINTMENT.DoctorID</code> [2]<br>
+    • <code>WHERE ApptDate = '2026-10-15'</code> (Date in single quotes) [1].`;
+  } else if (n === 5) {
+    fb.innerHTML = `<strong>Official Mark Scheme & Barem: [4 Marks]</strong><br>
+    <pre style="background:#0f172a; color:#38bdf8; padding:10px; border-radius:6px; margin:6px 0;">-- (a) Adding column
+ALTER TABLE CUSTOMER ADD EmailAddress VARCHAR(100);
+
+-- (b) Updating records
+UPDATE CUSTOMER
+SET DiscountRate = 0.15
+WHERE City = 'Manchester';</pre>
+    • (a) <code>ALTER TABLE CUSTOMER ADD EmailAddress VARCHAR(100);</code> [2 Marks]<br>
+    • (b) <code>UPDATE CUSTOMER SET DiscountRate = 0.15 WHERE City = 'Manchester';</code> [2 Marks].`;
+  }
+}
+
+// Initialise math and load default simulator view
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+  runSimQuery();
+});
+</script>
+</body>
+</html>

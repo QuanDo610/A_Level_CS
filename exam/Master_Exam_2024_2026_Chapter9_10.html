@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Master Exam (2024–2026): Chapters 9 & 10</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.5; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
+h1 { font-size: 24px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NOTICE BOX */
+.notice-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e3a8a; }
+
+/* SECTION BANNER */
+.section-banner { background: #0f172a; color: #f8fafc; padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 16px; margin: 34px 0 16px 0; display: flex; justify-content: space-between; align-items: center; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 10px; padding: 22px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 700; font-size: 16px; color: #1e3a8a; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS */
+textarea.input-text { width: 100%; min-height: 80px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.4; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+input.input-line { width: 100%; max-width: 420px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+.mcq-option { display: block; margin: 6px 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: 0.15s; }
+.mcq-option:hover { background: #f8fafc; }
+.mcq-option input { margin-right: 10px; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+.exam-table th { background: #1e293b; color: white; padding: 10px; border: 1px solid #334155; text-align: left; }
+.exam-table td { padding: 10px; border: 1px solid var(--border); vertical-align: top; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #172554; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MARK SCHEME */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f8fafc; border-left: 4px solid var(--primary-light); padding: 12px; margin-top: 10px; font-size: 13.5px; line-height: 1.5; }
+
+/* REPORT CARD */
+.report-modal { background: white; border-radius: 12px; padding: 28px; border: 2px solid var(--primary); margin-top: 30px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 16px 0; }
+.stat-box { background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+
+.export-box { background: #0f172a; color: #f8fafc; font-family: monospace; font-size: 12.5px; padding: 16px; border-radius: 8px; width: 100%; height: 260px; overflow-y: auto; margin-top: 14px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📋 Cambridge International AS Level Computer Science (9618)</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px;">Master 3-Year Past Paper Exam (2024–2026): Chapters 9 & 10</div>
+    <div class="header-meta">
+      <span class="meta-tag">⚖️ Chapter 9: Ethics, Ownership & AI</span>
+      <span class="meta-tag">🗄️ Chapter 10: Database & Normalisation</span>
+      <span class="meta-tag">🎯 Target Milestone: Grade C (≥ 51%)</span>
+      <span class="meta-tag">📊 Total Marks: 50 Marks</span>
+    </div>
+  </header>
+
+  <div class="notice-box">
+    <strong>📌 CANDIDATE INSTRUCTIONS:</strong><br>
+    • All questions in this paper are collected strictly from the <strong>official Cambridge 9618 Past Papers (2024, 2025, and 2026)</strong> for Chapters 9 and 10.<br>
+    • Complete all questions in academic English.<br>
+    • Click <strong>"Submit & Generate Exam Report"</strong> at the bottom to receive automated marking, official Cambridge Mark Scheme points, and download your submission file (.txt).
+  </div>
+
+  <!-- ==================== SECTION A: ETHICS, OWNERSHIP & AI (CHAPTER 9) ==================== -->
+  <div class="section-banner">
+    <span>SECTION A: ETHICS, OWNERSHIP & ARTIFICIAL INTELLIGENCE (CHAPTER 9)</span>
+    <span>[16 MARKS]</span>
+  </div>
+
+  <!-- Q1: 9618/11/O/N/24 Q7 & 9618/13/O/N/24 Q5 -->
+  <div class="q-card" id="qcard-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Software Licensing Models</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/O/N/24 Q7 & 9618/13/O/N/24 Q5</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Complete the table by selecting the type of software licence each statement describes: [4 Marks]</div>
+      <table class="exam-table">
+        <tr>
+          <th>Statement</th>
+          <th>Software Licence</th>
+        </tr>
+        <tr>
+          <td>Users pay a licence fee to run the software; the source code is not provided and modifying the program is forbidden.</td>
+          <td>
+            <select class="input-line" id="ans-q1-l1">
+              <option value="">-- Select licence --</option>
+              <option value="commercial">Commercial / Proprietary</option>
+              <option value="foss">Free & Open Source (FOSS)</option>
+              <option value="shareware">Shareware</option>
+              <option value="freeware">Freeware</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>The source code is provided freely; users have the legal right to inspect, edit, and redistribute modified versions.</td>
+          <td>
+            <select class="input-line" id="ans-q1-l2">
+              <option value="">-- Select licence --</option>
+              <option value="foss">Free & Open Source (FOSS)</option>
+              <option value="commercial">Commercial / Proprietary</option>
+              <option value="shareware">Shareware</option>
+              <option value="freeware">Freeware</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>Distributed free of charge for a trial period or with limited features; payment is required to unlock full access.</td>
+          <td>
+            <select class="input-line" id="ans-q1-l3">
+              <option value="">-- Select licence --</option>
+              <option value="shareware">Shareware</option>
+              <option value="commercial">Commercial / Proprietary</option>
+              <option value="foss">Free & Open Source (FOSS)</option>
+              <option value="freeware">Freeware</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>Available free of charge for permanent use, but the source code remains closed and protected by copyright.</td>
+          <td>
+            <select class="input-line" id="ans-q1-l4">
+              <option value="">-- Select licence --</option>
+              <option value="freeware">Freeware</option>
+              <option value="commercial">Commercial / Proprietary</option>
+              <option value="foss">Free & Open Source (FOSS)</option>
+              <option value="shareware">Shareware</option>
+            </select>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Give one benefit to a customer of choosing software with a <strong>shareware</strong> licence. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q1-b" placeholder="Allows the customer to test and evaluate the software before purchasing to see if it meets their requirements..."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q1"></div>
+  </div>
+
+  <!-- Q2: 9618/12/O/N/24 Q4(b) -->
+  <div class="q-card" id="qcard-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Software Copyright & Intellectual Property</div>
+        <div class="q-citation">Citation: Cambridge 9618/12/O/N/24 - Question 4(b)</div>
+      </div>
+      <span class="marks-badge">4 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Explain two reasons why a software programmer should <strong>copyright</strong> their computer program. [4 Marks]</div>
+      <textarea class="input-text" id="ans-q2" placeholder="1. Provides legal proof of intellectual property ownership [1] and prevents unauthorized copying or distribution by third parties [1].&#10;2. Protects the creator's commercial investment [1], allowing legal action against anyone who attempts to sell pirated versions [1]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q2"></div>
+  </div>
+
+  <!-- Q3: 9618/11/M/J/24 Q7(c) & 9618/13/M/J/24 Q7(b) -->
+  <div class="q-card" id="qcard-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Artificial Intelligence (AI) Ethical Considerations</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/24 Q7(c) & 9618/13/M/J/24 Q7(b)</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">An organization deploys an Artificial Intelligence (AI) system to automate customer service and credit evaluations. Discuss three ethical concerns associated with this AI deployment: [6 Marks]</div>
+      <textarea class="input-text" id="ans-q3" placeholder="1. Algorithmic bias: The AI may be trained on biased historical data, leading to unfair discrimination against specific groups [2].&#10;2. Accountability: When an autonomous AI decision causes harm, it is unclear whether liability lies with developer, manager, or AI [2].&#10;3. Workforce displacement: Automating customer jobs replaces human workers, leading to unemployment [2]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q3"></div>
+  </div>
+
+
+  <!-- ==================== SECTION B: DATABASE & DATA MODELLING (CHAPTER 10) ==================== -->
+  <div class="section-banner">
+    <span>SECTION B: DATABASE & DATA MODELLING (CHAPTER 10)</span>
+    <span>[34 MARKS]</span>
+  </div>
+
+  <!-- Q4: 9618/12/O/N/24 Q6(a) -->
+  <div class="q-card" id="qcard-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Relational Databases vs File-Based Approach</div>
+        <div class="q-citation">Citation: Cambridge 9618/12/O/N/24 - Question 6(a)</div>
+      </div>
+      <span class="marks-badge">4 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Explain the benefits of using a <strong>relational database</strong> instead of a traditional file-based (flat file) approach. [4 Marks]</div>
+      <textarea class="input-text" id="ans-q4" placeholder="1. Eliminates data redundancy: Data is stored in normalized tables without duplicating customer records across multiple files [2].&#10;2. Enforces data consistency and referential integrity: Updates occur in a single record, and DBMS prevents orphan child records [2]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q4"></div>
+  </div>
+
+  <!-- Q5: 9618/13/O/N/24 Q6(d) -->
+  <div class="q-card" id="qcard-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Relational Database Keys & Integrity</div>
+        <div class="q-citation">Citation: Cambridge 9618/13/O/N/24 - Question 6(d)</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Define the term <strong>Foreign Key</strong> and explain its purpose in a relational database. [3 Marks]</div>
+      <textarea class="input-text" id="ans-q5-a" placeholder="A foreign key is an attribute in one table that is the primary key of another related table [2]. Its purpose is to establish a logical relationship between the two tables and enforce referential integrity [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain what is meant by <strong>referential integrity</strong>. [3 Marks]</div>
+      <textarea class="input-text" id="ans-q5-b" placeholder="Referential integrity is a database constraint ensuring that a foreign key value in a child table must always correspond to an existing primary key in the referenced parent table [2], preventing orphan records [1]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q5"></div>
+  </div>
+
+  <!-- Q6: 9618/11/M/J/24 Q4 & 9618/13/O/N/24 Q6(c) -->
+  <div class="q-card" id="qcard-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Database Normalisation (1NF, 2NF, 3NF)</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/24 Q4 & 9618/13/O/N/24 Q6(c)</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe what conditions must be satisfied for a database table to be in <strong>First Normal Form (1NF)</strong>. [3 Marks]</div>
+      <textarea class="input-text" id="ans-q6-a" placeholder="1. All attributes must be atomic (indivisible) [1].&#10;2. The table must contain no repeating groups of attributes [1].&#10;3. A primary key must be identified [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain the difference between <strong>Second Normal Form (2NF)</strong> and <strong>Third Normal Form (3NF)</strong>, referencing functional dependencies. [5 Marks]</div>
+      <textarea class="input-text" id="ans-q6-b" placeholder="1. 2NF requires the table to be in 1NF and have NO partial functional dependencies (all non-key attributes must depend on the entire composite primary key) [2].&#10;2. 3NF requires the table to be in 2NF and have NO transitive dependencies (no non-key attribute can depend on another non-key attribute; must depend solely on primary key) [3]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q6"></div>
+  </div>
+
+  <!-- Q7: 9618/12/M/J/24 Q4(b) & 9618/13/M/J/24 Q4(a) -->
+  <div class="q-card" id="qcard-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Structured Query Language (SQL) DDL - Defining Tables</div>
+        <div class="q-citation">Citation: Cambridge 9618/12/M/J/24 Q4(b) & 9618/13/M/J/24 Q4(a)</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A theatre database stores information about scheduled performances in table <code>PERFORMANCE</code>:
+        <br>• <code>PerformanceID</code>: Primary key, text 10 characters
+        <br>• <code>ShowID</code>: Foreign key referencing table <code>SHOW(ShowID)</code>, text 10 characters
+        <br>• <code>PerformanceDate</code>: Date of the performance
+        <br><br>Write an SQL script to define the table <code>PERFORMANCE</code>: [6 Marks]
+      </div>
+      <textarea class="input-text" style="font-family: monospace;" id="ans-q7" placeholder="CREATE TABLE PERFORMANCE (&#10;    PerformanceID VARCHAR(10) NOT NULL,&#10;    ShowID VARCHAR(10),&#10;    PerformanceDate DATE,&#10;    PRIMARY KEY (PerformanceID),&#10;    FOREIGN KEY (ShowID) REFERENCES SHOW(ShowID)&#10;);"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q7"></div>
+  </div>
+
+  <!-- Q8: 9618/11/M/J/24 Q4(c) & 9618/13/M/J/24 Q4(b) -->
+  <div class="q-card" id="qcard-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: SQL DDL Alteration & DML Querying</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/24 Q4(c) & 9618/13/M/J/24 Q4(b)</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Table <code>EVENT</code> has been created with field <code>PlayerID</code>. Write an SQL script to alter table <code>EVENT</code> to link <code>PlayerID</code> as a foreign key to table <code>PLAYER(PlayerID)</code>. [4 Marks]</div>
+      <textarea class="input-text" style="font-family: monospace;" id="ans-q8-a" placeholder="ALTER TABLE EVENT&#10;ADD FOREIGN KEY (PlayerID) REFERENCES PLAYER(PlayerID);"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write an SQL script to query table <code>PERFORMANCE</code> to return the <code>ShowID</code> and the total number of scheduled performances for each show. Group the output by <code>ShowID</code>. [6 Marks]</div>
+      <textarea class="input-text" style="font-family: monospace;" id="ans-q8-b" placeholder="SELECT ShowID, COUNT(PerformanceID)&#10;FROM PERFORMANCE&#10;GROUP BY ShowID;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q8"></div>
+  </div>
+
+  <!-- SUBMIT BUTTON -->
+  <div style="text-align: center; margin: 40px 0;">
+    <button class="btn" style="padding: 18px 45px; font-size: 18px; width: 100%; max-width: 500px;" onclick="gradeExamCh910()">
+      📊 SUBMIT & GENERATE CHAPTER 9 & 10 EXAM REPORT
+    </button>
+  </div>
+
+  <!-- REPORT CARD MODAL -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="font-size: 24px; color: var(--primary); text-align: center; margin-bottom: 4px;">🏆 EXAM PERFORMANCE & DIAGNOSTIC REPORT</h2>
+    <p style="text-align: center; color: var(--text-muted); font-size: 14px;">Cambridge AS Level 9618: Chapters 9 & 10 Past Paper Master Exam</p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="rep-score">0 / 50</div>
+        <div class="stat-label">Total Score</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-percent">0%</div>
+        <div class="stat-label">Percentage</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-grade" style="color: #059669;">GRADE C</div>
+        <div class="stat-label">Predicted Grade</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-status" style="font-size: 18px;">IN PROGRESS</div>
+        <div class="stat-label">Milestone Target Status</div>
+      </div>
+    </div>
+
+    <div style="margin: 20px 0;">
+      <h3 style="font-size: 15px; margin-bottom: 6px;">📋 Copyable Diagnostic Output for Teacher:</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">Click below to download the submission file (.txt) or copy the text summary to send to your teacher!</p>
+      <div style="display: flex; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
+        <button class="btn btn-secondary" onclick="copyReport()" style="flex: 1; min-width: 200px;">📋 Click to Copy Exam Output</button>
+        <button class="btn" onclick="downloadReportTxt()" style="flex: 1; min-width: 200px; background: #059669;">📥 Download Submission File (.txt)</button>
+      </div>
+      <textarea class="export-box" id="export-text" readonly></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+function gradeExamCh910() {
+  let totalScore = 0;
+  const maxScore = 50;
+  let breakdown = {};
+
+  function evalRegex(text, regexList, maxMarks) {
+    let earned = 0;
+    regexList.forEach(r => {
+      if (r.test(text)) earned++;
+    });
+    return Math.min(maxMarks, earned);
+  }
+
+  // --- Q1 (6 Marks) ---
+  let q1Score = 0;
+  if (document.getElementById('ans-q1-l1').value === 'commercial') q1Score += 1;
+  if (document.getElementById('ans-q1-l2').value === 'foss') q1Score += 1;
+  if (document.getElementById('ans-q1-l3').value === 'shareware') q1Score += 1;
+  if (document.getElementById('ans-q1-l4').value === 'freeware') q1Score += 1;
+
+  const q1b = (document.getElementById('ans-q1-b').value || '').toLowerCase();
+  q1Score += evalRegex(q1b, [/trial|test|evaluat|try/i, /decid|purchas|before buy|suit/i], 2);
+
+  breakdown['Q1 (Software Licences)'] = `${q1Score} / 6 Marks`;
+  totalScore += q1Score;
+  document.getElementById('fb-q1').className = 'feedback-box show';
+  document.getElementById('fb-q1').innerHTML = `<strong>Examiner Mark: ${q1Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Commercial [1], FOSS [1], Shareware [1], Freeware [1]; (b) Allows customer to test/evaluate software before buying [2].</div>`;
+
+  // --- Q2 (4 Marks) ---
+  const q2 = (document.getElementById('ans-q2').value || '').toLowerCase();
+  let q2Score = evalRegex(q2, [
+    /legal.*proof|ownership|intellectual property/i,
+    /prevent.*copy|piracy|theft|unauthoris/i,
+    /financial|revenue|commercial|invest/i,
+    /legal action|prosecut|court/i
+  ], 4);
+  breakdown['Q2 (Software Copyright)'] = `${q2Score} / 4 Marks`;
+  totalScore += q2Score;
+  document.getElementById('fb-q2').className = 'feedback-box show';
+  document.getElementById('fb-q2').innerHTML = `<strong>Examiner Mark: ${q2Score} / 4 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> Legal ownership proof [1], prevents piracy/unauthorized distribution [1], protects commercial investment/revenue [1], enables legal prosecution [1].</div>`;
+
+  // --- Q3 (6 Marks) ---
+  const q3 = (document.getElementById('ans-q3').value || '').toLowerCase();
+  let q3Score = evalRegex(q3, [
+    /bias|discriminat|prejudic|historical data/i,
+    /accountab|liab|who is responsible|fault/i,
+    /displace|job|unemploy|workforce/i,
+    /privacy|surveil|personal data/i
+  ], 6);
+  breakdown['Q3 (AI Ethics)'] = `${q3Score} / 6 Marks`;
+  totalScore += q3Score;
+  document.getElementById('fb-q3').className = 'feedback-box show';
+  document.getElementById('fb-q3').innerHTML = `<strong>Examiner Mark: ${q3Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> Algorithmic bias / discrimination [2], Accountability / legal liability for autonomous decisions [2], Job replacement / workforce displacement [2].</div>`;
+
+  // --- Q4 (4 Marks) ---
+  const q4 = (document.getElementById('ans-q4').value || '').toLowerCase();
+  let q4Score = evalRegex(q4, [
+    /redundanc|duplicat/i,
+    /consisten|updat/i,
+    /referential integrity|orphan/i,
+    /query|sql|complex/i
+  ], 4);
+  breakdown['Q4 (Relational vs Flat File)'] = `${q4Score} / 4 Marks`;
+  totalScore += q4Score;
+  document.getElementById('fb-q4').className = 'feedback-box show';
+  document.getElementById('fb-q4').innerHTML = `<strong>Examiner Mark: ${q4Score} / 4 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> Eliminates data redundancy/duplication [2], enforces data consistency and referential integrity [2].</div>`;
+
+  // --- Q5 (6 Marks) ---
+  const q5a = (document.getElementById('ans-q5-a').value || '').toLowerCase();
+  let q5aScore = evalRegex(q5a, [/primary key.*another table|related table/i, /link|relationship|connect/i, /referential integrity/i], 3);
+
+  const q5b = (document.getElementById('ans-q5-b').value || '').toLowerCase();
+  let q5bScore = evalRegex(q5b, [/foreign key.*match.*primary key|exist in parent/i, /orphan|invalid|prevent/i], 3);
+
+  const q5Score = q5aScore + q5bScore;
+  breakdown['Q5 (Keys & Referential Integrity)'] = `${q5Score} / 6 Marks`;
+  totalScore += q5Score;
+  document.getElementById('fb-q5').className = 'feedback-box show';
+  document.getElementById('fb-q5').innerHTML = `<strong>Examiner Mark: ${q5Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Foreign key is primary key of another table [2] establishing a link [1]; (b) Foreign key must match existing primary key [2], preventing orphan records [1].</div>`;
+
+  // --- Q6 (8 Marks) ---
+  const q6a = (document.getElementById('ans-q6-a').value || '').toLowerCase();
+  let q6aScore = evalRegex(q6a, [/atomic/i, /repeating group/i, /primary key/i], 3);
+
+  const q6b = (document.getElementById('ans-q6-b').value || '').toLowerCase();
+  let q6bScore = evalRegex(q6b, [
+    /2nf.*1nf/i,
+    /partial.*dependenc/i,
+    /composite.*key|entire/i,
+    /3nf.*2nf/i,
+    /transitive.*dependenc|non.key.*non.key/i
+  ], 5);
+
+  const q6Score = q6aScore + q6bScore;
+  breakdown['Q6 (Database Normalisation)'] = `${q6Score} / 8 Marks`;
+  totalScore += q6Score;
+  document.getElementById('fb-q6').className = 'feedback-box show';
+  document.getElementById('fb-q6').innerHTML = `<strong>Examiner Mark: ${q6Score} / 8 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) 1NF: Atomic [1], no repeating groups [1], primary key [1]; (b) 2NF: in 1NF [1], no partial dependencies [1]; 3NF: in 2NF [1], no transitive dependencies [2].</div>`;
+
+  // --- Q7 (6 Marks SQL CREATE TABLE) ---
+  const q7 = (document.getElementById('ans-q7').value || '').toLowerCase();
+  let q7Score = evalRegex(q7, [
+    /create table performance/i,
+    /performanceid.*varchar|char/i,
+    /showid.*varchar|char/i,
+    /performancedate.*date/i,
+    /primary key.*performanceid/i,
+    /foreign key.*showid.*references show.*showid/i
+  ], 6);
+  breakdown['Q7 (SQL DDL Create Table)'] = `${q7Score} / 6 Marks`;
+  totalScore += q7Score;
+  document.getElementById('fb-q7').className = 'feedback-box show';
+  document.getElementById('fb-q7').innerHTML = `<strong>Examiner Mark: ${q7Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> CREATE TABLE [1], PerformanceID [1], ShowID [1], PerformanceDate DATE [1], PRIMARY KEY [1], FOREIGN KEY (ShowID) REFERENCES SHOW(ShowID) [1].</div>`;
+
+  // --- Q8 (10 Marks SQL ALTER & SELECT) ---
+  const q8a = (document.getElementById('ans-q8-a').value || '').toLowerCase();
+  let q8aScore = evalRegex(q8a, [
+    /alter table event/i,
+    /add foreign key.*playerid/i,
+    /references player.*playerid/i
+  ], 4);
+
+  const q8b = (document.getElementById('ans-q8-b').value || '').toLowerCase();
+  let q8bScore = evalRegex(q8b, [
+    /select.*showid/i,
+    /count.*performanceid|count\(\*\)/i,
+    /from performance/i,
+    /group by showid/i
+  ], 6);
+
+  const q8Score = q8aScore + q8bScore;
+  breakdown['Q8 (SQL Alter & DML Query)'] = `${q8Score} / 10 Marks`;
+  totalScore += q8Score;
+  document.getElementById('fb-q8').className = 'feedback-box show';
+  document.getElementById('fb-q8').innerHTML = `<strong>Examiner Mark: ${q8Score} / 10 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) ALTER TABLE EVENT [2], ADD FOREIGN KEY (PlayerID) REFERENCES PLAYER(PlayerID) [2]; (b) SELECT ShowID [1], COUNT(PerformanceID) [2], FROM PERFORMANCE [1], GROUP BY ShowID [2].</div>`;
+
+  // POPULATE REPORT MODAL
+  const percent = Math.round((totalScore / maxScore) * 100);
+  document.getElementById('rep-score').innerText = `${totalScore} / ${maxScore}`;
+  document.getElementById('rep-percent').innerText = `${percent}%`;
+
+  let gradeStr = "";
+  let statusStr = "";
+  let gradeColor = "";
+
+  if (percent >= 66) {
+    gradeStr = "GRADE A / A*";
+    statusStr = "EXCEEDED TARGET 🌟";
+    gradeColor = "#059669";
+  } else if (percent >= 57) {
+    gradeStr = "GRADE B";
+    statusStr = "EXCEEDED TARGET 👍";
+    gradeColor = "#2563eb";
+  } else if (percent >= 51) {
+    gradeStr = "GRADE C (MILESTONE PASSED)";
+    statusStr = "TARGET ACHIEVED ✅";
+    gradeColor = "#16a34a";
+  } else if (percent >= 45) {
+    gradeStr = "GRADE D (NEAR TARGET)";
+    statusStr = "REVIEW NEEDED ⚠️";
+    gradeColor = "#d97706";
+  } else {
+    gradeStr = "GRADE E / UNGRADED";
+    statusStr = "REVISION REQUIRED ❌";
+    gradeColor = "#dc2626";
+  }
+
+  const gEl = document.getElementById('rep-grade');
+  gEl.innerText = gradeStr;
+  gEl.style.color = gradeColor;
+
+  const sEl = document.getElementById('rep-status');
+  sEl.innerText = statusStr;
+  sEl.style.color = gradeColor;
+
+  // Build Export Text
+  let exportSummary = `=== CAMBRIDGE 9618 AS LEVEL: MASTER PAST PAPER TEST (2024-2026: CH 9 & 10) ===\n`;
+  exportSummary += `Date: ${new Date().toLocaleDateString()} | Untimed Master Assessment\n`;
+  exportSummary += `Target Milestone: Grade C (>= 51%)\n`;
+  exportSummary += `TOTAL SCORE: ${totalScore} / ${maxScore} Marks (${percent}%)\n`;
+  exportSummary += `PREDICTED GRADE: ${gradeStr}\n`;
+  exportSummary += `MILESTONE STATUS: ${statusStr}\n\n`;
+  exportSummary += `--- SECTION BREAKDOWN ---\n`;
+  for (const [sec, sc] of Object.entries(breakdown)) {
+    exportSummary += `• ${sec}: ${sc}\n`;
+  }
+  exportSummary += `\n--- CANDIDATE RECORD ---\n`;
+  exportSummary += `Q1: (a) l1=${document.getElementById('ans-q1-l1').value}, l2=${document.getElementById('ans-q1-l2').value}, l3=${document.getElementById('ans-q1-l3').value}, l4=${document.getElementById('ans-q1-l4').value} | (b) ${q1b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q2: ${q2.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q3: ${q3.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q4: ${q4.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q5: (a) ${q5a.replace(/\n/g, ' ')} | (b) ${q5b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q6: (a) ${q6a.replace(/\n/g, ' ')} | (b) ${q6b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q7: ${q7.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q8: (a) ${q8a.replace(/\n/g, ' ')} | (b) ${q8b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `\n====================================================================`;
+
+  document.getElementById('export-text').value = exportSummary;
+  document.getElementById('report-modal').style.display = 'block';
+  document.getElementById('report-modal').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copyReport() {
+  const text = document.getElementById('export-text');
+  text.select();
+  document.execCommand('copy');
+  alert('📋 Copied Chapter 9 & 10 exam summary to clipboard! You can now paste it into the chat with Antigravity.');
+}
+
+function downloadReportTxt() {
+  const content = document.getElementById('export-text').value;
+  if (!content) {
+    alert('Please submit the exam first!');
+    return;
+  }
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Master_Exam_Ch9_10_${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

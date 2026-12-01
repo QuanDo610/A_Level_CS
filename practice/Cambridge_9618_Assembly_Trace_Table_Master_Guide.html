@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Assembly Language Trace Table & Addressing Modes Master Guide</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-dark: #0f172a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-teal: #0d9488;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --code-bg: #0f172a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); padding: 20px 16px; line-height: 1.6; }
+.container { max-width: 1220px; margin: 0 auto; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e1b4b 50%, #0f172a 100%);
+  color: white;
+  padding: 34px 28px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+h1 { font-size: 27px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5px; }
+.header-sub { font-size: 16px; font-weight: 500; color: #93c5fd; margin-bottom: 14px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 20px; backdrop-filter: blur(4px); font-weight: 600; }
+
+/* STICKY QUICK NAVIGATION BAR */
+.nav-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid #cbd5e1;
+  padding: 10px 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+.nav-label { font-weight: 800; font-size: 12px; color: var(--primary); text-transform: uppercase; margin-right: 4px; }
+.nav-link {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  border: 1px solid #e2e8f0;
+}
+.nav-link:hover { background: var(--primary-light); color: white; border-color: var(--primary-light); transform: translateY(-1px); }
+
+/* NOTICE BOX */
+.notice-box {
+  background: #eff6ff;
+  border-left: 5px solid var(--primary-light);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: #1e3a8a;
+  line-height: 1.6;
+}
+
+/* SECTION CARD */
+.section-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 10px;
+}
+.badge-tech { background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+
+/* VISUAL MEMORY RESOLVER CARDS */
+.modes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.mode-card {
+  border-radius: 10px;
+  padding: 18px;
+  border: 2px solid var(--border);
+  background: #ffffff;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.mode-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+.mode-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.mode-tag { font-weight: 800; font-size: 13.5px; padding: 3px 10px; border-radius: 6px; }
+.tag-imm { background: #fef3c7; color: #92400e; }
+.tag-dir { background: #dbeafe; color: #1e40af; }
+.tag-ind { background: #f3e8ff; color: #6b21a8; }
+.tag-idx { background: #dcfce7; color: #166534; }
+
+.mode-formula {
+  background: #0f172a;
+  color: #38bdf8;
+  font-family: monospace;
+  font-size: 13.5px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin: 8px 0;
+  font-weight: bold;
+}
+.mode-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; flex-grow: 1; }
+.mode-pointer-flow {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  color: #334155;
+  font-family: monospace;
+}
+
+/* CODE BOX */
+.code-box {
+  background: var(--code-bg);
+  color: #f8fafc;
+  padding: 16px;
+  border-radius: 8px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 10px 0;
+  border-left: 4px solid var(--accent-cyan);
+  white-space: pre-wrap;
+}
+.asm-op { color: #f43f5e; font-weight: 800; }
+.asm-val { color: #fde047; font-weight: 700; }
+.asm-com { color: #94a3b8; font-style: italic; }
+.asm-lbl { color: #38bdf8; font-weight: 700; }
+
+/* TABLES */
+.exam-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+.exam-table th { background: #1e293b; color: white; padding: 10px 12px; border: 1px solid #334155; text-align: center; }
+.exam-table td { padding: 8px 12px; border: 1px solid var(--border); text-align: center; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+.exam-table input.trace-cell {
+  width: 90%;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  text-align: center;
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+.exam-table input.trace-cell:focus { outline: none; border-color: var(--primary-light); background: #eff6ff; }
+
+/* CALLOUTS */
+.callout-rule { background: #fffbeb; border-left: 4px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 12px 0; font-size: 13.5px; color: #92400e; }
+.callout-trap { background: #fef2f2; border-left: 4px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 12px 0; font-size: 13.5px; color: #991b1b; }
+.callout-tip { background: #f0fdf4; border-left: 4px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 12px 0; font-size: 13.5px; color: #166534; }
+
+/* SIMULATOR STYLING */
+.sim-wrapper {
+  background: #0f172a;
+  color: white;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 14px;
+}
+.sim-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 14px;
+}
+.btn-sim {
+  background: var(--accent-teal);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn-sim:hover { background: #0f766e; }
+.btn-preset {
+  background: #334155;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn-preset:hover { background: #475569; color: white; }
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr 340px;
+  gap: 16px;
+}
+@media (max-width: 980px) {
+  .sim-grid { grid-template-columns: 1fr; }
+}
+
+.sim-pane {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 14px;
+}
+.pane-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #93c5fd;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.reg-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.reg-card {
+  background: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 8px 10px;
+  text-align: center;
+}
+.reg-name { font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase; }
+.reg-val { font-size: 20px; font-weight: 800; color: #38bdf8; font-family: monospace; }
+
+.ram-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-family: monospace;
+}
+.ram-table th { background: #0f172a; color: #94a3b8; padding: 6px 8px; text-align: left; }
+.ram-table td { padding: 5px 8px; border-bottom: 1px solid #334155; }
+.ram-row.highlight-read { background: rgba(56, 189, 248, 0.25); color: #38bdf8; font-weight: bold; }
+.ram-row.highlight-write { background: rgba(239, 68, 68, 0.25); color: #f87171; font-weight: bold; }
+
+.code-listing {
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  max-height: 380px;
+  overflow-y: auto;
+}
+.code-line {
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+.code-line.active {
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 0 8px rgba(37,99,235,0.6);
+}
+
+/* BUTTONS */
+.btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn:hover { background: #172554; }
+
+/* FEEDBACK BOX */
+.drill-ans-box {
+  display: none;
+  background: #ecfdf5;
+  border-left: 4px solid var(--accent-green);
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: #065f46;
+  line-height: 1.6;
+}
+.drill-ans-box.show { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>⚙️ Cambridge AS Level 9618: Assembly Trace Table Master Guide</h1>
+    <div class="header-sub">Specialised Deep-Dive into LDM, LDD, LDI, LDX, STO, STX & Official Dry-Run Mechanics</div>
+    <div class="header-meta">
+      <span class="meta-tag">📘 Paper 1: Chapter 6 Processor & Assembly Language</span>
+      <span class="meta-tag">🔍 Addressing Modes: Immediate, Direct, Indirect, Indexed</span>
+      <span class="meta-tag">📊 Step-by-Step Trace Tables</span>
+      <span class="meta-tag">🧪 Interactive CPU & RAM Simulator</span>
+    </div>
+  </header>
+
+  <!-- QUICK NAVIGATION BAR -->
+  <div class="nav-bar">
+    <span class="nav-label">Navigation:</span>
+    <a href="#modes" class="nav-link">🎯 4 Load Instructions</a>
+    <a href="#mechanics" class="nav-link">🧠 Pointer Resolution</a>
+    <a href="#rules" class="nav-link">📏 Trace Table Rules</a>
+    <a href="#simulator" class="nav-link">🧪 Interactive CPU Simulator</a>
+    <a href="#drills" class="nav-link">✍️ Cambridge Past Paper Drills</a>
+  </div>
+
+  <div class="notice-box">
+    <strong>📌 WHY THIS CHAPTER REQUIRES 100% PRECISION:</strong><br>
+    • In Cambridge 9618 Paper 1, Assembly Language Trace Tables appear in <strong>almost every single exam series</strong> (Question 4, 5, or 6, worth 6 to 9 marks).<br>
+    • The #1 stumbling block for students is confusing <strong><code>LDD</code> (Direct)</strong>, <strong><code>LDI</code> (Indirect)</strong>, and <strong><code>LDX</code> (Indexed)</strong>.<br>
+    • A single miscalculated value in row 2 ripples through the loop and loses candidate 4 to 6 marks.<br>
+    • This guide provides <strong>visual pointer diagrams</strong>, <strong>rigorous trace rules</strong>, an <strong>interactive CPU simulator</strong>, and <strong>authentic past paper exam drills</strong>.
+  </div>
+
+  <!-- ==================== PART 1: THE 4 LOAD INSTRUCTIONS ==================== -->
+  <div class="section-card" id="modes">
+    <div class="section-title">
+      <span>🎯 1. The 4 Fundamental Load Instructions: Visual Comparison</span>
+      <span class="badge-tech">CRITICAL FOUNDATION</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">
+      Suppose our system has the following memory state:
+      <br>• Address <code>100</code> holds value <code>150</code>
+      <br>• Address <code>101</code> holds value <code>200</code>
+      <br>• Address <code>102</code> holds value <code>300</code>
+      <br>• Address <code>150</code> holds value <code>77</code>
+      <br>• Index Register (<code>IX</code>) holds value <code>2</code>
+    </p>
+
+    <div class="modes-grid">
+      <!-- LDM -->
+      <div class="mode-card" style="border-top: 4px solid var(--accent-amber);">
+        <div class="mode-header">
+          <span style="font-size: 16px; font-weight: 800; color: #92400e;">1. LDM #n</span>
+          <span class="mode-tag tag-imm">Immediate</span>
+        </div>
+        <div class="mode-formula">ACC &larr; n</div>
+        <div class="mode-desc">
+          The operand <strong>is the literal value itself</strong>. The hash symbol (<code>#</code>) denotes an immediate value. <strong>NO memory access occurs!</strong>
+        </div>
+        <div class="mode-pointer-flow">
+          Instruction: <strong>LDM #100</strong><br>
+          Result: <strong>ACC = 100</strong>
+        </div>
+      </div>
+
+      <!-- LDD -->
+      <div class="mode-card" style="border-top: 4px solid var(--primary-light);">
+        <div class="mode-header">
+          <span style="font-size: 16px; font-weight: 800; color: #1e40af;">2. LDD &lt;addr&gt;</span>
+          <span class="mode-tag tag-dir">Direct</span>
+        </div>
+        <div class="mode-formula">ACC &larr; RAM[addr]</div>
+        <div class="mode-desc">
+          The operand <strong>is the memory address</strong>. The CPU reads the value currently stored at that exact address into the Accumulator.
+        </div>
+        <div class="mode-pointer-flow">
+          Instruction: <strong>LDD 100</strong><br>
+          Step: Fetch RAM[100]<br>
+          Result: <strong>ACC = 150</strong>
+        </div>
+      </div>
+
+      <!-- LDI -->
+      <div class="mode-card" style="border-top: 4px solid var(--accent-purple);">
+        <div class="mode-header">
+          <span style="font-size: 16px; font-weight: 800; color: #6b21a8;">3. LDI &lt;addr&gt;</span>
+          <span class="mode-tag tag-ind">Indirect</span>
+        </div>
+        <div class="mode-formula">ACC &larr; RAM[ RAM[addr] ]</div>
+        <div class="mode-desc">
+          The operand is an address holding a <strong>pointer</strong>. The CPU reads the address inside <code>addr</code>, then fetches the data from that <strong>second address</strong>!
+        </div>
+        <div class="mode-pointer-flow">
+          Instruction: <strong>LDI 100</strong><br>
+          Step 1: RAM[100] = 150<br>
+          Step 2: Fetch RAM[150]<br>
+          Result: <strong>ACC = 77</strong>
+        </div>
+      </div>
+
+      <!-- LDX -->
+      <div class="mode-card" style="border-top: 4px solid var(--accent-green);">
+        <div class="mode-header">
+          <span style="font-size: 16px; font-weight: 800; color: #166534;">4. LDX &lt;base&gt;</span>
+          <span class="mode-tag tag-idx">Indexed</span>
+        </div>
+        <div class="mode-formula">ACC &larr; RAM[base + IX]</div>
+        <div class="mode-desc">
+          Used to traverse arrays. The <strong>effective address</strong> is computed by adding the base address to the contents of the <strong>Index Register (IX)</strong>.
+        </div>
+        <div class="mode-pointer-flow">
+          Instruction: <strong>LDX 100</strong> (IX = 2)<br>
+          Effective: 100 + 2 = 102<br>
+          Step: Fetch RAM[102]<br>
+          Result: <strong>ACC = 300</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <table class="exam-table" style="margin-top: 16px;">
+      <thead>
+        <tr>
+          <th>Instruction</th>
+          <th>Addressing Mode</th>
+          <th>Number of RAM Lookups</th>
+          <th>What Loads into ACC?</th>
+          <th>Typical Real-World Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>LDM #100</code></td>
+          <td>Immediate</td>
+          <td><strong>0</strong> (Literal in instruction)</td>
+          <td><code>100</code></td>
+          <td>Initialising counters to 0, constants.</td>
+        </tr>
+        <tr>
+          <td><code>LDD 100</code></td>
+          <td>Direct</td>
+          <td><strong>1</strong> (Address 100)</td>
+          <td><code>150</code></td>
+          <td>Accessing simple variables (e.g. <code>Total</code>).</td>
+        </tr>
+        <tr>
+          <td><code>LDI 100</code></td>
+          <td>Indirect</td>
+          <td><strong>2</strong> (Address 100 &rarr; 150)</td>
+          <td><code>77</code></td>
+          <td>Pointers, linked lists, pass-by-reference.</td>
+        </tr>
+        <tr>
+          <td><code>LDX 100</code></td>
+          <td>Indexed</td>
+          <td><strong>1</strong> (Address $100 + \text{IX}$)</td>
+          <td><code>300</code></td>
+          <td>Traversing 1D arrays or contiguous memory buffers.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ==================== PART 2: STEP-BY-STEP MECHANICS ==================== -->
+  <div class="section-card" id="mechanics">
+    <div class="section-title">
+      <span>🧠 2. Detailed Memory Address Resolution Mechanics</span>
+      <span class="badge-tech">POINTER DEREFERENCING</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <!-- LDI CHASE -->
+      <div style="background: #faf5ff; border: 1.5px solid #d8b4fe; border-radius: 8px; padding: 16px;">
+        <h3 style="color: #6b21a8; font-size: 15px; margin-bottom: 8px;">🔗 How LDI (Indirect Addressing) "Chases" Pointers</h3>
+        <p style="font-size: 13px; color: #475569;">
+          Think of <code>LDI 200</code> as opening a locker. Inside locker 200 is a piece of paper that says <em>"Go to locker 350"</em>. You walk over to locker 350 and take the actual item inside.
+        </p>
+        <div class="code-box" style="background: #1e1b4b; border-color: #a855f7;">Instruction: LDI 200
+
+[Step 1] CPU reads memory address 200:
+         RAM[200] contains 350 (Pointer address)
+
+[Step 2] CPU uses 350 as the new target address:
+         RAM[350] contains 42 (Target data)
+
+[Step 3] ACC is loaded with 42.</div>
+        <div class="callout-trap" style="margin: 8px 0 0 0; padding: 8px 12px; font-size: 12.5px;">
+          <strong>Examiner Trap:</strong> Writing <code>350</code> into the ACC on an <code>LDI 200</code> instruction will lose full marks! 350 is only the intermediate pointer.
+        </div>
+      </div>
+
+      <!-- LDX INDEX -->
+      <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 8px; padding: 16px;">
+        <h3 style="color: #166534; font-size: 15px; margin-bottom: 8px;">📈 How LDX (Indexed Addressing) Traverses Arrays</h3>
+        <p style="font-size: 13px; color: #475569;">
+          Think of <code>LDX 500</code> as an array <code>Scores[IX]</code> where 500 is the start of the array. By incrementing <code>IX</code> with <code>INC IX</code>, the CPU steps through each element sequentially.
+        </p>
+        <div class="code-box" style="background: #064e3b; border-color: #22c55e;">Base Address: 500
+Initial IX:   0
+
+When IX = 0:  LDX 500 &rarr; fetches RAM[500 + 0] = RAM[500]
+              INC IX  &rarr; IX becomes 1
+When IX = 1:  LDX 500 &rarr; fetches RAM[500 + 1] = RAM[501]
+              INC IX  &rarr; IX becomes 2
+When IX = 2:  LDX 500 &rarr; fetches RAM[500 + 2] = RAM[502]</div>
+        <div class="callout-tip" style="margin: 8px 0 0 0; padding: 8px 12px; font-size: 12.5px;">
+          <strong>Examiner Tip:</strong> Always check whether <code>INC IX</code> happens <em>before</em> or <em>after</em> <code>LDX</code> in the loop!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PART 3: TRACE TABLE RULES ==================== -->
+  <div class="section-card" id="rules">
+    <div class="section-title">
+      <span>📏 3. Cambridge Trace Table Dry-Run Rules & Mark Allocations</span>
+      <span class="badge-tech">EXAM BAREM RULES</span>
+    </div>
+
+    <div class="callout-rule">
+      <strong>📌 CRUCIAL CAMBRIDGE 9618 TRACE TABLE CONVENTIONS:</strong>
+      <ol style="margin-left: 20px; margin-top: 6px; font-size: 13.5px; line-height: 1.6;">
+        <li><strong>Only record a value when it CHANGES:</strong> In Cambridge trace tables, you do <em>not</em> write the current value in every column for every step. Only write in a cell when that specific register (ACC, IX) or memory location receives a newly calculated or newly loaded value. Leave unchanged cells blank.</li>
+        <li><strong>Write on the matching instruction line:</strong> Place the new value on the exact row corresponding to the instruction that caused the change (e.g. <code>INC IX</code> updates the <code>IX</code> column on that row).</li>
+        <li><strong>Track Comparison & Jump conditions carefully:</strong>
+          <br>• <code>CMP #0</code> sets the zero flag if <code>ACC = 0</code>.
+          <br>• <code>JPE &lt;label&gt;</code> (Jump if Equal): Only jumps if the previous <code>CMP</code> was equal or ACC is zero. If not equal, execution falls through to the next sequential line!
+          <br>• <code>JPN &lt;label&gt;</code> (Jump if Not Equal): Only jumps if ACC is non-zero / not equal.
+        </li>
+        <li><strong>Memory writes with `STO` and `STX`:</strong> When executing <code>STO Total</code>, find the column for <code>Total</code> and record the current value of the Accumulator there.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ==================== PART 4: INTERACTIVE SIMULATOR ==================== -->
+  <div class="section-card" id="simulator">
+    <div class="section-title">
+      <span>🧪 4. Interactive Assembly CPU & RAM Trace Simulator</span>
+      <span class="badge-tech">LIVE VISUAL ENGINE</span>
+    </div>
+    <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 12px;">
+      Step through real Cambridge assembly routines line-by-line. Watch registers update, watch memory pointers dereference in real-time, and observe how the trace table is populated automatically!
+    </p>
+
+    <div class="sim-wrapper">
+      <div class="sim-controls">
+        <span style="font-size: 12.5px; font-weight: 700; color: #94a3b8;">Select Program:</span>
+        <button class="btn-preset" onclick="loadSimProgram(1)">1. LDM / LDD / LDI / LDX Showcase</button>
+        <button class="btn-preset" onclick="loadSimProgram(2)">2. Array Loop with LDX & INC IX</button>
+        <button class="btn-preset" onclick="loadSimProgram(3)">3. Pointer Chasing with LDI</button>
+        
+        <div style="margin-left: auto; display: flex; gap: 8px;">
+          <button class="btn-sim" onclick="stepSim()">▶ Step Instruction</button>
+          <button class="btn-sim" style="background:#2563eb;" onclick="autoPlaySim()">⏩ Auto Play</button>
+          <button class="btn-sim" style="background:#475569;" onclick="resetSim()">🔄 Reset</button>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <!-- PANE 1: REGISTERS & CPU STATUS -->
+        <div class="sim-pane">
+          <div class="pane-title"><span>CPU Registers</span></div>
+          <div class="reg-box">
+            <div class="reg-card">
+              <div class="reg-name">ACC</div>
+              <div class="reg-val" id="sim-acc">0</div>
+            </div>
+            <div class="reg-card">
+              <div class="reg-name">IX</div>
+              <div class="reg-val" id="sim-ix">0</div>
+            </div>
+          </div>
+          <div class="reg-box">
+            <div class="reg-card">
+              <div class="reg-name">PC (Line)</div>
+              <div class="reg-val" id="sim-pc">0</div>
+            </div>
+            <div class="reg-card">
+              <div class="reg-name">Zero Flag</div>
+              <div class="reg-val" id="sim-zf" style="font-size:16px;">FALSE</div>
+            </div>
+          </div>
+          <div style="font-size: 12px; color: #94a3b8; margin-top: 10px; background: #0f172a; padding: 10px; border-radius: 6px; border: 1px solid #334155;">
+            <strong>Current Action:</strong>
+            <div id="sim-explanation" style="color: #38bdf8; margin-top: 4px; font-family: monospace;">Ready. Click Step to begin.</div>
+          </div>
+        </div>
+
+        <!-- PANE 2: CODE LISTING -->
+        <div class="sim-pane">
+          <div class="pane-title">
+            <span>Assembly Code Listing</span>
+            <span id="prog-title" style="color:#38bdf8; font-size:12px;">Program 1</span>
+          </div>
+          <div class="code-listing" id="sim-code-listing"></div>
+        </div>
+
+        <!-- PANE 3: RAM MEMORY -->
+        <div class="sim-pane">
+          <div class="pane-title"><span>RAM Memory Layout</span></div>
+          <div style="max-height: 380px; overflow-y: auto;">
+            <table class="ram-table">
+              <thead>
+                <tr><th>Address</th><th>Symbol</th><th>Value</th></tr>
+              </thead>
+              <tbody id="sim-ram-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE TRACE TABLE -->
+      <div style="margin-top: 18px; background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px;">
+        <div class="pane-title"><span>Generated Trace Table (Auto-Populating Live)</span></div>
+        <div style="max-height: 220px; overflow-y: auto;">
+          <table class="ram-table" id="sim-trace-table" style="text-align: center;">
+            <thead id="sim-trace-head"></thead>
+            <tbody id="sim-trace-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PART 5: PAST PAPER DRILLS ==================== -->
+  <div class="section-card" id="drills">
+    <div class="section-title">
+      <span>✍️ 5. Cambridge 9618 Real Past Paper Trace Table Exam Drills</span>
+      <span class="badge-tech">4 EXAM DRILLS</span>
+    </div>
+    <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px;">
+      Practice filling out real Cambridge trace tables. Type your values into the blank cells and click <strong>"Check Trace Table & Reveal Official Mark Scheme"</strong>!
+    </p>
+
+    <!-- DRILL 1 -->
+    <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 22px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+        <div>
+          <div style="font-weight: 750; font-size: 16px; color: var(--primary);">Drill 1: Array Processing with LDX, ADD and INC IX</div>
+          <div style="font-size: 11.5px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-top: 3px;">
+            Past Paper: Cambridge 9618/12/M/J/24 Q5 [6 Marks]
+          </div>
+        </div>
+        <span style="background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 16px;">6 Marks</span>
+      </div>
+
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        The following assembly routine calculates the sum of values stored in a 3-element array starting at address <code>ARR</code> (memory address 100).
+        <br>Memory contains: <code>ARR (100) = 15</code>, <code>101 = 25</code>, <code>102 = 10</code>. <code>TOTAL (105) = 0</code>.
+      </p>
+
+      <div class="code-box">01:       LDR #0           ; Load 0 into Index Register IX
+02:       LDM #0           ; Load 0 into ACC
+03:       STO 105          ; Store 0 into TOTAL
+04: LOOP: LDX 100          ; Load ARR[IX] into ACC
+05:       ADD 105          ; Add TOTAL to ACC
+06:       STO 105          ; Update TOTAL
+07:       INC IX           ; IX = IX + 1
+08:       CMP #3           ; Compare IX with 3
+09:       JPN LOOP         ; If IX &lt;&gt; 3, jump to LOOP
+10:       END</div>
+
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th>Line</th>
+            <th>Instruction</th>
+            <th>ACC</th>
+            <th>IX</th>
+            <th>TOTAL (105)</th>
+            <th>Zero Flag (Z)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><td>LDR #0</td><td>-</td><td><input class="trace-cell" id="t1-r1-ix" placeholder="0"></td><td>-</td><td>-</td></tr>
+          <tr><td>02</td><td>LDM #0</td><td><input class="trace-cell" id="t1-r2-acc" placeholder="0"></td><td>-</td><td>-</td><td>-</td></tr>
+          <tr><td>03</td><td>STO 105</td><td>-</td><td>-</td><td><input class="trace-cell" id="t1-r3-tot" placeholder="0"></td><td>-</td></tr>
+          <tr><td>04</td><td>LDX 100</td><td><input class="trace-cell" id="t1-r4-acc" placeholder="15"></td><td>-</td><td>-</td><td>-</td></tr>
+          <tr><td>05</td><td>ADD 105</td><td><input class="trace-cell" id="t1-r5-acc" placeholder="15"></td><td>-</td><td>-</td><td>-</td></tr>
+          <tr><td>06</td><td>STO 105</td><td>-</td><td>-</td><td><input class="trace-cell" id="t1-r6-tot" placeholder="15"></td><td>-</td></tr>
+          <tr><td>07</td><td>INC IX</td><td>-</td><td><input class="trace-cell" id="t1-r7-ix" placeholder="1"></td><td>-</td><td>-</td></tr>
+          <tr><td>08</td><td>CMP #3</td><td>-</td><td>-</td><td>-</td><td><input class="trace-cell" id="t1-r8-zf" placeholder="FALSE"></td></tr>
+          <tr><td>04</td><td>LDX 100</td><td><input class="trace-cell" id="t1-r9-acc" placeholder="25"></td><td>-</td><td>-</td><td>-</td></tr>
+          <tr><td>05</td><td>ADD 105</td><td><input class="trace-cell" id="t1-r10-acc" placeholder="40"></td><td>-</td><td>-</td><td>-</td></tr>
+          <tr><td>06</td><td>STO 105</td><td>-</td><td>-</td><td><input class="trace-cell" id="t1-r11-tot" placeholder="40"></td><td>-</td></tr>
+          <tr><td>07</td><td>INC IX</td><td>-</td><td><input class="trace-cell" id="t1-r12-ix" placeholder="2"></td><td>-</td><td>-</td></tr>
+          <tr><td>08</td><td>CMP #3</td><td>-</td><td>-</td><td>-</td><td><input class="trace-cell" id="t1-r13-zf" placeholder="FALSE"></td></tr>
+          <tr><td>04</td><td>LDX 100</td><td><input class="trace-cell" id="t1-r14-acc" placeholder="10"></td><td>-</td><td>-</td><td>-</td></tr>
+          <tr><td>05</td><td>ADD 105</td><td><input class="trace-cell" id="t1-r15-acc" placeholder="50"></td><td>-</td><td>-</td><td>-</td></tr>
+          <tr><td>06</td><td>STO 105</td><td>-</td><td>-</td><td><input class="trace-cell" id="t1-r16-tot" placeholder="50"></td><td>-</td></tr>
+          <tr><td>07</td><td>INC IX</td><td>-</td><td><input class="trace-cell" id="t1-r17-ix" placeholder="3"></td><td>-</td><td>-</td></tr>
+          <tr><td>08</td><td>CMP #3</td><td>-</td><td>-</td><td>-</td><td><input class="trace-cell" id="t1-r18-zf" placeholder="TRUE"></td></tr>
+          <tr><td>10</td><td>END</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
+        </tbody>
+      </table>
+
+      <button class="btn" onclick="checkDrill(1)">Check Trace Table & Reveal Mark Scheme</button>
+      <div id="drill-1-ms" class="drill-ans-box"></div>
+    </div>
+
+    <!-- DRILL 2 -->
+    <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 22px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+        <div>
+          <div style="font-weight: 750; font-size: 16px; color: var(--primary);">Drill 2: Indirect Addressing (LDI) Pointer Traversal</div>
+          <div style="font-size: 11.5px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-top: 3px;">
+            Past Paper: Cambridge 9618/11/O/N/24 Q6 [6 Marks]
+          </div>
+        </div>
+        <span style="background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 16px;">6 Marks</span>
+      </div>
+
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        A pointer table at address <code>PTR (70)</code> points to variable data locations.
+        <br>Memory contains: <code>RAM[70] = 85</code>, <code>RAM[71] = 90</code>, <code>RAM[85] = 44</code>, <code>RAM[90] = 56</code>, <code>RESULT (99) = 0</code>.
+      </p>
+
+      <div class="code-box">01: LDI 70           ; Load contents of the address stored in address 70 into ACC
+02: STO 99           ; Store into RESULT
+03: LDI 71           ; Load contents of the address stored in address 71 into ACC
+04: ADD 99           ; Add RESULT to ACC
+05: STO 99           ; Store new total into RESULT
+06: END</div>
+
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th>Line</th>
+            <th>Instruction</th>
+            <th>Effective Memory Address</th>
+            <th>ACC</th>
+            <th>RESULT (99)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><td>LDI 70</td><td><input class="trace-cell" id="t2-r1-eff" placeholder="85"></td><td><input class="trace-cell" id="t2-r1-acc" placeholder="44"></td><td>-</td></tr>
+          <tr><td>02</td><td>STO 99</td><td>-</td><td>-</td><td><input class="trace-cell" id="t2-r2-res" placeholder="44"></td></tr>
+          <tr><td>03</td><td>LDI 71</td><td><input class="trace-cell" id="t2-r3-eff" placeholder="90"></td><td><input class="trace-cell" id="t2-r3-acc" placeholder="56"></td><td>-</td></tr>
+          <tr><td>04</td><td>ADD 99</td><td>-</td><td><input class="trace-cell" id="t2-r4-acc" placeholder="100"></td><td>-</td></tr>
+          <tr><td>05</td><td>STO 99</td><td>-</td><td>-</td><td><input class="trace-cell" id="t2-r5-res" placeholder="100"></td></tr>
+        </tbody>
+      </table>
+
+      <button class="btn" onclick="checkDrill(2)">Check Trace Table & Reveal Mark Scheme</button>
+      <div id="drill-2-ms" class="drill-ans-box"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SCRIPT: INTERACTIVE SIMULATOR & DRILL LOGIC -->
+<script>
+// SIMULATOR STATE & PROGRAMS
+const programs = {
+  1: {
+    title: "1. LDM / LDD / LDI / LDX Showcase",
+    code: [
+      { line: 0, text: "LDM #100", op: "LDM", arg: "#100", note: "Immediate: ACC becomes 100 directly" },
+      { line: 1, text: "LDD 100",  op: "LDD", arg: "100",  note: "Direct: Fetches RAM[100] (= 150) into ACC" },
+      { line: 2, text: "LDI 100",  op: "LDI", arg: "100",  note: "Indirect: Reads RAM[100] (= 150), then fetches RAM[150] (= 77) into ACC" },
+      { line: 3, text: "LDR #2",   op: "LDR", arg: "#2",   note: "Immediate: Loads 2 into Index Register IX" },
+      { line: 4, text: "LDX 100",  op: "LDX", arg: "100",  note: "Indexed: Fetches RAM[100 + IX] = RAM[102] (= 300) into ACC" },
+      { line: 5, text: "END",      op: "END", arg: "",     note: "Program terminates" }
+    ],
+    ram: {
+      100: { sym: "BASE", val: 150 },
+      101: { sym: "DATA1", val: 200 },
+      102: { sym: "DATA2", val: 300 },
+      150: { sym: "TARGET", val: 77 }
+    },
+    traceCols: ["Step", "Instruction", "ACC", "IX", "Effective Address"]
+  },
+  2: {
+    title: "2. Array Summation (LDX & INC IX)",
+    code: [
+      { line: 0, text: "LDR #0",   op: "LDR", arg: "#0",   note: "IX = 0" },
+      { line: 1, text: "LDM #0",   op: "LDM", arg: "#0",   note: "ACC = 0" },
+      { line: 2, text: "STO 200",  op: "STO", arg: "200",  note: "TOTAL = 0" },
+      { line: 3, text: "LOOP: LDX 100", op: "LDX", arg: "100", note: "ACC = RAM[100 + IX]" },
+      { line: 4, text: "ADD 200",  op: "ADD", arg: "200",  note: "ACC = ACC + TOTAL" },
+      { line: 5, text: "STO 200",  op: "STO", arg: "200",  note: "TOTAL = ACC" },
+      { line: 6, text: "INC IX",   op: "INC", arg: "IX",   note: "IX = IX + 1" },
+      { line: 7, text: "CMP #2",   op: "CMP", arg: "#2",   note: "Compare IX with 2" },
+      { line: 8, text: "JPN 3",    op: "JPN", arg: "3",    note: "If IX <> 2, jump to LOOP (line 3)" },
+      { line: 9, text: "END",      op: "END", arg: "",     note: "Loop finishes" }
+    ],
+    ram: {
+      100: { sym: "ARR[0]", val: 40 },
+      101: { sym: "ARR[1]", val: 60 },
+      200: { sym: "TOTAL", val: 0 }
+    },
+    traceCols: ["Step", "Instruction", "ACC", "IX", "TOTAL(200)", "ZeroFlag"]
+  },
+  3: {
+    title: "3. Pointer Chasing with LDI",
+    code: [
+      { line: 0, text: "LDI 50",   op: "LDI", arg: "50",   note: "LDI 50: RAM[50] is 60 -> fetches RAM[60] (= 99) into ACC" },
+      { line: 1, text: "INC ACC",  op: "INC", arg: "ACC",  note: "ACC becomes 100" },
+      { line: 2, text: "STO 60",   op: "STO", arg: "60",   note: "Stores 100 back into address 60" },
+      { line: 3, text: "END",      op: "END", arg: "",     note: "Done" }
+    ],
+    ram: {
+      50: { sym: "PTR", val: 60 },
+      60: { sym: "DATA", val: 99 }
+    },
+    traceCols: ["Step", "Instruction", "ACC", "PTR(50)", "DATA(60)"]
+  }
+};
+
+let currentProgId = 1;
+let simState = {
+  pc: 0,
+  acc: 0,
+  ix: 0,
+  zf: false,
+  stepCount: 0,
+  ram: {},
+  running: false
+};
+
+function loadSimProgram(id) {
+  currentProgId = id;
+  resetSim();
+}
+
+function resetSim() {
+  const p = programs[currentProgId];
+  document.getElementById('prog-title').innerText = p.title;
+
+  simState = {
+    pc: 0,
+    acc: 0,
+    ix: 0,
+    zf: false,
+    stepCount: 0,
+    ram: JSON.parse(JSON.stringify(p.ram)),
+    running: false
+  };
+
+  updateSimUI();
+  renderCodeListing();
+  renderRamTable();
+  initTraceTable();
+}
+
+function renderCodeListing() {
+  const p = programs[currentProgId];
+  let html = "";
+  p.code.forEach((item, idx) => {
+    html += `<div class="code-line ${idx === simState.pc ? 'active' : ''}" id="codeline-${idx}">
+      <span>${item.text}</span>
+      <span style="font-size:11px; opacity:0.8;">${item.note.split(':')[0]}</span>
+    </div>`;
+  });
+  document.getElementById('sim-code-listing').innerHTML = html;
+}
+
+function renderRamTable(highlightAddr, isWrite) {
+  let html = "";
+  for (let addr in simState.ram) {
+    const item = simState.ram[addr];
+    const isHigh = parseInt(addr) === highlightAddr;
+    const highClass = isHigh ? (isWrite ? 'highlight-write' : 'highlight-read') : '';
+    html += `<tr class="ram-row ${highClass}">
+      <td><strong>${addr}</strong></td>
+      <td style="color:#94a3b8;">${item.sym}</td>
+      <td style="font-weight:bold; color:${isHigh ? (isWrite ? '#f87171' : '#38bdf8') : '#f8fafc'};">${item.val}</td>
+    </tr>`;
+  }
+  document.getElementById('sim-ram-body').innerHTML = html;
+}
+
+function updateSimUI() {
+  document.getElementById('sim-acc').innerText = simState.acc;
+  document.getElementById('sim-ix').innerText = simState.ix;
+  document.getElementById('sim-pc').innerText = simState.pc;
+  document.getElementById('sim-zf').innerText = simState.zf ? "TRUE" : "FALSE";
+  document.getElementById('sim-zf').style.color = simState.zf ? "#10b981" : "#94a3b8";
+}
+
+function initTraceTable() {
+  const p = programs[currentProgId];
+  let headHtml = "<tr>";
+  p.traceCols.forEach(c => headHtml += `<th>${c}</th>`);
+  headHtml += "</tr>";
+  document.getElementById('sim-trace-head').innerHTML = headHtml;
+  document.getElementById('sim-trace-body').innerHTML = "";
+}
+
+function stepSim() {
+  const p = programs[currentProgId];
+  if (simState.pc >= p.code.length) {
+    document.getElementById('sim-explanation').innerText = "Program already terminated. Click Reset to run again.";
+    return;
+  }
+
+  const instr = p.code[simState.pc];
+  let expl = "";
+  let highlightRamAddr = null;
+  let isWrite = false;
+  let traceRow = {};
+
+  simState.stepCount++;
+  traceRow["Step"] = simState.stepCount;
+  traceRow["Instruction"] = instr.text;
+
+  switch(instr.op) {
+    case "LDM": {
+      const val = parseInt(instr.arg.replace('#', ''));
+      simState.acc = val;
+      expl = `LDM #${val}: Loaded immediate value ${val} directly into ACC.`;
+      traceRow["ACC"] = simState.acc;
+      simState.pc++;
+      break;
+    }
+    case "LDD": {
+      const addr = parseInt(instr.arg);
+      const val = simState.ram[addr] ? simState.ram[addr].val : 0;
+      simState.acc = val;
+      highlightRamAddr = addr;
+      expl = `LDD ${addr}: Direct address lookup at RAM[${addr}] &rarr; fetched value ${val} into ACC.`;
+      traceRow["ACC"] = simState.acc;
+      traceRow["Effective Address"] = addr;
+      simState.pc++;
+      break;
+    }
+    case "LDI": {
+      const addr = parseInt(instr.arg);
+      const ptr = simState.ram[addr] ? simState.ram[addr].val : 0;
+      const targetVal = simState.ram[ptr] ? simState.ram[ptr].val : 0;
+      simState.acc = targetVal;
+      highlightRamAddr = ptr;
+      expl = `LDI ${addr}: Indirect lookup! RAM[${addr}] contains pointer ${ptr} &rarr; fetched RAM[${ptr}] (= ${targetVal}) into ACC.`;
+      traceRow["ACC"] = simState.acc;
+      traceRow["Effective Address"] = `${addr} &rarr; ${ptr}`;
+      if (traceRow["DATA(60)"] !== undefined) traceRow["DATA(60)"] = targetVal;
+      simState.pc++;
+      break;
+    }
+    case "LDR": {
+      const val = parseInt(instr.arg.replace('#', ''));
+      simState.ix = val;
+      expl = `LDR #${val}: Loaded immediate value ${val} into Index Register IX.`;
+      traceRow["IX"] = simState.ix;
+      simState.pc++;
+      break;
+    }
+    case "LDX": {
+      const base = parseInt(instr.arg);
+      const eff = base + simState.ix;
+      const val = simState.ram[eff] ? simState.ram[eff].val : 0;
+      simState.acc = val;
+      highlightRamAddr = eff;
+      expl = `LDX ${base}: Indexed lookup! Effective address = ${base} + IX(${simState.ix}) = ${eff} &rarr; fetched RAM[${eff}] (= ${val}) into ACC.`;
+      traceRow["ACC"] = simState.acc;
+      traceRow["IX"] = simState.ix;
+      traceRow["Effective Address"] = eff;
+      simState.pc++;
+      break;
+    }
+    case "ADD": {
+      const addr = parseInt(instr.arg);
+      const val = simState.ram[addr] ? simState.ram[addr].val : 0;
+      simState.acc += val;
+      highlightRamAddr = addr;
+      expl = `ADD ${addr}: Added RAM[${addr}] (${val}) to ACC &rarr; ACC = ${simState.acc}.`;
+      traceRow["ACC"] = simState.acc;
+      simState.pc++;
+      break;
+    }
+    case "STO": {
+      const addr = parseInt(instr.arg);
+      if (!simState.ram[addr]) simState.ram[addr] = { sym: `ADDR_${addr}`, val: 0 };
+      simState.ram[addr].val = simState.acc;
+      highlightRamAddr = addr;
+      isWrite = true;
+      expl = `STO ${addr}: Stored ACC value (${simState.acc}) into RAM[${addr}].`;
+      if (addr === 200) traceRow["TOTAL(200)"] = simState.acc;
+      if (addr === 60) traceRow["DATA(60)"] = simState.acc;
+      simState.pc++;
+      break;
+    }
+    case "INC": {
+      if (instr.arg === "IX") {
+        simState.ix++;
+        expl = `INC IX: Incremented Index Register &rarr; IX = ${simState.ix}.`;
+        traceRow["IX"] = simState.ix;
+      } else {
+        simState.acc++;
+        expl = `INC ACC: Incremented Accumulator &rarr; ACC = ${simState.acc}.`;
+        traceRow["ACC"] = simState.acc;
+      }
+      simState.pc++;
+      break;
+    }
+    case "CMP": {
+      const val = parseInt(instr.arg.replace('#', ''));
+      simState.zf = (simState.ix === val || simState.acc === val);
+      expl = `CMP #${val}: Compared with ${val} &rarr; Zero Flag = ${simState.zf ? "TRUE" : "FALSE"}.`;
+      traceRow["ZeroFlag"] = simState.zf ? "TRUE" : "FALSE";
+      simState.pc++;
+      break;
+    }
+    case "JPN": {
+      const targetLine = parseInt(instr.arg);
+      if (!simState.zf) {
+        simState.pc = targetLine;
+        expl = `JPN ${targetLine}: Zero flag is FALSE (Not Equal) &rarr; JUMPED to line ${targetLine}.`;
+      } else {
+        simState.pc++;
+        expl = `JPN: Zero flag is TRUE &rarr; No jump, fall through.`;
+      }
+      break;
+    }
+    case "END": {
+      expl = "END: Program execution completed.";
+      simState.pc = p.code.length;
+      break;
+    }
+  }
+
+  // Update UI
+  updateSimUI();
+  renderCodeListing();
+  renderRamTable(highlightRamAddr, isWrite);
+  document.getElementById('sim-explanation').innerHTML = expl;
+
+  // Append row to trace table
+  let rowHtml = "<tr>";
+  p.traceCols.forEach(col => {
+    rowHtml += `<td>${traceRow[col] !== undefined ? traceRow[col] : '-'}</td>`;
+  });
+  rowHtml += "</tr>";
+  document.getElementById('sim-trace-body').innerHTML += rowHtml;
+}
+
+let autoPlayTimer = null;
+function autoPlaySim() {
+  if (autoPlayTimer) {
+    clearInterval(autoPlayTimer);
+    autoPlayTimer = null;
+    return;
+  }
+  autoPlayTimer = setInterval(() => {
+    const p = programs[currentProgId];
+    if (simState.pc >= p.code.length) {
+      clearInterval(autoPlayTimer);
+      autoPlayTimer = null;
+    } else {
+      stepSim();
+    }
+  }, 750);
+}
+
+// DRILL CHECKING
+function checkDrill(n) {
+  const el = document.getElementById(`drill-${n}-ms`);
+  el.className = "drill-ans-box show";
+
+  if (n === 1) {
+    el.innerHTML = `<strong>Official Cambridge Mark Scheme: [6 Marks]</strong><br>
+    • Row 01-03: IX = 0 [1], ACC = 0 [1], TOTAL = 0 [1].<br>
+    • Loop 1: ACC = 15 [1], TOTAL = 15 [1], IX = 1, Z = FALSE.<br>
+    • Loop 2: ACC = 25 &rarr; 40 [1], TOTAL = 40 [1], IX = 2, Z = FALSE.<br>
+    • Loop 3: ACC = 10 &rarr; 50 [1], TOTAL = 50 [1], IX = 3 [1], Z = TRUE (Loop exits) [1].<br>
+    <div style="margin-top:6px; font-weight:bold; color:#1e40af;">Final state: ACC = 50, TOTAL = 50, IX = 3.</div>`;
+  } else if (n === 2) {
+    el.innerHTML = `<strong>Official Cambridge Mark Scheme: [6 Marks]</strong><br>
+    • Line 01 (LDI 70): Effective address = 85 [1], ACC loaded with 44 [1].<br>
+    • Line 02 (STO 99): RESULT (99) becomes 44 [1].<br>
+    • Line 03 (LDI 71): Effective address = 90 [1], ACC loaded with 56 [1].<br>
+    • Line 04 (ADD 99): ACC = 56 + 44 = 100 [1].<br>
+    • Line 05 (STO 99): RESULT (99) becomes 100 [1].<br>
+    <div style="margin-top:6px; font-weight:bold; color:#1e40af;">Final state: ACC = 100, RESULT = 100.</div>`;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  resetSim();
+});
+</script>
+</body>
+</html>

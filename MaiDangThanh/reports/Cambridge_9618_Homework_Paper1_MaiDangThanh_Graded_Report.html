@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo Cáo Kết Quả & Phân Tích Chuyên Môn Bài Thi Homework Paper 1 - Học Sinh Mai Đăng Thành (Cambridge CS 9618)</title>
+
+<!-- Chart.js for Visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --primary-dark: #0f172a;
+  --accent: #0284c7;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg-page); color: var(--text-main); line-height: 1.6; padding: 24px 16px; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* TOP BAR */
+.top-action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 14px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-print {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+.btn-print:hover { background: #172554; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: white;
+  padding: 28px 32px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+.header-badge {
+  background: rgba(255, 255, 255, 0.18);
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+h1 { font-size: 24px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.3px; }
+.header-desc { font-size: 15px; opacity: 0.92; margin-bottom: 16px; }
+.header-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+.meta-item strong { color: #93c5fd; }
+
+/* SCORE CARDS */
+.score-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--bg-card);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+}
+.stat-card.primary::before { background: var(--primary-light); }
+.stat-card.success::before { background: var(--success); }
+.stat-card.warning::before { background: var(--warning); }
+.stat-card.accent::before { background: var(--accent); }
+
+.stat-number { font-size: 34px; font-weight: 850; line-height: 1.1; margin-bottom: 4px; }
+.stat-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; }
+.stat-sub { font-size: 13px; margin-top: 6px; font-weight: 600; }
+
+/* PARENT ALERT BOX */
+.parent-highlight-box {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-left: 6px solid var(--success);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+}
+.parent-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #14532d;
+  margin-bottom: 10px;
+}
+.parent-content { font-size: 14.5px; color: #166534; line-height: 1.65; }
+
+/* CHART SECTION */
+.chart-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+@media (max-width: 860px) {
+  .chart-card-grid { grid-template-columns: 1fr; }
+}
+.chart-box {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.chart-title { font-size: 15.5px; font-weight: 750; color: var(--primary); margin-bottom: 14px; text-align: center; }
+
+/* SECTION CARD */
+.section-card {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 24px 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.section-header {
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-title { font-size: 18px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+
+/* QUESTION ACCORDION & 3-TIER COLOR CODING */
+.color-legend-box {
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 13.5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+.legend-title { font-weight: 800; color: var(--primary); }
+.legend-items { display: flex; flex-wrap: wrap; gap: 12px; }
+.legend-pill {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pill-green { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+.pill-yellow { background: #fef3c7; color: #b45309; border: 1.5px solid #fde68a; }
+.pill-red { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+
+.q-row {
+  border-radius: 12px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  transition: 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+/* 🟢 MÀU XANH: ĐẠT TUYỆT ĐỐI (100% ĐIỂM) */
+.q-row.row-green {
+  border: 2px solid #86efac;
+}
+.q-row.row-green .q-head {
+  background: #f0fdf4;
+  color: #14532d;
+}
+.q-row.row-green .q-head:hover {
+  background: #dcfce7;
+}
+.q-row.row-green .q-badge {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1.5px solid #86efac;
+}
+.q-row.row-green .examiner-note {
+  background: #f0fdf4;
+  border-left: 5px solid #059669;
+  color: #14532d;
+}
+
+/* 🟡 MÀU VÀNG: CHƯA ĐẠT ĐIỂM TUYỆT ĐỐI (>= 50% ĐẾN DƯỚI 100%) */
+.q-row.row-yellow {
+  border: 2px solid #fde68a;
+}
+.q-row.row-yellow .q-head {
+  background: #fffbeb;
+  color: #92400e;
+}
+.q-row.row-yellow .q-head:hover {
+  background: #fef3c7;
+}
+.q-row.row-yellow .q-badge {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1.5px solid #fde68a;
+}
+.q-row.row-yellow .examiner-note {
+  background: #fffbeb;
+  border-left: 5px solid #d97706;
+  color: #78350f;
+}
+
+/* 🔴 MÀU ĐỎ: CHƯA ĐẠT PHÂN NỬA SỐ ĐIỂM (< 50% ĐIỂM) */
+.q-row.row-red {
+  border: 2px solid #fca5a5;
+}
+.q-row.row-red .q-head {
+  background: #fef2f2;
+  color: #991b1b;
+}
+.q-row.row-red .q-head:hover {
+  background: #fee2e2;
+}
+.q-row.row-red .q-badge {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1.5px solid #fca5a5;
+}
+.q-row.row-red .examiner-note {
+  background: #fef2f2;
+  border-left: 5px solid #dc2626;
+  color: #991b1b;
+}
+
+.q-head {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 750;
+  font-size: 15.5px;
+}
+.q-badge {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.q-body { padding: 20px; border-top: 1px solid var(--border); background: white; font-size: 14px; line-height: 1.6; }
+.q-sub-block { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px dashed #e2e8f0; }
+.q-sub-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.sub-title { font-weight: 750; color: #1e293b; margin-bottom: 6px; }
+.answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+@media (max-width: 720px) { .answer-grid { grid-template-columns: 1fr; } }
+
+.answer-box {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+.student-ans { background: #f1f5f9; border-left: 4px solid #64748b; }
+.mark-scheme { background: #f0fdf4; border-left: 4px solid var(--success); color: #14532d; }
+.ans-label { font-size: 11px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 4px; }
+.examiner-note {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+/* ERROR ADVICE BOXES */
+.advice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 14px; }
+.advice-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  border-top: 4px solid var(--primary-light);
+}
+.advice-card h4 { font-size: 14.5px; color: var(--primary); margin-bottom: 8px; font-weight: 750; }
+.advice-card p { font-size: 13.5px; color: var(--text-muted); }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 24px 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  margin-top: 30px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- TOP ACTION BAR -->
+  <div class="top-action-bar">
+    <div style="font-weight: 700; color: #1e3a8a; font-size: 14px;">
+      🏛️ Cambridge International AS Level Computer Science (9618/11) • Official Evaluation
+    </div>
+    <button class="btn-print" onclick="window.print()">🖨️ In Báo Cáo Ra PDF / Bản Giấy</button>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-badge">📋 BÁO CÁO ĐÁNH GIÁ CHUYÊN MÔN CHÍNH THỨC</div>
+    <h1>KẾT QUẢ BÀI THI HOMEWORK PAPER 1 (75 MARKS)</h1>
+    <div class="header-desc">Hệ thống phân tích chi tiết bài làm, đánh giá barem chấm điểm quốc tế và định hướng chiến lược phòng thi cho học sinh <strong>Mai Đăng Thành</strong>.</div>
+    
+    <div class="header-meta-grid">
+      <div class="meta-item">👤 Học sinh: <strong>MAI ĐĂNG THÀNH</strong></div>
+      <div class="meta-item">📅 Ngày nộp bài: <strong>21/09/2026</strong></div>
+      <div class="meta-item">⏱️ Thời lượng chuẩn: <strong>90 Phút (1h 30m)</strong></div>
+      <div class="meta-item">🎯 Mục tiêu ban đầu: <strong>Grade C (≥ 51%)</strong></div>
+      <div class="meta-item">📖 Đề thi: <strong>Cambridge Past Paper 9618/11/M/J/24</strong></div>
+      <div class="meta-item">👨‍🏫 Giám khảo chấm: <strong>Antigravity CS Senior Examiner</strong></div>
+    </div>
+  </header>
+
+  <!-- SCORE OVERVIEW CARDS -->
+  <div class="score-overview-grid">
+    <div class="stat-card primary">
+      <div class="stat-number" style="color: #1e3a8a;">47 / 75</div>
+      <div class="stat-label">Tổng Điểm Đạt Được</div>
+      <div class="stat-sub" style="color: #2563eb;">Tỷ lệ: <strong>62.7%</strong></div>
+    </div>
+
+    <div class="stat-card success">
+      <div class="stat-number" style="color: #059669;">GRADE B</div>
+      <div class="stat-label">Xếp Loại Cambridge</div>
+      <div class="stat-sub" style="color: #059669;">🌟 <strong>Vượt chuẩn mục tiêu Grade C</strong></div>
+    </div>
+
+    <div class="stat-card accent">
+      <div class="stat-number" style="color: #0284c7;">79.7%</div>
+      <div class="stat-label">Hiệu Suất Câu Đã Làm</div>
+      <div class="stat-sub" style="color: #0284c7;">47 / 59 Marks (Mức Grade A*)</div>
+    </div>
+
+    <div class="stat-card warning">
+      <div class="stat-number" style="color: #d97706;">16 Marks</div>
+      <div class="stat-label">Điểm Bỏ Trống Đáng Tiếc</div>
+      <div class="stat-sub" style="color: #dc2626;">Câu 6 (11m) & Câu 8c (5m)</div>
+    </div>
+  </div>
+
+  <!-- PARENT HIGHLIGHT BOX -->
+  <div class="parent-highlight-box">
+    <div class="parent-title">
+      <span>👨‍👩‍👦 THƯ GỬI QUÝ PHỤ HUYNH & HỌC SINH MAI ĐĂNG THÀNH</span>
+    </div>
+    <div class="parent-content">
+      <p style="margin-bottom: 8px;">
+        Kính gửi Quý phụ huynh, kết quả bài thi thử Homework Paper 1 (75 điểm) hôm nay của Thành đạt <strong>47 / 75 điểm (62.7% - Xếp loại GRADE B)</strong>, chính thức <strong>vượt chuẩn mục tiêu tối thiểu Grade C (+11.7%)</strong> mà gia đình và thầy cô đã đặt ra.
+      </p>
+      <p style="margin-bottom: 8px;">
+        🌟 <strong>Về Năng Lực Cốt Lõi:</strong> Thành thể hiện tư duy rất xuất sắc. Trên 59 điểm của các câu hỏi Thành có đặt bút làm, Thành đạt tới <strong>47 / 59 điểm (gần 80% - tương đương chuẩn Grade A/A*)</strong>. Các chuyên đề khó như <em>Cổng logic, Vi mã Assembly, Hệ thống nhúng, Bộ nhớ Flash, và Trình dịch</em> Thành đều đạt điểm tuyệt đối 100%.
+      </p>
+      <p>
+        🔴 <strong>Điểm Cần Khắc Phục Ngay:</strong> Lý do duy nhất khiến Thành dừng lại ở Grade B mà chưa chạm tới Grade A là <strong>vấn đề phân bổ thời gian và tâm lý phòng thi</strong>: Thành bỏ trắng toàn bộ Câu 6 (Cơ sở dữ liệu - 11 điểm) và Câu 8c (5 điểm). Trong các bài kiểm tra trước, Thành đã từng làm phần SQL này đạt 10/10 điểm. Việc mất 16 điểm này là do sơ suất khi nộp bài chứ không phải do thiếu kiến thức. Thầy cô đã thiết lập quy tắc rà soát 5 phút cuối giờ để giúp Thành lấy trọn vẹn điểm số này ở các bài thi tới.
+      </p>
+    </div>
+  </div>
+
+  <!-- CHARTS SECTION -->
+  <div class="chart-card-grid">
+    <div class="chart-box">
+      <div class="chart-title">📊 Biểu Đồ Điểm Số Từng Câu Hỏi (Đạt vs Tối Đa)</div>
+      <div style="height: 260px; position: relative;">
+        <canvas id="barScoreChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">🎯 Biểu Đồ Năng Lực Chuyên Đề (Mastery Radar)</div>
+      <div style="height: 260px; position: relative;">
+        <canvas id="radarSkillChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAILED QUESTION BREAKDOWN -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">🔍 CHI TIẾT BÀI LÀM & BAREM ĐỐI CHIẾU TỪNG CÂU HỎI</div>
+      <span style="font-size: 13px; color: var(--text-muted); font-weight: 600;">Chuẩn Cambridge 9618/11 Mark Scheme</span>
+    </div>
+
+    <!-- COLOR CODING LEGEND -->
+    <div class="color-legend-box">
+      <div class="legend-title">🎨 QUY TẮC MÃ MÀU CHẤM ĐIỂM:</div>
+      <div class="legend-items">
+        <span class="legend-item"><span class="legend-pill pill-green">🟢 MÀU XANH LÁ</span> <strong>Đạt điểm tuyệt đối (100%):</strong> Q1 (3/3), Q3 (4/4), Q4 (8/8)</span>
+        <span class="legend-item"><span class="legend-pill pill-yellow">🟡 MÀU VÀNG</span> <strong>Chưa đạt điểm tuyệt đối (≥ 50%):</strong> Q2 (15/16), Q5 (9/11), Q7 (9/10), Q8 (7/12)</span>
+        <span class="legend-item"><span class="legend-pill pill-red">🔴 MÀU ĐỎ</span> <strong>Chưa được phân nửa số điểm (< 50%):</strong> Q6 (0/11)</span>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-row row-green">
+      <div class="q-head" onclick="toggleBody('q1-body')">
+        <span>Question 1: Logic Gates & Boolean Expressions [3 Marks]</span>
+        <span class="q-badge">🟢 3 / 3 Marks (100% - Tuyệt Đối)</span>
+      </div>
+      <div class="q-body" id="q1-body">
+        <div class="q-sub-block">
+          <div class="sub-title">(a) Cổng logic cho ngõ ra 1 khi cả hai ngõ vào đều bằng 0 [1 Mark]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              <code>NOR gate</code>
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              <strong>NOR gate [1]</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(b) Biểu thức Boolean từ phát biểu đề bài [2 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              <code>X = NOT A AND NOT((B XOR C) OR C)</code>
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              $X = \text{NOT } A \text{ AND } ((B \text{ XOR } C) \text{ NOR } C)$ or $\text{NOT } A \text{ AND NOT}((B \text{ XOR } C) \text{ OR } C)$ [2].
+            </div>
+          </div>
+          <div class="examiner-note">
+            🌟 <strong>Đạt tuyệt đối 3/3 điểm!</strong> Nhận diện chuẩn cổng logic NOR và biểu thức đảo NOR chuẩn xác 100%.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-row row-yellow">
+      <div class="q-head" onclick="toggleBody('q2-body')">
+        <span>Question 2: Embedded Systems, Storage & Streaming [16 Marks]</span>
+        <span class="q-badge">🟡 15 / 16 Marks (93.8% - Chưa Tuyệt Đối)</span>
+      </div>
+      <div class="q-body" id="q2-body">
+        <div class="q-sub-block">
+          <div class="sub-title">(a) Tại sao chuông cửa video là hệ thống nhúng (Embedded system)? [2 Marks]</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              It is a dedicated microcontroller system built into a larger device to perform one specific function.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              Dedicated microcontroller built into a larger mechanical/electrical device [1]; dedicated to a single specific function [1].
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(b) Monitoring system hay Control system? [2 Marks]</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Monitoring system. It senses motion and records video to alert the user without directly activating an actuator to change the environment.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              <strong>Control system [1]</strong>. Justification: Sensor input triggers an automated output action (starts camera recording, activates speaker chime, transmits alert signal) [1].
+            </div>
+          </div>
+          <div class="examiner-note">
+            ⚠️ <strong>Đạt 1/2 Marks:</strong> Giám khảo châm chước cho Thành 1 mark cho phần lập luận học thuật rất tốt (không có actuator làm thay đổi môi trường). Tuy nhiên barem Cambridge quy ước chuông cửa kích hoạt quay phim/báo động là Control system.
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(c)(i) Dữ liệu lưu trong RAM và ROM của chuông cửa [3 Marks]</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              RAM: Live video buffer data, temporary sensor readings.<br>
+              ROM: Startup bootloader.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              • RAM: Current sensor readings, video frames being processed, temporary network buffers [2].<br>
+              • ROM: Boot-up loader / BIOS, firmware instructions [1].
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(c)(ii) So sánh bộ nhớ Flash NAND vs NOR [3 Marks]</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Density: NAND is higher density than NOR.<br>
+              Read Speed: NOR has faster random read access (eXecute-In-Place); NAND has faster write/erase speeds.<br>
+              Applications: NOR stores boot code/firmware; NAND stores media files/secondary storage.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              • Density: NAND has higher storage density and lower cost per bit [1].<br>
+              • Read Speed: NOR allows byte-level random access and faster read speed (eXecute-In-Place) [1].<br>
+              • Applications: NOR used for executable code / firmware; NAND used for bulk secondary storage / media files [1].
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(c)(iii) Vai trò của bộ đệm Buffer khi truyền video Wi-Fi [2 Marks]</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Temporarily stores video data in memory to smooth out playback and prevent stuttering caused by Wi-Fi network fluctuations.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              Compensates for speed mismatch between camera video capture and Wi-Fi transmission [1]; prevents video stutter / frame drops [1].
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(d) Định nghĩa Bit streaming & So sánh Real-time vs On-demand [4 Marks]</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              • (i) Continuous transmission of digital data over a network in real-time sequence.<br>
+              • (ii) Real-time: Transmitted live as it happens; user cannot pause.<br>
+              On-demand: Pre-recorded and stored on a server, user can pause, rewind, and fast-forward.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              • (i) A continuous, ordered sequence of bits transmitted over a network communication channel [1].<br>
+              • (ii) Real-time: Live broadcast, cannot be paused or rewound, packets discarded if late [1.5]. On-demand: Pre-recorded video stored on server, user can pause, fast-forward, or rewind [1.5].
+            </div>
+          </div>
+        </div>
+
+        <div class="examiner-note">
+          ⚠️ <strong>Chưa ăn được điểm tuyệt đối (15/16 điểm):</strong> Thành làm xuất sắc 100% phần định nghĩa Embedded, RAM/ROM, NAND/NOR Flash, Buffer và Bit Streaming. Chỉ mất 1 điểm ở câu 2(b) do quy ước Cambridge xếp chuông cửa tự động ghi hình/báo động vào Control system.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-row row-green">
+      <div class="q-head" onclick="toggleBody('q3-body')">
+        <span>Question 3: Translators (Compiler vs Interpreter) [4 Marks]</span>
+        <span class="q-badge">🟢 4 / 4 Marks (100% - Tuyệt Đối)</span>
+      </div>
+      <div class="q-body" id="q3-body">
+        <div class="q-sub-block">
+          <div class="sub-title">(a) Lợi thế của Interpreter trong giai đoạn Coding & Debugging [2 Marks]</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Interpreters run code line-by-line and stop immediately at errors, making debugging faster.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              The interpreter executes line-by-line and stops immediately when a syntax error is detected [1], allowing the developer to locate, edit, and re-test without recompiling the entire source code [1].
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(b) Lợi thế của Compiler khi phát hành sản phẩm thương mại [2 Marks]</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Compiled executables run faster without needing the source code, protecting intellectual property.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              A compiler creates an independent executable machine code file [1] so the user cannot view or modify the original source code, protecting intellectual property [1]. (Also: faster runtime execution [1]).
+            </div>
+          </div>
+        </div>
+
+        <div class="examiner-note">
+          🌟 <strong>Đạt tuyệt đối 4/4 điểm!</strong> Nắm rất vững cả 2 khía cạnh Debug với Interpreter và Phân phối thương mại bảo vệ bản quyền với Compiler.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-row row-green">
+      <div class="q-head" onclick="toggleBody('q4-body')">
+        <span>Question 4: Assembly Language Tracing & Addressing Modes [8 Marks]</span>
+        <span class="q-badge">🟢 8 / 8 Marks (100% - Tuyệt Đối)</span>
+      </div>
+      <div class="q-body" id="q4-body">
+        <div class="q-sub-block">
+          <div class="sub-title">(a) Dry-run thanh ghi Accumulator (ACC) cho 4 chương trình [4 Marks]</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              • Program 1 ACC: <strong>4</strong><br>
+              • Program 2 ACC: <strong>5</strong><br>
+              • Program 3 ACC: <strong>1</strong><br>
+              • Program 4 ACC: <strong>25</strong>
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              • Program 1: <code>LDD 20</code> (loads 2) $\to$ <code>ADD #2</code> $\to$ <strong>ACC = 4</strong> [1].<br>
+              • Program 2: <code>LDX 22</code> $\to$ Effective address $= 22 + \text{IX}(1) = 23 \to$ <strong>ACC = 5</strong> [1].<br>
+              • Program 3: <code>LDI 25</code> (loads 3) $\to$ <code>INC ACC</code> (4) $\to$ <code>SUB 22</code> (4 - 3) $\to$ <strong>ACC = 1</strong> [1].<br>
+              • Program 4: <code>LDD 19</code> (loads 24) $\to$ <code>LDM #5</code> $\to$ <code>LDM #25</code> $\to$ <strong>ACC = 25</strong> [1].
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(b) Phân biệt Direct Addressing vs Indirect Addressing [4 Marks]</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Direct: Instruction contains the memory address of the actual data.<br>
+              Indirect: Instruction contains an address that points to another address holding the data.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              • Direct addressing: The operand is the actual memory address where the data is stored [2].<br>
+              • Indirect addressing: The operand is a memory address that holds the pointer / address of the location containing the data [2].
+            </div>
+          </div>
+        </div>
+
+        <div class="examiner-note">
+          🌟 <strong>Đạt tuyệt đối 8/8 điểm!</strong> Kỹ năng đọc mã Assembly và hiểu chế độ định địa chỉ của Thành rất vững.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-row row-yellow">
+      <div class="q-head" onclick="toggleBody('q5-body')">
+        <span>Question 5: Client-Server, Parity Check & AI Biometrics [11 Marks]</span>
+        <span class="q-badge">🟡 9 / 11 Marks (81.8% - Chưa Tuyệt Đối)</span>
+      </div>
+      <div class="q-body" id="q5-body">
+        <div class="q-sub-block">
+          <div class="sub-title">(a) Vai trò của Client và Server trong ngân hàng trực tuyến [3 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Client: Sends user inputs and displays the UI.<br>
+              Server: Authenticates credentials, processes transactions, and manages the database.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              Client sends service requests (e.g. balance check, fund transfer) and renders user interface [1.5]; Server processes requests, accesses central database, performs validation/authentication, and returns secure responses [1.5].
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(b) Định vị lỗi trong khối Parity Block [3 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Byte 2, Bit 5. Located by finding the intersection of the row and column with incorrect parity bits.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              Corrupted bit: <strong>Byte 3, Bit 4 [2 Marks]</strong>.<br>
+              Explanation: Row 3 has an odd number of 1s, and column Bit 4 has an odd number of 1s. The intersection of the incorrect row and column parity identifies the single corrupted bit [1 Mark].
+            </div>
+          </div>
+          <p style="margin-top: 8px; font-size: 13.5px; color: #475569;">
+            Thành giải thích đúng nguyên lý giao điểm (được 1 điểm), nhưng xác định nhầm vị trí bit thành Byte 2, Bit 5 (mất 2 điểm).
+          </p>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(c)(i) Tiêu chí bộ lọc Firewall [2 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Source/Destination IP address; Port number/protocol type.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              Source IP address / Destination IP address [1]; Port number / Protocol used (TCP/UDP) [1].
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(c)(ii) Ứng dụng AI nhận diện khuôn mặt [3 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              AI extracts facial feature landmarks into a mathematical vector and compares it against stored reference data to verify identity.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              Camera captures facial image; AI neural network extracts unique biometric facial nodal landmarks (e.g. distance between eyes, nose contour); compares against stored authorized template with a threshold matching probability [3].
+            </div>
+          </div>
+        </div>
+
+        <div class="examiner-note">
+          ⚠️ <strong>Chưa ăn được điểm tuyệt đối (9/11 điểm):</strong> Thành làm rất tốt Client-Server, Firewall và AI (đạt tuyệt đối 8/8 điểm ở các mục này). Chỉ bị trừ 2 điểm ở câu 5(b) do đếm nhầm tọa độ bit thành Byte 2, Bit 5 thay vì Byte 3, Bit 4.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-row row-red">
+      <div class="q-head" onclick="toggleBody('q6-body')">
+        <span style="color: #991b1b;">Question 6: Databases, DDL Constraints & SQL Queries [11 Marks]</span>
+        <span class="q-badge">🔴 0 / 11 Marks (0% - Dưới 50% Điểm)</span>
+      </div>
+      <div class="q-body" id="q6-body">
+        <div class="examiner-note">
+          🚨 <strong>Chưa được phân nửa số điểm (0/11 điểm):</strong> Thành để lại <code>[No Answer]</code> cho toàn bộ câu hỏi CSDL & SQL này, làm mất 11 điểm rất đáng tiếc. Thành từng đạt 10/10 SQL ở Ch 11, cần khắc phục ngay lỗi bỏ trắng bài. Dưới đây là đối chiếu barem tiếng Anh chuẩn để Thành ôn tập:
+        </div>
+
+        <div class="q-sub-block" style="margin-top: 14px;">
+          <div class="sub-title">(a) Phân biệt Data dictionary vs Logical schema [4 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              <span style="color: #dc2626; font-weight: 700;">[No Answer]</span>
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              • <strong>Data dictionary:</strong> A centralised repository containing metadata about the database structure (field names, data types, validation rules, relationships, and access permissions) [2].<br>
+              • <strong>Logical schema:</strong> The conceptual structural blueprint showing entities, attributes, relationships, and normalisation without physical storage details [2].
+            </div>
+          </div>
+          <p style="margin-top: 6px; font-size: 13px; color: #64748b;">
+            💡 <em>Giải thích cho học sinh:</em> Data dictionary là từ điển dữ liệu chứa metadata (thông tin về cấu trúc); còn Logical schema là bản thiết kế logic (sơ đồ quan hệ ER giữa các bảng).
+          </p>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(b) Lệnh SQL thêm khóa ngoại Foreign Key [3 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              <span style="color: #dc2626; font-weight: 700;">[No Answer]</span>
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              <code>ALTER TABLE EVENT</code> [1]<br>
+              <code>ADD FOREIGN KEY (PlayerID) REFERENCES PLAYER(PlayerID);</code> [2]
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(c) Truy vấn SQL đếm số sự kiện của từng người chơi [4 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              <span style="color: #dc2626; font-weight: 700;">[No Answer]</span>
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              <code>SELECT PlayerID, COUNT(EventID) AS TotalEvents</code> [2]<br>
+              <code>FROM EVENT</code> [1]<br>
+              <code>GROUP BY PlayerID;</code> [1]
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-row row-yellow">
+      <div class="q-head" onclick="toggleBody('q7-body')">
+        <span>Question 7: Binary Addition, BCD & Graphics [10 Marks]</span>
+        <span class="q-badge">🟡 9 / 10 Marks (90% - Chưa Tuyệt Đối)</span>
+      </div>
+      <div class="q-body" id="q7-body">
+        <div class="q-sub-block">
+          <div class="sub-title">(a) Phép cộng nhị phân 8-bit [3 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              <code>Binary addition result: 11111111</code><br>
+              <span style="color: #b45309; font-size: 12.5px;">(Thiếu dòng số nhớ carry bits)</span>
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              <pre style="margin: 0; font-family: monospace; font-size: 13px;">  1 0 0 1 1 1 1 0  (158)
++ 0 1 1 0 0 0 0 1  (97)
+-----------------
+C 0 0 0 0 0 0 0 0  [1 for carry working]
+= 1 1 1 1 1 1 1 1  [2 for correct sum]</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(b) Biểu diễn BCD số 892 & Ứng dụng [3 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              <code>1000 1001 0010</code><br>
+              application: digital clocks
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              $8 = 1000,\ 9 = 1001,\ 2 = 0010 \to \mathbf{1000\ 1001\ 0010}$ [2].<br>
+              Application: 7-segment digital displays, electronic calculators, digital clocks [1].
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(c) So sánh Bitmap vs Vector Graphics [4 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Storage: Bitmaps store a grid of pixels; vectors store mathematical formulas.<br>
+              Scalability: Bitmaps pixelate when resized; vectors scale infinitely without loss of quality.<br>
+              File Size: Bitmaps are larger (depend on resolution); vectors are usually smaller.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              • <strong>Storage:</strong> Bitmap stores a grid of individual pixels with color depth; Vector stores drawing list of geometric shapes/equations (lines, curves, fill color) [2].<br>
+              • <strong>Scalability:</strong> Bitmap pixelates when enlarged; Vector scales infinitely without loss of quality [1].<br>
+              • <strong>File size:</strong> Bitmap usually larger (depends on resolution); Vector usually smaller [1].
+            </div>
+          </div>
+        </div>
+
+        <div class="examiner-note">
+          ⚠️ <strong>Chưa ăn được điểm tuyệt đối (9/10 điểm):</strong> Thành làm xuất sắc BCD và Đồ họa Vector/Bitmap (đạt 7/7 điểm). Chỉ bị trừ 1 điểm ở câu 7(a) do quên ghi dòng số nhớ (carry bits line) theo yêu cầu đề bài.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-row row-yellow">
+      <div class="q-head" onclick="toggleBody('q8-body')">
+        <span>Question 8: Topologies, Public/Private IP & IPv4 vs IPv6 [12 Marks]</span>
+        <span class="q-badge">🟡 7 / 12 Marks (58.3% - Chưa Tuyệt Đối)</span>
+      </div>
+      <div class="q-body" id="q8-body">
+        <div class="q-sub-block">
+          <div class="sub-title">(a) Nhận diện Sơ đồ mạng Topology [3 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Row 1 (Bus): CORRECT (Bus)<br>
+              Row 2 (Star): CORRECT (Star)<br>
+              Row 3 (Mesh): CORRECT (Mesh)
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              Row 1: Bus topology [1].<br>
+              Row 2: Star topology [1].<br>
+              Row 3: Mesh topology [1].
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(b) Phân biệt Public IP vs Private IP [4 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              Public IP: Globally unique and routable over the Internet.<br>
+              Private IP: Locally unique within a LAN and non-routable on the public Internet.
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              • Public IP is routable on the global Internet, assigned by ISP, must be globally unique [2].<br>
+              • Private IP is used only within a private LAN, non-routable over the public Internet, assigned by local router/DHCP, can be reused across different private networks [2].
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sub-block">
+          <div class="sub-title">(c) 3 điểm khác biệt giữa IPv4 và IPv6 [5 Marks]:</div>
+          <div class="answer-grid">
+            <div class="answer-box student-ans">
+              <div class="ans-label">BÀI LÀM CỦA THÀNH (CANDIDATE RESPONSE):</div>
+              <span style="color: #dc2626; font-weight: 700;">[No Answer]</span>
+            </div>
+            <div class="answer-box mark-scheme">
+              <div class="ans-label">OFFICIAL CAMBRIDGE MARK SCHEME (100% ENGLISH):</div>
+              (Any three points, max 5 marks):<br>
+              1. <strong>Bit size:</strong> IPv4 uses 32 bits; IPv6 uses 128 bits [2].<br>
+              2. <strong>Representation:</strong> IPv4 is written in denary (4 octets separated by dots); IPv6 is written in hexadecimal (8 groups of 4 hex digits separated by colons) [2].<br>
+              3. <strong>Address space:</strong> IPv4 address pool exhausted (~4.3 billion); IPv6 provides a virtually inexhaustible address space ($2^{128}$) [1].<br>
+              4. <strong>Features:</strong> IPv6 has built-in IPsec security and eliminates broadcast addresses [1].
+            </div>
+          </div>
+          <p style="margin-top: 6px; font-size: 13px; color: #64748b;">
+            💡 <em>Giải thích cho học sinh:</em> Câu này Thành chỉ cần nhớ 3 cặp từ khóa: 32 vs 128 bit, số thập phân dấu chấm vs hex dấu hai chấm, và 4.3 tỷ vs $2^{128}$ địa chỉ là lấy trọn 5 điểm.
+          </p>
+        </div>
+
+        <div class="examiner-note">
+          ⚠️ <strong>Chưa ăn được điểm tuyệt đối (7/12 điểm):</strong> Thành làm đúng 100% Topology và Public/Private IP (đạt 7/7 điểm), nhưng bỏ trắng câu 8(c) IPv4 vs IPv6 (mất 5 điểm).
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ACTION PLAN -->
+  <div class="section-card">
+    <div class="section-title" style="margin-bottom: 14px;">🎯 3 BƯỚC HÀNH ĐỘNG CHIẾN LƯỢC ĐỂ CHẠM MỐC GRADE A / A* (≥ 75%)</div>
+    <div class="advice-grid">
+      <div class="advice-card">
+        <h4>1. Khắc Phục Lỗi Bỏ Trắng Bằng "Quy Tắc 5 Phút"</h4>
+        <p>Trước khi bấm nộp bài 5 phút, Thành bắt buộc phải rà soát từ câu đầu đến câu cuối. Tuyệt đối không để lại bất kỳ ô <code>[No Answer]</code> nào. Kể cả khi chưa chắc chắn, viết từ khóa vẫn được lấy điểm từng phần (partial marks).</p>
+      </div>
+
+      <div class="advice-card">
+        <h4>2. Rèn Luyện Thói Quen Trình Bày Chi Tiết Phép Toán</h4>
+        <p>Khi gặp câu hỏi cộng trừ nhị phân có chữ <em>"Show your working"</em>, luôn viết đủ 4 dòng: Số 1, Số 2, Dòng Carry (dù là 0 vẫn phải ghi), và Dòng kết quả để không bị trừ 1 mark oan uổng.</p>
+      </div>
+
+      <div class="advice-card">
+        <h4>3. Ôn Nhanh Bảng Đối Chiếu CSDL & Mạng</h4>
+        <p>Hôm nay Thành dành 10 phút đọc lại: Data Dictionary vs Logical Schema (Ch 11) và IPv4 vs IPv6 (Ch 2). Các chuyên đề này rất hay gặp trong đề thi Paper 1 chính thức.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Báo cáo chuyên môn chuẩn Cambridge International AS Level (9618) • Bản quyền trung tâm đào tạo</p>
+    <p style="margin-top: 4px; font-size: 12px; color: #94a3b8;">Hệ thống Antigravity AI Examiner • Ngày xuất báo cáo: 21/09/2026</p>
+  </footer>
+
+</div>
+
+<script>
+// Toggle Accordion
+function toggleBody(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// Render Charts
+window.addEventListener('DOMContentLoaded', () => {
+  // Bar Chart
+  const ctxBar = document.getElementById('barScoreChart').getContext('2d');
+  new Chart(ctxBar, {
+    type: 'bar',
+    data: {
+      labels: ['Q1: Gates', 'Q2: Embedded', 'Q3: Translators', 'Q4: Assembly', 'Q5: Security', 'Q6: Database', 'Q7: Binary', 'Q8: Network'],
+      datasets: [
+        {
+          label: 'Điểm Thành Đạt Được',
+          data: [3, 15, 4, 8, 9, 0, 9, 7],
+          backgroundColor: [
+            '#059669', // Q1: Xanh lá (Tuyệt đối 3/3)
+            '#d97706', // Q2: Vàng (15/16)
+            '#059669', // Q3: Xanh lá (Tuyệt đối 4/4)
+            '#059669', // Q4: Xanh lá (Tuyệt đối 8/8)
+            '#d97706', // Q5: Vàng (9/11)
+            '#dc2626', // Q6: Đỏ (< 50%: 0/11)
+            '#d97706', // Q7: Vàng (9/10)
+            '#d97706'  // Q8: Vàng (7/12)
+          ],
+          borderRadius: 6
+        },
+        {
+          label: 'Điểm Tối Đa',
+          data: [3, 16, 4, 8, 11, 11, 10, 12],
+          backgroundColor: '#e2e8f0',
+          borderRadius: 6
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: { beginAtZero: true, max: 18, ticks: { stepSize: 2 } }
+      },
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } }
+      }
+    }
+  });
+
+  // Radar Chart
+  const ctxRadar = document.getElementById('radarSkillChart').getContext('2d');
+  new Chart(ctxRadar, {
+    type: 'radar',
+    data: {
+      labels: ['Logic Gates', 'Hardware', 'Translators', 'Assembly', 'Security', 'Database (SQL)', 'Representation', 'Networks'],
+      datasets: [{
+        label: 'Tỷ Lệ Thành Thạo (%)',
+        data: [100, 94, 100, 100, 82, 0, 90, 58],
+        fill: true,
+        backgroundColor: 'rgba(37, 99, 235, 0.2)',
+        borderColor: '#2563eb',
+        pointBackgroundColor: '#1e3a8a',
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: '#1e3a8a'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          angleLines: { color: '#e2e8f0' },
+          grid: { color: '#e2e8f0' },
+          suggestedMin: 0,
+          suggestedMax: 100,
+          ticks: { stepSize: 25, font: { size: 10 } }
+        }
+      },
+      plugins: {
+        legend: { display: false }
+      }
+    }
+  });
+});
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+</script>
+</body>
+</html>

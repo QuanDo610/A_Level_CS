@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge 9618 - Paper 1 Master Summary</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --bg-color: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; display: flex; }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px; background-color: var(--primary); color: white;
+            height: 100vh; position: fixed; overflow-y: auto; padding: 20px 10px;
+        }
+        .sidebar h2 { font-size: 1.2rem; text-align: center; margin-bottom: 20px; border-bottom: 2px solid var(--secondary); padding-bottom: 10px; }
+        .sidebar ul { list-style: none; }
+        .sidebar ul li { margin-bottom: 10px; }
+        .sidebar ul li a {
+            color: #cbd5e1; text-decoration: none; display: block; padding: 10px;
+            border-radius: 5px; transition: 0.3s; font-size: 0.95rem;
+        }
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: var(--secondary); color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px; padding: 40px; width: calc(100% - 280px);
+            max-width: 1200px;
+        }
+        .header { margin-bottom: 40px; text-align: center; }
+        .header h1 { font-size: 2.5rem; color: var(--primary); }
+        .header p { color: var(--text-muted); font-size: 1.1rem; }
+
+        .chapter-card {
+            background: white; border-radius: 10px; padding: 30px; margin-bottom: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border-top: 5px solid var(--primary);
+        }
+        .chapter-card h2 { color: var(--primary); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px; }
+        .chapter-card h3 { color: var(--secondary); margin-top: 20px; margin-bottom: 10px; }
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        table th, table td { border: 1px solid var(--border-color); padding: 12px; text-align: left; }
+        table th { background-color: #f1f5f9; color: var(--primary); font-weight: 600; }
+        table tr:nth-child(even) { background-color: #f8fafc; }
+
+        /* Highlight Boxes */
+        .exam-tip {
+            background-color: #fffbeb; border-left: 4px solid var(--accent);
+            padding: 15px; margin: 15px 0; border-radius: 0 5px 5px 0;
+        }
+        .exam-tip strong { color: #b45309; }
+
+        .keyword {
+            background-color: #eff6ff; border-left: 4px solid var(--secondary);
+            padding: 15px; margin: 15px 0; border-radius: 0 5px 5px 0;
+        }
+        
+        .code-box {
+            background-color: #1e293b; color: #f8fafc; padding: 15px;
+            border-radius: 5px; font-family: 'Courier New', Courier, monospace; overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        /* Interactive Accordion */
+        .accordion {
+            background-color: #f1f5f9; color: var(--text-main); cursor: pointer;
+            padding: 15px; width: 100%; border: none; text-align: left; outline: none;
+            font-size: 1rem; font-weight: bold; border-radius: 5px; transition: 0.3s;
+            margin-top: 10px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .accordion:hover { background-color: #e2e8f0; }
+        .panel {
+            padding: 0 15px; background-color: white; max-height: 0; overflow: hidden;
+            transition: max-height 0.2s ease-out; border-left: 2px solid var(--primary);
+            border-right: 2px solid var(--border-color); border-bottom: 2px solid var(--border-color);
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block; padding: 3px 8px; border-radius: 12px;
+            font-size: 0.8rem; font-weight: bold; color: white; margin-right: 5px;
+        }
+        .tag.blue { background-color: var(--secondary); }
+        .tag.green { background-color: var(--success); }
+        .tag.red { background-color: var(--danger); }
+        .tag.orange { background-color: var(--accent); }
+    </style>
+    <!-- KaTeX for Math -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>📚 Paper 1 Revision</h2>
+        <ul>
+            <li><a href="#ch1">1. Information Representation</a></li>
+            <li><a href="#ch2">2. Communication & Internet</a></li>
+            <li><a href="#ch3">3. Hardware</a></li>
+            <li><a href="#ch4">4. Logic Gates</a></li>
+            <li><a href="#ch5">5. Processor Fundamentals</a></li>
+            <li><a href="#ch6">6. Assembly Language</a></li>
+            <li><a href="#ch7">7. System Software</a></li>
+            <li><a href="#ch8">8. Security & Data Integrity</a></li>
+            <li><a href="#ch9">9. Ethics & Ownership</a></li>
+            <li><a href="#ch10">10. Databases</a></li>
+            <li><a href="#ch11">11. Data Modelling (SQL/Normalisation)</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Cambridge 9618 - Paper 1 Master Summary</h1>
+            <p>Tổng hợp chi tiết toàn bộ kiến thức Paper 1 (Chapters 1 - 11) - Dành riêng cho Mai Đăng Thành</p>
+        </div>
+
+        <!-- CHAPTER 1 -->
+        <div id="ch1" class="chapter-card">
+            <h2>Chapter 1: Information Representation</h2>
+            
+            <h3>1. Data Representation</h3>
+            <p>Máy tính lưu trữ dữ liệu dưới dạng nhị phân (Binary - Base 2). Hexadecimal (Base 16) được dùng để con người dễ đọc hơn (vd: mã màu HTML, MAC address, IPv6, Error codes).</p>
+            <ul>
+                <li><strong>Two's Complement:</strong> Dùng để biểu diễn số âm. Đảo bit và cộng thêm 1.</li>
+                <li><strong>BCD (Binary Coded Decimal):</strong> Mỗi chữ số thập phân được biểu diễn bằng 4 bit nhị phân. Dùng trong hiển thị điện tử (đồng hồ, máy tính bỏ túi) vì không có sai số làm tròn khi làm việc với tiền tệ.</li>
+            </ul>
+
+            <button class="accordion">Text Representation (ASCII vs Unicode)</button>
+            <div class="panel">
+                <table>
+                    <tr>
+                        <th>Tính năng</th>
+                        <th>ASCII</th>
+                        <th>Unicode</th>
+                    </tr>
+                    <tr>
+                        <td>Số bit</td>
+                        <td>7-bit (Standard) hoặc 8-bit (Extended)</td>
+                        <td>Lên tới 32-bit (UTF-8, UTF-16, UTF-32)</td>
+                    </tr>
+                    <tr>
+                        <td>Số lượng kí tự</td>
+                        <td>128 (Standard) hoặc 256 (Extended)</td>
+                        <td>Hàng triệu (bao gồm tiếng Việt, Emoji, kí tự tượng hình)</td>
+                    </tr>
+                    <tr>
+                        <td>Dung lượng lưu trữ</td>
+                        <td>Ít (1 byte/kí tự)</td>
+                        <td>Nhiều hơn (1-4 bytes/kí tự)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>2. Multimedia (Images & Sound)</h3>
+            <div class="keyword">
+                <strong>Bitmap Images:</strong> Tạo thành từ các điểm ảnh (pixels).
+                <br>- <strong>Color Depth:</strong> Số bit dùng để biểu diễn màu cho 1 pixel (VD: 8-bit = 256 màu).
+                <br>- <strong>Image Resolution:</strong> Số lượng pixel chiều rộng x chiều cao.
+                <br>- <strong>File Size (bits):</strong> Resolution x Color Depth
+            </div>
+            <div class="keyword">
+                <strong>Vector Graphics:</strong> Lưu trữ dưới dạng các công thức toán học (lines, shapes). Không bị vỡ nét khi phóng to, dung lượng thường nhỏ hơn Bitmap cho các hình vẽ đơn giản.
+            </div>
+            
+            <div class="keyword">
+                <strong>Sound:</strong> Âm thanh analog dạng sóng liên tục phải được chuyển sang digital (ADC - Analog to Digital Converter).
+                <br>- <strong>Sampling Rate:</strong> Số lần lấy mẫu âm thanh trong 1 giây (Hz). Càng cao -> âm thanh càng mượt, gần với bản gốc.
+                <br>- <strong>Sampling Resolution:</strong> Số bit dùng để lưu trữ 1 mẫu. Càng cao -> dải âm (dynamic range) càng chi tiết.
+                <br>- <strong>File Size (bits):</strong> Sample Rate x Sample Resolution x Length (seconds) x Channels (Mono=1, Stereo=2)
+            </div>
+
+            <h3>3. Compression</h3>
+            <p>Nén dữ liệu giúp giảm thời gian truyền tải, tiết kiệm băng thông và dung lượng lưu trữ.</p>
+            <ul>
+                <li><strong>Lossless (Không mất dữ liệu):</strong> Dữ liệu gốc có thể được khôi phục 100%. Dùng RLE (Run Length Encoding) hoặc thuật toán từ điển. Áp dụng: Text files, Code, Spreadsheet.</li>
+                <li><strong>Lossy (Mất dữ liệu):</strong> Loại bỏ các dữ liệu không quan trọng (VD: âm thanh con người không nghe được, hoặc các pixel màu gần giống nhau gộp làm 1). Không thể khôi phục 100%. Áp dụng: Video (MP4), Image (JPEG), Audio (MP3).</li>
+            </ul>
+        </div>
+
+        <!-- CHAPTER 2 -->
+        <div id="ch2" class="chapter-card">
+            <h2>Chapter 2: Communication & Internet</h2>
+            
+            <h3>1. Networks & Topology</h3>
+            <p><strong>LAN (Local Area Network):</strong> Mạng cục bộ, phạm vi nhỏ (nhà, trường học). Hạ tầng do tổ chức tự sở hữu.</p>
+            <p><strong>WAN (Wide Area Network):</strong> Mạng diện rộng, kết nối nhiều LAN lại với nhau. Thường phải thuê đường truyền của ISP (Internet Service Provider).</p>
+            
+            <button class="accordion">Client-Server vs Peer-to-Peer (P2P)</button>
+            <div class="panel">
+                <br>
+                <strong>Client-Server:</strong> Có máy chủ trung tâm quản lý bảo mật, dữ liệu, cấp quyền. Phù hợp cho mạng lớn, doanh nghiệp. Dễ backup, bảo mật cao. Nếu Server chết -> Mạng sập.
+                <br><br>
+                <strong>Peer-to-Peer:</strong> Các máy (nodes) bình đẳng, vừa làm client vừa làm server. Phù hợp chia sẻ file. Khó quản lý bảo mật, nhưng không bị phụ thuộc vào 1 máy chủ trung tâm.
+                <br><br>
+            </div>
+
+            <h3>2. IP vs MAC Address</h3>
+            <ul>
+                <li><strong>MAC Address:</strong> Địa chỉ vật lý (Hardware Address), 48-bit (6 nhóm Hex). Không thay đổi, được gán bởi nhà sản xuất NIC.</li>
+                <li><strong>IP Address:</strong> Địa chỉ logic, dùng để định tuyến qua Internet. 
+                    <ul>
+                        <li>IPv4: 32-bit (VD: 192.168.1.1)</li>
+                        <li>IPv6: 128-bit biểu diễn bằng Hex (VD: 2001:0db8:85a3::8a2e:0370:7334) -> giải quyết cạn kiệt IPv4.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="exam-tip">
+                <strong>Exam Tip:</strong> Phân biệt Public IP (duy nhất trên Internet, do ISP cấp) và Private IP (duy nhất trong LAN, do Router cấp, tăng tính bảo mật vì không thể truy cập trực tiếp từ Internet). Máy NAT (Network Address Translation) sẽ dịch Private IP sang Public IP.
+            </div>
+
+            <h3>3. The Internet & WWW</h3>
+            <p><strong>DNS (Domain Name System):</strong> Hệ thống phân giải tên miền. Chuyển URL (VD: google.com) thành IP address để trình duyệt biết tải trang từ server nào.</p>
+            <p><strong>Router:</strong> Thiết bị định tuyến. Đọc IP đích của packet, tra bảng định tuyến (Routing table) để tìm đường đi tối ưu nhất sang mạng khác (WAN/LAN).</p>
+        </div>
+
+        <!-- CHAPTER 3 -->
+        <div id="ch3" class="chapter-card">
+            <h2>Chapter 3: Hardware</h2>
+            
+            <h3>1. Main Memory (Primary Storage)</h3>
+            <ul>
+                <li><strong>RAM (Random Access Memory):</strong> Volatile (mất dữ liệu khi tắt nguồn). Chứa OS, chương trình đang chạy và dữ liệu đang dùng. Tốc độ cao.
+                    <ul>
+                        <li><strong>SRAM (Static RAM):</strong> Dùng Flip-flops, nhanh, đắt, không cần refresh. Thường dùng làm Cache.</li>
+                        <li><strong>DRAM (Dynamic RAM):</strong> Dùng Capacitors & Transistors, chậm hơn, rẻ hơn, rỉ điện nên cần refresh liên tục. Dùng làm Main RAM.</li>
+                    </ul>
+                </li>
+                <li><strong>ROM (Read Only Memory):</strong> Non-volatile. Chứa BIOS/Bootstrap loader để khởi động máy.</li>
+            </ul>
+
+            <h3>2. Secondary Storage</h3>
+            <table>
+                <tr>
+                    <th>Loại</th>
+                    <th>Cách hoạt động</th>
+                    <th>Đặc điểm</th>
+                </tr>
+                <tr>
+                    <td><strong>Magnetic (HDD)</strong></td>
+                    <td>Dùng đĩa từ xoay và đầu đọc/ghi nam châm.</td>
+                    <td>Dung lượng lớn, rẻ, có bộ phận chuyển động -> dễ hỏng khi va đập, tốc độ chậm hơn.</td>
+                </tr>
+                <tr>
+                    <td><strong>Solid State (SSD)</strong></td>
+                    <td>Dùng cổng logic NAND/NOR flash memory, bẫy electron vào floating gates.</td>
+                    <td>Không bộ phận chuyển động, nhẹ, tốn ít điện, tốc độ rất nhanh. Tuổi thọ dựa trên số chu kỳ đọc/ghi.</td>
+                </tr>
+                <tr>
+                    <td><strong>Optical (CD/DVD/Blu-ray)</strong></td>
+                    <td>Dùng tia laser chiếu lên bề mặt đĩa (pits và lands) để phản xạ ánh sáng đọc nhị phân.</td>
+                    <td>Rẻ, dễ mang đi, dung lượng nhỏ, tốc độ đọc ghi rất chậm. Dùng phân phối phần mềm/phim.</td>
+                </tr>
+            </table>
+
+            <h3>3. Input / Output Devices</h3>
+            <p>Cần hiểu rõ nguyên lý của: Laser Printer, 3D Printer, Microphone, Speaker, Touchscreens (Resistive, Capacitive, Infra-red).</p>
+            <div class="keyword">
+                <strong>Capacitive Touchscreen:</strong> Bề mặt có một lớp tĩnh điện. Khi ngón tay (có điện trở) chạm vào, làm thay đổi điện dung tại điểm đó. Bộ vi xử lý tính toán vị trí. (Chỉ dùng tay trần, hình ảnh sáng rõ).
+            </div>
+        </div>
+
+        <!-- CHAPTER 4 -->
+        <div id="ch4" class="chapter-card">
+            <h2>Chapter 4: Logic Gates</h2>
+            <p>Học sinh cần thuộc Truth Table và ký hiệu của: AND, OR, NOT, NAND, NOR, XOR.</p>
+            <div class="code-box">
+AND: A.B (Cả 2 bằng 1 thì ra 1)
+OR: A+B (Ít nhất 1 cái bằng 1 thì ra 1)
+NOT: Ā (Đảo ngược)
+NAND: Đảo của AND (Kí hiệu chấm tròn ở đầu AND)
+NOR: Đảo của OR (Kí hiệu chấm tròn ở đầu OR)
+XOR: A⊕B (Khác nhau thì ra 1, giống nhau ra 0)
+            </div>
+            <div class="exam-tip">
+                <strong>Exam Tip:</strong> Đề bài sẽ yêu cầu vẽ Logic Circuit từ Logic Expression, hoặc hoàn thành Truth Table từ Circuit. Luôn làm theo thứ tự ưu tiên: Dấu ngoặc () -> NOT -> AND -> OR.
+            </div>
+        </div>
+
+        <!-- CHAPTER 5 -->
+        <div id="ch5" class="chapter-card">
+            <h2>Chapter 5: Processor Fundamentals</h2>
+            
+            <h3>1. Von Neumann Architecture</h3>
+            <p>Đặc điểm chính: Data và Instructions được lưu chung trong một bộ nhớ (Main Memory). CPU xử lý tuần tự (Fetch-Execute cycle).</p>
+            
+            <h3>2. CPU Components</h3>
+            <ul>
+                <li><strong>ALU (Arithmetic Logic Unit):</strong> Thực hiện phép toán số học (+, -) và phép toán logic (AND, OR, Shift).</li>
+                <li><strong>CU (Control Unit):</strong> Gửi các tín hiệu điều khiển (Control signals) để đồng bộ hóa các bộ phận, giải mã lệnh.</li>
+                <li><strong>System Clock:</strong> Tạo xung nhịp đồng bộ hóa hoạt động CPU. Clock speed đo bằng Hz.</li>
+            </ul>
+
+            <button class="accordion">Special Purpose Registers</button>
+            <div class="panel">
+                <ul>
+                    <li><strong>PC (Program Counter):</strong> Chứa địa chỉ (Address) của lệnh TIẾP THEO sẽ được nạp.</li>
+                    <li><strong>MAR (Memory Address Register):</strong> Chứa địa chỉ của ô nhớ sắp được đọc/ghi dữ liệu.</li>
+                    <li><strong>MDR (Memory Data Register):</strong> Chứa dữ liệu vừa được đọc từ bộ nhớ, hoặc dữ liệu chuẩn bị ghi vào bộ nhớ.</li>
+                    <li><strong>CIR (Current Instruction Register):</strong> Chứa lệnh hiện tại đang được giải mã (Decode) và thực thi (Execute).</li>
+                    <li><strong>ACC (Accumulator):</strong> Lưu trữ kết quả tạm thời của các phép toán từ ALU.</li>
+                </ul>
+            </div>
+
+            <h3>3. System Buses</h3>
+            <ul>
+                <li><strong>Address Bus:</strong> Unidirectional (Một chiều từ CPU -> Memory/IO). Chở địa chỉ. Kích thước (Width) quyết định dung lượng bộ nhớ tối đa có thể định vị.</li>
+                <li><strong>Data Bus:</strong> Bi-directional (Hai chiều). Chở dữ liệu/lệnh. Kích thước quyết định bao nhiêu bit truyền đi 1 lúc.</li>
+                <li><strong>Control Bus:</strong> Bi-directional. Chở tín hiệu điều khiển (Read, Write, Interrupt, Clock).</li>
+            </ul>
+
+            <h3>4. Fetch - Execute Cycle (RTL)</h3>
+            <div class="code-box">
+Fetch Stage:
+1. MAR ← [PC]         (Copy địa chỉ từ PC sang MAR)
+2. PC ← [PC] + 1      (Tăng PC lên 1, trỏ tới lệnh tiếp theo)
+3. MDR ← [[MAR]]      (Lấy dữ liệu tại địa chỉ trong MAR đưa vào MDR)
+4. CIR ← [MDR]        (Copy lệnh từ MDR sang CIR để giải mã)
+            </div>
+
+            <h3>5. Interrupts</h3>
+            <p>Là tín hiệu gửi tới vi xử lý báo hiệu một sự kiện cần xử lý ngay lập tức (VD: Lỗi chia cho 0, Máy in hết giấy, Bàn phím được nhấn). Khi có Interrupt, CPU dừng chương trình hiện tại, lưu trạng thái (PC, Registers) vào Stack, và chạy Interrupt Service Routine (ISR).</p>
+        </div>
+
+        <!-- CHAPTER 6 -->
+        <div id="ch6" class="chapter-card">
+            <h2>Chapter 6: Assembly Language</h2>
+            <p>Hợp ngữ là Low-level language. Lệnh gồm <strong>Opcode</strong> (Lệnh làm gì: LDD, ADD) và <strong>Operand</strong> (Dữ liệu hoặc Địa chỉ của dữ liệu).</p>
+            
+            <h3>1. Addressing Modes</h3>
+            <ul>
+                <li><strong>Immediate (#):</strong> Operand chính là giá trị. (VD: <code>LDM #50</code> -> Load số 50 vào ACC).</li>
+                <li><strong>Direct:</strong> Operand là địa chỉ ô nhớ chứa giá trị. (VD: <code>LDD 50</code> -> Load dữ liệu tại ô nhớ 50 vào ACC).</li>
+                <li><strong>Indirect:</strong> Operand là địa chỉ, bên trong địa chỉ đó chứa 1 địa chỉ khác trỏ tới dữ liệu thật.</li>
+                <li><strong>Indexed (LDX / STX):</strong> Địa chỉ thực = Base Address + Index Register (IX). Rất hữu dụng để duyệt Mảng (Array).</li>
+            </ul>
+        </div>
+
+        <!-- CHAPTER 7 -->
+        <div id="ch7" class="chapter-card">
+            <h2>Chapter 7: System Software</h2>
+            
+            <h3>1. Operating System (OS)</h3>
+            <p>Phần mềm hệ thống quản lý phần cứng và cung cấp môi trường cho phần mềm ứng dụng chạy. Các nhiệm vụ chính (Key tasks):</p>
+            <ul>
+                <li><strong>Memory Management:</strong> Cấp phát vùng nhớ, ngăn chặn chương trình ghi đè lên nhau, Virtual Memory.</li>
+                <li><strong>File Management:</strong> Quản lý thư mục, quyền truy cập, tạo/xóa/đọc/ghi file.</li>
+                <li><strong>Process Management / Scheduling:</strong> Phân bổ CPU time cho các tiến trình đa nhiệm.</li>
+                <li><strong>Hardware / Device Management:</strong> Giao tiếp thiết bị ngoại vi qua Device Drivers.</li>
+                <li><strong>User Interface (HCI):</strong> Cung cấp GUI hoặc CLI cho người dùng.</li>
+            </ul>
+
+            <h3>2. Utility Software</h3>
+            <p>Các chương trình hỗ trợ bảo trì, tối ưu hóa hệ thống. VD: <strong>Disk Defragmenter</strong> (gom các block dữ liệu phân mảnh trên HDD lại gần nhau để đọc nhanh hơn), <strong>Backup Software</strong>, <strong>Anti-virus</strong>.</p>
+
+            <button class="accordion">3. Language Translators (Compiler vs Interpreter)</button>
+            <div class="panel">
+                <table>
+                    <tr>
+                        <th>Compiler (Trình biên dịch)</th>
+                        <th>Interpreter (Trình thông dịch)</th>
+                    </tr>
+                    <tr>
+                        <td>Dịch toàn bộ Source code thành Object code (Executable file .exe) 1 lần duy nhất.</td>
+                        <td>Dịch và chạy từng dòng một mỗi khi chương trình thực thi.</td>
+                    </tr>
+                    <tr>
+                        <td>Chạy nhanh hơn (vì đã dịch sẵn).</td>
+                        <td>Chạy chậm hơn (vừa chạy vừa dịch).</td>
+                    </tr>
+                    <tr>
+                        <td>Báo toàn bộ lỗi (Errors) vào cuối quá trình dịch. Khó debug.</td>
+                        <td>Dừng lại ngay dòng có lỗi đầu tiên. Rất dễ debug.</td>
+                    </tr>
+                    <tr>
+                        <td>Source code được bảo mật (người dùng chỉ nhận file .exe).</td>
+                        <td>Người dùng phải có Source code và Interpreter mới chạy được.</td>
+                    </tr>
+                </table>
+                <p><em>Lưu ý: Assembler dùng để dịch Assembly Language sang Machine Code.</em></p>
+            </div>
+        </div>
+
+        <!-- CHAPTER 8 -->
+        <div id="ch8" class="chapter-card">
+            <h2>Chapter 8: Security, Privacy & Data Integrity</h2>
+            
+            <h3>1. Threats to Data Security</h3>
+            <ul>
+                <li><strong>Phishing:</strong> Gửi email giả mạo các tổ chức uy tín (ngân hàng) có chứa link độc hại để lừa người dùng nhập thông tin nhạy cảm.</li>
+                <li><strong>Pharming:</strong> Mã độc cài vào máy tính hoặc DNS Server tự động chuyển hướng người dùng sang website giả mạo dù họ gõ đúng URL.</li>
+                <li><strong>Malware (Virus, Worm, Trojan, Spyware, Ransomware):</strong> Mã độc gây hại. <em>Spyware</em> theo dõi thao tác phím (keylogger). <em>Ransomware</em> mã hóa file đòi tiền chuộc.</li>
+            </ul>
+
+            <h3>2. Security Measures</h3>
+            <p><strong>Firewall:</strong> Phần cứng/Phần mềm kiểm tra lưu lượng mạng vào/ra dựa trên luật (Rules/Criteria). Có thể chặn IP, chặn Port. (Nhưng Firewall KHÔNG diệt được virus đã nằm trong máy).</p>
+            <p><strong>Authentication:</strong> Passwords, Biometrics (Vân tay, mống mắt), 2FA.</p>
+            
+            <h3>3. Data Validation vs Verification</h3>
+            <ul>
+                <li><strong>Validation:</strong> Do máy tính kiểm tra tự động xem dữ liệu nhập vào có <em>hợp lệ/đúng quy tắc</em> không. (VD: Length check, Format check, Range check, Presence check). KHÔNG kiểm tra được dữ liệu có đúng sự thật không.</li>
+                <li><strong>Verification:</strong> Đảm bảo dữ liệu <em>chính xác</em> trong quá trình sao chép/nhập liệu. (VD: Double Entry - nhập mật khẩu 2 lần; Visual Check - người dùng tự nhìn và đối chiếu).</li>
+            </ul>
+
+            <h3>4. Data Integrity (Truyền tải dữ liệu)</h3>
+            <p>Cách kiểm tra dữ liệu không bị thay đổi khi truyền qua mạng:</p>
+            <ul>
+                <li><strong>Parity Check:</strong> Thêm 1 Parity Bit (Even/Odd) vào cuối byte. Phát hiện lỗi số bit lẻ bị đảo.</li>
+                <li><strong>Checksum:</strong> Máy gửi tính toán 1 giá trị dựa trên khối dữ liệu và gửi kèm. Máy nhận tính lại giá trị đó và so sánh.</li>
+            </ul>
+        </div>
+
+        <!-- CHAPTER 9 -->
+        <div id="ch9" class="chapter-card">
+            <h2>Chapter 9: Ethics and Ownership</h2>
+            
+            <h3>1. Software Ownership & Licensing</h3>
+            <ul>
+                <li><strong>Commercial Software:</strong> Phần mềm thương mại. Phải trả phí. Source code bị khóa.</li>
+                <li><strong>Free Software (Tự do):</strong> Người dùng có 4 quyền tự do: Chạy, Sao chép, Chỉnh sửa (được cấp Source Code), Phân phối lại. Có thể tính phí hoặc miễn phí.</li>
+                <li><strong>Open Source Software:</strong> Có source code, cho phép sửa đổi và chia sẻ (tuân theo giấy phép như OSI). Thường là miễn phí.</li>
+                <li><strong>Freeware:</strong> Miễn phí hoàn toàn để sử dụng, nhưng đóng mã nguồn (Closed source). Người dùng không được phép sửa đổi.</li>
+                <li><strong>Shareware:</strong> Dùng thử miễn phí trong thời gian ngắn (Trial), sau đó phải mua. Đóng mã nguồn.</li>
+            </ul>
+
+            <h3>2. Ethics (Đạo đức nghề nghiệp - ACM/IEEE)</h3>
+            <p>Nguyên tắc chính: Không gây hại cho cộng đồng (Public interest), Tôn trọng bản quyền (Copyright), Không lợi dụng chức vụ, Giữ bí mật thông tin khách hàng, Chỉ làm việc trong phạm vi chuyên môn (Competence).</p>
+        </div>
+
+        <!-- CHAPTER 10 & 11 -->
+        <div id="ch10" class="chapter-card">
+            <h2>Chapter 10 & 11: Databases & Data Modelling</h2>
+            
+            <h3>1. Relational Database Concepts</h3>
+            <p>Cơ sở dữ liệu quan hệ giải quyết các vấn đề của Flat-file database (Trùng lặp dữ liệu - Data Redundancy, Bất đồng bộ dữ liệu - Data Inconsistency).</p>
+            <ul>
+                <li><strong>Primary Key (PK):</strong> Trường (Field) duy nhất định danh cho 1 bản ghi (Record) trong bảng (Table).</li>
+                <li><strong>Foreign Key (FK):</strong> Một trường trong bảng này trỏ đến Primary Key của bảng khác, dùng để tạo mối quan hệ (Relationship - 1:M).</li>
+                <li><strong>Candidate Key:</strong> Bất kỳ trường nào có khả năng làm Primary Key.</li>
+                <li><strong>Secondary Key:</strong> Trường thường xuyên được dùng để tìm kiếm (Indexing) giúp truy vấn nhanh hơn.</li>
+            </ul>
+
+            <h3>2. Normalisation (Chuẩn hóa)</h3>
+            <div class="keyword">
+                <strong>1NF (First Normal Form):</strong> Không có nhóm dữ liệu lặp lại (No repeating groups). Dữ liệu trong các ô phải nguyên tử (Atomic - không chia nhỏ được nữa). Có Primary Key.
+                <br><br>
+                <strong>2NF (Second Normal Form):</strong> Phải đạt 1NF. Không có phụ thuộc một phần (No partial dependencies). Nghĩa là mọi trường non-key phải phụ thuộc vào TOÀN BỘ Primary Key (áp dụng khi có Composite Primary Key).
+                <br><br>
+                <strong>3NF (Third Normal Form):</strong> Phải đạt 2NF. Không có phụ thuộc bắc cầu (No transitive dependencies). Nghĩa là trường non-key không được phụ thuộc vào một trường non-key khác.
+            </div>
+
+            <button class="accordion">3. SQL (DDL & DML) Căn bản</button>
+            <div class="panel">
+                <br>
+                <strong>DDL (Data Definition Language):</strong> Định nghĩa cấu trúc bảng.
+                <div class="code-box">
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    DOB DATE
+);
+ALTER TABLE Students ADD Email VARCHAR(100);
+                </div>
+                <strong>DML (Data Manipulation Language):</strong> Thao tác với dữ liệu.
+                <div class="code-box">
+SELECT Name, DOB FROM Students
+WHERE DOB > '2005-01-01'
+ORDER BY Name ASC;
+
+INSERT INTO Students(StudentID, Name) VALUES (1, 'Thanh');
+
+UPDATE Students SET Name = 'Thanh Mai' WHERE StudentID = 1;
+
+DELETE FROM Students WHERE StudentID = 1;
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; margin-bottom: 20px;">
+            <p style="color: var(--text-muted); font-size: 1.2rem;">🚀 Chúc Mai Đăng Thành ôn thi thật tốt và đạt điểm tối đa môn Computer Science Paper 1! 🚀</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Accordion Logic
+        var acc = document.getElementsByClassName("accordion");
+        for (var i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                } 
+            });
+        }
+        
+        // Active link sidebar highlighting logic
+        const sections = document.querySelectorAll('.chapter-card');
+        const navLi = document.querySelectorAll('.sidebar ul li a');
+
+        window.onscroll = () => {
+            var current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 60) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLi.forEach((a) => {
+                a.classList.remove("active");
+                if (a.getAttribute("href").includes(current)) {
+                    a.classList.add("active");
+                }
+            });
+        };
+    </script>
+</body>
+</html>

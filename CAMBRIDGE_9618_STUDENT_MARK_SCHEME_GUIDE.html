@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm Nang Bí Kíp Từ Khóa Barem Cambridge AS Level CS (9618) - Mai Đăng Thành</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --accent: #0284c7;
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --warning: #d97706;
+            --warning-bg: #fffbeb;
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 24px 16px;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        /* Top Action Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            margin-bottom: 20px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .progress-bar-wrap {
+            flex: 1;
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .btn-print {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-print:hover {
+            background: var(--primary-light);
+        }
+
+        /* Hero Header */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0369a1 100%);
+            color: #ffffff;
+            padding: 36px 30px;
+            border-radius: 18px;
+            margin-bottom: 26px;
+            box-shadow: 0 10px 25px -5px rgba(15,23,42,0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            color: #38bdf8;
+            padding: 5px 14px;
+            border-radius: 9999px;
+            font-size: 12.5px;
+            font-weight: 750;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-title {
+            font-size: 26px;
+            font-weight: 850;
+            line-height: 1.35;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .hero-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            background: rgba(255,255,255,0.08);
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .info-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .info-val {
+            font-size: 15px;
+            font-weight: 750;
+            color: #f8fafc;
+            margin-top: 2px;
+        }
+
+        /* Chapter Navigation Pills */
+        .chapter-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 26px;
+            background: #ffffff;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .nav-pill {
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-muted);
+            background: #f1f5f9;
+            transition: all 0.15s;
+        }
+
+        .nav-pill:hover {
+            background: var(--primary-light);
+            color: #ffffff;
+        }
+
+        /* Rules Banner */
+        .rules-card {
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.03);
+        }
+
+        .rules-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .rule-item {
+            background: #f8fafc;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-light);
+            font-size: 13.5px;
+        }
+
+        .rule-item strong {
+            display: block;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        /* Chapter Section */
+        .chapter-section {
+            margin-bottom: 36px;
+            scroll-margin-top: 80px;
+        }
+
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 14px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .chapter-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chapter-badge {
+            background: #eff6ff;
+            color: var(--primary-light);
+            font-size: 12px;
+            font-weight: 750;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Flashcard Items */
+        .card-item {
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            padding: 22px 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: all 0.2s ease;
+        }
+
+        .card-item:hover {
+            box-shadow: 0 6px 12px -2px rgba(0,0,0,0.06);
+            border-color: #cbd5e1;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card-q-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .checkbox-custom {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--success);
+            cursor: pointer;
+            margin-top: 2px;
+        }
+
+        .card-q-text {
+            font-size: 16px;
+            font-weight: 750;
+            color: var(--text-main);
+            line-height: 1.45;
+        }
+
+        .marks-tag {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        /* Answers Box */
+        .ans-box {
+            background: var(--success-bg);
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-top: 14px;
+        }
+
+        .ans-header {
+            font-size: 12.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--success);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ans-list {
+            list-style: none;
+        }
+
+        .ans-list li {
+            position: relative;
+            padding-left: 24px;
+            font-size: 14.5px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .ans-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .ans-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 2px;
+            top: 0;
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .kw {
+            background: #bbf7d0;
+            color: #065f46;
+            font-weight: 750;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* Trap Box */
+        .trap-box {
+            background: var(--danger-bg);
+            border-left: 4px solid var(--danger);
+            border-radius: 0 8px 8px 0;
+            padding: 12px 14px;
+            margin-top: 12px;
+            font-size: 13.5px;
+            color: #991b1b;
+        }
+
+        .trap-box strong {
+            font-weight: 750;
+        }
+
+        /* Code Block */
+        pre {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 8px 0;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        /* Print styles */
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .top-bar, .chapter-nav, .btn-print, .checkbox-custom { display: none !important; }
+            .hero { background: #0f172a !important; color: #ffffff !important; -webkit-print-color-adjust: exact; }
+            .card-item, .chapter-header, .rules-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; page-break-inside: avoid; }
+            .ans-box, .trap-box, .kw { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+    <!-- KaTeX LaTeX Formula Rendering Library -->
+    <link rel=stylesheet href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Top Sticky Bar -->
+    <div class="top-bar">
+        <div class="progress-container">
+            <span class="progress-text" id="progress-status">Đã học: 0 / 22 mục</span>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+        </div>
+        <button class="btn-print" onclick="window.print()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            In / Xuất PDF
+        </button>
+    </div>
+
+    <!-- Hero Header -->
+    <div class="hero">
+        <div class="hero-badge">Cambridge AS Level • Computer Science (9618)</div>
+        <h1 class="hero-title">BÍ KÍP TỪ KHÓA ĂN ĐIỂM BAREM CHẤM THI CHÍNH THỨC</h1>
+        <p class="hero-subtitle">Đúc kết từ 60 bộ đề thi và Mark Schemes chính thức (2021 – 2026) của Hội đồng Cambridge</p>
+
+        <div class="hero-info-grid">
+            <div>
+                <div class="info-label">Học Sinh</div>
+                <div class="info-val">MAI ĐĂNG THÀNH</div>
+            </div>
+            <div>
+                <div class="info-label">Mục Tiêu Điểm Số</div>
+                <div class="info-val" style="color: #4ade80;">GRADE C (≥ 77/150)</div>
+            </div>
+            <div>
+                <div class="info-label">Kỳ Vọng Bứt Phá</div>
+                <div class="info-val" style="color: #fde047;">GRADE A / A* (≥ 99/150)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chapter Navigation -->
+    <div class="chapter-nav">
+        <a href="#ch1" class="nav-pill">Ch 1: Info Rep</a>
+        <a href="#ch2" class="nav-pill">Ch 2: Communication</a>
+        <a href="#ch3" class="nav-pill">Ch 3: Hardware</a>
+        <a href="#ch4" class="nav-pill">Ch 4: Logic Gates</a>
+        <a href="#ch5" class="nav-pill">Ch 5: Processor</a>
+        <a href="#ch6" class="nav-pill">Ch 6: Assembly</a>
+        <a href="#ch7" class="nav-pill">Ch 7: System SW</a>
+        <a href="#ch8" class="nav-pill">Ch 8: Security</a>
+        <a href="#ch9" class="nav-pill">Ch 9: Ethics & AI</a>
+        <a href="#ch10" class="nav-pill">Ch 10: Database</a>
+        <a href="#p2" class="nav-pill" style="background: #e0f2fe; color: #0284c7; font-weight: 700;">Paper 2: Code</a>
+    </div>
+
+    <!-- Rules Card -->
+    <div class="rules-card">
+        <div class="rules-title">
+            <span>🏛️ 4 NGUYÊN TẮC VÀNG ĐỂ ĐẠT ĐIỂM TỐI ĐA TỪ GIÁM KHẢO CAMBRIDGE</span>
+        </div>
+        <div class="rule-grid">
+            <div class="rule-item">
+                <strong>1. Chấm điểm tích cực (Positive)</strong>
+                Giám khảo chỉ cộng điểm cho ý đúng, không trừ điểm khi viết sai. Viết sai chính tả không bị trừ điểm miễn là đúng từ khóa kỹ thuật.
+            </div>
+            <div class="rule-item">
+                <strong>2. 1 Mark = 1 Ý Độc Lập</strong>
+                Câu hỏi [3 Marks] phải có đủ 3 ý kỹ thuật khác nhau. Viết 1 đoạn văn dài nhưng chỉ lặp lại 1 ý thì chỉ được tối đa 1 mark!
+            </div>
+            <div class="rule-item">
+                <strong>3. Từ khóa bắt buộc (Underlined)</strong>
+                Những từ được gạch chân trong barem (như <em>refreshing</em>, <em>contiguous</em>, <em>random</em>) là điều kiện tiên quyết để được tính điểm.
+            </div>
+            <div class="rule-item">
+                <strong>4. Bẫy loại trừ (Do Not Accept)</strong>
+                Tuyệt đối không dùng tên thương hiệu (Intel, Windows). Không giải thích mơ hồ (<em>faster, safer</em>) mà phải nêu rõ cơ chế vật lý.
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAPTER 1 -->
+    <div class="chapter-section" id="ch1">
+        <div class="chapter-header">
+            <div class="chapter-title">
+                <span>01</span> Chapter 1: Information Representation
+            </div>
+            <span class="chapter-badge">Trọng số ~22% đề thi</span>
+        </div>
+
+        <!-- 1.1 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">1.1 Hiện tượng Tràn số bù hai (Two's Complement Overflow) xảy ra thế nào?</div>
+                </div>
+                <span class="marks-tag">[2 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li>Kết quả phép tính <span class="kw">vượt quá dung lượng lưu trữ (range / storage capacity)</span> của số bit được cấp phát. [1 mark]</li>
+                    <li>Dẫn đến <span class="kw">bit cực trái / bit dấu (MSB / sign bit) bị sai lệch (corrupted / flipped)</span> (từ 0 biến thành 1 hoặc từ 1 thành 0). [1 mark]</li>
+                </ul>
+            </div>
+            <div class="trap-box">
+                <strong>⚠️ Bẫy Giám Khảo (Do Not Accept):</strong> Chỉ viết <em>"number is too big"</em> mà không nhắc tới <em>allocated bits</em> hoặc <em>MSB / sign bit</em>.
+            </div>
+        </div>
+
+        <!-- 1.2 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">1.2 Định lý lấy mẫu Nyquist (Sound Sampling & Nyquist Theorem)</div>
+                </div>
+                <span class="marks-tag">[2 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li>Tần số lấy mẫu phải <span class="kw">lớn hơn hoặc bằng hai lần tần số âm thanh cao nhất (at least twice the highest frequency)</span>. [1 mark]</li>
+                    <li>Cho phép <span class="kw">tái tạo lại chính xác sóng âm ban đầu (accurate reconstruction)</span> và ngăn chặn méo âm (prevents distortion/aliasing). [1 mark]</li>
+                </ul>
+            </div>
+            <div class="trap-box">
+                <strong>⚠️ Bẫy Giám Khảo:</strong> Ghi mơ hồ <em>"takes many samples"</em> mà không nêu rõ tỷ lệ <em>"at least twice the highest frequency"</em>.
+            </div>
+        </div>
+
+        <!-- 1.3 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">1.3 Cơ chế nén ảnh không mất dữ liệu RLE (Run-Length Encoding)</div>
+                </div>
+                <span class="marks-tag">[2 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li>Xác định các chuỗi pixel hoặc byte liên tiếp có <span class="kw">cùng giá trị giống hệt nhau (consecutive identical pixels / data values)</span>. [1 mark]</li>
+                    <li>Thay thế bằng một cặp giá trị gồm <span class="kw">tần số lặp và giá trị pixel đó (frequency/count and pixel value)</span>. [1 mark]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAPTER 2 -->
+    <div class="chapter-section" id="ch2">
+        <div class="chapter-header">
+            <div class="chapter-title">
+                <span>02</span> Chapter 2: Communication & Internet Technologies
+            </div>
+            <span class="chapter-badge">Trọng số ~28.5% (Nặng nhất đề)</span>
+        </div>
+
+        <!-- 2.1 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">2.1 Quy trình 4 bước của giao thức CSMA/CD khi có xung đột mạng Bus</div>
+                </div>
+                <span class="marks-tag">[4 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li><strong>1. Carrier Sense:</strong> Thiết bị kiểm tra đường truyền cáp bus có đang rỗi không trước khi truyền. [1 mark]</li>
+                    <li><strong>2. Collision Detection:</strong> Nếu hai thiết bị truyền cùng lúc, nhận biết xung đột qua điện áp tăng vọt. [1 mark]</li>
+                    <li><strong>3. Jamming Signal:</strong> Thiết bị lập tức phát đi <span class="kw">tín hiệu kẹt mạng (jam signal)</span> để cảnh báo toàn bộ các nút. [1 mark]</li>
+                    <li><strong>4. Random Backoff:</strong> Tất cả các máy dừng phát và <span class="kw">chờ một khoảng thời gian ngẫu nhiên (random period of time)</span> trước khi phát lại. [1 mark]</li>
+                </ul>
+            </div>
+            <div class="trap-box">
+                <strong>⚠️ Bẫy Giám Khảo:</strong> Ghi <em>"waits for a fixed time"</em> (Sai! Bắt buộc phải là <strong>random</strong> time để tránh va chạm lần 2).
+            </div>
+        </div>
+
+        <!-- 2.2 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">2.2 Vai trò và nguyên lý hoạt động của Hệ thống phân giải tên miền DNS</div>
+                </div>
+                <span class="marks-tag">[3 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li>Lưu trữ cơ sở dữ liệu phân tán <span class="kw">ánh xạ Tên miền (Domain Name) thành Địa chỉ IP (IP Address)</span>. [1 mark]</li>
+                    <li>Máy khách (Client) gửi truy vấn tên miền tới máy chủ DNS Resolver. [1 mark]</li>
+                    <li>Tìm kiếm theo cấu trúc phân cấp (Root → TLD → Authoritative server) hoặc <span class="kw">trả về IP từ bộ nhớ đệm Cache</span>. [1 mark]</li>
+                </ul>
+            </div>
+            <div class="trap-box">
+                <strong>⚠️ Bẫy Giám Khảo:</strong> Ghi ngược chiều <em>"converts IP into URL"</em> (Đúng phải là Domain → IP).
+            </div>
+        </div>
+
+        <!-- 2.3 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">2.3 So sánh mô hình Client-Server và Peer-to-Peer (P2P)</div>
+                </div>
+                <span class="marks-tag">[3 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li><strong>Client-Server:</strong> Có máy chủ trung tâm quản lý quyền truy cập, <span class="kw">bảo mật và sao lưu tập trung (centralised security & backup)</span>. [1 mark]</li>
+                    <li><strong>P2P:</strong> Mọi máy tính đều bình đẳng, vừa đóng vai trò máy khách vừa là máy chủ (<span class="kw">each node is both client and server</span>). [1 mark]</li>
+                    <li><strong>Độ tin cậy:</strong> Server hỏng thì toàn mạng tê liệt; P2P không có điểm lỗi đơn lẻ trung tâm (<span class="kw">no central point of failure</span>). [1 mark]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAPTER 3 -->
+    <div class="chapter-section" id="ch3">
+        <div class="chapter-header">
+            <div class="chapter-title">
+                <span>03</span> Chapter 3: Hardware & Storage Technologies
+            </div>
+            <span class="chapter-badge">Trọng số ~17.5% đề thi</span>
+        </div>
+
+        <!-- 3.1 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">3.1 So sánh cấu tạo và nguyên lý hoạt động của SRAM vs DRAM</div>
+                </div>
+                <span class="marks-tag">[4 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li><strong>DRAM:</strong> Cấu tạo từ 1 tụ điện (capacitor) + 1 bóng bán dẫn (transistor). Tụ bị rò rỉ điện tích nên <span class="kw">phải được nạp lại định kỳ (needs periodic refreshing)</span>. [2 marks]</li>
+                    <li><strong>SRAM:</strong> Cấu tạo từ các mạch chốt lật (flip-flops), <span class="kw">không cần nạp lại điện tích (does NOT need refreshing)</span>, tốc độ truy xuất nhanh hơn nhiều, dùng làm bộ nhớ Cache của CPU. [2 marks]</li>
+                </ul>
+            </div>
+            <div class="trap-box">
+                <strong>⚠️ Bẫy Giám Khảo:</strong> Quên từ khóa <em>"refreshing"</em> hoặc nhầm lẫn ghi DRAM cần pin để duy trì.
+            </div>
+        </div>
+
+        <!-- 3.2 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">3.2 Nguyên lý lưu trữ dữ liệu của Ổ thể rắn SSD (NAND Flash)</div>
+                </div>
+                <span class="marks-tag">[3 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li>Sử dụng điện áp để <span class="kw">bẫy hoặc giải phóng electron (trap electrons)</span> trong các bóng bán dẫn cổng trôi (Floating Gate). [1 mark]</li>
+                    <li>Sự hiện diện hay vắng mặt của electron làm thay đổi điện thế ngưỡng, biểu diễn bit <span class="kw">0 hoặc 1</span>. [1 mark]</li>
+                    <li>Là bộ nhớ bán dẫn không bay hơi, <span class="kw">hoàn toàn không có bộ phận cơ học chuyển động (no moving parts)</span> → bền, chống sốc, tốc độ truy xuất nhanh. [1 mark]</li>
+                </ul>
+            </div>
+            <div class="trap-box">
+                <strong>⚠️ Bẫy Giám Khảo:</strong> Nhầm sang nguyên lý từ tính (Magnetic platters) của ổ cứng HDD.
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAPTER 4 -->
+    <div class="chapter-section" id="ch4">
+        <div class="chapter-header">
+            <div class="chapter-title">
+                <span>04</span> Chapter 4: Logic Gates & Circuits
+            </div>
+            <span class="chapter-badge">Vùng ăn trọn điểm (~7.5%)</span>
+        </div>
+
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">4.1 Định nghĩa điều kiện đầu ra của Cổng XOR (Exclusive OR)</div>
+                </div>
+                <span class="marks-tag">[2 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li>Đầu ra bằng 1 khi <span class="kw">hai đầu vào khác nhau (inputs are different) / duy nhất một đầu vào là 1 (exactly one input is 1)</span>. [1 mark]</li>
+                    <li>Đầu ra bằng 0 khi <span class="kw">cả hai đầu vào giống hệt nhau (both inputs are the same / both 0 or both 1)</span>. [1 mark]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAPTER 5 -->
+    <div class="chapter-section" id="ch5">
+        <div class="chapter-header">
+            <div class="chapter-title">
+                <span>05</span> Chapter 5: Processor Fundamentals
+            </div>
+            <span class="chapter-badge">Trọng số ~10.5% đề thi</span>
+        </div>
+
+        <!-- 5.1 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">5.1 Viết 4 dòng ký hiệu RTN cho giai đoạn Fetch trong chu kỳ F-E Cycle</div>
+                </div>
+                <span class="marks-tag">[4 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Chuẩn Cú Pháp Bắt Buộc (1 mark mỗi dòng)</div>
+                <pre><code>MAR <- [PC]       // Sao chép địa chỉ lệnh từ PC sang MAR [1]
+PC  <- [PC] + 1   // Tăng bộ đếm chương trình lên 1 [1]
+MDR <- [[MAR]]    // Đọc dữ liệu từ ô nhớ có địa chỉ trong MAR vào MDR [1]
+CIR <- [MDR]      // Chuyển lệnh từ MDR vào CIR để giải mã [1]</code></pre>
+            </div>
+            <div class="trap-box">
+                <strong>⚠️ Bẫy Giám Khảo:</strong> Quên dấu ngoặc vuông <code>[...]</code> biểu thị giá trị trong thanh ghi/ô nhớ.
+            </div>
+        </div>
+
+        <!-- 5.2 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">5.2 Cơ chế xử lý ngắt (Interrupt Handling) và vai trò của Ngăn xếp (Stack)</div>
+                </div>
+                <span class="marks-tag">[4 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li>Vi xử lý kiểm tra tín hiệu ngắt ở cuối mỗi chu kỳ F-E cycle. [1 mark]</li>
+                    <li>So sánh mức độ ưu tiên của ngắt với tiến trình hiện hành. [1 mark]</li>
+                    <li>Lưu trạng thái thanh ghi và địa chỉ PC hiện tại vào <span class="kw">ngăn xếp (Stack)</span>. [1 mark]</li>
+                    <li>Nạp địa chỉ chương trình con phục vụ ngắt (<span class="kw">ISR - Interrupt Service Routine</span>) vào PC để thực thi. [1 mark]</li>
+                    <li>Khi hoàn tất, khôi phục lại trạng thái thanh ghi từ Stack để tiếp tục chương trình cũ. [1 mark]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAPTER 6 -->
+    <div class="chapter-section" id="ch6">
+        <div class="chapter-header">
+            <div class="chapter-title">
+                <span>06</span> Chapter 6: Assembly Language Programming
+            </div>
+            <span class="chapter-badge">Trọng số ~12.5% đề thi</span>
+        </div>
+
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">6.1 Phân biệt 5 chế độ định địa chỉ trong Hợp ngữ (Addressing Modes)</div>
+                </div>
+                <span class="marks-tag">[3 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li><strong>Immediate (<code>#n</code>):</strong> Toán hạng chính là <span class="kw">giá trị dữ liệu cần xử lý (operand IS the data)</span>. [1 mark]</li>
+                    <li><strong>Direct (<code>&lt;addr&gt;</code>):</strong> Toán hạng là <span class="kw">địa chỉ ô nhớ chứa dữ liệu (memory address)</span>. [1 mark]</li>
+                    <li><strong>Indirect (<code>&lt;addr&gt;</code>):</strong> Toán hạng là địa chỉ trỏ tới một địa chỉ khác chứa dữ liệu (<span class="kw">pointer to address</span>). [1 mark]</li>
+                    <li><strong>Indexed (<code>&lt;addr&gt;</code>):</strong> Địa chỉ thực tế = <span class="kw">Địa chỉ cơ sở + Nội dung thanh ghi chỉ số IX (Base address + IX)</span>. [1 mark]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAPTER 7 -->
+    <div class="chapter-section" id="ch7">
+        <div class="chapter-header">
+            <div class="chapter-title">
+                <span>07</span> Chapter 7: System Software
+            </div>
+            <span class="chapter-badge">Trọng số ~8.5% đề thi</span>
+        </div>
+
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">7.1 Cơ chế cải thiện hiệu năng của Tiện ích Dồn đĩa (Disk Defragmentation)</div>
+                </div>
+                <span class="marks-tag">[3 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li>Gom các khối dữ liệu bị phân tán của cùng một file lại thành các <span class="kw">sector liền kề nhau trên đĩa (contiguous sectors)</span>. [1 mark]</li>
+                    <li>Gom toàn bộ dung lượng trống thành một vùng liên tục. [1 mark]</li>
+                    <li>Giảm <span class="kw">chuyển động cơ học của đầu đọc/ghi (reduces mechanical read/write head movement)</span>, từ đó tăng tốc độ truy xuất file. [1 mark]</li>
+                </ul>
+            </div>
+            <div class="trap-box">
+                <strong>⚠️ Bẫy Giám Khảo:</strong> Ghi <em>"cleans virus"</em> hoặc <em>"deletes junk files"</em> (Sai hoàn toàn bản chất).
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAPTER 8 -->
+    <div class="chapter-section" id="ch8">
+        <div class="chapter-header">
+            <div class="chapter-title">
+                <span>08</span> Chapter 8: Data Security & Integrity
+            </div>
+            <span class="chapter-badge">Trọng số ~7.5% đề thi</span>
+        </div>
+
+        <!-- 8.1 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">8.1 Nguyên lý hoạt động của Tường lửa (Firewall) lọc gói tin</div>
+                </div>
+                <span class="marks-tag">[3 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li>Kiểm tra toàn bộ các <span class="kw">gói tin đến và đi khỏi mạng (incoming and outgoing packets)</span>. [1 mark]</li>
+                    <li>So sánh thông tin tiêu đề gói tin (Địa chỉ IP, Cổng Port, Giao thức) với <span class="kw">tập quy tắc an ninh định trước (predefined security rules)</span>. [1 mark]</li>
+                    <li>Chấp nhận hoặc chặn/từ chối (<span class="kw">blocks unauthorized traffic</span>) các gói tin vi phạm quy tắc. [1 mark]</li>
+                </ul>
+            </div>
+            <div class="trap-box">
+                <strong>⚠️ Bẫy Giám Khảo:</strong> Chỉ nói chung chung <em>"protects against viruses"</em> (Firewall không phải phần mềm diệt virus).
+            </div>
+        </div>
+
+        <!-- 8.2 -->
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">8.2 Phân biệt Kiểm tra hợp lệ (Validation) và Kiểm tra chính xác (Verification)</div>
+                </div>
+                <span class="marks-tag">[2 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li><strong>Validation:</strong> Phần mềm kiểm tra tự động xem dữ liệu nhập vào có <span class="kw">tuân thủ các quy tắc hợp lý hay không (conforms to rules / is reasonable)</span> (Range, Length, Format). [1 mark]</li>
+                    <li><strong>Verification:</strong> Kiểm tra xem dữ liệu được nhập có <span class="kw">trùng khớp chính xác với tài liệu gốc ban đầu hay không (matches the original source)</span> (Double entry, Visual check). [1 mark]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAPTER 9 -->
+    <div class="chapter-section" id="ch9">
+        <div class="chapter-header">
+            <div class="chapter-title">
+                <span>09</span> Chapter 9: Ethics and Ownership
+            </div>
+            <span class="chapter-badge">Trọng số ~5.5% đề thi</span>
+        </div>
+
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">9.1 Phân biệt 4 loại Giấy phép phần mềm (Software Licensing)</div>
+                </div>
+                <span class="marks-tag">[4 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li><strong>Commercial:</strong> Trả phí mua bản quyền, <span class="kw">mã nguồn đóng (closed source)</span>, cấm sao chép/chỉnh sửa. [1 mark]</li>
+                    <li><strong>Shareware:</strong> Cho dùng thử miễn phí trong một thời gian hoặc hạn chế tính năng; phải trả phí để mở khóa bản đầy đủ. [1 mark]</li>
+                    <li><strong>Freeware:</strong> Miễn phí sử dụng hoàn toàn; nhưng <span class="kw">mã nguồn vẫn đóng (closed source)</span> thuộc quyền tác giả. [1 mark]</li>
+                    <li><strong>FOSS (Open Source):</strong> <span class="kw">Mã nguồn mở tự do (source code freely available)</span>; được tự do học tập, sửa đổi và phân phối lại. [1 mark]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAPTER 10 -->
+    <div class="chapter-section" id="ch10">
+        <div class="chapter-header">
+            <div class="chapter-title">
+                <span>10</span> Chapter 10: Database & Data Modelling
+            </div>
+            <span class="chapter-badge">Vùng ăn trọn điểm (~10.0%)</span>
+        </div>
+
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">10.1 Định nghĩa chuẩn Barem cho 3 Dạng chuẩn hóa CSDL (1NF, 2NF, 3NF)</div>
+                </div>
+                <span class="marks-tag">[3 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li><strong>1NF:</strong> Mọi thuộc tính là nguyên tử (<span class="kw">atomic, no repeating groups</span>) và đã xác định Khóa chính (Primary key). [1 mark]</li>
+                    <li><strong>2NF:</strong> Đã ở 1NF VÀ <span class="kw">không có phụ thuộc hàm một phần (no partial functional dependencies)</span> (mọi trường không khóa phụ thuộc vào TOÀN BỘ khóa chính phức hợp). [1 mark]</li>
+                    <li><strong>3NF:</strong> Đã ở 2NF VÀ <span class="kw">không có phụ thuộc bắc cầu (no transitive dependencies)</span> (các trường không khóa chỉ phụ thuộc DUY NHẤT vào khóa chính). [1 mark]</li>
+                </ul>
+            </div>
+            <div class="trap-box">
+                <strong>⚠️ Bẫy Giám Khảo:</strong> Quên điều kiện <em>"must be in 1NF / 2NF"</em> khi định nghĩa dạng chuẩn cao hơn.
+            </div>
+        </div>
+    </div>
+
+    <!-- PAPER 2 -->
+    <div class="chapter-section" id="p2">
+        <div class="chapter-header">
+            <div class="chapter-title" style="color: #0284c7;">
+                <span>P2</span> Paper 2: Problem-Solving & Programming Skills
+            </div>
+            <span class="chapter-badge" style="background: #e0f2fe; color: #0284c7;">50% Tổng Điểm AS Level</span>
+        </div>
+
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">P2.1 Ba bước bắt buộc khi thao tác File văn bản trong Mã giả (Pseudocode)</div>
+                </div>
+                <span class="marks-tag">[3 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Chuẩn Cú Pháp Bắt Buộc (1 mark mỗi bước)</div>
+                <pre><code>// Bước 1: Mở file đúng chế độ [1 mark]
+OPENFILE "StudentData.txt" FOR READ
+
+// Bước 2: Vòng lặp kiểm tra kết thúc file [1 mark]
+WHILE NOT EOF("StudentData.txt")
+    READFILE "StudentData.txt", LineData
+    ...
+ENDWHILE
+
+// Bước 3: BẮT BUỘC ĐÓNG FILE [1 mark]
+CLOSEFILE "StudentData.txt"</code></pre>
+            </div>
+            <div class="trap-box">
+                <strong>⚠️ Bẫy Giám Khảo:</strong> Rất nhiều học sinh quên dòng <code>CLOSEFILE</code> ở cuối chương trình → Mất đứt 1 mark quý giá!
+            </div>
+        </div>
+
+        <div class="card-item">
+            <div class="card-top">
+                <div class="card-q-wrap">
+                    <input type="checkbox" class="checkbox-custom" onchange="updateProgress(this)">
+                    <div class="card-q-text">P2.2 Phân biệt 3 loại dữ liệu kiểm thử (Normal, Boundary, Erroneous)</div>
+                </div>
+                <span class="marks-tag">[3 Marks]</span>
+            </div>
+            <div class="ans-box">
+                <div class="ans-header">🎯 Từ Khóa Ăn Điểm (Mark Scheme Key Points)</div>
+                <ul class="ans-list">
+                    <li><strong>Normal (Bình thường):</strong> Dữ liệu hợp lệ điển hình nằm hoàn toàn trong phạm vi cho phép (VD: điểm thi từ 0 đến 100 → chọn 65). [1 mark]</li>
+                    <li><strong>Boundary / Extreme (Ranh giới):</strong> Dữ liệu nằm ngay trên đường biên giới hạn cho phép (VD: chính xác là 0 và 100). [1 mark]</li>
+                    <li><strong>Erroneous / Abnormal (Bất thường):</strong> Dữ liệu sai loại hoặc vượt ngoài giới hạn mà hệ thống phải từ chối (VD: -5, 105, "abc"). [1 mark]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const TOTAL_CARDS = document.querySelectorAll(".checkbox-custom").length;
+
+function updateProgress() {
+    const checked = document.querySelectorAll(".checkbox-custom:checked").length;
+    const pct = Math.round((checked / TOTAL_CARDS) * 100);
+    document.getElementById("progress-fill").style.width = pct + "%";
+    document.getElementById("progress-status").innerText = `Đã thuộc: ${checked} / ${TOTAL_CARDS} mục (${pct}%)`;
+
+    // Save to localStorage
+    const states = Array.from(document.querySelectorAll(".checkbox-custom")).map(c => c.checked);
+    localStorage.setItem("cambridge_9618_checked_states", JSON.stringify(states));
+}
+
+// Load saved progress
+window.addEventListener("DOMContentLoaded", () => {
+    const saved = localStorage.getItem("cambridge_9618_checked_states");
+    if (saved) {
+        try {
+            const states = JSON.parse(saved);
+            const checkboxes = document.querySelectorAll(".checkbox-custom");
+            states.forEach((val, idx) => {
+                if (checkboxes[idx]) checkboxes[idx].checked = val;
+            });
+        } catch(e) {}
+    }
+    updateProgress();
+});
+</script>
+
+</body>
+</html>

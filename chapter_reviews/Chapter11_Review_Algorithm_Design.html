@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Chapter 11 Coursebook Review: Algorithm Design & Problem-Solving</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+/* CHECKLIST */
+.checklist-item { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14.5px; }
+.checklist-item input { margin-top: 4px; cursor: pointer; }
+
+/* WORKED EXAMPLE BOX */
+.worked-example { background: #f0fdf4; border-left: 5px solid var(--accent-green); padding: 18px; border-radius: 6px; margin: 16px 0; font-size: 14.5px; }
+.we-title { font-weight: 800; color: #166534; font-size: 15px; margin-bottom: 8px; }
+
+/* MINI KNOWLEDGE-CHECK */
+.kc-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 8px; padding: 18px; margin: 18px 0; }
+.kc-title { font-weight: 800; color: #1e40af; font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.kc-toggle-btn { background: #2563eb; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.kc-answer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #93c5fd; font-size: 14px; color: #1e3a8a; }
+
+/* TABLE */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level 9618: Coursebook Chapter Review</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Chapter 11: Algorithm Design & Problem-Solving</div>
+    <div class="header-meta">
+      <span class="meta-tag">📚 Paper 2 Foundation</span>
+      <span class="meta-tag">📊 Structure Charts & Flowcharts</span>
+      <span class="meta-tag">💡 Interactive Self-Check Questions</span>
+      <span class="meta-tag">🎯 Syllabus 9618 Target Checklist</span>
+    </div>
+  </header>
+
+  <!-- ==================== LEARNING OBJECTIVES ==================== -->
+  <div class="card">
+    <h2>🎯 Learning Objectives Checklist (Self-Evaluation)</h2>
+    <label class="checklist-item"><input type="checkbox"> Define computational thinking principles: Abstraction and Decomposition.</label>
+    <label class="checklist-item"><input type="checkbox"> Represent algorithms using Structured English, Flowcharts, and Cambridge 9618 Pseudocode.</label>
+    <label class="checklist-item"><input type="checkbox"> Identify and draw standard ISO Flowchart symbols (Terminal, Process, Decision, Input/Output, Connector).</label>
+    <label class="checklist-item"><input type="checkbox"> Construct and interpret Structure Charts: Modules, Hierarchy, Data parameters (open circle), Control flags (solid circle), Selection diamond, and Iteration curve.</label>
+    <label class="checklist-item"><input type="checkbox"> Dry-run algorithms and complete detailed Trace Tables tracking variables and loop conditions.</label>
+  </div>
+
+  <!-- ==================== SECTION 1: COMPUTATIONAL THINKING ==================== -->
+  <div class="card">
+    <h2>1. Computational Thinking: Abstraction & Decomposition</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Principle</th>
+        <th>Official Cambridge Definition</th>
+        <th>Practical Software Engineering Benefit</th>
+      </tr>
+      <tr>
+        <td><strong>Abstraction</strong></td>
+        <td>The process of <span class="highlight-term">filtering out unnecessary details and background information</span> to focus solely on the essential characteristics needed to solve a problem.</td>
+        <td>Reduces complexity; allows the programmer to model the real-world problem conceptually without getting bogged down in low-level mechanics.</td>
+      </tr>
+      <tr>
+        <td><strong>Decomposition</strong></td>
+        <td>The process of <span class="ms-point">breaking down a complex problem into smaller, self-contained sub-problems</span> (modules/tasks).</td>
+        <td>Enables parallel development by multiple team members; makes individual modules easier to write, test, debug, and reuse.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 2: FLOWCHART SYMBOLS ==================== -->
+  <div class="card">
+    <h2>2. Standard ISO Flowchart Symbols</h2>
+    <p>A <strong>Flowchart</strong> is a graphical representation of the sequential step-by-step logic of an algorithm.</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Symbol Shape</th>
+        <th>Name</th>
+        <th>Algorithm Purpose & Usage</th>
+      </tr>
+      <tr>
+        <td><strong>Rounded Rectangle / Oval</strong></td>
+        <td><strong>Terminal</strong></td>
+        <td>Indicates the <code>START</code>, <code>STOP</code>, or <code>RETURN</code> of an algorithm or subroutine.</td>
+      </tr>
+      <tr>
+        <td><strong>Rectangle</strong></td>
+        <td><strong>Process</strong></td>
+        <td>Represents an internal computational task, assignment, or calculation (e.g. <code>Total &larr; Total + Price</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Parallelogram</strong></td>
+        <td><strong>Input / Output</strong></td>
+        <td>Represents reading user input (<code>INPUT X</code>) or displaying data to screen (<code>OUTPUT Message</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Diamond</strong></td>
+        <td><strong>Decision</strong></td>
+        <td>Tests a condition with two outgoing labeled paths (<code>Yes/No</code> or <code>True/False</code>) to control flow.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 3: STRUCTURE CHARTS ==================== -->
+  <div class="card">
+    <h2>3. Structure Charts (Hierarchy & Communication)</h2>
+    <p>A <strong>Structure Chart</strong> illustrates the top-down decomposition of a program into hierarchical modules and documents the parameters passed between them.</p>
+
+    <div class="worked-example">
+      <div class="we-title">📐 Key Components of a Cambridge 9618 Structure Chart</div>
+      <table class="review-table">
+        <tr>
+          <th>Symbol</th>
+          <th>Graphical Representation</th>
+          <th>Meaning in Cambridge Examination</th>
+        </tr>
+        <tr>
+          <td><strong>Module Box</strong></td>
+          <td>Rectangle with module name</td>
+          <td>Represents a distinct subroutine, procedure, or function.</td>
+        </tr>
+        <tr>
+          <td><strong>Data Parameter</strong></td>
+          <td>Arrow with an <strong>open circle</strong> ($\circ$)</td>
+          <td>Indicates a data value being passed into or returned from a module (e.g. <code>CustomerName</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Control Flag</strong></td>
+          <td>Arrow with a <strong>solid/filled circle</strong> ($\bullet$)</td>
+          <td>Indicates a boolean status flag or condition passed between modules (e.g. <code>Found</code>, <code>EOF</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Selection</strong></td>
+          <td>Small diamond at base of module</td>
+          <td>Indicates that the parent module selectively calls only one of the linked child modules based on a condition.</td>
+        </tr>
+        <tr>
+          <td><strong>Iteration</strong></td>
+          <td>Curved circular arrow across call lines</td>
+          <td>Indicates that the connected child modules are called repeatedly within a loop.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 1: Structure Chart Symbols</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc1')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> State the difference between an arrow with an open circle and an arrow with a solid circle on a structure chart.</p>
+      <div class="kc-answer" id="kc1">
+        <strong>Answer & Explanation:</strong><br>
+        • An arrow with an <strong>open circle</strong> represents a <span class="ms-point">Data Parameter</span> (a variable holding data being passed into or out of a module) [1].<br>
+        • An arrow with a <strong>solid/filled circle</strong> represents a <span class="highlight-term">Control Parameter / Status Flag</span> (a boolean signal used to make decisions or indicate status, such as <code>Success</code> or <code>EndOfFile</code>) [1].
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 4: TRACE TABLES ==================== -->
+  <div class="card">
+    <h2>4. Trace Tables & Dry-Running Algorithms</h2>
+    <p>A <strong>Trace Table</strong> is a testing tool used to simulate the manual execution of an algorithm line-by-line (dry-running) to verify its logic and detect bugs.</p>
+
+    <div class="worked-example">
+      <div class="we-title">📐 Worked Example 1: Dry-Running a Linear Search Loop</div>
+      <p>Given array <code>Items = [12, 45, 67, 89]</code> and searching for target <code>67</code>:</p>
+      <table class="review-table" style="text-align: center;">
+        <tr>
+          <th>Line</th>
+          <th>Index</th>
+          <th>Items[Index]</th>
+          <th>Target</th>
+          <th>Found</th>
+          <th>Output</th>
+        </tr>
+        <tr><td>1</td><td>1</td><td>12</td><td>67</td><td>FALSE</td><td>-</td></tr>
+        <tr><td>2</td><td>2</td><td>45</td><td>67</td><td>FALSE</td><td>-</td></tr>
+        <tr><td>3</td><td>3</td><td>67</td><td>67</td><td><strong>TRUE</strong></td><td>"Found at index 3"</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== VOCABULARY GLOSSARY ==================== -->
+  <div class="card">
+    <h2>📚 Chapter 11 Vocabulary & Glossary</h2>
+    <table class="review-table">
+      <tr>
+        <th>Term</th>
+        <th>Official CAIE Definition</th>
+      </tr>
+      <tr>
+        <td><strong>Algorithm</strong></td>
+        <td>A clear, unambiguous, finite sequence of step-by-step instructions designed to solve a specific problem or perform a calculation.</td>
+      </tr>
+      <tr>
+        <td><strong>Structure Chart</strong></td>
+        <td>A graphical modeling diagram depicting the hierarchical top-down breakdown of a system into modular subroutines and the parameters exchanged between them.</td>
+      </tr>
+      <tr>
+        <td><strong>Dry-Run</strong></td>
+        <td>The manual, mental, or paper execution of an algorithm step-by-step using sample test data to verify that the logic produces the expected results.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

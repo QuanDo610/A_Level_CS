@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Master Revision: Chapters 18 & 19</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV TABS */
+.nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; position: sticky; top: 10px; z-index: 100; background: var(--bg); padding: 6px 0; }
+.tab-btn { background: var(--card-bg); border: 1.5px solid var(--border); padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; color: var(--text-muted); font-size: 14px; }
+.tab-btn.active { background: var(--primary-light); color: white; border-color: var(--primary-light); box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+
+/* CONTENT SECTION */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.key-box { background: #eff6ff; border-left: 5px solid var(--primary-light); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.warn-box { background: #fff1f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.tip-box { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLES */
+.revision-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.revision-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.revision-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.revision-table tr:nth-child(even) { background: #f8fafc; }
+
+/* DIAGRAM BOX */
+.diagram-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 16px; margin: 16px 0; text-align: center; overflow-x: auto; }
+
+/* ACCORDIONS */
+.acc-btn { background: #f1f5f9; border: 1px solid var(--border); width: 100%; text-align: left; padding: 12px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+.acc-btn:hover { background: #e2e8f0; }
+.acc-content { display: none; padding: 14px 16px; background: white; border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>👑 Cambridge 9618 A Level: Master Revision</h1>
+    <div class="header-meta">
+      <span class="meta-tag">Paper 3 Advanced Theory</span>
+      <span class="meta-tag">Chapters 18 & 19 Master Synthesis</span>
+      <span class="meta-tag">Hodder Syllabus 2024–2026</span>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('ch18')">⚙️ Ch 18: Hardware & VMs</button>
+    <button class="tab-btn" onclick="showTab('ch19')">⚡ Ch 19: Circuits & Boolean</button>
+    <button class="tab-btn" onclick="showTab('visuals')">🎨 Visual Architecture Aids</button>
+    <button class="tab-btn" onclick="showTab('pitfalls')">🚨 Examiner Pitfalls & Traps</button>
+    <button class="tab-btn" onclick="showTab('qa')">💡 Interactive Oral Flashcards</button>
+  </div>
+
+  <!-- TAB 1: CHAPTER 18 -->
+  <div class="tab-content active" id="tab-ch18">
+    <div class="card">
+      <h2>Chapter 18: Hardware & Virtual Machines Core Synthesis</h2>
+      
+      <div class="key-box">
+        <strong>1. Control Unit Designs:</strong>
+        <br>• <strong>Hard-Wired Control Unit:</strong> Physical combinational/sequential logic gates in silicon. Ultra-fast single-cycle execution, but inflexible. Used in <strong>RISC</strong>.
+        <br>• <strong>Microprogrammed Control Unit:</strong> Microcode/firmware in internal ROM (Control Store). Flexible and easy to update instructions, but slower due to ROM fetch overhead. Used in <strong>CISC</strong>.
+      </div>
+
+      <div class="key-box">
+        <strong>2. CISC vs RISC:</strong>
+        <br>• <strong>CISC:</strong> Large variable-length instruction set, complex addressing modes, memory-to-memory operations, microprogrammed CU, fewer general-purpose registers.
+        <br>• <strong>RISC:</strong> Small fixed-length instruction set, simple addressing modes, strict <strong>Load-Store architecture</strong>, hard-wired CU, many general registers, highly optimized for pipelining.
+      </div>
+
+      <div class="key-box">
+        <strong>3. Pipelining & Hazards:</strong>
+        <br>• 5 Stages: <strong>IF</strong> (Instruction Fetch) $\to$ <strong>ID</strong> (Decode) $\to$ <strong>EX</strong> (Execute) $\to$ <strong>MEM</strong> (Memory) $\to$ <strong>WB</strong> (Write Back).
+        <br>• <em>Data Hazard:</em> Dependent instructions needing results not yet written back (resolved via forwarding or stalling bubbles).
+        <br>• <em>Control Hazard:</em> Branch changes PC; pipeline must flush wrong instructions (resolved via branch prediction).
+        <br>• <em>Structural Hazard:</em> Two stages competing for the same hardware resource.
+      </div>
+
+      <div class="key-box">
+        <strong>4. Flynn's Taxonomy & Virtual Machines:</strong>
+        <br>• <strong>SISD:</strong> Single Von Neumann processor.
+        <br>• <strong>SIMD:</strong> Vector/Array processor / GPU (1 instruction, many data items).
+        <br>• <strong>MIMD:</strong> Multi-core processors & Cluster supercomputers (independent instructions, independent data).
+        <br>• <strong>System VM:</strong> Managed by a Hypervisor, emulates full hardware to run guest OSs (VMware, VirtualBox).
+        <br>• <strong>Process VM:</strong> Provides a runtime environment for a single application, e.g. JVM executing Java bytecode (Write Once, Run Anywhere).
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CHAPTER 19 -->
+  <div class="tab-content" id="tab-ch19">
+    <div class="card">
+      <h2>Chapter 19: Logic Circuits & Boolean Algebra Synthesis</h2>
+      
+      <div class="key-box">
+        <strong>1. Binary Adders:</strong>
+        <br>• <strong>Half Adder:</strong> Adds two 1-bit inputs ($A, B$). Outputs Sum $S = A \oplus B$, Carry $C = A \cdot B$. Cannot accept $C_{\text{in}}$.
+        <br>• <strong>Full Adder:</strong> Adds three 1-bit inputs ($A, B, C_{\text{in}}$). Constructed from <strong>2 Half Adders + 1 OR Gate</strong>.
+        <br>&nbsp;&nbsp;Sum: $S = A \oplus B \oplus C_{\text{in}}$
+        <br>&nbsp;&nbsp;Carry-out: $C_{\text{out}} = (A \cdot B) + (C_{\text{in}} \cdot (A \oplus B))$
+      </div>
+
+      <div class="key-box">
+        <strong>2. Flip-Flops (Bistable Multivibrators):</strong>
+        <br>• <strong>SR Flip-Flop:</strong> Set ($S=1, R=0 \implies Q=1$), Reset ($S=0, R=1 \implies Q=0$), Store ($S=0, R=0 \implies Q_t$). <strong>Invalid State:</strong> $S=1, R=1$.
+        <br>• <strong>JK Flip-Flop:</strong> Eliminates invalid state. When $J=1, K=1$, it <strong>toggles</strong> ($Q_{t+1} = \overline{Q}_t$). Clocked.
+        <br>• Used in: CPU registers, SRAM cache, binary counters, frequency dividers.
+      </div>
+
+      <div class="key-box">
+        <strong>3. Core Boolean Identities & De Morgan's Laws:</strong>
+        <br>• $\overline{A \cdot B} = \overline{A} + \overline{B}$ (NAND equivalent)
+        <br>• $\overline{A + B} = \overline{A} \cdot \overline{B}$ (NOR equivalent)
+        <br>• $A + (B \cdot C) = (A + B) \cdot (A + C)$ (Distributive Law II)
+        <br>• $A + (A \cdot B) = A$ and $A + (\overline{A} \cdot B) = A + B$ (Absorption Laws)
+      </div>
+
+      <div class="key-box">
+        <strong>4. Karnaugh Maps (K-maps):</strong>
+        <br>• Row/column labels follow <strong>Gray Code</strong>: <code>00, 01, 11, 10</code>.
+        <br>• Groups must be powers of 2 ($1, 2, 4, 8, 16$) and rectangular.
+        <br>• Edges wrap around (left wraps to right, top wraps to bottom). Make groups as large as possible!
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: VISUAL MATRICES -->
+  <div class="tab-content" id="tab-visuals">
+    <div class="card">
+      <h2>🎨 Visual Architecture Diagrams & Comparison Matrices</h2>
+
+      <!-- SVG: FULL ADDER LOGIC CASCADE -->
+      <div class="diagram-box">
+        <div style="font-weight: bold; font-size: 15px; color: var(--primary); margin-bottom: 8px;">Full Adder Cascaded Architecture</div>
+        <svg width="600" height="150" viewBox="0 0 600 150" style="max-width: 100%;">
+          <rect x="30" y="25" width="130" height="90" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="95" y="45" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">Half Adder 1</text>
+          <text x="10" y="60" font-size="12" font-weight="bold">A</text><line x1="20" y1="55" x2="30" y2="55" stroke="#334155" stroke-width="2"/>
+          <text x="10" y="90" font-size="12" font-weight="bold">B</text><line x1="20" y1="85" x2="30" y2="85" stroke="#334155" stroke-width="2"/>
+
+          <line x1="160" y1="55" x2="240" y2="55" stroke="#334155" stroke-width="2"/><text x="200" y="48" font-size="11">S1</text>
+          <line x1="160" y1="95" x2="410" y2="95" stroke="#d97706" stroke-width="2"/><text x="210" y="110" font-size="11" fill="#d97706">C1</text>
+
+          <rect x="240" y="25" width="130" height="90" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="305" y="45" font-size="12" font-weight="bold" fill="#065f46" text-anchor="middle">Half Adder 2</text>
+          <text x="215" y="90" font-size="11" font-weight="bold">Cin</text><line x1="230" y1="85" x2="240" y2="85" stroke="#334155" stroke-width="2"/>
+
+          <line x1="370" y1="55" x2="490" y2="55" stroke="#059669" stroke-width="2.5"/><text x="500" y="60" font-size="13" font-weight="bold" fill="#059669">Sum (S)</text>
+          <line x1="370" y1="85" x2="410" y2="85" stroke="#334155" stroke-width="2"/><text x="390" y="80" font-size="11">C2</text>
+
+          <rect x="410" y="70" width="60" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="440" y="94" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">OR</text>
+          <line x1="470" y1="90" x2="520" y2="90" stroke="#d97706" stroke-width="2.5"/><text x="530" y="95" font-size="13" font-weight="bold" fill="#d97706">Cout</text>
+        </svg>
+      </div>
+
+      <h3>Flip-Flop Behavior Comparison</h3>
+      <table class="revision-table">
+        <tr>
+          <th>Inputs</th>
+          <th>SR Flip-Flop Output ($Q_{t+1}$)</th>
+          <th>JK Flip-Flop Output ($Q_{t+1}$)</th>
+          <th>Hardware Impact</th>
+        </tr>
+        <tr>
+          <td><strong>0, 0</strong></td>
+          <td>Store current state ($Q_t$)</td>
+          <td>Store current state ($Q_t$)</td>
+          <td>Memory retention in SRAM cells.</td>
+        </tr>
+        <tr>
+          <td><strong>0, 1</strong></td>
+          <td>Reset ($Q = 0$)</td>
+          <td>Reset ($Q = 0$)</td>
+          <td>Clearing register to zero.</td>
+        </tr>
+        <tr>
+          <td><strong>1, 0</strong></td>
+          <td>Set ($Q = 1$)</td>
+          <td>Set ($Q = 1$)</td>
+          <td>Writing 1 to register.</td>
+        </tr>
+        <tr>
+          <td><strong>1, 1</strong></td>
+          <td><strong style="color:red;">INVALID</strong> (Race hazard)</td>
+          <td><strong style="color:green;">TOGGLE</strong> ($Q_{t+1} = \overline{Q}_t$)</td>
+          <td>JK eliminates race conditions; enables binary frequency dividers.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 4: PITFALLS -->
+  <div class="tab-content" id="tab-pitfalls">
+    <div class="card">
+      <h2>🚨 Top Cambridge Examiner Pitfalls & Traps (Chapters 18 & 19)</h2>
+
+      <div class="warn-box">
+        <strong>Trap 1: Confusing Half Adder with Full Adder</strong><br>
+        • <em>Mistake:</em> Stating that a Half Adder can be used alone to add multi-bit numbers.<br>
+        • <em>Correction:</em> A Half Adder does NOT have a Carry-in ($C_{\text{in}}$) input. Only a Full Adder can accept a carry bit from a previous column.
+      </div>
+
+      <div class="warn-box">
+        <strong>Trap 2: Saying RISC has no Microcode because it has "no Control Unit"</strong><br>
+        • <em>Mistake:</em> Writing that RISC processors do not have a Control Unit.<br>
+        • <em>Correction:</em> RISC processors <strong>DO have a Control Unit</strong>, but it is <strong>hard-wired</strong> (built with electronic logic circuits) rather than microprogrammed with ROM microcode!
+      </div>
+
+      <div class="warn-box">
+        <strong>Trap 3: Forgetting Gray Code in Karnaugh Maps</strong><br>
+        • <em>Mistake:</em> Writing column headers as <code>00, 01, 10, 11</code>.<br>
+        • <em>Correction:</em> Standard binary numbering changes 2 bits between <code>01</code> and <code>10</code>. K-maps <strong>MUST use Gray code: <code>00, 01, 11, 10</code></strong> so only 1 bit changes at a time.
+      </div>
+
+      <div class="warn-box">
+        <strong>Trap 4: Missing the Invalid State of SR Flip-Flops</strong><br>
+        • <em>Mistake:</em> Saying $S=1, R=1$ produces a toggle in an SR latch.<br>
+        • <em>Correction:</em> $S=1, R=1$ in an SR flip-flop produces an <strong>invalid / undefined state</strong> (race hazard). Only the <strong>JK flip-flop</strong> toggles on $1, 1$.
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: FLASHCARDS -->
+  <div class="tab-content" id="tab-qa">
+    <div class="card">
+      <h2>💡 Interactive Oral Flashcards (Click to Test & Reveal)</h2>
+
+      <button class="acc-btn" onclick="toggleAcc('f1')">Q1: What are the two design methods for a CPU Control Unit? <span>▼</span></button>
+      <div class="acc-content" id="f1">
+        <strong>Answer:</strong> 1. <strong>Hard-wired</strong> (constructed directly from combinational/sequential logic circuits in silicon).<br>
+        2. <strong>Microprogrammed</strong> (uses microinstructions / firmware stored in a control store ROM).
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc('f2')">Q2: State 3 differences between RISC and CISC processors. <span>▼</span></button>
+      <div class="acc-content" id="f2">
+        <strong>Answer:</strong><br>
+        1. RISC has a small, fixed-length instruction set; CISC has a large, variable-length instruction set.<br>
+        2. RISC uses a strict Load-Store architecture (only LOAD/STORE access memory); CISC allows instructions to access memory directly.<br>
+        3. RISC has many general-purpose registers and a hard-wired CU; CISC has fewer registers and a microprogrammed CU.
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc('f3')">Q3: What are the 5 stages of an instruction pipeline? <span>▼</span></button>
+      <div class="acc-content" id="f3">
+        <strong>Answer:</strong><br>
+        1. <strong>IF:</strong> Instruction Fetch<br>
+        2. <strong>ID:</strong> Instruction Decode & Register Fetch<br>
+        3. <strong>EX:</strong> Execute / ALU operation<br>
+        4. <strong>MEM:</strong> Memory access (Load/Store)<br>
+        5. <strong>WB:</strong> Write Back to destination register
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc('f4')">Q4: How does a Full Adder differ from a Half Adder? <span>▼</span></button>
+      <div class="acc-content" id="f4">
+        <strong>Answer:</strong> A Half Adder adds two 1-bit inputs ($A, B$), outputting Sum and Carry. A Full Adder adds three 1-bit inputs ($A, B$, and Carry-in $C_{\text{in}}$) and can be constructed using 2 Half Adders and 1 OR gate.
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc('f5')">Q5: What is the primary advantage of a JK Flip-Flop over an SR Flip-Flop? <span>▼</span></button>
+      <div class="acc-content" id="f5">
+        <strong>Answer:</strong> The JK Flip-Flop eliminates the invalid/unstable state. When both inputs are 1 ($J=1, K=1$), the output reliably <strong>toggles</strong> to the opposite state ($Q_{t+1} = \overline{Q}_t$).
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc('f6')">Q6: State De Morgan's Laws. <span>▼</span></button>
+      <div class="acc-content" id="f6">
+        <strong>Answer:</strong><br>
+        1. $\overline{A \cdot B} = \overline{A} + \overline{B}$ (Not of an AND is the OR of the Nots)<br>
+        2. $\overline{A + B} = \overline{A} \cdot \overline{B}$ (Not of an OR is the AND of the Nots)
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

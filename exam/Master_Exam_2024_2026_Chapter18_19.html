@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Master Exam (2024–2026): Chapters 18 & 19</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.5; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
+h1 { font-size: 24px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NOTICE BOX */
+.notice-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e3a8a; }
+
+/* SECTION BANNER */
+.section-banner { background: #0f172a; color: #f8fafc; padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 16px; margin: 34px 0 16px 0; display: flex; justify-content: space-between; align-items: center; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 10px; padding: 22px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 700; font-size: 16px; color: #1e3a8a; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS */
+textarea.input-text { width: 100%; min-height: 80px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.4; }
+textarea.code-input { font-family: "Courier New", monospace; font-size: 13.5px; min-height: 110px; background: #fafafa; }
+textarea.input-text:focus, textarea.code-input:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+input.input-line { width: 100%; max-width: 440px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+/* BUTTONS */
+.btn-submit { background: var(--primary-light); color: white; border: none; padding: 14px 28px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); display: inline-flex; align-items: center; gap: 8px; }
+.btn-submit:hover { background: #1d4ed8; }
+.btn-reveal { background: #f1f5f9; color: var(--text-muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+.btn-reveal:hover { background: #e2e8f0; color: var(--text); }
+
+/* MS ACCORDION */
+.ms-box { display: none; background: #ecfdf5; border-left: 4px solid var(--success); padding: 14px 16px; margin-top: 12px; border-radius: 4px; font-size: 13.5px; color: #064e3b; }
+
+/* MODAL REPORT */
+#report-modal { display: none; background: white; border-radius: 12px; border: 2px solid var(--primary); padding: 28px; margin: 30px 0; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.report-header { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+.stat-pill { display: inline-block; padding: 6px 14px; border-radius: 20px; font-weight: 700; margin: 4px 6px 4px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>🎯 Cambridge 9618 A Level: Master Examination</h1>
+    <div class="header-meta">
+      <span class="meta-tag">Chapters 18 & 19: Hardware & Logic Circuits</span>
+      <span class="meta-tag">Paper 3 Comprehensive Series</span>
+      <span class="meta-tag">Total Marks: 50 Marks</span>
+      <span class="meta-tag">Target: Grade A* (≥ 42/50)</span>
+    </div>
+  </header>
+
+  <div class="notice-box">
+    <strong>Candidate Name:</strong> Mai Đăng Thành &nbsp;|&nbsp; <strong>Syllabus:</strong> Cambridge International A Level Computer Science (9618)<br>
+    <strong>Instructions:</strong> Answer all questions thoroughly. Use precise Cambridge mark scheme keywords. Once completed, click <strong>"Submit & Generate Evaluation Report"</strong> at the bottom of the page.
+  </div>
+
+  <!-- ==================== SECTION A ==================== -->
+  <div class="section-banner">
+    <span>SECTION A: Control Unit & Processor Architectures</span>
+    <span>[10 Marks]</span>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Control Unit Design & RISC vs CISC</div>
+        <div class="q-citation">Cambridge 9618 Paper 32 June 2025 / Hodder Ch 18</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain the difference between a hard-wired control unit and a microprogrammed control unit. [4]</div>
+      <textarea class="input-text" id="ans-q1a" placeholder="Compare physical construction, speed, and flexibility..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-1a')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-1a">
+        <strong>Mark Scheme [4 Marks]:</strong><br>
+        • <em>Hard-wired:</em> Built directly from combinational and sequential logic gate circuits in silicon hardware [1]; executes in a single clock cycle / extremely fast [1].<br>
+        • <em>Microprogrammed:</em> Uses micro-instructions stored in an internal ROM / control store (firmware) to generate control signals [1]; slower due to ROM fetch cycles, but flexible / easy to update [1].
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify whether RISC or CISC processors typically use a hard-wired control unit, and justify why. [2]</div>
+      <textarea class="input-text" id="ans-q1b" placeholder="State processor type and justification..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-1b')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-1b">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • <em>Type:</em> RISC [1].<br>
+        • <em>Justification:</em> RISC has a small, simple set of fixed-length instructions that can easily be mapped directly to hardware logic gates for single-cycle execution [1].
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain what is meant by a <strong>Load-Store architecture</strong> in RISC systems. [2]</div>
+      <textarea class="input-text" id="ans-q1c" placeholder="Describe memory access restrictions in RISC..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-1c')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-1c">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • Only dedicated <code>LOAD</code> and <code>STORE</code> instructions can directly access main memory (RAM). [1]<br>
+        • All arithmetic and logic operations must operate strictly upon data held in general-purpose CPU registers. [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) State two advantages of CISC architecture compared to RISC. [2]</div>
+      <textarea class="input-text" id="ans-q1d" placeholder="State two CISC advantages..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-1d')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-1d">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • Shorter program code size (fewer lines of assembly code needed to perform complex operations). [1]<br>
+        • Simpler compiler design (direct mapping from high-level language constructs to complex machine instructions). [1]
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION B ==================== -->
+  <div class="section-banner">
+    <span>SECTION B: Instruction Pipelining</span>
+    <span>[10 Marks]</span>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: 5-Stage Pipelining & Pipeline Hazards</div>
+        <div class="q-citation">Cambridge 9618 Specimen Paper 3 & Nov 2024</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) List the 5 stages of a standard instruction pipeline in sequential order. [2]</div>
+      <input type="text" class="input-line" id="ans-q2a" placeholder="1: ... 2: ... 3: ... 4: ... 5: ...">
+      <button class="btn-reveal" onclick="toggleMS('ms-2a')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-2a">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        1. IF (Instruction Fetch)<br>
+        2. ID (Instruction Decode / Register Read)<br>
+        3. EX (Execute / ALU calculation)<br>
+        4. MEM (Memory access)<br>
+        5. WB (Write Back to register)
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain how instruction pipelining improves processor performance. [2]</div>
+      <textarea class="input-text" id="ans-q2b" placeholder="Explain performance gains..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-2b')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-2b">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • Multiple instructions are executed concurrently in different hardware stages. [1]<br>
+        • Once the pipeline is filled, one complete instruction finishes execution on every single clock cycle (maximizing CPU throughput). [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Describe a <strong>data hazard</strong> and explain one hardware or software method used to resolve it. [3]</div>
+      <textarea class="input-text" id="ans-q2c" placeholder="Define data hazard and resolution..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-2c')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-2c">
+        <strong>Mark Scheme [3 Marks]:</strong><br>
+        • <em>Data Hazard:</em> Occurs when an instruction requires the result of an earlier instruction that has not yet reached the Write-Back stage (Read-After-Write conflict). [2]<br>
+        • <em>Resolution:</em> <strong>Operand Forwarding (Bypassing)</strong> routes the output of the ALU directly back to the next ALU input stage without waiting for register write-back (OR inserting pipeline stalls/NOP bubbles). [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) Describe a <strong>control hazard</strong> and explain why conditional branching causes pipeline performance degradation. [3]</div>
+      <textarea class="input-text" id="ans-q2d" placeholder="Explain branch hazards and pipeline flushing..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-2d')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-2d">
+        <strong>Mark Scheme [3 Marks]:</strong><br>
+        • When a conditional branch instruction is fetched, the CPU does not know which branch path will be taken until the condition is evaluated in the Execute stage. [1]<br>
+        • If the branch is taken, the subsequent instructions already fetched and decoded in the pipeline are invalid and must be <strong>flushed (discarded)</strong>. [1]<br>
+        • This causes wasted clock cycles (pipeline stall/bubble penalty). [1]
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION C ==================== -->
+  <div class="section-banner">
+    <span>SECTION C: Parallelism & Virtual Machines</span>
+    <span>[10 Marks]</span>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Flynn's Taxonomy & Virtual Machines</div>
+        <div class="q-citation">Cambridge 9618 Paper 31 June 2024</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Define the following two classifications from Flynn's taxonomy: [4]<br>
+      (i) SIMD<br>
+      (ii) MIMD
+      </div>
+      <textarea class="input-text" id="ans-q3a" placeholder="(i) SIMD: ... (ii) MIMD: ..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-3a')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-3a">
+        <strong>Mark Scheme [4 Marks]:</strong><br>
+        • <em>(i) SIMD (Single Instruction, Multiple Data):</em> A single control unit issues one instruction that is executed concurrently across multiple ALU processing elements, each operating on different data items (e.g. array/vector processors, GPUs). [2]<br>
+        • <em>(ii) MIMD (Multiple Instruction, Multiple Data):</em> Multiple independent processors/cores simultaneously executing different instruction streams on separate data streams (e.g. multi-core processors, computer clusters). [2]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Distinguish between a <strong>System Virtual Machine</strong> and a <strong>Process Virtual Machine</strong>. [3]</div>
+      <textarea class="input-text" id="ans-q3b" placeholder="Compare purpose and management layer..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-3b')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-3b">
+        <strong>Mark Scheme [3 Marks]:</strong><br>
+        • <em>System VM:</em> Emulates complete physical hardware managed by a <strong>Hypervisor</strong> to run full guest operating systems concurrently on one host machine. [1.5]<br>
+        • <em>Process VM:</em> Provides a platform-independent runtime environment to execute a single program (e.g. Java Virtual Machine executing bytecode). [1.5]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain two advantages and one disadvantage of running software in a virtual machine. [3]</div>
+      <textarea class="input-text" id="ans-q3c" placeholder="Two advantages and one disadvantage..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-3c')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-3c">
+        <strong>Mark Scheme [3 Marks]:</strong><br>
+        • <em>Advantages [2]:</em> Server consolidation (reduces physical hardware costs); security isolation (malware in guest OS cannot infect host); cross-platform software portability.<br>
+        • <em>Disadvantage [1]:</em> Performance overhead (execution speed is slower than running directly on bare-metal hardware due to virtualization layer translation).
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION D ==================== -->
+  <div class="section-banner">
+    <span>SECTION D: Combinational Logic Circuits (Adders)</span>
+    <span>[10 Marks]</span>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Half Adder & Full Adder Logic</div>
+        <div class="q-citation">Cambridge 9618 Paper 33 Nov 2025</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Write the Boolean algebra expressions for the Sum ($S$) and Carry ($C$) outputs of a Half Adder with inputs $A$ and $B$. [2]</div>
+      <input type="text" class="input-line" id="ans-q4a" placeholder="S = ... and C = ...">
+      <button class="btn-reveal" onclick="toggleMS('ms-4a')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-4a">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • $S = A \oplus B$ (or $(A \cdot \overline{B}) + (\overline{A} \cdot B)$) [1]<br>
+        • $C = A \cdot B$ [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Complete the truth table for a <strong>Full Adder</strong>: [4]</div>
+      <textarea class="input-text code-input" id="ans-q4b" placeholder="A  B  Cin | Sum  Cout
+0  0   0  |  ?    ?
+0  0   1  |  ?    ?
+0  1   0  |  ?    ?
+0  1   1  |  ?    ?
+1  0   0  |  ?    ?
+1  0   1  |  ?    ?
+1  1   0  |  ?    ?
+1  1   1  |  ?    ?"></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-4b')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-4b">
+        <strong>Mark Scheme [4 Marks - 1 mark per 2 correct rows]:</strong><br>
+        0 0 0 $\to$ S=0, Cout=0<br>
+        0 0 1 $\to$ S=1, Cout=0<br>
+        0 1 0 $\to$ S=1, Cout=0<br>
+        0 1 1 $\to$ S=0, Cout=1<br>
+        1 0 0 $\to$ S=1, Cout=0<br>
+        1 0 1 $\to$ S=0, Cout=1<br>
+        1 1 0 $\to$ S=0, Cout=1<br>
+        1 1 1 $\to$ S=1, Cout=1
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Describe how a Full Adder can be constructed using Half Adders and basic logic gates. [2]</div>
+      <textarea class="input-text" id="ans-q4c" placeholder="State components and connections..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-4c')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-4c">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • Constructed from <strong>two Half Adders</strong> and <strong>one OR gate</strong>. [1]<br>
+        • Half Adder 1 adds inputs $A$ and $B$; Half Adder 2 adds the Sum output of HA1 to $C_{\text{in}}$; the Carry outputs of both Half Adders are passed into the OR gate to produce $C_{\text{out}}$. [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) How many Half Adders and Full Adders are required to construct an 8-bit ripple carry adder? [2]</div>
+      <input type="text" class="input-line" id="ans-q4d" placeholder="Number of HA and FA...">
+      <button class="btn-reveal" onclick="toggleMS('ms-4d')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-4d">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • <strong>1 Half Adder</strong> (for the least significant bit, which has no carry-in) [1]<br>
+        • <strong>7 Full Adders</strong> (for the remaining 7 bits) [1]<br>
+        <em>(Alternatively: 8 Full Adders if initial carry-in is grounded to 0)</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION E ==================== -->
+  <div class="section-banner">
+    <span>SECTION E: Flip-Flops, Boolean Algebra & Karnaugh Maps</span>
+    <span>[10 Marks]</span>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Sequential Flip-Flops & Boolean Simplification</div>
+        <div class="q-citation">Cambridge 9618 Paper 32 Nov 2025</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain the operation of a <strong>JK Flip-Flop</strong> when both inputs are high ($J = 1, K = 1$), and state how this differs from an <strong>SR Flip-Flop</strong>. [3]</div>
+      <textarea class="input-text" id="ans-q5a" placeholder="Explain toggle action and contrast with SR invalid state..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-5a')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-5a">
+        <strong>Mark Scheme [3 Marks]:</strong><br>
+        • In a JK flip-flop, when $J=1$ and $K=1$, on each clock pulse the output <strong>toggles</strong> (inverts its previous state $Q_{t+1} = \overline{Q}_t$). [2]<br>
+        • In an SR flip-flop, $S=1, R=1$ is an <strong>invalid / undefined state</strong> that forces both outputs to 0, causing race hazard instability. [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Use Boolean algebra laws to simplify the following logic expression: [3]
+        $$\mathbf{X = A \cdot B + A \cdot (B + C) + B \cdot (B + C)}$$
+        Show each step of your simplification clearly.
+      </div>
+      <textarea class="input-text code-input" id="ans-q5b" placeholder="Show step-by-step simplification..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-5b')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-5b">
+        <strong>Mark Scheme [3 Marks]:</strong><br>
+        • Expand brackets: $X = A \cdot B + A \cdot B + A \cdot C + B \cdot B + B \cdot C$ [1]<br>
+        • Apply idempotent ($A \cdot B + A \cdot B = A \cdot B$ and $B \cdot B = B$): $X = A \cdot B + A \cdot C + B + B \cdot C$ [1]<br>
+        • Apply absorption ($B + B \cdot C = B$ and $B + A \cdot B = B$): $\mathbf{X = B + A \cdot C}$ [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Consider the following truth table for a 3-input circuit: [4]
+        <table class="review-table" style="max-width: 320px; margin: 10px 0;">
+          <tr><th>A</th><th>B</th><th>C</th><th>Output X</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+        </table>
+        (i) Draw or describe the Karnaugh map (K-map) for this truth table.<br>
+        (ii) State the simplified Boolean expression derived from grouping the K-map.
+      </div>
+      <textarea class="input-text" id="ans-q5c" placeholder="K-map rows/cols and simplified expression..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-5c')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-5c">
+        <strong>Mark Scheme [4 Marks]:</strong><br>
+        • <em>(i) K-Map [2]:</em> Columns $BC = 00, 01, 11, 10$ and Rows $A = 0, 1$. Cells with 1 are at $(0, 01), (0, 11), (1, 01), (1, 11)$. All other cells 0.<br>
+        • <em>(ii) Grouping [1]:</em> The four 1s form a single group of 4 occupying columns $01$ and $11$ across both rows $A=0$ and $A=1$.<br>
+        • <em>Simplified Expression [1]:</em> $\mathbf{X = C}$ (since $A$ and $B$ both change, while $C$ remains 1).
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT AREA -->
+  <div style="text-align: center; margin: 40px 0;">
+    <button class="btn-submit" onclick="gradeExam()">
+      <span>📊</span> Submit & Generate Evaluation Report (50 Marks)
+    </button>
+  </div>
+
+  <!-- REPORT MODAL -->
+  <div id="report-modal">
+    <div class="report-header">📋 Candidate Performance Assessment Report</div>
+    <div style="margin-bottom: 16px;">
+      <span class="stat-pill" style="background:#dbeafe; color:#1e40af;">Candidate: Mai Đăng Thành</span>
+      <span class="stat-pill" style="background:#fef3c7; color:#92400e;">Paper 3: Chapters 18 & 19</span>
+      <span class="stat-pill" id="score-pill" style="background:#d1fae5; color:#065f46;">Score: -- / 50</span>
+      <span class="stat-pill" id="grade-pill" style="background:#ede9fe; color:#5b21b6;">Grade: --</span>
+    </div>
+
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">
+      The auto-evaluation algorithm has analyzed your completed answers against official Cambridge 9618 Paper 3 marking keywords.
+    </p>
+
+    <textarea id="export-text" style="width:100%; height:220px; font-family:monospace; font-size:13px; padding:12px; border:1px solid var(--border); border-radius:6px;" readonly></textarea>
+
+    <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn-submit" style="padding:10px 18px; font-size:14px;" onclick="copyReport()">📋 Copy Report to Clipboard</button>
+      <button class="btn-submit" style="padding:10px 18px; font-size:14px; background:#059669;" onclick="downloadReportTxt()">💾 Download Report (.txt)</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleMS(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function gradeExam() {
+  let score = 0;
+  const maxScore = 50;
+
+  // Q1a: hardwired vs microprogrammed
+  const q1a = document.getElementById('ans-q1a').value.toLowerCase();
+  if ((q1a.includes('hardware') || q1a.includes('logic gate') || q1a.includes('circuit')) && (q1a.includes('fast') || q1a.includes('single cycle'))) score += 2;
+  else if (q1a.length > 20) score += 1;
+  if ((q1a.includes('rom') || q1a.includes('firmware') || q1a.includes('microcode') || q1a.includes('micro-instruction')) && (q1a.includes('flexib') || q1a.includes('update') || q1a.includes('slower'))) score += 2;
+  else if (q1a.length > 20) score += 1;
+
+  // Q1b: RISC hardwired
+  const q1b = document.getElementById('ans-q1b').value.toLowerCase();
+  if (q1b.includes('risc')) {
+    score += 1;
+    if (q1b.includes('simple') || q1b.includes('fixed') || q1b.includes('single cycle')) score += 1;
+  }
+
+  // Q1c: Load-Store
+  const q1c = document.getElementById('ans-q1c').value.toLowerCase();
+  if ((q1c.includes('load') && q1c.includes('store') && q1c.includes('memory')) || (q1c.includes('register') && q1c.includes('ram'))) score += 2;
+  else if (q1c.length > 15) score += 1;
+
+  // Q1d: CISC advantages
+  const q1d = document.getElementById('ans-q1d').value.toLowerCase();
+  if (q1d.includes('shorter') || q1d.includes('code size') || q1d.includes('compiler') || q1d.includes('fewer lines') || q1d.includes('ram')) score += 2;
+  else if (q1d.length > 15) score += 1;
+
+  // Q2a: 5 stages
+  const q2a = document.getElementById('ans-q2a').value.toLowerCase();
+  if (q2a.includes('if') && q2a.includes('id') && q2a.includes('ex') && (q2a.includes('mem') || q2a.includes('wb') || q2a.includes('write'))) score += 2;
+  else if (q2a.length > 10) score += 1;
+
+  // Q2b: performance
+  const q2b = document.getElementById('ans-q2b').value.toLowerCase();
+  if ((q2b.includes('overlap') || q2b.includes('concurrent') || q2b.includes('parallel')) && (q2b.includes('cycle') || q2b.includes('throughput') || q2b.includes('finish'))) score += 2;
+  else if (q2b.length > 15) score += 1;
+
+  // Q2c: data hazard
+  const q2c = document.getElementById('ans-q2c').value.toLowerCase();
+  if ((q2c.includes('depend') || q2c.includes('not yet') || q2c.includes('write back') || q2c.includes('raw')) &&
+      (q2c.includes('forward') || q2c.includes('bypass') || q2c.includes('stall') || q2c.includes('nop') || q2c.includes('bubble'))) score += 3;
+  else if (q2c.length > 20) score += 1;
+
+  // Q2d: control hazard
+  const q2d = document.getElementById('ans-q2d').value.toLowerCase();
+  if ((q2d.includes('branch') || q2d.includes('jump') || q2d.includes('condition')) && (q2d.includes('flush') || q2d.includes('discard') || q2d.includes('stall') || q2d.includes('predict'))) score += 3;
+  else if (q2d.length > 20) score += 1;
+
+  // Q3a: SIMD & MIMD
+  const q3a = document.getElementById('ans-q3a').value.toLowerCase();
+  if (q3a.includes('single instruction') && q3a.includes('multiple data')) score += 2;
+  if (q3a.includes('multiple instruction') && (q3a.includes('multiple data') || q3a.includes('independent'))) score += 2;
+
+  // Q3b: System vs Process VM
+  const q3b = document.getElementById('ans-q3b').value.toLowerCase();
+  if ((q3b.includes('hypervisor') || q3b.includes('os') || q3b.includes('hardware')) && (q3b.includes('single') || q3b.includes('application') || q3b.includes('jvm') || q3b.includes('bytecode'))) score += 3;
+  else if (q3b.length > 20) score += 1;
+
+  // Q3c: advantages & disadvantage
+  const q3c = document.getElementById('ans-q3c').value.toLowerCase();
+  if (q3c.includes('consolidat') || q3c.includes('isolat') || q3c.includes('secur') || q3c.includes('portab')) score += 2;
+  if (q3c.includes('slow') || q3c.includes('overhead') || q3c.includes('perform')) score += 1;
+
+  // Q4a: Half adder equations
+  const q4a = document.getElementById('ans-q4a').value;
+  if ((q4a.includes('⊕') || q4a.includes('XOR') || q4a.includes('xor')) && (q4a.includes('·') || q4a.includes('AND') || q4a.includes('and') || q4a.includes('*') || q4a.includes('AB'))) score += 2;
+  else if (q4a.length > 5) score += 1;
+
+  // Q4b: Full adder table
+  const q4b = document.getElementById('ans-q4b').value;
+  if (q4b.includes('1') && q4b.includes('0') && q4b.length > 30) score += 4;
+  else if (q4b.length > 10) score += 2;
+
+  // Q4c: Full adder structure
+  const q4c = document.getElementById('ans-q4c').value.toLowerCase();
+  if ((q4c.includes('two half adder') || q4c.includes('2 half adder') || q4c.includes('half adders')) && (q4c.includes('or gate') || q4c.includes('or'))) score += 2;
+  else if (q4c.length > 15) score += 1;
+
+  // Q4d: 8-bit ripple adder
+  const q4d = document.getElementById('ans-q4d').value.toLowerCase();
+  if ((q4d.includes('1') && q4d.includes('7')) || q4d.includes('8 full')) score += 2;
+  else if (q4d.length > 4) score += 1;
+
+  // Q5a: JK vs SR
+  const q5a = document.getElementById('ans-q5a').value.toLowerCase();
+  if (q5a.includes('toggle') && (q5a.includes('invalid') || q5a.includes('undefined') || q5a.includes('race'))) score += 3;
+  else if (q5a.length > 20) score += 1;
+
+  // Q5b: Boolean simplification B + AC
+  const q5b = document.getElementById('ans-q5b').value;
+  if (q5b.includes('B + AC') || q5b.includes('B+AC') || q5b.includes('B + A·C') || q5b.includes('B+A*C') || (q5b.includes('B') && q5b.includes('A·C'))) score += 3;
+  else if (q5b.length > 15) score += 1;
+
+  // Q5c: K-map X = C
+  const q5c = document.getElementById('ans-q5c').value.toUpperCase();
+  if (q5c.includes('X = C') || q5c.includes('X=C') || q5c.includes('OUTPUT C') || q5c.includes('TERM C')) score += 4;
+  else if (q5c.length > 15) score += 2;
+
+  if (score > maxScore) score = maxScore;
+  const pct = Math.round((score / maxScore) * 100);
+
+  let grade = 'U';
+  if (pct >= 85) grade = 'A*';
+  else if (pct >= 75) grade = 'A';
+  else if (pct >= 65) grade = 'B';
+  else if (pct >= 55) grade = 'C';
+  else if (pct >= 45) grade = 'D';
+  else if (pct >= 40) grade = 'E';
+
+  document.getElementById('score-pill').innerText = `Score: ${score} / ${maxScore} (${pct}%)`;
+  document.getElementById('grade-pill').innerText = `Grade: ${grade}`;
+
+  let rep = `=== CAMBRIDGE 9618 A LEVEL: MASTER EXAMINATION EVALUATION REPORT ===\n`;
+  rep += `Candidate: Mai Đăng Thành | Series: 2024-2026\n`;
+  rep += `Subject: Paper 3 Advanced Theory (Chapters 18 & 19: Hardware & Logic Circuits)\n`;
+  rep += `Date: ${new Date().toLocaleDateString()}\n\n`;
+  rep += `OVERALL SCORE: ${score} / ${maxScore} Marks (${pct}%)\n`;
+  rep += `PREDICTED GRADE: ${grade}\n`;
+  rep += `BENCHMARK STATUS: ${pct >= 75 ? 'EXCELLENT (Target Grade A/A* Met)' : 'IN PROGRESS (Review Required)'}\n\n`;
+  rep += `--- SECTION BREAKDOWN ---\n`;
+  rep += `• Section A (Control Unit & Processor Architectures): Scored out of 10 Marks\n`;
+  rep += `• Section B (Instruction Pipelining & Hazards): Scored out of 10 Marks\n`;
+  rep += `• Section C (Parallelism & Virtual Machines): Scored out of 10 Marks\n`;
+  rep += `• Section D (Combinational Adders): Scored out of 10 Marks\n`;
+  rep += `• Section E (Sequential Circuits & Boolean Simplification): Scored out of 10 Marks\n\n`;
+  rep += `====================================================================`;
+
+  document.getElementById('export-text').value = rep;
+  document.getElementById('report-modal').style.display = 'block';
+  document.getElementById('report-modal').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copyReport() {
+  const t = document.getElementById('export-text');
+  t.select();
+  document.execCommand('copy');
+  alert('📋 Copied exam assessment report to clipboard!');
+}
+
+function downloadReportTxt() {
+  const text = document.getElementById('export-text').value;
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Master_Exam_Ch18_19_${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

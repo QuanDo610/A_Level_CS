@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Master Revision: Chapters 7 & 8</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV BAR */
+.nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; position: sticky; top: 10px; z-index: 100; background: var(--bg); padding: 6px 0; }
+.tab-btn { background: var(--card-bg); border: 1.5px solid var(--border); padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; color: var(--text-muted); font-size: 14px; }
+.tab-btn.active { background: var(--primary-light); color: white; border-color: var(--primary-light); box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+
+/* CONTENT SECTION */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & BOXES */
+.card { background: var(--card-bg); border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
+
+/* HIGHLIGHT STYLES */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-trap { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-ms { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLE */
+.revision-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.revision-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.revision-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.revision-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CASE STUDIES */
+.case-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin: 12px 0; }
+.score-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level Computer Science (9618): Master Revision</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Comprehensive Knowledge Synthesizer • Chapters 7 & 8</div>
+    <div class="header-meta">
+      <span class="meta-tag">⚙️ Chapter 7: System Software & OS</span>
+      <span class="meta-tag">🔒 Chapter 8: Data Security, Privacy & Integrity</span>
+      <span class="meta-tag">🏛️ Past Papers & Mark Schemes (2024–2026)</span>
+      <span class="meta-tag">🎯 Key Terms Highlighted</span>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('ch7')">⚙️ Chapter 7: System Software & OS</button>
+    <button class="tab-btn" onclick="showTab('ch8')">🔒 Chapter 8: Data Security & Integrity</button>
+    <button class="tab-btn" onclick="showTab('cases')">⚖️ Examiner Marking Case Studies</button>
+    <button class="tab-btn" onclick="showTab('matrix')">📋 Core Keyword Quick-Check Matrix</button>
+  </div>
+
+  <!-- ==================== TAB 1: CHAPTER 7 ==================== -->
+  <div id="tab-ch7" class="tab-content active">
+    
+    <!-- 1. Multi-Tasking Support -->
+    <div class="card">
+      <h2>1. OS Multi-Tasking Support: Memory Management & Process Scheduling</h2>
+
+      <div class="callout-ms">
+        📋 <strong>CAMBRIDGE MARK SCHEME POINT CRITERIA:</strong><br>
+        • <strong>Memory Management:</strong> Allocates separate, isolated memory spaces (partitions/pages) to different programs [1]. Ensures that one process <span class="ms-point">cannot overwrite or interfere with another process's data</span> [1].<br>
+        • <strong>Process Scheduling:</strong> Allocates tiny slices of CPU time (<span class="ms-point">time slices / quanta</span>) to processes in the Ready state [1]. Switches rapidly between processes according to priority algorithms, giving the illusion of simultaneous execution [1].
+      </div>
+
+      <table class="revision-table">
+        <tr>
+          <th>Process State</th>
+          <th>Definition in Process Management Lifecycle</th>
+        </tr>
+        <tr>
+          <td><strong>Ready</strong></td>
+          <td>The process is loaded in RAM and waiting in the scheduling queue for CPU time.</td>
+        </tr>
+        <tr>
+          <td><strong>Running</strong></td>
+          <td>The process is currently being executed by the CPU.</td>
+        </tr>
+        <tr>
+          <td><strong>Blocked</strong></td>
+          <td>The process is waiting for an external event or I/O operation (e.g. disk read, keyboard input) before it can run again.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 2. Translators Comparison -->
+    <div class="card">
+      <h2>2. Translators: Compiler vs Interpreter in Development & Release</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>Development Phase</th>
+          <th>Preferred Translator</th>
+          <th>Cambridge Technical Justification</th>
+        </tr>
+        <tr>
+          <td><strong>Coding & Debugging</strong></td>
+          <td><span class="kw-blue">Interpreter</span></td>
+          <td>
+            • Translates line-by-line and <span class="ms-point">stops immediately at the first error encountered</span> [1].<br>
+            • The programmer can edit the faulty line and continue testing <span class="kw-green">without waiting for complete recompilation</span> [1].<br>
+            • Variable states can be inspected dynamically in memory.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Final Testing & Deployment</strong></td>
+          <td><span class="kw-blue">Compiler</span></td>
+          <td>
+            • Translates entire source code into an independent <span class="ms-point">machine code executable file (.exe)</span> [1].<br>
+            • Executes significantly faster at runtime [1].<br>
+            • <span class="kw-green">Protects intellectual property</span> because the original source code is not distributed to the client [1].
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 3. IDE Features & Utilities -->
+    <div class="card">
+      <h2>3. IDE Features & Disk Defragmentation Utility</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>Feature / Tool</th>
+          <th>Cambridge Exam Role & Description</th>
+        </tr>
+        <tr>
+          <td><strong>Prettyprinting</strong></td>
+          <td>Automatically formats indentation, line spacing, and nesting of loops/conditions to enhance code readability.</td>
+        </tr>
+        <tr>
+          <td><strong>Single Stepping</strong></td>
+          <td>Executes instructions line-by-line on command, allowing tracing of logic flow.</td>
+        </tr>
+        <tr>
+          <td><strong>Breakpoints</strong></td>
+          <td>Designates a specific line where execution halts so variables can be examined.</td>
+        </tr>
+        <tr>
+          <td><strong>Disk Defragmenter</strong></td>
+          <td>Rearranges non-contiguous file blocks into <span class="ms-point">contiguous sectors</span>, reducing physical read/write head movement and speeding up file access time.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: CHAPTER 8 ==================== -->
+  <div id="tab-ch8" class="tab-content">
+    
+    <!-- 1. Security vs Privacy vs Integrity -->
+    <div class="card">
+      <h2>1. The Holy Trinity: Security vs Privacy vs Integrity</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>Concept</th>
+          <th>Core Mark Scheme Definition</th>
+        </tr>
+        <tr>
+          <td><strong>Data Security</strong></td>
+          <td>Protecting data against <span class="highlight-term">unauthorised access, corruption, or theft</span> (Firewalls, passwords, encryption).</td>
+        </tr>
+        <tr>
+          <td><strong>Data Privacy</strong></td>
+          <td>Ensuring personal information is <span class="ms-point">collected, held, and processed in accordance with legal data rights</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Data Integrity</strong></td>
+          <td>Ensuring that data remains <span class="kw-green">accurate, complete, and consistent</span> over its entire lifecycle.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 2. Validation vs Verification -->
+    <div class="card">
+      <h2>2. Validation vs Verification Controls</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>Type</th>
+          <th>Methods / Checks</th>
+          <th>Examiner Alert</th>
+        </tr>
+        <tr>
+          <td><strong>Validation</strong><br><small>(Automated check of reasonableness)</small></td>
+          <td>
+            • <strong>Range Check:</strong> between min and max bounds.<br>
+            • <strong>Length Check:</strong> exact or min/max number of characters.<br>
+            • <strong>Format Check:</strong> matches pattern (e.g. `LLNN`).<br>
+            • <strong>Presence Check:</strong> field not left blank.<br>
+            • <strong>Check Digit:</strong> calculated number appended to barcode/ISBN.
+          </td>
+          <td><span class="kw-red">TRAP: Validation does NOT check if data is correct</span> (e.g. typing a valid age 25 when the user is 18 passes validation!).</td>
+        </tr>
+        <tr>
+          <td><strong>Verification</strong><br><small>(Checking data matches original source)</small></td>
+          <td>
+            • <strong>Data Entry:</strong> Double-entry (entered twice and compared), Visual check (screen vs source document).<br>
+            • <strong>Data Transmission:</strong> Parity byte check, Parity block check (can pinpoint & correct bit flipped), Checksum, CRC.
+          </td>
+          <td>Ensures no transcription or transmission corruption occurred.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 3. Network Defences: Firewalls & Encryption -->
+    <div class="card">
+      <h2>3. Firewalls & Symmetric vs Asymmetric Encryption</h2>
+
+      <div class="callout-ms">
+        🔒 <strong>FIREWALL PACKET FILTERING CRITERIA:</strong><br>
+        1. Sits between an internal private network and external public network.<br>
+        2. <span class="ms-point">Inspects incoming and outgoing data packets</span> (IP addresses, port numbers, protocol) [1].<br>
+        3. Compares packet headers against <span class="ms-point">pre-defined security rules/criteria</span> [1].<br>
+        4. Blocks/drops packets that violate rules to prevent unauthorized intrusion [1].
+      </div>
+
+      <table class="revision-table">
+        <tr>
+          <th>Dimension</th>
+          <th>Symmetric Encryption</th>
+          <th>Asymmetric Encryption</th>
+        </tr>
+        <tr>
+          <td><strong>Keys Used</strong></td>
+          <td><span class="kw-blue">Single shared secret key</span> for both encryption and decryption.</td>
+          <td><span class="kw-green">Key pair</span>: Public key (encrypts) + Private key (decrypts).</td>
+        </tr>
+        <tr>
+          <td><strong>Key Distribution Issue</strong></td>
+          <td>Risky: Secret key must be transferred securely between parties.</td>
+          <td>Safe: Public key can be freely shared publicly without compromising private key.</td>
+        </tr>
+        <tr>
+          <td><strong>Processing Speed</strong></td>
+          <td>Extremely fast (ideal for bulk file transmission).</td>
+          <td>Computationally intensive (slower; used for SSL/TLS handshakes & digital signatures).</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: CASE STUDIES ==================== -->
+  <div id="tab-cases" class="tab-content">
+    <div class="card">
+      <h2>Examiner Marking Breakdown: Chapters 7 & 8</h2>
+
+      <!-- Case 1: Multi-Tasking Support -->
+      <div class="case-card">
+        <h3>Question: "Explain how memory management and process management support multi-tasking." [4 Marks]</h3>
+        <div>
+          <span class="score-badge badge-0">0 / 4 Marks:</span>
+          <p><em>"The OS makes the computer do multiple things at once and uses the RAM."</em></p>
+          <small style="color: #64748b;">(Examiner: Vague general knowledge without technical Cambridge terminology).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-50">2 / 4 Marks:</span>
+          <p><em>"Memory management gives RAM to each program [1] and process management shares the CPU [1]."</em></p>
+          <small style="color: #64748b;">(Examiner: 2 general marks. Misses memory isolation/protection and time slices/quanta allocation).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-100">4 / 4 Marks (Full Credit):</span>
+          <p><em>"1. Memory management allocates separate memory partitions/pages to each process [1] and prevents processes from overwriting each other's memory [1].<br>2. Process management allocates time slices (quanta) to ready processes [1] and switches rapidly between them using scheduling algorithms to ensure fair CPU utilization [1]."</em></p>
+        </div>
+      </div>
+
+      <!-- Case 2: Validation vs Verification -->
+      <div class="case-card">
+        <h3>Question: "Explain why validation alone cannot ensure that user data is accurate." [2 Marks]</h3>
+        <div>
+          <span class="score-badge badge-100">2 / 2 Marks (Full Credit):</span>
+          <p><em>"Validation only checks if the input is reasonable and adheres to predetermined rules (e.g. within a range or format) [1]. It cannot determine whether the data entered matches the true real-world source document [1]."</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: SUMMARY MATRIX ==================== -->
+  <div id="tab-matrix" class="tab-content">
+    <div class="card">
+      <h2>Core Keyword Quick-Check Matrix (Chapters 7 & 8)</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Topic / Component</th>
+          <th>Must-Know Technical Keywords</th>
+          <th>Exam Application</th>
+        </tr>
+        <tr>
+          <td><strong>Memory Management</strong></td>
+          <td><span class="ms-point">Partitions/paging</span>, prevents overwriting, manages virtual memory</td>
+          <td>OS multi-tasking questions</td>
+        </tr>
+        <tr>
+          <td><strong>Process Management</strong></td>
+          <td><span class="ms-point">Time slices / quanta</span>, Ready/Running/Blocked states, round-robin</td>
+          <td>CPU scheduling questions</td>
+        </tr>
+        <tr>
+          <td><strong>Disk Defragmenter</strong></td>
+          <td>Rearranges non-contiguous blocks into <span class="kw-green">contiguous sectors</span>, reduces head movement</td>
+          <td>Utility software questions</td>
+        </tr>
+        <tr>
+          <td><strong>Translators</strong></td>
+          <td>Interpreter (stops at error, line-by-line, debugging); Compiler (.exe, faster, release)</td>
+          <td>Programming tools questions</td>
+        </tr>
+        <tr>
+          <td><strong>Firewalls</strong></td>
+          <td><span class="kw-blue">Packet inspection</span> (IP/port), security criteria rules, blocks unauthorized traffic</td>
+          <td>Data security questions</td>
+        </tr>
+        <tr>
+          <td><strong>Verification</strong></td>
+          <td>Double entry, Visual check, <span class="kw-green">Parity block check</span>, Checksum</td>
+          <td>Data integrity questions</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+  if (tabId === 'ch7') {
+    document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+    document.getElementById('tab-ch7').classList.add('active');
+  } else if (tabId === 'ch8') {
+    document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+    document.getElementById('tab-ch8').classList.add('active');
+  } else if (tabId === 'cases') {
+    document.querySelector('.tab-btn:nth-child(3)').classList.add('active');
+    document.getElementById('tab-cases').classList.add('active');
+  } else if (tabId === 'matrix') {
+    document.querySelector('.tab-btn:nth-child(4)').classList.add('active');
+    document.getElementById('tab-matrix').classList.add('active');
+  }
+
+  setTimeout(renderAllMath, 50);
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

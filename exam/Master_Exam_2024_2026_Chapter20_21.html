@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Paper 3 Advanced Theory • MASTER EXAM: Chapters 20 & 21 (75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #0f172a;
+  --primary-indigo: #1e1b4b;
+  --accent-blue: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-purple: #7c3aed;
+  --accent-amber: #d97706;
+  --accent-green: #059669;
+  --accent-red: #dc2626;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #090d16 0%, #1e1b4b 50%, #0369a1 100%);
+  color: white;
+  padding: 30px 32px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+  border-bottom: 4px solid #38bdf8;
+}
+h1 { font-size: 22px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.timer-display {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary-indigo);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+.btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* BUTTONS */
+.btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:hover { background: #1d4ed8; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+.btn-toggle-ms { background: #0284c7; }
+.btn-toggle-ms:hover { background: #0369a1; }
+.btn-submit { background: #059669; }
+.btn-submit:hover { background: #047857; }
+
+/* NOTICE BOX */
+.notice-box {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: #1e3a8a;
+  line-height: 1.5;
+}
+
+/* SECTION DIVIDERS */
+.section-banner {
+  background: linear-gradient(90deg, #1e1b4b, #2563eb);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 10px;
+  margin: 32px 0 20px 0;
+  font-weight: 800;
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-banner span.badge {
+  background: rgba(255,255,255,0.22);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+}
+
+/* QUESTION CARD */
+.q-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #1e1b4b; }
+.q-citation {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1e40af;
+  background: #dbeafe;
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 4px;
+}
+.marks-badge {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 750;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 650; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUTS - MANDATORY EMPTY PLACEHOLDER */
+textarea.input-text {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 6px;
+  font-family: inherit;
+  resize: vertical;
+  line-height: 1.45;
+}
+textarea.input-text:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea.code-editor {
+  width: 100%;
+  min-height: 150px;
+  padding: 12px;
+  border: 1px solid #475569;
+  background: #090d16;
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  border-radius: 6px;
+  margin-top: 6px;
+  resize: vertical;
+  tab-size: 4;
+}
+textarea.code-editor:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+input.input-line {
+  width: 100%;
+  max-width: 580px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 6px;
+}
+input.input-line:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+}
+
+/* CODE BOX FORMAT */
+.code-box {
+  background: #090d16;
+  color: #f8fafc;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 10px 0;
+  overflow-x: auto;
+  border: 1px solid #1e293b;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+
+/* EXAM TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e1b4b; color: white; padding: 9px 10px; border: 1px solid #312e81; text-align: left; }
+.exam-table td { padding: 9px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* FEEDBACK & MARK SCHEMES (HIDDEN BY DEFAULT) */
+.feedback-box {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  display: none;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #0284c7;
+}
+.feedback-box.show { display: block; }
+.ms-header { font-weight: 750; color: #0369a1; margin-bottom: 8px; font-size: 14.5px; }
+.ms-content { font-size: 13.5px; line-height: 1.55; color: #1e293b; }
+.ms-content ul, .ms-content ol { margin-left: 20px; margin-top: 6px; }
+.ms-content li { margin-bottom: 4px; }
+.mp-tag { font-weight: 700; color: #0284c7; }
+
+@media (max-width: 768px) {
+  body { padding: 12px 8px; }
+  .control-bar { flex-direction: column; align-items: stretch; }
+  .timer-display { text-align: center; }
+  .btn-group { justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <h1>Cambridge International AS & A Level Computer Science 9618</h1>
+    <div style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #38bdf8;">
+      PAPER 3 ADVANCED THEORY &bull; MASTER EXAM: CHAPTERS 20 & 21
+    </div>
+    <div class="header-meta">
+      <span class="meta-tag">Syllabus: Cambridge 9618 A-Level</span>
+      <span class="meta-tag">Components: Paper 3 (31, 32, 33) & Past Exams</span>
+      <span class="meta-tag">Total: 75 Marks</span>
+      <span class="meta-tag">Duration: 1 Hour 30 Minutes</span>
+      <span class="meta-tag">Target Topics: System Software & Security</span>
+    </div>
+  </header>
+
+  <!-- CONTROL BAR -->
+  <div class="control-bar">
+    <div>
+      <span style="font-size: 12.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Exam Timer</span>
+      <div class="timer-display" id="exam-timer">01:30:00</div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" id="timer-toggle-btn" onclick="toggleTimer()">⏸️ Pause</button>
+      <button class="btn btn-secondary" onclick="resetTimer()">🔄 Reset</button>
+      <button class="btn btn-toggle-ms" id="ms-toggle-btn" onclick="toggleMarkSchemes()">👁️ Toggle Mark Schemes</button>
+      <button class="btn btn-submit" onclick="submitExamAndGenerateReport()">📥 Submit & Export Transcript</button>
+    </div>
+  </div>
+
+  <!-- NOTICE BOX -->
+  <div class="notice-box">
+    <strong>Instructions & Syllabus Directives:</strong>
+    <ul style="margin-left: 20px; margin-top: 6px;">
+      <li>Answer <strong>ALL</strong> questions across Section A (Chapter 20: System Software) and Section B (Chapter 21: Security & Cryptography).</li>
+      <li>Write your answers clearly in the spaces provided. No hints or template fragments are given.</li>
+      <li>When outlining encryption protocols or stack operations, ensure step sequences are strictly sequential and complete.</li>
+      <li>You can toggle the official Cambridge mark schemes at any time using the <strong>👁️ Toggle Mark Schemes</strong> button.</li>
+    </ul>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION A: CHAPTER 20 — SYSTEM SOFTWARE (40 MARKS)        -->
+  <!-- ========================================================= -->
+  <div class="section-banner">
+    <span>SECTION A: CHAPTER 20 — SYSTEM SOFTWARE</span>
+    <span class="badge">Total: 40 Marks</span>
+  </div>
+
+  <!-- QUESTION 1: VIRTUAL MACHINES & SYSTEM ARCHITECTURE (8 MARKS) -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Virtual Machines & Hypervisors</div>
+        <span class="q-citation">Source: 9618/31/M/J/26 Q5 & 9618/32/M/J/26 Q5</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <!-- 1(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain what is meant by the term <em>virtual machine</em>, including the role of host resources and the hypervisor. [4]</div>
+      <textarea class="input-text" id="ans-q1-a" placeholder=""></textarea>
+    </div>
+
+    <!-- 1(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A virtual machine may be used to emulate computer hardware using software. Outline two benefits and two limitations of using a virtual machine. [4]</div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Benefit 1:</label>
+        <textarea class="input-text" id="ans-q1-b-ben1" style="min-height: 50px;" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Benefit 2:</label>
+        <textarea class="input-text" id="ans-q1-b-ben2" style="min-height: 50px;" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Limitation 1:</label>
+        <textarea class="input-text" id="ans-q1-b-lim1" style="min-height: 50px;" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Limitation 2:</label>
+        <textarea class="input-text" id="ans-q1-b-lim2" style="min-height: 50px;" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q1">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 1</div>
+      <div class="ms-content">
+        <p><strong>1(a) Meaning of Virtual Machine (Max 4 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> A virtual machine is a standalone environment running on a physical computer // not a physical machine.</li>
+          <li><span class="mp-tag">MP2:</span> It can emulate the hardware/software of another computer system.</li>
+          <li><span class="mp-tag">MP3:</span> VM software provides all the components of a physical computer system.</li>
+          <li><span class="mp-tag">MP4:</span> The host machine provides all the physical resources (e.g. RAM, CPU cycles, disk space) controlled by the host operating system.</li>
+          <li><span class="mp-tag">MP5:</span> The <em>hypervisor</em> (Virtual Machine Monitor) runs between the host and guest operating systems...</li>
+          <li><span class="mp-tag">MP6:</span> ...and creates/manages virtual machines, dynamically allocating physical resources from the host to the guest OS.</li>
+          <li><span class="mp-tag">MP7:</span> A guest OS runs inside the VM isolated from the host OS; multiple VMs can run concurrently on one host machine.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>1(b) Benefits & Limitations (1 mark each, Max 2 benefits + 2 limitations):</strong></p>
+        <ul>
+          <li><strong>Benefits (Any 2):</strong>
+            <ul>
+              <li><span class="mp-tag">MP1:</span> Allows running legacy software or applications incompatible with the host operating system.</li>
+              <li><span class="mp-tag">MP2:</span> Cost savings &mdash; multiple operating environments run on one set of physical hardware without purchasing extra computers.</li>
+              <li><span class="mp-tag">MP3:</span> Sandboxing / isolation &mdash; if guest OS crashes or malware is executed, it only infects the VM and does not affect the host machine.</li>
+              <li><span class="mp-tag">MP4:</span> Provides an Instruction Set Architecture (ISA) different from the host computer's processor.</li>
+            </ul>
+          </li>
+          <li><strong>Limitations (Any 2):</strong>
+            <ul>
+              <li><span class="mp-tag">MP5:</span> Degraded performance &mdash; VM is less efficient than bare-metal hardware because resource access is translated through the hypervisor.</li>
+              <li><span class="mp-tag">MP6:</span> Resource contention &mdash; running multiple VMs strains host RAM, CPU, and storage, slowing usability if host hardware lacks power.</li>
+              <li><span class="mp-tag">MP7:</span> Dependent on host stability &mdash; failure or weakness in the host operating system causes all guest VMs to crash.</li>
+              <li><span class="mp-tag">MP8:</span> Not all specialized hardware/peripherals can be effectively emulated.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2: OS MANAGEMENT: PAGING VS SEGMENTATION & PCB (8 MARKS) -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Operating System Management: Paging, Segmentation & PCB</div>
+        <span class="q-citation">Source: Chapter 20 Syllabus 9618.3.3.2 - 9618.3.3.4</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <!-- 2(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe the purpose of a <em>Process Control Block (PCB)</em> and identify three specific items of data stored within it. [4]</div>
+      <textarea class="input-text" id="ans-q2-a" placeholder=""></textarea>
+    </div>
+
+    <!-- 2(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Distinguish between <em>Paging</em> and <em>Segmentation</em> as virtual memory management techniques. Provide four distinct points of contrast. [4]</div>
+      <textarea class="input-text" id="ans-q2-b" style="min-height: 110px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q2">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 2</div>
+      <div class="ms-content">
+        <p><strong>2(a) Process Control Block (PCB) (Max 4 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Purpose (1 mark):</span> A data structure maintained by the Operating System kernel that stores all execution state and context needed to manage, schedule, and resume a process when CPU control is switched.</li>
+          <li><span class="mp-tag">Stored Items (Any 3, 1 mark each):</span>
+            <ul>
+              <li>Process Identifier (PID) and current process state (Ready, Running, Blocked/Waiting).</li>
+              <li>Program Counter (PC) address and processor register values (Accumulator, Index Registers).</li>
+              <li>Memory management information (pointers to page tables or segment tables, base and limit registers).</li>
+              <li>Process priority / CPU scheduling parameters (time slice consumed, remaining burst time).</li>
+              <li>Accounting information and list of open files / allocated I/O devices.</li>
+            </ul>
+          </li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>2(b) Paging vs Segmentation (1 mark per distinct comparative pair, Max 4):</strong></p>
+        <ol>
+          <li><span class="mp-tag">Block Size:</span> Paging divides memory into <strong>fixed-size blocks</strong> (pages and page frames), whereas Segmentation divides memory into <strong>variable-sized logical blocks</strong>.</li>
+          <li><span class="mp-tag">Perspective:</span> Paging is a <strong>physical division</strong> performed automatically by the OS/hardware (transparent to programmer), whereas Segmentation is a <strong>logical division</strong> reflecting program structure (modules, functions, arrays).</li>
+          <li><span class="mp-tag">Address Translation:</span> Paging addresses consist of [Page number, Offset], whereas Segmentation addresses consist of [Segment number, Offset] verified against a Segment Limit.</li>
+          <li><span class="mp-tag">Fragmentation:</span> Paging can result in <strong>internal fragmentation</strong> (unused space in the final page frame), whereas Segmentation leads to <strong>external fragmentation</strong> (scattered non-contiguous holes in physical RAM).</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3: TRANSLATION PIPELINE: LEXICAL & SYNTAX ANALYSIS (6 MARKS) -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Compiler Stages: Lexical Analysis, Syntax Analysis & Symbol Table</div>
+        <span class="q-citation">Source: Chapter 20 Syllabus 9618.3.3.6</span>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <!-- 3(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe three distinct tasks performed during the <em>Lexical Analysis</em> stage of compilation. [3]</div>
+      <textarea class="input-text" id="ans-q3-a" placeholder=""></textarea>
+    </div>
+
+    <!-- 3(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain how the <em>Syntax Analysis</em> stage uses the tokens produced by lexical analysis and state two errors it detects. [3]</div>
+      <textarea class="input-text" id="ans-q3-b" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q3">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 3</div>
+      <div class="ms-content">
+        <p><strong>3(a) Tasks in Lexical Analysis (Any 3, 1 mark each):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Strips whitespace characters, line indentations, and comment statements from source code.</li>
+          <li><span class="mp-tag">MP2:</span> Converts recognized language keywords, mathematical operators, and variable identifiers into standardized internal <em>tokens</em> (key-value pairs).</li>
+          <li><span class="mp-tag">MP3:</span> Populates the <em>Symbol Table</em> with identifier names, data types, scope, and memory addresses.</li>
+          <li><span class="mp-tag">MP4:</span> Performs initial validation on character strings and detects lexical errors (e.g. invalid characters in identifiers, malformed constants).</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>3(b) Syntax Analysis & Error Detection (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Process (1 mark):</span> Checks the incoming sequence of tokens against the grammatical rules of the programming language (using Backus-Naur Form BNF or syntax diagrams) to construct an Abstract Syntax Tree (AST) or parse tree.</li>
+          <li><span class="mp-tag">Errors Detected (Any 2 for 1 mark each):</span>
+            <ul>
+              <li>Unmatched / missing parentheses, brackets or quotation marks (e.g. `(a + b * c`).</li>
+              <li>Missing semicolons, colons, or statement terminators.</li>
+              <li>Incorrect statement structure (e.g. missing `THEN` following an `IF`, or missing loop termination keyword).</li>
+              <li>Operator placement errors (e.g. `a + * b`).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4: RPN CONVERSIONS & BINARY EXPRESSION TREES (9 MARKS) -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Reverse Polish Notation (RPN) Conversions & Expression Trees</div>
+        <span class="q-citation">Source: 9618/31/M/J/26 Q7(a)(b) & 9618/32/M/J/26 Q6(a)(b)</span>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <!-- 4(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Write the following infix expression in Reverse Polish Notation (RPN). Show any intermediate step. [2]</div>
+      <div class="code-box">21 * (15 – 3 + 8) / 7</div>
+      <input type="text" class="input-line" id="ans-q4-a" placeholder="">
+    </div>
+
+    <!-- 4(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write the following infix expression in Reverse Polish Notation (RPN): [2]</div>
+      <div class="code-box">16 + ((9 – 7) / (18 + 6))</div>
+      <input type="text" class="input-line" id="ans-q4-b" placeholder="">
+    </div>
+
+    <!-- 4(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Write the following RPN expression in standard infix form, maintaining proper operator precedence with brackets: [3]</div>
+      <div class="code-box">c d + a b – a c - * /</div>
+      <input type="text" class="input-line" id="ans-q4-c" placeholder="">
+    </div>
+
+    <!-- 4(d) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(d) Convert the following RPN expression into infix form: [2]</div>
+      <div class="code-box">6  15 + 20  3 - - 27  9 * /</div>
+      <input type="text" class="input-line" id="ans-q4-d" placeholder="">
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q4">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 4</div>
+      <div class="ms-content">
+        <p><strong>4(a) Infix to RPN &mdash; 21 * (15 – 3 + 8) / 7 (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> `21 15 3 –`</li>
+          <li><span class="mp-tag">MP2:</span> `8 + * 7 /`</li>
+          <li><strong>Final Correct RPN:</strong> <code style="font-weight:bold; color:#0369a1;">21 15 3 - 8 + * 7 /</code></li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>4(b) Infix to RPN &mdash; 16 + ((9 – 7) / (18 + 6)) (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> `16 9 7 –`</li>
+          <li><span class="mp-tag">MP2:</span> `18 6 + / +`</li>
+          <li><strong>Final Correct RPN:</strong> <code style="font-weight:bold; color:#0369a1;">16 9 7 - 18 6 + / +</code></li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>4(c) RPN to Infix &mdash; c d + a b – a c - * / (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> `(c + d)`</li>
+          <li><span class="mp-tag">MP2:</span> `(a - b) * (a - c)`</li>
+          <li><span class="mp-tag">MP3:</span> Division connecting numerator and denominator: `/( MP2 )`</li>
+          <li><strong>Final Correct Infix:</strong> <code style="font-weight:bold; color:#0369a1;">(c + d) / ((a - b) * (a - c))</code></li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>4(d) RPN to Infix &mdash; 6 15 + 20 3 - - 27 9 * / (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> `((6 + 15) - (20 - 3))` or `(6 + 15 - (20 - 3))` in numerator.</li>
+          <li><span class="mp-tag">MP2:</span> `(27 * 9)` in denominator with dividing slash.</li>
+          <li><strong>Final Correct Infix:</strong> <code style="font-weight:bold; color:#0369a1;">((6 + 15) - (20 - 3)) / (27 * 9)</code> or <code style="font-weight:bold; color:#0369a1;">(6 + 15 - (20 - 3)) / (27 * 9)</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5: STACK EVALUATION ALGORITHM & TRACE TABLES (9 MARKS) -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Stack Algorithm for RPN Evaluation & Detailed Stack Trace Table</div>
+        <span class="q-citation">Source: 9618/33/M/J/26 Q7(a)(b)(c)</span>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <!-- 5(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Outline the process of using a stack to evaluate an expression written in Reverse Polish Notation (RPN). [3]</div>
+      <textarea class="input-text" id="ans-q5-a" placeholder=""></textarea>
+    </div>
+
+    <!-- 5(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Convert the following infix expression into RPN: [2]</div>
+      <div class="code-box">((18 – 15 + 3) * 5) / 12</div>
+      <input type="text" class="input-line" id="ans-q5-b" placeholder="">
+    </div>
+
+    <!-- 5(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) The following RPN expression is to be evaluated: [4]</div>
+      <div class="code-box">16  3 * 36  6 / 18  6 - * +</div>
+      <p style="font-size: 13.5px; margin-bottom: 8px;">Complete the stack trace table below to show the changing contents of the stack as each token is processed from left to right. Leave unused top cells blank.</p>
+      
+      <div style="overflow-x: auto;">
+        <table class="exam-table" style="text-align: center;">
+          <thead>
+            <tr>
+              <th style="text-align:center; width: 60px;">Stack Level</th>
+              <th>16</th><th>3</th><th>*</th><th>36</th><th>6</th><th>/</th><th>18</th><th>6</th><th>-</th><th>*</th><th>+</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:bold; background:#f1f5f9;">Top (L3)</td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-3-1" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-3-2" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-3-3" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-3-4" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-3-5" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-3-6" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-3-7" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-3-8" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-3-9" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-3-10" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-3-11" placeholder=""></td>
+            </tr>
+            <tr>
+              <td style="font-weight:bold; background:#f1f5f9;">Mid (L2)</td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-2-1" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-2-2" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-2-3" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-2-4" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-2-5" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-2-6" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-2-7" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-2-8" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-2-9" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-2-10" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-2-11" placeholder=""></td>
+            </tr>
+            <tr>
+              <td style="font-weight:bold; background:#f1f5f9;">Base (L1)</td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-1-1" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-1-2" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-1-3" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-1-4" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-1-5" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-1-6" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-1-7" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-1-8" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-1-9" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-1-10" placeholder=""></td>
+              <td><input type="text" style="width:38px; text-align:center;" id="stk-1-11" placeholder=""></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q5">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 5</div>
+      <div class="ms-content">
+        <p><strong>5(a) Stack Algorithm for RPN Evaluation (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> The RPN expression is scanned/read from left to right.</li>
+          <li><span class="mp-tag">MP2:</span> If the next element/token is an operand (number), it is pushed onto the stack.</li>
+          <li><span class="mp-tag">MP3:</span> If the next element is an operator, the top two operands are popped from the stack...</li>
+          <li><span class="mp-tag">MP4:</span> ...the operator is evaluated on them, and the resulting value is pushed back onto the stack.</li>
+          <li><span class="mp-tag">MP5:</span> The process repeats until the entire expression has been scanned, leaving the single final result on top of the stack.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>5(b) Infix to RPN &mdash; ((18 – 15 + 3) * 5) / 12 (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> `18 15 - 3 +`</li>
+          <li><span class="mp-tag">MP2:</span> `5 * 12 /`</li>
+          <li><strong>Final Correct Expression:</strong> <code style="font-weight:bold; color:#0369a1;">18 15 - 3 + 5 * 12 /</code></li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>5(c) Stack Trace Table (Max 4 marks):</strong></p>
+        <p><em>(Examiner Rule: 1 mark per correct key column ring; no operators or letters allowed in stack contents)</em></p>
+        <div style="overflow-x:auto;">
+          <table class="exam-table" style="text-align:center; font-family:ui-monospace, monospace;">
+            <thead>
+              <tr style="background:#1e1b4b; color:white;">
+                <th>Token</th><th>16</th><th>3</th><th>*</th><th>36</th><th>6</th><th>/</th><th>18</th><th>6</th><th>-</th><th>*</th><th>+</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:bold;">L3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>6</td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td style="font-weight:bold;">L2</td><td></td><td>3</td><td></td><td>36</td><td>6</td><td></td><td>18</td><td>18</td><td>12</td><td></td><td></td>
+              </tr>
+              <tr>
+                <td style="font-weight:bold;">L1</td><td>16</td><td>16</td><td>48</td><td>48</td><td>48</td><td>6</td><td>6</td><td>6</td><td>6</td><td>72</td><td>120</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 6px;"><strong>Final Stack Result:</strong> <strong>120</strong> (after interim results: 48, 6, 12, 72).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION B: CHAPTER 21 — SECURITY (35 MARKS)               -->
+  <!-- ========================================================= -->
+  <div class="section-banner">
+    <span>SECTION B: CHAPTER 21 — SECURITY &amp; CRYPTOGRAPHY</span>
+    <span class="badge">Total: 35 Marks</span>
+  </div>
+
+  <!-- QUESTION 6: SYMMETRIC VS ASYMMETRIC KEY CRYPTOGRAPHY (5 MARKS) -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Cryptographic Fundamentals: Symmetric vs Asymmetric Keys</div>
+        <span class="q-citation">Source: 9618/31/M/J/26 Q8(a) & 9618/32/M/J/26 Q8(a)</span>
+      </div>
+      <span class="marks-badge">5 Marks</span>
+    </div>
+
+    <!-- 6(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Define the following asymmetric key encryption terms: [2]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight:600; font-size:13px;">(i) Cipher text:</label>
+        <textarea class="input-text" id="ans-q6-a-i" style="min-height:50px;" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight:600; font-size:13px;">(ii) Public key:</label>
+        <textarea class="input-text" id="ans-q6-a-ii" style="min-height:50px;" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- 6(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Describe three key differences between symmetric key encryption and asymmetric key cryptography. [3]</div>
+      <textarea class="input-text" id="ans-q6-b" style="min-height: 90px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q6">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 6</div>
+      <div class="ms-content">
+        <p><strong>6(a)(i) Cipher Text (1 mark):</strong></p>
+        <p>Text encrypted from plain text using an encryption algorithm // The unintelligible result of putting plain text through an encryption key and mathematical algorithm.</p>
+        <p style="margin-top: 8px;"><strong>6(a)(ii) Public Key (1 mark):</strong></p>
+        <p>A cryptographic key that can be made publicly available and obtained by anyone to encrypt messages intended for the owner // A key mathematically linked to a matching private key in an asymmetric pair // A key used by any recipient to decrypt a digital signature.</p>
+        <p style="margin-top: 10px;"><strong>6(b) Differences between Symmetric and Asymmetric (Any 3, 1 mark each):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> <strong>Number of keys:</strong> Symmetric uses a single shared secret key for both encryption and decryption, whereas asymmetric uses a mathematically linked key pair (public key and private key).</li>
+          <li><span class="mp-tag">MP2:</span> <strong>Key distribution:</strong> Symmetric suffers from the "key distribution problem" (how to securely transmit the shared secret key over an insecure channel), whereas asymmetric solves this because the public key can be openly published.</li>
+          <li><span class="mp-tag">MP3:</span> <strong>Computational speed / Efficiency:</strong> Symmetric algorithms (e.g. AES) are computationally faster and require fewer CPU cycles, making them ideal for bulk data transfer; asymmetric algorithms (e.g. RSA) require complex modular arithmetic and are significantly slower.</li>
+          <li><span class="mp-tag">MP4:</span> <strong>Key length:</strong> Asymmetric encryption requires substantially larger key sizes (e.g. 2048-bit or 4096-bit RSA) to achieve the same security equivalent as a much smaller symmetric key (e.g. 128-bit or 256-bit AES).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7: ASYMMETRIC KEY TRANSMISSION SEQUENCES (8 MARKS) -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Asymmetric Key Transmission & Non-Repudiation Protocols</div>
+        <span class="q-citation">Source: 9618/31/M/J/26 Q8(b) & 9618/32/M/J/26 Q8(b)</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <!-- 7(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Outline the step-by-step process that allows an individual to use asymmetric key encryption to send a <strong>private, confidential message</strong> to an organisation. [4]</div>
+      <textarea class="input-text" id="ans-q7-a" style="min-height: 90px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 7(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Outline the step-by-step process that allows a business to use asymmetric encryption keys to send a <strong>verified message</strong> (providing authenticity and non-repudiation) to a group of customers. [4]</div>
+      <textarea class="input-text" id="ans-q7-b" style="min-height: 90px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q7">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 7</div>
+      <div class="ms-content">
+        <p><strong>7(a) Confidential Message Transmission to an Organisation (Max 4 marks):</strong></p>
+        <p><em>(Examiner Rule: The logical sequence of steps is essential)</em></p>
+        <ol>
+          <li><span class="mp-tag">MP1:</span> The organisation generates a mathematically linked pair of asymmetric keys (public key and private key).</li>
+          <li><span class="mp-tag">MP2:</span> The organisation makes its public key openly available to the individual (or publishes it on a public repository/certificate).</li>
+          <li><span class="mp-tag">MP3:</span> The individual uses the organisation's <strong>public key</strong> to encrypt the confidential plaintext message into ciphertext.</li>
+          <li><span class="mp-tag">MP4:</span> The individual transmits the ciphertext over the network to the organisation.</li>
+          <li><span class="mp-tag">MP5:</span> The organisation decrypts the ciphertext using its matching <strong>private key</strong> (which only the organisation possesses).</li>
+        </ol>
+        <p style="margin-top: 10px;"><strong>7(b) Verified Message Broadcast & Non-Repudiation (Max 4 marks):</strong></p>
+        <ol>
+          <li><span class="mp-tag">MP1:</span> The business organisation generates an asymmetric key pair.</li>
+          <li><span class="mp-tag">MP2:</span> The organisation makes its <strong>public key</strong> readily accessible to all customers (e.g. hosted on a verified certificate on its website).</li>
+          <li><span class="mp-tag">MP3:</span> The organisation encrypts the message (or its cryptographic hash) using its own <strong>private key</strong>.</li>
+          <li><span class="mp-tag">MP4:</span> The organisation sends the encrypted message / signature to the group of customers.</li>
+          <li><span class="mp-tag">MP5:</span> Any customer who receives the message can decrypt it using the organisation's widely available <strong>public key</strong>.</li>
+          <li><span class="mp-tag">MP6:</span> Successful decryption proves conclusively that the message originated from the organisation (authenticity) and that the sender cannot deny having sent it (non-repudiation).</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 8: DIGITAL SIGNATURES & PUBLIC KEY INFRASTRUCTURE (PKI) (8 MARKS) -->
+  <div class="q-card" id="card-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Digital Signatures, Digital Certificates & Public Key Infrastructure</div>
+        <span class="q-citation">Source: Chapter 21 Syllabus 9618.3.4.2 & 9618.3.4.3</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <!-- 8(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain the complete procedure for generating and verifying a <em>Digital Signature</em> to ensure message integrity and authenticity. [5]</div>
+      <textarea class="input-text" id="ans-q8-a" style="min-height: 110px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 8(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Describe the role of a <em>Certificate Authority (CA)</em> in issuing a digital certificate and state two items of information contained within a digital certificate. [3]</div>
+      <textarea class="input-text" id="ans-q8-b" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q8">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 8</div>
+      <div class="ms-content">
+        <p><strong>8(a) Digital Signature Generation & Verification (Max 5 marks):</strong></p>
+        <ul>
+          <li><strong>Generation Phase:</strong>
+            <ul>
+              <li><span class="mp-tag">MP1:</span> A cryptographic hashing algorithm (e.g. SHA-256) is executed on the plaintext message to generate a fixed-size <em>message digest</em>.</li>
+              <li><span class="mp-tag">MP2:</span> The sender encrypts the message digest using the sender's <strong>private key</strong> to form the digital signature.</li>
+              <li><span class="mp-tag">MP3:</span> The digital signature is bundled and appended to the original message for transmission.</li>
+            </ul>
+          </li>
+          <li><strong>Verification Phase:</strong>
+            <ul>
+              <li><span class="mp-tag">MP4:</span> The recipient decrypts the digital signature using the sender's <strong>public key</strong> to recover the decrypted hash.</li>
+              <li><span class="mp-tag">MP5:</span> The recipient recalculates the hash independently from the received plaintext using the identical hashing algorithm.</li>
+              <li><span class="mp-tag">MP6:</span> The recipient compares both hashes: if identical, it proves data integrity (no tampering) and authenticates the sender.</li>
+            </ul>
+          </li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>8(b) Certificate Authority (CA) & Certificate Contents (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Role of CA (1 mark):</span> A trusted third-party organisation that validates the identity of the certificate applicant and signs the digital certificate with the CA's private key, binding a verified public key to the entity's identity.</li>
+          <li><span class="mp-tag">Contents of Digital Certificate (Any 2, 1 mark each):</span>
+            <ul>
+              <li>Subject name / Organisation domain name (e.g. `example.com`).</li>
+              <li>Subject's Public Key and key algorithm specification.</li>
+              <li>Digital signature of the issuing Certificate Authority.</li>
+              <li>Serial number of the certificate.</li>
+              <li>Validity period (start date and expiration date).</li>
+              <li>Hashing algorithm used (e.g. SHA-256 with RSA).</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 9: SSL / TLS PROTOCOL & THE HANDSHAKE SEQUENCE (8 MARKS) -->
+  <div class="q-card" id="card-q9">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 9: Secure Sockets Layer (SSL) / Transport Layer Security (TLS)</div>
+        <span class="q-citation">Source: Chapter 21 Syllabus 9618.3.4.4</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <!-- 9(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe the purpose of the SSL/TLS protocol and state at which layer of the TCP/IP protocol stack it operates. [2]</div>
+      <textarea class="input-text" id="ans-q9-a" style="min-height: 50px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 9(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Outline the sequential steps involved in the <em>SSL/TLS Handshake protocol</em> when a client browser establishes a secure session with an e-commerce web server. [4]</div>
+      <textarea class="input-text" id="ans-q9-b" style="min-height: 100px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 9(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain why symmetric key encryption is utilized for subsequent application data transmission after completing the SSL/TLS handshake, rather than continuing with asymmetric cryptography. [2]</div>
+      <textarea class="input-text" id="ans-q9-c" style="min-height: 55px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q9">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 9</div>
+      <div class="ms-content">
+        <p><strong>9(a) SSL/TLS Purpose & Layer (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Purpose (1 mark):</span> Provides end-to-end data confidentiality, integrity, and server authentication for network communications over an insecure network (e.g. HTTP over TLS &rarr; HTTPS).</li>
+          <li><span class="mp-tag">Layer (1 mark):</span> Operates between the <strong>Application layer</strong> and the <strong>Transport layer</strong> (or at the top of the Transport layer / Session layer in OSI).</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>9(b) SSL/TLS Handshake Steps (Max 4 marks):</strong></p>
+        <ol>
+          <li><span class="mp-tag">MP1:</span> Client sends a <em>ClientHello</em> message specifying supported TLS version, supported cipher suites, and a client random string.</li>
+          <li><span class="mp-tag">MP2:</span> Server replies with a <em>ServerHello</em> selecting the cipher suite, providing the server random string and sending its <strong>digital certificate</strong> (containing the server's public key).</li>
+          <li><span class="mp-tag">MP3:</span> Client authenticates the server's certificate against the trusted root Certificate Authorities stored in the browser/OS.</li>
+          <li><span class="mp-tag">MP4:</span> Client generates a <em>Pre-Master Secret</em>, encrypts it with the server's <strong>public key</strong>, and transmits it to the server.</li>
+          <li><span class="mp-tag">MP5:</span> Server decrypts the Pre-Master Secret using its <strong>private key</strong>.</li>
+          <li><span class="mp-tag">MP6:</span> Both client and server independently derive identical symmetric <strong>session keys</strong> from the Pre-Master Secret and random strings, and switch to encrypted communication.</li>
+        </ol>
+        <p style="margin-top: 10px;"><strong>9(c) Reason for Switching to Symmetric Encryption (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Asymmetric encryption involves computationally intensive modular calculations on very large integers, resulting in significant CPU overhead and high latency for bulk data.</li>
+          <li><span class="mp-tag">MP2:</span> Symmetric encryption algorithms (e.g. AES) are much faster and computationally efficient, allowing high-throughput transmission with minimal processing latency once the secret session key has been securely exchanged.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 10: QUANTUM CRYPTOGRAPHY & QUANTUM KEY DISTRIBUTION (QKD) (6 MARKS) -->
+  <div class="q-card" id="card-q10">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 10: Quantum Cryptography &amp; Quantum Key Distribution (QKD)</div>
+        <span class="q-citation">Source: 9618/33/M/J/26 Q8(a)(b)</span>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <!-- 10(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe the primary purpose of quantum cryptography. [2]</div>
+      <textarea class="input-text" id="ans-q10-a" style="min-height: 55px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 10(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Outline two benefits and two drawbacks of quantum cryptography. [4]</div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Benefit 1:</label>
+        <textarea class="input-text" id="ans-q10-b-ben1" style="min-height: 48px;" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Benefit 2:</label>
+        <textarea class="input-text" id="ans-q10-b-ben2" style="min-height: 48px;" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Drawback 1:</label>
+        <textarea class="input-text" id="ans-q10-b-drw1" style="min-height: 48px;" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Drawback 2:</label>
+        <textarea class="input-text" id="ans-q10-b-drw2" style="min-height: 48px;" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q10">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 10</div>
+      <div class="ms-content">
+        <p><strong>10(a) Purpose of Quantum Cryptography (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> To provide a significantly more secure method of cryptographic key exchange than current mathematical methods // to generate virtually unbreakable encryption keys // to reliably detect any eavesdropping attempts.</li>
+          <li><span class="mp-tag">MP2:</span> Uses the fundamental laws of quantum physics (such as photon spin/polarization and quantum superposition) rather than mathematical computational complexity.</li>
+          <li><span class="mp-tag">MP3:</span> To provide long-term forward secrecy guaranteed to withstand attacks from future quantum computers.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>10(b) Benefits & Drawbacks of Quantum Cryptography (1 mark each, Max 2 benefits + 2 drawbacks):</strong></p>
+        <ul>
+          <li><strong>Benefits (Any 2):</strong>
+            <ul>
+              <li><span class="mp-tag">MP1:</span> Eavesdropping detection &mdash; according to the Heisenberg Uncertainty Principle and No-Cloning Theorem, any observation or interception of photons alters their quantum state, alerting sender and receiver to abort the key transmission.</li>
+              <li><span class="mp-tag">MP2:</span> Keys cannot be cloned or duplicated without disturbing the quantum channel.</li>
+              <li><span class="mp-tag">MP3:</span> Virtually unhackable security for sensitive financial, governmental, and critical infrastructure communication.</li>
+            </ul>
+          </li>
+          <li><strong>Drawbacks (Any 2):</strong>
+            <ul>
+              <li><span class="mp-tag">MP4:</span> Short transmission distances &mdash; optical fiber attenuation and photon loss limit quantum key distribution to relatively short distances (typically 100&ndash;200 km) without trusted repeater nodes.</li>
+              <li><span class="mp-tag">MP5:</span> Extremely high implementation costs &mdash; requires dedicated optical fiber lines, single-photon detectors, and cryogenic hardware.</li>
+              <li><span class="mp-tag">MP6:</span> Hardware / Technology limitations &mdash; technology to fully scale and integrate quantum cryptography into standard public Internet infrastructure is not yet widely available.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM FOOTER -->
+  <div style="text-align: center; margin: 36px 0 20px 0;">
+    <button class="btn btn-submit" style="padding: 12px 28px; font-size: 15px;" onclick="submitExamAndGenerateReport()">
+      📥 Complete Exam &amp; Export Diagnostic Transcript
+    </button>
+  </div>
+
+</div>
+
+<!-- JAVASCRIPT EXAM CONTROLLER -->
+<script>
+// ==========================================
+// EXAM TIMER (1 HOUR 30 MINS = 5400 SECONDS)
+// ==========================================
+let totalSeconds = 5400;
+let timerRunning = true;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  let formatted = 
+    String(hrs).padStart(2, '0') + ':' + 
+    String(mins).padStart(2, '0') + ':' + 
+    String(secs).padStart(2, '0');
+  let el = document.getElementById('exam-timer');
+  if (el) el.textContent = formatted;
+
+  if (totalSeconds <= 600) {
+    if (el) el.style.color = '#dc2626';
+  }
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (timerRunning) {
+      if (totalSeconds > 0) {
+        totalSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        alert('⏰ Official Exam Time Expired (1 Hour 30 Mins)! Please submit your exam.');
+      }
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  let btn = document.getElementById('timer-toggle-btn');
+  if (btn) btn.textContent = timerRunning ? '⏸️ Pause' : '▶️ Resume';
+}
+
+function resetTimer() {
+  if (confirm('Are you sure you want to reset the exam timer back to 01:30:00?')) {
+    totalSeconds = 5400;
+    timerRunning = true;
+    updateTimerDisplay();
+    let btn = document.getElementById('timer-toggle-btn');
+    if (btn) btn.textContent = '⏸️ Pause';
+  }
+}
+
+startTimer();
+
+// ==========================================
+// TOGGLE MARK SCHEMES
+// ==========================================
+let msVisible = false;
+function toggleMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 10; i++) {
+    let el = document.getElementById('ms-q' + i);
+    if (el) {
+      if (msVisible) el.classList.add('show');
+      else el.classList.remove('show');
+    }
+  }
+  let btn = document.getElementById('ms-toggle-btn');
+  if (btn) btn.textContent = msVisible ? '🙈 Hide Mark Schemes' : '👁️ Toggle Mark Schemes';
+}
+
+// ==========================================
+// SUBMIT EXAM & GENERATE TRANSCRIPT
+// ==========================================
+function submitExamAndGenerateReport() {
+  let timeSpentSecs = 5400 - totalSeconds;
+  let spentHrs = Math.floor(timeSpentSecs / 3600);
+  let spentMins = Math.floor((timeSpentSecs % 3600) / 60);
+  let spentSecs = timeSpentSecs % 60;
+  let timeStr = `${String(spentHrs).padStart(2, '0')}:${String(spentMins).padStart(2, '0')}:${String(spentSecs).padStart(2, '0')}`;
+
+  let inputs = document.querySelectorAll('textarea, input[type="text"]');
+  let filledCount = 0;
+  let responses = {};
+
+  inputs.forEach(inp => {
+    if (inp.value && inp.value.trim() !== '') filledCount++;
+    if (inp.id) responses[inp.id] = inp.value ? inp.value.trim() : '';
+  });
+
+  let totalInputs = inputs.length;
+  let completionPct = Math.round((filledCount / totalInputs) * 100);
+
+  let transcript = `=======================================================================\n` +
+    `CAMBRIDGE INTERNATIONAL AS & A LEVEL COMPUTER SCIENCE (9618)\n` +
+    `PAPER 3 ADVANCED THEORY: MASTER EXAM - CHAPTERS 20 & 21 (75 MARKS)\n` +
+    `CANDIDATE EXAM SUBMISSION & DIAGNOSTIC TRANSCRIPT\n` +
+    `=======================================================================\n` +
+    `Date & Time of Submission: ${new Date().toISOString()}\n` +
+    `Time Elapsed: ${timeStr} (Allocated: 01:30:00)\n` +
+    `Completion Rate: ${filledCount} / ${totalInputs} fields answered (${completionPct}%)\n` +
+    `Exam Total Marks: 75 Marks\n` +
+    `  - Section A (Chapter 20: System Software): 40 Marks\n` +
+    `  - Section B (Chapter 21: Security & Cryptography): 35 Marks\n` +
+    `=======================================================================\n\n` +
+    `--- CANDIDATE DETAILED RESPONSES ---\n\n`;
+
+  // Section A
+  transcript += `=== SECTION A: CHAPTER 20 — SYSTEM SOFTWARE (40 MARKS) ===\n\n`;
+  transcript += `[Q1(a) Virtual Machine Meaning & Hypervisor]\n${responses['ans-q1-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q1(b) VM Benefits & Limitations]\n` +
+    `  Benefit 1: ${responses['ans-q1-b-ben1'] || '[Unanswered]'}\n` +
+    `  Benefit 2: ${responses['ans-q1-b-ben2'] || '[Unanswered]'}\n` +
+    `  Limitation 1: ${responses['ans-q1-b-lim1'] || '[Unanswered]'}\n` +
+    `  Limitation 2: ${responses['ans-q1-b-lim2'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q2(a) Process Control Block (PCB) Purpose & Items]\n${responses['ans-q2-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q2(b) Paging vs Segmentation Distinctions]\n${responses['ans-q2-b'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q3(a) Lexical Analysis Stage Tasks]\n${responses['ans-q3-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q3(b) Syntax Analysis & Error Detection]\n${responses['ans-q3-b'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q4(a) Infix to RPN: 21 * (15 - 3 + 8) / 7]\n${responses['ans-q4-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q4(b) Infix to RPN: 16 + ((9 - 7) / (18 + 6))]\n${responses['ans-q4-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q4(c) RPN to Infix: c d + a b - a c - * /]\n${responses['ans-q4-c'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q4(d) RPN to Infix: 6 15 + 20 3 - - 27 9 * /]\n${responses['ans-q4-d'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q5(a) Stack Algorithm for RPN Evaluation Process]\n${responses['ans-q5-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q5(b) Infix to RPN: ((18 - 15 + 3) * 5) / 12]\n${responses['ans-q5-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q5(c) Stack Trace Table for '16 3 * 36 6 / 18 6 - * +']\n`;
+  let tokens = ['16', '3', '*', '36', '6', '/', '18', '6', '-', '*', '+'];
+  for (let lvl = 3; lvl >= 1; lvl--) {
+    let rowStr = `  L${lvl}: `;
+    for (let c = 1; c <= 11; c++) {
+      let val = responses[`stk-${lvl}-${c}`] || '-';
+      rowStr += val.padEnd(6);
+    }
+    transcript += rowStr + `\n`;
+  }
+  transcript += `\n`;
+
+  // Section B
+  transcript += `=== SECTION B: CHAPTER 21 — SECURITY & CRYPTOGRAPHY (35 MARKS) ===\n\n`;
+  transcript += `[Q6(a)(i) Cipher Text Definition]\n${responses['ans-q6-a-i'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q6(a)(ii) Public Key Definition]\n${responses['ans-q6-a-ii'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q6(b) Symmetric vs Asymmetric Cryptography Differences]\n${responses['ans-q6-b'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q7(a) Asymmetric Transmission for Confidentiality]\n${responses['ans-q7-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q7(b) Asymmetric Transmission for Authenticity & Non-Repudiation]\n${responses['ans-q7-b'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q8(a) Digital Signature Generation & Verification Procedure]\n${responses['ans-q8-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q8(b) Certificate Authority (CA) Role & Certificate Contents]\n${responses['ans-q8-b'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q9(a) SSL/TLS Protocol Purpose & Network Layer]\n${responses['ans-q9-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q9(b) SSL/TLS Handshake Protocol Steps]\n${responses['ans-q9-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q9(c) Reason for Switching to Symmetric Session Keys]\n${responses['ans-q9-c'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q10(a) Purpose of Quantum Cryptography]\n${responses['ans-q10-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q10(b) Quantum Cryptography Benefits & Drawbacks]\n` +
+    `  Benefit 1: ${responses['ans-q10-b-ben1'] || '[Unanswered]'}\n` +
+    `  Benefit 2: ${responses['ans-q10-b-ben2'] || '[Unanswered]'}\n` +
+    `  Drawback 1: ${responses['ans-q10-b-drw1'] || '[Unanswered]'}\n` +
+    `  Drawback 2: ${responses['ans-q10-b-drw2'] || '[Unanswered]'}\n\n`;
+
+  transcript += `=======================================================================\n` +
+    `END OF EXAM TRANSCRIPT\n` +
+    `=======================================================================\n`;
+
+  let blob = new Blob([transcript], { type: 'text/plain;charset=utf-8' });
+  let a = document.createElement('a');
+  let nowStr = new Date().toISOString().slice(0,10);
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Master_Exam_Ch20_21_Submission_${nowStr}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  alert(`✅ Exam successfully submitted!\n\nCompletion: ${completionPct}% (${filledCount}/${totalInputs} fields)\nElapsed Time: ${timeStr}\n\nDiagnostic transcript file downloaded.`);
+}
+
+function renderAllMath() {
+  if (typeof renderMathInElement !== 'undefined') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });
+  }
+}
+</script>
+</body>
+</html>

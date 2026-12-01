@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Master Revision: Chapters 22 & 23</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e1b4b;
+  --primary-accent: #2563eb;
+  --sec-color: #0d9488;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #0b0f19;
+  --surface: #131b2e;
+  --card-bg: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e1b4b, #1e3a8a, #047857); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 6px; }
+
+/* TABS */
+.tab-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.tab-btn { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.tab-btn:hover { background: #1e293b; color: #ffffff; }
+.tab-btn.active { background: var(--primary-accent); color: white; border-color: var(--primary-accent); box-shadow: 0 2px 8px rgba(37,99,235,0.4); }
+
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+.card-title { font-size: 19px; font-weight: 700; color: #38bdf8; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+
+/* CALLOUTS */
+.callout { border-left: 4px solid var(--accent-cyan); background: rgba(2, 132, 199, 0.1); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; border: 1px solid rgba(2, 132, 199, 0.2); border-left-width: 4px; }
+.callout.exam-tip { border-left-color: var(--accent-red); background: rgba(220, 38, 38, 0.1); border-color: rgba(220, 38, 38, 0.2); border-left-width: 4px; }
+.callout.concept { border-left-color: var(--accent-purple); background: rgba(124, 58, 237, 0.1); border-color: rgba(124, 58, 237, 0.2); border-left-width: 4px; }
+.callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+/* TABLES */
+table.dark-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+table.dark-table th, table.dark-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+table.dark-table th { background: #1e293b; color: #38bdf8; font-weight: 700; }
+table.dark-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+
+/* DIAGRAM CONTAINER */
+.diagram-container { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; }
+.diagram-caption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+
+/* FLASHCARDS */
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 20px 0; }
+.flashcard { background: #1e293b; border: 1px solid var(--border); border-radius: 10px; padding: 18px; cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+.flashcard:hover { transform: translateY(-3px); border-color: #38bdf8; }
+.fc-q { font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 10px; }
+.fc-tag { display: inline-block; font-size: 11px; background: rgba(56,189,248,0.2); color: #38bdf8; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
+.fc-ans { font-size: 13px; color: #94a3b8; display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #334155; line-height: 1.5; }
+.fc-ans.visible { display: block; color: #a7f3d0; }
+</style>
+<script>
+function showTab(tabId) {
+  var panes = document.getElementsByClassName("tab-pane");
+  for (var i = 0; i < panes.length; i++) { panes[i].classList.remove("active"); }
+  var btns = document.getElementsByClassName("tab-btn");
+  for (var i = 0; i < btns.length; i++) { btns[i].classList.remove("active"); }
+  document.getElementById(tabId).classList.add("active");
+  event.currentTarget.classList.add("active");
+}
+function toggleFc(el) {
+  var ans = el.querySelector(".fc-ans");
+  if (ans.classList.contains("visible")) { ans.classList.remove("visible"); }
+  else { ans.classList.add("visible"); }
+}
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ]
+    });
+  }
+}
+</script>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Master Revision: Chapters 22 & 23</h1>
+  <div class="header-meta">
+    <span class="meta-tag">Cambridge International A Level Computer Science (9618)</span>
+    <span class="meta-tag">Paper: Paper 3 (Advanced Theory) & Foundation for Paper 4</span>
+    <span class="meta-tag">Candidate: Mai Đăng Thành (A* Master Track)</span>
+    <span class="meta-tag">Core Syllabus: Artificial Intelligence & Advanced Algorithms / ADTs</span>
+  </div>
+</header>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('tab-ch22')">1. Ch 22: Artificial Intelligence Blueprint</button>
+  <button class="tab-btn" onclick="showTab('tab-ch23')">2. Ch 23: Algorithms & ADTs Blueprint</button>
+  <button class="tab-btn" onclick="showTab('tab-compare')">3. High-Yield Comparative Matrices</button>
+  <button class="tab-btn" onclick="showTab('tab-traps')">4. Cambridge Examiner Traps & Pitfalls</button>
+  <button class="tab-btn" onclick="showTab('tab-flashcards')">5. Oral Flashcards & Quick Drill</button>
+</div>
+
+<!-- TAB 1: CHAPTER 22 -->
+<div class="tab-pane active" id="tab-ch22">
+  <div class="card">
+    <div class="card-title">Chapter 22: Artificial Intelligence Core Framework</div>
+    
+    <div class="callout concept">
+      <div class="callout-title">Graph Search: Dijkstra vs A* Algorithm</div>
+      <ul>
+        <li><strong>Dijkstra's Algorithm:</strong> Greedy, uniform-cost search. Calculates shortest distance from start node to <em>ALL</em> other nodes using only historical cost $g(n)$.</li>
+        <li><strong>A* Algorithm:</strong> Heuristic search directed toward a <em>specific goal</em> using evaluation function:
+          $$f(n) = g(n) + h(n)$$
+          where $g(n)$ is cost from start, and $h(n)$ is an <em>admissible heuristic estimate</em> of remaining cost (must never overestimate).
+        </li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Machine Learning Paradigms & The Expert System Caveat</div>
+      <ul>
+        <li><strong>Supervised Learning:</strong> Labeled data ($X 	o Y$). Goal: minimize error between predictions and target labels.</li>
+        <li><strong>Unsupervised Learning:</strong> Unlabeled data. Goal: discover hidden patterns and clusterings.</li>
+        <li><strong>Reinforcement Learning:</strong> Agent interacting with dynamic Environment via Action, State, and Policy to maximize cumulative Reward.</li>
+        <li><strong>Expert Systems:</strong> An AI application relying on a Knowledge Base of human IF-THEN rules and an Inference Engine. <em>Not Machine Learning</em> because it cannot learn or improve autonomously!</li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Artificial Neural Networks & Backpropagation</div>
+      <ul>
+        <li><strong>Layers:</strong> Input Layer &rarr; Hidden Layer(s) &rarr; Output Layer.</li>
+        <li><strong>Neuron Function:</strong> $y = f(\sum w_i x_i + b)$ where $f$ is an activation function (Sigmoid / ReLU).</li>
+        <li><strong>Backpropagation Sequence:</strong> Forward pass &rarr; Calculate error at output ($E = \text{Target} - \text{Output}$) &rarr; Propagate error backwards layer by layer &rarr; Adjust synaptic weights and bias parameters.</li>
+        <li><strong>Deep Learning:</strong> ANNs featuring multiple/many hidden layers to hierarchically abstract complex features automatically.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: CHAPTER 23 -->
+<div class="tab-pane" id="tab-ch23">
+  <div class="card">
+    <div class="card-title">Chapter 23: Algorithms & ADTs Blueprint</div>
+
+    <div class="callout concept">
+      <div class="callout-title">Core Search & Sort Algorithms</div>
+      <ul>
+        <li><strong>Binary Search ($O(\log n)$):</strong> Requires array to be sorted. Halves search interval on every step.</li>
+        <li><strong>Linear Search ($O(n)$):</strong> Unordered arrays. Sequential inspection.</li>
+        <li><strong>Bubble Sort ($O(n^2)$):</strong> Compares adjacent elements, swaps out-of-order pairs. Terminates early on zero swaps flag.</li>
+        <li><strong>Insertion Sort ($O(n^2)$):</strong> Divides array into sorted and unsorted segments; shifts elements to insert current card.</li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Abstract Data Types (ADTs) & Internal Memory Representation</div>
+      <ul>
+        <li><strong>Linked List:</strong> Nodes with <code>Data</code> and <code>Pointer</code>. Linked via <code>StartPointer</code>; available slots linked via <code>FreeListPtr</code>.</li>
+        <li><strong>Binary Search Tree (BST):</strong> Left child $<$ Root $<$ Right child. Traversals: In-Order (sorted order), Pre-Order (tree copy), Post-Order (expression evaluation/tree deletion).</li>
+        <li><strong>Hash Table:</strong> Direct addressing via <code>Hash(Key)</code>. Collisions resolved by Open Hashing (Linear Probing) or Closed Hashing (Chaining).</li>
+        <li><strong>Graph Representation:</strong> Adjacency Matrix ($O(V^2)$ dense) vs Adjacency List ($O(V+E)$ sparse).</li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Big O Computational Complexity Hierarchy</div>
+      $$O(1) < O(\log n) < O(n) < O(n \log n) < O(n^2) < O(2^n)$$
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: COMPARATIVE MATRICES -->
+<div class="tab-pane" id="tab-compare">
+  <div class="card">
+    <div class="card-title">High-Yield Comparative Matrices</div>
+
+    <h4 style="color: #38bdf8; margin: 16px 0 8px 0;">1. Dijkstra's Algorithm vs A* Search Algorithm</h4>
+    <table class="dark-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Dijkstra's Algorithm</th>
+          <th>A* Search Algorithm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Objective</strong></td>
+          <td>Finds shortest paths from source to <strong>ALL nodes</strong>.</td>
+          <td>Finds shortest path from source to a <strong>SPECIFIC goal node</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Cost Evaluation</strong></td>
+          <td>$f(n) = g(n)$ (historical cost from start).</td>
+          <td>$f(n) = g(n) + h(n)$ (historical cost $+$ heuristic estimate).</td>
+        </tr>
+        <tr>
+          <td><strong>Heuristic Requirement</strong></td>
+          <td>None.</td>
+          <td>Requires an <strong>admissible heuristic</strong> ($h(n) \le h^*(n)$).</td>
+        </tr>
+        <tr>
+          <td><strong>Search Pattern</strong></td>
+          <td>Expands uniformly in all directions (circular wave).</td>
+          <td>Focused expansion directed toward goal (elliptical cone).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4 style="color: #38bdf8; margin: 24px 0 8px 0;">2. The 3 Machine Learning Paradigms</h4>
+    <table class="dark-table">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Supervised Learning</th>
+          <th>Unsupervised Learning</th>
+          <th>Reinforcement Learning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Input Data</strong></td>
+          <td>Labeled data (Input $+$ Target output).</td>
+          <td>Unlabeled data only.</td>
+          <td>Environmental states, actions, rewards.</td>
+        </tr>
+        <tr>
+          <td><strong>Feedback Mechanism</strong></td>
+          <td>Direct error feedback on every sample.</td>
+          <td>No feedback; discovers internal structures.</td>
+        </tr>
+        <tr>
+          <td><strong>Goal</strong></td>
+          <td>Predict categories or continuous values.</td>
+          <td>Clustering and dimensionality reduction.</td>
+          <td>Maximize cumulative reward policy.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4 style="color: #38bdf8; margin: 24px 0 8px 0;">3. Adjacency Matrix vs Adjacency List for Graphs</h4>
+    <table class="dark-table">
+      <thead>
+        <tr>
+          <th>Aspect</th>
+          <th>Adjacency Matrix</th>
+          <th>Adjacency List</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Structure</strong></td>
+          <td>2D array ($V 	imes V$).</td>
+          <td>1D array of linked lists.</td>
+        </tr>
+        <tr>
+          <td><strong>Memory Consumption</strong></td>
+          <td>$O(V^2)$ (Heavy for large $V$).</td>
+          <td>$O(V + E)$ (Space-efficient).</td>
+        </tr>
+        <tr>
+          <td><strong>Optimal Graph Type</strong></td>
+          <td>Dense graphs (many edges).</td>
+          <td>Sparse graphs (few edges).</td>
+        </tr>
+        <tr>
+          <td><strong>Edge Existence Check</strong></td>
+          <td>$O(1)$ constant time.</td>
+          <td>$O(\text{degree}(u))$ linked list traversal.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAB 4: EXAMINER TRAPS -->
+<div class="tab-pane" id="tab-traps">
+  <div class="card">
+    <div class="card-title">Top Cambridge Examiner Traps & Common Pitfalls</div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 1: Classifying Expert Systems as Machine Learning</div>
+      <p><strong>Candidate Error:</strong> Stating that an Expert System is an example of machine learning because it makes intelligent diagnoses.</p>
+      <p><strong>Correct Cambridge Answer:</strong> An Expert System is an AI system, but <strong>NOT machine learning</strong>. It operates on static human-curated IF-THEN rules and does not improve or learn from experience unaided.</p>
+    </div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 2: Forgetting the Admissibility Condition of A* Heuristic</div>
+      <p><strong>Candidate Error:</strong> Assuming any heuristic function can be used in A*.</p>
+      <p><strong>Correct Cambridge Answer:</strong> To guarantee an optimal shortest path, the heuristic $h(n)$ <strong>must be admissible</strong> &mdash; meaning it must <em>never overestimate the actual remaining distance to the goal</em> ($h(n) \le h^*(n)$).</p>
+    </div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 3: Stating Binary Search Works on Any List</div>
+      <p><strong>Candidate Error:</strong> Applying binary search to arbitrary unordered datasets.</p>
+      <p><strong>Correct Cambridge Answer:</strong> Binary search <strong>strictly requires the dataset to be ordered (sorted)</strong>. If the array is unsorted, a linear search must be used, or the array must be sorted first.</p>
+    </div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 4: Forgetting the Free List Pointer Updates</div>
+      <p><strong>Candidate Error:</strong> Inserting a node into a linked list without updating <code>FreeListPtr</code>.</p>
+      <p><strong>Correct Cambridge Answer:</strong> When taking a free node from the free list, you must update <code>FreeListPtr &larr; Array[FreeListPtr].Pointer</code>. When deleting a node, you must point the freed node's pointer to the old <code>FreeListPtr</code> and reset <code>FreeListPtr</code> to the freed index.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 5: FLASHCARDS -->
+<div class="tab-pane" id="tab-flashcards">
+  <div class="card">
+    <div class="card-title">Oral Flashcards & Quick Drill (Click card to reveal Cambridge mark scheme answer)</div>
+
+    <div class="flashcard-grid">
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 22 &bull; Search</span>
+        <div class="fc-q">What is the evaluation formula for the A* search algorithm?</div>
+        <div class="fc-ans">$$f(n) = g(n) + h(n)$$<br>where $g(n)$ is the exact cost from start to node $n$, and $h(n)$ is the admissible heuristic estimated cost from node $n$ to the goal.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 22 &bull; AI</span>
+        <div class="fc-q">What does it mean for a heuristic function to be admissible?</div>
+        <div class="fc-ans">It must never overestimate the true remaining cost from current node $n$ to the goal node ($h(n) \le h^*(n)$). Straight-line Euclidean distance is a classic admissible heuristic.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 22 &bull; ANN</span>
+        <div class="fc-q">Outline the 4 steps of the Backpropagation algorithm.</div>
+        <div class="fc-ans">1. Forward pass computes network output.<br>2. Error calculated at output ($E = \text{Target} - \text{Actual}$).<br>3. Error is propagated backwards through the layers.<br>4. Weights and activation parameters are adjusted to minimize error.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 22 &bull; Deep Learning</span>
+        <div class="fc-q">How does Deep Learning differ from a traditional Artificial Neural Network?</div>
+        <div class="fc-ans">Deep Learning uses networks with many/multiple hidden layers to extract hierarchical abstractions directly from raw data without manual feature engineering.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 23 &bull; Search</span>
+        <div class="fc-q">Why is Binary Search faster than Linear Search?</div>
+        <div class="fc-ans">Binary Search has $O(\log n)$ logarithmic time complexity by halving the search space on each comparison, compared to Linear Search's $O(n)$ sequential search.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 23 &bull; BST</span>
+        <div class="fc-q">Which tree traversal produces elements of a BST in ascending sorted order?</div>
+        <div class="fc-ans"><strong>In-Order Traversal</strong> (Left Subtree &rarr; Root &rarr; Right Subtree).</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 23 &bull; Hash Table</span>
+        <div class="fc-q">What is a collision and how does Open Hashing resolve it?</div>
+        <div class="fc-ans">A collision occurs when two keys produce the same hash index. Open Hashing resolves this by linear probing: inspecting subsequent consecutive array slots until an empty slot is found.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 23 &bull; Complexity</span>
+        <div class="fc-q">State the worst-case time complexity of Bubble Sort and Binary Search.</div>
+        <div class="fc-ans">Bubble Sort: $O(n^2)$ (quadratic).<br>Binary Search: $O(\log n)$ (logarithmic).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

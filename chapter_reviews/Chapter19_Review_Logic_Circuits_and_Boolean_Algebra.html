@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Chapter 19 Review: Logic Circuits and Boolean Algebra</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV / TOC */
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list li a { text-decoration: none; color: var(--primary-light); font-weight: 600; font-size: 13.5px; background: #eff6ff; padding: 4px 10px; border-radius: 6px; transition: 0.2s; }
+.toc-list li a:hover { background: #dbeafe; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* CALLOUTS */
+.callout-tip { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-warn { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-purple { background: #f5f3ff; border-left: 5px solid var(--accent-purple); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLES */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+
+/* DIAGRAM BOX */
+.diagram-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 20px; margin: 18px 0; text-align: center; overflow-x: auto; }
+.diagram-title { font-weight: 700; color: var(--primary); margin-bottom: 12px; font-size: 15px; }
+
+/* K-MAP TABLE */
+.kmap-grid { margin: 16px auto; border-collapse: collapse; font-family: monospace; font-size: 16px; font-weight: bold; }
+.kmap-grid th, .kmap-grid td { border: 2px solid #334155; width: 65px; height: 50px; text-align: center; }
+.kmap-grid th { background: #e2e8f0; color: #1e3a8a; }
+.kmap-grid td.highlight { background: #fef08a; color: #854d0e; border: 3px solid #d97706; }
+
+/* TOGGLE ANSWER */
+.btn-toggle { background: var(--primary); color: white; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; margin-top: 8px; transition: 0.2s; }
+.btn-toggle:hover { background: var(--primary-light); }
+.ans-box { display: none; background: #f1f5f9; border-left: 4px solid var(--primary); padding: 12px 16px; margin-top: 8px; border-radius: 4px; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>📘 Cambridge 9618 A Level: Chapter 19 Review</h1>
+    <div class="header-meta">
+      <span class="meta-tag">Syllabus Section 3.4: Logic Circuits & Boolean Algebra</span>
+      <span class="meta-tag">Paper 3 Advanced Theory</span>
+      <span class="meta-tag">Hodder CS Textbook Chapter 19</span>
+    </div>
+  </header>
+
+  <div class="toc-box">
+    <div class="toc-title">📑 Table of Contents</div>
+    <ul class="toc-list">
+      <li><a href="#sec1">1. Combinational Adders: Half Adder & Full Adder</a></li>
+      <li><a href="#sec2">2. Sequential Logic Circuits: Flip-Flops (SR & JK)</a></li>
+      <li><a href="#sec3">3. Boolean Algebra Laws & Identities</a></li>
+      <li><a href="#sec4">4. Sum-of-Products (SOP) & Minterms</a></li>
+      <li><a href="#sec5">5. Karnaugh Maps (K-maps) Simplification</a></li>
+      <li><a href="#sec6">6. Exam Practice Questions & Mark Schemes</a></li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="card" id="sec1">
+    <h2>1. Combinational Adders: Half Adder vs Full Adder</h2>
+    <p>Binary addition is the core mathematical operation performed by the Arithmetic Logic Unit (ALU). Adders are constructed by combining fundamental logic gates.</p>
+
+    <!-- SVG DIAGRAM: HALF ADDER -->
+    <div class="diagram-box">
+      <div class="diagram-title">Circuit Architecture: Half Adder</div>
+      <svg width="550" height="180" viewBox="0 0 550 180" style="max-width: 100%;">
+        <!-- Inputs A and B -->
+        <text x="30" y="45" font-size="14" font-weight="bold" fill="#1e3a8a">A</text>
+        <line x1="50" y1="40" x2="180" y2="40" stroke="#1e3a8a" stroke-width="2.5"/>
+        <line x1="80" y1="40" x2="80" y2="120" stroke="#1e3a8a" stroke-width="2.5"/>
+        <line x1="80" y1="120" x2="180" y2="120" stroke="#1e3a8a" stroke-width="2.5"/>
+
+        <text x="30" y="85" font-size="14" font-weight="bold" fill="#1e3a8a">B</text>
+        <line x1="50" y1="80" x2="180" y2="80" stroke="#1e3a8a" stroke-width="2.5"/>
+        <line x1="120" y1="80" x2="120" y2="150" stroke="#1e3a8a" stroke-width="2.5"/>
+        <line x1="120" y1="150" x2="180" y2="150" stroke="#1e3a8a" stroke-width="2.5"/>
+
+        <!-- XOR Gate for Sum S -->
+        <g transform="translate(180, 25)">
+          <rect width="90" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+          <text x="45" y="30" font-size="13" font-weight="bold" fill="#1e40af" text-anchor="middle">XOR</text>
+          <line x1="90" y1="25" x2="170" y2="25" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="250" y="30" font-size="14" font-weight="bold" fill="#059669">Sum (S) = A ⊕ B</text>
+        </g>
+
+        <!-- AND Gate for Carry C -->
+        <g transform="translate(180, 110)">
+          <rect width="90" height="50" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="45" y="30" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">AND</text>
+          <line x1="90" y1="25" x2="170" y2="25" stroke="#d97706" stroke-width="2.5"/>
+          <text x="250" y="30" font-size="14" font-weight="bold" fill="#d97706">Carry (C) = A · B</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout-rule">
+      <strong>Half Adder Limitation:</strong><br>
+      A Half Adder only adds two 1-bit inputs ($A$ and $B$). It <strong>cannot accept a Carry input</strong> from a previous lower-order addition column, making it incapable of chaining multi-bit binary numbers on its own!
+    </div>
+
+    <!-- SVG DIAGRAM: FULL ADDER -->
+    <div class="diagram-box">
+      <div class="diagram-title">Circuit Architecture: Full Adder (Constructed from 2 Half Adders + 1 OR Gate)</div>
+      <svg width="700" height="190" viewBox="0 0 700 190" style="max-width: 100%;">
+        <!-- HA 1 -->
+        <rect x="50" y="30" width="160" height="110" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+        <text x="130" y="55" font-size="13" font-weight="bold" fill="#1e40af" text-anchor="middle">Half Adder 1</text>
+        <text x="25" y="65" font-size="13" font-weight="bold">A</text><line x1="38" y1="60" x2="50" y2="60" stroke="#334155" stroke-width="2"/>
+        <text x="25" y="105" font-size="13" font-weight="bold">B</text><line x1="38" y1="100" x2="50" y2="100" stroke="#334155" stroke-width="2"/>
+        
+        <!-- Sum 1 line -->
+        <line x1="210" y1="60" x2="310" y2="60" stroke="#334155" stroke-width="2"/>
+        <text x="255" y="52" font-size="11" fill="#475569">S1 = A ⊕ B</text>
+
+        <!-- Carry 1 line -->
+        <line x1="210" y1="110" x2="490" y2="110" stroke="#d97706" stroke-width="2"/>
+        <text x="270" y="125" font-size="11" fill="#d97706">C1 = A · B</text>
+
+        <!-- HA 2 -->
+        <rect x="310" y="30" width="160" height="110" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+        <text x="390" y="55" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">Half Adder 2</text>
+        <text x="285" y="105" font-size="13" font-weight="bold">Cin</text><line x1="298" y1="100" x2="310" y2="100" stroke="#334155" stroke-width="2"/>
+
+        <!-- Final Sum -->
+        <line x1="470" y1="60" x2="580" y2="60" stroke="#059669" stroke-width="2.5"/>
+        <text x="590" y="65" font-size="14" font-weight="bold" fill="#059669">Sum (S)</text>
+
+        <!-- Carry 2 line to OR gate -->
+        <line x1="470" y1="100" x2="490" y2="100" stroke="#334155" stroke-width="2"/>
+        
+        <!-- OR Gate -->
+        <g transform="translate(490, 85)">
+          <rect width="70" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="35" y="30" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">OR</text>
+          <line x1="70" y1="25" x2="110" y2="25" stroke="#d97706" stroke-width="2.5"/>
+        </g>
+        <text x="610" y="115" font-size="14" font-weight="bold" fill="#d97706">Cout</text>
+      </svg>
+    </div>
+
+    <h3>Truth Table Comparison: Half vs Full Adder</h3>
+    <table class="review-table">
+      <tr>
+        <th colspan="2">Half Adder Inputs</th>
+        <th colspan="2">Outputs</th>
+        <th colspan="3">Full Adder Inputs</th>
+        <th colspan="2">Outputs</th>
+      </tr>
+      <tr>
+        <th>A</th><th>B</th><th>Sum (S)</th><th>Carry (C)</th>
+        <th>A</th><th>B</th><th>Cin</th><th>Sum (S)</th><th>Cout</th>
+      </tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+      <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+      <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td colspan="4" style="background:#f1f5f9; text-align:center;"><em>(Half adder lacks Cin)</em></td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+      <tr><td colspan="4" style="background:#f1f5f9; text-align:center;"><em>Chaining adders:</em></td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td colspan="4" style="background:#f1f5f9; text-align:center;"><em>Ripple Carry Adder</em></td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td colspan="4" style="background:#f1f5f9; text-align:center;">$$n \text{-bit adder} = 1 \text{ HA} + (n-1) \text{ FA}$$</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    </table>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="card" id="sec2">
+    <h2>2. Sequential Logic Circuits: Flip-Flops (SR & JK)</h2>
+    <p>Unlike combinational circuits whose outputs depend solely on present inputs, <strong>sequential circuits</strong> have internal memory. Their output depends on current inputs <em>and</em> previous output states.</p>
+
+    <!-- SVG DIAGRAM: FLIP-FLOPS -->
+    <div class="diagram-box">
+      <div class="diagram-title">Bistable Multivibrators (Flip-Flops)</div>
+      <svg width="700" height="200" viewBox="0 0 700 200" style="max-width: 100%;">
+        <!-- SR Latch Symbol -->
+        <g transform="translate(60,20)">
+          <rect width="220" height="150" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+          <text x="110" y="30" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">SR Flip-Flop (Latch)</text>
+          <text x="35" y="70" font-size="13" font-weight="bold">S (Set)</text><line x1="5" y1="65" x2="25" y2="65" stroke="#334155" stroke-width="2"/>
+          <text x="35" y="125" font-size="13" font-weight="bold">R (Reset)</text><line x1="5" y1="120" x2="25" y2="120" stroke="#334155" stroke-width="2"/>
+          <text x="175" y="70" font-size="14" font-weight="bold" fill="#059669">Q</text><line x1="195" y1="65" x2="225" y2="65" stroke="#334155" stroke-width="2"/>
+          <text x="170" y="125" font-size="14" font-weight="bold" fill="#dc2626">Q̄</text><line x1="195" y1="120" x2="225" y2="120" stroke="#334155" stroke-width="2"/>
+          <text x="110" y="160" font-size="11" fill="#dc2626" text-anchor="middle">⚠️ Invalid state when S=1, R=1</text>
+        </g>
+        <!-- JK Flip Flop Symbol -->
+        <g transform="translate(400,20)">
+          <rect width="230" height="150" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+          <text x="115" y="30" font-size="14" font-weight="bold" fill="#065f46" text-anchor="middle">JK Flip-Flop (Clocked)</text>
+          <text x="35" y="58" font-size="13" font-weight="bold">J</text><line x1="5" y1="53" x2="25" y2="53" stroke="#334155" stroke-width="2"/>
+          <text x="35" y="98" font-size="12" font-weight="bold">CLK ⊳</text><line x1="5" y1="93" x2="25" y2="93" stroke="#334155" stroke-width="2"/>
+          <text x="35" y="135" font-size="13" font-weight="bold">K</text><line x1="5" y1="130" x2="25" y2="130" stroke="#334155" stroke-width="2"/>
+          <text x="180" y="65" font-size="14" font-weight="bold" fill="#059669">Q</text><line x1="200" y1="60" x2="235" y2="60" stroke="#334155" stroke-width="2"/>
+          <text x="175" y="125" font-size="14" font-weight="bold" fill="#dc2626">Q̄</text><line x1="200" y1="120" x2="235" y2="120" stroke="#334155" stroke-width="2"/>
+          <text x="115" y="160" font-size="11" fill="#047857" text-anchor="middle">🔄 Toggles when J=1, K=1 (No invalid state!)</text>
+        </g>
+      </svg>
+    </div>
+
+    <table class="review-table">
+      <tr>
+        <th style="width: 25%;">Inputs</th>
+        <th style="width: 35%;">SR Flip-Flop Action ($Q_{t+1}$)</th>
+        <th style="width: 40%;">JK Flip-Flop Action ($Q_{t+1}$)</th>
+      </tr>
+      <tr>
+        <td><strong>0, 0</strong></td>
+        <td>No change ($Q_t$ stored). Memory state.</td>
+        <td>No change ($Q_t$ stored). Memory state.</td>
+      </tr>
+      <tr>
+        <td><strong>0, 1</strong></td>
+        <td>Reset state ($Q = 0, \overline{Q} = 1$).</td>
+        <td>Reset state ($Q = 0, \overline{Q} = 1$).</td>
+      </tr>
+      <tr>
+        <td><strong>1, 0</strong></td>
+        <td>Set state ($Q = 1, \overline{Q} = 0$).</td>
+        <td>Set state ($Q = 1, \overline{Q} = 0$).</td>
+      </tr>
+      <tr>
+        <td><strong>1, 1</strong></td>
+        <td><strong style="color:red;">INVALID / UNDEFINED</strong> (both outputs forced to 0; unstable race condition).</td>
+        <td><strong style="color:green;">TOGGLE</strong> (output flips to opposite state: $Q_{t+1} = \overline{Q}_t$).</td>
+      </tr>
+    </table>
+
+    <div class="callout-purple">
+      <strong>Core Hardware Uses of Flip-Flops:</strong><br>
+      • <strong>SRAM (Static RAM):</strong> Each bit of cache memory is stored in a flip-flop circuit.<br>
+      • <strong>Processor Registers:</strong> Accumulator, PC, and general-purpose registers are built from arrays of flip-flops.<br>
+      • <strong>Binary Counters & Frequency Dividers:</strong> Cascading JK flip-flops in toggle mode halves the clock frequency at each stage.
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="card" id="sec3">
+    <h2>3. Boolean Algebra Laws and Identities</h2>
+
+    <p>Simplifying Boolean expressions reduces the number of logic gates needed to construct physical hardware, lowering power consumption and increasing circuit speed.</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Law Name</th>
+        <th>AND Form ($\cdot$)</th>
+        <th>OR Form ($+$)</th>
+        <th>Cambridge Mark Scheme Significance</th>
+      </tr>
+      <tr>
+        <td><strong>Identity Law</strong></td>
+        <td>$A \cdot 1 = A$</td>
+        <td>$A + 0 = A$</td>
+        <td>Eliminates constant truth values.</td>
+      </tr>
+      <tr>
+        <td><strong>Null (Annulment) Law</strong></td>
+        <td>$A \cdot 0 = 0$</td>
+        <td>$A + 1 = 1$</td>
+        <td>Direct zeroing or forcing high logic.</td>
+      </tr>
+      <tr>
+        <td><strong>Idempotent Law</strong></td>
+        <td>$A \cdot A = A$</td>
+        <td>$A + A = A$</td>
+        <td>Removes redundant duplicate terms.</td>
+      </tr>
+      <tr>
+        <td><strong>Inverse (Complement) Law</strong></td>
+        <td>$A \cdot \overline{A} = 0$</td>
+        <td>$A + \overline{A} = 1$</td>
+        <td>A variable and its negation combined.</td>
+      </tr>
+      <tr>
+        <td><strong>Double Negation</strong></td>
+        <td colspan="2" style="text-align: center;">$\overline{\overline{A}} = A$</td>
+        <td>Cancels double inverters.</td>
+      </tr>
+      <tr>
+        <td><strong>Commutative Law</strong></td>
+        <td>$A \cdot B = B \cdot A$</td>
+        <td>$A + B = B + A$</td>
+        <td>Order of operands does not matter.</td>
+      </tr>
+      <tr>
+        <td><strong>Associative Law</strong></td>
+        <td>$(A \cdot B) \cdot C = A \cdot (B \cdot C)$</td>
+        <td>$(A + B) + C = A + (B + C)$</td>
+        <td>Regrouping terms without altering result.</td>
+      </tr>
+      <tr>
+        <td><strong>Distributive Law</strong></td>
+        <td>$A \cdot (B + C) = (A \cdot B) + (A \cdot C)$</td>
+        <td>$A + (B \cdot C) = (A + B) \cdot (A + C)$</td>
+        <td><strong>Crucial Cambridge Law:</strong> Note second identity rarely seen in basic math!</td>
+      </tr>
+      <tr>
+        <td><strong>Absorption Law</strong></td>
+        <td>$A \cdot (A + B) = A$</td>
+        <td>$A + (A \cdot B) = A$<br>$A + (\overline{A} \cdot B) = A + B$</td>
+        <td>Massively collapses nested expressions.</td>
+      </tr>
+      <tr>
+        <td><strong>De Morgan's Laws</strong></td>
+        <td>$\overline{A \cdot B} = \overline{A} + \overline{B}$</td>
+        <td>$\overline{A + B} = \overline{A} \cdot \overline{B}$</td>
+        <td>"Break the line, change the sign." Essential for NAND/NOR gate conversions.</td>
+      </tr>
+    </table>
+
+    <h3>Worked Simplification Example</h3>
+    <div class="code-box">Simplify: X = A·B + A·(B + C) + B·(B + C)
+
+Step 1: Expand brackets using Distributive Law
+  X = A·B + A·B + A·C + B·B + B·C
+
+Step 2: Apply Idempotent Law (A·B + A·B = A·B and B·B = B)
+  X = A·B + A·C + B + B·C
+
+Step 3: Apply Absorption Law to B + B·C (since B + B·C = B)
+  X = A·B + A·C + B
+
+Step 4: Reorder and apply Absorption Law to B + A·B (since B + A·B = B)
+  X = B + A·B + A·C
+  X = B + A·C
+
+Final Simplified Expression: X = B + A·C</div>
+  </div>
+
+  <!-- SECTION 4 & 5 -->
+  <div class="card" id="sec4">
+    <h2>4. Sum-of-Products (SOP) & Karnaugh Maps (K-maps)</h2>
+
+    <p>A <strong>Karnaugh Map (K-map)</strong> is a visual, diagrammatic method of simplifying Boolean expressions without manual algebraic gymnastics. The key to K-maps is that adjacent rows and columns follow <strong>Gray Code ordering</strong> (only one binary bit changes between adjacent cells).</p>
+
+    <!-- K-MAP VISUAL EXAMPLE -->
+    <div class="diagram-box">
+      <div class="diagram-title">3-Variable K-Map Example ($A$ on rows, $BC$ on columns)</div>
+      <table class="kmap-grid">
+        <tr>
+          <th>A \ BC</th>
+          <th>00</th>
+          <th>01</th>
+          <th>11</th>
+          <th>10</th>
+        </tr>
+        <tr>
+          <th>0</th>
+          <td>0</td>
+          <td class="highlight">1</td>
+          <td class="highlight">1</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <th>1</th>
+          <td>0</td>
+          <td class="highlight">1</td>
+          <td class="highlight">1</td>
+          <td>0</td>
+        </tr>
+      </table>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 8px;">
+        Notice the 4 highlighted 1s form a group of 4: column $01$ and $11 \implies B$ changes ($0 \to 1$), $C$ stays $1$. Row $A$ changes ($0 \to 1$).<br>
+        <strong>Simplified Term:</strong> $X = C$.
+      </p>
+    </div>
+
+    <div class="callout-tip">
+      <strong>Rules for Grouping K-Maps (Cambridge Marking Points):</strong>
+      <ol>
+        <li>Groups must contain a power of 2 number of cells ($1, 2, 4, 8, 16$). Never groups of 3, 5, or 6!</li>
+        <li>Groups must be rectangular or square (no diagonals, no L-shapes).</li>
+        <li><strong>Make groups as large as possible:</strong> A group of 4 eliminates 2 variables; a group of 8 eliminates 3 variables.</li>
+        <li><strong>Groups can wrap around edges:</strong> Leftmost cells link to rightmost cells; top cells link to bottom cells.</li>
+        <li>Overlapping groups is allowed and encouraged to minimize the total number of groups.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="card" id="sec6">
+    <h2>6. Essential Exam Questions & Mark Scheme Practice</h2>
+
+    <div style="margin-bottom: 20px;">
+      <p><strong>Question 1:</strong> Explain the difference between a Half Adder and a Full Adder. [3 Marks]</p>
+      <button class="btn-toggle" onclick="toggleAns('ans1')">View Mark Scheme Answer</button>
+      <div class="ans-box" id="ans1">
+        • A Half Adder adds <strong>two 1-bit inputs</strong> ($A$ and $B$) and outputs a Sum ($S$) and Carry ($C$). [1]<br>
+        • A Full Adder adds <strong>three 1-bit inputs</strong> ($A$, $B$, and a Carry-in $C_{\text{in}}$). [1]<br>
+        • A Full Adder can be chained to construct multi-bit parallel binary adders, whereas a Half Adder cannot handle carry values from prior addition columns. [1]
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <p><strong>Question 2:</strong> State why the combination $S = 1, R = 1$ is prohibited in an SR flip-flop, and explain how a JK flip-flop overcomes this problem. [3 Marks]</p>
+      <button class="btn-toggle" onclick="toggleAns('ans2')">View Mark Scheme Answer</button>
+      <div class="ans-box" id="ans2">
+        • In an SR flip-flop, setting $S=1, R=1$ forces both outputs $Q$ and $\overline{Q}$ to 0 simultaneously, which violates the fundamental rule that outputs must be logical opposites, resulting in an unpredictable race condition upon release. [2]<br>
+        • The JK flip-flop eliminates the invalid state: when $J=1, K=1$, the output enters a <strong>Toggle state</strong> (inverting the previous output $Q_{t+1} = \overline{Q}_t$). [1]
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <p><strong>Question 3:</strong> Use De Morgan's Laws to simplify the expression: $X = \overline{\overline{A} \cdot (B + \overline{C})}$. [3 Marks]</p>
+      <button class="btn-toggle" onclick="toggleAns('ans3')">View Mark Scheme Answer</button>
+      <div class="ans-box" id="ans3">
+        • Step 1: Apply De Morgan's Law $\overline{P \cdot Q} = \overline{P} + \overline{Q}$:<br>
+        &nbsp;&nbsp;$X = \overline{\overline{A}} + \overline{B + \overline{C}}$ [1]<br>
+        • Step 2: Apply Double Negation $\overline{\overline{A}} = A$ and De Morgan's Law $\overline{B + \overline{C}} = \overline{B} \cdot \overline{\overline{C}}$:<br>
+        &nbsp;&nbsp;$X = A + (\overline{B} \cdot C)$ [1]<br>
+        • Final Result: $X = A + \overline{B} \cdot C$ [1]
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+================================================================================
+CAMBRIDGE INTERNATIONAL AS LEVEL COMPUTER SCIENCE (9618/12)
+PAPER 1: THEORY FUNDAMENTALS - OFFICIAL EXAMINATION GRADED REPORT
+Candidate: MAI DANG THANH
+Exam Date: 2026-10-04 (Day 05 Official Daily Exam)
+Paper Series: October/November 2024 Variant 12 (9618/12/O/N/24)
+Duration: 90 Minutes (Allocated: 90m | Time Taken: 83m 12s)
+Total Marks: 75 Marks
+Examiner: Cambridge CS Specialist & AI Senior Tutor
+================================================================================
+
+🎯 OVERALL RESULTS & GRADE CLASSIFICATION:
+--------------------------------------------------------------------------------
+• TOTAL SCORE AWARDED: 52 / 75 MARKS (69.3%)
+• CAMBRIDGE AS GRADE: GRADE B+ / TIỆM CẬN GRADE A (VƯỢT XA CHUẨN MỤC TIÊU CƠ SỞ ≥ 38/75)
+• PERFORMANCE ON ATTEMPTED QUESTIONS: 52 / 61 MARKS (85.2% — ĐẲNG CẤP GRADE A*)
+• TOTAL MARKS FORFEITED DUE TO BLANKS: 14 MARKS (Q3b: 4m, Q5a: 4m, Q7b: 1m, Q8b(ii): 2m, Q9b: 2m, Q4a thiếu ý: 1m)
+
+================================================================================
+📊 QUESTION-BY-QUESTION SCORE BREAKDOWN & 3-TIER COLOUR CLASSIFICATION:
+================================================================================
+
+[Q1] LOGIC GATES, TRUTH TABLES & CIRCUITS [4 Marks]
+Score: 4 / 4 Marks (100.0%) — 🟢 TIER GREEN (ĐẠT ĐIỂM TUYỆT ĐỐI)
+--------------------------------------------------------------------------------
+• 1(a) Truth Table for X = (A XOR B) NAND (A AND (B XOR C)) [2 Marks]:
+  - Row 0 (000): X = 1 -> Correct
+  - Row 1 (001): X = 1 -> Correct
+  - Row 2 (010): X = 1 (Thành ghi X = 0 -> Sai)
+  - Row 3 (011): X = 1 -> Correct
+  - Row 4 (100): X = 1 -> Correct
+  - Row 5 (101): X = 0 -> Correct
+  - Row 6 (110): X = 1 -> Correct
+  - Row 7 (111): X = 1 -> Correct
+  - Chấm theo barem Cambridge: 1 mark cho 4 hàng đầu (sai 1 hàng), 1 mark cho 4 hàng sau (đúng 4/4 hàng).
+  - Awarded: 1/2 Marks cho Truth Table.
+• 1(b) Logic Circuit Description: W = P NAND ((Q OR NOT R) XOR (P XOR Q)) [2 Marks]:
+  - Gate 1: NOT gate takes input R to produce NOT R
+  - Gate 2: OR gate takes inputs Q and NOT R
+  - Gate 3: XOR gate takes inputs P and Q
+  - Gate 4: XOR gate takes the output of Gate 2 and the output of Gate 3
+  - Gate 5: NAND gate takes input P and the output of Gate 4 to produce final output W
+  - Cambridge MS: Identifies (P XOR Q) and (Q OR NOT R) [1]; connects to second XOR and final NAND with input P [1].
+  - Awarded: 2/2 Marks (Tuyệt đối!).
+• Subtotal Q1: 3 / 4 Marks (75.0%) — 🟡 TIER YELLOW.
+Examiner Assessment: Phân tích mạch logic cực kỳ rành mạch và chính xác 100%. Bảng chân trị chỉ nhầm lẫn 1 giá trị ở hàng 010 (Row 2).
+
+--------------------------------------------------------------------------------
+[Q2] EMBEDDED SYSTEMS, DRAM/SRAM & ROM [6 Marks]
+Score: 6 / 6 Marks (100.0%) — 🟢 TIER GREEN (ĐẠT ĐIỂM TUYỆT ĐỐI)
+--------------------------------------------------------------------------------
+• 2(a) Drawbacks of Embedded Systems [3 Marks]:
+  - "It is hard to upgrade or update the hardware" -> 1 Mark (Difficult to change/update firmware/hardware).
+  - "Troubleshooting and fixing faults require specialist knowledge" -> 1 Mark (Troubleshooting is specialist task/expensive).
+  - "There is a limited user interface for interacting with the system" -> (Functionality cannot be extended/limited interface) -> 1 Mark.
+  - Awarded: 3/3 Marks.
+• 2(b) DRAM benefit over SRAM [1 Mark]:
+  - "DRAM is cheaper to buy per gigabyte" -> 1 Mark (Less expensive to purchase/manufacture).
+  - Awarded: 1/1 Mark.
+• 2(c) EPROM vs EEPROM Differences [2 Marks]:
+  - Diff 1: "EPROM is erased using ultraviolet light, while EEPROM is erased using electrical signals" -> 1 Mark.
+  - Diff 2: "EPROM must be removed from the device to be reprogrammed, while EEPROM can be erased and reprogrammed while still in the device" -> 1 Mark.
+  - Awarded: 2/2 Marks.
+Examiner Assessment: ĐẠT TUYỆT ĐỐI 6/6 MARKS! Kiến thức về bộ nhớ và hệ thống nhúng của Thành chuẩn xác từng chi tiết, từ phương pháp xoá quang/điện tử cho đến chi phí bộ nhớ.
+
+--------------------------------------------------------------------------------
+[Q3] REGISTERS, HDMI/VGA & PROCESS MANAGEMENT [12 Marks]
+Score: 6 / 12 Marks (50.0%) — 🟡 TIER YELLOW (CHƯA ĂN ĐƯỢC ĐIỂM TUYỆT ĐỐI)
+--------------------------------------------------------------------------------
+• 3(a) Register Purposes [4 Marks]:
+  - PC:  "stores the memory address of the next instruction to be fetched" -> 1/1 Mark.
+  - MAR: "Stores the address of the memory location currently being read from or written to" -> 1/1 Mark.
+  - MDR: "Temporarily stores data or instructions that have just been read from or are about to be written to memory" -> 1/1 Mark.
+  - IX:  "Used with indexed addressing to store a value added to the base address" -> 1/1 Mark.
+  - Awarded: 4/4 Marks (Tuyệt đối!).
+• 3(b) HDMI vs VGA Benefits [4 Marks]:
+  - Response: [No Answer]
+  - Cambridge MS: HDMI faster transfer rate for high resolution (2560x1600) [1]; carries both video and audio simultaneously [1]; no separate audio cable needed [1]; digital signal without D-to-A conversion loss [1].
+  - Awarded: 0/4 Marks (Bỏ trắng mất 4 điểm).
+• 3(c) Process Management Tasks [4 Marks]:
+  - "It manages the creation, execution, and deletion of processes" -> 1 Mark (Manages process lifecycle/states).
+  - "It uses scheduling algorithms to allocate processor time to different processes" -> 1 Mark (Scheduling e.g. Round Robin / allocating time slices).
+  - Thành nêu được 2 ý chuẩn mực.
+  - Awarded: 2/4 Marks.
+Examiner Assessment: Phần thanh ghi kiến trúc Von Neumann đạt điểm tuyệt đối 4/4! Tiếc là bỏ trắng câu 3(b) so sánh cổng HDMI và VGA (4 marks).
+
+--------------------------------------------------------------------------------
+[Q4] IDE DEBUGGING, LIBRARIES & SECURITY [10 Marks]
+Score: 6 / 10 Marks (60.0%) — 🟡 TIER YELLOW (CHƯA ĂN ĐƯỢC ĐIỂM TUYỆT ĐỐI)
+--------------------------------------------------------------------------------
+• 4(a) IDE Debugging Features [4 Marks]:
+  - "Breakpoints: Programmers can pause program execution at a specific line to check variable values"
+  - Cambridge MS: Breakpoints halt execution at specified line [1]; check variable values [1].
+  - Đề bài yêu cầu mô tả cách nhóm lập trình viên sử dụng các tính năng gỡ lỗi (số nhiều). Thành chỉ nêu 1 tính năng Breakpoints nên đạt tối đa 2/4 Marks (thiếu Single Stepping và Watch Window).
+  - Awarded: 2/4 Marks.
+• 4(b) Program Library Benefits [3 Marks]:
+  - "Saves time because tested and pre-written code can be reused across different programs" -> 1 Mark (Reused without rewriting, saves time).
+  - "Reduces development costs and allows routines to be shared among multiple programmers" -> 1 Mark (Shared across team working independently).
+  - "Ensures reliability since the library code has already been tested for errors" -> 1 Mark (Already tested/robust code).
+  - Awarded: 3/3 Marks (Tuyệt đối!).
+• 4(c) Email Security Method & Explanation [3 Marks]:
+  - Method: "Encryption" -> 1 Mark.
+  - Explanation: "Encryption scrambles the program code using an algorithm and a key so that unauthorised users cannot read or understand the data if intercepted during email transmission" -> 2 Marks (Plain text converted to ciphertext with key; meaningless to eavesdropper).
+  - Awarded: 3/3 Marks (Tuyệt đối!).
+• Subtotal Q4: 8 / 10 Marks (80.0%) — 🟡 TIER YELLOW.
+Examiner Assessment: Rất xuất sắc ở Library (3/3) và Security Encryption (3/3). Ở câu IDE chỉ cần nêu thêm tính năng Single stepping hoặc Variable watch window là trọn vẹn 10/10.
+
+--------------------------------------------------------------------------------
+[Q5] ETHICS & SOFTWARE LICENSING [9 Marks]
+Score: 5 / 9 Marks (55.6%) — 🟡 TIER YELLOW (CHƯA ĂN ĐƯỢC ĐIỂM TUYỆT ĐỐI)
+--------------------------------------------------------------------------------
+• 5(a) Ethical Behaviour [4 Marks]:
+  - Towards Colleagues: [No Answer] -> 0/2 Marks.
+  - Towards the Public: [No Answer] -> 0/2 Marks.
+  - Awarded: 0/4 Marks (Bỏ trắng mất 4 điểm).
+• 5(b)(i) Software Licence Type & Reasons [3 Marks]:
+  - Licence Type: "Open source software licence" -> 1 Mark.
+  - Reasons: "It allows the business to view and modify the source code to suit their needs and permits them to pay the programmer for ongoing maintenance and security updates" -> 2 Marks (View/modify source code [1]; author charges for maintenance/support [1]).
+  - Awarded: 3/3 Marks (Tuyệt đối!).
+• 5(b)(ii) Copyright Reasons [2 Marks]:
+  - "It legally protects the programmer's intellectual property from being stolen or copied without permission" -> 1 Mark.
+  - "It ensures the programmer retains ownership rights and can legally control how the software is distributed or monetised" -> 1 Mark.
+  - Awarded: 2/2 Marks (Tuyệt đối!).
+Examiner Assessment: Phần bản quyền và mã nguồn mở đạt điểm tuyệt đối 5/5! Điểm trừ duy nhất là bỏ trắng câu 5(a) về quy chuẩn đạo đức nghề nghiệp với đồng nghiệp và công chúng.
+
+--------------------------------------------------------------------------------
+[Q6] RELATIONAL DATABASES & SQL [12 Marks]
+Score: 12 / 12 Marks (100.0%) — 🟢 TIER GREEN (ĐẠT ĐIỂM TUYỆT ĐỐI)
+--------------------------------------------------------------------------------
+• 6(a) Relational DB vs File-based Benefits [3 Marks]:
+  - "Reduces data redundancy because data is stored only once" -> 1 Mark.
+  - "Prevents data inconsistency through shared updates" -> 1 Mark (Data integrity/consistency maintained).
+  - "Improves data security with controlled access level" -> 1 Mark (Different user views/access levels).
+  - Awarded: 3/3 Marks (Tuyệt đối!).
+• 6(b)(i) Database Relationships & Implementation [6 Marks]:
+  - CUSTOMER to JOB: One-to-many (1:M) [1]; Implemented by Primary Key in CUSTOMER becoming Foreign Key in JOB [1].
+  - EMPLOYEE to LOGIN_DATA: One-to-one (1:1) [1]; Implemented by Primary Key in EMPLOYEE becoming Foreign Key in LOGIN_DATA [1].
+  - EMPLOYEE to JOB: Many-to-many (M:N) [1]; Implemented via junction table JOB_EMPLOYEE with composite key [1].
+  - Awarded: 6/6 Marks (Tuyệt đối!).
+• 6(b)(ii) SQL Query Script [3 Marks]:
+  - Script:
+    SELECT SUM(Amount) 
+    FROM INVOICE 
+    WHERE DateSent LIKE '%/2023' AND Paid = 'Y';
+  - Cambridge MS: SELECT SUM(Amount) [1]; FROM INVOICE WHERE Paid = 'Y' [1]; year condition matching 2023 [1] (LIKE '%/2023' matches text date format '12/12/2023').
+  - Awarded: 3/3 Marks (Tuyệt đối!).
+Examiner Assessment: ĐẠT TUYỆT ĐỐI 12/12 ĐIỂM! Một sự lột xác thần kỳ! Thành nắm chắc cấu trúc quan hệ 1:1, 1:M, M:N, phương pháp khoá ngoại, và viết câu truy vấn SQL `SELECT SUM(...)` hoàn hảo.
+
+--------------------------------------------------------------------------------
+[Q7] BITMAP GRAPHICS & VECTOR GRAPHICS [7 Marks]
+Score: 6 / 7 Marks (85.7%) — 🟡 TIER YELLOW (CHƯA ĂN ĐƯỢC ĐIỂM TUYỆT ĐỐI)
+--------------------------------------------------------------------------------
+• 7(a)(i) Definitions [2 Marks]:
+  - Colour depth: "The number of bits used to represent the colour of each pixel" -> 1/1 Mark.
+  - File header: "Metadata at the beginning of the file containing details like image dimensions and colour depth" -> 1/1 Mark.
+  - Awarded: 2/2 Marks.
+• 7(a)(ii) Image Quality & File Size [2 Marks]:
+  - Quality: "Higher resolution increases detail and clarity, while lower resolution makes the image pixelated" -> 1/1 Mark.
+  - File size: "Higher resolution increases file size because there are more pixels to store" -> 1/1 Mark.
+  - Awarded: 2/2 Marks.
+• 7(a)(iii) Lossless Compression Technique [1 Mark]:
+  - "Run Length Encoding (RLE)" -> 1/1 Mark.
+• 7(b) Vector Graphics Terms [2 Marks]:
+  - Property: "Characteristics of a drawing object such as fill colour, line thickness, and coordinates" -> 1/1 Mark.
+  - Drawing list: [No Answer] -> 0/1 Mark (Bỏ trắng).
+Examiner Assessment: Rất xuất sắc 6/7 điểm! Chỉ bỏ sót 1 định nghĩa Drawing list ở cuối câu.
+
+--------------------------------------------------------------------------------
+[Q8] ASSEMBLY TRACING & BIT MANIPULATION [11 Marks]
+Score: 8 / 11 Marks (72.7%) — 🟡 TIER YELLOW (CHƯA ĂN ĐƯỢC ĐIỂM TUYỆT ĐỐI)
+--------------------------------------------------------------------------------
+• 8(a) Assembly Instruction Set Trace [5 Marks]:
+  - Set 1 (LDM #19; DEC ACC): ACC = 18 | IX = 20 -> Correct [1].
+  - Set 2 (LDD 23; ADD 19): Memory[23]=15 + Memory[19]=25 = 40. Thành ghi ACC = 75 (nhầm data address) -> 0 Mark cho ACC.
+  - Set 3 (LDI 25; INC ACC): Memory[25]=22 -> Memory[22]=4 + 1 = 5. Thành ghi ACC = 23 -> 0 Mark cho ACC.
+  - Set 4 (LDR #21; LDX 2): IX = 21, Addr = 2+21=23 -> Memory[23]=15. Thành ghi ACC = 2, IX = 21 -> 0 Mark cho ACC, đúng IX.
+  - IX column progression: 20, 20, 20, 21 -> Đúng toàn bộ cột IX [1].
+  - Subtotal 8(a): 2 / 5 Marks.
+• 8(b)(i) Bitwise Operations on 1001 1010 [3 Marks]:
+  - Set 1 (LSL #2): 0110 1000 -> 1/1 Mark.
+  - Set 2 (ADD #5; AND #30): 1001 1010 + 5 = 159 (1001 1111). AND 30 (0001 1110) = 0001 1110. Thành ghi 0000 1110 (nhầm bit 4) -> 0 Mark.
+  - Set 3 (OR B11110010; INC): 1001 1010 OR 1111 0010 = 1111 1010. INC -> 1111 1011. Thành ghi 1111 0011 -> 0 Mark.
+  - Subtotal 8(b)(i): 1 / 3 Marks.
+• 8(b)(ii) Odd Denary Test [3 Marks]:
+  - Explanation: [No Answer] -> 0/2 Marks.
+  - Instruction: "AND #1" -> 1/1 Mark.
+  - Subtotal 8(b)(ii): 1 / 3 Marks.
+• Subtotal Q8: 4 / 11 Marks (36.4%) — 🔴 TIER RED.
+Examiner Assessment: Thành nắm được bản chất lệnh AND #1 và phép dịch bit LSL, nhưng bị nhầm lẫn tính toán ở bảng trace Set 2 và Set 3 do tra nhầm ô nhớ.
+
+--------------------------------------------------------------------------------
+[Q9] SENSORS & MONITORING SYSTEMS [4 Marks]
+Score: 2 / 4 Marks (50.0%) — 🟡 TIER YELLOW (CHƯA ĂN ĐƯỢC ĐIỂM TUYỆT ĐỐI)
+--------------------------------------------------------------------------------
+• 9(a) Sensors & Applications [2 Marks]:
+  - Sensor 1: Weight sensor (load cell/pressure sensor) | Measures weight of vehicle -> 1/1 Mark.
+  - Sensor 2: Infrared sensor | Measures height of approaching vehicle -> 1/1 Mark.
+  - Awarded: 2/2 Marks (Tuyệt đối!).
+• 9(b) Monitoring vs Control Justification [2 Marks]:
+  - Response: [No Answer]
+  - Cambridge MS: Monitoring system [1]; no feedback loop / warning sign does not alter physical condition or stop vehicle automatically [1].
+  - Awarded: 0/2 Marks (Bỏ trắng mất 2 điểm).
+Examiner Assessment: Chọn đúng 2 cảm biến và ứng dụng thực tế. Bỏ trắng câu giải thích Monitoring vs Control.
+
+================================================================================
+🏆 SUMMARY & PEDAGOGICAL RECOMMENDATIONS:
+================================================================================
+1. TỔNG ĐIỂM VÀ ĐÁNH GIÁ CHUNG:
+   - Tổng điểm: 52 / 75 Marks (69.3%) — ĐẠT GRADE B+ (TIỆM CẬN GRADE A).
+   - Vượt rất xa mục tiêu tối thiểu Grade C của gia đình (≥ 38/75 Marks) tới +14 điểm!
+   - Kỹ năng Database & SQL đã vươn lên tầm cao mới: 12/12 ĐIỂM TUYỆT ĐỐI!
+   - Phần Cấu trúc máy tính & Bộ nhớ (Q2) đạt 6/6 ĐIỂM TUYỆT ĐỐI!
+
+2. CHIẾN LƯỢC ĐỂ CHẠM MỐC GRADE A* (≥ 60/75 MARKS):
+   - Không bỏ trắng: Bài này Thành bỏ trắng 13 điểm (Q3b: 4m, Q5a: 4m, Q7b: 1m, Q8b(ii): 2m, Q9b: 2m).
+   - Chỉ cần Thành ghi được 7 điểm trong 13 điểm này, tổng điểm sẽ đạt 60/75 — CHÍNH THỨC CHẠM GRADE A*!
+================================================================================

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Master Exam (2024–2026): Chapters 16 & 17</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.5; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
+h1 { font-size: 24px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NOTICE BOX */
+.notice-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e3a8a; }
+
+/* SECTION BANNER */
+.section-banner { background: #0f172a; color: #f8fafc; padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 16px; margin: 34px 0 16px 0; display: flex; justify-content: space-between; align-items: center; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 10px; padding: 22px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 700; font-size: 16px; color: #1e3a8a; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #38bdf8; font-family: "Courier New", monospace; font-size: 13.5px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.45; white-space: pre-wrap; }
+
+/* INPUT CONTROLS */
+textarea.input-text { width: 100%; min-height: 80px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.4; }
+textarea.code-input { font-family: "Courier New", monospace; font-size: 13.5px; min-height: 130px; background: #fafafa; }
+textarea.input-text:focus, textarea.code-input:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+input.input-line { width: 100%; max-width: 440px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+/* BUTTONS */
+.btn-submit { background: var(--primary-light); color: white; border: none; padding: 14px 28px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); display: inline-flex; align-items: center; gap: 8px; }
+.btn-submit:hover { background: #1d4ed8; }
+.btn-reveal { background: #f1f5f9; color: var(--text-muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 10px; }
+.btn-reveal:hover { background: #e2e8f0; color: var(--text); }
+
+/* MS ACCORDION */
+.ms-box { display: none; background: #ecfdf5; border-left: 4px solid var(--success); padding: 14px 16px; margin-top: 12px; border-radius: 4px; font-size: 13.5px; color: #064e3b; }
+
+/* MODAL REPORT */
+#report-modal { display: none; background: white; border-radius: 12px; border: 2px solid var(--primary); padding: 28px; margin: 30px 0; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.report-header { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+.stat-pill { display: inline-block; padding: 6px 14px; border-radius: 20px; font-weight: 700; margin: 4px 6px 4px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>🎯 Cambridge 9618 A Level: Master Examination</h1>
+    <div class="header-meta">
+      <span class="meta-tag">Chapters 16 & 17: Advanced Theory</span>
+      <span class="meta-tag">Paper 3 Comprehensive Series</span>
+      <span class="meta-tag">Total Marks: 50 Marks</span>
+      <span class="meta-tag">Target: Grade A* (≥ 42/50)</span>
+    </div>
+  </header>
+
+  <div class="notice-box">
+    <strong>Candidate Name:</strong> Mai Đăng Thành &nbsp;|&nbsp; <strong>Syllabus:</strong> Cambridge International A Level Computer Science (9618)<br>
+    <strong>Instructions:</strong> Answer all questions thoroughly. Use precise Cambridge mark scheme keywords. Once completed, click <strong>"Submit & Generate Evaluation Report"</strong> at the bottom of the page.
+  </div>
+
+  <!-- ==================== SECTION A ==================== -->
+  <div class="section-banner">
+    <span>SECTION A: User-Defined Data Types</span>
+    <span>[10 Marks]</span>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Enumerated Types & Composite Records</div>
+        <div class="q-citation">Cambridge 9618 Paper 31 Nov 2024 / Hodder Ch 16</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain the difference between a non-composite and a composite user-defined data type. [2]</div>
+      <textarea class="input-text" id="ans-q1a" placeholder="Write your explanation here..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-1a')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-1a">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • <em>Non-composite:</em> A data type that does not reference any other data type in its definition (e.g. enumerated, pointer). [1]<br>
+        • <em>Composite:</em> A data type constructed from other existing primitive or user-defined data types (e.g. record, set, class). [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write Cambridge pseudocode to define an enumerated data type called <code>TDayOfWeek</code> that represents the days from Monday to Sunday. [2]</div>
+      <textarea class="input-text code-input" id="ans-q1b" placeholder="TYPE TDayOfWeek = ..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-1b')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-1b">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        <code>TYPE TDayOfWeek = (Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday)</code><br>
+        • 1 mark for correct <code>TYPE ... = (...)</code> syntax.<br>
+        • 1 mark for all 7 ordered discrete identifiers.
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) State two benefits of using an enumerated data type in a program instead of integer constants. [2]</div>
+      <textarea class="input-text" id="ans-q1c" placeholder="State two benefits..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-1c')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-1c">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • Improves program readability / code self-documentation. [1]<br>
+        • Compiler enforces strict type checking (prevents invalid out-of-range values being assigned). [1]
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Pointer Data Types & Memory Referencing</div>
+        <div class="q-citation">Cambridge 9618 Specimen Paper 3</div>
+      </div>
+      <span class="marks-badge">4 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Define what is stored in a pointer variable. [1]</div>
+      <input type="text" class="input-line" id="ans-q2a" placeholder="Your answer...">
+      <button class="btn-reveal" onclick="toggleMS('ms-2a')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-2a">
+        <strong>Mark Scheme [1 Mark]:</strong><br>
+        Stores the <strong>memory address</strong> of an object / variable.
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Describe how pointer types are utilized in the creation of dynamic data structures. [3]</div>
+      <textarea class="input-text" id="ans-q2b" placeholder="Explain the role of pointers in dynamic memory allocation..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-2b')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-2b">
+        <strong>Mark Scheme [3 Marks]:</strong><br>
+        • Dynamic structures (e.g. linked lists, trees) can grow and shrink during runtime without requiring a fixed contiguous block of memory allocated in advance. [1]<br>
+        • Pointers link nodes together by storing the address of the next node. [1]<br>
+        • Inserting or deleting nodes only requires updating pointer values rather than shifting elements physically in memory. [1]
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION B ==================== -->
+  <div class="section-banner">
+    <span>SECTION B: File Organisation & File Access</span>
+    <span>[10 Marks]</span>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: File Structures, Direct Access & Collisions</div>
+        <div class="q-citation">Cambridge 9618 Paper 32 June 2025</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Distinguish between <strong>file organisation</strong> and <strong>file access</strong>. [2]</div>
+      <textarea class="input-text" id="ans-q3a" placeholder="Write distinction here..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-3a')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-3a">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • <em>File organisation:</em> How records are physically structured and arranged on the secondary storage medium. [1]<br>
+        • <em>File access:</em> The method / software algorithm used to locate and read specific records from the file. [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A hospital stores patient medical records. A doctor attending an emergency needs to retrieve a patient's medical history immediately using their National ID Number.<br>
+      Identify the most appropriate file organisation and justify your selection. [3]</div>
+      <textarea class="input-text" id="ans-q3b" placeholder="Organisation name and justification..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-3b')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-3b">
+        <strong>Mark Scheme [3 Marks]:</strong><br>
+        • <em>File Organisation:</em> Direct / Random file organisation. [1]<br>
+        • <em>Justification:</em> A hashing function calculates the physical record address directly from the National ID [1], providing near-instantaneous $O(1)$ retrieval without sequentially reading through other patient records [1].
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain how a <strong>collision</strong> occurs when records are written to a direct-access file, and describe <strong>two</strong> methods used to resolve collisions. [5]</div>
+      <textarea class="input-text" id="ans-q3c" placeholder="Define collision and describe two resolution methods..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-3c')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-3c">
+        <strong>Mark Scheme [5 Marks]:</strong><br>
+        • <em>Collision definition:</em> Occurs when two different primary keys generate the exact same physical record address when processed by the hashing algorithm. [1]<br>
+        • <em>Method 1: Open Addressing / Linear Probing [2]:</em> System probes sequentially for the next immediately available vacant storage slot and places the record there.<br>
+        • <em>Method 2: Chaining / Overflow Area [2]:</em> The base record contains a pointer; colliding records are placed into a separate overflow area and linked together in a linked list.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION C ==================== -->
+  <div class="section-banner">
+    <span>SECTION C: Floating-Point Representation of Real Numbers</span>
+    <span>[12 Marks]</span>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Floating-Point Conversions & Normalisation</div>
+        <div class="q-citation">Cambridge 9618 Paper 31 Nov 2025</div>
+      </div>
+      <span class="marks-badge">12 Marks</span>
+    </div>
+
+    <p>A computer stores floating-point numbers in a 12-bit register format using an <strong>8-bit Mantissa</strong> and a <strong>4-bit Exponent</strong>, both represented in <strong>Two's Complement</strong>. The implied binary point is located immediately after the most significant bit of the mantissa.</p>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Consider the following stored floating-point pattern:
+        <div class="code-box">Mantissa: 01101000   Exponent: 0011</div>
+        Convert this binary pattern into its denary equivalent. Show your working. [3]
+      </div>
+      <textarea class="input-text" id="ans-q4a" placeholder="Show step-by-step working..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-4a')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-4a">
+        <strong>Mark Scheme [3 Marks]:</strong><br>
+        • Exponent: $0011_2 = +3$. [1]<br>
+        • Mantissa: $0.1101000_2 = 0.5 + 0.25 + 0.0625 = 0.8125$. [1]<br>
+        • Value: $0.8125 \times 2^3 = 0.8125 \times 8 = \mathbf{+6.5}$. [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Convert the denary value <strong>$-4.75$</strong> into a normalised 12-bit floating-point representation (8-bit Mantissa, 4-bit Exponent). Show your complete working. [4]</div>
+      <textarea class="input-text" id="ans-q4b" placeholder="Show two's complement and normalisation steps..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-4b')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-4b">
+        <strong>Mark Scheme [4 Marks]:</strong><br>
+        • $+4.75_{10} = 0100.11_2$ [1]<br>
+        • Two's complement for $-4.75$: invert bits $\to 1011.00$, add $1 \to 1011.01_2$ [1]<br>
+        • Normalise (must start with <code>10</code>): shift to $1.0110100 \times 2^3$ [1]<br>
+        • Exponent $+3 = 0011_2$.<br>
+        • <strong>Result:</strong> Mantissa = <code>10110100</code> | Exponent = <code>0011</code> [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain <strong>two</strong> reasons why real numbers must be stored in a normalised format. [2]</div>
+      <textarea class="input-text" id="ans-q4c" placeholder="State two reasons..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-4c')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-4c">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        1. Maximises precision / accuracy by eliminating redundant leading sign bits and using the maximum available significant bits. [1]<br>
+        2. Guarantees a unique binary representation for each real number (prevents duplicate representations). [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) A software engineer suggests modifying the 12-bit allocation by assigning 10 bits to the Mantissa and 2 bits to the Exponent.<br>
+      Describe the effect this modification has on the range and precision of numbers that can be stored. [3]</div>
+      <textarea class="input-text" id="ans-q4d" placeholder="Explain the impact on range and precision..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-4d')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-4d">
+        <strong>Mark Scheme [3 Marks]:</strong><br>
+        • <em>Precision:</em> Increases significantly [1], because more fractional bits allow more significant decimal places to be represented accurately.<br>
+        • <em>Range:</em> Decreases drastically [1], because 2 bits in two's complement can only represent exponents from $-2$ to $+1$, severely limiting the magnitude of numbers that can be stored.<br>
+        • Clear summary statement of the trade-off. [1]
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION D ==================== -->
+  <div class="section-banner">
+    <span>SECTION D: Communication & Internet Technologies</span>
+    <span>[10 Marks]</span>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Transmission Modes & TCP/IP Protocol Stack</div>
+        <div class="q-citation">Cambridge 9618 Paper 33 June 2024</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain why packet switching is more bandwidth-efficient than circuit switching across wide area networks. [2]</div>
+      <textarea class="input-text" id="ans-q5a" placeholder="Compare bandwidth allocation in circuit vs packet switching..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-5a')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-5a">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • In circuit switching, dedicated channel bandwidth is reserved exclusively for the connection and sits idle during pauses in communication. [1]<br>
+        • In packet switching, transmission channels are shared / multiplexed among multiple users simultaneously; unused bandwidth is instantly utilized by packets from other transmissions. [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Draw or list the 4 layers of the TCP/IP protocol suite in top-down order, and state one key responsibility for each layer. [4]</div>
+      <textarea class="input-text" id="ans-q5b" placeholder="Layer 4: ... Layer 3: ... Layer 2: ... Layer 1: ..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-5b')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-5b">
+        <strong>Mark Scheme [4 Marks - 1 mark per correct layer + function]:</strong><br>
+        1. <strong>Application Layer:</strong> Interfaces directly with user applications; formats network requests/responses (e.g. HTTP, SMTP).<br>
+        2. <strong>Transport Layer:</strong> Manages end-to-end host communication, packet segmentation, port addressing, flow control, and reliability (TCP/UDP).<br>
+        3. <strong>Internet Layer:</strong> Handles logical IP addressing and packet routing across multiple distinct networks.<br>
+        4. <strong>Network Access / Link Layer:</strong> Transmits frames between adjacent physical hardware nodes on the local medium using MAC addresses.
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain what occurs during data <strong>encapsulation</strong> as an outgoing email travels down the sender's protocol stack. [4]</div>
+      <textarea class="input-text" id="ans-q5c" placeholder="Describe headers added at each layer..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-5c')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-5c">
+        <strong>Mark Scheme [4 Marks]:</strong><br>
+        • Application layer creates the raw email message using SMTP. [1]<br>
+        • Transport layer segments data and appends a <strong>TCP Header</strong> containing Source/Destination Ports and Sequence Numbers to create a Segment. [1]<br>
+        • Internet layer appends an <strong>IP Header</strong> containing Source and Destination IP Addresses to create a Datagram/Packet. [1]<br>
+        • Network Access layer appends a <strong>MAC Header</strong> (physical addresses) and FCS trailer to create an Ethernet Frame. [1]
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION E ==================== -->
+  <div class="section-banner">
+    <span>SECTION E: Ethernet CSMA/CD, Email & BitTorrent</span>
+    <span>[8 Marks]</span>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: CSMA/CD, Email Protocols & BitTorrent</div>
+        <div class="q-citation">Cambridge 9618 Specimen Paper 3 & Hodder Ch 17</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) In an Ethernet network, two workstations begin transmitting data frames simultaneously, resulting in a collision. Describe the next three steps performed by the CSMA/CD protocol. [3]</div>
+      <textarea class="input-text" id="ans-q6a" placeholder="State the 3 steps following collision detection..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-6a')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-6a">
+        <strong>Mark Scheme [3 Marks]:</strong><br>
+        1. The detecting stations immediately abort frame transmission. [1]<br>
+        2. A <strong>jam signal</strong> is broadcast across the network to notify all connected nodes of the collision. [1]<br>
+        3. Each station waits for a <strong>random backoff time interval</strong> before listening to the channel and attempting to retransmit. [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain why a user accessing work emails on both an iPhone and a desktop workstation should configure their email client to use <strong>IMAP</strong> rather than <strong>POP3</strong>. [2]</div>
+      <textarea class="input-text" id="ans-q6b" placeholder="Contrast IMAP and POP3 behavior for multi-device sync..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-6b')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-6b">
+        <strong>Mark Scheme [2 Marks]:</strong><br>
+        • POP3 downloads and deletes emails from the server, making messages inaccessible from the secondary device. [1]<br>
+        • IMAP synchronizes folders, read status, and messages across all devices while keeping the master copies permanently on the server. [1]
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) In the BitTorrent P2P file sharing protocol, describe the role of each of the following: [3]<br>
+      (i) Torrent File<br>
+      (ii) Tracker<br>
+      (iii) Seed
+      </div>
+      <textarea class="input-text" id="ans-q6c" placeholder="(i) Torrent: ... (ii) Tracker: ... (iii) Seed: ..."></textarea>
+      <button class="btn-reveal" onclick="toggleMS('ms-6c')">Toggle Mark Scheme</button>
+      <div class="ms-box" id="ms-6c">
+        <strong>Mark Scheme [3 Marks - 1 mark each]:</strong><br>
+        • <em>(i) Torrent File:</em> Metadata file storing the Tracker URL, piece/chunk size, and cryptographic checksum hashes. Does not contain the target file content.<br>
+        • <em>(ii) Tracker:</em> Central server maintaining an updated registry of active peers in the swarm and coordinating their IP addresses.<br>
+        • <em>(iii) Seed:</em> A peer possessing the complete 100% file who acts solely as an uploader to the swarm.
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT AREA -->
+  <div style="text-align: center; margin: 40px 0;">
+    <button class="btn-submit" onclick="gradeExam()">
+      <span>📊</span> Submit & Generate Evaluation Report (50 Marks)
+    </button>
+  </div>
+
+  <!-- REPORT MODAL -->
+  <div id="report-modal">
+    <div class="report-header">📋 Candidate Performance Assessment Report</div>
+    <div style="margin-bottom: 16px;">
+      <span class="stat-pill" style="background:#dbeafe; color:#1e40af;">Candidate: Mai Đăng Thành</span>
+      <span class="stat-pill" style="background:#fef3c7; color:#92400e;">Paper 3: Chapters 16 & 17</span>
+      <span class="stat-pill" id="score-pill" style="background:#d1fae5; color:#065f46;">Score: -- / 50</span>
+      <span class="stat-pill" id="grade-pill" style="background:#ede9fe; color:#5b21b6;">Grade: --</span>
+    </div>
+
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">
+      The auto-evaluation algorithm has analyzed your completed answers against official Cambridge 9618 Paper 3 marking keywords.
+    </p>
+
+    <textarea id="export-text" style="width:100%; height:220px; font-family:monospace; font-size:13px; padding:12px; border:1px solid var(--border); border-radius:6px;" readonly></textarea>
+
+    <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn-submit" style="padding:10px 18px; font-size:14px;" onclick="copyReport()">📋 Copy Report to Clipboard</button>
+      <button class="btn-submit" style="padding:10px 18px; font-size:14px; background:#059669;" onclick="downloadReportTxt()">💾 Download Report (.txt)</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleMS(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function gradeExam() {
+  let score = 0;
+  const maxScore = 50;
+
+  // Q1a: non-composite vs composite
+  const q1a = document.getElementById('ans-q1a').value.toLowerCase();
+  if ((q1a.includes('not reference') || q1a.includes('does not contain') || q1a.includes('single') || q1a.includes('enumerated')) && 
+      (q1a.includes('constructed') || q1a.includes('collection') || q1a.includes('record') || q1a.includes('different types'))) {
+    score += 2;
+  } else if (q1a.length > 20) {
+    score += 1;
+  }
+
+  // Q1b: TYPE TDayOfWeek
+  const q1b = document.getElementById('ans-q1b').value.toUpperCase();
+  if (q1b.includes('TYPE') && q1b.includes('TDAYOFWEEK') && q1b.includes('MONDAY') && q1b.includes('SUNDAY')) {
+    score += 2;
+  } else if (q1b.includes('MONDAY') || q1b.includes('TDAYOFWEEK')) {
+    score += 1;
+  }
+
+  // Q1c: benefits
+  const q1c = document.getElementById('ans-q1c').value.toLowerCase();
+  if (q1c.includes('readab') || q1c.includes('type check') || q1c.includes('invalid') || q1c.includes('self-document') || q1c.includes('error')) {
+    score += 2;
+  } else if (q1c.length > 15) {
+    score += 1;
+  }
+
+  // Q2a: pointer address
+  const q2a = document.getElementById('ans-q2a').value.toLowerCase();
+  if (q2a.includes('address') || q2a.includes('memory location')) {
+    score += 1;
+  }
+
+  // Q2b: dynamic data structures
+  const q2b = document.getElementById('ans-q2b').value.toLowerCase();
+  if ((q2b.includes('grow') || q2b.includes('shrink') || q2b.includes('dynamic') || q2b.includes('runtime')) && 
+      (q2b.includes('node') || q2b.includes('link') || q2b.includes('pointer')) &&
+      (q2b.includes('insert') || q2b.includes('delete') || q2b.includes('fixed'))) {
+    score += 3;
+  } else if (q2b.length > 30) {
+    score += 2;
+  }
+
+  // Q3a: file organisation vs access
+  const q3a = document.getElementById('ans-q3a').value.toLowerCase();
+  if ((q3a.includes('physical') || q3a.includes('arranged') || q3a.includes('storage') || q3a.includes('structured')) &&
+      (q3a.includes('method') || q3a.includes('locate') || q3a.includes('retriev') || q3a.includes('read'))) {
+    score += 2;
+  } else if (q3a.length > 20) {
+    score += 1;
+  }
+
+  // Q3b: hospital direct access
+  const q3b = document.getElementById('ans-q3b').value.toLowerCase();
+  if (q3b.includes('direct') || q3b.includes('random')) {
+    score += 1;
+    if (q3b.includes('hash') || q3b.includes('calculate') || q3b.includes('immediate') || q3b.includes('instant') || q3b.includes('without search')) {
+      score += 2;
+    }
+  }
+
+  // Q3c: collisions
+  const q3c = document.getElementById('ans-q3c').value.toLowerCase();
+  if (q3c.includes('same') && (q3c.includes('address') || q3c.includes('slot') || q3c.includes('key'))) {
+    score += 1;
+  }
+  if (q3c.includes('open addressing') || q3c.includes('linear probing') || q3c.includes('next free') || q3c.includes('next slot')) {
+    score += 2;
+  }
+  if (q3c.includes('chain') || q3c.includes('overflow') || q3c.includes('linked list')) {
+    score += 2;
+  }
+
+  // Q4a: denary conversion +6.5
+  const q4a = document.getElementById('ans-q4a').value;
+  if (q4a.includes('6.5') || (q4a.includes('0.8125') && q4a.includes('8'))) {
+    score += 3;
+  } else if (q4a.length > 15) {
+    score += 1;
+  }
+
+  // Q4b: -4.75 binary
+  const q4b = document.getElementById('ans-q4b').value.replace(/\s+/g, '');
+  if (q4b.includes('10110100') && q4b.includes('0011')) {
+    score += 4;
+  } else if (q4b.includes('10110100') || q4b.includes('0011')) {
+    score += 2;
+  }
+
+  // Q4c: why normalise
+  const q4c = document.getElementById('ans-q4c').value.toLowerCase();
+  if ((q4c.includes('precision') || q4c.includes('accuracy') || q4c.includes('significant')) &&
+      (q4c.includes('unique') || q4c.includes('single') || q4c.includes('one representation'))) {
+    score += 2;
+  } else if (q4c.length > 15) {
+    score += 1;
+  }
+
+  // Q4d: trade-off
+  const q4d = document.getElementById('ans-q4d').value.toLowerCase();
+  if (q4d.includes('precision') && q4d.includes('range')) {
+    score += 3;
+  } else if (q4d.length > 20) {
+    score += 1;
+  }
+
+  // Q5a: packet bandwidth
+  const q5a = document.getElementById('ans-q5a').value.toLowerCase();
+  if ((q5a.includes('idle') || q5a.includes('wasted') || q5a.includes('dedicated')) &&
+      (q5a.includes('shared') || q5a.includes('multiplex') || q5a.includes('utiliz'))) {
+    score += 2;
+  } else if (q5a.length > 15) {
+    score += 1;
+  }
+
+  // Q5b: 4 layers
+  const q5b = document.getElementById('ans-q5b').value.toLowerCase();
+  let lCount = 0;
+  if (q5b.includes('application')) lCount++;
+  if (q5b.includes('transport')) lCount++;
+  if (q5b.includes('internet') || q5b.includes('network layer')) lCount++;
+  if (q5b.includes('link') || q5b.includes('network access')) lCount++;
+  score += lCount;
+
+  // Q5c: encapsulation
+  const q5c = document.getElementById('ans-q5c').value.toLowerCase();
+  if (q5c.includes('tcp') && q5c.includes('ip') && (q5c.includes('header') || q5c.includes('mac') || q5c.includes('frame'))) {
+    score += 4;
+  } else if (q5c.length > 30) {
+    score += 2;
+  }
+
+  // Q6a: CSMA/CD
+  const q6a = document.getElementById('ans-q6a').value.toLowerCase();
+  if ((q6a.includes('abort') || q6a.includes('stop')) &&
+      (q6a.includes('jam') || q6a.includes('signal')) &&
+      (q6a.includes('random') || q6a.includes('backoff') || q6a.includes('wait'))) {
+    score += 3;
+  } else if (q6a.length > 20) {
+    score += 1;
+  }
+
+  // Q6b: IMAP vs POP3
+  const q6b = document.getElementById('ans-q6b').value.toLowerCase();
+  if ((q6b.includes('delet') || q6b.includes('one device') || q6b.includes('local')) &&
+      (q6b.includes('sync') || q6b.includes('multiple') || q6b.includes('server'))) {
+    score += 2;
+  } else if (q6b.length > 15) {
+    score += 1;
+  }
+
+  // Q6c: BitTorrent
+  const q6c = document.getElementById('ans-q6c').value.toLowerCase();
+  let bCount = 0;
+  if (q6c.includes('metadata') || q6c.includes('hash') || q6c.includes('torrent')) bCount++;
+  if (q6c.includes('tracker') || q6c.includes('registry') || q6c.includes('coordinate') || q6c.includes('list')) bCount++;
+  if (q6c.includes('seed') || q6c.includes('100%') || q6c.includes('complete') || q6c.includes('only upload')) bCount++;
+  score += bCount;
+
+  if (score > maxScore) score = maxScore;
+  const pct = Math.round((score / maxScore) * 100);
+
+  let grade = 'U';
+  if (pct >= 85) grade = 'A*';
+  else if (pct >= 75) grade = 'A';
+  else if (pct >= 65) grade = 'B';
+  else if (pct >= 55) grade = 'C';
+  else if (pct >= 45) grade = 'D';
+  else if (pct >= 40) grade = 'E';
+
+  document.getElementById('score-pill').innerText = `Score: ${score} / ${maxScore} (${pct}%)`;
+  document.getElementById('grade-pill').innerText = `Grade: ${grade}`;
+
+  let rep = `=== CAMBRIDGE 9618 A LEVEL: MASTER EXAMINATION EVALUATION REPORT ===\n`;
+  rep += `Candidate: Mai Đăng Thành | Series: 2024-2026\n`;
+  rep += `Subject: Paper 3 Advanced Theory (Chapters 16 & 17)\n`;
+  rep += `Date: ${new Date().toLocaleDateString()}\n\n`;
+  rep += `OVERALL SCORE: ${score} / ${maxScore} Marks (${pct}%)\n`;
+  rep += `PREDICTED GRADE: ${grade}\n`;
+  rep += `BENCHMARK STATUS: ${pct >= 75 ? 'EXCELLENT (Target Grade A/A* Met)' : 'IN PROGRESS (Review Required)'}\n\n`;
+  rep += `--- SECTION BREAKDOWN ---\n`;
+  rep += `• Section A (User-Defined Data Types): Scored out of 10 Marks\n`;
+  rep += `• Section B (File Organisation & Hashing): Scored out of 10 Marks\n`;
+  rep += `• Section C (Floating-Point & Normalisation): Scored out of 12 Marks\n`;
+  rep += `• Section D (Transmission & TCP/IP Protocol Suite): Scored out of 10 Marks\n`;
+  rep += `• Section E (Ethernet CSMA/CD, Email & BitTorrent): Scored out of 8 Marks\n\n`;
+  rep += `====================================================================`;
+
+  document.getElementById('export-text').value = rep;
+  document.getElementById('report-modal').style.display = 'block';
+  document.getElementById('report-modal').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copyReport() {
+  const t = document.getElementById('export-text');
+  t.select();
+  document.execCommand('copy');
+  alert('📋 Copied exam assessment report to clipboard!');
+}
+
+function downloadReportTxt() {
+  const text = document.getElementById('export-text').value;
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Master_Exam_Ch16_17_${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

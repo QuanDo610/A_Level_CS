@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Paper 2 Problem-Solving & Programming Skills Official Examination (75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; padding: 28px 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
+h1 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+.timer-display { font-size: 24px; font-weight: 800; color: #1e3a8a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e3a8a; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 12px; padding: 24px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #1e3a8a; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS - ZERO HINTS IN PLACEHOLDER */
+textarea.input-text { width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.45; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+textarea.code-editor { width: 100%; min-height: 180px; padding: 12px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.5; border-radius: 6px; margin-top: 6px; resize: vertical; tab-size: 4; }
+textarea.code-editor:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+
+input.input-line { width: 100%; max-width: 480px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e293b; color: white; padding: 9px 10px; border: 1px solid #334155; text-align: left; }
+.exam-table td { padding: 9px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #f8fafc; padding: 14px 18px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.55; margin: 10px 0; overflow-x: auto; white-space: pre-wrap; tab-size: 4; }
+
+/* DIAGRAM CONTAINER */
+.diagram-box { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 12px 0; text-align: center; overflow-x: auto; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #172554; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MS */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f0fdf4; border-left: 4px solid var(--success); padding: 14px; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: #14532d; }
+
+/* REPORT MODAL */
+.report-modal { background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--primary); margin-top: 26px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.export-box { background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 14px; border-radius: 8px; width: 100%; height: 240px; overflow-y: auto; margin-top: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🏛️ Cambridge International AS & A Level Computer Science (9618/22)</h1>
+    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Paper 2: Fundamental Problem-solving & Programming Skills • Official Examination (Series May/June 2024)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🎓 Candidate: <strong>MAI ĐĂNG THÀNH</strong></span>
+      <span class="meta-tag">📅 Exam Date: 28/09/2026</span>
+      <span class="meta-tag">⏱️ Official Exam Duration: 2 Hours 00 Minutes (120 Mins)</span>
+      <span class="meta-tag">🎯 Total Marks: 75 Marks (Full Standard Paper 2)</span>
+      <span class="meta-tag">🌟 Target: Grade A* (≥ 55/75 Marks)</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="control-bar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-weight: 700; color: #475569;">OFFICIAL EXAM TIMER:</span>
+      <span class="timer-display" id="timer">02:00:00</span>
+      <button class="btn btn-secondary" id="btn-timer" onclick="toggleTimer()" style="padding: 6px 14px; font-size: 13px;">Pause</button>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button class="btn" onclick="submitExam()">✅ Submit & Grade Exam</button>
+      <button class="btn btn-secondary" onclick="toggleAllMarkSchemes()">👁️ Toggle Mark Schemes</button>
+    </div>
+  </div>
+
+  <div class="notice-box">
+    <strong>📌 Examination Instructions:</strong>
+    <ul style="margin-left: 20px; margin-top: 4px; line-height: 1.5;">
+      <li>Answer <strong>ALL 8 questions</strong>. Calculators are <strong>NOT</strong> permitted.</li>
+      <li>Write your pseudocode using standard Cambridge Pseudocode syntax conventions (uppercase keywords: <code>IF</code>, <code>FOR</code>, <code>WHILE</code>, <code>REPEAT</code>, <code>FUNCTION</code>, <code>PROCEDURE</code>, assignment arrow <code>←</code>, etc.).</li>
+      <li><strong>Zero placeholder hints:</strong> Every text area and input field is completely blank to simulate authentic exam conditions.</li>
+      <li>Do NOT leave any blank questions! When finished, click <strong>"Submit & Grade Exam"</strong> to evaluate your work, view the official Cambridge mark schemes, and download your submission record.</li>
+    </ul>
+  </div>
+
+  <!-- QUESTION 1: BASIC CONSTRUCTS, FUNCTIONS & DOCUMENTATION -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Programming Constructs, Built-in Functions & Technical Documentation</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/22/M/J/24 Q1]</span>
+      </div>
+      <span class="marks-badge">[10 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) The table below contains pseudocode examples. Each example may contain statements that relate to: Selection, Iteration (repetition), or Input/Output. Complete the table by selecting the appropriate category for each pseudocode example:</div>
+
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 45%;">Pseudocode example</th>
+            <th style="text-align: center;">Selection</th>
+            <th style="text-align: center;">Iteration</th>
+            <th style="text-align: center;">Input/Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>FOR Index ← 1 TO 10<br>&nbsp;&nbsp;Data[Index] ← 0<br>NEXT Index</code></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r1_sel"></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r1_ite"></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r1_io"></td>
+          </tr>
+          <tr>
+            <td><code>WRITEFILE ThisFile, "****"</code></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r2_sel"></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r2_ite"></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r2_io"></td>
+          </tr>
+          <tr>
+            <td><code>UNTIL Level &gt; 25</code></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r3_sel"></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r3_ite"></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r3_io"></td>
+          </tr>
+          <tr>
+            <td><code>IF Mark &gt; 74 THEN<br>&nbsp;&nbsp;READFILE OldFile, Data<br>ENDIF</code></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r4_sel"></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r4_ite"></td>
+            <td style="text-align: center;"><input type="checkbox" id="q1_a_r4_io"></td>
+          </tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Program variables have data types as follows:</div>
+      <table class="exam-table" style="max-width: 320px;">
+        <thead><tr><th>Variable</th><th>Data type</th></tr></thead>
+        <tbody>
+          <tr><td><code>MyChar</code></td><td>CHAR</td></tr>
+          <tr><td><code>MyString</code></td><td>STRING</td></tr>
+          <tr><td><code>MyInt</code></td><td>INTEGER</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 14px; margin-bottom: 6px;">Fill in each blank with a suitable standard function name (e.g. <code>INT</code>, <code>MID</code>, <code>NUM_TO_STR</code>, <code>STR_TO_NUM</code>, <code>RIGHT</code>, <code>LEFT</code>, <code>LENGTH</code>, <code>CHR</code>, <code>TO_UPPER</code>) so that each expression is syntactically valid:</p>
+
+      <div style="margin-bottom: 8px;">
+        <label style="font-size: 13.5px; font-weight: 600;">Expression 1:</label><br>
+        <code>MyInt ← </code> <input type="text" class="input-line" style="max-width: 220px;" id="q1_b_exp1" placeholder=""> <code>(3.1415926)</code>
+      </div>
+      <div style="margin-bottom: 8px;">
+        <label style="font-size: 13.5px; font-weight: 600;">Expression 2:</label><br>
+        <code>MyChar ← </code> <input type="text" class="input-line" style="max-width: 220px;" id="q1_b_exp2" placeholder=""> <code>("Elwood", 3, 1)</code>
+      </div>
+      <div style="margin-bottom: 8px;">
+        <label style="font-size: 13.5px; font-weight: 600;">Expression 3 (Nested functions):</label><br>
+        <code>MyString ← </code> <input type="text" class="input-line" style="max-width: 180px;" id="q1_b_exp3_f1" placeholder=""> <code>( </code>
+        <input type="text" class="input-line" style="max-width: 180px;" id="q1_b_exp3_f2" placeholder=""> <code>(27.509) )</code>
+      </div>
+      <div style="margin-bottom: 8px;">
+        <label style="font-size: 13.5px; font-weight: 600;">Expression 4 (Nested functions):</label><br>
+        <code>MyInt ← </code> <input type="text" class="input-line" style="max-width: 180px;" id="q1_b_exp4_f1" placeholder=""> <code>( </code>
+        <input type="text" class="input-line" style="max-width: 180px;" id="q1_b_exp4_f2" placeholder=""> <code>("ABC123", 3) )</code>
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) The variables given in part (b) are chosen during the design stage of the Program Development Life Cycle (PDLC). The choices are to be documented to simplify program maintenance. State a suitable way of documenting the variables, and give <strong>one piece of information</strong> that should be recorded in addition to the data type.</div>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Suitable way of documenting variables:</label>
+        <input type="text" class="input-line" id="q1_c_method" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Information recorded (in addition to data type):</label>
+        <input type="text" class="input-line" id="q1_c_info" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q1">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [10 Marks]:</strong><br>
+        <strong>(a) [4 Marks]:</strong> (1 mark per row)<br>
+        • Row 1 (<code>FOR...NEXT</code>): Iteration.<br>
+        • Row 2 (<code>WRITEFILE...</code>): Input/Output.<br>
+        • Row 3 (<code>UNTIL...</code>): Iteration.<br>
+        • Row 4 (<code>IF...READFILE...ENDIF</code>): Both Selection AND Input/Output.<br>
+        <strong>(b) [4 Marks]:</strong> (1 mark per row)<br>
+        • Expression 1: <code>INT</code>.<br>
+        • Expression 2: <code>MID</code>.<br>
+        • Expression 3: <code>NUM_TO_STR(INT(27.509))</code> OR <code>CHR(INT(27.509))</code> OR <code>TO_UPPER(NUM_TO_STR(27.509))</code>.<br>
+        • Expression 4: <code>STR_TO_NUM(RIGHT("ABC123", 3))</code> OR <code>LENGTH(RIGHT("ABC123", 3))</code> OR <code>LENGTH(LEFT("ABC123", 3))</code>.<br>
+        <strong>(c) [2 Marks]:</strong><br>
+        • <em>Documenting method (1 mark):</em> <strong>Identifier table</strong> (or Data dictionary).<br>
+        • <em>Information recorded (1 mark):</em> Description of what the variable is used for / Purpose / Scope (Local vs Global) / Example value / Initialisation value.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2: FLOWCHART LOGIC & FLOWCHART-TO-CODE -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Flowcharts & Algorithm Translation</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/22/M/J/24 Q2]</span>
+      </div>
+      <span class="marks-badge">[10 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) An algorithm for part of a program will:</div>
+      <ul style="margin-left: 20px; font-size: 14px; margin-bottom: 8px;">
+        <li>Input three numeric values and assign them to identifiers <code>Num1</code>, <code>Num2</code> and <code>Num3</code>.</li>
+        <li>Assign the largest value to variable <code>Ans</code>.</li>
+        <li>Output a message giving the largest value and the average of the three numeric values. (Assume values are all distinct and in no particular order).</li>
+      </ul>
+      <p style="font-size: 14px; margin-bottom: 6px;">Describe the sequence of steps, decision conditions, calculations and output statements needed to construct this flowchart:</p>
+      <textarea class="input-text" style="min-height: 110px;" id="q2_a_desc" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[5 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A different part of the program contains an algorithm represented by the following program flowchart:</div>
+      
+      <!-- FLOWCHART SVG DIAGRAM -->
+      <div class="diagram-box">
+        <svg width="420" height="420" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+            </marker>
+          </defs>
+
+          <!-- START -->
+          <rect x="150" y="10" width="120" height="32" rx="16" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+          <text x="210" y="31" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">START</text>
+
+          <!-- Line to Step 1 -->
+          <line x1="210" y1="42" x2="210" y2="60" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Step 1: Set Flag to GetStat() -->
+          <rect x="130" y="60" width="160" height="34" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+          <text x="210" y="81" fill="#0f172a" font-size="11.5" font-family="monospace" text-anchor="middle">Flag ← GetStat()</text>
+
+          <!-- Line to Decision 1 -->
+          <line x1="210" y1="94" x2="210" y2="120" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Decision 1: Is Flag = TRUE ? -->
+          <polygon points="210,120 285,150 210,180 135,150" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="210" y="148" fill="#92400e" font-size="11" font-weight="600" text-anchor="middle">Is Flag =</text>
+          <text x="210" y="161" fill="#92400e" font-size="11" font-weight="600" text-anchor="middle">TRUE ?</text>
+
+          <!-- Decision 1: YES branch to END -->
+          <line x1="285" y1="150" x2="350" y2="150" stroke="#1e3a8a" stroke-width="2"/>
+          <line x1="350" y1="150" x2="350" y2="380" stroke="#1e3a8a" stroke-width="2"/>
+          <line x1="350" y1="380" x2="270" y2="380" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="305" y="142" fill="#059669" font-size="11" font-weight="700">Yes</text>
+
+          <!-- Decision 1: NO branch down -->
+          <line x1="210" y1="180" x2="210" y2="204" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="218" y="196" fill="#dc2626" font-size="11" font-weight="700">No</text>
+
+          <!-- Step 2: Set Port to 1 -->
+          <rect x="140" y="204" width="140" height="30" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+          <text x="210" y="223" fill="#0f172a" font-size="11" font-family="monospace" text-anchor="middle">Port ← 1</text>
+
+          <!-- Line to Step 3 -->
+          <line x1="210" y1="234" x2="210" y2="252" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Step 3: CALL Reset(Port) -->
+          <rect x="130" y="252" width="160" height="30" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+          <text x="210" y="271" fill="#0f172a" font-size="11" font-family="monospace" text-anchor="middle">CALL Reset(Port)</text>
+
+          <!-- Line to Step 4 -->
+          <line x1="210" y1="282" x2="210" y2="300" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Step 4: Set Port to Port + 1 -->
+          <rect x="130" y="300" width="160" height="30" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+          <text x="210" y="319" fill="#0f172a" font-size="11" font-family="monospace" text-anchor="middle">Port ← Port + 1</text>
+
+          <!-- Line to Decision 2 -->
+          <line x1="210" y1="330" x2="210" y2="348" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Decision 2: Is Port = 4 ? -->
+          <polygon points="210,348 265,368 210,388 155,368" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="210" y="371" fill="#92400e" font-size="10.5" font-weight="600" text-anchor="middle">Port = 4 ?</text>
+
+          <!-- Decision 2: NO branch loops back to CALL Reset(Port) -->
+          <line x1="155" y1="368" x2="90" y2="368" stroke="#1e3a8a" stroke-width="2"/>
+          <line x1="90" y1="368" x2="90" y2="267" stroke="#1e3a8a" stroke-width="2"/>
+          <line x1="90" y1="267" x2="130" y2="267" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="110" y="362" fill="#dc2626" font-size="11" font-weight="700">No</text>
+
+          <!-- Decision 2: YES branch loops back to Set Flag to GetStat() -->
+          <line x1="265" y1="368" x2="310" y2="368" stroke="#1e3a8a" stroke-width="2"/>
+          <line x1="310" y1="368" x2="310" y2="77" stroke="#1e3a8a" stroke-width="2"/>
+          <line x1="310" y1="77" x2="290" y2="77" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="275" y="362" fill="#059669" font-size="11" font-weight="700">Yes</text>
+
+          <!-- END -->
+          <rect x="150" y="364" width="120" height="32" rx="16" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+          <text x="210" y="384" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">END</text>
+        </svg>
+      </div>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">Write structured <strong>pseudocode</strong> for the algorithm represented by this flowchart:</p>
+      <textarea class="code-editor" style="min-height: 160px;" id="q2_b_code" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[5 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q2">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [10 Marks]:</strong><br>
+        <strong>(a) [5 Marks]:</strong><br>
+        • Condition for comparing Num1, Num2, Num3 to identify the largest value.<br>
+        • Assignment of the largest value to <code>Ans</code>.<br>
+        • Correct logic for all combinations to ensure largest is identified regardless of order.<br>
+        • Average calculated: <code>(Num1 + Num2 + Num3) / 3</code> and stored in a variable (reject <code>DIV</code>).<br>
+        • Output of <code>Ans</code> and average in an output symbol/parallelogram.<br>
+        <strong>(b) [5 Marks]:</strong> (1 mark per point)<br>
+        • Outer conditional loop testing <code>Flag</code> (e.g. <code>WHILE Flag <> TRUE</code> or <code>REPEAT ... UNTIL Flag = TRUE</code>).<br>
+        • Correct assignment/call of <code>Flag ← GetStat()</code>.<br>
+        • Inner loop iterating <code>Port</code> from 1 to 3 (e.g. <code>FOR Port ← 1 TO 3</code> or <code>WHILE Port <> 4</code>).<br>
+        • Call to <code>Reset(Port)</code> inside inner loop.<br>
+        <em>Model Solution:</em><br>
+        <pre style="font-family: monospace; background: #e2e8f0; padding: 8px; border-radius: 4px; margin-top: 4px;">
+Flag ← GetStat()
+WHILE Flag <> TRUE
+   FOR Port ← 1 TO 3
+      CALL Reset(Port)
+   NEXT Port
+   Flag ← GetStat()
+ENDWHILE</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3: USER-DEFINED RECORD & 1D ARRAY OF RECORDS -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: User-Defined Record Structures & Arrays of Records</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/22/M/J/24 Q3]</span>
+      </div>
+      <span class="marks-badge">[9 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A factory needs a program to help manage its production of items. Data will be stored about each item. The data for each item will be held in a record structure of type <code>Component</code>. The programmer has defined the fields needed:</div>
+
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Example value</th>
+            <th>Comment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Item_Num</code></td><td>123478</td><td>A numeric value used as an array index</td></tr>
+          <tr><td><code>Reject</code></td><td>FALSE</td><td>TRUE if this item has been rejected</td></tr>
+          <tr><td><code>Stage</code></td><td>'B'</td><td>A single letter to indicate stage of production</td></tr>
+          <tr><td><code>Limit_1</code></td><td>13.5</td><td>Any value in the range 0 to 100 inclusive</td></tr>
+          <tr><td><code>Limit_2</code></td><td>26.4</td><td>Any value in the range 0 to 100 inclusive</td></tr>
+        </tbody>
+      </table>
+
+      <p style="font-size: 14px; margin-top: 10px;">(a) (i) Write pseudocode to declare the record structure for type <code>Component</code>.</p>
+      <textarea class="code-editor" style="min-height: 140px;" id="q3_a_i_code" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+
+      <p style="font-size: 14px; margin: 12px 0 4px 0;">(ii) A 1D array <code>Item</code> of 2000 elements will store the data for all items. Write pseudocode to declare the <code>Item</code> array.</p>
+      <input type="text" class="input-line" style="font-family: monospace; max-width: 540px;" id="q3_a_ii_code" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) State <strong>three benefits</strong> of using an array of records to store the data for all items (compared to using multiple separate 1D arrays for each field).</div>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Benefit 1:</label>
+        <input type="text" class="input-line" id="q3_b_1" placeholder="">
+      </div>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Benefit 2:</label>
+        <input type="text" class="input-line" id="q3_b_2" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Benefit 3:</label>
+        <input type="text" class="input-line" id="q3_b_3" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q3">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [9 Marks]:</strong><br>
+        <strong>(a)(i) [4 Marks]:</strong><br>
+        • 1 mark for <code>TYPE Component</code> and <code>ENDTYPE</code>.<br>
+        • 1 mark for <code>Item_Num : INTEGER</code> and <code>Reject : BOOLEAN</code>.<br>
+        • 1 mark for <code>Stage : CHAR</code>.<br>
+        • 1 mark for <code>Limit_1 : REAL</code> and <code>Limit_2 : REAL</code>.<br>
+        <em>Model Solution:</em><br>
+        <pre style="font-family: monospace; background: #e2e8f0; padding: 8px; border-radius: 4px; margin-top: 4px;">
+TYPE Component
+   DECLARE Item_Num : INTEGER
+   DECLARE Reject : BOOLEAN
+   DECLARE Stage : CHAR
+   DECLARE Limit_1 : REAL
+   DECLARE Limit_2 : REAL
+ENDTYPE</pre>
+        <strong>(a)(ii) [2 Marks]:</strong><br>
+        <code>DECLARE Item : ARRAY[1:2000] OF Component</code> (1 mark for array dimension 1:2000, 1 mark for OF Component).<br>
+        <strong>(b) [3 Marks]:</strong> (1 mark each to max 3)<br>
+        • Related data fields for an item are encapsulated into a single unified record.<br>
+        • Allows easy iteration and direct indexing of all attributes through a single array index.<br>
+        • Simplifies code and reduces algorithm complexity / reduces code duplication.<br>
+        • Passing an item record to subroutines requires only one parameter instead of 5 separate parameters.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4: PYTHAGORAS TRIANGLE PROCEDURE -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Subroutine Writing - Right-Angled Triangle Verification</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/22/M/J/24 Q4]</span>
+      </div>
+      <span class="marks-badge">[5 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A triangle has sides of length A, B, and C. In a right-angled triangle, if A is the length of the longest side (hypotenuse), then:</div>
+      <p style="font-size: 15px; font-weight: 700; color: #1e3a8a; margin: 8px 0; text-align: center;">$$A \times A = (B \times B) + (C \times C)$$</p>
+      
+      <p style="font-size: 14px; margin-bottom: 6px;">A procedure <code>IsRA()</code> will be written to check whether three lengths represent a right-angled triangle. The lengths will be input in any sequence (the longest side may not be the first value input).</p>
+      <p style="font-size: 14px; margin-bottom: 8px;">The procedure <code>IsRA()</code> will:</p>
+      <ul style="margin-left: 20px; font-size: 14px; margin-bottom: 8px;">
+        <li>Prompt and input three integer values representing the three lengths.</li>
+        <li>Test whether the three lengths correspond to the sides of a right-angled triangle (testing all 3 possibilities for the hypotenuse).</li>
+        <li>Output a suitable message (e.g. <code>"It is right-angled"</code> or <code>"Not right-angled"</code>).</li>
+      </ul>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">Write <strong>pseudocode</strong> for the procedure <code>IsRA()</code>:</p>
+      <textarea class="code-editor" style="min-height: 200px;" id="q4_code" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[5 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q4">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [5 Marks]:</strong><br>
+        • 1 mark: Procedure header <code>PROCEDURE IsRA()</code>, ending <code>ENDPROCEDURE</code>, and local declaration of variables (<code>a, b, c : INTEGER</code>).<br>
+        • 1 mark: Appropriate prompt and input for each of the three lengths.<br>
+        • 1 mark: One correct Pythagoras length test (e.g. <code>a * a = (b * b) + (c * c)</code>).<br>
+        • 1 mark: All three length tests linked with <code>OR</code> (or finding the maximum length first).<br>
+        • 1 mark: Outputting appropriate success / failure message.<br>
+        <em>Model Solution:</em><br>
+        <pre style="font-family: monospace; background: #e2e8f0; padding: 8px; border-radius: 4px; margin-top: 4px;">
+PROCEDURE IsRA()
+   DECLARE a, b, c : INTEGER
+   OUTPUT "Enter length of side 1: "
+   INPUT a
+   OUTPUT "Enter length of side 2: "
+   INPUT b
+   OUTPUT "Enter length of side 3: "
+   INPUT c
+
+   IF (a * a = (b * b) + (c * c)) OR
+      (b * b = (a * a) + (c * c)) OR
+      (c * c = (a * a) + (b * b)) THEN
+      OUTPUT "It is right-angled"
+   ELSE
+      OUTPUT "Not right-angled"
+   ENDIF
+ENDPROCEDURE</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5: DEBUGGING, ERROR CLASSIFICATION & RUN-TIME ERRORS -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Debugging, Error Classification & Redundant Statements</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/22/M/J/24 Q5]</span>
+      </div>
+      <span class="marks-badge">[6 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A program contains a global 1D array <code>Data</code> of type STRING containing 200 elements (index range 1 to 200). A procedure <code>Process()</code> is written to initialise values in the array:</div>
+
+      <div class="code-box">PROCEDURE Process(Label : STRING)
+   DECLARE Index : INTEGER
+   Index ← 0
+   INPUT Data[Index]
+   WHILE Index &lt; 200
+     Index ← Index + 1
+     CASE OF (Index MOD 2)
+       0 : Data[Index] ← TO_UPPER(Label)
+       1 : Data[Index] ← TO_LOWER(Label)
+       OTHERWISE : OUTPUT "Alarm 1201"
+     ENDCASE
+   NEXT Index
+   OUTPUT "Completed " &amp; Index &amp; " times"
+ENDPROCEDURE</div>
+
+      <p style="font-size: 14px; margin-top: 8px;">(a) (i) The pseudocode contains <strong>two syntax errors</strong> and <strong>one other error</strong>. Identify each error:</p>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Syntax error 1:</label>
+        <input type="text" class="input-line" id="q5_a_i_syn1" placeholder="">
+      </div>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Syntax error 2:</label>
+        <input type="text" class="input-line" id="q5_a_i_syn2" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Other error (e.g. logic / array bounds):</label>
+        <input type="text" class="input-line" id="q5_a_i_other" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+
+      <p style="font-size: 14px; margin: 12px 0 4px 0;">(ii) The procedure contains a statement that is <strong>not needed (redundant)</strong>. Identify the statement and explain why it is not needed.</p>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Redundant statement:</label>
+        <input type="text" class="input-line" id="q5_a_ii_stmt" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Explanation:</label>
+        <input type="text" class="input-line" id="q5_a_ii_exp" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) After correcting all syntax errors, the pseudocode is translated into program code which compiles without generating any compiler errors. When the program is executed, it unexpectedly stops responding (freezes / hangs). Identify the type of error that has occurred.</div>
+      <input type="text" class="input-line" id="q5_b_err" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q5">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [6 Marks]:</strong><br>
+        <strong>(a)(i) [3 Marks]:</strong><br>
+        • <em>Syntax Error 1:</em> <code>NEXT Index</code> used with <code>WHILE</code> (should be <code>ENDWHILE</code>).<br>
+        • <em>Syntax Error 2:</em> Ampersand <code>&</code> used to concatenate INTEGER directly with STRING in <code>OUTPUT</code> (or missing closing quote / unquoted string).<br>
+        • <em>Other Error:</em> <code>INPUT Data[Index]</code> accesses element <code>Data[0]</code> which is out of bounds (array starts at index 1).<br>
+        <strong>(a)(ii) [2 Marks]:</strong><br>
+        • <em>Statement:</em> <code>OTHERWISE : OUTPUT "Alarm 1201"</code> (the <code>OTHERWISE</code> clause).<br>
+        • <em>Explanation:</em> <code>Index MOD 2</code> can only ever produce 0 or 1, so the <code>OTHERWISE</code> branch can never execute.<br>
+        <strong>(b) [1 Mark]:</strong> <strong>Run-time error</strong> (or runtime / execution error).
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 6: STRING TRIMMING & FILE FORMAT STORAGE -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: String Manipulation Algorithm & File Storage Formats</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/22/M/J/24 Q6]</span>
+      </div>
+      <span class="marks-badge">[10 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) A music player stores music in digital form and has a display which shows the track title currently being played. Up to 16 characters can be displayed. Track titles longer than 16 characters will need to be trimmed as follows:</div>
+      <ul style="margin-left: 20px; font-size: 14px; margin-bottom: 8px;">
+        <li>Words must be removed from the end of the track title until the resulting title is <strong>less than 14 characters</strong>.</li>
+        <li>When a word is removed, the space in front of that word is also removed.</li>
+        <li>Three dots (<code>"..."</code>) are added to the end of the last word displayed when one or more words have been removed.</li>
+      </ul>
+
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th>Original title</th>
+            <th>Display string (16 chars max)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>"Bat out of Hull"</td><td><code>Bat out of Hull</code> (Length 15 ≤ 16, unchanged)</td></tr>
+          <tr><td>"Bohemian Symphony"</td><td><code>Bohemian...</code> ("Symphony" removed, length &lt; 14, dots added)</td></tr>
+          <tr><td>"Paperbook Writer"</td><td><code>Paperbook Writer</code> (Length 16 ≤ 16, unchanged)</td></tr>
+          <tr><td>"Chris Sings the Blues"</td><td><code>Chris Sings...</code> ("the Blues" removed, length &lt; 14, dots added)</td></tr>
+        </tbody>
+      </table>
+
+      <p style="font-size: 14px; margin-top: 8px;">Write pseudocode for the function <code>Trim(Title : STRING) RETURNS STRING</code>:</p>
+      <textarea class="code-editor" style="min-height: 220px;" id="q6_a_code" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[7 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Music is stored as a sequence of digital samples. Each digital sample is a denary value in the range 0 to 99999999 (8 digits). The samples are stored in a text file. Each sample is converted to an 8-character string with leading '0' characters added as required (e.g. <code>456</code> becomes <code>"00000456"</code>). 32 samples are joined to form a single line of 256 characters in the file.</div>
+
+      <p style="font-size: 14px; margin-top: 8px;">(i) Identify <strong>one drawback</strong> of adding leading '0' characters to each numeric string.</p>
+      <input type="text" class="input-line" id="q6_b_i" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(ii) Suggest an <strong>alternative method</strong> of storing the samples which does not involve adding leading '0' characters but which would still allow each individual sample to be extracted.</p>
+      <input type="text" class="input-line" id="q6_b_ii" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(iii) State <strong>one drawback</strong> of the alternative method suggested in (ii).</p>
+      <input type="text" class="input-line" id="q6_b_iii" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q6">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [10 Marks]:</strong><br>
+        <strong>(a) [7 Marks]:</strong><br>
+        • Function header <code>FUNCTION Trim(Title : STRING) RETURNS STRING</code> and <code>ENDFUNCTION</code>.<br>
+        • Check if <code>LENGTH(Title) <= 16</code>, then <code>RETURN Title</code> directly.<br>
+        • Conditional loop while <code>LENGTH(Title) > 13</code>.<br>
+        • Inner loop or character extraction stripping characters from the end back to the previous space.<br>
+        • Removal of the trailing space character.<br>
+        • Concatenation of dots (<code>Title ← Title & "..."</code>) and return result.<br>
+        <em>Model Solution:</em><br>
+        <pre style="font-family: monospace; background: #e2e8f0; padding: 8px; border-radius: 4px; margin-top: 4px;">
+FUNCTION Trim(Title : STRING) RETURNS STRING
+   IF LENGTH(Title) <= 16 THEN
+      RETURN Title
+   ENDIF
+
+   WHILE LENGTH(Title) > 13
+      REPEAT
+         Title ← LEFT(Title, LENGTH(Title) - 1)
+      UNTIL RIGHT(Title, 1) = " "
+   ENDWHILE
+
+   Title ← LEFT(Title, LENGTH(Title) - 1)  // remove trailing space
+   Title ← Title & "..."
+   RETURN Title
+ENDFUNCTION</pre>
+        <strong>(b)(i) [1 Mark]:</strong> Creates large redundant file sizes / stores unnecessary zero bytes / wastes secondary storage space.<br>
+        <strong>(b)(ii) [1 Mark]:</strong> Use a delimiter / separator character (e.g. comma <code>,</code>) between samples (CSV format) OR store sample length as a prefix byte.<br>
+        <strong>(b)(iii) [1 Mark]:</strong> The algorithm to parse/extract samples is more complex / requires search for delimiters / takes longer processing time.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7: MODULAR DECOMPOSITION & STATE TRANSITION DIAGRAM -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Modular Decomposition & State-Transition Diagrams</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/22/M/J/24 Q7]</span>
+      </div>
+      <span class="marks-badge">[9 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) A fitness club has a computerised membership system. When the system identifies that a space is available in one of the fitness classes, a new module will send a text message to each member who is on the waiting list. Decomposition will be used to break the new module into three sub-modules. Identify three sub-modules and describe their use:</div>
+
+      <div style="margin-bottom: 8px;">
+        <label style="font-size: 13px; font-weight: 600;">Sub-module 1 & Use:</label>
+        <input type="text" class="input-line" id="q7_a_sub1" placeholder="">
+      </div>
+      <div style="margin-bottom: 8px;">
+        <label style="font-size: 13px; font-weight: 600;">Sub-module 2 & Use:</label>
+        <input type="text" class="input-line" id="q7_a_sub2" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Sub-module 3 & Use:</label>
+        <input type="text" class="input-line" id="q7_a_sub3" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A different part of the program is represented by the following state-transition diagram:</div>
+
+      <!-- STATE TRANSITION SVG DIAGRAM -->
+      <div class="diagram-box">
+        <svg width="480" height="260" viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" style="max-width: 100%; height: auto;">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+            </marker>
+          </defs>
+
+          <!-- STATE S1 -->
+          <circle cx="60" cy="130" r="28" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/>
+          <text x="60" y="135" fill="#1e3a8a" font-size="14" font-weight="800" text-anchor="middle">S1</text>
+          <text x="60" y="172" fill="#64748b" font-size="11" font-weight="700" text-anchor="middle">START</text>
+
+          <!-- STATE S2 -->
+          <circle cx="190" cy="60" r="28" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/>
+          <text x="190" y="65" fill="#1e3a8a" font-size="14" font-weight="800" text-anchor="middle">S2</text>
+
+          <!-- STATE S3 -->
+          <circle cx="190" cy="200" r="28" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/>
+          <text x="190" y="205" fill="#1e3a8a" font-size="14" font-weight="800" text-anchor="middle">S3</text>
+
+          <!-- STATE S4 -->
+          <circle cx="340" cy="60" r="28" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/>
+          <text x="340" y="65" fill="#1e3a8a" font-size="14" font-weight="800" text-anchor="middle">S4</text>
+
+          <!-- STATE S5 -->
+          <circle cx="340" cy="200" r="28" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2.5"/>
+          <text x="340" y="205" fill="#1e3a8a" font-size="14" font-weight="800" text-anchor="middle">S5</text>
+
+          <!-- S1 to S2: Input-B | none -->
+          <line x1="82" y1="112" x2="164" y2="76" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow2)"/>
+          <text x="110" y="86" fill="#0f172a" font-size="10.5" font-weight="600">Input-B</text>
+
+          <!-- S1 to S3: Input-A | none -->
+          <line x1="82" y1="148" x2="164" y2="184" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow2)"/>
+          <text x="110" y="180" fill="#0f172a" font-size="10.5" font-weight="600">Input-A</text>
+
+          <!-- S3 loop to S3: Input-A | Output-W -->
+          <path d="M 175 224 C 150 260, 230 260, 205 224" fill="none" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow2)"/>
+          <text x="190" y="255" fill="#0f172a" font-size="10" font-weight="600" text-anchor="middle">Input-A | Output-W</text>
+
+          <!-- S3 to S2: Input-B | none -->
+          <line x1="190" y1="172" x2="190" y2="88" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow2)"/>
+          <text x="140" y="130" fill="#0f172a" font-size="10.5" font-weight="600">Input-B</text>
+
+          <!-- S2 to S4: Input-A | Output-X -->
+          <line x1="218" y1="60" x2="312" y2="60" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow2)"/>
+          <text x="265" y="52" fill="#0f172a" font-size="10.5" font-weight="600" text-anchor="middle">Input-A | Output-X</text>
+
+          <!-- S2 to S5: Input-B | none -->
+          <line x1="210" y1="78" x2="320" y2="182" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow2)"/>
+          <text x="280" y="122" fill="#0f172a" font-size="10.5" font-weight="600">Input-B</text>
+
+          <!-- S5 to S2: Input-A | none -->
+          <line x1="318" y1="182" x2="208" y2="78" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow2)"/>
+          <text x="240" y="145" fill="#0f172a" font-size="10.5" font-weight="600">Input-A</text>
+
+          <!-- S5 to S4: Input-B | Output-Y -->
+          <line x1="340" y1="172" x2="340" y2="88" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow2)"/>
+          <text x="350" y="135" fill="#0f172a" font-size="10.5" font-weight="600">Input-B | Output-Y</text>
+        </svg>
+      </div>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">(i) Complete the transition trace table below. Assume that the current state for each row is given by the 'Next state' on the previous row (the first two rows are completed as examples):</p>
+
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 30%;">Input</th>
+            <th style="width: 35%;">Output</th>
+            <th>Next state</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background: #e2e8f0; font-weight: 700;">
+            <td>-- (Initial State)</td>
+            <td>--</td>
+            <td>S1</td>
+          </tr>
+          <tr>
+            <td><code>Input-A</code></td>
+            <td>none</td>
+            <td>S3</td>
+          </tr>
+          <tr>
+            <td><code>Input-A</code></td>
+            <td><input type="text" class="input-line" style="max-width: 140px;" id="q7_b_out1" placeholder=""></td>
+            <td><input type="text" class="input-line" style="max-width: 100px;" id="q7_b_state1" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>Input-B</code></td>
+            <td><input type="text" class="input-line" style="max-width: 140px;" id="q7_b_out2" placeholder=""></td>
+            <td><input type="text" class="input-line" style="max-width: 100px;" id="q7_b_state2" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>Input-B</code></td>
+            <td><input type="text" class="input-line" style="max-width: 140px;" id="q7_b_out3" placeholder=""></td>
+            <td><input type="text" class="input-line" style="max-width: 100px;" id="q7_b_state3" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>Input-A</code></td>
+            <td><input type="text" class="input-line" style="max-width: 140px;" id="q7_b_out4" placeholder=""></td>
+            <td><input type="text" class="input-line" style="max-width: 100px;" id="q7_b_state4" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>Input-A</code></td>
+            <td><input type="text" class="input-line" style="max-width: 140px;" id="q7_b_out5" placeholder=""></td>
+            <td><input type="text" class="input-line" style="max-width: 100px;" id="q7_b_state5" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[5 Marks]</span>
+
+      <p style="font-size: 14px; margin: 12px 0 4px 0;">(ii) Identify the <strong>input sequence</strong> that will cause the minimum number of state changes in the transition from S1 to S4:</p>
+      <input type="text" class="input-line" id="q7_b_ii" placeholder="">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q7">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [9 Marks]:</strong><br>
+        <strong>(a) [3 Marks]:</strong> (1 mark each for 3 valid sub-modules)<br>
+        • Sub-module 1: Check class availability / Find available spaces.<br>
+        • Sub-module 2: Search waiting list / Extract contact details of waiting members.<br>
+        • Sub-module 3: Send SMS message / Format text notification to members.<br>
+        <strong>(b)(i) [5 Marks]:</strong> (1 mark per row)<br>
+        • Row 3 (from S3 with Input-A): Output = <strong>Output-W</strong>, Next state = <strong>S3</strong>.<br>
+        • Row 4 (from S3 with Input-B): Output = <strong>none</strong>, Next state = <strong>S2</strong>.<br>
+        • Row 5 (from S2 with Input-B): Output = <strong>none</strong>, Next state = <strong>S5</strong>.<br>
+        • Row 6 (from S5 with Input-A): Output = <strong>none</strong>, Next state = <strong>S2</strong>.<br>
+        • Row 7 (from S2 with Input-A): Output = <strong>Output-X</strong>, Next state = <strong>S4</strong>.<br>
+        <strong>(b)(ii) [1 Mark]:</strong> <strong>Input-B, Input-A</strong> (Transition S1 → S2 → S4).
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 8: STRING TRIMMING & FILE PIPELINE PROCESSING -->
+  <div class="q-card" id="card-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: String Processing & Multi-Stage Sequential File Pipeline</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/22/M/J/24 Q8]</span>
+      </div>
+      <span class="marks-badge">[16 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A teacher is designing a program to process pseudocode projects written by her students. Each student project is stored in a text file. The process is split into a number of stages. Each stage performs a different task and creates a new file (e.g. <code>MichaelAday_src.txt</code> → <code>MichaelAday_S1.txt</code> → <code>MichaelAday_S2.txt</code>).</div>
+
+      <p style="font-size: 14px; margin-top: 8px;">(a) Suggest a reason why the program has been split into a number of stages, and give the benefit of producing a different file from each stage:</p>
+      <div style="margin-bottom: 6px;">
+        <label style="font-size: 13px; font-weight: 600;">Reason for splitting into stages:</label>
+        <input type="text" class="input-line" id="q8_a_reason" placeholder="">
+      </div>
+      <div>
+        <label style="font-size: 13px; font-weight: 600;">Benefit of producing separate files:</label>
+        <input type="text" class="input-line" id="q8_a_benefit" placeholder="">
+      </div>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) The first program module is defined as:</div>
+      <div class="code-box">FUNCTION DeleteSpaces(Line : STRING) RETURNS STRING
+// Called with parameter Line representing a line of code from a student file
+// Returns the line after removing any LEADING space characters
+// Example: "      IF X2 > 13 THEN"  -->  "IF X2 > 13 THEN"</div>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">Write pseudocode for module <code>DeleteSpaces()</code>:</p>
+      <textarea class="code-editor" style="min-height: 200px;" id="q8_b_code" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[6 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Two modules are defined for the project pipeline:</div>
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 25%;">Module</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>DeleteComment()</code><br><em>(already written)</em></td>
+            <td>Called with a parameter of type STRING representing a line of pseudocode. Returns the line after removing any comment.</td>
+          </tr>
+          <tr>
+            <td><code>Stage_2()</code></td>
+            <td>
+              • Called with two parameters: a string representing an input file name, and a string representing an output file name.<br>
+              • Copies each line from the input file to the output file having first removed all leading spaces and comments.<br>
+              • <strong>Does not write blank lines</strong> to the output file.<br>
+              • Outputs a final message giving the total number of blank lines removed.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="font-size: 14px; margin: 8px 0 6px 0;">Write pseudocode for module <code>Stage_2()</code>. Modules <code>DeleteComment()</code> and <code>DeleteSpaces()</code> must be used in your solution:</p>
+      <textarea class="code-editor" style="min-height: 240px;" id="q8_c_code" placeholder=""></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[8 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q8">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [16 Marks]:</strong><br>
+        <strong>(a) [2 Marks]:</strong><br>
+        • <em>Reason:</em> Modularity makes the program easier to design, implement, test, debug, and maintain.<br>
+        • <em>Benefit:</em> Easier to verify and check that each intermediate transformation works correctly; preserves original source file if errors occur.<br>
+        <strong>(b) [6 Marks]:</strong><br>
+        • Loop through characters of <code>Line</code> until the first non-space character is found.<br>
+        • Extract characters in a loop using <code>MID()</code>.<br>
+        • Identify first non-space character.<br>
+        • Remove leading spaces (using <code>RIGHT()</code> or substring slicing).<br>
+        • Return new string.<br>
+        <em>Model Solution:</em><br>
+        <pre style="font-family: monospace; background: #e2e8f0; padding: 8px; border-radius: 4px; margin-top: 4px;">
+FUNCTION DeleteSpaces(Line : STRING) RETURNS STRING
+   DECLARE Pos, Len : INTEGER
+   DECLARE FoundNonSpace : BOOLEAN
+
+   Pos ← 1
+   Len ← LENGTH(Line)
+   FoundNonSpace ← FALSE
+
+   WHILE Pos <= Len AND FoundNonSpace = FALSE
+      IF MID(Line, Pos, 1) <> " " THEN
+         FoundNonSpace ← TRUE
+      ELSE
+         Pos ← Pos + 1
+      ENDIF
+   ENDWHILE
+
+   IF FoundNonSpace = TRUE THEN
+      RETURN RIGHT(Line, Len - Pos + 1)
+   ELSE
+      RETURN ""
+   ENDIF
+ENDFUNCTION</pre>
+        <strong>(c) [8 Marks]:</strong> (1 mark per point)<br>
+        • Procedure heading <code>PROCEDURE Stage_2(InFile : STRING, OutFile : STRING)</code> and <code>ENDPROCEDURE</code>.<br>
+        • <code>OPENFILE InFile FOR READ</code> and <code>OPENFILE OutFile FOR WRITE</code> (or APPEND), and subsequently close both files.<br>
+        • Loop reading lines until <code>EOF(InFile)</code>.<br>
+        • Call <code>DeleteSpaces(Line)</code> and <code>DeleteComment(Line)</code>.<br>
+        • Check if resulting string is not blank (<code>Line <> ""</code>) before writing to <code>OutFile</code>.<br>
+        • Count blank lines when <code>Line = ""</code>.<br>
+        • Output final message reporting the count of blank lines removed.<br>
+        <em>Model Solution:</em><br>
+        <pre style="font-family: monospace; background: #e2e8f0; padding: 8px; border-radius: 4px; margin-top: 4px;">
+PROCEDURE Stage_2(InFile : STRING, OutFile : STRING)
+   DECLARE Line : STRING
+   DECLARE BlankCount : INTEGER
+
+   BlankCount ← 0
+   OPENFILE InFile FOR READ
+   OPENFILE OutFile FOR WRITE
+
+   WHILE NOT EOF(InFile)
+      READFILE InFile, Line
+      Line ← DeleteSpaces(Line)
+      Line ← DeleteComment(Line)
+      IF Line <> "" THEN
+         WRITEFILE OutFile, Line
+      ELSE
+         BlankCount ← BlankCount + 1
+      ENDIF
+   ENDWHILE
+
+   CLOSEFILE InFile
+   CLOSEFILE OutFile
+
+   OUTPUT "Total blank lines removed: ", BlankCount
+ENDPROCEDURE</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMISSION & GRADING SUMMARY MODAL -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="color: #1e3a8a; margin-bottom: 8px;">📋 Diagnostic Examination Report & Submission</h2>
+    <p style="font-size: 14px; color: #475569;">Candidate: <strong>MAI ĐĂNG THÀNH</strong> | Exam: <strong>Cambridge AS Level 9618/22 Paper 2 (75 Marks)</strong></p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="summary-answered">0 / 8</div>
+        <div class="stat-label">Fields Completed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="summary-blanks" style="color: #dc2626;">0</div>
+        <div class="stat-label">Blank Fields Left</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="summary-time">00:00</div>
+        <div class="stat-label">Elapsed Time</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color: #059669;">75 Marks</div>
+        <div class="stat-label">Paper Total</div>
+      </div>
+    </div>
+
+    <p style="font-size: 13.5px; color: #334155; margin-top: 10px;">
+      💾 <strong>Submission Record Generated:</strong> A clean diagnostic text file has been created. Download it below to send to your teacher for official grading.
+    </p>
+
+    <textarea class="export-box" id="export-text" readonly></textarea>
+
+    <div style="display: flex; gap: 12px; margin-top: 14px;">
+      <button class="btn" onclick="downloadSubmissionFile()">📥 Download Submission (.txt)</button>
+      <button class="btn btn-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Review All Questions & Mark Schemes</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// TIMER LOGIC (2 HOURS = 120 MINUTES = 7200 SECONDS)
+let totalSeconds = 120 * 60;
+let timerInterval = null;
+let isPaused = false;
+let elapsedSeconds = 0;
+
+function updateTimerDisplay() {
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  document.getElementById('timer').innerText = 
+    `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (!isPaused && totalSeconds > 0) {
+      totalSeconds--;
+      elapsedSeconds++;
+      updateTimerDisplay();
+      if (totalSeconds === 0) {
+        clearInterval(timerInterval);
+        alert('⏱️ Time is up! 2 hours have elapsed. Please submit your Paper 2 exam now.');
+      }
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  isPaused = !isPaused;
+  document.getElementById('btn-timer').innerText = isPaused ? 'Resume' : 'Pause';
+}
+
+startTimer();
+
+// TOGGLE ALL MARK SCHEMES
+let msVisible = false;
+function toggleAllMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 8; i++) {
+    let fb = document.getElementById(`fb-q${i}`);
+    if (fb) {
+      if (msVisible) fb.classList.add('show');
+      else fb.classList.remove('show');
+    }
+  }
+}
+
+// SUBMISSION & REPORT GENERATION
+function submitExam() {
+  isPaused = true;
+  document.getElementById('btn-timer').innerText = 'Resume';
+
+  // Show all mark schemes
+  msVisible = true;
+  for (let i = 1; i <= 8; i++) {
+    let fb = document.getElementById(`fb-q${i}`);
+    if (fb) fb.classList.add('show');
+  }
+
+  // Count answered vs blank
+  let inputs = document.querySelectorAll('input.input-line, textarea.input-text, textarea.code-editor');
+  let blankCount = 0;
+  let filledCount = 0;
+
+  inputs.forEach(inp => {
+    if (!inp.value.trim()) blankCount++;
+    else filledCount++;
+  });
+
+  let elHrs = Math.floor(elapsedSeconds / 3600);
+  let elMins = Math.floor((elapsedSeconds % 3600) / 60);
+  let elSecs = elapsedSeconds % 60;
+  let timeStr = `${elHrs}h ${elMins}m ${elSecs}s`;
+
+  document.getElementById('summary-answered').innerText = `${filledCount} Fields`;
+  document.getElementById('summary-blanks').innerText = blankCount;
+  document.getElementById('summary-time').innerText = timeStr;
+
+  // Generate Submission Text File
+  let sub = `================================================================================
+CAMBRIDGE INTERNATIONAL AS LEVEL COMPUTER SCIENCE (9618/22)
+PAPER 2: PROBLEM-SOLVING & PROGRAMMING SKILLS - OFFICIAL SUBMISSION
+Candidate: MAI ĐĂNG THÀNH
+Exam Date: 2026-09-28
+Time Elapsed: ${timeStr}
+Total Questions: 8 (75 Marks)
+================================================================================\n\n`;
+
+  // Q1
+  sub += `--- QUESTION 1: BASIC CONSTRUCTS, FUNCTIONS & DOCUMENTATION [10 Marks] ---\n`;
+  sub += `1(a) Row 1 (FOR...NEXT): Sel=${document.getElementById('q1_a_r1_sel').checked}, Iter=${document.getElementById('q1_a_r1_ite').checked}, IO=${document.getElementById('q1_a_r1_io').checked}\n`;
+  sub += `1(a) Row 2 (WRITEFILE): Sel=${document.getElementById('q1_a_r2_sel').checked}, Iter=${document.getElementById('q1_a_r2_ite').checked}, IO=${document.getElementById('q1_a_r2_io').checked}\n`;
+  sub += `1(a) Row 3 (UNTIL): Sel=${document.getElementById('q1_a_r3_sel').checked}, Iter=${document.getElementById('q1_a_r3_ite').checked}, IO=${document.getElementById('q1_a_r3_io').checked}\n`;
+  sub += `1(a) Row 4 (IF...READFILE): Sel=${document.getElementById('q1_a_r4_sel').checked}, Iter=${document.getElementById('q1_a_r4_ite').checked}, IO=${document.getElementById('q1_a_r4_io').checked}\n`;
+  sub += `1(b) Exp 1 (3.1415926): ${document.getElementById('q1_b_exp1').value.trim() || '[No Answer]'}\n`;
+  sub += `1(b) Exp 2 ("Elwood", 3, 1): ${document.getElementById('q1_b_exp2').value.trim() || '[No Answer]'}\n`;
+  sub += `1(b) Exp 3 Outer: ${document.getElementById('q1_b_exp3_f1').value.trim() || '[No Answer]'}, Inner: ${document.getElementById('q1_b_exp3_f2').value.trim() || '[No Answer]'}\n`;
+  sub += `1(b) Exp 4 Outer: ${document.getElementById('q1_b_exp4_f1').value.trim() || '[No Answer]'}, Inner: ${document.getElementById('q1_b_exp4_f2').value.trim() || '[No Answer]'}\n`;
+  sub += `1(c) Documenting Method: ${document.getElementById('q1_c_method').value.trim() || '[No Answer]'}\n`;
+  sub += `1(c) Recorded Info: ${document.getElementById('q1_c_info').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q2
+  sub += `--- QUESTION 2: FLOWCHART LOGIC & PSEUDOCODE TRANSLATION [10 Marks] ---\n`;
+  sub += `2(a) Flowchart Algorithm Description:\n${document.getElementById('q2_a_desc').value.trim() || '[No Answer]'}\n`;
+  sub += `2(b) Flowchart to Pseudocode Translation:\n${document.getElementById('q2_b_code').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q3
+  sub += `--- QUESTION 3: USER-DEFINED RECORD & ARRAY OF RECORDS [9 Marks] ---\n`;
+  sub += `3(a)(i) TYPE Component Record Definition:\n${document.getElementById('q3_a_i_code').value.trim() || '[No Answer]'}\n`;
+  sub += `3(a)(ii) DECLARE Item Array:\n${document.getElementById('q3_a_ii_code').value.trim() || '[No Answer]'}\n`;
+  sub += `3(b) Benefit 1: ${document.getElementById('q3_b_1').value.trim() || '[No Answer]'}\n`;
+  sub += `3(b) Benefit 2: ${document.getElementById('q3_b_2').value.trim() || '[No Answer]'}\n`;
+  sub += `3(b) Benefit 3: ${document.getElementById('q3_b_3').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q4
+  sub += `--- QUESTION 4: PYTHAGORAS TRIANGLE PROCEDURE [5 Marks] ---\n`;
+  sub += `${document.getElementById('q4_code').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q5
+  sub += `--- QUESTION 5: DEBUGGING, ERROR CLASSIFICATION & REDUNDANCY [6 Marks] ---\n`;
+  sub += `5(a)(i) Syntax Error 1: ${document.getElementById('q5_a_i_syn1').value.trim() || '[No Answer]'}\n`;
+  sub += `5(a)(i) Syntax Error 2: ${document.getElementById('q5_a_i_syn2').value.trim() || '[No Answer]'}\n`;
+  sub += `5(a)(i) Other Error: ${document.getElementById('q5_a_i_other').value.trim() || '[No Answer]'}\n`;
+  sub += `5(a)(ii) Redundant Statement: ${document.getElementById('q5_a_ii_stmt').value.trim() || '[No Answer]'}\n`;
+  sub += `5(a)(ii) Explanation: ${document.getElementById('q5_a_ii_exp').value.trim() || '[No Answer]'}\n`;
+  sub += `5(b) Error Type (Hang / Freeze): ${document.getElementById('q5_b_err').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q6
+  sub += `--- QUESTION 6: STRING TRIMMING & FILE STORAGE [10 Marks] ---\n`;
+  sub += `6(a) FUNCTION Trim() Pseudocode:\n${document.getElementById('q6_a_code').value.trim() || '[No Answer]'}\n`;
+  sub += `6(b)(i) Drawback of Leading Zeros: ${document.getElementById('q6_b_i').value.trim() || '[No Answer]'}\n`;
+  sub += `6(b)(ii) Alternative Storage Method: ${document.getElementById('q6_b_ii').value.trim() || '[No Answer]'}\n`;
+  sub += `6(b)(iii) Drawback of Alternative: ${document.getElementById('q6_b_iii').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q7
+  sub += `--- QUESTION 7: MODULAR DECOMPOSITION & STATE TRANSITION [9 Marks] ---\n`;
+  sub += `7(a) Submodule 1: ${document.getElementById('q7_a_sub1').value.trim() || '[No Answer]'}\n`;
+  sub += `7(a) Submodule 2: ${document.getElementById('q7_a_sub2').value.trim() || '[No Answer]'}\n`;
+  sub += `7(a) Submodule 3: ${document.getElementById('q7_a_sub3').value.trim() || '[No Answer]'}\n`;
+  sub += `7(b)(i) Row 3 (Input-A): Output=${document.getElementById('q7_b_out1').value.trim() || '[No Answer]'}, Next=${document.getElementById('q7_b_state1').value.trim() || '[No Answer]'}\n`;
+  sub += `7(b)(i) Row 4 (Input-B): Output=${document.getElementById('q7_b_out2').value.trim() || '[No Answer]'}, Next=${document.getElementById('q7_b_state2').value.trim() || '[No Answer]'}\n`;
+  sub += `7(b)(i) Row 5 (Input-B): Output=${document.getElementById('q7_b_out3').value.trim() || '[No Answer]'}, Next=${document.getElementById('q7_b_state3').value.trim() || '[No Answer]'}\n`;
+  sub += `7(b)(i) Row 6 (Input-A): Output=${document.getElementById('q7_b_out4').value.trim() || '[No Answer]'}, Next=${document.getElementById('q7_b_state4').value.trim() || '[No Answer]'}\n`;
+  sub += `7(b)(i) Row 7 (Input-A): Output=${document.getElementById('q7_b_out5').value.trim() || '[No Answer]'}, Next=${document.getElementById('q7_b_state5').value.trim() || '[No Answer]'}\n`;
+  sub += `7(b)(ii) Min Sequence S1 to S4: ${document.getElementById('q7_b_ii').value.trim() || '[No Answer]'}\n\n`;
+
+  // Q8
+  sub += `--- QUESTION 8: STRING PROCESSING & FILE PIPELINE [16 Marks] ---\n`;
+  sub += `8(a) Reason: ${document.getElementById('q8_a_reason').value.trim() || '[No Answer]'}\n`;
+  sub += `8(a) Benefit: ${document.getElementById('q8_a_benefit').value.trim() || '[No Answer]'}\n`;
+  sub += `8(b) FUNCTION DeleteSpaces():\n${document.getElementById('q8_b_code').value.trim() || '[No Answer]'}\n`;
+  sub += `8(c) PROCEDURE Stage_2():\n${document.getElementById('q8_c_code').value.trim() || '[No Answer]'}\n`;
+
+  document.getElementById('export-text').value = sub;
+  let modal = document.getElementById('report-modal');
+  modal.style.display = 'block';
+  modal.scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadSubmissionFile() {
+  let content = document.getElementById('export-text').value;
+  let blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Exam_Paper2_MaiDangThanh_2026-09-28.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// RENDER ALL MATH WITH KATEX
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+</script>
+</body>
+</html>

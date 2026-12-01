@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Chapter 3 Coursebook Review: Hardware & Storage</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+/* CHECKLIST */
+.checklist-item { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14.5px; }
+.checklist-item input { margin-top: 4px; cursor: pointer; }
+
+/* WORKED EXAMPLE BOX */
+.worked-example { background: #f0fdf4; border-left: 5px solid var(--accent-green); padding: 18px; border-radius: 6px; margin: 16px 0; font-size: 14.5px; }
+.we-title { font-weight: 800; color: #166534; font-size: 15px; margin-bottom: 8px; }
+
+/* MINI KNOWLEDGE-CHECK */
+.kc-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 8px; padding: 18px; margin: 18px 0; }
+.kc-title { font-weight: 800; color: #1e40af; font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.kc-toggle-btn { background: #2563eb; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.kc-answer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #93c5fd; font-size: 14px; color: #1e3a8a; }
+
+/* TABLE */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level 9618: Coursebook Chapter Review</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Chapter 3: Hardware & Storage</div>
+    <div class="header-meta">
+      <span class="meta-tag">📚 Comprehensive Textbook Review</span>
+      <span class="meta-tag">🖥️ Primary Memory, Storage & I/O</span>
+      <span class="meta-tag">💡 Interactive Self-Check Questions</span>
+      <span class="meta-tag">🎯 Syllabus 9618 Target Checklist</span>
+    </div>
+  </header>
+
+  <!-- ==================== LEARNING OBJECTIVES ==================== -->
+  <div class="card">
+    <h2>🎯 Learning Objectives Checklist (Self-Evaluation)</h2>
+    <label class="checklist-item"><input type="checkbox"> Define embedded systems and evaluate their operational advantages and drawbacks.</label>
+    <label class="checklist-item"><input type="checkbox"> Contrast Static RAM (SRAM) and Dynamic RAM (DRAM) at the physical transistor/capacitor level.</label>
+    <label class="checklist-item"><input type="checkbox"> Describe PROM, EPROM, and EEPROM programming and erasing mechanisms.</label>
+    <label class="checklist-item"><input type="checkbox"> Master the principal operations of Magnetic Hard Disks, Solid State SSDs, and Optical Discs.</label>
+    <label class="checklist-item"><input type="checkbox"> Understand the purpose of Hardware Memory Buffers in compensating for speed mismatches.</label>
+    <label class="checklist-item"><input type="checkbox"> Identify appropriate input/output sensors and actuators for real-world monitoring scenarios.</label>
+  </div>
+
+  <!-- ==================== SECTION 1: EMBEDDED SYSTEMS ==================== -->
+  <div class="card">
+    <h2>1. Embedded Systems & Dedicated Microcontrollers</h2>
+    <p>An <strong>Embedded System</strong> is a specialized computer system built into a larger machine to execute a <span class="highlight-term">single dedicated task in real-time</span> (e.g. washing machines, car engine ECUs, digital cameras, video doorbells).</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Core Architecture</th>
+        <th>Key Advantages</th>
+        <th>Main Drawbacks</th>
+      </tr>
+      <tr>
+        <td>
+          • Microcontroller integrating CPU, RAM, and ROM on a single silicon chip.<br>
+          • Firmware permanently stored in <span class="kw-blue">ROM or EEPROM</span>.<br>
+          • Interfaces with real-world sensors and actuators.
+        </td>
+        <td>
+          • <span class="kw-green">Low manufacturing cost per unit</span>.<br>
+          • Compact size & minimal power consumption.<br>
+          • High operational reliability & instant bootup.
+        </td>
+        <td>
+          • <span class="kw-red">Extremely difficult or impossible to upgrade hardware</span>.<br>
+          • Cannot run general application software.<br>
+          • Fault diagnosis requires specialized technical tools.
+        </td>
+      </tr>
+    </table>
+
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 1: Video Doorbell as Embedded System</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc1')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> State two characteristics of a smart video doorbell that make it an embedded system.</p>
+      <div class="kc-answer" id="kc1">
+        <strong>Answer & Explanation:</strong><br>
+        1. It has a <span class="ms-point">dedicated single purpose</span> (detecting motion, transmitting video, and ringing).<br>
+        2. It contains an integrated <span class="ms-point">microcontroller with firmware permanently stored in ROM/EEPROM</span> and operates automatically in real-time.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 2: PRIMARY MEMORY ==================== -->
+  <div class="card">
+    <h2>2. Primary Memory: SRAM vs DRAM & ROM Varieties</h2>
+
+    <h3>A. Dynamic RAM (DRAM) vs Static RAM (SRAM)</h3>
+    <table class="review-table">
+      <tr>
+        <th>Dimension</th>
+        <th>Dynamic RAM (DRAM)</th>
+        <th>Static RAM (SRAM)</th>
+      </tr>
+      <tr>
+        <td><strong>Basic Cell Structure</strong></td>
+        <td><span class="kw-blue">1 Capacitor + 1 Transistor</span> per bit</td>
+        <td><span class="kw-blue">Flip-Flop circuit (4 to 6 Transistors)</span> per bit</td>
+      </tr>
+      <tr>
+        <td><strong>Charge Refresh Requirement</strong></td>
+        <td><span class="kw-red">Requires periodic charge refreshing</span> (capacitors leak electric charge)</td>
+        <td><span class="kw-green">Does NOT require refreshing</span> (holds state constantly while powered)</td>
+      </tr>
+      <tr>
+        <td><strong>Speed & Density</strong></td>
+        <td>Slower access time; <span class="kw-green">very high density & cheap per gigabyte</span></td>
+        <td><span class="kw-green">Extremely fast access time</span>; lower density & high manufacturing cost</td>
+      </tr>
+      <tr>
+        <td><strong>Application</strong></td>
+        <td><span class="highlight-term">Main RAM Memory</span></td>
+        <td><span class="highlight-term">Processor Cache Memory (L1, L2, L3)</span></td>
+      </tr>
+    </table>
+
+    <h3>B. ROM Types: PROM vs EPROM vs EEPROM</h3>
+    <div class="worked-example">
+      <div class="we-title">📐 Key Comparison: How ROM Types are Erased & Rewritten</div>
+      <ul>
+        <li><strong>PROM (Programmable ROM):</strong> Written once at manufacture by blowing microscopic fuses. <span class="kw-red">Cannot be erased</span>.</li>
+        <li><strong>EPROM (Erasable Programmable ROM):</strong> Erased by shining <span class="kw-red">Ultraviolet (UV) light</span> through a quartz crystal window. Must be physically removed from the motherboard and erased <em>entirely</em>.</li>
+        <li><strong>EEPROM (Electrically Erasable PROM):</strong> Erased and reprogrammed <span class="kw-green">electrically in-circuit byte-by-byte or block-by-block</span> without removing from the board. (Foundation of Flash memory & modern BIOS).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3: SECONDARY STORAGE ==================== -->
+  <div class="card">
+    <h2>3. Secondary Storage Technologies: Magnetic vs Solid State vs Optical</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Technology</th>
+        <th>Physical Operation Mechanism</th>
+        <th>Key Characteristics</th>
+      </tr>
+      <tr>
+        <td><strong>Magnetic Hard Disk (HDD)</strong></td>
+        <td>
+          • Data recorded on <span class="kw-blue">spinning circular platters</span> coated with magnetic film.<br>
+          • Read/write heads fly on an air cushion over concentric <span class="ms-point">tracks and sectors</span>.<br>
+          • Electromagnets align magnetic iron particles (North/South polarities represent 1s and 0s).
+        </td>
+        <td>
+          • <span class="kw-green">Very low cost per terabyte</span>.<br>
+          • <span class="kw-red">Moving parts prone to physical shock damage</span>; mechanical latency.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Solid State Drive (SSD)</strong></td>
+        <td>
+          • Uses <span class="kw-blue">NAND flash memory</span>.<br>
+          • Stores binary state by <span class="ms-point">trapping electrons within floating-gate transistors</span> (oxide layers retain charge without power).<br>
+          • Organised in pages (e.g. 4KB) grouped into erase blocks (e.g. 512KB).
+        </td>
+        <td>
+          • <span class="kw-green">No moving mechanical parts</span> (shock resistant, silent, low power).<br>
+          • <span class="kw-green">Extremely high random read/write speeds</span>.<br>
+          • <span class="kw-red">Higher cost per gigabyte</span>; finite write cycles per cell.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Optical Storage (CD/DVD/Blu-ray)</strong></td>
+        <td>
+          • Red or blue-violet laser shines on a reflective disc.<br>
+          • Reads microscopic <span class="ms-point">pits and lands</span> along a single spiral track.<br>
+          • Photodiode detects the change in light reflection as the laser crosses a pit/land edge.
+        </td>
+        <td>
+          • Highly portable, low production cost for mass distribution.<br>
+          • Low storage capacity compared to HDD/SSD; slow read/write speeds.
+        </td>
+      </tr>
+    </table>
+
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 2: Hardware Memory Buffers</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc2')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> Explain why a computer system uses a memory buffer when transferring data to an optical disc writer or a printer.</p>
+      <div class="kc-answer" id="kc2">
+        <strong>Answer & Explanation:</strong><br>
+        1. A memory buffer <span class="ms-point">compensates for the massive speed mismatch</span> between the ultra-fast CPU/RAM and the relatively slow mechanical printer or optical drive.<br>
+        2. By dumping the data block into the buffer, the CPU can immediately <span class="ms-point">continue processing other application tasks without being forced into an idle wait state</span>.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VOCABULARY GLOSSARY ==================== -->
+  <div class="card">
+    <h2>📚 Chapter 3 Vocabulary & Glossary</h2>
+    <table class="review-table">
+      <tr>
+        <th>Term</th>
+        <th>Official CAIE Definition</th>
+      </tr>
+      <tr>
+        <td><strong>Actuator</strong></td>
+        <td>An electromechanical output device that converts an electrical control signal into physical mechanical movement (e.g. motors, valves, relays, solenoids).</td>
+      </tr>
+      <tr>
+        <td><strong>Sensor</strong></td>
+        <td>An input hardware device that measures a physical property of the environment (e.g. temperature, pressure, light) and outputs an analogue or digital signal.</td>
+      </tr>
+      <tr>
+        <td><strong>Floating-Gate Transistor</strong></td>
+        <td>A specialized MOSFET transistor in NAND flash memory that traps electrons in an insulated oxide layer to store binary data non-volatily.</td>
+      </tr>
+      <tr>
+        <td><strong>Wear Levelling</strong></td>
+        <td>An SSD controller algorithm that distributes write/erase cycles evenly across all NAND memory blocks to maximize the drive's lifespan.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

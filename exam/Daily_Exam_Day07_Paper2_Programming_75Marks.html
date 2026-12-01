@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Paper 2 Problem-Solving & Programming Official Examination (75 Marks) - Day 07</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #047857;
+  --primary-light: #10b981;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #0f172a 100%); color: white; padding: 28px 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 18px rgba(0,0,0,0.18); }
+h1 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+.timer-display { font-size: 24px; font-weight: 800; color: #064e3b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #ecfdf5; border-left: 4px solid #10b981; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #064e3b; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 12px; padding: 24px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #064e3b; }
+.q-citation { font-size: 12px; font-weight: 700; color: #047857; background: #d1fae5; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS - ZERO HINTS IN PLACEHOLDER */
+textarea.input-text { width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.45; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+
+textarea.code-editor { width: 100%; min-height: 120px; padding: 12px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.5; border-radius: 6px; margin-top: 6px; resize: vertical; tab-size: 4; }
+textarea.code-editor:focus { outline: none; border-color: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25); }
+
+input.input-line { width: 100%; max-width: 520px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #064e3b; color: white; padding: 9px 10px; border: 1px solid #047857; text-align: left; }
+.exam-table td { padding: 9px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #f8fafc; padding: 14px 18px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.55; margin: 10px 0; overflow-x: auto; white-space: pre-wrap; tab-size: 4; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #065f46; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MS */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f0fdf4; border-left: 4px solid var(--success); padding: 14px; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: #14532d; }
+
+/* REPORT MODAL */
+.report-modal { background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--primary); margin-top: 26px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.export-box { background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 14px; border-radius: 8px; width: 100%; height: 240px; overflow-y: auto; margin-top: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🏛️ Cambridge International AS & A Level Computer Science (9618/21)</h1>
+    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Paper 2: Fundamental Problem-Solving & Programming Skills • Official Examination (Series October/November 2024 - Variant 21)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🎓 Candidate: <strong>MAI ĐĂNG THÀNH</strong></span>
+      <span class="meta-tag">📅 Exam Date: 10/10/2026 (Day 07)</span>
+      <span class="meta-tag">⏱️ Official Exam Duration: <strong>2 Hours 00 Minutes (120 Mins)</strong></span>
+      <span class="meta-tag">💯 Maximum Score: <strong>75 Marks</strong></span>
+      <span class="meta-tag">🎯 Target: Grade A* (≥ 55/75)</span>
+    </div>
+  </header>
+
+  <!-- CONTROL & TIMER BAR -->
+  <div class="control-bar">
+    <div>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Time Remaining:</span>
+      <div class="timer-display" id="timer">02:00:00</div>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+      <button class="btn btn-secondary" onclick="toggleAllMarkSchemes()">👁️ Toggle Mark Schemes (Review Only)</button>
+      <button class="btn" onclick="submitExamAndGenerateReport()">💾 Nộp Bài & Xuất File Chẩn Đoán</button>
+    </div>
+  </div>
+
+  <!-- NOTICE BOX -->
+  <div class="notice-box">
+    <strong>⚠️ Cambridge Examination Rules & Instructions (Paper 2 Programming):</strong>
+    <ul style="margin-left: 20px; margin-top: 6px; font-size: 13.5px;">
+      <li>Official Exam Duration: <strong>2 hours (120 minutes)</strong>. Total Marks: <strong>75 Marks</strong>.</li>
+      <li>Answer <strong>ALL</strong> questions. Zero tolerance for blank answers (hãy viết ít nhất các từ khóa và khung thuật toán để lấy partial credit).</li>
+      <li>Follow Cambridge pseudocode syntax conventions: <code>FUNCTION / ENDFUNCTION</code>, <code>PROCEDURE / ENDPROCEDURE</code>, <code>OPENFILE / READFILE / WRITEFILE / CLOSEFILE</code>, <code>BYREF / BYVAL</code>, <code>TYPE / ENDTYPE</code>.</li>
+      <li><strong>Zero hints</strong> are provided in placeholders to reflect genuine examination conditions.</li>
+    </ul>
+  </div>
+
+  <!-- QUESTION 1 (9 MARKS) -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Data Types, Selection Logic, Errors & Constants</div>
+        <div class="q-citation">Source: Cambridge 9618/21/O/N/24 • Q1 • 9 Marks</div>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A program will calculate the tax payable based on the cost of an item.<br>Calculations will occur at many places in the program and these involve the use of one of three tax rates. Tax rate values represent a percentage. For example, a tax rate value of 5.23 represents 5.23%. In this case, the tax payable on an item costing $100 would be $5.23.<br>One example is given in pseudocode as follows:</div>
+      <div class="code-box">HighRate &larr; FALSE
+CASE OF ItemCost
+   &lt;= 50  : TaxRate &larr; 3.75      // tax rate of 3.75%
+   &lt;= 200 : TaxRate &larr; 5.23      // tax rate of 5.23%
+   &gt; 200  : TaxRate &larr; 6.25      // tax rate of 6.25%
+            HighRate &larr; TRUE
+ENDCASE
+TaxPayable &larr; ItemCost * TaxRate // tax payable</div>
+
+      <div class="sub-q-title">(a) The pseudocode contains a logical error in the calculation of TaxPayable. Identify the error and suggest a correction. [2 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Error:</p>
+      <input type="text" class="input-line" id="q1_a_err" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Correction:</p>
+      <input type="text" class="input-line" id="q1_a_corr" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b)(i) Identify a more appropriate way of representing the tax rate values in the final program instead of hardcoding numeric literals. [1 Mark]</div>
+      <input type="text" class="input-line" id="q1_b_i_rep" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b)(ii) Describe the benefits of your answer to part (b)(i) with reference to this program. [3 Marks]</div>
+      <textarea class="input-text" id="q1_b_ii_ben" placeholder="" style="min-height: 80px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Give the appropriate data type for the variables in the following table: [2 Marks]</div>
+      <table class="exam-table" style="max-width: 450px;">
+        <thead><tr><th>Variable name</th><th>Data type</th></tr></thead>
+        <tbody>
+          <tr><td>HighRate</td><td><input type="text" class="input-line" id="q1_c_highrate" placeholder="" style="width: 100%;"></td></tr>
+          <tr><td>TaxPayable</td><td><input type="text" class="input-line" id="q1_c_taxpayable" placeholder="" style="width: 100%;"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) The final CASE condition (&gt; 200) in the pseudocode example could be replaced with a keyword. Give the keyword. [1 Mark]</div>
+      <input type="text" class="input-line" id="q1_d_keyword" placeholder="" style="max-width: 300px; font-family: monospace;">
+    </div>
+
+    <div class="feedback-box" id="fb-q1">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q1 - 9 Marks):</strong><br>
+        <strong>(a) Logic Error & Correction [2 Marks]:</strong><br>
+        • Error: The tax rate is a percentage, but the calculation multiplies directly by TaxRate instead of dividing by 100.<br>
+        • Correction: <code>TaxPayable &larr; (ItemCost * TaxRate) / 100</code> (or <code>TaxPayable &larr; ItemCost * (TaxRate / 100)</code>).<br><br>
+        <strong>(b)(i) Better Representation [1 Mark]:</strong><br>
+        • Use named <strong>constants</strong> (e.g., <code>CONSTANT LowTax = 3.75</code>).<br><br>
+        <strong>(b)(ii) Benefits of Constants (Max 3 Marks):</strong><br>
+        • If a tax rate changes in the future, it only needs to be updated once in the constant declaration rather than searching and changing multiple occurrences throughout the code.<br>
+        • Reduces the risk of data entry / typing errors when updating rates.<br>
+        • Makes the program code easier to read, understand, and maintain.<br>
+        • Prevents accidental reassignment/modification of the tax rate during program execution.<br><br>
+        <strong>(c) Data Types [2 Marks]:</strong><br>
+        • <code>HighRate</code>: <strong>BOOLEAN</strong><br>
+        • <code>TaxPayable</code>: <strong>REAL</strong><br><br>
+        <strong>(d) Replacement Keyword [1 Mark]:</strong><br>
+        • <strong>OTHERWISE</strong> (or <code>DEFAULT</code> / <code>ELSE</code>).
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2 (6 MARKS) -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Global Variables, 24-Hour Time Rollover & Subroutine Calls</div>
+        <div class="q-citation">Source: Cambridge 9618/21/O/N/24 • Q2 • 6 Marks</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A program uses three global integer variables <code>HH</code>, <code>MM</code> and <code>SS</code> to represent current time in hours, minutes and seconds using 24-hour clock notation.<br>A procedure <code>Tick()</code> will be called every second. The procedure <code>Tick()</code> will:
+        <ul style="margin-left: 20px; margin-top: 6px; font-size: 13.5px;">
+          <li>update the value in <code>SS</code> each time it is called</li>
+          <li>update the values in <code>HH</code> and <code>MM</code> as appropriate</li>
+          <li>call a procedure <code>CheckAlarm()</code> at the start of each minute (when seconds reset to 0)</li>
+          <li>call a procedure <code>NewDay()</code> whenever the time reaches midnight (00:00:00)</li>
+        </ul>
+        <br>Write pseudocode for the procedure <code>Tick()</code>. [6 Marks]
+      </div>
+      <textarea class="code-editor" id="q2_tick_code" placeholder="" style="min-height: 180px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q2">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q2 - 6 Marks):</strong><br>
+        <code>PROCEDURE Tick()<br>
+        &nbsp;&nbsp;&nbsp;SS &larr; SS + 1<br>
+        &nbsp;&nbsp;&nbsp;IF SS = 60 THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SS &larr; 0<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MM &larr; MM + 1<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF MM = 60 THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MM &larr; 0<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HH &larr; HH + 1<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF HH = 24 THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HH &larr; 0<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL NewDay()<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL CheckAlarm()<br>
+        &nbsp;&nbsp;&nbsp;ENDIF<br>
+        ENDPROCEDURE</code><br>
+        <em>Mark allocation: 1m Increment SS; 1m Test SS=60; 1m Reset SS to 0 and increment MM; 1m When MM=60 reset MM to 0 and increment HH; 1m When HH=24 reset HH to 0 and CALL NewDay(); 1m CALL CheckAlarm() when SS resets to 0.</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3 (9 MARKS) -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Sequential File Processing & Outputting Tail Lines</div>
+        <div class="q-citation">Source: Cambridge 9618/21/O/N/24 • Q3 • 9 Marks</div>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">An algorithm will output the last three lines from a text file <code>Result.txt</code>. The lines need to be output in the same order as they appear in the file.<br>Assume: Three variables <code>LineX</code>, <code>LineY</code> and <code>LineZ</code> of type STRING have been initialised to empty strings. The file exists and contains at least three lines.<br><br>(a) Complete the 8 steps of the algorithm: [4 Marks]</div>
+      <div style="background: #f1f5f9; padding: 14px; border-radius: 8px; font-size: 13.5px; line-height: 1.8;">
+        1. Open the file Result.txt in <input type="text" class="input-line" id="q3_a_step1" placeholder="" style="width: 140px;"> mode<br>
+        2. Loop until <input type="text" class="input-line" id="q3_a_step2" placeholder="" style="width: 240px;"><br>
+        3. Read a line from the file and store in variable <input type="text" class="input-line" id="q3_a_step3" placeholder="" style="width: 140px;"><br>
+        4. Assign <input type="text" class="input-line" id="q3_a_step4" placeholder="" style="width: 100px;"> to LineX<br>
+        5. Assign <input type="text" class="input-line" id="q3_a_step5" placeholder="" style="width: 100px;"> to LineY<br>
+        6. Assign <input type="text" class="input-line" id="q3_a_step6" placeholder="" style="width: 100px;"> to LineZ<br>
+        7. After the loop, close the file <input type="text" class="input-line" id="q3_a_step7" placeholder="" style="width: 140px;"><br>
+        8. Output: <input type="text" class="input-line" id="q3_a_step8" placeholder="" style="width: 240px;">
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain why the assignments in steps 4, 5 and 6 are carried out in that specific order. [1 Mark]</div>
+      <textarea class="input-text" id="q3_b_order" placeholder="" style="min-height: 70px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) The requirement changes: The algorithm will now output three lines from the file, starting from a given line number passed as an integer parameter. It must return TRUE if the 3 lines are successfully output, or FALSE if EOF is reached before outputting the 3 lines.<br>Describe the changes that need to be made to steps 2 to 8 of the algorithm. [4 Marks]</div>
+      <textarea class="input-text" id="q3_c_changes" placeholder="" style="min-height: 90px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q3">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q3 - 9 Marks):</strong><br>
+        <strong>(a) Algorithm Steps [4 Marks]:</strong><br>
+        1. READ mode.<br>
+        2. EOF(Result.txt) / End of file is reached.<br>
+        3. ThisLine.<br>
+        4. LineY to LineX.<br>
+        5. LineZ to LineY.<br>
+        6. ThisLine to LineZ.<br>
+        7. Result.txt.<br>
+        8. LineX, LineY, LineZ.<br><br>
+        <strong>(b) Assignment Order [1 Mark]:</strong><br>
+        • To ensure the last three lines are shifted correctly without overwriting previous values prematurely, preserving the chronological file order.<br><br>
+        <strong>(c) Modified Algorithm Changes (Max 4 Marks):</strong><br>
+        • First loop: Read and discard lines until the given line number (-1) is reached; if EOF is hit during this skip, return FALSE.<br>
+        • Second loop: Read and output three consecutive lines; if EOF is reached before outputting all 3 lines, return FALSE.<br>
+        • After successfully outputting the 3 lines, return TRUE.<br>
+        • Shifting variables (LineX, LineY, LineZ) is no longer required.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4 (10 MARKS) -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Defensive Programming, Record Types & String Validation Subroutines</div>
+        <div class="q-citation">Source: Cambridge 9618/21/O/N/24 • Q4 • 10 Marks</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A program includes the following assignment statement:</div>
+      <div class="code-box">Result &larr; STR_TO_NUM(x) / STR_TO_NUM(y)</div>
+      <p style="font-size: 13.5px; margin: 6px 0;">Variable <code>Result</code> is of type REAL, and <code>x</code> and <code>y</code> are of type STRING. Two checks are required: 1. The strings represent valid numeric values; 2. The numeric value of string y is not zero.</p>
+      
+      <div class="sub-q-title">(a) Identify the type of error that could occur if these checks are not carried out and state a cause of this error. [2 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Type of error:</p>
+      <input type="text" class="input-line" id="q4_a_type" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Cause of error:</p>
+      <input type="text" class="input-line" id="q4_a_cause" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) State one reason why implementing these checks in a dedicated subroutine is suitable, and state what problem is avoided. [2 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Reason:</p>
+      <input type="text" class="input-line" id="q4_b_reason" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Problem avoided:</p>
+      <input type="text" class="input-line" id="q4_b_avoided" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) A record type is defined in pseudocode:</div>
+      <div class="code-box">TYPE Result
+   DECLARE Done : BOOLEAN
+   DECLARE Value : REAL
+ENDTYPE</div>
+      <p style="font-size: 13.5px; margin: 6px 0;">The function <code>Evaluate()</code> will:
+        <ul style="margin-left: 20px; font-size: 13.5px;">
+          <li>take two parameters of type STRING representing the two numeric values</li>
+          <li>return a variable of type <code>Result</code> with <code>Done</code> set to FALSE if either string is not numeric, or if the divisor is zero</li>
+          <li>otherwise set <code>Done</code> to TRUE and assign <code>Value</code> the division result</li>
+        </ul>
+        <br>Write pseudocode for the function <code>Evaluate()</code>. Use built-in functions <code>IS_NUM()</code> and <code>STR_TO_NUM()</code>. [6 Marks]
+      </p>
+      <textarea class="code-editor" id="q4_c_code" placeholder="" style="min-height: 180px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q4">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q4 - 10 Marks):</strong><br>
+        <strong>(a) Error Type & Cause [2 Marks]:</strong><br>
+        • Type: <strong>Run-time error</strong>.<br>
+        • Cause: Attempting to divide by zero OR attempting to convert a non-numeric string into a number.<br><br>
+        <strong>(b) Subroutine Advantages [2 Marks]:</strong><br>
+        • Reason: Modularization simplifies program design, allows reuse across multiple locations, and centralizes modifications.<br>
+        • Avoided: Redundant code duplication and inconsistent calculation logic across multiple copies.<br><br>
+        <strong>(c) Function Evaluate() [6 Marks]:</strong><br>
+        <code>FUNCTION Evaluate(NumStr1, NumStr2 : STRING) RETURNS Result<br>
+        &nbsp;&nbsp;&nbsp;DECLARE RetVal : Result<br>
+        &nbsp;&nbsp;&nbsp;DECLARE Num1, Num2 : REAL<br>
+        &nbsp;&nbsp;&nbsp;RetVal.Done &larr; FALSE<br>
+        &nbsp;&nbsp;&nbsp;IF IS_NUM(NumStr1) = TRUE AND IS_NUM(NumStr2) = TRUE THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Num1 &larr; STR_TO_NUM(NumStr1)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Num2 &larr; STR_TO_NUM(NumStr2)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF Num2 &lt;&gt; 0 THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RetVal.Value &larr; Num1 / Num2<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RetVal.Done &larr; TRUE<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF<br>
+        &nbsp;&nbsp;&nbsp;ENDIF<br>
+        &nbsp;&nbsp;&nbsp;RETURN RetVal<br>
+        ENDFUNCTION</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5 (10 MARKS) -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Program Development Life Cycle, Test Strategy & Boundary Data</div>
+        <div class="q-citation">Source: Cambridge 9618/21/O/N/24 • Q5 • 10 Marks</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Complete the table by writing the name of the life cycle stage (Analysis, Design, Coding, Testing, Maintenance) for each activity: [5 Marks]</div>
+      <table class="exam-table">
+        <thead><tr><th>Activity</th><th style="width: 250px;">Name of Life Cycle Stage</th></tr></thead>
+        <tbody>
+          <tr><td>The walkthrough method is used.</td><td><input type="text" class="input-line" id="q5_a_st1" placeholder="" style="width: 100%;"></td></tr>
+          <tr><td>An algorithm is implemented in a programming language.</td><td><input type="text" class="input-line" id="q5_a_st2" placeholder="" style="width: 100%;"></td></tr>
+          <tr><td>The client is interviewed about problems with the current system.</td><td><input type="text" class="input-line" id="q5_a_st3" placeholder="" style="width: 100%;"></td></tr>
+          <tr><td>The program is modified to run on new hardware.</td><td><input type="text" class="input-line" id="q5_a_st4" placeholder="" style="width: 100%;"></td></tr>
+          <tr><td>Records and file structures are defined.</td><td><input type="text" class="input-line" id="q5_a_st5" placeholder="" style="width: 100%;"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b)(i) A validation check requires an integer value between 24 and 37 (inclusive). Complete the test table: [4 Marks]</div>
+      <table class="exam-table" style="max-width: 650px;">
+        <thead><tr><th>Type of test data</th><th>Test data value</th><th>Expected result (TRUE/FALSE)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Abnormal</td>
+            <td><input type="text" class="input-line" id="q5_b_ab_val" placeholder="" style="width: 100px;"></td>
+            <td><input type="text" class="input-line" id="q5_b_ab_res" placeholder="" style="width: 100px;"></td>
+          </tr>
+          <tr>
+            <td>Boundary / Extreme (lower invalid)</td>
+            <td>23</td>
+            <td><input type="text" class="input-line" id="q5_b_b23_res" placeholder="" style="width: 100px;"></td>
+          </tr>
+          <tr>
+            <td>Boundary / Extreme (lower valid)</td>
+            <td>24</td>
+            <td><input type="text" class="input-line" id="q5_b_b24_res" placeholder="" style="width: 100px;"></td>
+          </tr>
+          <tr>
+            <td>Boundary / Extreme (upper valid)</td>
+            <td>37</td>
+            <td><input type="text" class="input-line" id="q5_b_b37_res" placeholder="" style="width: 100px;"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b)(ii) State the type of testing carried out when individual subroutines are combined together to ensure they work in harmony. [1 Mark]</div>
+      <input type="text" class="input-line" id="q5_b_ii_type" placeholder="" style="max-width: 350px;">
+    </div>
+
+    <div class="feedback-box" id="fb-q5">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q5 - 10 Marks):</strong><br>
+        <strong>(a) Life Cycle Stages [5 Marks]:</strong><br>
+        1. Walkthrough: <strong>Testing</strong>.<br>
+        2. Implementation in programming language: <strong>Coding</strong>.<br>
+        3. Client interview: <strong>Analysis</strong>.<br>
+        4. Modification for new hardware: <strong>Maintenance</strong>.<br>
+        5. Records and file structures defined: <strong>Design</strong>.<br><br>
+        <strong>(b)(i) Test Data Table [4 Marks]:</strong><br>
+        • Abnormal: any value &lt; 23 or &gt; 38 (e.g. 12 or 99) &rarr; Expected result: <strong>FALSE</strong>.<br>
+        • Value 23 &rarr; Expected result: <strong>FALSE</strong>.<br>
+        • Value 24 &rarr; Expected result: <strong>TRUE</strong>.<br>
+        • Value 37 &rarr; Expected result: <strong>TRUE</strong>.<br><br>
+        <strong>(b)(ii) Testing Type [1 Mark]:</strong><br>
+        • <strong>Integration testing</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 6 (9 MARKS) -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: 1D Array Processing & Date Arithmetic Subroutine</div>
+        <div class="q-citation">Source: Cambridge 9618/21/O/N/24 • Q6 • 9 Marks</div>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A food factory needs a function <code>GetDate()</code> to calculate the 'use-by' date. A global 1D array <code>DaysInMonth[1:12]</code> contains the number of days in each month (non-leap year: Jan=31, Feb=28, Mar=31, etc.).<br><br>(a) Identify two advantages of using an array to store the number of days in each month rather than using a series of IF statements. [2 Marks]</div>
+      <textarea class="input-text" id="q6_a_adv" placeholder="" style="min-height: 70px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) The function <code>GetDate()</code> will:
+        <ul style="margin-left: 20px; font-size: 13.5px;">
+          <li>take two parameters: <code>ProductionDate</code> (type DATE) and <code>ShelfLife</code> (INTEGER between 1 and 21)</li>
+          <li>add ShelfLife to the day component of ProductionDate</li>
+          <li>if the resulting day exceeds the days in that month, roll over to the next month (and roll over to January of the next year if month exceeds 12)</li>
+          <li>return the calculated use-by date of type DATE</li>
+        </ul>
+        <br>Built-in date functions available: <code>DAY(d)</code>, <code>MONTH(d)</code>, <code>YEAR(d)</code>, <code>SETDATE(day, month, year)</code>.<br><br>Write pseudocode for function <code>GetDate()</code>. [7 Marks]
+      </div>
+      <textarea class="code-editor" id="q6_b_code" placeholder="" style="min-height: 200px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q6">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q6 - 9 Marks):</strong><br>
+        <strong>(a) Array Advantages (Max 2 Marks):</strong><br>
+        • Direct access to days in month using month number as index: <code>DaysInMonth[MM]</code>.<br>
+        • Significantly fewer lines of code compared to multiple nested IF / CASE structures.<br>
+        • Simpler code logic, easier to test, debug, and maintain.<br><br>
+        <strong>(b) Function GetDate() [7 Marks]:</strong><br>
+        <code>FUNCTION GetDate(ProductionDate : DATE, ShelfLife : INTEGER) RETURNS DATE<br>
+        &nbsp;&nbsp;&nbsp;DECLARE NewDate : DATE<br>
+        &nbsp;&nbsp;&nbsp;DECLARE DD, MM, YY, LastDay : INTEGER<br>
+        &nbsp;&nbsp;&nbsp;DD &larr; DAY(ProductionDate) + ShelfLife<br>
+        &nbsp;&nbsp;&nbsp;MM &larr; MONTH(ProductionDate)<br>
+        &nbsp;&nbsp;&nbsp;YY &larr; YEAR(ProductionDate)<br>
+        &nbsp;&nbsp;&nbsp;LastDay &larr; DaysInMonth[MM]<br>
+        &nbsp;&nbsp;&nbsp;IF DD &gt; LastDay THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DD &larr; DD - LastDay<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MM &larr; MM + 1<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF MM &gt; 12 THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MM &larr; 1<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;YY &larr; YY + 1<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF<br>
+        &nbsp;&nbsp;&nbsp;ENDIF<br>
+        &nbsp;&nbsp;&nbsp;NewDate &larr; SETDATE(DD, MM, YY)<br>
+        &nbsp;&nbsp;&nbsp;RETURN NewDate<br>
+        ENDFUNCTION</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7 (7 MARKS) -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Structure Charts, Module Hierarchy & Parameter Transfer</div>
+        <div class="q-citation">Source: Cambridge 9618/21/O/N/24 • Q7 • 7 Marks</div>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A program contains six modules with headers as follows:</div>
+      <div class="code-box">PROCEDURE Connect()
+FUNCTION Activate(H1 : STRING, Code : INTEGER) RETURNS BOOLEAN
+FUNCTION Sync(T1 : BOOLEAN, S2 : REAL) RETURNS INTEGER
+PROCEDURE Initialise(BYREF ID : INTEGER, BYVAL CC : INTEGER)
+FUNCTION Reset(RA : STRING) RETURNS INTEGER
+FUNCTION Enable(SA : INTEGER) RETURNS BOOLEAN</div>
+      <p style="font-size: 13.5px; margin: 6px 0;">Module <code>Connect()</code> calls either <code>Activate()</code> or <code>Sync()</code> decided at run-time. <code>Activate()</code> calls <code>Initialise()</code>. <code>Sync()</code> repeatedly calls <code>Reset()</code> followed by <code>Enable()</code>.</p>
+      
+      <div class="sub-q-title">(a) Describe the structure chart representing these modules, including hierarchy, parameters, return values, selection diamond, and iteration loop. [5 Marks]</div>
+      <textarea class="input-text" id="q7_a_chart" placeholder="" style="min-height: 110px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain the meaning of the curved arrow symbol used on a structure chart. [2 Marks]</div>
+      <textarea class="input-text" id="q7_b_arrow" placeholder="" style="min-height: 70px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q7">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q7 - 7 Marks):</strong><br>
+        <strong>(a) Structure Chart Description [5 Marks]:</strong><br>
+        • <strong>Hierarchy:</strong> Root module <code>Connect</code> sits at top level. Connected below are <code>Activate</code> and <code>Sync</code>.<br>
+        • <strong>Selection diamond:</strong> A decision diamond at <code>Connect</code> indicates conditional execution between <code>Activate</code> and <code>Sync</code>.<br>
+        • <code>Activate</code> calls child <code>Initialise</code> (passes BYREF ID and BYVAL CC). <code>Activate</code> receives parameters H1, Code and returns Boolean.<br>
+        • <code>Sync</code> receives parameters T1, S2 and returns Integer.<br>
+        • <strong>Iteration loop:</strong> A curved loop arrow connects from <code>Sync</code> over the subroutines <code>Reset</code> (passes RA, returns Integer) and <code>Enable</code> (passes SA, returns Boolean).<br><br>
+        <strong>(b) Curved Arrow Meaning [2 Marks]:</strong><br>
+        • Represents <strong>iteration / repetition</strong>.<br>
+        • Indicates that the calling module repeatedly calls the subordinate modules in sequence within a loop.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 8 (15 MARKS) -->
+  <div class="q-card" id="card-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: 2D Array Traversal, File Writing & Boundary Validation</div>
+        <div class="q-citation">Source: Cambridge 9618/21/O/N/24 • Q8 • 15 Marks</div>
+      </div>
+      <span class="marks-badge">15 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">An exam has 75 marks. A global 1D array <code>GradeBoundary[1:5]</code> holds grade thresholds: [1]=65 (A), [2]=57 (B), [3]=43 (C), [4]=35 (D), [5]=27 (E).<br>Papers with marks within 2 marks of any boundary (i.e. between <code>Boundary - 2</code> and <code>Boundary + 2</code> inclusive) must be rechecked.<br><br>(a) Write pseudocode for function <code>CheckMark(Mark : INTEGER) RETURNS BOOLEAN</code>. It returns TRUE if Mark is within 2 marks of any boundary, otherwise FALSE. [6 Marks]</div>
+      <textarea class="code-editor" id="q8_a_code" placeholder="" style="min-height: 160px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A global 2D array <code>Result[1:1000, 1:2]</code> stores candidate records: Column 1 holds candidate mark, Column 2 holds candidate ID.<br>A procedure <code>CheckAll(CNum : INTEGER)</code> is called with the count of candidates. It must:
+        <ul style="margin-left: 20px; font-size: 13.5px;">
+          <li>traverse the Result array for all <code>CNum</code> candidates</li>
+          <li>call <code>CheckMark()</code> on each candidate's mark</li>
+          <li>for each paper requiring checking, write the candidate ID on a separate line in a new text file <code>GRList.txt</code></li>
+          <li>count and output a final message stating how many papers need to be checked</li>
+        </ul>
+        <br>Write pseudocode for procedure <code>CheckAll()</code>. [8 Marks]
+      </div>
+      <textarea class="code-editor" id="q8_b_code" placeholder="" style="min-height: 190px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) The requirement changes: Instead of creating a new file, the IDs must be appended to an existing file. Explain the change required in <code>CheckAll()</code>. [1 Mark]</div>
+      <input type="text" class="input-line" id="q8_c_append" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="feedback-box" id="fb-q8">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q8 - 15 Marks):</strong><br>
+        <strong>(a) Function CheckMark() [6 Marks]:</strong><br>
+        <code>FUNCTION CheckMark(Mark : INTEGER) RETURNS BOOLEAN<br>
+        &nbsp;&nbsp;&nbsp;DECLARE Index : INTEGER<br>
+        &nbsp;&nbsp;&nbsp;FOR Index &larr; 1 TO 5<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF Mark &gt;= GradeBoundary[Index] - 2 AND Mark &lt;= GradeBoundary[Index] + 2 THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RETURN TRUE<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF<br>
+        &nbsp;&nbsp;&nbsp;NEXT Index<br>
+        &nbsp;&nbsp;&nbsp;RETURN FALSE<br>
+        ENDFUNCTION</code><br><br>
+        <strong>(b) Procedure CheckAll() [8 Marks]:</strong><br>
+        <code>PROCEDURE CheckAll(CNum : INTEGER)<br>
+        &nbsp;&nbsp;&nbsp;DECLARE Index, Count, ThisMark : INTEGER<br>
+        &nbsp;&nbsp;&nbsp;Count &larr; 0<br>
+        &nbsp;&nbsp;&nbsp;OPENFILE "GRList.txt" FOR WRITE<br>
+        &nbsp;&nbsp;&nbsp;FOR Index &larr; 1 TO CNum<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ThisMark &larr; Result[Index, 1]<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF CheckMark(ThisMark) = TRUE THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WRITEFILE "GRList.txt", NUM_TO_STR(Result[Index, 2])<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Count &larr; Count + 1<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF<br>
+        &nbsp;&nbsp;&nbsp;NEXT Index<br>
+        &nbsp;&nbsp;&nbsp;CLOSEFILE "GRList.txt"<br>
+        &nbsp;&nbsp;&nbsp;OUTPUT "There are ", Count, " papers to check"<br>
+        ENDPROCEDURE</code><br><br>
+        <strong>(c) File Mode Change [1 Mark]:</strong><br>
+        • Open the file in <strong>APPEND</strong> mode (i.e. <code>OPENFILE "GRList.txt" FOR APPEND</code>).
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMISSION & REPORT SECTION -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="color: var(--primary); margin-bottom: 8px;">📋 Báo Cáo Chẩn Đoán Bài Thi (Diagnostic Exam Transcript)</h2>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">Bản ghi bài làm Paper 2 (Day 07) của Mai Đăng Thành đã được đóng gói thành công:</p>
+    
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val">75</div>
+        <div class="stat-label">Tổng Điểm Barem (Marks)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="time-spent-stat">00:00</div>
+        <div class="stat-label">Thời Gian Làm Bài</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">8 / 8</div>
+        <div class="stat-label">Số Câu Hoàn Thành</div>
+      </div>
+    </div>
+
+    <textarea class="export-box" id="export-text" readonly></textarea>
+    
+    <div style="display: flex; gap: 12px; margin-top: 14px;">
+      <button class="btn" onclick="downloadSubmissionFile()">📥 Tải File Chẩn Đoán (.txt)</button>
+      <button class="btn btn-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Lên Đầu Trang</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// TIMER (120 MINUTES = 7200 SECONDS)
+let totalSeconds = 120 * 60;
+let timerRunning = true;
+let secondsElapsed = 0;
+
+let timerInterval = setInterval(function() {
+  if (!timerRunning) return;
+  if (totalSeconds <= 0) {
+    clearInterval(timerInterval);
+    alert('⏱️ Hết giờ làm bài thi Paper 2 (120 phút)!');
+    submitExamAndGenerateReport();
+    return;
+  }
+  totalSeconds--;
+  secondsElapsed++;
+  
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  
+  let formatted = (hrs < 10 ? "0" + hrs : hrs) + ":" + 
+                  (mins < 10 ? "0" + mins : mins) + ":" + 
+                  (secs < 10 ? "0" + secs : secs);
+  document.getElementById('timer').innerText = formatted;
+}, 1000);
+
+// TOGGLE MARK SCHEMES
+let msVisible = false;
+function toggleAllMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 8; i++) {
+    let fb = document.getElementById('fb-q' + i);
+    if (fb) {
+      if (msVisible) fb.classList.add('show');
+      else fb.classList.remove('show');
+    }
+  }
+}
+
+// SUBMISSION GENERATOR
+function submitExamAndGenerateReport() {
+  timerRunning = false;
+  
+  let spentMins = Math.floor(secondsElapsed / 60);
+  let spentSecs = secondsElapsed % 60;
+  let timeStr = `${spentMins}m ${spentSecs < 10 ? '0' + spentSecs : spentSecs}s`;
+  document.getElementById('time-spent-stat').innerText = timeStr;
+
+  let sub = `================================================================================
+`;
+  sub += `CAMBRIDGE INTERNATIONAL AS & A LEVEL COMPUTER SCIENCE (9618/21)
+`;
+  sub += `PAPER 2: PROBLEM-SOLVING & PROGRAMMING - OFFICIAL SUBMISSION (DAY 07)
+`;
+  sub += `Candidate Name: MAI DANG THANH
+`;
+  sub += `Exam Date: 2026-10-10
+`;
+  sub += `Allocated Duration: 120 Minutes (2h 00m)
+`;
+  sub += `Time Taken: ${timeStr}
+`;
+  sub += `================================================================================
+
+`;
+
+  // Q1
+  sub += `--- QUESTION 1: SELECTION & TAX CALCULATION [9 Marks] ---
+`;
+  sub += `1(a) Logic Error: ${document.getElementById('q1_a_err').value.trim() || '[No Answer]'}
+`;
+  sub += `    Correction:  ${document.getElementById('q1_a_corr').value.trim() || '[No Answer]'}
+`;
+  sub += `1(b)(i) Representation: ${document.getElementById('q1_b_i_rep').value.trim() || '[No Answer]'}
+`;
+  sub += `1(b)(ii) Benefits:      ${document.getElementById('q1_b_ii_ben').value.trim() || '[No Answer]'}
+`;
+  sub += `1(c) HighRate Type:     ${document.getElementById('q1_c_highrate').value.trim() || '[No Answer]'}
+`;
+  sub += `    TaxPayable Type:    ${document.getElementById('q1_c_taxpayable').value.trim() || '[No Answer]'}
+`;
+  sub += `1(d) Keyword:           ${document.getElementById('q1_d_keyword').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q2
+  sub += `--- QUESTION 2: TICK() PROCEDURE PSEUDOCODE [6 Marks] ---
+`;
+  sub += `${document.getElementById('q2_tick_code').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q3
+  sub += `--- QUESTION 3: FILE PROCESSING ALGORITHM [9 Marks] ---
+`;
+  sub += `3(a) Steps 1-8:
+`;
+  sub += `  Step 1: ${document.getElementById('q3_a_step1').value.trim() || '-'}
+`;
+  sub += `  Step 2: ${document.getElementById('q3_a_step2').value.trim() || '-'}
+`;
+  sub += `  Step 3: ${document.getElementById('q3_a_step3').value.trim() || '-'}
+`;
+  sub += `  Step 4: ${document.getElementById('q3_a_step4').value.trim() || '-'}
+`;
+  sub += `  Step 5: ${document.getElementById('q3_a_step5').value.trim() || '-'}
+`;
+  sub += `  Step 6: ${document.getElementById('q3_a_step6').value.trim() || '-'}
+`;
+  sub += `  Step 7: ${document.getElementById('q3_a_step7').value.trim() || '-'}
+`;
+  sub += `  Step 8: ${document.getElementById('q3_a_step8').value.trim() || '-'}
+`;
+  sub += `3(b) Order Explanation: ${document.getElementById('q3_b_order').value.trim() || '[No Answer]'}
+`;
+  sub += `3(c) Algorithm Changes: ${document.getElementById('q3_c_changes').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q4
+  sub += `--- QUESTION 4: DEFENSIVE PROGRAMMING & EVALUATE() [10 Marks] ---
+`;
+  sub += `4(a) Error Type:  ${document.getElementById('q4_a_type').value.trim() || '[No Answer]'}
+`;
+  sub += `    Error Cause: ${document.getElementById('q4_a_cause').value.trim() || '[No Answer]'}
+`;
+  sub += `4(b) Reason:       ${document.getElementById('q4_b_reason').value.trim() || '[No Answer]'}
+`;
+  sub += `    Avoided:      ${document.getElementById('q4_b_avoided').value.trim() || '[No Answer]'}
+`;
+  sub += `4(c) Evaluate() Code:
+${document.getElementById('q4_c_code').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q5
+  sub += `--- QUESTION 5: LIFE CYCLE & TESTING [10 Marks] ---
+`;
+  sub += `5(a) Walkthrough: ${document.getElementById('q5_a_st1').value.trim() || '-'}
+`;
+  sub += `    Coding:      ${document.getElementById('q5_a_st2').value.trim() || '-'}
+`;
+  sub += `    Analysis:    ${document.getElementById('q5_a_st3').value.trim() || '-'}
+`;
+  sub += `    Maintenance: ${document.getElementById('q5_a_st4').value.trim() || '-'}
+`;
+  sub += `    Design:      ${document.getElementById('q5_a_st5').value.trim() || '-'}
+`;
+  sub += `5(b)(i) Test Table: Abnormal Val=${document.getElementById('q5_b_ab_val').value.trim()} Res=${document.getElementById('q5_b_ab_res').value.trim()} | 23 Res=${document.getElementById('q5_b_b23_res').value.trim()} | 24 Res=${document.getElementById('q5_b_b24_res').value.trim()} | 37 Res=${document.getElementById('q5_b_b37_res').value.trim()}
+`;
+  sub += `5(b)(ii) Testing Type: ${document.getElementById('q5_b_ii_type').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q6
+  sub += `--- QUESTION 6: ARRAY PROCESSING & GETDATE() [9 Marks] ---
+`;
+  sub += `6(a) Array Advantages: ${document.getElementById('q6_a_adv').value.trim() || '[No Answer]'}
+`;
+  sub += `6(b) GetDate() Code:
+${document.getElementById('q6_b_code').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q7
+  sub += `--- QUESTION 7: STRUCTURE CHARTS [7 Marks] ---
+`;
+  sub += `7(a) Chart Description: ${document.getElementById('q7_a_chart').value.trim() || '[No Answer]'}
+`;
+  sub += `7(b) Curved Arrow:      ${document.getElementById('q7_b_arrow').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q8
+  sub += `--- QUESTION 8: ARRAYS & FILE EXPORT [15 Marks] ---
+`;
+  sub += `8(a) CheckMark() Code:
+${document.getElementById('q8_a_code').value.trim() || '[No Answer]'}
+`;
+  sub += `8(b) CheckAll() Code:
+${document.getElementById('q8_b_code').value.trim() || '[No Answer]'}
+`;
+  sub += `8(c) File Change: ${document.getElementById('q8_c_append').value.trim() || '[No Answer]'}
+`;
+
+  document.getElementById('export-text').value = sub;
+  let modal = document.getElementById('report-modal');
+  modal.style.display = 'block';
+  modal.scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadSubmissionFile() {
+  let content = document.getElementById('export-text').value;
+  let blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Paper2_Day07_MaiDangThanh_2026-10-10.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// RENDER ALL MATH WITH KATEX
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+</script>
+</body>
+</html>

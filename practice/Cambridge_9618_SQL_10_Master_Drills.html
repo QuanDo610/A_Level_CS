@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - 10 SQL Master Practice Drills (5 DDL & 5 DML)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-teal: #0f766e;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --code-bg: #0f172a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 60%, #0f172a 100%);
+  color: white;
+  padding: 32px 28px;
+  border-radius: 16px;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+}
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-sub { font-size: 15px; color: #a7f3d0; margin-bottom: 12px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+.meta-tag { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 20px; font-weight: 600; }
+
+/* NAV BAR */
+.nav-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.nav-label { font-weight: 800; font-size: 12px; color: var(--primary); text-transform: uppercase; margin-right: 4px; }
+.nav-link {
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: 0.15s;
+  border: 1px solid #e2e8f0;
+}
+.nav-link:hover { background: var(--primary-light); color: white; border-color: var(--primary-light); }
+
+/* SECTION BANNER */
+.section-banner {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 16px;
+  margin: 30px 0 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.badge-ddl { background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.badge-dml { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+
+/* QUESTION CARD */
+.q-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16px; color: var(--primary); }
+.q-citation { font-size: 11.5px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 3px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+/* CODE BOX */
+.code-box {
+  background: var(--code-bg);
+  color: #38bdf8;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 10px 0;
+  border-left: 4px solid var(--accent-cyan);
+  white-space: pre-wrap;
+}
+
+/* INPUT TEXTAREA */
+textarea.sql-input {
+  width: 100%;
+  min-height: 95px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13.5px;
+  color: #0f172a;
+  resize: vertical;
+  line-height: 1.45;
+  margin: 10px 0;
+}
+textarea.sql-input:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+  background: #ffffff;
+}
+
+/* BUTTONS */
+.btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn:hover { background: #172554; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* ACCORDION / MARK SCHEME BOX */
+.ms-reveal-box {
+  display: none;
+  background: #f0fdfa;
+  border-left: 4px solid var(--accent-teal);
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: #134e4a;
+  line-height: 1.6;
+}
+.ms-reveal-box.show { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.mark-point { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; }
+.mark-num { background: #0f766e; color: white; font-weight: 800; font-size: 11px; padding: 2px 6px; border-radius: 4px; white-space: nowrap; margin-top: 2px; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e293b; color: white; padding: 9px 12px; border: 1px solid #334155; text-align: left; }
+.exam-table td { padding: 8px 12px; border: 1px solid var(--border); }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🗄️ Cambridge AS Level 9618: 10 Master SQL Practice Drills</h1>
+    <div class="header-sub">5 Comprehensive DDL Questions & 5 Intensive DML Questions with Official Mark Schemes</div>
+    <div class="header-meta">
+      <span class="meta-tag">🎯 Paper 1 Theory Fundamentals (Ch 10/11 Databases)</span>
+      <span class="meta-tag">🏛️ Cambridge Past Papers 2021 – 2026 Format</span>
+      <span class="meta-tag">📊 Total Marks: Exactly 50 Marks (5 Marks/Question)</span>
+      <span class="meta-tag">⏱️ Target Time: 60 Minutes</span>
+    </div>
+  </header>
+
+  <!-- QUICK NAVIGATION -->
+  <div class="nav-bar">
+    <span class="nav-label">Jump to:</span>
+    <a href="#ddl-section" class="nav-link">Part 1: 5 DDL Questions</a>
+    <a href="#dml-section" class="nav-link">Part 2: 5 DML Questions</a>
+    <button class="btn btn-secondary" onclick="toggleAllAnswers()" style="margin-left: auto; font-size: 12px;">👁️ Toggle All Mark Schemes</button>
+    <button class="btn btn-secondary" onclick="window.print()" style="font-size: 12px;">🖨️ Print Worksheet</button>
+  </div>
+
+  <!-- ==================== PART 1: 5 DDL QUESTIONS ==================== -->
+  <div class="section-banner" id="ddl-section">
+    <span>PART 1: DATA DEFINITION LANGUAGE (DDL) — 5 QUESTIONS</span>
+    <span class="badge-ddl">24 MARKS TOTAL</span>
+  </div>
+
+  <!-- QUESTION 1 -->
+  <div class="q-card" id="q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: CREATE TABLE with Primary Key, Foreign Key & Default Value</div>
+        <div class="q-citation">Past Paper Pattern: 9618/12/M/J/25 Q9 & 9618/11/O/N/24 Q8</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">
+      A hospital database contains a table <code>PATIENT</code> with primary key <code>PatientID</code>. A new table named <code>APPOINTMENT</code> is required to record patient visits.
+    </p>
+    <table class="exam-table">
+      <thead>
+        <tr><th>Field Name</th><th>Data Type / Description</th><th>Key / Constraint</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>ApptID</code></td><td>Integer value uniquely identifying each visit</td><td>Primary Key, Not Null</td></tr>
+        <tr><td><code>PatientID</code></td><td>Alphanumeric code of exactly 6 characters</td><td>Foreign Key referencing <code>PATIENT(PatientID)</code></td></tr>
+        <tr><td><code>ApptDate</code></td><td>Calendar date of appointment</td><td>Not Null</td></tr>
+        <tr><td><code>ConsultationFee</code></td><td>Decimal/numeric currency value</td><td>Default value is 50.00</td></tr>
+        <tr><td><code>IsConfirmed</code></td><td>Logical boolean flag</td><td>Boolean</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">
+      Write the complete SQL DDL statement to define table <code>APPOINTMENT</code>:
+    </p>
+    <textarea class="sql-input" id="in-q1" placeholder="CREATE TABLE APPOINTMENT (&#10;    ...&#10;);"></textarea>
+    <button class="btn" onclick="toggleMs(1)">Reveal Mark Scheme & Model Answer</button>
+    <div class="ms-reveal-box" id="ms-q1">
+      <strong>Official Cambridge 9618 Mark Scheme: [6 Marks]</strong>
+      <div class="code-box">CREATE TABLE APPOINTMENT (
+    ApptID INTEGER NOT NULL,
+    PatientID CHAR(6) NOT NULL,
+    ApptDate DATE NOT NULL,
+    ConsultationFee REAL DEFAULT 50.00,
+    IsConfirmed BOOLEAN,
+    PRIMARY KEY (ApptID),
+    FOREIGN KEY (PatientID) REFERENCES PATIENT(PatientID)
+);</div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>CREATE TABLE APPOINTMENT ( ... );</code> with closing bracket and semicolon.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>ApptID INTEGER / INT NOT NULL</code> with correct identifier and type.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>PatientID CHAR(6) / VARCHAR(6)</code> and <code>ApptDate DATE NOT NULL</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>ConsultationFee REAL / NUMERIC(5,2) DEFAULT 50.00</code> and <code>IsConfirmed BOOLEAN</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>PRIMARY KEY (ApptID)</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>FOREIGN KEY (PatientID) REFERENCES PATIENT(PatientID)</code> with exact parent table and column name.</span></div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2 -->
+  <div class="q-card" id="q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Composite Primary Key & Multiple Foreign Keys</div>
+        <div class="q-citation">Past Paper Pattern: 9618/13/M/J/24 Q7 & 9618/11/O/N/23 Q9</div>
+      </div>
+      <span class="marks-badge">5 Marks</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">
+      A university creates a junction table <code>COURSE_STUDENT</code> to resolve a Many-to-Many relationship between <code>STUDENT(StudentID)</code> and <code>COURSE(CourseCode)</code>.
+      <br>The table contains:
+      <br>• <code>StudentID</code>: Text up to 8 characters (Foreign key referencing <code>STUDENT(StudentID)</code>)
+      <br>• <code>CourseCode</code>: Fixed text of 6 characters (Foreign key referencing <code>COURSE(CourseCode)</code>)
+      <br>• <code>AcademicYear</code>: Integer
+      <br>• <code>FinalGrade</code>: Text of 2 characters
+      <br>The <strong>primary key is a composite key</strong> formed by <code>(StudentID, CourseCode)</code>.
+    </p>
+    <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">
+      Write the complete SQL DDL statement to define table <code>COURSE_STUDENT</code>:
+    </p>
+    <textarea class="sql-input" id="in-q2" placeholder="CREATE TABLE COURSE_STUDENT (&#10;    ...&#10;);"></textarea>
+    <button class="btn" onclick="toggleMs(2)">Reveal Mark Scheme & Model Answer</button>
+    <div class="ms-reveal-box" id="ms-q2">
+      <strong>Official Cambridge 9618 Mark Scheme: [5 Marks]</strong>
+      <div class="code-box">CREATE TABLE COURSE_STUDENT (
+    StudentID VARCHAR(8) NOT NULL,
+    CourseCode CHAR(6) NOT NULL,
+    AcademicYear INTEGER,
+    FinalGrade CHAR(2),
+    PRIMARY KEY (StudentID, CourseCode),
+    FOREIGN KEY (StudentID) REFERENCES STUDENT(StudentID),
+    FOREIGN KEY (CourseCode) REFERENCES COURSE(CourseCode)
+);</div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>Correct table name and all 4 field names with appropriate types.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>Both composite components declared with <code>NOT NULL</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>Composite key declaration: <code>PRIMARY KEY (StudentID, CourseCode)</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>First foreign key: <code>FOREIGN KEY (StudentID) REFERENCES STUDENT(StudentID)</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>Second foreign key: <code>FOREIGN KEY (CourseCode) REFERENCES COURSE(CourseCode)</code>.</span></div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3 -->
+  <div class="q-card" id="q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Schema Modification using ALTER TABLE (ADD, DROP, MODIFY)</div>
+        <div class="q-citation">Past Paper Pattern: 9618/12/O/N/25 Q6 & 9618/11/M/J/26 Q8</div>
+      </div>
+      <span class="marks-badge">5 Marks</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">
+      An existing table <code>PRODUCT</code> has columns <code>ProductID</code>, <code>ProductName</code>, <code>UnitPrice</code>, and <code>OldSupplierCode</code>.
+      <br>Write separate SQL statements to:
+      <br><strong>(a)</strong> Add a new column named <code>ReorderLevel</code> of type <code>INTEGER</code>. [2 Marks]
+      <br><strong>(b)</strong> Remove the obsolete column <code>OldSupplierCode</code>. [1 Mark]
+      <br><strong>(c)</strong> Increase the length of column <code>ProductName</code> to <code>VARCHAR(100)</code>. [2 Marks]
+    </p>
+    <textarea class="sql-input" id="in-q3" placeholder="-- (a) Add column&#10;...&#10;-- (b) Drop column&#10;...&#10;-- (c) Modify column&#10;..."></textarea>
+    <button class="btn" onclick="toggleMs(3)">Reveal Mark Scheme & Model Answer</button>
+    <div class="ms-reveal-box" id="ms-q3">
+      <strong>Official Cambridge 9618 Mark Scheme: [5 Marks]</strong>
+      <div class="code-box">-- (a) Add column
+ALTER TABLE PRODUCT ADD ReorderLevel INTEGER;
+
+-- (b) Remove column
+ALTER TABLE PRODUCT DROP COLUMN OldSupplierCode;
+
+-- (c) Modify column data type
+ALTER TABLE PRODUCT MODIFY COLUMN ProductName VARCHAR(100);
+-- (Note: 'ALTER TABLE PRODUCT ALTER COLUMN ProductName VARCHAR(100)' is also accepted)</div>
+      <div class="mark-point"><span class="mark-num">[2]</span><span>(a) <code>ALTER TABLE PRODUCT</code> [1] + <code>ADD ReorderLevel INTEGER</code> [1].</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>(b) <code>ALTER TABLE PRODUCT DROP COLUMN OldSupplierCode;</code> [1].</span></div>
+      <div class="mark-point"><span class="mark-num">[2]</span><span>(c) <code>ALTER TABLE PRODUCT</code> [1] + <code>MODIFY COLUMN ProductName VARCHAR(100);</code> [1].</span></div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4 -->
+  <div class="q-card" id="q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Table Constraints (CHECK, UNIQUE) & Primary Key Theory</div>
+        <div class="q-citation">Past Paper Pattern: 9618/11/M/J/25 Q8 & 9618/12/O/N/24 Q9</div>
+      </div>
+      <span class="marks-badge">4 Marks</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">
+      A table named <code>STAFF</code> contains attributes <code>StaffNumber</code>, <code>EmailAddress</code>, and <code>HourlyRate</code>.
+      <br><strong>(a)</strong> Write SQL statements to add:
+      <br>&nbsp;&nbsp;&nbsp;&nbsp;• A constraint ensuring <code>EmailAddress</code> values cannot be duplicated (`UNIQUE`). [1 Mark]
+      <br>&nbsp;&nbsp;&nbsp;&nbsp;• A check constraint ensuring <code>HourlyRate</code> is at least 15.00 (`HourlyRate >= 15.00`). [1 Mark]
+      <br><strong>(b)</strong> State two key differences between a <code>PRIMARY KEY</code> and a <code>UNIQUE</code> constraint. [2 Marks]
+    </p>
+    <textarea class="sql-input" id="in-q4" placeholder="Enter answers for (a) and (b)..."></textarea>
+    <button class="btn" onclick="toggleMs(4)">Reveal Mark Scheme & Model Answer</button>
+    <div class="ms-reveal-box" id="ms-q4">
+      <strong>Official Cambridge 9618 Mark Scheme: [4 Marks]</strong>
+      <div class="code-box">-- (a)
+ALTER TABLE STAFF ADD UNIQUE (EmailAddress);
+ALTER TABLE STAFF ADD CHECK (HourlyRate &gt;= 15.00);</div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>(a)(i) <code>ADD UNIQUE (EmailAddress)</code> or <code>EmailAddress VARCHAR(...) UNIQUE</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>(a)(ii) <code>CHECK (HourlyRate >= 15.00)</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[2]</span><span>(b) 1. A table can have <strong>only one Primary Key</strong>, but can have <strong>multiple UNIQUE constraints</strong> [1].<br>2. A Primary Key <strong>cannot contain NULL values</strong>, whereas a UNIQUE constraint can accept one or more NULL values (depending on RDBMS) [1].</span></div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5 -->
+  <div class="q-card" id="q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: DROP TABLE vs DELETE & Referential Integrity Violation</div>
+        <div class="q-citation">Past Paper Pattern: 9618/12/M/J/24 Q8 & 9618/13/O/N/24 Q7</div>
+      </div>
+      <span class="marks-badge">4 Marks</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">
+      An administrator wishes to delete a database table.
+      <br><strong>(a)</strong> Write the SQL DDL statement to permanently delete the table <code>TEMP_PROMO</code> and its schema from the database. [1 Mark]
+      <br><strong>(b)</strong> Table <code>CUSTOMER</code> contains primary key <code>CustomerID</code>. Table <code>ORDERS</code> contains foreign key <code>CustomerID</code> referencing <code>CUSTOMER</code>.
+      <br>Explain why executing <code>DROP TABLE CUSTOMER;</code> will be rejected by the Database Management System (DBMS). [3 Marks]
+    </p>
+    <textarea class="sql-input" id="in-q5" placeholder="Enter answers for (a) and (b)..."></textarea>
+    <button class="btn" onclick="toggleMs(5)">Reveal Mark Scheme & Model Answer</button>
+    <div class="ms-reveal-box" id="ms-q5">
+      <strong>Official Cambridge 9618 Mark Scheme: [4 Marks]</strong>
+      <div class="code-box">-- (a)
+DROP TABLE TEMP_PROMO;</div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>(a) <code>DROP TABLE TEMP_PROMO;</code> (Writing <code>DELETE FROM TEMP_PROMO</code> receives 0 marks).</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>(b) Dropping <code>CUSTOMER</code> would violate <strong>Referential Integrity</strong> [1].</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>Existing foreign keys in <code>ORDERS</code> would reference non-existent parent primary keys (creating <strong>orphan records</strong>) [1].</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>The DBMS enforces referential integrity constraints to protect data consistency, requiring child table <code>ORDERS</code> (or the foreign key) to be deleted first [1].</span></div>
+    </div>
+  </div>
+
+  <!-- ==================== PART 2: 5 DML QUESTIONS ==================== -->
+  <div class="section-banner" id="dml-section">
+    <span>PART 2: DATA MANIPULATION LANGUAGE (DML) — 5 QUESTIONS</span>
+    <span class="badge-dml">26 MARKS TOTAL</span>
+  </div>
+
+  <!-- QUESTION 6 -->
+  <div class="q-card" id="q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Complex SELECT with Wildcards (LIKE), Range (BETWEEN) & ORDER BY</div>
+        <div class="q-citation">Past Paper Pattern: 9618/11/O/N/24 Q7 & 9618/12/M/J/25 Q8</div>
+      </div>
+      <span class="marks-badge">5 Marks</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">
+      Table <code>FLIGHT</code> has columns: <code>FlightID</code>, <code>Origin</code>, <code>Destination</code>, <code>FlightDate</code>, <code>Price</code>, and <code>AvailableSeats</code>.
+      <br>Write an SQL query to retrieve the <code>FlightID</code>, <code>Destination</code>, and <code>Price</code> for all flights where:
+      <br>• The <code>Destination</code> city starts with the letter <strong>'S'</strong>
+      <br>• The <code>Price</code> is in the range <strong>120.00 to 350.00 inclusive</strong>
+      <br>• Sort the results by <code>Price</code> in <strong>descending order</strong> (highest price first).
+    </p>
+    <textarea class="sql-input" id="in-q6" placeholder="SELECT ... FROM FLIGHT WHERE ... ORDER BY ...;"></textarea>
+    <button class="btn" onclick="toggleMs(6)">Reveal Mark Scheme & Model Answer</button>
+    <div class="ms-reveal-box" id="ms-q6">
+      <strong>Official Cambridge 9618 Mark Scheme: [5 Marks]</strong>
+      <div class="code-box">SELECT FlightID, Destination, Price
+FROM FLIGHT
+WHERE Destination LIKE 'S%'
+  AND Price BETWEEN 120.00 AND 350.00
+ORDER BY Price DESC;</div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>SELECT FlightID, Destination, Price</code> (exact 3 attributes).</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>FROM FLIGHT</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>Destination LIKE 'S%'</code> (enclosed in single quotes with wildcard %).</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>Price BETWEEN 120.00 AND 350.00</code> (or <code>Price >= 120.00 AND Price <= 350.00</code>).</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>ORDER BY Price DESC</code> (explicit <code>DESC</code> required).</span></div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7 -->
+  <div class="q-card" id="q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Multi-Table Relational INNER JOIN with Multiple Conditions</div>
+        <div class="q-citation">Past Paper Pattern: 9618/12/O/N/25 Q8 & 9618/11/M/J/24 Q9</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">
+      A retail database contains two tables:
+      <br>• <code>CUSTOMER</code> (<code>CustomerID</code>, <code>CustomerName</code>, <code>City</code>, <code>Email</code>)
+      <br>• <code>ORDERS</code> (<code>OrderID</code>, <code>CustomerID</code>, <code>OrderDate</code>, <code>TotalAmount</code>)
+      <br>Write an SQL query to display the <code>CustomerName</code>, <code>City</code>, <code>OrderID</code>, and <code>TotalAmount</code> for all orders where:
+      <br>• The customer lives in <strong>'London'</strong>
+      <br>• The <code>TotalAmount</code> is strictly greater than <strong>200.00</strong>
+      <br>• Order the output by <code>OrderDate</code> in descending order.
+    </p>
+    <textarea class="sql-input" id="in-q7" placeholder="SELECT ... FROM CUSTOMER INNER JOIN ORDERS ...;"></textarea>
+    <button class="btn" onclick="toggleMs(7)">Reveal Mark Scheme & Model Answer</button>
+    <div class="ms-reveal-box" id="ms-q7">
+      <strong>Official Cambridge 9618 Mark Scheme: [6 Marks]</strong>
+      <div class="code-box">SELECT CUSTOMER.CustomerName, CUSTOMER.City, ORDERS.OrderID, ORDERS.TotalAmount
+FROM CUSTOMER
+INNER JOIN ORDERS ON CUSTOMER.CustomerID = ORDERS.CustomerID
+WHERE CUSTOMER.City = 'London'
+  AND ORDERS.TotalAmount &gt; 200.00
+ORDER BY ORDERS.OrderDate DESC;
+
+-- Note: Cartesian product syntax below is also fully credited:
+SELECT CustomerName, City, OrderID, TotalAmount
+FROM CUSTOMER, ORDERS
+WHERE CUSTOMER.CustomerID = ORDERS.CustomerID
+  AND City = 'London'
+  AND TotalAmount &gt; 200.00
+ORDER BY OrderDate DESC;</div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>SELECT CustomerName, City, OrderID, TotalAmount</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>FROM CUSTOMER INNER JOIN ORDERS</code> (or <code>FROM CUSTOMER, ORDERS</code>).</span></div>
+      <div class="mark-point"><span class="mark-num">[2]</span><span>Join condition: <code>ON CUSTOMER.CustomerID = ORDERS.CustomerID</code> [2].</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>Filtering conditions: <code>WHERE City = 'London' AND TotalAmount > 200.00</code> [1].</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>ORDER BY OrderDate DESC</code> [1].</span></div>
+    </div>
+  </div>
+
+  <!-- QUESTION 8 -->
+  <div class="q-card" id="q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Aggregation with GROUP BY, Aggregate Functions & HAVING Filter</div>
+        <div class="q-citation">Past Paper Pattern: 9618/13/M/J/24 Q8 & 9618/12/M/J/26 Q7</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">
+      Table <code>EXAM_RESULT</code> stores student marks with columns: <code>CandidateID</code>, <code>SubjectCode</code>, and <code>Score</code>.
+      <br>Write an SQL query to display:
+      <br>1. The <code>SubjectCode</code>
+      <br>2. The total number of candidates who sat the exam in that subject, aliased as <code>CandidateCount</code>
+      <br>3. The average score for that subject, aliased as <code>MeanScore</code>
+      <br><strong>Condition:</strong> Include only subjects where the average score is <strong>at least 65.0</strong>.
+      <br><strong>Sort:</strong> Order the results by <code>MeanScore</code> from highest to lowest.
+    </p>
+    <textarea class="sql-input" id="in-q8" placeholder="SELECT SubjectCode, COUNT(...) ... GROUP BY ... HAVING ...;"></textarea>
+    <button class="btn" onclick="toggleMs(8)">Reveal Mark Scheme & Model Answer</button>
+    <div class="ms-reveal-box" id="ms-q8">
+      <strong>Official Cambridge 9618 Mark Scheme: [6 Marks]</strong>
+      <div class="code-box">SELECT SubjectCode, 
+       COUNT(CandidateID) AS CandidateCount, 
+       AVG(Score) AS MeanScore
+FROM EXAM_RESULT
+GROUP BY SubjectCode
+HAVING AVG(Score) &gt;= 65.0
+ORDER BY MeanScore DESC;</div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>SELECT SubjectCode</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>COUNT(CandidateID) AS CandidateCount</code> (or <code>COUNT(*)</code>).</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>AVG(Score) AS MeanScore</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>FROM EXAM_RESULT</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>GROUP BY SubjectCode</code>.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>HAVING AVG(Score) >= 65.0</code> (writing <code>WHERE AVG(Score) >= 65.0</code> loses this mark!).</span></div>
+    </div>
+  </div>
+
+  <!-- QUESTION 9 -->
+  <div class="q-card" id="q9">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 9: Record Insertion (INSERT INTO) Across Diverse Data Types</div>
+        <div class="q-citation">Past Paper Pattern: 9618/11/M/J/25 Q9 & 9618/12/O/N/23 Q8</div>
+      </div>
+      <span class="marks-badge">4 Marks</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">
+      Table <code>VEHICLE</code> is defined with the following schema:
+      <br><code>VEHICLE (RegPlate VARCHAR(7), Manufacturer VARCHAR(25), YearMade INT, Mileage REAL, ServiceDate DATE, IsElectric BOOLEAN)</code>
+      <br><strong>(a)</strong> Write an SQL statement to insert a new record for a vehicle with:
+      <br>&nbsp;&nbsp;&nbsp;&nbsp;• RegPlate: <code>'VN9618A'</code>, Manufacturer: <code>'Toyota'</code>, YearMade: <code>2024</code>, Mileage: <code>12450.5</code>, ServiceDate: <code>15th September 2026</code>, IsElectric: <code>FALSE</code>. [3 Marks]
+      <br><strong>(b)</strong> Explain what error would occur if the date was entered as <code>15/09/2026</code> without single quotes. [1 Mark]
+    </p>
+    <textarea class="sql-input" id="in-q9" placeholder="Enter answers for (a) and (b)..."></textarea>
+    <button class="btn" onclick="toggleMs(9)">Reveal Mark Scheme & Model Answer</button>
+    <div class="ms-reveal-box" id="ms-q9">
+      <strong>Official Cambridge 9618 Mark Scheme: [4 Marks]</strong>
+      <div class="code-box">-- (a)
+INSERT INTO VEHICLE (RegPlate, Manufacturer, YearMade, Mileage, ServiceDate, IsElectric)
+VALUES ('VN9618A', 'Toyota', 2024, 12450.5, '2026-09-15', FALSE);</div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>(a) <code>INSERT INTO VEHICLE (...) VALUES (...)</code> syntax with correct column mapping.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>Strings and dates properly enclosed in single quotes (<code>'VN9618A'</code>, <code>'Toyota'</code>, <code>'2026-09-15'</code> in ISO YYYY-MM-DD format).</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>Numbers (2024, 12450.5) and boolean (<code>FALSE</code>) without quotes.</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>(b) The SQL parser interprets <code>15/09/2026</code> as an arithmetic division expression ($15 \div 9 \div 2026$), resulting in a decimal float value instead of a calendar date, triggering a <strong>Type Mismatch / Syntax Error</strong>.</span></div>
+    </div>
+  </div>
+
+  <!-- QUESTION 10 -->
+  <div class="q-card" id="q10">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 10: Modifying & Deleting Records (UPDATE & DELETE FROM)</div>
+        <div class="q-citation">Past Paper Pattern: 9618/12/M/J/25 Q7 & 9618/11/O/N/24 Q9</div>
+      </div>
+      <span class="marks-badge">5 Marks</span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-muted);">
+      Table <code>EMPLOYEE</code> contains attributes: <code>EmpID</code>, <code>Department</code>, <code>Salary</code>, <code>PerformanceRating</code>, and <code>ActiveStatus</code>.
+      <br><strong>(a)</strong> Write an SQL statement to increase the <code>Salary</code> by <strong>8%</strong> (i.e. multiply by 1.08) for all employees who work in the <strong>'Computing'</strong> department and have a <code>PerformanceRating</code> of <strong>'Outstanding'</strong>. [3 Marks]
+      <br><strong>(b)</strong> Write an SQL statement to delete all records from <code>EMPLOYEE</code> where <code>ActiveStatus</code> is <code>FALSE</code> and <code>Salary &lt; 25000</code>. [2 Marks]
+    </p>
+    <textarea class="sql-input" id="in-q10" placeholder="-- (a) UPDATE ...&#10;...&#10;-- (b) DELETE FROM ...&#10;..."></textarea>
+    <button class="btn" onclick="toggleMs(10)">Reveal Mark Scheme & Model Answer</button>
+    <div class="ms-reveal-box" id="ms-q10">
+      <strong>Official Cambridge 9618 Mark Scheme: [5 Marks]</strong>
+      <div class="code-box">-- (a) Updating salary
+UPDATE EMPLOYEE
+SET Salary = Salary * 1.08
+WHERE Department = 'Computing'
+  AND PerformanceRating = 'Outstanding';
+
+-- (b) Deleting matching records
+DELETE FROM EMPLOYEE
+WHERE ActiveStatus = FALSE
+  AND Salary &lt; 25000;</div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>(a) <code>UPDATE EMPLOYEE</code> [1].</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>SET Salary = Salary * 1.08</code> (or <code>Salary = Salary + (Salary * 0.08)</code>) [1].</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>WHERE Department = 'Computing' AND PerformanceRating = 'Outstanding'</code> [1].</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span>(b) <code>DELETE FROM EMPLOYEE</code> [1].</span></div>
+      <div class="mark-point"><span class="mark-num">[1]</span><span><code>WHERE ActiveStatus = FALSE AND Salary < 25000</code> [1].</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleMs(n) {
+  const el = document.getElementById(`ms-q${n}`);
+  if (el.classList.contains('show')) {
+    el.classList.remove('show');
+  } else {
+    el.classList.add('show');
+  }
+}
+
+let allRevealed = false;
+function toggleAllAnswers() {
+  allRevealed = !allRevealed;
+  for (let i = 1; i <= 10; i++) {
+    const el = document.getElementById(`ms-q${i}`);
+    if (el) {
+      if (allRevealed) el.classList.add('show');
+      else el.classList.remove('show');
+    }
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

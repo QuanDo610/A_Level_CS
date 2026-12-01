@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Chapter 21 Review: Security & Cryptography</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #0f172a;
+  --primary-accent: #0284c7;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1080px; margin: 0 auto; }
+header { background: linear-gradient(135deg, #1e1b4b, #312e81, #0f172a); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: #312e81; margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list a { text-decoration: none; color: #4338ca; background: #eef2ff; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #c7d2fe; transition: all 0.2s; }
+.toc-list a:hover { background: #4338ca; color: white; }
+.section-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 26px 28px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.section-title { font-size: 20px; font-weight: 700; color: #1e1b4b; border-bottom: 2px solid #e0e7ff; padding-bottom: 8px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #ede9fe; color: #5b21b6; font-weight: 700; text-transform: uppercase; }
+.callout { border-left: 4px solid var(--accent-cyan); background: #f0f9ff; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+.callout.exam-tip { border-left-color: var(--accent-red); background: #fef2f2; }
+.callout.concept { border-left-color: var(--accent-purple); background: #faf5ff; }
+.callout.success { border-left-color: var(--accent-green); background: #f0fdf4; }
+.callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+table.data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+table.data-table th { background: #f1f5f9; color: #1e1b4b; font-weight: 700; }
+table.data-table tr:nth-child(even) { background: #f8fafc; }
+.diagram-container { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; }
+.diagram-caption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+.q-box { border: 1px solid var(--border); border-radius: 8px; margin: 14px 0; overflow: hidden; }
+.q-header { background: #f8fafc; padding: 12px 18px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.q-header:hover { background: #f1f5f9; }
+.q-body { padding: 16px 18px; display: none; background: white; border-top: 1px solid var(--border); font-size: 13.5px; }
+.q-body.active { display: block; }
+.toggle-btn { font-size: 12px; background: #4338ca; color: white; padding: 4px 10px; border-radius: 4px; }
+</style>
+<script>
+function toggleAns(id) {
+  var el = document.getElementById(id);
+  if (el.classList.contains("active")) { el.classList.remove("active"); }
+  else { el.classList.add("active"); }
+}
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ]
+    });
+  }
+}
+</script>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Chapter 21: Security & Cryptography</h1>
+  <div class="header-meta">
+    <span class="meta-tag">Syllabus: Cambridge International A Level Computer Science (9618)</span>
+    <span class="meta-tag">Paper: Paper 3 (Advanced Theory)</span>
+    <span class="meta-tag">Candidate: Mai Đăng Thành (A* Candidate)</span>
+    <span class="meta-tag">Focus: Asymmetric Encryption, Digital Signatures, PKI, SSL/TLS & Quantum Cryptography</span>
+  </div>
+</header>
+
+<div class="toc-box">
+  <div class="toc-title">Quick Navigation Menu:</div>
+  <ul class="toc-list">
+    <li><a href="#sec-crypto-basics">1. Symmetric vs Asymmetric Cryptography</a></li>
+    <li><a href="#sec-signatures">2. Digital Signatures: Integrity & Non-Repudiation</a></li>
+    <li><a href="#sec-certificates">3. Digital Certificates & PKI Framework</a></li>
+    <li><a href="#sec-tls">4. SSL / TLS Protocol & Handshake</a></li>
+    <li><a href="#sec-quantum">5. Quantum Cryptography & QKD</a></li>
+    <li><a href="#sec-exam">6. Cambridge Exam Practice & Mark Schemes</a></li>
+  </ul>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section-card" id="sec-crypto-basics">
+  <div class="section-title"><span>1. Symmetric vs Asymmetric Cryptography</span> <span class="badge">9618.3.4.1</span></div>
+  <p>Cryptography safeguards information across 5 fundamental dimensions: <strong>Confidentiality</strong> (privacy), <strong>Integrity</strong> (unaltered), <strong>Authentication</strong> (identity proof), <strong>Non-repudiation</strong> (cannot deny authorship), and <strong>Availability</strong>.</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 740 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="secArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4338ca" />
+        </marker>
+      </defs>
+      <!-- Mode 1: Confidentiality -->
+      <rect x="20" y="20" width="700" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" />
+      <text x="35" y="40" font-size="12" font-weight="bold" fill="#1e3a8a">CONFIDENTIALITY GOAL (Encrypt with Recipient's Public Key):</text>
+      
+      <rect x="35" y="55" width="90" height="36" rx="5" fill="#ffffff" stroke="#2563eb" />
+      <text x="80" y="77" font-size="11" font-weight="bold" text-anchor="middle">Plaintext</text>
+      
+      <path d="M 125 73 L 175 73" stroke="#2563eb" stroke-width="2" marker-end="url(#secArrow)" />
+      
+      <rect x="180" y="52" width="130" height="42" rx="5" fill="#dbeafe" stroke="#1d4ed8" />
+      <text x="245" y="70" font-size="10" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Encrypt with</text>
+      <text x="245" y="84" font-size="10" fill="#1d4ed8" text-anchor="middle">Bob's PUBLIC Key</text>
+
+      <path d="M 310 73 L 360 73" stroke="#2563eb" stroke-width="2" marker-end="url(#secArrow)" />
+
+      <rect x="365" y="55" width="95" height="36" rx="5" fill="#fee2e2" stroke="#dc2626" />
+      <text x="412" y="77" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle">Ciphertext</text>
+
+      <path d="M 460 73 L 510 73" stroke="#2563eb" stroke-width="2" marker-end="url(#secArrow)" />
+
+      <rect x="515" y="52" width="130" height="42" rx="5" fill="#dcfce7" stroke="#15803d" />
+      <text x="580" y="70" font-size="10" font-weight="bold" fill="#166534" text-anchor="middle">Decrypt with</text>
+      <text x="580" y="84" font-size="10" fill="#15803d" text-anchor="middle">Bob's PRIVATE Key</text>
+
+      <path d="M 645 73 L 675 73" stroke="#2563eb" stroke-width="2" marker-end="url(#secArrow)" />
+      <circle cx="690" cy="73" r="10" fill="#22c55e" />
+      <text x="690" y="77" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">&#10003;</text>
+
+      <!-- Mode 2: Authentication -->
+      <rect x="20" y="125" width="700" height="90" rx="8" fill="#faf5ff" stroke="#a855f7" />
+      <text x="35" y="145" font-size="12" font-weight="bold" fill="#6b21a8">AUTHENTICATION & NON-REPUDIATION (Sign with Sender's Private Key):</text>
+      
+      <rect x="35" y="160" width="90" height="36" rx="5" fill="#ffffff" stroke="#7c3aed" />
+      <text x="80" y="182" font-size="11" font-weight="bold" text-anchor="middle">Hash / Data</text>
+      
+      <path d="M 125 178 L 175 178" stroke="#7c3aed" stroke-width="2" marker-end="url(#secArrow)" />
+
+      <rect x="180" y="157" width="130" height="42" rx="5" fill="#f3e8ff" stroke="#6b21a8" />
+      <text x="245" y="175" font-size="10" font-weight="bold" fill="#581c87" text-anchor="middle">Sign / Encrypt with</text>
+      <text x="245" y="189" font-size="10" fill="#6b21a8" text-anchor="middle">Alice's PRIVATE Key</text>
+
+      <path d="M 310 178 L 360 178" stroke="#7c3aed" stroke-width="2" marker-end="url(#secArrow)" />
+
+      <rect x="365" y="160" width="95" height="36" rx="5" fill="#fef3c7" stroke="#d97706" />
+      <text x="412" y="182" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">Signature</text>
+
+      <path d="M 460 178 L 510 178" stroke="#7c3aed" stroke-width="2" marker-end="url(#secArrow)" />
+
+      <rect x="515" y="157" width="130" height="42" rx="5" fill="#e0e7ff" stroke="#4338ca" />
+      <text x="580" y="175" font-size="10" font-weight="bold" fill="#312e81" text-anchor="middle">Verify with</text>
+      <text x="580" y="189" font-size="10" fill="#4338ca" text-anchor="middle">Alice's PUBLIC Key</text>
+
+      <path d="M 645 178 L 675 178" stroke="#7c3aed" stroke-width="2" marker-end="url(#secArrow)" />
+      <circle cx="690" cy="178" r="10" fill="#22c55e" />
+      <text x="690" y="182" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">&#10003;</text>
+    </svg>
+    <div class="diagram-caption">Figure 21.1: Asymmetric Key Pair Roles: Confidentiality vs Authentication</div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Characteristic</th>
+        <th style="width: 37.5%;">Symmetric Encryption (e.g. AES, DES)</th>
+        <th style="width: 37.5%;">Asymmetric Encryption (e.g. RSA, ECC)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Keys Used</strong></td>
+        <td>Single shared secret key for both encryption and decryption.</td>
+        <td>Mathematically linked pair: Public Key (shared) + Private Key (secret).</td>
+      </tr>
+      <tr>
+        <td><strong>Computational Speed</strong></td>
+        <td>Extremely fast (ideal for gigabytes of payload data).</td>
+        <td>Computationally intensive, much slower (1000x slower than AES).</td>
+      </tr>
+      <tr>
+        <td><strong>Key Distribution</strong></td>
+        <td>Major vulnerability: how to transmit the secret key safely across untrusted channels.</td>
+        <td>Public key can be freely distributed over public networks without compromise.</td>
+      </tr>
+      <tr>
+        <td><strong>Primary Role</strong></td>
+        <td>Bulk message/session data encryption.</td>
+        <td>Digital signatures, key exchange protocols (Diffie-Hellman), PKI identity.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-card" id="sec-signatures">
+  <div class="section-title"><span>2. Digital Signatures: Integrity & Non-Repudiation</span> <span class="badge">9618.3.4.2</span></div>
+  <p>A <strong>Digital Signature</strong> binds an author's cryptographic identity to a specific message, ensuring message integrity and non-repudiation (the author cannot deny having sent it).</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 740 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sender Side -->
+      <rect x="20" y="20" width="340" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="190" y="42" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">SENDER (Signing Process)</text>
+
+      <rect x="40" y="60" width="100" height="30" rx="4" fill="#ffffff" stroke="#64748b" />
+      <text x="90" y="80" font-size="11" text-anchor="middle">Original Doc</text>
+
+      <path d="M 90 90 L 90 115" stroke="#475569" stroke-width="1.5" marker-end="url(#secArrow)" />
+
+      <rect x="40" y="115" width="100" height="30" rx="4" fill="#eff6ff" stroke="#3b82f6" />
+      <text x="90" y="135" font-size="11" text-anchor="middle">Hash (SHA-256)</text>
+
+      <path d="M 140 130 L 180 130" stroke="#475569" stroke-width="1.5" marker-end="url(#secArrow)" />
+
+      <rect x="185" y="115" width="150" height="30" rx="4" fill="#f3e8ff" stroke="#7c3aed" />
+      <text x="260" y="130" font-size="10" font-weight="bold" text-anchor="middle">Encrypt with Sender's</text>
+      <text x="260" y="142" font-size="9" fill="#6b21a8" text-anchor="middle">PRIVATE KEY</text>
+
+      <path d="M 260 145 L 260 170" stroke="#475569" stroke-width="1.5" marker-end="url(#secArrow)" />
+
+      <rect x="185" y="170" width="150" height="34" rx="4" fill="#fef3c7" stroke="#d97706" />
+      <text x="260" y="191" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">Digital Signature</text>
+
+      <!-- Receiver Side -->
+      <rect x="380" y="20" width="340" height="220" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="550" y="42" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">RECEIVER (Verification Process)</text>
+
+      <rect x="400" y="60" width="130" height="28" rx="4" fill="#eff6ff" stroke="#3b82f6" />
+      <text x="465" y="78" font-size="10" text-anchor="middle">Hash received doc &rarr; H1</text>
+
+      <rect x="560" y="60" width="140" height="38" rx="4" fill="#e0e7ff" stroke="#4338ca" />
+      <text x="630" y="75" font-size="9" font-weight="bold" text-anchor="middle">Decrypt signature with</text>
+      <text x="630" y="90" font-size="9" fill="#312e81" text-anchor="middle">Sender's PUBLIC KEY &rarr; H2</text>
+
+      <path d="M 465 88 L 465 140 L 530 140" stroke="#475569" stroke-width="1.5" />
+      <path d="M 630 98 L 630 140 L 570 140" stroke="#475569" stroke-width="1.5" />
+
+      <rect x="500" y="125" width="100" height="35" rx="6" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.5" />
+      <text x="550" y="146" font-size="11" font-weight="bold" text-anchor="middle">Is H1 == H2 ?</text>
+
+      <path d="M 550 160 L 550 185" stroke="#059669" stroke-width="2" marker-end="url(#secArrow)" />
+
+      <rect x="430" y="185" width="240" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+      <text x="550" y="202" font-size="11" font-weight="bold" fill="#166534" text-anchor="middle">&#10004; Authentic & Intact!</text>
+      <text x="550" y="217" font-size="9.5" fill="#15803d" text-anchor="middle">(Message not modified; sender verified)</text>
+    </svg>
+    <div class="diagram-caption">Figure 21.2: End-to-End Digital Signature Generation & Verification Workflow</div>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section-card" id="sec-certificates">
+  <div class="section-title"><span>3. Digital Certificates & Public Key Infrastructure (PKI)</span> <span class="badge">9618.3.4.3</span></div>
+  <p>How does a user know a public key genuinely belongs to the intended company and not an imposter? <strong>Digital Certificates</strong> issued by trusted <strong>Certificate Authorities (CAs)</strong> solve this problem by cryptographically binding an entity's identity to their public key.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 30%;">Certificate Field</th>
+        <th style="width: 70%;">Content & Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Subject Name</strong></td>
+        <td>Domain name, company, or individual identity (e.g. <code>CN=www.cambridge.org</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Subject Public Key</strong></td>
+        <td>The actual cryptographic public key belonging to the subject, along with algorithm (RSA 2048-bit).</td>
+      </tr>
+      <tr>
+        <td><strong>Issuer Name</strong></td>
+        <td>The Certificate Authority that verified and issued this certificate (e.g. DigiCert, Let's Encrypt).</td>
+      </tr>
+      <tr>
+        <td><strong>Validity Period</strong></td>
+        <td>"Not Before" date and "Not After" expiration date.</td>
+      </tr>
+      <tr>
+        <td><strong>Serial Number</strong></td>
+        <td>Unique identifier assigned by the CA for certificate revocation tracking (CRL / OCSP).</td>
+      </tr>
+      <tr>
+        <td><strong>CA Digital Signature</strong></td>
+        <td>The entire certificate hash encrypted with the <strong>CA's Private Key</strong>. Verified by client browsers using the CA's built-in Root Public Key.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section-card" id="sec-tls">
+  <div class="section-title"><span>4. SSL / TLS Protocol & The Handshake Sequence</span> <span class="badge">9618.3.4.4</span></div>
+  <p><strong>Transport Layer Security (TLS)</strong> (the modern successor to SSL) operates at the transport layer of the TCP/IP stack to provide secure, encrypted HTTP traffic (HTTPS).</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 740 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg">
+      <!-- Client & Server Headers -->
+      <rect x="50" y="10" width="140" height="35" rx="6" fill="#1e3a8a" />
+      <text x="120" y="32" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Client (Browser)</text>
+      
+      <rect x="550" y="10" width="140" height="35" rx="6" fill="#065f46" />
+      <text x="620" y="32" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Server (Web Server)</text>
+
+      <line x1="120" y1="45" x2="120" y2="245" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4" />
+      <line x1="620" y1="45" x2="620" y2="245" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4" />
+
+      <!-- Step 1: Client Hello -->
+      <path d="M 125 65 L 610 65" stroke="#2563eb" stroke-width="2" marker-end="url(#secArrow)" />
+      <text x="370" y="58" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Client Hello (TLS version, cipher suites, random number)</text>
+
+      <!-- Step 2: Server Hello + Certificate -->
+      <path d="M 610 100 L 125 100" stroke="#059669" stroke-width="2" marker-end="url(#secArrow)" />
+      <text x="370" y="93" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">2. Server Hello + Digital Certificate (Server Public Key)</text>
+
+      <!-- Step 3: Verify & Premaster Secret -->
+      <path d="M 125 145 L 610 145" stroke="#7c3aed" stroke-width="2" marker-end="url(#secArrow)" />
+      <text x="370" y="138" font-size="11" font-weight="bold" fill="#581c87" text-anchor="middle">3. Client verifies cert with CA; Encrypts Premaster Secret with Server Public Key</text>
+
+      <!-- Step 4: Session Key Generation -->
+      <rect x="250" y="165" width="240" height="30" rx="5" fill="#fef3c7" stroke="#d97706" />
+      <text x="370" y="184" font-size="10.5" font-weight="bold" fill="#92400e" text-anchor="middle">Both derive identical Symmetric Session Key</text>
+
+      <!-- Step 5: Encrypted Session -->
+      <path d="M 125 220 L 610 220" stroke="#059669" stroke-width="3" stroke-dasharray="2,2" />
+      <path d="M 610 225 L 125 225" stroke="#059669" stroke-width="3" stroke-dasharray="2,2" />
+      <text x="370" y="213" font-size="11" font-weight="bold" fill="#047857" text-anchor="middle">4. Secure Bulk Data Transfer Encrypted with Symmetric Session Key</text>
+    </svg>
+    <div class="diagram-caption">Figure 21.3: Simplified SSL/TLS Cryptographic Handshake Sequence</div>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-card" id="sec-quantum">
+  <div class="section-title"><span>5. Quantum Cryptography & Quantum Key Distribution (QKD)</span> <span class="badge">9618.3.4.5</span></div>
+  <p>Traditional public-key cryptography (RSA) relies on the computational difficulty of factoring huge prime numbers, which quantum computers (using Shor's Algorithm) can theoretically break in minutes. <strong>Quantum Cryptography</strong> provides security based on the fundamental laws of quantum physics.</p>
+
+  <div class="callout concept">
+    <div class="callout-title">Quantum Key Distribution (QKD) & Photon Polarization</div>
+    <ul style="margin-left: 20px;">
+      <li><strong>Photon Transmission:</strong> Alice transmits photons through a fiber-optic cable in four random polarizations: vertical ($0^\circ$), horizontal ($90^\circ$), diagonal ($+45^\circ$), and anti-diagonal ($-45^\circ$) across rectilinear ($+$) and diagonal ($\times$) bases.</li>
+      <li><strong>Heisenberg Uncertainty Principle:</strong> Any measurement of a quantum photon fundamentally disturbs its quantum state.</li>
+      <li><strong>Eavesdropper Detection:</strong> If an eavesdropper (Eve) intercepts and measures the photons, she inevitably alters their polarization states. When Alice and Bob compare a small subset of their measurement bases publicly, any alteration reveals Eve's presence with certainty. If an interception is detected, the key is discarded immediately.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section-card" id="sec-exam">
+  <div class="section-title"><span>6. Cambridge Exam Practice & Mark Schemes</span> <span class="badge">9618 Questions</span></div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q1')">
+      <span>Q1: Describe the process of producing and sending a digitally signed message. [4 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q1">
+      <p><strong>Examiner Mark Scheme:</strong></p>
+      <ol style="margin-left: 20px;">
+        <li>A hashing algorithm (e.g. SHA-256) is applied to the message/document to produce a fixed-length <strong>message digest</strong>. [1 mark]</li>
+        <li>The message digest is <strong>encrypted using the sender's private key</strong> to form the digital signature. [1 mark]</li>
+        <li>The digital signature is appended to the original message. [1 mark]</li>
+        <li>The message and attached signature are transmitted to the recipient (optionally encrypted with the recipient's public key if confidentiality is also required). [1 mark]</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q2')">
+      <span>Q2: Explain how a client browser verifies the authenticity of a digital certificate received from a web server. [3 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q2">
+      <p><strong>Examiner Mark Scheme:</strong></p>
+      <ol style="margin-left: 20px;">
+        <li>The browser obtains the <strong>public key of the Certificate Authority (CA)</strong> stored in its trusted root certificate store. [1 mark]</li>
+        <li>The browser uses the CA's public key to <strong>decrypt the CA's digital signature</strong> on the certificate, obtaining the original decrypted hash. [1 mark]</li>
+        <li>The browser hashes the certificate contents and compares it to the decrypted hash; if they match and the certificate dates are within validity, the certificate is authentic. [1 mark]</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q3')">
+      <span>Q3: State why Quantum Key Distribution (QKD) is theoretically invulnerable to eavesdropping without detection. [3 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q3">
+      <p><strong>Examiner Mark Scheme:</strong></p>
+      <ul style="margin-left: 20px;">
+        <li>QKD uses photons in quantum superposition states to represent cryptographic key bits. [1 mark]</li>
+        <li>According to the <strong>Heisenberg Uncertainty Principle / No-Cloning Theorem</strong>, measuring a quantum particle alters its physical state irreversibly. [1 mark]</li>
+        <li>Any eavesdropping attempts will introduce noticeable bit error rates in the key sequence, alerting sender and receiver to abort key transmission. [1 mark]</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

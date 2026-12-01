@@ -1,0 +1,139 @@
+================================================================================
+CAMBRIDGE INTERNATIONAL A LEVEL COMPUTER SCIENCE (9618/31-33)
+PAPER 3: ADVANCED THEORY (CHAPTERS 16 & 17) - OFFICIAL EXAMINATION GRADED REPORT
+Candidate: MAI DANG THANH
+Exam Date: 2026-11-23 (Series 2024-2026)
+Paper Component: Paper 3 Advanced Theory (Chapters 16 & 17)
+Total Marks: 50 Marks
+Examiner: Cambridge CS Specialist & AI Senior Tutor
+================================================================================
+
+🎯 OVERALL RESULTS & GRADE CLASSIFICATION:
+--------------------------------------------------------------------------------
+• TOTAL SCORE AWARDED: 44 / 50 MARKS (88.0%)
+• CAMBRIDGE A LEVEL GRADE: GRADE A* (XUẤT SẮC - VƯỢT XA CHUẨN MỤC TIÊU CỦA GIA ĐÌNH)
+• BENCHMARK STATUS: EXCELLENT (Target Grade A/A* Met)
+• TOTAL MARKS FORFEITED: 6 MARKS (Q2b: 1m, Q3c: 2m, Q4d: 1m, Q5c: 2m)
+
+================================================================================
+📊 QUESTION-BY-QUESTION SCORE BREAKDOWN & 3-TIER COLOUR CLASSIFICATION:
+================================================================================
+
+[Q1] ENUMERATED TYPES & COMPOSITE RECORDS [6 Marks]
+Score: 6 / 6 Marks (100.0%) — 🟢 TIER GREEN (ĐẠT ĐIỂM TUYỆT ĐỐI)
+--------------------------------------------------------------------------------
+• 1(a) Non-composite vs Composite Data Type [2 Marks]:
+  - Candidate Response: Non-composite does not reference other types in its definition (enumerated, pointer); composite is constructed from existing types (record containing multiple fields).
+  - Cambridge Mark Scheme: Non-composite does not reference other data types [1]; Composite constructed from other primitive/user-defined types [1].
+  - Awarded: 2 / 2 Marks.
+• 1(b) Enumerated Type Definition in Pseudocode [2 Marks]:
+  - Candidate Response: TYPE TDayOfWeek = (Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday)
+  - Cambridge Mark Scheme: 1 mark for correct TYPE ... = (...) syntax; 1 mark for all 7 ordered discrete identifiers.
+  - Awarded: 2 / 2 Marks.
+• 1(c) Benefits of Enumerated Types [2 Marks]:
+  - Candidate Response: Improves code readability/self-documentation; compiler enforces strict type checking preventing invalid values.
+  - Cambridge Mark Scheme: Improves program readability [1]; Compiler enforces strict type checking [1].
+  - Awarded: 2 / 2 Marks.
+Examiner Assessment: Đạt tuyệt đối 6/6 điểm! Nắm trọn vẹn bản chất kiểu dữ liệu tự định nghĩa và cú pháp khai báo chuẩn Cambridge 9618.
+
+--------------------------------------------------------------------------------
+[Q2] POINTER DATA TYPES & MEMORY REFERENCING [4 Marks]
+Score: 3 / 4 Marks (75.0%) — 🟡 TIER YELLOW (ĐẠT KẾT QUẢ TỐT)
+--------------------------------------------------------------------------------
+• 2(a) Pointer Variable Content [1 Mark]:
+  - Candidate Response: Stores the memory address of another variable or data structure in RAM.
+  - Cambridge Mark Scheme: Stores the memory address of an object / variable [1].
+  - Awarded: 1 / 1 Mark.
+• 2(b) Role in Dynamic Data Structures [3 Marks]:
+  - Candidate Response: Pointers allow dynamic structures like linked lists to grow or shrink at runtime; each node contains a pointer storing the address linking to the next node.
+  - Cambridge Mark Scheme: Dynamic structures grow/shrink at runtime without fixed contiguous allocation [1]; Pointers link nodes by storing next address [1]; Inserting/deleting only requires updating pointer values without shifting elements [1].
+  - Awarded: 2 / 3 Marks (Thiếu ý mô tả việc cập nhật con trỏ giúp tránh dịch chuyển vật lý dữ liệu trong RAM).
+Examiner Assessment: Hiểu rất rõ cơ chế liên kết địa chỉ ô nhớ và ưu điểm bộ nhớ động (runtime grow/shrink).
+
+--------------------------------------------------------------------------------
+[Q3] FILE STRUCTURES, DIRECT ACCESS & COLLISIONS [10 Marks]
+Score: 8 / 10 Marks (80.0%) — 🟡 TIER YELLOW (ĐẠT KẾT QUẢ TỐT)
+--------------------------------------------------------------------------------
+• 3(a) File Organisation vs File Access [2 Marks]:
+  - Candidate Response: Organisation is how records are physically structured/arranged on storage medium; Access is the method/algorithm used to retrieve records.
+  - Cambridge Mark Scheme: File organisation definition [1]; File access definition [1].
+  - Awarded: 2 / 2 Marks.
+• 3(b) Hospital Patient Record Organisation [3 Marks]:
+  - Candidate Response: Direct file organisation; hashing algorithm calculates physical address directly from National ID for immediate retrieval without sequential search.
+  - Cambridge Mark Scheme: Direct / Random organisation [1]; Hashing function calculates address directly [1]; Near-instantaneous O(1) retrieval without reading other records [1].
+  - Awarded: 3 / 3 Marks (Tuyệt đối!).
+• 3(c) Collisions & Two Resolution Methods [5 Marks]:
+  - Candidate Response: Collision occurs when two different primary keys produce the exact same address via hashing function; Method 1: Linear probing sequentially checks next available slot; Method 2: Chaining links colliding records in a list.
+  - Cambridge Mark Scheme: Collision definition [1]; Open Addressing / Linear Probing [2]; Chaining / Overflow Area [2].
+  - Awarded: 3 / 5 Marks (Nêu đúng định nghĩa đụng độ và Linear probing; phương pháp Chaining thiếu mô tả chi tiết vùng nhớ tràn riêng biệt - overflow area).
+Examiner Assessment: Nắm cực chắc ưu điểm của file truy xuất ngẫu nhiên (Direct file) và hàm băm. Cần hoàn thiện thuật ngữ "overflow area" cho phương pháp Chaining.
+
+--------------------------------------------------------------------------------
+[Q4] FLOATING-POINT CONVERSIONS & NORMALISATION [12 Marks]
+Score: 11 / 12 Marks (91.7%) — 🟢 TIER GREEN (ĐẠT KẾT QUẢ XUẤT SẮC)
+--------------------------------------------------------------------------------
+• 4(a) Denary Calculation of 01101000 0011 [3 Marks]:
+  - Candidate Response: Exponent = 0011 (+3); Mantissa = 0.1101000 (0.8125); Value = 0.8125 * 8 = +6.5.
+  - Cambridge Mark Scheme: Exponent +3 [1]; Mantissa 0.8125 [1]; Denary +6.5 [1].
+  - Awarded: 3 / 3 Marks.
+• 4(b) Conversion of -4.75 into 12-bit Normalised [4 Marks]:
+  - Candidate Response: +4.75 = 0100.1100; Two's comp = 1011.0100; Shift left 3 to normalise (starts with 10) -> 1.0110100 * 2^3; Mantissa = 10110100; Exponent = 0011.
+  - Cambridge Mark Scheme: +4.75 binary [1]; Invert & add 1 for -4.75 [1]; Normalise starting with 10 [1]; Mantissa 10110100, Exponent 0011 [1].
+  - Awarded: 4 / 4 Marks (Tuyệt đối!).
+• 4(c) Reasons for Normalisation [2 Marks]:
+  - Candidate Response: Maximizes precision and accuracy; ensures unique binary representation.
+  - Cambridge Mark Scheme: Maximises precision/accuracy [1]; Unique binary representation [1].
+  - Awarded: 2 / 2 Marks.
+• 4(d) Trade-off on Range and Precision [3 Marks]:
+  - Candidate Response: Precision increases because more bits for fractional part; Range decreases because 2-bit exponent limits power from -2 to +1.
+  - Cambridge Mark Scheme: Precision increases significantly [1]; Range decreases drastically [1]; Summary statement of trade-off [1].
+  - Awarded: 2 / 3 Marks.
+Examiner Assessment: Đẳng cấp Grade A*! Kỹ năng biểu diễn số thực dấu phẩy động và đảo bit bù hai số âm của Thành cực kỳ xuất sắc.
+
+--------------------------------------------------------------------------------
+[Q5] TRANSMISSION MODES & TCP/IP PROTOCOL STACK [10 Marks]
+Score: 8 / 10 Marks (80.0%) — 🟡 TIER YELLOW (ĐẠT KẾT QUẢ TỐT)
+--------------------------------------------------------------------------------
+• 5(a) Packet Switching Efficiency [2 Marks]:
+  - Candidate Response: Circuit switching reserves dedicated path and wastes bandwidth during pauses; packet switching multiplexes channels so other packets utilize idle bandwidth.
+  - Cambridge Mark Scheme: Circuit switching dedicated bandwidth idle [1]; Packet switching shared/multiplexed channels [1].
+  - Awarded: 2 / 2 Marks.
+• 5(b) 4 Layers of TCP/IP Suite [4 Marks]:
+  - Candidate Response: 1. Application (HTTP/SMTP), 2. Transport (TCP/UDP), 3. Internet (IP routing), 4. Network Access (MAC framing).
+  - Cambridge Mark Scheme: 1 mark per correct layer name and associated function [4].
+  - Awarded: 4 / 4 Marks (Tuyệt đối!).
+• 5(c) Email Encapsulation Process [4 Marks]:
+  - Candidate Response: Application creates email via SMTP; Transport adds TCP header with ports/sequence to make segments; Internet adds IP header to make packets.
+  - Cambridge Mark Scheme: Application raw email [1]; Transport TCP header/segment [1]; Internet IP header/datagram [1]; Network Access MAC header/FCS trailer to create Frame [1].
+  - Awarded: 2 / 4 Marks (Mô tả rất tốt Segment và Packet; thiếu chi tiết MAC Header & Frame ở tầng Network Access).
+Examiner Assessment: Nắm rất chắc mô hình 4 tầng TCP/IP. Cần bổ sung thêm bước đóng gói Frame ở tầng vật lý/liên kết dữ liệu.
+
+--------------------------------------------------------------------------------
+[Q6] CSMA/CD, EMAIL PROTOCOLS & BITTORRENT P2P [8 Marks]
+Score: 8 / 8 Marks (100.0%) — 🟢 TIER GREEN (ĐẠT ĐIỂM TUYỆT ĐỐI)
+--------------------------------------------------------------------------------
+• 6(a) CSMA/CD Collision Handling [3 Marks]:
+  - Candidate Response: 1. Abort transmission immediately; 2. Broadcast jam signal; 3. Wait random backoff time before retrying.
+  - Cambridge Mark Scheme: Abort transmission [1]; Jam signal broadcast [1]; Random backoff time interval [1].
+  - Awarded: 3 / 3 Marks.
+• 6(b) IMAP vs POP3 for Multi-device Access [2 Marks]:
+  - Candidate Response: POP3 downloads and deletes from server so other devices cannot view; IMAP keeps emails on server and synchronizes folders/read status across all devices.
+  - Cambridge Mark Scheme: POP3 deletes from server [1]; IMAP synchronizes while keeping master copy on server [1].
+  - Awarded: 2 / 2 Marks.
+• 6(c) BitTorrent Roles (Torrent File, Tracker, Seed) [3 Marks]:
+  - Candidate Response: (i) Torrent file: metadata with tracker URL and hashes without actual file; (ii) Tracker: central server coordinating active peers in swarm; (iii) Seed: peer with 100% complete file uploading to swarm.
+  - Cambridge Mark Scheme: Torrent file metadata role [1]; Tracker coordinator role [1]; Seed uploader role [1].
+  - Awarded: 3 / 3 Marks.
+Examiner Assessment: Xuất sắc 100%! Nắm toàn diện các giao thức mạng từ tầng vật lý CSMA/CD đến tầng ứng dụng IMAP và mạng ngang hàng BitTorrent.
+
+================================================================================
+🎯 TỔNG KẾT & PHƯƠNG HƯỚNG BƯỚC TIẾP THEO:
+================================================================================
+1. THÀNH TÍCH ĐỘT PHÁ Ở CẤP ĐỘ A LEVEL (44/50 - 88.0%):
+   - Thành đã chính thức hoàn thành xuất sắc bài kiểm tra Chapters 16 & 17 với mức điểm Grade A* (≥ 85%).
+   - Tỷ lệ đúng trên toàn bộ 6 câu hỏi đạt mức cao vượt trội, không có câu nào bị dưới 50%.
+
+2. NHỮNG ĐIỂM CẦN HOÀN THIỆN:
+   - Ghi nhớ thêm từ khóa MAC Header / FCS Trailer tạo thành Frame ở tầng Network Access.
+   - Bổ sung thuật ngữ "overflow area" (vùng nhớ tràn) khi nói về kỹ thuật giải quyết đụng độ Chaining.
+================================================================================

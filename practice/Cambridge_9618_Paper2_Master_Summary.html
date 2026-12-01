@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge 9618 - Paper 2 Master Revision Guide (Chapters 12 - 15)</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #2563eb;
+            --secondary-hover: #1d4ed8;
+            --accent: #059669;
+            --accent-amber: #d97706;
+            --accent-rose: #e11d48;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --code-bg: #0f172a;
+            --code-text: #38bdf8;
+            --highlight: #fef08a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; display: flex; }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 300px; background-color: var(--primary); color: white;
+            height: 100vh; position: fixed; overflow-y: auto; padding: 25px 15px;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.15); z-index: 100;
+        }
+        .sidebar-header { text-align: center; margin-bottom: 25px; border-bottom: 2px solid var(--secondary); padding-bottom: 15px; }
+        .sidebar-header h2 { font-size: 1.25rem; font-weight: 700; color: #f8fafc; letter-spacing: 0.5px; }
+        .sidebar-header .badge { display: inline-block; background: var(--secondary); color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; margin-top: 6px; }
+        .sidebar ul { list-style: none; }
+        .sidebar ul li { margin-bottom: 6px; }
+        .sidebar ul li a {
+            color: #94a3b8; text-decoration: none; display: flex; align-items: center; gap: 8px;
+            padding: 9px 12px; border-radius: 6px; transition: all 0.2s ease; font-size: 0.9rem; font-weight: 500;
+        }
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: var(--secondary); color: #ffffff; transform: translateX(4px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 300px; padding: 40px 50px; width: calc(100% - 300px);
+            max-width: 1200px;
+        }
+        .header { margin-bottom: 35px; text-align: center; }
+        .header h1 { font-size: 2.6rem; color: var(--primary); font-weight: 800; letter-spacing: -0.5px; }
+        .header p { color: var(--text-muted); font-size: 1.15rem; margin-top: 8px; }
+
+        /* Meta Box */
+        .meta-banner {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white; border-radius: 14px; padding: 22px 28px; margin-bottom: 35px;
+            display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+        }
+        .meta-banner .stats { display: flex; gap: 30px; text-align: center; }
+        .meta-banner .stat-item h3 { font-size: 1.8rem; font-weight: 800; color: #fbbf24; }
+        .meta-banner .stat-item p { font-size: 0.85rem; color: #e0e7ff; text-transform: uppercase; font-weight: 600; }
+
+        /* Chapter Cards */
+        .chapter-card {
+            background: var(--card-bg); border-radius: 14px; padding: 35px; margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); border: 1px solid var(--border-color);
+            position: relative; overflow: hidden;
+        }
+        .chapter-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 6px; height: 100%;
+            background: var(--secondary);
+        }
+        .chapter-card.ch12::before { background: #3b82f6; }
+        .chapter-card.ch13::before { background: #10b981; }
+        .chapter-card.ch14::before { background: #f59e0b; }
+        .chapter-card.ch15::before { background: #8b5cf6; }
+
+        .chapter-card h2 { color: var(--primary); font-size: 1.7rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 22px; display: flex; align-items: center; gap: 10px; }
+        .chapter-card h3 { color: #1e3a8a; font-size: 1.25rem; margin-top: 25px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .chapter-card h4 { color: #475569; font-size: 1.05rem; margin-top: 15px; margin-bottom: 8px; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        table th, table td { border: 1px solid var(--border-color); padding: 12px 16px; text-align: left; font-size: 0.95rem; }
+        table th { background-color: #f1f5f9; color: var(--primary); font-weight: 700; }
+        table tr:nth-child(even) { background-color: #f8fafc; }
+        table tr:hover { background-color: #f1f5f9; }
+
+        /* Highlight Boxes */
+        .exam-tip {
+            background-color: #fffbeb; border-left: 5px solid var(--accent-amber);
+            padding: 16px 20px; margin: 18px 0; border-radius: 0 8px 8px 0;
+            color: #92400e; font-size: 0.95rem;
+        }
+        .exam-tip strong { color: #78350f; font-weight: 700; }
+
+        .keyword-box {
+            background-color: #eff6ff; border-left: 5px solid var(--secondary);
+            padding: 16px 20px; margin: 18px 0; border-radius: 0 8px 8px 0;
+            color: #1e40af; font-size: 0.95rem;
+        }
+        .keyword-box strong { color: #1e3a8a; font-weight: 700; }
+
+        .danger-trap {
+            background-color: #fff1f2; border-left: 5px solid var(--accent-rose);
+            padding: 16px 20px; margin: 18px 0; border-radius: 0 8px 8px 0;
+            color: #9f1239; font-size: 0.95rem;
+        }
+        .danger-trap strong { color: #881337; font-weight: 700; }
+
+        /* Code Box with Syntax Highlighting and Pre-wrap */
+        .code-box {
+            background-color: #0d1117;
+            color: #e6edf3;
+            padding: 20px 24px;
+            border-radius: 10px;
+            font-family: 'Consolas', 'Fira Code', 'Monaco', 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 18px 0;
+            font-size: 0.96rem;
+            line-height: 1.75;
+            border: 1px solid #30363d;
+            position: relative;
+            white-space: pre-wrap !important;
+            word-wrap: break-word !important;
+            tab-size: 4;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+        .code-box::before {
+            content: "● ● ●   CAMBRIDGE 9618 PSEUDOCODE";
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #8b949e;
+            border-bottom: 1px solid #21262d;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+        .code-box .kw { color: #ff7b72; font-weight: 700; }
+        .code-box .type { color: #79c0ff; font-weight: 700; }
+        .code-box .str { color: #a5d6ff; }
+        .code-box .num { color: #f2cc60; font-weight: 600; }
+        .code-box .com { color: #8b949e; font-style: italic; }
+        .code-box .op { color: #d2a8ff; font-weight: 700; }
+
+        /* Accordions */
+        .accordion {
+            background-color: #f1f5f9; color: var(--primary); cursor: pointer;
+            padding: 16px 20px; width: 100%; border: none; text-align: left; outline: none;
+            font-size: 1.05rem; font-weight: 700; border-radius: 8px; transition: 0.25s;
+            margin-top: 14px; display: flex; justify-content: space-between; align-items: center;
+            border: 1px solid var(--border-color);
+        }
+        .accordion:hover { background-color: #e2e8f0; color: var(--secondary); }
+        .accordion::after { content: '➕'; font-size: 0.9rem; transition: transform 0.25s; }
+        .accordion.active::after { content: '➖'; }
+        
+        .panel {
+            padding: 0 20px; background-color: white; max-height: 0; overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1); border-left: 2px solid var(--secondary);
+            border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);
+            border-radius: 0 0 8px 8px;
+        }
+
+        /* Diagrams & Visual Cues */
+        .visual-diagram {
+            background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
+            padding: 20px; margin: 18px 0; text-align: center;
+        }
+        .flow-row { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; margin: 10px 0; }
+        .flow-node {
+            background: white; border: 2px solid var(--secondary); border-radius: 8px;
+            padding: 12px 18px; font-weight: 700; color: var(--primary); min-width: 140px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+        }
+        .flow-arrow { font-size: 1.5rem; color: #64748b; font-weight: bold; }
+
+        /* Pills */
+        .pill { display: inline-block; padding: 3px 10px; border-radius: 14px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; margin-right: 6px; }
+        .pill.blue { background: #dbeafe; color: #1e40af; }
+        .pill.green { background: #d1fae5; color: #065f46; }
+        .pill.amber { background: #fef3c7; color: #92400e; }
+        .pill.red { background: #ffe4e6; color: #9f1239; }
+
+        /* Checklist */
+        .checklist { list-style: none; padding-left: 5px; margin: 15px 0; }
+        .checklist li { margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; }
+        .checklist input[type="checkbox"] { margin-top: 4px; transform: scale(1.2); accent-color: var(--secondary); cursor: pointer; }
+
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; }
+            .main-content { margin-left: 0; width: 100%; padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>📘 Paper 2 Master Guide</h2>
+            <span class="badge">Cambridge 9618 AS Level</span>
+        </div>
+        <ul>
+            <li><a href="#overview">📊 1. Exam Overview & Strategy</a></li>
+            <li><a href="#ch12-logic">🧩 2. Ch 12: Computational Thinking</a></li>
+            <li><a href="#ch12-struct">🏗️ 3. Ch 12: Structure Charts & Modules</a></li>
+            <li><a href="#ch12-params">🔄 4. Ch 12: BYVAL vs BYREF</a></li>
+            <li><a href="#ch13-types">📦 5. Ch 13: Data Types & Records</a></li>
+            <li><a href="#ch13-arrays">🔢 6. Ch 13: 1D & 2D Arrays</a></li>
+            <li><a href="#ch13-files">📁 7. Ch 13: Sequential File Handling</a></li>
+            <li><a href="#ch13-adts">📚 8. Ch 13: ADTs (Stack & Queue)</a></li>
+            <li><a href="#ch14-builtins">⚙️ 9. Ch 14: Built-in Functions & DIV/MOD</a></li>
+            <li><a href="#ch14-algorithms">💻 10. Ch 14: 6 Master Code Templates</a></li>
+            <li><a href="#ch15-pdlc">🔄 11. Ch 15: PDLC & Dev Models</a></li>
+            <li><a href="#ch15-errors">⚠️ 12. Ch 15: 3 Types of Program Errors</a></li>
+            <li><a href="#ch15-testing">🧪 13. Ch 15: Testing & Test Data</a></li>
+            <li><a href="#ch15-maint">🛠️ 14. Ch 15: Software Maintenance</a></li>
+            <li><a href="#traps">🚨 15. The 7 Fatal Exam Traps</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        
+        <div class="header">
+            <h1>CAMBRIDGE 9618 - PAPER 2 MASTER REVISION</h1>
+            <p>Tổng hợp toàn diện kiến thức cốt lõi, cú pháp chuẩn Pseudocode và barem đáp án 4 Chapters (12, 13, 14, 15)</p>
+        </div>
+
+        <!-- META STATS BANNER -->
+        <div class="meta-banner" id="overview">
+            <div>
+                <h2 style="font-size: 1.6rem; font-weight: 800;">Paper 2: Problem-Solving & Programming</h2>
+                <p style="margin-top: 5px;">Mục tiêu phòng thi: <strong>Grade A / A* (≥ 55 - 65 / 75 Marks)</strong></p>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>75</h3>
+                    <p>Marks</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2h 00m</h3>
+                    <p>Thời gian thi</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4</h3>
+                    <p>Chapters (12 - 15)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exam-tip">
+            <strong>🎯 CƠ CẤU ĐIỂM THI PAPER 2 THEO CAMBRIDGE SYLLABUS:</strong>
+            <br>• <strong>Kỹ năng Viết Code Pseudocode (~40-45%):</strong> Khai báo mảng, thuật toán duyệt, xử lý chuỗi, đọc/ghi tệp tin, viết Procedure/Function hoàn chỉnh.
+            <br>• <strong>Thuật toán & Suy luận Logic (~35%):</strong> Lập bảng Trace Table, chuyển đổi giữa Structure Chart và Pseudocode, vẽ Flowchart, giải thuật tìm kiếm/sắp xếp.
+            <br>• <strong>Lý thuyết Kỹ thuật Phần mềm (~20-25%):</strong> Vòng đời PDLC, 3 loại lỗi (Syntax/Runtime/Logic), chiến lược Testing (White-box, Black-box, Stub), thiết kế Test Data (Normal, Boundary, Abnormal) và 3 loại Bảo trì (Corrective, Adaptive, Perfective).
+        </div>
+
+        <!-- ==================== CHAPTER 12 ==================== -->
+        <div id="ch12-logic" class="chapter-card ch12">
+            <h2><span>🧩</span> Chapter 12: Algorithm Design and Problem-Solving</h2>
+            
+            <h3>1. Computational Thinking Concepts (Khái niệm Tư duy Máy tính)</h3>
+            <div class="keyword-box">
+                <strong>1. Abstraction (Trừu tượng hóa):</strong>
+                <br>• <em>Định nghĩa:</em> Filtering out unnecessary details and keeping only the essential characteristics required to solve the problem.
+                <br>• <em>Mục đích:</em> Giúp giảm độ phức tạp (reduces complexity), tập trung vào mục tiêu chính của bài toán.
+                <br><br>
+                <strong>2. Decomposition (Phân rã bài toán):</strong>
+                <br>• <em>Định nghĩa:</em> Breaking down a complex problem into smaller, self-contained, manageable sub-problems (sub-tasks/modules).
+                <br>• <em>Lợi ích thi cử:</em> Các module nhỏ có thể được phát triển và kiểm thử độc lập (developed and tested independently), dễ phân chia công việc cho nhiều lập trình viên, tăng tính tái sử dụng (reusability).
+            </div>
+
+            <h3 id="ch12-struct">2. Structure Charts (Sơ đồ cấu trúc phân rã)</h3>
+            <p>Structure Chart mô tả cấu trúc phân cấp (hierarchical) của hệ thống phần mềm sau khi được phân rã thành các module (subroutines).</p>
+
+            <table>
+                <tr>
+                    <th style="width: 20%;">Ký hiệu Cambridge</th>
+                    <th style="width: 30%;">Tên thành phần</th>
+                    <th style="width: 50%;">Ý nghĩa & Barem chấm điểm</th>
+                </tr>
+                <tr>
+                    <td><strong>Hình chữ nhật (Box)</strong></td>
+                    <td>Module / Subroutine</td>
+                    <td>Đại diện cho một Procedure, Function hoặc khối xử lý chính.</td>
+                </tr>
+                <tr>
+                    <td><strong>Đường thẳng nối</strong></td>
+                    <td>Call / Invocation line</td>
+                    <td>Thể hiện quan hệ gọi module từ module cấp cao (parent) xuống module con (child).</td>
+                </tr>
+                <tr>
+                    <td><strong>Mũi tên + Tròn rỗng (○─→)</strong></td>
+                    <td><strong>Data Couple</strong></td>
+                    <td>Tham số dữ liệu được truyền qua lại (ví dụ: `StudentID`, `Score`, `Price`).</td>
+                </tr>
+                <tr>
+                    <td><strong>Mũi tên + Tròn đặc (●─→)</strong></td>
+                    <td><strong>Control Couple (Flag)</strong></td>
+                    <td>Cờ điều khiển logic (thường là BOOLEAN) báo hiệu trạng thái (ví dụ: `Found`, `IsValid`, `EOF`).</td>
+                </tr>
+                <tr>
+                    <td><strong>Hình thoi ở nút (◇)</strong></td>
+                    <td><strong>Selection (Lựa chọn)</strong></td>
+                    <td>Module con chỉ được gọi khi thỏa mãn điều kiện logic (`IF ... THEN`).</td>
+                </tr>
+                <tr>
+                    <td><strong>Mũi tên vòng cong (↻)</strong></td>
+                    <td><strong>Iteration (Vòng lặp)</strong></td>
+                    <td>Module con được gọi lặp đi lặp lại nhiều lần trong một vòng lặp (`WHILE` / `FOR`).</td>
+                </tr>
+            </table>
+
+            <h3 id="ch12-params">3. Parameter Passing: BYVAL vs BYREF (Truyền Tham Số)</h3>
+            <div class="danger-trap">
+                <strong>🚨 CÂU HỎI LÝ THUYẾT CHIẾM 3 - 4 ĐIỂM CHẮC CHẮN XUẤT HIỆN:</strong>
+                <br>So sánh cơ chế truyền tham số theo giá trị (BYVAL) và theo tham chiếu (BYREF):
+            </div>
+
+            <table>
+                <tr>
+                    <th>Tiêu chí</th>
+                    <th>BYVAL (By Value)</th>
+                    <th>BYREF (By Reference)</th>
+                </tr>
+                <tr>
+                    <td><strong>Bản chất truyền</strong></td>
+                    <td>Một <strong>bản sao (copy)</strong> của giá trị biến được tạo ra và truyền vào subroutine.</td>
+                    <td><strong>Địa chỉ ô nhớ (memory address / pointer)</strong> của biến gốc được truyền vào.</td>
+                </tr>
+                <tr>
+                    <td><strong>Tác động biến gốc</strong></td>
+                    <td>Mọi thay đổi giá trị bên trong subroutine <strong>KHÔNG làm thay đổi</strong> giá trị của biến gốc ở chương trình gọi.</td>
+                    <td>Mọi thay đổi giá trị bên trong subroutine <strong>LẬP TỨC THAY ĐỔI TRỰC TIẾP</strong> biến gốc ở chương trình gọi.</td>
+                </tr>
+                <tr>
+                    <td><strong>Khi nào nên dùng?</strong></td>
+                    <td>Khi chỉ cần truyền dữ liệu vào để tính toán mà muốn <strong>bảo vệ dữ liệu gốc</strong> không bị sửa đổi ngoài ý muốn.</td>
+                    <td>Khi Procedure cần "trả về" nhiều hơn một giá trị, hoặc cần cập nhật trực tiếp mảng/cấu trúc dữ liệu lớn mà không tốn RAM sao chép.</td>
+                </tr>
+            </table>
+
+            <h3>4. Phân biệt PROCEDURE vs FUNCTION</h3>
+            <ul>
+                <li><strong>PROCEDURE:</strong> Thực hiện một chuỗi thao tác, <strong>KHÔNG trả về giá trị</strong> trực tiếp trong tên lệnh. Được gọi bằng từ khóa <code>CALL SubName(param1, param2)</code>.</li>
+                <li><strong>FUNCTION:</strong> Thực hiện tính toán và <strong>BẮT BUỘC TRẢ VỀ DUY NHẤT 1 GIÁ TRỊ</strong> thuộc kiểu dữ liệu xác định. Luôn có <code>RETURNS DataType</code> ở phần khai báo và <code>RETURN Result</code> ở thân hàm. Được gọi trong một biểu thức hoặc lệnh gán: <code>Total ← CalcSum(A, B)</code>.</li>
+            </ul>
+        </div>
+
+        <!-- ==================== CHAPTER 13 ==================== -->
+        <div id="ch13-types" class="chapter-card ch13">
+            <h2><span>📦</span> Chapter 13: Data Types and Data Structures</h2>
+            
+            <h3>1. Standard Data Types & User-Defined Types (Record)</h3>
+            <p>Cambridge 9618 quy định các kiểu dữ liệu cơ bản: <code>INTEGER</code>, <code>REAL</code>, <code>CHAR</code>, <code>STRING</code>, <code>BOOLEAN</code>, <code>DATE</code>.</p>
+
+            <button class="accordion">Cú pháp khai báo User-Defined Record TYPE (Xem chi tiết)</button>
+            <div class="panel">
+                <p style="margin: 10px 0;">Được sử dụng khi cần nhóm nhiều trường dữ liệu thuộc các kiểu khác nhau lại với nhau để biểu diễn 1 đối tượng duy nhất (Composite Data Type):</p>
+                <div class="code-box">
+<span class="com">// 1. Khai báo khuôn mẫu (Definition)</span>
+<span class="kw">TYPE</span> <span class="type">StudentRecord</span>
+    <span class="kw">DECLARE</span> StudentID : <span class="type">STRING</span>
+    <span class="kw">DECLARE</span> FullName  : <span class="type">STRING</span>
+    <span class="kw">DECLARE</span> Score     : <span class="type">REAL</span>
+    <span class="kw">DECLARE</span> IsActive  : <span class="type">BOOLEAN</span>
+<span class="kw">ENDTYPE</span>
+
+<span class="com">// 2. Khai báo biến biến thuộc kiểu Record đó</span>
+<span class="kw">DECLARE</span> TopStudent : <span class="type">StudentRecord</span>
+<span class="kw">DECLARE</span> ClassList  : <span class="kw">ARRAY</span>[<span class="num">1</span>:<span class="num">100</span>] <span class="kw">OF</span> <span class="type">StudentRecord</span>
+
+<span class="com">// 3. Truy xuất thuộc tính thông qua dấu chấm (.)</span>
+TopStudent.StudentID <span class="op">←</span> <span class="str">"ST1024"</span>
+TopStudent.Score <span class="op">←</span> <span class="num">98.5</span>
+ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span class="str">"Mai Dang Thanh"</span>
+                </div>
+            </div>
+
+            <h3 id="ch13-arrays">2. Khai báo và Duyệt Mảng (1D & 2D Arrays)</h3>
+            <div class="keyword-box">
+                <strong>Quy ước chỉ số của Cambridge:</strong> Mặc định mảng trong đề thi Cambridge 9618 là <strong>1-indexed</strong> (chỉ số chạy từ 1, ví dụ: <code>1:50</code>).
+            </div>
+            
+            <div class="code-box">
+<span class="com">// Khai báo mảng 1D: ARRAY[LowerBound : UpperBound] OF DataType</span>
+<span class="kw">DECLARE</span> Marks : <span class="kw">ARRAY</span>[<span class="num">1</span>:<span class="num">50</span>] <span class="kw">OF</span> <span class="type">INTEGER</span>
+
+<span class="com">// Khai báo mảng 2D: ARRAY[RowLower : RowUpper, ColLower : ColUpper] OF DataType</span>
+<span class="kw">DECLARE</span> Grid : <span class="kw">ARRAY</span>[<span class="num">1</span>:<span class="num">10</span>, <span class="num">1</span>:<span class="num">8</span>] <span class="kw">OF</span> <span class="type">STRING</span>
+
+<span class="com">// Mẫu duyệt mảng 2D chuẩn chỉ bằng 2 vòng lặp FOR lồng nhau:</span>
+<span class="kw">FOR</span> Row <span class="op">←</span> <span class="num">1</span> <span class="kw">TO</span> <span class="num">10</span>
+    <span class="kw">FOR</span> Col <span class="op">←</span> <span class="num">1</span> <span class="kw">TO</span> <span class="num">8</span>
+        Grid[Row, Col] <span class="op">←</span> <span class="str">"EMPTY"</span>
+    <span class="kw">NEXT</span> Col
+<span class="kw">NEXT</span> Row
+            </div>
+
+            <h3 id="ch13-files">3. Sequential Text File Handling (Xử lý Tệp Tin Tuần Tự)</h3>
+            <p>Học sinh cần nắm vững 3 chế độ mở tệp: <code>READ</code> (đọc tệp đã tồn tại), <code>WRITE</code> (tạo tệp mới, xóa sạch nội dung cũ), <code>APPEND</code> (ghi thêm vào cuối tệp cũ).</p>
+            
+            <div class="code-box">
+<span class="com">// CÚ PHÁP ĐỌC TỆP ĐẾN HẾT (READ UNTIL EOF): BẮT BUỘC THUỘC LÒNG!</span>
+<span class="kw">DECLARE</span> LineData : <span class="type">STRING</span>
+
+<span class="kw">OPENFILE</span> <span class="str">"Students.txt"</span> <span class="kw">FOR</span> <span class="kw">READ</span>
+
+<span class="kw">WHILE</span> <span class="kw">NOT</span> <span class="kw">EOF</span>(<span class="str">"Students.txt"</span>) <span class="kw">DO</span>
+    <span class="kw">READFILE</span> <span class="str">"Students.txt"</span>, LineData
+    <span class="kw">OUTPUT</span> LineData
+<span class="kw">ENDWHILE</span>
+
+<span class="kw">CLOSEFILE</span> <span class="str">"Students.txt"</span> <span class="com">// QUAN TRỌNG: Quên đóng file bị trừ 1 mark!</span>
+            </div>
+
+            <h3 id="ch13-adts">4. Abstract Data Types (Cấu Trúc Dữ Liệu Trừu Tượng - ADTs)</h3>
+
+            <table>
+                <tr>
+                    <th>Cấu trúc ADT</th>
+                    <th>Cơ chế hoạt động</th>
+                    <th>Các con trỏ (Pointers)</th>
+                    <th>Thao tác chính</th>
+                </tr>
+                <tr>
+                    <td><strong>STACK</strong></td>
+                    <td><strong>LIFO</strong> (Last In, First Out) - Vào sau ra trước.</td>
+                    <td><code>TopPointer</code> (trỏ vào đỉnh ngăn xếp). Khi rỗng: <code>TopPointer = 0</code>.</td>
+                    <td>
+                        • <code>Push()</code>: Kiểm tra <code>IsFull</code>, tăng <code>TopPointer</code> rồi thêm.<br>
+                        • <code>Pop()</code>: Kiểm tra <code>IsEmpty</code>, lấy phần tử ra rồi giảm <code>TopPointer</code>.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>LINEAR QUEUE</strong></td>
+                    <td><strong>FIFO</strong> (First In, First Out) - Vào trước ra trước.</td>
+                    <td>
+                        • <code>FrontPointer</code> (đầu hàng đợi - lấy ra).<br>
+                        • <code>RearPointer</code> (cuối hàng đợi - thêm vào).
+                    </td>
+                    <td>
+                        • <code>Enqueue()</code>: Thêm phần tử tại vị trí <code>RearPointer</code>.<br>
+                        • <code>Dequeue()</code>: Lấy phần tử tại vị trí <code>FrontPointer</code>.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>LINKED LIST</strong></td>
+                    <td>Danh sách liên kết gồm các nút (Nodes: Data + Pointer trỏ sang nút kế).</td>
+                    <td>
+                        • <code>StartPointer</code> (trỏ nút đầu tiên).<br>
+                        • <code>FreeListPointer</code> (trỏ nút trống đầu tiên).<br>
+                        • Null pointer: thường dùng giá trị <code>-1</code> hoặc <code>0</code>.
+                    </td>
+                    <td>
+                        • Duyệt tuần tự theo con trỏ.<br>
+                        • Chèn/xóa nút mà không cần dịch chuyển dữ liệu vật lý trong mảng.
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ==================== CHAPTER 14 ==================== -->
+        <div id="ch14-builtins" class="chapter-card ch14">
+            <h2><span>⚙️</span> Chapter 14: Programming and Data Representation</h2>
+            
+            <h3>1. Operators & Built-in Functions Reference (Bảng Tra Cứu Hàm Chuỗi)</h3>
+            <div class="danger-trap">
+                <strong>🚨 ĐẶC BIỆT LƯU Ý TOÁN TỬ DIV & MOD:</strong>
+                <br>• <code>DIV</code>: Lấy phần nguyên của phép chia. Ví dụ: <code>17 DIV 5 = 3</code>
+                <br>• <code>MOD</code>: Lấy phần dư của phép chia. Ví dụ: <code>17 MOD 5 = 2</code>
+                <br>• Dấu nối chuỗi trong Cambridge là <code>&</code> (hoặc toán tử nối chuẩn). Ví dụ: <code>"Hello " & "World"</code>
+            </div>
+
+            <table>
+                <tr>
+                    <th style="width: 25%;">Hàm chuẩn Cambridge</th>
+                    <th style="width: 35%;">Ví dụ & Giải thích</th>
+                    <th style="width: 40%;">Kết quả trả về</th>
+                </tr>
+                <tr>
+                    <td><code>LENGTH(s)</code></td>
+                    <td><code>LENGTH("Cambridge")</code></td>
+                    <td><code>9</code> (Độ dài chuỗi - kiểu INTEGER)</td>
+                </tr>
+                <tr>
+                    <td><code>LEFT(s, n)</code></td>
+                    <td><code>LEFT("COMPUTER", 4)</code></td>
+                    <td><code>"COMP"</code> (n ký tự tính từ bên trái)</td>
+                </tr>
+                <tr>
+                    <td><code>RIGHT(s, n)</code></td>
+                    <td><code>RIGHT("COMPUTER", 3)</code></td>
+                    <td><code>"TER"</code> (n ký tự tính từ bên phải)</td>
+                </tr>
+                <tr>
+                    <td><code>MID(s, start, len)</code></td>
+                    <td><code>MID("EXAMINATION", 2, 4)</code></td>
+                    <td><code>"XAMI"</code> (Bắt đầu từ vị trí 2, lấy 4 ký tự)</td>
+                </tr>
+                <tr>
+                    <td><code>LCASE(c) / UCASE(c)</code></td>
+                    <td><code>UCASE("hello")</code></td>
+                    <td><code>"HELLO"</code> (Đổi sang chữ hoa / chữ thường)</td>
+                </tr>
+                <tr>
+                    <td><code>ASC(c)</code></td>
+                    <td><code>ASC('A')</code></td>
+                    <td><code>65</code> (Mã ASCII của ký tự)</td>
+                </tr>
+                <tr>
+                    <td><code>CHR(ascii)</code></td>
+                    <td><code>CHR(66)</code></td>
+                    <td><code>'B'</code> (Ký tự tương ứng với mã ASCII)</td>
+                </tr>
+                <tr>
+                    <td><code>INT(x)</code></td>
+                    <td><code>INT(7.85)</code></td>
+                    <td><code>7</code> (Lấy phần nguyên của số thực)</td>
+                </tr>
+                <tr>
+                    <td><code>NUM_TO_STR(n)</code></td>
+                    <td><code>NUM_TO_STR(125)</code></td>
+                    <td><code>"125"</code> (Chuyển số thành chuỗi)</td>
+                </tr>
+                <tr>
+                    <td><code>STR_TO_NUM(s)</code></td>
+                    <td><code>STR_TO_NUM("45.6")</code></td>
+                    <td><code>45.6</code> (Chuyển chuỗi thành số)</td>
+                </tr>
+            </table>
+
+            <h3 id="ch14-algorithms">2. The 6 Master Algorithm Templates (6 Bộ Khung Thuật Toán Bắt Buộc Thuộc)</h3>
+            
+            <button class="accordion">Template 1: Linear Search (Tìm kiếm tuần tự)</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">FUNCTION</span> LinearSearch(SearchVal : <span class="type">INTEGER</span>) <span class="kw">RETURNS</span> <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> Index : <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> Found : <span class="type">BOOLEAN</span>
+    
+    Found <span class="op">←</span> <span class="kw">FALSE</span>
+    Index <span class="op">←</span> <span class="num">1</span>
+    
+    <span class="kw">WHILE</span> (Found = <span class="kw">FALSE</span>) <span class="kw">AND</span> (Index <span class="op">&lt;=</span> <span class="num">100</span>) <span class="kw">DO</span>
+        <span class="kw">IF</span> Arr[Index] = SearchVal <span class="kw">THEN</span>
+            Found <span class="op">←</span> <span class="kw">TRUE</span>
+        <span class="kw">ELSE</span>
+            Index <span class="op">←</span> Index + <span class="num">1</span>
+        <span class="kw">ENDIF</span>
+    <span class="kw">ENDWHILE</span>
+    
+    <span class="kw">IF</span> Found = <span class="kw">TRUE</span> <span class="kw">THEN</span>
+        <span class="kw">RETURN</span> Index  <span class="com">// Trả về vị trí tìm thấy</span>
+    <span class="kw">ELSE</span>
+        <span class="kw">RETURN</span> -<span class="num">1</span>     <span class="com">// Không tìm thấy</span>
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDFUNCTION</span>
+                </div>
+            </div>
+
+            <button class="accordion">Template 2: Bubble Sort có cờ hiệu Swapped (Sắp xếp nổi bọt tối ưu)</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">PROCEDURE</span> BubbleSort()
+    <span class="kw">DECLARE</span> i, Temp, Top : <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> Swapped : <span class="type">BOOLEAN</span>
+    
+    Top <span class="op">←</span> MaxElements - <span class="num">1</span>
+    <span class="kw">REPEAT</span>
+        Swapped <span class="op">←</span> <span class="kw">FALSE</span>
+        <span class="kw">FOR</span> i <span class="op">←</span> <span class="num">1</span> <span class="kw">TO</span> Top
+            <span class="kw">IF</span> Arr[i] &gt; Arr[i + <span class="num">1</span>] <span class="kw">THEN</span>
+                <span class="com">// Hoán vị 2 phần tử kề nhau</span>
+                Temp <span class="op">←</span> Arr[i]
+                Arr[i] <span class="op">←</span> Arr[i + <span class="num">1</span>]
+                Arr[i + <span class="num">1</span>] <span class="op">←</span> Temp
+                Swapped <span class="op">←</span> <span class="kw">TRUE</span>
+            <span class="kw">ENDIF</span>
+        <span class="kw">NEXT</span> i
+        Top <span class="op">←</span> Top - <span class="num">1</span>
+    <span class="kw">UNTIL</span> Swapped = <span class="kw">FALSE</span>
+<span class="kw">ENDPROCEDURE</span>
+                </div>
+            </div>
+
+            <button class="accordion">Template 3: Đọc tệp, Đếm dòng & Tìm Giá Trị Lớn Nhất (File Processing)</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">PROCEDURE</span> ProcessExamResults()
+    <span class="kw">DECLARE</span> Score, MaxScore, Count : <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> LineText : <span class="type">STRING</span>
+    
+    MaxScore <span class="op">←</span> -<span class="num">1</span>
+    Count <span class="op">←</span> <span class="num">0</span>
+    
+    <span class="kw">OPENFILE</span> <span class="str">"Results.txt"</span> <span class="kw">FOR</span> <span class="kw">READ</span>
+    <span class="kw">WHILE</span> <span class="kw">NOT</span> <span class="kw">EOF</span>(<span class="str">"Results.txt"</span>) <span class="kw">DO</span>
+        <span class="kw">READFILE</span> <span class="str">"Results.txt"</span>, LineText
+        Score <span class="op">←</span> STR_TO_NUM(LineText)
+        Count <span class="op">←</span> Count + <span class="num">1</span>
+        <span class="kw">IF</span> Score &gt; MaxScore <span class="kw">THEN</span>
+            MaxScore <span class="op">←</span> Score
+        <span class="kw">ENDIF</span>
+    <span class="kw">ENDWHILE</span>
+    <span class="kw">CLOSEFILE</span> <span class="str">"Results.txt"</span>
+    
+    <span class="kw">OUTPUT</span> <span class="str">"Total Candidates: "</span>, Count
+    <span class="kw">OUTPUT</span> <span class="str">"Highest Score: "</span>, MaxScore
+<span class="kw">ENDPROCEDURE</span>
+                </div>
+            </div>
+
+            <button class="accordion">Template 4: Thao tác Stack (Push & Pop)</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">PROCEDURE</span> Push(NewItem : <span class="type">INTEGER</span>)
+    <span class="kw">IF</span> TopPointer = MaxSize <span class="kw">THEN</span>
+        <span class="kw">OUTPUT</span> <span class="str">"Stack Overflow: Stack is Full!"</span>
+    <span class="kw">ELSE</span>
+        TopPointer <span class="op">←</span> TopPointer + <span class="num">1</span>
+        Stack[TopPointer] <span class="op">←</span> NewItem
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDPROCEDURE</span>
+
+<span class="kw">FUNCTION</span> Pop() <span class="kw">RETURNS</span> <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> Item : <span class="type">INTEGER</span>
+    <span class="kw">IF</span> TopPointer = <span class="num">0</span> <span class="kw">THEN</span>
+        <span class="kw">OUTPUT</span> <span class="str">"Stack Underflow: Stack is Empty!"</span>
+        <span class="kw">RETURN</span> -<span class="num">1</span>
+    <span class="kw">ELSE</span>
+        Item <span class="op">←</span> Stack[TopPointer]
+        TopPointer <span class="op">←</span> TopPointer - <span class="num">1</span>
+        <span class="kw">RETURN</span> Item
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDFUNCTION</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== CHAPTER 15 ==================== -->
+        <div id="ch15-pdlc" class="chapter-card ch15">
+            <h2><span>🔄</span> Chapter 15: Software Development (Kỹ Thuật Phần Mềm)</h2>
+            
+            <h3>1. The 5 Stages of the PDLC (Program Development Life Cycle)</h3>
+            <div class="visual-diagram">
+                <div class="flow-row">
+                    <div class="flow-node">1. Analysis<br><small>Khảo sát yêu cầu</small></div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-node">2. Design<br><small>Thiết kế cấu trúc/thuật toán</small></div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-node">3. Coding<br><small>Lập trình mã nguồn</small></div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-node">4. Testing<br><small>Kiểm thử hệ thống</small></div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-node">5. Maintenance<br><small>Bảo trì & nâng cấp</small></div>
+                </div>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Giai đoạn PDLC</th>
+                    <th>Nhiệm vụ trọng tâm</th>
+                    <th>Sản phẩm đầu ra (Outputs)</th>
+                </tr>
+                <tr>
+                    <td><strong>1. Analysis (Phân tích)</strong></td>
+                    <td>Thu thập yêu cầu người dùng bằng phỏng vấn, khảo sát, quan sát, xem tài liệu; phân tích tính khả thi (feasibility study).</td>
+                    <td>Requirement Specification Document (Đặc tả yêu cầu phần mềm).</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Design (Thiết kế)</strong></td>
+                    <td>Thiết kế cấu trúc dữ liệu, sơ đồ Structure Charts, Pseudocode, Flowcharts, giao diện UI/UX và thiết kế Test Plan.</td>
+                    <td>Program Design Specification, Test Plan, Bảng mô tả cấu trúc dữ liệu.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Coding (Lập trình)</strong></td>
+                    <td>Hiện thực hóa thiết kế bằng ngôn ngữ lập trình cụ thể; chia theo các module/subroutine.</td>
+                    <td>Source code (Mã nguồn phần mềm).</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Testing (Kiểm thử)</strong></td>
+                    <td>Chạy thử chương trình với bộ dữ liệu kiểm thử (Test Data) để phát hiện và gỡ lỗi.</td>
+                    <td>Test Results, Bug Reports.</td>
+                </tr>
+                <tr>
+                    <td><strong>5. Maintenance (Bảo trì)</strong></td>
+                    <td>Khắc phục lỗi phát sinh sau khi bàn giao, thích ứng với phần cứng/OS mới, hoặc bổ sung tính năng mới.</td>
+                    <td>Bản vá (Patches), Phiên bản cập nhật (Updates).</td>
+                </tr>
+            </table>
+
+            <button class="accordion">So sánh các Mô Hình Phát Triển Phần Mềm (Software Models)</button>
+            <div class="panel">
+                <br>
+                <strong>1. Waterfall Model (Mô hình Thác nước):</strong>
+                <br>• Phát triển tuần tự, tuyến tính: giai đoạn trước xong hoàn toàn mới sang giai đoạn sau.
+                <br>• <em>Ưu điểm:</em> Rõ ràng, dễ quản lý kế hoạch và thời hạn, tài liệu đầy đủ.
+                <br>• <em>Nhược điểm:</em> Cực kỳ cứng nhắc (inflexible), rất khó thay đổi khi yêu cầu người dùng thay đổi; sản phẩm chạy được chỉ xuất hiện ở giai đoạn rất muộn.
+                <br><br>
+                <strong>2. Iterative Model (Mô hình Lặp):</strong>
+                <br>• Xây dựng phiên bản đơn giản trước, sau đó lặp lại chu trình để hoàn thiện dần qua từng vòng lặp.
+                <br><br>
+                <strong>3. RAD (Rapid Application Development):</strong>
+                <br>• Tập trung tạo ra các bản mẫu (prototypes) nhanh chóng và lấy ý kiến phản hồi liên tục của người dùng.
+                <br>• Phù hợp với các dự án cần ra mắt gấp và yêu cầu thay đổi liên tục.
+                <br><br>
+            </div>
+
+            <h3 id="ch15-errors">2. The 3 Types of Program Errors (3 Loại Lỗi Lập Trình)</h3>
+
+            <table>
+                <tr>
+                    <th style="width: 20%;">Loại lỗi</th>
+                    <th style="width: 30%;">Định nghĩa Cambridge</th>
+                    <th style="width: 25%;">Ví dụ cụ thể</th>
+                    <th style="width: 25%;">Cách phát hiện</th>
+                </tr>
+                <tr>
+                    <td><strong>1. Syntax Error (Lỗi cú pháp)</strong></td>
+                    <td>Vi phạm các quy tắc ngữ pháp của ngôn ngữ lập trình (grammatical rules of the language).</td>
+                    <td>Gõ sai từ khóa: <code>WGILE</code> thay vì <code>WHILE</code>; thiếu <code>ENDIF</code>, thiếu dấu ngoặc.</td>
+                    <td>Được phát hiện tự động bởi <strong>Compiler hoặc Interpreter</strong> trong quá trình dịch mã.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Run-time Error (Lỗi thực thi)</strong></td>
+                    <td>Chương trình biên dịch thành công nhưng bị <strong>crash / dừng đột ngột</strong> trong lúc đang chạy do gặp thao tác không hợp lệ.</td>
+                    <td>Chia cho số 0 (Division by zero); tràn mảng (Index out of bounds); mở tệp tin không tồn tại.</td>
+                    <td>Phát hiện khi chương trình đang chạy thực tế; xử lý bằng kỹ thuật bẫy lỗi (Exception handling).</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Logic Error (Lỗi logic)</strong></td>
+                    <td>Chương trình chạy hoàn tất từ đầu đến cuối không bị crash nhưng cho ra <strong>kết quả sai</strong> so với mong đợi.</td>
+                    <td>Dùng nhầm toán tử <code>+</code> thay vì <code>*</code>; lỗi lệch 1 đơn vị <code>&lt;</code> thay vì <code>&lt;=</code>; thuật toán tính sai thuế.</td>
+                    <td>Chỉ phát hiện được qua <strong>Dry-run (Trace Table)</strong>, Walkthrough, và chạy kiểm thử với Test Data.</td>
+                </tr>
+            </table>
+
+            <h3 id="ch15-testing">3. Testing Strategies & Test Data Design (Kiểm Thử & Thiết Kế Dữ Liệu)</h3>
+            <div class="keyword-box">
+                <strong>Các phương pháp kiểm thử quan trọng:</strong>
+                <br>• <strong>Dry run:</strong> Lập trình viên chạy tay từng dòng lệnh trên giấy bằng bảng <strong>Trace Table</strong> với dữ liệu mẫu mà không cần chạy trên máy tính.
+                <br>• <strong>Walkthrough:</strong> Buổi họp xem xét chính thức, nơi tác giả giải trình thuật toán/code từng dòng một cho đồng nghiệp để cùng tìm lỗi logic.
+                <br>• <strong>White-box testing:</strong> Kiểm thử dựa trên <strong>cấu trúc mã nguồn bên trong</strong>. Mọi nhánh rẽ, điều kiện và đường đi độc lập của mã lệnh đều được kiểm tra.
+                <br>• <strong>Black-box testing:</strong> Kiểm thử chỉ dựa trên <strong>đặc tả chức năng (specification)</strong> mà không cần biết mã nguồn bên trong được viết như thế nào.
+                <br>• <strong>Stub testing:</strong> Sử dụng module giả (stub - chỉ in ra dòng chữ hoặc trả về giá trị cố định) để kiểm tra module gọi khi module thật chưa được viết xong.
+            </div>
+
+            <div class="danger-trap">
+                <strong>🚨 THIẾT KẾ TEST DATA: 100% CÓ TRONG ĐỀ THI (4 - 6 MARKS):</strong>
+                <br>Giả sử một hệ thống nhập Điểm thi hợp lệ trong khoảng từ <strong>0 đến 100</strong>:
+            </div>
+
+            <table>
+                <tr>
+                    <th>Loại Test Data</th>
+                    <th>Định nghĩa chuẩn Cambridge</th>
+                    <th>Ví dụ với dải [0 .. 100]</th>
+                    <th>Kết quả mong đợi</th>
+                </tr>
+                <tr>
+                    <td><strong>Normal Data (Dữ liệu bình thường)</strong></td>
+                    <td>Dữ liệu hợp lệ, nằm chắc chắn bên trong phạm vi cho phép của hệ thống.</td>
+                    <td><code>45</code>, <code>78</code>, <code>50</code></td>
+                    <td>Được hệ thống chấp nhận và xử lý bình thường (Accepted).</td>
+                </tr>
+                <tr>
+                    <td><strong>Boundary / Extreme Data (Dữ liệu biên)</strong></td>
+                    <td>Dữ liệu hợp lệ, nằm tại <strong>chính xác hai mép ngoài cùng</strong> của dải giá trị cho phép.</td>
+                    <td><code>0</code> (biên dưới) và <code>100</code> (biên trên)</td>
+                    <td>Được hệ thống chấp nhận bình thường (Accepted).</td>
+                </tr>
+                <tr>
+                    <td><strong>Abnormal / Erroneous Data (Dữ liệu bất thường)</strong></td>
+                    <td>Dữ liệu hoàn toàn không hợp lệ, nằm ngoài phạm vi cho phép hoặc sai kiểu dữ liệu.</td>
+                    <td><code>-5</code>, <code>105</code>, <code>"ABC"</code>, để trống</td>
+                    <td>Hệ thống từ chối và báo lỗi rõ ràng (Rejected with error message).</td>
+                </tr>
+            </table>
+
+            <h3 id="ch15-maint">4. Software Maintenance (3 Dạng Bảo Trì Phần Mềm)</h3>
+
+            <table>
+                <tr>
+                    <th>Loại bảo trì</th>
+                    <th>Mục đích cốt lõi</th>
+                    <th>Tình huống thực tế (Scenario)</th>
+                </tr>
+                <tr>
+                    <td><strong>Corrective Maintenance (Bảo trì khắc phục)</strong></td>
+                    <td>Sửa chữa các <strong>lỗi (bugs)</strong> hoặc thiếu sót được phát hiện bởi người dùng sau khi phần mềm đã đi vào vận hành.</td>
+                    <td>Người dùng phát hiện phần mềm bị crash khi nhập ký tự đặc biệt trong trường mật khẩu; lập trình viên cập nhật bản vá sửa lỗi.</td>
+                </tr>
+                <tr>
+                    <td><strong>Adaptive Maintenance (Bảo trì thích ứng)</strong></td>
+                    <td>Điều chỉnh phần mềm để thích nghi với sự <strong>thay đổi của môi trường bên ngoài</strong> (Hệ điều hành, luật pháp, phần cứng mới).</td>
+                    <td>Chính phủ ban hành biểu thuế VAT mới từ 10% xuống 8%; hoặc công ty nâng cấp toàn bộ máy trạm lên Windows 11 khiến phần mềm cần cập nhật tương thích.</td>
+                </tr>
+                <tr>
+                    <td><strong>Perfective Maintenance (Bảo trì hoàn thiện)</strong></td>
+                    <td><strong>Cải thiện hiệu năng</strong> hoặc bổ sung thêm tính năng mới theo mong muốn của người dùng dù phần mềm không hề có lỗi.</td>
+                    <td>Viết lại giải thuật tìm kiếm để tăng tốc độ phản hồi từ 3 giây xuống 0.5 giây; thêm giao diện Dark Mode theo yêu cầu nhân viên.</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ==================== EXAM TRAPS ==================== -->
+        <div id="traps" class="chapter-card" style="border-top: 5px solid var(--accent-rose);">
+            <h2><span>🚨</span> The 7 Fatal Exam Traps (7 Bẫy Tử Thần Khi Làm Bài Paper 2)</h2>
+            
+            <ul class="checklist">
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Bẫy 1: Dùng dấu "=" để gán biến thay vì "←"</strong>
+                        <br><span style="color: #64748b;">Trong Cambridge Pseudocode, gán giá trị BẮT BUỘC dùng mũi tên <code>Index ← Index + 1</code>. Dấu <code>=</code> chỉ được dùng để so sánh bằng trong lệnh <code>IF</code>. Dùng sai mất điểm toàn bộ phần cú pháp!</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Bẫy 2: Viết FUNCTION nhưng quên từ khóa "RETURNS" hoặc "RETURN"</strong>
+                        <br><span style="color: #64748b;">Hàm trong Cambridge bắt buộc phải có <code>FUNCTION TênHàm(...) RETURNS DataType</code> ở dòng tiêu đề và lệnh <code>RETURN GiáTrị</code> trước <code>ENDFUNCTION</code>.</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Bẫy 3: Quên đóng tệp tin (CLOSEFILE)</strong>
+                        <br><span style="color: #64748b;">Trong câu hỏi về File Handling, bất cứ khi nào có <code>OPENFILE</code> thì dòng cuối cùng bắt buộc phải có <code>CLOSEFILE "Filename.txt"</code>. Thiếu dòng này mất ngay 1 mark cấu trúc.</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Bẫy 4: Nhầm lẫn giữa MID, LEFT và RIGHT</strong>
+                        <br><span style="color: #64748b;">Cú pháp hàm MID của Cambridge là <code>MID(chuỗi, vị_trí_bắt_đầu, số_lượng_ký_tự)</code> chứ KHÔNG PHẢI (start, end) như Python. Ví dụ <code>MID("THÀNH", 2, 3)</code> sẽ cho kết quả 3 ký tự là <code>"HÀN"</code>.</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Bẫy 5: Nhầm lẫn giữa Boundary Data và Abnormal Data</strong>
+                        <br><span style="color: #64748b;">Nếu khoảng hợp lệ là 1 đến 50: Boundary Data PHẢI LÀ giá trị HỢP LỆ ở mép biên (<code>1</code> và <code>50</code>). Rất nhiều học sinh trả lời <code>0</code> hoặc <code>51</code> vào ô Boundary là SAI HOÀN TOÀN (chúng là Abnormal data).</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Bẫy 6: Dùng cú pháp Python trong bài thi Pseudocode</strong>
+                        <br><span style="color: #64748b;">Tuyệt đối KHÔNG viết <code>def</code>, <code>len()</code>, <code>print()</code>, <code>//</code>, <code>==</code>, <code>str.lower()</code>. Phải viết đúng chuẩn Cambridge: <code>PROCEDURE / FUNCTION</code>, <code>LENGTH()</code>, <code>OUTPUT</code>, <code>DIV</code>, <code>=</code>, <code>LCASE()</code>.</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Bẫy 7: Khai báo mảng sai cú pháp</strong>
+                        <br><span style="color: #64748b;">Cú pháp chuẩn Cambridge: <code>DECLARE ArrName : ARRAY[1:50] OF INTEGER</code>. Nhớ có dấu hai chấm <code>:</code> và từ khóa <code>OF DataType</code>.</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; margin-bottom: 30px;">
+            <p style="color: var(--text-muted); font-size: 1.15rem; font-weight: 600;">
+                🚀 BỘ TÀI LIỆU ÔN TẬP TOÀN DIỆN PAPER 2 DÀNH RIÊNG CHO MAI ĐĂNG THÀNH 🚀
+            </p>
+            <p style="color: var(--secondary); font-size: 1.3rem; font-weight: 700; margin-top: 8px;">
+                Tự tin nắm chắc toàn bộ cú pháp Pseudocode & lý thuyết PDLC để chinh phục Grade A*! 🥇
+            </p>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT FOR ACCORDIONS & SIDEBAR HIGHLIGHTING -->
+    <script>
+        // Accordion functionality
+        const accordions = document.querySelectorAll('.accordion');
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = (panel.scrollHeight + 60) + "px";
+                }
+            });
+        });
+
+        // Sidebar active link highlighting on scroll
+        const sections = document.querySelectorAll('.chapter-card, .meta-banner');
+        const navLinks = document.querySelectorAll('.sidebar ul li a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+================================================================================
+CAMBRIDGE INTERNATIONAL A LEVEL COMPUTER SCIENCE (9618/31-33)
+PAPER 3: ADVANCED THEORY (CHAPTERS 18 & 19) - OFFICIAL EXAMINATION GRADED REPORT
+Candidate: MAI DANG THANH
+Exam Date: 2026-11-25 (Series 2024-2026)
+Paper Component: Paper 3 Advanced Theory (Chapters 18 & 19: Hardware & Logic Circuits)
+Total Marks: 50 Marks
+Examiner: Cambridge CS Specialist & AI Senior Tutor
+================================================================================
+
+🎯 OVERALL RESULTS & GRADE CLASSIFICATION:
+--------------------------------------------------------------------------------
+• TOTAL SCORE AWARDED: 35 / 50 MARKS (70.0%)
+• CAMBRIDGE A LEVEL GRADE: GRADE B (VƯỢT XA CHUẨN MỤC TIÊU CƠ SỞ CỦA GIA ĐÌNH >= 51%)
+• BENCHMARK STATUS: IN PROGRESS (Review Required for Grade A/A*)
+• TOTAL MARKS FORFEITED: 15 MARKS (Q1: 3m, Q2: 4m, Q3: 3m, Q4: 1m, Q5: 4m)
+
+================================================================================
+📊 QUESTION-BY-QUESTION SCORE BREAKDOWN & 3-TIER COLOUR CLASSIFICATION:
+================================================================================
+
+[Q1] CONTROL UNIT DESIGN & RISC VS CISC [10 Marks]
+Score: 7 / 10 Marks (70.0%) — 🟡 TIER YELLOW (ĐẠT KẾT QUẢ KHÁ)
+--------------------------------------------------------------------------------
+• 1(a) Hard-wired vs Microprogrammed Control Unit [4 Marks]:
+  - Candidate Response: Hardwired control units built directly from logic gates in hardware, very fast, single cycle execution. Microprogrammed uses microcode in ROM, slower but flexible to update.
+  - Cambridge Mark Scheme: Hard-wired logic gates [1]; single-cycle/fast [1]; Microprogrammed internal ROM/microcode [1]; slower but flexible/update [1].
+  - Awarded: 3 / 4 Marks.
+• 1(b) RISC Control Unit Type [2 Marks]:
+  - Candidate Response: RISC uses hardwired control unit because simple, fixed-length instructions execute single cycle directly on hardware.
+  - Cambridge Mark Scheme: RISC [1]; simple/fixed-length single-cycle execution mapped to gates [1].
+  - Awarded: 2 / 2 Marks (Tuyệt đối!).
+• 1(c) Load-Store Architecture [2 Marks]:
+  - Candidate Response: Only LOAD and STORE access main memory (RAM); all other operations perform on CPU registers.
+  - Cambridge Mark Scheme: Only LOAD/STORE access memory [1]; operations strictly on registers [1].
+  - Awarded: 2 / 2 Marks (Tuyệt đối!).
+• 1(d) Two CISC Advantages [2 Marks]:
+  - Candidate Response: CISC has complex instructions that can do multiple actions in one instruction.
+  - Cambridge Mark Scheme: Shorter program code size [1]; Simpler compiler design [1].
+  - Awarded: 0 / 2 Marks (Nêu lại định nghĩa lệnh phức tạp, chưa nêu được lợi ích về code size và compiler).
+Examiner Assessment: Nắm rất chắc bản chất khối điều khiển và kiến trúc Load-Store của RISC. Cần ghi nhớ 2 ưu điểm của CISC (code size nhỏ hơn và trình biên dịch đơn giản hơn).
+
+--------------------------------------------------------------------------------
+[Q2] 5-STAGE PIPELINING & PIPELINE HAZARDS [10 Marks]
+Score: 6 / 10 Marks (60.0%) — 🟡 TIER YELLOW (ĐẠT KẾT QUẢ KHÁ)
+--------------------------------------------------------------------------------
+• 2(a) 5 Pipeline Stages [2 Marks]:
+  - Candidate Response: IF (Instruction Fetch), ID (Instruction Decode), EX (Execute), MEM (Memory access), WB (Write Back).
+  - Cambridge Mark Scheme: IF, ID, EX, MEM, WB [2].
+  - Awarded: 2 / 2 Marks (Tuyệt đối!).
+• 2(b) Performance Increase via Throughput [2 Marks]:
+  - Candidate Response: Overlaps multiple instructions concurrently; once pipeline is full, one instruction finishes every cycle to increase throughput.
+  - Cambridge Mark Scheme: Concurrent execution in different stages [1]; one complete instruction finishes per cycle [1].
+  - Awarded: 2 / 2 Marks (Tuyệt đối!).
+• 2(c) Data Hazard & Resolution [3 Marks]:
+  - Candidate Response: Occurs when instruction depends on result of previous instruction that has not finished yet.
+  - Cambridge Mark Scheme: Data hazard definition / RAW conflict [2]; Operand Forwarding / NOP bubble resolution [1].
+  - Awarded: 1 / 3 Marks (Thiếu giải pháp kỹ thuật Operand Forwarding / Bypassing).
+• 2(d) Control Hazard Impact [3 Marks]:
+  - Candidate Response: Happens when conditional branch instruction occurs and processor does not know next address.
+  - Cambridge Mark Scheme: Unresolved branch condition in fetch [1]; Wrongly fetched instructions must be flushed/discarded [1]; Wasted clock cycles penalty [1].
+  - Awarded: 1 / 3 Marks (Thiếu hậu quả xả đường ống flush/discard pipeline).
+Examiner Assessment: Nắm trọn vẹn 5 tầng IF-ID-EX-MEM-WB và thông lượng throughput. Cần ôn kỹ giải pháp Operand Forwarding và hiện tượng Flush pipeline khi rẽ nhánh sai.
+
+--------------------------------------------------------------------------------
+[Q3] FLYNN'S TAXONOMY & VIRTUAL MACHINES [10 Marks]
+Score: 7 / 10 Marks (70.0%) — 🟡 TIER YELLOW (ĐẠT KẾT QUẢ KHÁ)
+--------------------------------------------------------------------------------
+• 3(a) SIMD vs MIMD Architectures [4 Marks]:
+  - Candidate Response: SIMD executes single instruction on multiple data simultaneously (GPUs/vectors); MIMD executes different instructions on different data streams (multi-core CPUs).
+  - Cambridge Mark Scheme: SIMD definition & example [2]; MIMD definition & example [2].
+  - Awarded: 4 / 4 Marks (Tuyệt đối!).
+• 3(b) System VM vs Process VM [3 Marks]:
+  - Candidate Response: System VM emulates full hardware with hypervisor to run guest OS; Process VM runs single program inside application environment (JVM).
+  - Cambridge Mark Scheme: System VM complete hardware/hypervisor [1.5]; Process VM platform-independent single program/bytecode [1.5].
+  - Awarded: 2 / 3 Marks.
+• 3(c) Virtualisation Trade-offs [3 Marks]:
+  - Candidate Response: Advantage: running multiple OS with security isolation; Drawback: slower performance.
+  - Cambridge Mark Scheme: Advantages (consolidation, isolation, portability) [2]; Disadvantage (performance overhead) [1].
+  - Awarded: 1 / 3 Marks (Cần giải thích rõ lý do overhead do dịch lệnh ảo hóa).
+Examiner Assessment: Phân loại Flynn đạt điểm tuyệt đối 4/4! Phân biệt System VM vs Process VM rất rõ ràng. Cần giải thích sâu hơn nguyên nhân virtualization overhead.
+
+--------------------------------------------------------------------------------
+[Q4] HALF ADDER & FULL ADDER LOGIC CIRCUITS [10 Marks]
+Score: 9 / 10 Marks (90.0%) — 🟢 TIER GREEN (ĐẠT KẾT QUẢ XUẤT SẮC)
+--------------------------------------------------------------------------------
+• 4(a) Half Adder Equations [2 Marks]:
+  - Candidate Response: S = A XOR B, C = A AND B.
+  - Cambridge Mark Scheme: S = A XOR B [1]; C = A AND B [1].
+  - Awarded: 2 / 2 Marks (Tuyệt đối!).
+• 4(b) Full Adder Truth Table [4 Marks]:
+  - Candidate Response: Full 8 rows accurately provided matching Sum and Cout.
+  - Cambridge Mark Scheme: 8 rows correct [4].
+  - Awarded: 4 / 4 Marks (Tuyệt đối!).
+• 4(c) Full Adder from Half Adders [2 Marks]:
+  - Candidate Response: Constructed using two Half Adders and one OR gate. HA1 adds A and B, HA2 adds sum from HA1 and Cin. Carry outputs feed into OR gate to produce Cout.
+  - Cambridge Mark Scheme: Two Half Adders and one OR gate [1]; connection logic [1].
+  - Awarded: 2 / 2 Marks (Tuyệt đối!).
+• 4(d) Adders in 8-bit Ripple-Carry Adder [2 Marks]:
+  - Candidate Response: 8 Full Adders.
+  - Cambridge Mark Scheme: 1 Half Adder (for bit 0) [1]; 7 Full Adders (for bits 1-7) [1]. (Or 8 Full Adders with grounded Cin).
+  - Awarded: 1 / 2 Marks.
+Examiner Assessment: Đẳng cấp Grade A*! Kỹ năng mạch logic số học của Thành cực kỳ xuất sắc. Chú ý cấu hình tối ưu của Cambridge là 1 Half Adder ở LSB và 7 Full Adders.
+
+--------------------------------------------------------------------------------
+[Q5] SEQUENTIAL FLIP-FLOPS & BOOLEAN SIMPLIFICATION [10 Marks]
+Score: 6 / 10 Marks (60.0%) — 🟡 TIER YELLOW (ĐẠT KẾT QUẢ KHÁ)
+--------------------------------------------------------------------------------
+• 5(a) JK Flip-Flop vs SR Flip-Flop [3 Marks]:
+  - Candidate Response: SR flip-flop S=1, R=1 is invalid and causes unpredictable output. JK flip-flop toggles output when J=1, K=1 on each clock pulse.
+  - Cambridge Mark Scheme: JK J=1,K=1 toggles output [2]; SR S=1,R=1 invalid/race hazard [1].
+  - Awarded: 2 / 3 Marks.
+• 5(b) Boolean Simplification [3 Marks]:
+  - Candidate Response: Expanded brackets to AB + AC + B + BC, applied absorption to reach B + AC.
+  - Cambridge Mark Scheme: Expand brackets [1]; Idempotent law [1]; Absorption law to B + AC [1].
+  - Awarded: 2 / 3 Marks.
+• 5(c) Karnaugh Map Grouping & Simplification [4 Marks]:
+  - Candidate Response: Identified 1s in columns 01 and 11 across rows A=0 and A=1 forming group of 4 ones.
+  - Cambridge Mark Scheme: K-map grid [2]; Group of 4 [1]; Final simplified expression X = C [1].
+  - Awarded: 2 / 4 Marks (Thiếu kết luận biểu thức tối giản cuối cùng X = C).
+Examiner Assessment: Nắm tốt cơ chế Toggle của JK Flip-Flop và định luật hấp thụ đại số Boole. Cần nhớ viết biểu thức tối giản cuối cùng X = C sau khi khoanh nhóm K-map.
+
+================================================================================
+🎯 TỔNG KẾT & PHƯƠNG HƯỚNG BƯỚC TIẾP THEO:
+================================================================================
+1. DUY TRÌ PHONG ĐỘ VƯỢT CHUẨN (35/50 - 70.0% GRADE B):
+   - Hoàn thành bài thi Chapters 18 & 19 với điểm số vững vàng ở nhóm Khá Giỏi, vượt xa chuẩn cơ sở Grade C.
+   - Không có bất kỳ câu hỏi nào dưới 50% điểm số.
+
+2. CÁC TỪ KHÓA CẦN BỔ SUNG TRONG LẦN ÔN TẬP TỚI:
+   - Pipeline: Operand Forwarding (bỏ qua thanh ghi) & Flush pipeline (xóa lệnh nạp sai khi rẽ nhánh).
+   - K-map: Luôn rút ra biểu thức chữ cái tối giản cuối cùng sau khi khoanh nhóm.
+================================================================================

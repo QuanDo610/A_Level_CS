@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Master Exam (2024–2026): Chapters 7 & 8</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.5; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
+h1 { font-size: 24px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NOTICE BOX */
+.notice-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e3a8a; }
+
+/* SECTION BANNER */
+.section-banner { background: #0f172a; color: #f8fafc; padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 16px; margin: 34px 0 16px 0; display: flex; justify-content: space-between; align-items: center; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 10px; padding: 22px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 700; font-size: 16px; color: #1e3a8a; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS */
+textarea.input-text { width: 100%; min-height: 80px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.4; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+input.input-line { width: 100%; max-width: 420px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+.mcq-option { display: block; margin: 6px 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: 0.15s; }
+.mcq-option:hover { background: #f8fafc; }
+.mcq-option input { margin-right: 10px; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+.exam-table th { background: #1e293b; color: white; padding: 10px; border: 1px solid #334155; text-align: left; }
+.exam-table td { padding: 10px; border: 1px solid var(--border); vertical-align: top; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #172554; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MARK SCHEME */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f8fafc; border-left: 4px solid var(--primary-light); padding: 12px; margin-top: 10px; font-size: 13.5px; line-height: 1.5; }
+
+/* REPORT CARD */
+.report-modal { background: white; border-radius: 12px; padding: 28px; border: 2px solid var(--primary); margin-top: 30px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 16px 0; }
+.stat-box { background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+
+.export-box { background: #0f172a; color: #f8fafc; font-family: monospace; font-size: 12.5px; padding: 16px; border-radius: 8px; width: 100%; height: 260px; overflow-y: auto; margin-top: 14px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📋 Cambridge International AS Level Computer Science (9618)</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px;">Master 3-Year Past Paper Exam (2024–2026): Chapters 7 & 8</div>
+    <div class="header-meta">
+      <span class="meta-tag">⚙️ Chapter 7: System Software & OS</span>
+      <span class="meta-tag">🔒 Chapter 8: Data Security & Integrity</span>
+      <span class="meta-tag">🎯 Target Milestone: Grade C (≥ 51%)</span>
+      <span class="meta-tag">📊 Total Marks: 50 Marks</span>
+    </div>
+  </header>
+
+  <div class="notice-box">
+    <strong>📌 CANDIDATE INSTRUCTIONS:</strong><br>
+    • All questions in this paper are collected strictly from the <strong>official Cambridge 9618 Past Papers (2024, 2025, and 2026)</strong> for Chapters 7 and 8.<br>
+    • Complete all questions in academic English.<br>
+    • Click <strong>"Submit & Generate Exam Report"</strong> at the bottom to receive automated marking, official Cambridge Mark Scheme points, and download your submission file (.txt).
+  </div>
+
+  <!-- ==================== SECTION A: SYSTEM SOFTWARE (CHAPTER 7) ==================== -->
+  <div class="section-banner">
+    <span>SECTION A: SYSTEM SOFTWARE & TRANSLATORS (CHAPTER 7)</span>
+    <span>[22 MARKS]</span>
+  </div>
+
+  <!-- Q1: 9618/12/M/J/24 Q6 -->
+  <div class="q-card" id="qcard-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Operating System Multi-Tasking Support</div>
+        <div class="q-citation">Citation: Cambridge 9618/12/M/J/24 - Question 6</div>
+      </div>
+      <span class="marks-badge">4 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A computer has an Operating System (OS). Memory management and process management are two key OS management tasks. Explain how memory management and process management support <strong>multi-tasking</strong>: [4 Marks]</div>
+      <textarea class="input-text" id="ans-q1" placeholder="Memory management: Allocates separate memory spaces/partitions/pages to different programs [1] and protects processes from overwriting each other's data [1].&#10;Process management: Allocates CPU time slices (quanta) to ready processes [1] and switches rapidly between them using scheduling algorithms to ensure fair CPU utilization [1]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q1"></div>
+  </div>
+
+  <!-- Q2: 9618/11/M/J/24 Q3 & 9618/12/M/J/24 Q8 -->
+  <div class="q-card" id="qcard-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Translators (Compiler vs Interpreter) in Software Development</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/24 Q3 & 9618/12/M/J/24 Q8</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain one reason why it is easier to debug program code using an <strong>interpreter</strong> instead of a compiler. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q2-a" placeholder="The interpreter executes line-by-line and halts execution immediately when an error is encountered [1], allowing variables to be inspected and modified without waiting for full recompilation [1]..."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Describe two benefits of using a <strong>compiler</strong> when testing and releasing the final completed program. [4 Marks]</div>
+      <textarea class="input-text" id="ans-q2-b" placeholder="1. Generates an independent machine code executable file (.exe) that runs significantly faster [2].&#10;2. Protects intellectual property because source code is hidden from the end user [2]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q2"></div>
+  </div>
+
+  <!-- Q3: 9618/11/O/N/24 Q7 & 9618/12/M/J/24 Q8(b) -->
+  <div class="q-card" id="qcard-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Integrated Development Environment (IDE) Features</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/O/N/24 Q7 & 9618/12/M/J/24 Q8(b)</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Identify and describe one <strong>presentation feature</strong> found in a typical IDE other than prettyprinting. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q3-a" placeholder="Syntax highlighting / Colour coding [1]: Displays keywords, strings, variables, and comments in distinct colours to make syntax errors easy to spot [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify and describe two <strong>debugging features</strong> found in a typical IDE. [4 Marks]</div>
+      <textarea class="input-text" id="ans-q3-b" placeholder="1. Single stepping: Executes the program statement-by-statement to observe execution flow [2].&#10;2. Breakpoints: Halts execution at a specified line of code to inspect variable values [2]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q3"></div>
+  </div>
+
+  <!-- Q4: 9618/11/M/J/25 Q5 -->
+  <div class="q-card" id="qcard-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Utility Software (Disk Defragmentation & Backups)</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/25 - Question 5</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe how a <strong>disk defragmenter</strong> reorganises data on a magnetic hard disk (HDD) and explain why this improves performance. [4 Marks]</div>
+      <textarea class="input-text" id="ans-q4-a" placeholder="1. Over time, file blocks become fragmented and scattered across non-contiguous sectors [1].&#10;2. The defragmenter moves and consolidates fragmented file blocks into contiguous sectors [1].&#10;3. Free storage space is also grouped together [1].&#10;4. This reduces mechanical read/write head movement, speeding up file access time [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify one difference between a <strong>full backup</strong> and an <strong>incremental backup</strong>. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q4-b" placeholder="A full backup copies all files on the system [1], whereas an incremental backup only copies files that have been created or modified since the last backup [1]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q4"></div>
+  </div>
+
+
+  <!-- ==================== SECTION B: DATA SECURITY & INTEGRITY (CHAPTER 8) ==================== -->
+  <div class="section-banner">
+    <span>SECTION B: DATA SECURITY, PRIVACY & INTEGRITY (CHAPTER 8)</span>
+    <span>[28 MARKS]</span>
+  </div>
+
+  <!-- Q5: 9618/11/M/J/24 Q7 -->
+  <div class="q-card" id="qcard-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Transmission Verification & Parity Checks</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/24 - Question 7</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Complete the description of an <strong>even parity check</strong> during data transmission: [4 Marks]</div>
+      <p style="font-size: 13.5px; line-height: 1.6;">
+        Computer A and Computer B agree to use <strong>even parity</strong>. The sender divides the data stream into bytes. In each byte, the number of 1s is counted. If the byte has an <strong>odd</strong> number of 1s, the parity bit set to 
+        <input type="text" class="input-line" style="width: 60px;" id="ans-q5-bit1" placeholder="1"> [1].<br>
+        If the byte has an <strong>even</strong> number of 1s, the parity bit is set to 
+        <input type="text" class="input-line" style="width: 60px;" id="ans-q5-bit2" placeholder="0"> [1].<br>
+        In a <strong>parity block check</strong>, bytes are arranged in a matrix where parity bits are calculated for each row and each 
+        <input type="text" class="input-line" style="width: 120px;" id="ans-q5-col" placeholder="column"> [1].<br>
+        This allows a single-bit transmission error to be both detected and automatically 
+        <input type="text" class="input-line" style="width: 120px;" id="ans-q5-corr" placeholder="corrected"> [1].
+      </p>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify one drawback of using a simple single-byte parity check. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q5-b" placeholder="If an even number of bits flip (e.g. two 0s become two 1s), the total parity count remains even, so the error goes completely undetected [2]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q5"></div>
+  </div>
+
+  <!-- Q6: 9618/13/M/J/24 Q9(a) -->
+  <div class="q-card" id="qcard-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Data Validation Checks & Entry Verification</div>
+        <div class="q-citation">Citation: Cambridge 9618/13/M/J/24 - Question 9(a)</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Complete the table by selecting the most appropriate <strong>validation check</strong> for each scenario: [4 Marks]</div>
+      <table class="exam-table">
+        <tr>
+          <th>Scenario</th>
+          <th>Validation Check</th>
+        </tr>
+        <tr>
+          <td>A student's exam percentage must be between 0 and 100 inclusive.</td>
+          <td>
+            <select class="input-line" id="ans-q6-v1">
+              <option value="">-- Select check --</option>
+              <option value="range">Range Check</option>
+              <option value="length">Length Check</option>
+              <option value="format">Format Check</option>
+              <option value="presence">Presence Check</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>A postal code must follow the pattern of two letters followed by two digits (e.g. `AB12`).</td>
+          <td>
+            <select class="input-line" id="ans-q6-v2">
+              <option value="">-- Select check --</option>
+              <option value="format">Format / Pattern Check</option>
+              <option value="range">Range Check</option>
+              <option value="length">Length Check</option>
+              <option value="presence">Presence Check</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>A telephone number must contain exactly 10 digits.</td>
+          <td>
+            <select class="input-line" id="ans-q6-v3">
+              <option value="">-- Select check --</option>
+              <option value="length">Length Check</option>
+              <option value="range">Range Check</option>
+              <option value="format">Format Check</option>
+              <option value="presence">Presence Check</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>A customer cannot leave their surname blank when registering an account.</td>
+          <td>
+            <select class="input-line" id="ans-q6-v4">
+              <option value="">-- Select check --</option>
+              <option value="presence">Presence Check</option>
+              <option value="range">Range Check</option>
+              <option value="length">Length Check</option>
+              <option value="format">Format Check</option>
+            </select>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify two methods of <strong>data verification during data entry</strong> and describe how one of them operates. [4 Marks]</div>
+      <textarea class="input-text" id="ans-q6-b" placeholder="Methods: Double entry and Visual check [2].&#10;Description: In double-entry, data is keyed in independently by two different operators or twice by the same user; the system compares both entries and alerts the user if any discrepancies exist [2]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q6"></div>
+  </div>
+
+  <!-- Q7: 9618/11/M/J/24 Q7(b) & Q7(c) -->
+  <div class="q-card" id="qcard-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Firewalls & Biometric Authentication</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/24 - Question 7(b, c)</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) A bank's network is protected by a <strong>firewall</strong>. Explain how the firewall helps protect customer account data from unauthorised access. [4 Marks]</div>
+      <textarea class="input-text" id="ans-q7-a" placeholder="1. Inspects incoming and outgoing network packets [1].&#10;2. Examines packet headers for source IP, destination IP, and port numbers [1].&#10;3. Matches packet criteria against pre-configured security rules / whitelist / blacklist [1].&#10;4. Blocks / drops packets that violate security policies to prevent intrusion [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Bank customers use <strong>biometric authentication</strong> (e.g. facial recognition or fingerprint). Identify two benefits and one drawback of biometric authentication compared to passwords. [4 Marks]</div>
+      <textarea class="input-text" id="ans-q7-b" placeholder="Benefits: Cannot be easily forgotten or lost [1]; unique to each individual making identity theft very difficult [1].&#10;Drawback: Biometric traits cannot be changed if compromised; physical injury or lighting can cause false rejections [2]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q7"></div>
+  </div>
+
+  <!-- Q8: 9618/13/M/J/24 Q9(b) -->
+  <div class="q-card" id="qcard-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Symmetric vs Asymmetric Encryption</div>
+        <div class="q-citation">Citation: Cambridge 9618/13/M/J/24 - Question 9(b)</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Explain how <strong>encryption</strong> protects confidential data during transmission across the internet and contrast <strong>symmetric</strong> and <strong>asymmetric</strong> encryption. [6 Marks]</div>
+      <textarea class="input-text" id="ans-q8" placeholder="1. Encryption scrambles plain text into unreadable ciphertext using an encryption algorithm [1]. Even if intercepted, unauthorized third parties cannot understand the data without the decryption key [1].&#10;2. Symmetric encryption uses a single shared secret key for both encryption and decryption [2].&#10;3. Asymmetric encryption uses a mathematically linked key pair: a Public key known to everyone to encrypt, and a Private key kept confidential by the recipient to decrypt [2]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q8"></div>
+  </div>
+
+  <!-- SUBMIT BUTTON -->
+  <div style="text-align: center; margin: 40px 0;">
+    <button class="btn" style="padding: 18px 45px; font-size: 18px; width: 100%; max-width: 500px;" onclick="gradeExamCh78()">
+      📊 SUBMIT & GENERATE CHAPTER 7 & 8 EXAM REPORT
+    </button>
+  </div>
+
+  <!-- REPORT CARD MODAL -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="font-size: 24px; color: var(--primary); text-align: center; margin-bottom: 4px;">🏆 EXAM PERFORMANCE & DIAGNOSTIC REPORT</h2>
+    <p style="text-align: center; color: var(--text-muted); font-size: 14px;">Cambridge AS Level 9618: Chapters 7 & 8 Past Paper Master Exam</p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="rep-score">0 / 50</div>
+        <div class="stat-label">Total Score</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-percent">0%</div>
+        <div class="stat-label">Percentage</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-grade" style="color: #059669;">GRADE C</div>
+        <div class="stat-label">Predicted Grade</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-status" style="font-size: 18px;">IN PROGRESS</div>
+        <div class="stat-label">Milestone Target Status</div>
+      </div>
+    </div>
+
+    <div style="margin: 20px 0;">
+      <h3 style="font-size: 15px; margin-bottom: 6px;">📋 Copyable Diagnostic Output for Teacher:</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">Click below to download the submission file (.txt) or copy the text summary to send to your teacher!</p>
+      <div style="display: flex; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
+        <button class="btn btn-secondary" onclick="copyReport()" style="flex: 1; min-width: 200px;">📋 Click to Copy Exam Output</button>
+        <button class="btn" onclick="downloadReportTxt()" style="flex: 1; min-width: 200px; background: #059669;">📥 Download Submission File (.txt)</button>
+      </div>
+      <textarea class="export-box" id="export-text" readonly></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+function gradeExamCh78() {
+  let totalScore = 0;
+  const maxScore = 50;
+  let breakdown = {};
+
+  function evalRegex(text, regexList, maxMarks) {
+    let earned = 0;
+    regexList.forEach(r => {
+      if (r.test(text)) earned++;
+    });
+    return Math.min(maxMarks, earned);
+  }
+
+  // --- Q1 (4 Marks) ---
+  const q1 = (document.getElementById('ans-q1').value || '').toLowerCase();
+  let q1Score = evalRegex(q1, [
+    /allocat.*memory|partition|page|separate/i,
+    /prevent.*overwrit|interfer|protect/i,
+    /time slice|quantum|quanta|cpu time/i,
+    /schedul|round robin|switch|fair/i
+  ], 4);
+  breakdown['Q1 (OS Multi-Tasking Support)'] = `${q1Score} / 4 Marks`;
+  totalScore += q1Score;
+  document.getElementById('fb-q1').className = 'feedback-box show';
+  document.getElementById('fb-q1').innerHTML = `<strong>Examiner Mark: ${q1Score} / 4 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> Memory management: allocates isolated memory partitions [1], prevents overwriting other processes' data [1]. Process management: allocates time slices (quanta) [1], switches rapidly between ready processes [1].</div>`;
+
+  // --- Q2 (6 Marks) ---
+  const q2a = (document.getElementById('ans-q2-a').value || '').toLowerCase();
+  let q2aScore = evalRegex(q2a, [/line.by.line|each line/i, /stop.*error|halt|inspect.*variable|without.*recompil/i], 2);
+
+  const q2b = (document.getElementById('ans-q2-b').value || '').toLowerCase();
+  let q2bScore = evalRegex(q2b, [/executable|\.exe|standalone/i, /faster|run.*faster|speed/i, /source.*code.*hidden|intellectual property|protect/i, /no.*compiler.*needed/i], 4);
+
+  const q2Score = q2aScore + q2bScore;
+  breakdown['Q2 (Compiler vs Interpreter)'] = `${q2Score} / 6 Marks`;
+  totalScore += q2Score;
+  document.getElementById('fb-q2').className = 'feedback-box show';
+  document.getElementById('fb-q2').innerHTML = `<strong>Examiner Mark: ${q2Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Line-by-line translation [1], halts immediately at first error allowing variable inspection [1]; (b) Creates executable .exe [1], runs faster [1], protects source code intellectual property [1].</div>`;
+
+  // --- Q3 (6 Marks) ---
+  const q3a = (document.getElementById('ans-q3-a').value || '').toLowerCase();
+  let q3aScore = evalRegex(q3a, [/syntax highlight|colour|color/i, /distinguish|keyword|error/i], 2);
+
+  const q3b = (document.getElementById('ans-q3-b').value || '').toLowerCase();
+  let q3bScore = evalRegex(q3b, [/single step|statement by statement|line by line/i, /breakpoint|halt|pause/i, /watch|variable|inspect/i], 4);
+
+  const q3Score = q3aScore + q3bScore;
+  breakdown['Q3 (IDE Features)'] = `${q3Score} / 6 Marks`;
+  totalScore += q3Score;
+  document.getElementById('fb-q3').className = 'feedback-box show';
+  document.getElementById('fb-q3').innerHTML = `<strong>Examiner Mark: ${q3Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Syntax highlighting [1] displays keywords/strings in distinct colours [1]; (b) Single stepping [2] executes line-by-line; Breakpoints [2] pauses execution at a line; Watch window [2] tracks variables in real-time.</div>`;
+
+  // --- Q4 (6 Marks) ---
+  const q4a = (document.getElementById('ans-q4-a').value || '').toLowerCase();
+  let q4aScore = evalRegex(q4a, [/fragment|scatter/i, /contiguous|adjacent|group/i, /free space/i, /reduc.*head movement|seek time|faster access/i], 4);
+
+  const q4b = (document.getElementById('ans-q4-b').value || '').toLowerCase();
+  let q4bScore = evalRegex(q4b, [/full.*all files|entire/i, /incremental.*modified|changed|since last/i], 2);
+
+  const q4Score = q4aScore + q4bScore;
+  breakdown['Q4 (Defragmentation & Backups)'] = `${q4Score} / 6 Marks`;
+  totalScore += q4Score;
+  document.getElementById('fb-q4').className = 'feedback-box show';
+  document.getElementById('fb-q4').innerHTML = `<strong>Examiner Mark: ${q4Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Rearranges fragmented blocks into contiguous sectors [1], groups free space [1], reduces read/write head movement [1], speeds up access [1]; (b) Full copies all files [1]; Incremental copies only modified files [1].</div>`;
+
+  // --- Q5 (6 Marks) ---
+  let q5Score = 0;
+  if ((document.getElementById('ans-q5-bit1').value || '').trim() === '1') q5Score += 1;
+  if ((document.getElementById('ans-q5-bit2').value || '').trim() === '0') q5Score += 1;
+  const colVal = (document.getElementById('ans-q5-col').value || '').toLowerCase();
+  if (colVal.includes('col')) q5Score += 1;
+  const corrVal = (document.getElementById('ans-q5-corr').value || '').toLowerCase();
+  if (corrVal.includes('corr')) q5Score += 1;
+
+  const q5b = (document.getElementById('ans-q5-b').value || '').toLowerCase();
+  q5Score += evalRegex(q5b, [/even number of bits|two bits|multiple bits/i, /undetect|cannot detect/i], 2);
+
+  breakdown['Q5 (Parity Check & Block)'] = `${q5Score} / 6 Marks`;
+  totalScore += q5Score;
+  document.getElementById('fb-q5').className = 'feedback-box show';
+  document.getElementById('fb-q5').innerHTML = `<strong>Examiner Mark: ${q5Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Bit1 = 1 [1], Bit2 = 0 [1], Column [1], Corrected [1]; (b) If an even number of bits flip, parity remains unchanged and the error goes undetected [2].</div>`;
+
+  // --- Q6 (8 Marks) ---
+  let q6Score = 0;
+  if (document.getElementById('ans-q6-v1').value === 'range') q6Score += 1;
+  if (document.getElementById('ans-q6-v2').value === 'format') q6Score += 1;
+  if (document.getElementById('ans-q6-v3').value === 'length') q6Score += 1;
+  if (document.getElementById('ans-q6-v4').value === 'presence') q6Score += 1;
+
+  const q6b = (document.getElementById('ans-q6-b').value || '').toLowerCase();
+  q6Score += evalRegex(q6b, [/double entry|visual check/i, /entered twice|compared|reject if not match/i], 4);
+
+  breakdown['Q6 (Validation & Verification)'] = `${q6Score} / 8 Marks`;
+  totalScore += q6Score;
+  document.getElementById('fb-q6').className = 'feedback-box show';
+  document.getElementById('fb-q6').innerHTML = `<strong>Examiner Mark: ${q6Score} / 8 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Range [1], Format [1], Length [1], Presence [1]; (b) Double-entry / Visual check [2]; In double-entry, data is keyed in twice and compared [2].</div>`;
+
+  // --- Q7 (8 Marks) ---
+  const q7a = (document.getElementById('ans-q7-a').value || '').toLowerCase();
+  let q7aScore = evalRegex(q7a, [
+    /inspect.*packet|filter/i,
+    /ip address|port|header/i,
+    /rule|criteria|policy/i,
+    /block|drop|prevent intrusion/i
+  ], 4);
+
+  const q7b = (document.getElementById('ans-q7-b').value || '').toLowerCase();
+  let q7bScore = evalRegex(q7b, [
+    /cannot be forgotten|lost|unique/i,
+    /difficult to forge|steal/i,
+    /cannot be changed|injury|lighting|false reject/i
+  ], 4);
+
+  const q7Score = q7aScore + q7bScore;
+  breakdown['Q7 (Firewalls & Biometrics)'] = `${q7Score} / 8 Marks`;
+  totalScore += q7Score;
+  document.getElementById('fb-q7').className = 'feedback-box show';
+  document.getElementById('fb-q7').innerHTML = `<strong>Examiner Mark: ${q7Score} / 8 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Inspects packets [1], checks IP/port [1], compares with security rules [1], blocks unauthorized packets [1]; (b) Cannot be forgotten [1], unique to person [1], drawback: cannot be changed if compromised / false rejection [2].</div>`;
+
+  // --- Q8 (6 Marks) ---
+  const q8 = (document.getElementById('ans-q8').value || '').toLowerCase();
+  let q8Score = evalRegex(q8, [
+    /scramble|ciphertext|unreadable/i,
+    /cannot understand without key/i,
+    /symmetric.*single|shared|same key/i,
+    /asymmetric.*public.*private|key pair/i
+  ], 6);
+
+  breakdown['Q8 (Encryption)'] = `${q8Score} / 6 Marks`;
+  totalScore += q8Score;
+  document.getElementById('fb-q8').className = 'feedback-box show';
+  document.getElementById('fb-q8').innerHTML = `<strong>Examiner Mark: ${q8Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> Scrambles data into ciphertext [1], unreadable without key [1]; Symmetric uses single shared key [2]; Asymmetric uses Public key to encrypt and Private key to decrypt [2].</div>`;
+
+  // POPULATE REPORT MODAL
+  const percent = Math.round((totalScore / maxScore) * 100);
+  document.getElementById('rep-score').innerText = `${totalScore} / ${maxScore}`;
+  document.getElementById('rep-percent').innerText = `${percent}%`;
+
+  let gradeStr = "";
+  let statusStr = "";
+  let gradeColor = "";
+
+  if (percent >= 66) {
+    gradeStr = "GRADE A / A*";
+    statusStr = "EXCEEDED TARGET 🌟";
+    gradeColor = "#059669";
+  } else if (percent >= 57) {
+    gradeStr = "GRADE B";
+    statusStr = "EXCEEDED TARGET 👍";
+    gradeColor = "#2563eb";
+  } else if (percent >= 51) {
+    gradeStr = "GRADE C (MILESTONE PASSED)";
+    statusStr = "TARGET ACHIEVED ✅";
+    gradeColor = "#16a34a";
+  } else if (percent >= 45) {
+    gradeStr = "GRADE D (NEAR TARGET)";
+    statusStr = "REVIEW NEEDED ⚠️";
+    gradeColor = "#d97706";
+  } else {
+    gradeStr = "GRADE E / UNGRADED";
+    statusStr = "REVISION REQUIRED ❌";
+    gradeColor = "#dc2626";
+  }
+
+  const gEl = document.getElementById('rep-grade');
+  gEl.innerText = gradeStr;
+  gEl.style.color = gradeColor;
+
+  const sEl = document.getElementById('rep-status');
+  sEl.innerText = statusStr;
+  sEl.style.color = gradeColor;
+
+  // Build Export Text
+  let exportSummary = `=== CAMBRIDGE 9618 AS LEVEL: MASTER PAST PAPER TEST (2024-2026: CH 7 & 8) ===\n`;
+  exportSummary += `Date: ${new Date().toLocaleDateString()} | Untimed Master Assessment\n`;
+  exportSummary += `Target Milestone: Grade C (>= 51%)\n`;
+  exportSummary += `TOTAL SCORE: ${totalScore} / ${maxScore} Marks (${percent}%)\n`;
+  exportSummary += `PREDICTED GRADE: ${gradeStr}\n`;
+  exportSummary += `MILESTONE STATUS: ${statusStr}\n\n`;
+  exportSummary += `--- SECTION BREAKDOWN ---\n`;
+  for (const [sec, sc] of Object.entries(breakdown)) {
+    exportSummary += `• ${sec}: ${sc}\n`;
+  }
+  exportSummary += `\n--- CANDIDATE RECORD ---\n`;
+  exportSummary += `Q1: ${q1.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q2: (a) ${q2a.replace(/\n/g, ' ')} | (b) ${q2b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q3: (a) ${q3a.replace(/\n/g, ' ')} | (b) ${q3b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q4: (a) ${q4a.replace(/\n/g, ' ')} | (b) ${q4b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q5: (a) bit1=${document.getElementById('ans-q5-bit1').value}, bit2=${document.getElementById('ans-q5-bit2').value}, col=${colVal}, corr=${corrVal} | (b) ${q5b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q6: (a) v1=${document.getElementById('ans-q6-v1').value}, v2=${document.getElementById('ans-q6-v2').value}, v3=${document.getElementById('ans-q6-v3').value}, v4=${document.getElementById('ans-q6-v4').value} | (b) ${q6b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q7: (a) ${q7a.replace(/\n/g, ' ')} | (b) ${q7b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q8: ${q8.replace(/\n/g, ' ')}\n`;
+  exportSummary += `\n====================================================================`;
+
+  document.getElementById('export-text').value = exportSummary;
+  document.getElementById('report-modal').style.display = 'block';
+  document.getElementById('report-modal').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copyReport() {
+  const text = document.getElementById('export-text');
+  text.select();
+  document.execCommand('copy');
+  alert('📋 Copied Chapter 7 & 8 exam summary to clipboard! You can now paste it into the chat with Antigravity.');
+}
+
+function downloadReportTxt() {
+  const content = document.getElementById('export-text').value;
+  if (!content) {
+    alert('Please submit the exam first!');
+    return;
+  }
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Master_Exam_Ch7_8_${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

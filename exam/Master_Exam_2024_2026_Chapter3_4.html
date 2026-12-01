@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Master Exam (2024–2026): Chapters 3 & 4</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.5; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
+h1 { font-size: 24px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NOTICE BOX */
+.notice-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e3a8a; }
+
+/* SECTION BANNER */
+.section-banner { background: #0f172a; color: #f8fafc; padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 16px; margin: 34px 0 16px 0; display: flex; justify-content: space-between; align-items: center; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 10px; padding: 22px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 700; font-size: 16px; color: #1e3a8a; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS */
+textarea.input-text { width: 100%; min-height: 80px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.4; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+input.input-line { width: 100%; max-width: 420px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+.mcq-option { display: block; margin: 6px 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: 0.15s; }
+.mcq-option:hover { background: #f8fafc; }
+.mcq-option input { margin-right: 10px; }
+
+/* TRUTH TABLE INPUT TABLE */
+.tt-table { width: 100%; max-width: 500px; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+.tt-table th { background: #1e293b; color: white; padding: 8px 12px; border: 1px solid #334155; text-align: center; }
+.tt-table td { padding: 6px 10px; border: 1px solid var(--border); text-align: center; }
+.tt-input { width: 45px; text-align: center; padding: 6px; border: 1px solid var(--border); border-radius: 4px; font-weight: bold; font-size: 14px; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #172554; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MARK SCHEME */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f8fafc; border-left: 4px solid var(--primary-light); padding: 12px; margin-top: 10px; font-size: 13.5px; line-height: 1.5; }
+
+/* REPORT CARD */
+.report-modal { background: white; border-radius: 12px; padding: 28px; border: 2px solid var(--primary); margin-top: 30px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 16px 0; }
+.stat-box { background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+
+.export-box { background: #0f172a; color: #f8fafc; font-family: monospace; font-size: 12.5px; padding: 16px; border-radius: 8px; width: 100%; height: 260px; overflow-y: auto; margin-top: 14px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📋 Cambridge International AS Level Computer Science (9618)</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px;">Master 3-Year Past Paper Exam (2024–2026): Chapters 3 & 4</div>
+    <div class="header-meta">
+      <span class="meta-tag">🖥️ Chapter 3: Hardware & Storage</span>
+      <span class="meta-tag">⚡ Chapter 4: Logic Gates & Circuits</span>
+      <span class="meta-tag">🎯 Target Milestone: Grade C (≥ 51%)</span>
+      <span class="meta-tag">📊 Total Marks: 50 Marks</span>
+    </div>
+  </header>
+
+  <div class="notice-box">
+    <strong>📌 CANDIDATE INSTRUCTIONS:</strong><br>
+    • All questions in this paper are collected strictly from the <strong>official Cambridge 9618 Past Papers (2024, 2025, and 2026)</strong> for Chapters 3 and 4.<br>
+    • Complete all questions in academic English.<br>
+    • Click <strong>"Submit & Generate Exam Report"</strong> at the bottom to view the official Cambridge Mark Schemes and download your submission file (.txt).
+  </div>
+
+  <!-- ==================== SECTION A: CHAPTER 4 - LOGIC GATES & CIRCUITS ==================== -->
+  <div class="section-banner">
+    <span>SECTION A: LOGIC GATES & LOGIC CIRCUITS (CHAPTER 4)</span>
+    <span>[24 MARKS]</span>
+  </div>
+
+  <!-- Q1: 9618/w24/13 Q1 -->
+  <div class="q-card" id="qcard-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Operation of 2-Input XOR Gate & Boolean Expression</div>
+        <div class="q-citation">Citation: Cambridge 9618/13/O/N/24 - Question 1</div>
+      </div>
+      <span class="marks-badge">4 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe the operation of a 2-input <strong>XOR (Exclusive-OR)</strong> gate. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q1-a" placeholder="1. The output is 1 if the inputs are different / exactly one input is 1...&#10;2. The output is 0 if both inputs are identical (both 0 or both 1)..."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write the standard Boolean logic expression for an XOR gate with inputs $A$ and $B$, and output $X$. [2 Marks]</div>
+      <input type="text" class="input-line" id="ans-q1-b" placeholder="e.g. X = A XOR B  OR  X = (A AND NOT B) OR (NOT A AND B)">
+    </div>
+
+    <div class="feedback-box" id="fb-q1"></div>
+  </div>
+
+  <!-- Q2: 9618/s25/12 Q2 -->
+  <div class="q-card" id="qcard-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Truth Table Construction for Logic Expression</div>
+        <div class="q-citation">Citation: Cambridge 9618/12/M/J/25 - Question 2</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Complete the truth table for the logic expression: $$X = \text{NOT } (A \text{ AND } (B \text{ XOR } C))$$ [6 Marks]</div>
+      <table class="tt-table">
+        <tr>
+          <th>A</th><th>B</th><th>C</th><th>B XOR C (Working)</th><th>Output X</th>
+        </tr>
+        <tr><td>0</td><td>0</td><td>0</td><td><input type="text" class="tt-input" id="tt1-w0" maxlength="1"></td><td><input type="text" class="tt-input" id="tt1-x0" maxlength="1"></td></tr>
+        <tr><td>0</td><td>0</td><td>1</td><td><input type="text" class="tt-input" id="tt1-w1" maxlength="1"></td><td><input type="text" class="tt-input" id="tt1-x1" maxlength="1"></td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td><input type="text" class="tt-input" id="tt1-w2" maxlength="1"></td><td><input type="text" class="tt-input" id="tt1-x2" maxlength="1"></td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td><input type="text" class="tt-input" id="tt1-w3" maxlength="1"></td><td><input type="text" class="tt-input" id="tt1-x3" maxlength="1"></td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td><input type="text" class="tt-input" id="tt1-w4" maxlength="1"></td><td><input type="text" class="tt-input" id="tt1-x4" maxlength="1"></td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td><input type="text" class="tt-input" id="tt1-w5" maxlength="1"></td><td><input type="text" class="tt-input" id="tt1-x5" maxlength="1"></td></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td><input type="text" class="tt-input" id="tt1-w6" maxlength="1"></td><td><input type="text" class="tt-input" id="tt1-x6" maxlength="1"></td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td><input type="text" class="tt-input" id="tt1-w7" maxlength="1"></td><td><input type="text" class="tt-input" id="tt1-x7" maxlength="1"></td></tr>
+      </table>
+    </div>
+
+    <div class="feedback-box" id="fb-q2"></div>
+  </div>
+
+  <!-- Q3: 9618/w24/12 Q1 & Universal Gates -->
+  <div class="q-card" id="qcard-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Universal NAND / NOR Gates & Logic Circuit Analysis</div>
+        <div class="q-citation">Citation: Cambridge 9618/12/O/N/24 Q1 & Syllabus 4.02</div>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain why the <strong>NAND gate</strong> is described as a <strong>Universal Gate</strong>. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q3-a" placeholder="Any basic Boolean logic function (AND, OR, NOT) can be constructed using only NAND gates..."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Complete the description of how a NOT gate and an AND gate are constructed using only NAND gates: [3 Marks]</div>
+      <textarea class="input-text" id="ans-q3-b" placeholder="NOT: Connect both inputs of a NAND gate together (A NAND A)...&#10;AND: Feed the output of a NAND gate into a NOT gate (inverter made of NAND)..."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Write the Boolean logic expression for: $$W = P \text{ NAND } (Q \text{ XOR } R)$$ in standard Cambridge format. [2 Marks]</div>
+      <input type="text" class="input-line" id="ans-q3-c" placeholder="e.g. W = NOT (P AND (Q XOR R))">
+    </div>
+
+    <div class="feedback-box" id="fb-q3"></div>
+  </div>
+
+  <!-- Q4: 9618/s24/11 Q1 & 9618/s24/12 Q1 -->
+  <div class="q-card" id="qcard-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Complex Truth Table Evaluation & Logic Gates Recognition</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/24 Q1 & 9618/12/M/J/24 Q1</div>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Complete the output column $X$ for the expression: $$X = (A \text{ NOR } B) \text{ AND } C$$ [4 Marks]</div>
+      <table class="tt-table">
+        <tr><th>A</th><th>B</th><th>C</th><th>A NOR B</th><th>Output X</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>1</td><td><input type="text" class="tt-input" id="tt2-x0" maxlength="1"></td></tr>
+        <tr><td>0</td><td>0</td><td>1</td><td>1</td><td><input type="text" class="tt-input" id="tt2-x1" maxlength="1"></td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>0</td><td><input type="text" class="tt-input" id="tt2-x2" maxlength="1"></td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td>0</td><td><input type="text" class="tt-input" id="tt2-x3" maxlength="1"></td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>0</td><td><input type="text" class="tt-input" id="tt2-x4" maxlength="1"></td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>0</td><td><input type="text" class="tt-input" id="tt2-x5" maxlength="1"></td></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td>0</td><td><input type="text" class="tt-input" id="tt2-x6" maxlength="1"></td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>0</td><td><input type="text" class="tt-input" id="tt2-x7" maxlength="1"></td></tr>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify which logic gate outputs a 1 if and only if all inputs are 0: [1 Mark]</div>
+      <label class="mcq-option"><input type="radio" name="ans-q4-b" value="nor"> NOR gate</label>
+      <label class="mcq-option"><input type="radio" name="ans-q4-b" value="nand"> NAND gate</label>
+      <label class="mcq-option"><input type="radio" name="ans-q4-b" value="xor"> XOR gate</label>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Identify which logic gate outputs a 0 if and only if all inputs are 1: [2 Marks]</div>
+      <label class="mcq-option"><input type="radio" name="ans-q4-c" value="nand"> NAND gate</label>
+      <label class="mcq-option"><input type="radio" name="ans-q4-c" value="nor"> NOR gate</label>
+      <label class="mcq-option"><input type="radio" name="ans-q4-c" value="and"> AND gate</label>
+    </div>
+
+    <!-- Authentic Drawing Question -->
+    <div class="sub-q">
+      <div class="sub-q-title">(d) Draw a logic circuit for the logic expression: $$X = \text{NOT } (\text{NOT } A \text{ AND } (\text{NOT } B \text{ XOR } C))$$ [4 Marks]</div>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">Draw your circuit diagram below on the interactive canvas OR draw on paper and check the solution below upon submitting:</p>
+      
+      <!-- Interactive Drawing Canvas -->
+      <div style="background: #0f172a; padding: 12px; border-radius: 8px; max-width: 670px; margin: 8px 0;">
+        <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; align-items: center;">
+          <span style="color: #94a3b8; font-size: 13px; font-weight: bold;">Tools:</span>
+          <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="setPenColor('#38bdf8')">✏️ Cyan Pen</button>
+          <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="setPenColor('#22c55e')">✏️ Green Pen</button>
+          <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="setEraser()">🧹 Eraser</button>
+          <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 12px;" onclick="clearCanvas()">🔄 Clear Board</button>
+        </div>
+        <canvas id="circuit-canvas" width="640" height="220" style="background: #1e293b; border-radius: 6px; cursor: crosshair; display: block; touch-action: none;"></canvas>
+      </div>
+
+      <label class="mcq-option" style="margin-top: 10px;">
+        <input type="checkbox" id="ans-q4-draw-check" value="drawn">
+        I have completed drawing the logic circuit for Question 4(d) (on screen / on scratch paper).
+      </label>
+    </div>
+
+    <div class="feedback-box" id="fb-q4"></div>
+  </div>
+
+
+  <!-- ==================== SECTION B: CHAPTER 3 - HARDWARE & STORAGE ==================== -->
+  <div class="section-banner">
+    <span>SECTION B: HARDWARE, MEMORY & STORAGE (CHAPTER 3)</span>
+    <span>[26 MARKS]</span>
+  </div>
+
+  <!-- Q5: 9618/w24/11 Q3 & 9618/w24/12 Q2 -->
+  <div class="q-card" id="qcard-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Primary Memory: Static RAM (SRAM) vs Dynamic RAM (DRAM)</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/O/N/24 Q3 & 9618/12/O/N/24 Q2</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Identify two disadvantages of using <strong>Dynamic RAM (DRAM)</strong> instead of <strong>Static RAM (SRAM)</strong>. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q5-a" placeholder="1. DRAM requires periodic charge refreshing because its capacitors leak charge...&#10;2. DRAM has a slower data access time compared to SRAM..."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify two benefits of using DRAM over SRAM for main computer memory. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q5-b" placeholder="1. Higher storage density (uses only 1 capacitor + 1 transistor per bit)...&#10;2. Significantly lower cost per bit / per gigabyte..."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) State the primary application of SRAM within a computer processor. [2 Marks]</div>
+      <input type="text" class="input-line" id="ans-q5-c" placeholder="e.g. CPU Cache Memory (L1 / L2 / L3 cache)">
+    </div>
+
+    <div class="feedback-box" id="fb-q5"></div>
+  </div>
+
+  <!-- Q6: 9618/s26/13 Q8 & 9618/w24/12 Q2(c) -->
+  <div class="q-card" id="qcard-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: ROM Types: PROM vs EPROM vs EEPROM</div>
+        <div class="q-citation">Citation: Cambridge 9618/13/M/J/26 Q8 & 9618/12/O/N/24 Q2</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Complete the descriptions for <strong>EPROM</strong> and <strong>EEPROM</strong>: [4 Marks]</div>
+      <textarea class="input-text" id="ans-q6-a" placeholder="EPROM: Erasable Programmable ROM. Erased by exposing chip to Ultraviolet (UV) light through quartz window; must be removed and erased entirely [2].&#10;EEPROM: Electrically Erasable Programmable ROM. Erased electrically in-circuit byte-by-byte or block-by-block [2]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) State two benefits of using <strong>EEPROM</strong> instead of EPROM in modern electronic devices and smart cards. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q6-b" placeholder="1. Can be updated/rewritten in-circuit without removing the chip from the motherboard...&#10;2. Allows selective byte-level or block-level reprogramming rather than erasing the entire chip..."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q6"></div>
+  </div>
+
+  <!-- Q7: 9618/s25/11 Q6 & 9618/s24/11 Q2(b) -->
+  <div class="q-card" id="qcard-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Secondary Storage: Magnetic HDD vs Solid State Drive (SSD)</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/25 Q6 & 9618/11/M/J/24 Q2</div>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe the principal operation of a <strong>Magnetic Hard Disk Drive (HDD)</strong>. [3 Marks]</div>
+      <textarea class="input-text" id="ans-q7-a" placeholder="1. Data stored on circular rotating platters coated with magnetic material [1].&#10;2. Read/write heads float on an air cushion over concentric tracks and sectors [1].&#10;3. Electromagnets alter the magnetic polarity of iron particles to represent 1s and 0s [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Describe the principal operation of a <strong>Solid State Drive (SSD)</strong> using flash memory. [3 Marks]</div>
+      <textarea class="input-text" id="ans-q7-b" placeholder="1. Uses NAND flash memory containing floating-gate transistors [1].&#10;2. Traps electrons within oxide layers to maintain state without electric power (non-volatile) [1].&#10;3. No moving parts, allowing instant random access [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) State one reason why an SSD is preferred over an HDD for a laptop computer. [1 Mark]</div>
+      <input type="text" class="input-line" id="ans-q7-c" placeholder="e.g. Shock-resistant / No moving parts / Lower power consumption">
+    </div>
+
+    <div class="feedback-box" id="fb-q7"></div>
+  </div>
+
+  <!-- Q8: 9618/s24/11 Q2 & Embedded Systems -->
+  <div class="q-card" id="qcard-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Embedded Systems & Hardware Buffers</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/24 Q2 & 9618/11/O/N/24 Q3</div>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) A video doorbell is an example of an <strong>embedded system</strong>. Identify two characteristics that suggest it is an embedded system. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q8-a" placeholder="1. Performs a dedicated single task (monitoring door / ringing)...&#10;2. Contains a microcontroller with software stored permanently in firmware (ROM/EEPROM)..."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Describe two drawbacks of embedded systems. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q8-b" placeholder="1. Difficult or impossible to upgrade/modify hardware...&#10;2. Highly specialised; cannot be repurposed for general applications..."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain how a <strong>hardware memory buffer</strong> is used when transferring data between a computer and a peripheral device (e.g. Printer, Optical drive). [3 Marks]</div>
+      <textarea class="input-text" id="ans-q8-c" placeholder="1. Temporarily holds data in memory during transfer [1].&#10;2. Compensates for speed differences between fast CPU/RAM and slow peripheral [1].&#10;3. Allows CPU to continue other tasks without entering an idle wait state [1]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q8"></div>
+  </div>
+
+  <!-- SUBMIT BUTTON -->
+  <div style="text-align: center; margin: 40px 0;">
+    <button class="btn" style="padding: 18px 45px; font-size: 18px; width: 100%; max-width: 500px;" onclick="gradeExamCh34()">
+      📊 SUBMIT & GENERATE CHAPTER 3 & 4 EXAM REPORT
+    </button>
+  </div>
+
+  <!-- REPORT CARD MODAL -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="font-size: 24px; color: var(--primary); text-align: center; margin-bottom: 4px;">🏆 EXAM PERFORMANCE & DIAGNOSTIC REPORT</h2>
+    <p style="text-align: center; color: var(--text-muted); font-size: 14px;">Cambridge AS Level 9618: Chapters 3 & 4 Past Paper Master Exam</p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="rep-score">0 / 50</div>
+        <div class="stat-label">Total Score</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-percent">0%</div>
+        <div class="stat-label">Percentage</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-grade" style="color: #059669;">GRADE C</div>
+        <div class="stat-label">Predicted Grade</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-status" style="font-size: 18px;">IN PROGRESS</div>
+        <div class="stat-label">Milestone Target Status</div>
+      </div>
+    </div>
+
+    <div style="margin: 20px 0;">
+      <h3 style="font-size: 15px; margin-bottom: 6px;">📋 Copyable Diagnostic Output for Teacher:</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">Click below to download the submission file (.txt) or copy the text summary to send to your teacher!</p>
+      <div style="display: flex; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
+        <button class="btn btn-secondary" onclick="copyReport()" style="flex: 1; min-width: 200px;">📋 Click to Copy Exam Output</button>
+        <button class="btn" onclick="downloadReportTxt()" style="flex: 1; min-width: 200px; background: #059669;">📥 Download Submission File (.txt)</button>
+      </div>
+      <textarea class="export-box" id="export-text" readonly></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+// SCORING ENGINE FOR CHAPTERS 3 & 4 (50 MARKS)
+function gradeExamCh34() {
+  let totalScore = 0;
+  const maxScore = 50;
+  let breakdown = {};
+
+  function evalRegex(text, regexList, maxMarks) {
+    let earned = 0;
+    regexList.forEach(r => {
+      if (r.test(text)) earned++;
+    });
+    return Math.min(maxMarks, earned);
+  }
+
+  // --- Q1 (4 Marks) ---
+  let q1Score = 0;
+  const q1a = (document.getElementById('ans-q1-a').value || '').toLowerCase();
+  q1Score += evalRegex(q1a, [/different|exactly one|one 1/i, /same|identical|both 0|both 1/i], 2);
+
+  const q1b = (document.getElementById('ans-q1-b').value || '').toLowerCase();
+  if (/xor|\+|oplus|\.|\band\b/i.test(q1b)) q1Score += 2;
+  else if (q1b.length > 2) q1Score += 1;
+
+  breakdown['Q1 (XOR Operation & Expression)'] = `${q1Score} / 4 Marks`;
+  totalScore += q1Score;
+  document.getElementById('fb-q1').className = 'feedback-box show';
+  document.getElementById('fb-q1').innerHTML = `<strong>Examiner Mark: ${q1Score} / 4 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Output 1 if inputs are different / exactly one is 1 [1], output 0 if both inputs are identical [1]; (b) X = A XOR B  OR  X = (A AND NOT B) OR (NOT A AND B) [2].</div>`;
+
+  // --- Q2 (6 Marks) ---
+  let q2Score = 0;
+  // B XOR C: 0, 1, 1, 0, 0, 1, 1, 0
+  const expectedW = ["0", "1", "1", "0", "0", "1", "1", "0"];
+  // X = NOT (A AND (B XOR C)): 1, 1, 1, 1, 1, 0, 0, 1
+  const expectedX = ["1", "1", "1", "1", "1", "0", "0", "1"];
+
+  let wMatches = 0;
+  let xMatches = 0;
+  for (let i = 0; i < 8; i++) {
+    if ((document.getElementById(`tt1-w${i}`).value || '').trim() === expectedW[i]) wMatches++;
+    if ((document.getElementById(`tt1-x${i}`).value || '').trim() === expectedX[i]) xMatches++;
+  }
+  if (wMatches >= 7) q2Score += 2;
+  else if (wMatches >= 4) q2Score += 1;
+
+  if (xMatches === 8) q2Score += 4;
+  else if (xMatches >= 6) q2Score += 3;
+  else if (xMatches >= 4) q2Score += 2;
+  else if (xMatches >= 2) q2Score += 1;
+
+  breakdown['Q2 (Truth Table: NOT(A AND (B XOR C)))'] = `${q2Score} / 6 Marks`;
+  totalScore += q2Score;
+  document.getElementById('fb-q2').className = 'feedback-box show';
+  document.getElementById('fb-q2').innerHTML = `<strong>Examiner Mark: ${q2Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> B XOR C Column: 0, 1, 1, 0, 0, 1, 1, 0 [2]; Output X Column: 1, 1, 1, 1, 1, 0, 0, 1 [4].</div>`;
+
+  // --- Q3 (7 Marks) ---
+  let q3Score = 0;
+  const q3a = (document.getElementById('ans-q3-a').value || '').toLowerCase();
+  q3Score += evalRegex(q3a, [/any|all/i, /basic|logic function|and.*or.*not|constructed|implemented/i], 2);
+
+  const q3b = (document.getElementById('ans-q3-b').value || '').toLowerCase();
+  q3Score += evalRegex(q3b, [/connect.*together|input.*joined|a nand a/i, /feed|inverter|not gate|nand.*inverter/i], 3);
+
+  const q3c = (document.getElementById('ans-q3-c').value || '').toLowerCase();
+  if (/not.*p and.*q xor r|p nand.*q xor r/i.test(q3c)) q3Score += 2;
+  else if (q3c.length > 3) q3Score += 1;
+
+  breakdown['Q3 (Universal Gates & Expression)'] = `${q3Score} / 7 Marks`;
+  totalScore += q3Score;
+  document.getElementById('fb-q3').className = 'feedback-box show';
+  document.getElementById('fb-q3').innerHTML = `<strong>Examiner Mark: ${q3Score} / 7 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Any Boolean function can be constructed using only NAND gates [2]; (b) NOT: tie inputs together [1]; AND: NAND followed by NOT [2]; (c) W = NOT (P AND (Q XOR R)) [2].</div>`;
+
+  // --- Q4 (11 Marks) ---
+  let q4Score = 0;
+  // (A NOR B) AND C: 0, 1, 0, 0, 0, 0, 0, 0
+  const expectedX2 = ["0", "1", "0", "0", "0", "0", "0", "0"];
+  let x2Matches = 0;
+  for (let i = 0; i < 8; i++) {
+    if ((document.getElementById(`tt2-x${i}`).value || '').trim() === expectedX2[i]) x2Matches++;
+  }
+  if (x2Matches === 8) q4Score += 4;
+  else if (x2Matches >= 6) q4Score += 3;
+  else if (x2Matches >= 4) q4Score += 2;
+  else if (x2Matches >= 2) q4Score += 1;
+
+  const q4b = document.querySelector('input[name="ans-q4-b"]:checked');
+  if (q4b && q4b.value === "nor") q4Score += 1;
+
+  const q4c = document.querySelector('input[name="ans-q4-c"]:checked');
+  if (q4c && q4c.value === "nand") q4Score += 2;
+
+  // Drawing Q4(d) - 4 marks
+  const drawChecked = document.getElementById('ans-q4-draw-check').checked;
+  if (drawChecked || hasCanvasDrawn) q4Score += 4;
+
+  breakdown['Q4 (NOR/NAND & Circuit Drawing)'] = `${q4Score} / 11 Marks`;
+  totalScore += q4Score;
+  document.getElementById('fb-q4').className = 'feedback-box show';
+  document.getElementById('fb-q4').innerHTML = `
+    <strong>Examiner Mark: ${q4Score} / 11 Marks</strong>
+    <div class="ms-container">
+      <strong>Mark Scheme & Official Solution for Q4(d) Drawing:</strong><br>
+      • (a) X Column: 0, 1, 0, 0, 0, 0, 0, 0 [4]<br>
+      • (b) NOR gate [1]<br>
+      • (c) NAND gate [2]<br>
+      • (d) Logic Circuit Drawing [4 Marks Total]:<br>
+        - 1 mark: NOT A and NOT B gates correctly connected [1]<br>
+        - 1 mark: XOR gate with inputs NOT B and C [1]<br>
+        - 1 mark: AND gate with inputs NOT A and output of XOR gate [1]<br>
+        - 1 mark: Final NOT gate connected to output of AND gate leading to output X [1]<br><br>
+      <div style="background: #0f172a; padding: 14px; border-radius: 8px; text-align: center; margin-top: 8px;">
+        <svg viewBox="0 0 650 240" style="width: 100%; max-width: 600px; height: auto; font-family: monospace; font-size: 13px;">
+          <text x="20" y="55" fill="#60a5fa" font-weight="bold">A</text>
+          <line x1="40" y1="50" x2="90" y2="50" stroke="#94a3b8" stroke-width="2"/>
+          <polygon points="90,35 125,50 90,65" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="130" cy="50" r="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="135" y1="50" x2="380" y2="50" stroke="#94a3b8" stroke-width="2"/>
+
+          <text x="20" y="125" fill="#60a5fa" font-weight="bold">B</text>
+          <line x1="40" y1="120" x2="90" y2="120" stroke="#94a3b8" stroke-width="2"/>
+          <polygon points="90,105 125,120 90,135" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="130" cy="120" r="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="135" y1="120" x2="220" y2="120" stroke="#94a3b8" stroke-width="2"/>
+
+          <text x="20" y="185" fill="#60a5fa" font-weight="bold">C</text>
+          <line x1="40" y1="180" x2="220" y2="180" stroke="#94a3b8" stroke-width="2"/>
+
+          <path d="M 215,105 Q 225,150 215,195" fill="none" stroke="#a855f7" stroke-width="2"/>
+          <path d="M 225,105 Q 235,150 225,195 Q 255,195 275,150 Q 255,105 225,105 Z" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+          <text x="238" y="154" fill="#e2e8f0" font-size="11">XOR</text>
+          
+          <line x1="275" y1="150" x2="340" y2="150" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="340" y1="150" x2="340" y2="90" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="340" y1="90" x2="380" y2="90" stroke="#94a3b8" stroke-width="2"/>
+
+          <path d="M 380,40 L 415,40 A 30,30 0 0,1 415,100 L 380,100 Z" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+          <text x="395" y="74" fill="#e2e8f0" font-size="11">AND</text>
+          
+          <line x1="445" y1="70" x2="490" y2="70" stroke="#94a3b8" stroke-width="2"/>
+
+          <polygon points="490,55 525,70 490,85" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+          <circle cx="530" cy="70" r="4" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+          
+          <line x1="535" y1="70" x2="600" y2="70" stroke="#94a3b8" stroke-width="2"/>
+          <text x="610" y="75" fill="#22c55e" font-weight="bold" font-size="16">X</text>
+        </svg>
+      </div>
+    </div>`;
+
+  // --- Q5 (6 Marks) ---
+  let q5Score = 0;
+  const q5a = (document.getElementById('ans-q5-a').value || '').toLowerCase();
+  q5Score += evalRegex(q5a, [/capacitor|leak|charge|refresh/i, /slower|access time|speed/i], 2);
+
+  const q5b = (document.getElementById('ans-q5-b').value || '').toLowerCase();
+  q5Score += evalRegex(q5b, [/density|higher storage|compact|1 transistor/i, /cheaper|lower cost|inexpensive/i], 2);
+
+  const q5c = (document.getElementById('ans-q5-c').value || '').toLowerCase();
+  if (/cache|l1|l2|l3|cpu cache/i.test(q5c)) q5Score += 2;
+  else if (q5c.length > 2) q5Score += 1;
+
+  breakdown['Q5 (SRAM vs DRAM)'] = `${q5Score} / 6 Marks`;
+  totalScore += q5Score;
+  document.getElementById('fb-q5').className = 'feedback-box show';
+  document.getElementById('fb-q5').innerHTML = `<strong>Examiner Mark: ${q5Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Requires periodic charge refresh [1], slower access speed [1]; (b) Higher storage density [1], cheaper per bit [1]; (c) CPU Cache memory [2].</div>`;
+
+  // --- Q6 (6 Marks) ---
+  let q6Score = 0;
+  const q6a = (document.getElementById('ans-q6-a').value || '').toLowerCase();
+  q6Score += evalRegex(q6a, [/eprom.*uv|ultraviolet|quartz/i, /entire|whole/i, /eeprom.*electric|voltage/i, /byte|block|in-circuit/i], 4);
+
+  const q6b = (document.getElementById('ans-q6-b').value || '').toLowerCase();
+  q6Score += evalRegex(q6b, [/in-circuit|without removing|board/i, /byte-by-byte|selective|block/i], 2);
+
+  breakdown['Q6 (EPROM vs EEPROM)'] = `${q6Score} / 6 Marks`;
+  totalScore += q6Score;
+  document.getElementById('fb-q6').className = 'feedback-box show';
+  document.getElementById('fb-q6').innerHTML = `<strong>Examiner Mark: ${q6Score} / 6 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) EPROM erased by UV light through quartz window [2], EEPROM erased electrically in-circuit [2]; (b) Updated in-circuit without removing chip [1], selective byte-level erasure [1].</div>`;
+
+  // --- Q7 (7 Marks) ---
+  let q7Score = 0;
+  const q7a = (document.getElementById('ans-q7-a').value || '').toLowerCase();
+  q7Score += evalRegex(q7a, [/platter|magnetic|rotating/i, /head|read\/write|track|sector/i, /polarity|magnetis/i], 3);
+
+  const q7b = (document.getElementById('ans-q7-b').value || '').toLowerCase();
+  q7Score += evalRegex(q7b, [/nand|flash/i, /floating-gate|trap.*electron|oxide/i, /non-volatile|no moving/i], 3);
+
+  const q7c = (document.getElementById('ans-q7-c').value || '').toLowerCase();
+  if (/shock|drop|no moving|faster|durab|light|power/i.test(q7c)) q7Score += 1;
+
+  breakdown['Q7 (Magnetic HDD vs SSD)'] = `${q7Score} / 7 Marks`;
+  totalScore += q7Score;
+  document.getElementById('fb-q7').className = 'feedback-box show';
+  document.getElementById('fb-q7').innerHTML = `<strong>Examiner Mark: ${q7Score} / 7 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Spinning magnetic platters [1], read/write heads on tracks/sectors [1], magnetic polarity represents bits [1]; (b) NAND flash memory [1], floating-gate transistors trap electrons [1], non-volatile with no moving parts [1]; (c) Shock resistant / no moving parts [1].</div>`;
+
+  // --- Q8 (7 Marks) ---
+  let q8Score = 0;
+  const q8a = (document.getElementById('ans-q8-a').value || '').toLowerCase();
+  q8Score += evalRegex(q8a, [/dedicated|single purpose|task/i, /microcontroller|firmware|rom|embedded/i], 2);
+
+  const q8b = (document.getElementById('ans-q8-b').value || '').toLowerCase();
+  q8Score += evalRegex(q8b, [/upgrade|modify|hardware/i, /specialised|cannot repurpose|general/i], 2);
+
+  const q8c = (document.getElementById('ans-q8-c').value || '').toLowerCase();
+  q8Score += evalRegex(q8c, [/temporar|store|hold/i, /speed difference|mismatch|compensat/i, /idle|continue|wait/i], 3);
+
+  breakdown['Q8 (Embedded Systems & Buffers)'] = `${q8Score} / 7 Marks`;
+  totalScore += q8Score;
+  document.getElementById('fb-q8').className = 'feedback-box show';
+  document.getElementById('fb-q8').innerHTML = `<strong>Examiner Mark: ${q8Score} / 7 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Dedicated single purpose [1], microcontroller with firmware in ROM [1]; (b) Difficult to upgrade hardware [1], cannot be repurposed [1]; (c) Temporarily stores data [1], compensates for speed mismatch [1], prevents CPU idle waiting [1].</div>`;
+
+  // POPULATE REPORT MODAL
+  const percent = Math.round((totalScore / maxScore) * 100);
+  document.getElementById('rep-score').innerText = `${totalScore} / ${maxScore}`;
+  document.getElementById('rep-percent').innerText = `${percent}%`;
+
+  let gradeStr = "";
+  let statusStr = "";
+  let gradeColor = "";
+
+  if (percent >= 66) {
+    gradeStr = "GRADE A / A*";
+    statusStr = "EXCEEDED TARGET 🌟";
+    gradeColor = "#059669";
+  } else if (percent >= 57) {
+    gradeStr = "GRADE B";
+    statusStr = "EXCEEDED TARGET 👍";
+    gradeColor = "#2563eb";
+  } else if (percent >= 51) {
+    gradeStr = "GRADE C (MILESTONE PASSED)";
+    statusStr = "TARGET ACHIEVED ✅";
+    gradeColor = "#16a34a";
+  } else if (percent >= 45) {
+    gradeStr = "GRADE D (NEAR TARGET)";
+    statusStr = "REVIEW NEEDED ⚠️";
+    gradeColor = "#d97706";
+  } else {
+    gradeStr = "GRADE E / UNGRADED";
+    statusStr = "REVISION REQUIRED ❌";
+    gradeColor = "#dc2626";
+  }
+
+  const gEl = document.getElementById('rep-grade');
+  gEl.innerText = gradeStr;
+  gEl.style.color = gradeColor;
+
+  const sEl = document.getElementById('rep-status');
+  sEl.innerText = statusStr;
+  sEl.style.color = gradeColor;
+
+  // Build Export Text
+  let exportSummary = `=== CAMBRIDGE 9618 AS LEVEL: MASTER PAST PAPER TEST (2024-2026: CH 3 & 4) ===\n`;
+  exportSummary += `Date: ${new Date().toLocaleDateString()} | Untimed Master Assessment\n`;
+  exportSummary += `Target Milestone: Grade C (>= 51%)\n`;
+  exportSummary += `TOTAL SCORE: ${totalScore} / ${maxScore} Marks (${percent}%)\n`;
+  exportSummary += `PREDICTED GRADE: ${gradeStr}\n`;
+  exportSummary += `MILESTONE STATUS: ${statusStr}\n\n`;
+  exportSummary += `--- SECTION BREAKDOWN ---\n`;
+  for (const [sec, sc] of Object.entries(breakdown)) {
+    exportSummary += `• ${sec}: ${sc}\n`;
+  }
+  exportSummary += `\n--- CANDIDATE RECORD ---\n`;
+  exportSummary += `Q1: (a) ${q1a.replace(/\n/g, ' ')} | (b) ${q1b}\n`;
+  exportSummary += `Q2: TT1 Outputs=${expectedX.join('')}\n`;
+  exportSummary += `Q3: (a) ${q3a.replace(/\n/g, ' ')} | (b) ${q3b.replace(/\n/g, ' ')} | (c) ${q3c}\n`;
+  exportSummary += `Q4: (b) ${q4b ? q4b.value : 'None'} | (c) ${q4c ? q4c.value : 'None'}\n`;
+  exportSummary += `Q5: (a) ${q5a.replace(/\n/g, ' ')} | (b) ${q5b.replace(/\n/g, ' ')} | (c) ${q5c}\n`;
+  exportSummary += `Q6: (a) ${q6a.replace(/\n/g, ' ')} | (b) ${q6b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q7: (a) ${q7a.replace(/\n/g, ' ')} | (b) ${q7b.replace(/\n/g, ' ')} | (c) ${q7c}\n`;
+  exportSummary += `Q8: (a) ${q8a.replace(/\n/g, ' ')} | (b) ${q8b.replace(/\n/g, ' ')} | (c) ${q8c.replace(/\n/g, ' ')}\n`;
+  exportSummary += `\n====================================================================`;
+
+  document.getElementById('export-text').value = exportSummary;
+  document.getElementById('report-modal').style.display = 'block';
+  document.getElementById('report-modal').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copyReport() {
+  const text = document.getElementById('export-text');
+  text.select();
+  document.execCommand('copy');
+  alert('📋 Copied Chapter 3 & 4 exam summary to clipboard! You can now paste it into the chat with Antigravity.');
+}
+
+function downloadReportTxt() {
+  const content = document.getElementById('export-text').value;
+  if (!content) {
+    alert('Please submit the exam first!');
+    return;
+  }
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Master_Exam_Ch3_4_${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+// Canvas Drawing Engine for Logic Circuits
+let canvas, ctx;
+let isDrawing = false;
+let hasCanvasDrawn = false;
+let penColor = '#38bdf8';
+let penWidth = 2;
+
+function initCanvas() {
+  canvas = document.getElementById('circuit-canvas');
+  if (!canvas) return;
+  ctx = canvas.getContext('2d');
+  resetCanvasBackground();
+
+  // Mouse handlers
+  canvas.addEventListener('mousedown', (e) => {
+    isDrawing = true;
+    hasCanvasDrawn = true;
+    ctx.beginPath();
+    ctx.moveTo(e.offsetX, e.offsetY);
+  });
+  canvas.addEventListener('mousemove', (e) => {
+    if (!isDrawing) return;
+    ctx.strokeStyle = penColor;
+    ctx.lineWidth = penWidth;
+    ctx.lineCap = 'round';
+    ctx.lineTo(e.offsetX, e.offsetY);
+    ctx.stroke();
+  });
+  canvas.addEventListener('mouseup', () => { isDrawing = false; });
+  canvas.addEventListener('mouseleave', () => { isDrawing = false; });
+
+  // Touch handlers
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    const touch = e.touches[0];
+    const rect = canvas.getBoundingClientRect();
+    isDrawing = true;
+    hasCanvasDrawn = true;
+    ctx.beginPath();
+    ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+  });
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    if (!isDrawing) return;
+    const touch = e.touches[0];
+    const rect = canvas.getBoundingClientRect();
+    ctx.strokeStyle = penColor;
+    ctx.lineWidth = penWidth;
+    ctx.lineCap = 'round';
+    ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+    ctx.stroke();
+  });
+  canvas.addEventListener('touchend', () => { isDrawing = false; });
+}
+
+function resetCanvasBackground() {
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Terminals A, B, C
+  ctx.fillStyle = '#60a5fa';
+  ctx.font = 'bold 15px monospace';
+  ctx.fillText('A ───', 20, 50);
+  ctx.fillText('B ───', 20, 110);
+  ctx.fillText('C ───', 20, 170);
+
+  // Terminal X
+  ctx.fillStyle = '#22c55e';
+  ctx.fillText('─── X', 570, 110);
+
+  // Border guide
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 4]);
+  ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+  ctx.setLineDash([]);
+}
+
+function setPenColor(color) {
+  penColor = color;
+  penWidth = 2;
+}
+
+function setEraser() {
+  penColor = '#1e293b';
+  penWidth = 14;
+}
+
+function clearCanvas() {
+  if (confirm('Clear the drawing board?')) {
+    resetCanvasBackground();
+    hasCanvasDrawn = false;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initCanvas();
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

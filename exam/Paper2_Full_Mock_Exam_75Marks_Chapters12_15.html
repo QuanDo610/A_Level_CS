@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge International AS Level 9618 - Paper 2 Full Mock Examination (75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --primary-light: #0d9488;
+  --accent: #0284c7;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.5; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #115e59, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 24px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.01em; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* EXAM CONTROLS BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.timer-display { font-size: 22px; font-weight: 800; color: #0f766e; font-family: monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #f0fdfa; border-left: 4px solid #0d9488; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #134e4a; }
+
+/* SECTION BANNER */
+.section-banner { background: #1e293b; color: #f8fafc; padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 16px; margin: 34px 0 16px 0; display: flex; justify-content: space-between; align-items: center; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 10px; padding: 24px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 700; font-size: 16.5px; color: #115e59; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13.5px; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS */
+textarea.input-text { width: 100%; min-height: 85px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.45; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15); }
+
+textarea.input-code { width: 100%; min-height: 160px; padding: 12px; border: 1px solid #334155; border-radius: 6px; font-size: 13.5px; margin-top: 6px; font-family: "Courier New", Courier, monospace; resize: vertical; line-height: 1.45; background: #0f172a; color: #38bdf8; white-space: pre-wrap; }
+textarea.input-code:focus { border-color: #38bdf8; outline: none; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+
+input.input-line { width: 100%; max-width: 420px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+.mcq-option { display: block; margin: 6px 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: 0.15s; }
+.mcq-option:hover { background: #f8fafc; }
+.mcq-option input { margin-right: 10px; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e293b; color: white; padding: 10px 8px; border: 1px solid #334155; text-align: center; }
+.exam-table td { padding: 8px; border: 1px solid var(--border); vertical-align: middle; text-align: center; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+.exam-table input { width: 95%; padding: 6px; border: 1px solid var(--border); border-radius: 4px; text-align: center; font-family: monospace; font-size: 13px; }
+
+/* CODE DISPLAY SNIPPET */
+.code-box { background: #0f172a; color: #f8fafc; padding: 14px; border-radius: 6px; font-family: "Courier New", Courier, monospace; font-size: 13.5px; line-height: 1.45; margin: 10px 0; border-left: 4px solid var(--primary-light); white-space: pre-wrap; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: var(--primary-dark); }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MARK SCHEME */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f0fdfa; border-left: 4px solid var(--primary-light); padding: 12px; margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: #134e4a; }
+
+/* REPORT CARD */
+.report-modal { background: white; border-radius: 12px; padding: 28px; border: 2px solid var(--primary); margin-top: 30px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 16px 0; }
+.stat-box { background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+
+.export-box { background: #0f172a; color: #f8fafc; font-family: monospace; font-size: 12.5px; padding: 16px; border-radius: 8px; width: 100%; height: 260px; overflow-y: auto; margin-top: 14px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📋 Cambridge International AS Level Computer Science (9618/22)</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px;">Paper 2: Fundamental Problem-Solving & Programming Skills • Grand Mock Examination</div>
+    <div class="header-meta">
+      <span class="meta-tag">📚 Chapters 12 – 15 Full Syllabus Coverage</span>
+      <span class="meta-tag">⏱️ Duration: Exactly 2 Hours (120 Mins)</span>
+      <span class="meta-tag">📊 Total Marks: Exactly 75 Marks</span>
+      <span class="meta-tag">🎯 Standard Benchmark: Grade C (≥ 38/75, ≥ 51%)</span>
+      <span class="meta-tag">🌟 Target Grade: Grade A / A* (≥ 50/75, ≥ 66%)</span>
+    </div>
+  </header>
+
+  <div class="control-bar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-weight: 700; color: var(--text-muted);">EXAM COUNTDOWN:</span>
+      <span class="timer-display" id="exam-timer">120:00</span>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn btn-secondary" onclick="startTimer()">Start Timer</button>
+      <button class="btn btn-secondary" onclick="pauseTimer()">Pause</button>
+      <button class="btn btn-secondary" onclick="resetTimer()">Reset</button>
+    </div>
+  </div>
+
+  <div class="notice-box">
+    <strong>📌 OFFICIAL CAMBRIDGE EXAMINATION INSTRUCTIONS & REGULATIONS:</strong><br>
+    • This paper contains <strong>4 comprehensive, authentic examination sections totaling 75 marks</strong> covering all 4 chapters of Paper 2 (Chapters 12, 13, 14, and 15).<br>
+    • All pseudocode answers must conform to standard <strong>Cambridge 9618 Pseudocode Guide</strong> (e.g. UPPERCASE keywords, `<-` assignment, 1-based string indices, explicit loop bounds).<br>
+    • When answering theoretical questions, use precise Cambridge keywords.<br>
+    • Upon completing all sections, click <strong>"Submit & Generate Paper 2 Diagnostic Report"</strong> at the bottom. You will receive automated grading, detailed mark schemes, and a downloadable `.txt` submission report.
+  </div>
+
+  <!-- ==================== SECTION A: CHAPTER 12 (18 MARKS) ==================== -->
+  <div class="section-banner">
+    <span>SECTION A: COMPUTATIONAL THINKING, STRUCTURE CHARTS & ALGORITHMS (CHAPTER 12)</span>
+    <span>18 MARKS</span>
+  </div>
+
+  <!-- Q1 (Ch 12: 18 Marks) -->
+  <div class="q-card" id="qcard-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Abstraction, Decomposition, Structure Charts & Dry-Run Trace Table</div>
+        <div class="q-citation">Citation: Cambridge 9618/21/M/J/25 Q1, 9618/22/O/N/24 Q3 & 9618/23/M/J/24 Q2</div>
+      </div>
+      <span class="marks-badge">18 Marks</span>
+    </div>
+
+    <!-- 1(a) Abstraction vs Decomposition (4 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Computational thinking employs two fundamental techniques: <strong>Abstraction</strong> and <strong>Decomposition</strong>.</div>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px;">
+        Define both techniques and state one major advantage of applying each when designing a complex software solution: [4 Marks]
+      </p>
+      <textarea class="input-text" id="ans-q1-a" placeholder="Abstraction: Removing unnecessary details and filtering out background complexities to focus exclusively on essential characteristics [1]. Advantage: Reduces cognitive complexity and simplifies model design [1].&#10;Decomposition: Breaking down a complex problem into smaller, self-contained sub-tasks/modules [1]. Advantage: Allows independent development/testing and module reuse [1]."></textarea>
+    </div>
+
+    <!-- 1(b) BYVAL vs BYREF (4 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Subroutines pass parameters either <strong>BYVAL</strong> (by value) or <strong>BYREF</strong> (by reference).</div>
+      <div class="code-box">PROCEDURE Swap(BYVAL Num1 : INTEGER, BYVAL Num2 : INTEGER)
+    DECLARE Temp : INTEGER
+    Temp &lt;- Num1
+    Num1 &lt;- Num2
+    Num2 &lt;- Temp
+ENDPROCEDURE</div>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px;">
+        (i) Explain the difference in memory behavior between passing a parameter `BYVAL` and `BYREF`: [2 Marks]<br>
+        (ii) Explain why calling `CALL Swap(A, B)` with initial values `A = 10` and `B = 20` fails to swap the values of `A` and `B` in the calling program, and state the exact modification needed: [2 Marks]
+      </p>
+      <textarea class="input-text" id="ans-q1-b" placeholder="(i) BYVAL creates a separate copy of the variable's value in a new memory address/stack frame, leaving the original variable unchanged; BYREF passes the actual memory address/pointer of the variable so modifications directly alter the original data [2].&#10;(ii) Because Num1 and Num2 are passed BYVAL, changes are made only to local temporary copies which are destroyed upon subroutine termination [1]. Modification: Change parameter passing from BYVAL to BYREF: PROCEDURE Swap(BYREF Num1 : INTEGER, BYREF Num2 : INTEGER) [1]."></textarea>
+    </div>
+
+    <!-- 1(c) Structure Charts (5 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Structure charts are used to model the modular hierarchy of a program.</div>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 8px;">
+        Answer the following questions regarding Cambridge standard structure chart conventions: [5 Marks]
+      </p>
+      <p style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">(i) What does an arrow with an <strong>open circle (&cir;)</strong> at its tail represent? [1 Mark]</p>
+      <input type="text" class="input-line" id="ans-q1-c1" placeholder="e.g. Data parameter">
+
+      <p style="font-size: 13px; font-weight: 600; margin-top: 10px; margin-bottom: 4px;">(ii) What does an arrow with a <strong>solid/filled circle (&bull;)</strong> at its tail represent? [1 Mark]</p>
+      <input type="text" class="input-line" id="ans-q1-c2" placeholder="e.g. Control flag / Boolean status">
+
+      <p style="font-size: 13px; font-weight: 600; margin-top: 10px; margin-bottom: 4px;">(iii) What does a <strong>diamond</strong> symbol at the base of a module box indicate? [1 Mark]</p>
+      <input type="text" class="input-line" id="ans-q1-c3" placeholder="e.g. Selection / Conditional decision">
+
+      <p style="font-size: 13px; font-weight: 600; margin-top: 10px; margin-bottom: 4px;">(iv) What does a <strong>curved arc</strong> spanning across connecting lines indicate? [1 Mark]</p>
+      <input type="text" class="input-line" id="ans-q1-c4" placeholder="e.g. Iteration / Repetition / Loop">
+
+      <p style="font-size: 13px; font-weight: 600; margin-top: 10px; margin-bottom: 4px;">(v) State one key difference between a Structure Chart and a Flowchart: [1 Mark]</p>
+      <input type="text" class="input-line" id="ans-q1-c5" placeholder="Structure chart shows module hierarchy/parameters without algorithmic step sequence; flowchart shows step-by-step sequential operational logic">
+    </div>
+
+    <!-- 1(d) Trace Table Dry Run (5 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(d) Dry-run the following algorithm by completing the trace table below: [5 Marks]</div>
+      <div class="code-box">DECLARE Numbers : ARRAY[1:5] OF INTEGER
+Numbers &lt;- [14, 25, 9, 36, 17]
+DECLARE Total : INTEGER
+DECLARE Count : INTEGER
+DECLARE K : INTEGER
+Total &lt;- 0
+Count &lt;- 0
+FOR K &lt;- 1 TO 5
+    IF Numbers[K] &gt; 15 THEN
+        Total &lt;- Total + Numbers[K]
+        Count &lt;- Count + 1
+    ENDIF
+NEXT K
+OUTPUT "Valid Count: ", Count
+OUTPUT "Sum: ", Total</div>
+      
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th>K</th>
+            <th>Numbers[K]</th>
+            <th>Numbers[K] &gt; 15</th>
+            <th>Total</th>
+            <th>Count</th>
+            <th>OUTPUT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>-</td><td>-</td><td>-</td>
+            <td><input type="text" id="tt-r0-tot" placeholder="0"></td>
+            <td><input type="text" id="tt-r0-cnt" placeholder="0"></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>1</td><td>14</td><td>FALSE</td>
+            <td><input type="text" id="tt-r1-tot" placeholder="0"></td>
+            <td><input type="text" id="tt-r1-cnt" placeholder="0"></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>2</td><td>25</td><td>TRUE</td>
+            <td><input type="text" id="tt-r2-tot" placeholder="25"></td>
+            <td><input type="text" id="tt-r2-cnt" placeholder="1"></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>3</td><td>9</td><td>FALSE</td>
+            <td><input type="text" id="tt-r3-tot" placeholder="25"></td>
+            <td><input type="text" id="tt-r3-cnt" placeholder="1"></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>4</td><td>36</td><td>TRUE</td>
+            <td><input type="text" id="tt-r4-tot" placeholder="61"></td>
+            <td><input type="text" id="tt-r4-cnt" placeholder="2"></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>5</td><td>17</td><td>TRUE</td>
+            <td><input type="text" id="tt-r5-tot" placeholder="78"></td>
+            <td><input type="text" id="tt-r5-cnt" placeholder="3"></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+            <td><input type="text" id="tt-final-out" placeholder='Valid Count: 3, Sum: 78'></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="feedback-box" id="fb-q1"></div>
+  </div>
+
+  <!-- ==================== SECTION B: CHAPTER 13 (19 MARKS) ==================== -->
+  <div class="section-banner">
+    <span>SECTION B: DATA STRUCTURES, RECORDS, 2D ARRAYS & FILE HANDLING (CHAPTER 13)</span>
+    <span>19 MARKS</span>
+  </div>
+
+  <!-- Q2 (Ch 13: 19 Marks) -->
+  <div class="q-card" id="qcard-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: User-Defined Record Type, 2D Array Matrix, Text Files & ADT Queue</div>
+        <div class="q-citation">Citation: Cambridge 9618/22/M/J/25 Q3, 9618/21/O/N/24 Q4 & 9618/23/O/N/24 Q2</div>
+      </div>
+      <span class="marks-badge">19 Marks</span>
+    </div>
+
+    <!-- 2(a) User-Defined Composite Record Type (4 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) A school software system requires a user-defined composite data type `StudentRec` to store:</div>
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        • `StudentID`: a 6-character alphanumeric string<br>
+        • `Score`: an integer value between 0 and 100<br>
+        • `Passed`: a boolean indicating whether the student has passed
+      </p>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 6px;">
+        Write Cambridge pseudocode to: [4 Marks]<br>
+        1. Define the composite record type `StudentRec`.<br>
+        2. Declare a variable `TopStudent` of type `StudentRec`.<br>
+        3. Assign `StudentID` to `"S90241"`, `Score` to `95`, and `Passed` to `TRUE` using dot notation.
+      </p>
+      <textarea class="input-code" id="ans-q2-a" placeholder="TYPE StudentRec&#10;    DECLARE StudentID : STRING&#10;    DECLARE Score : INTEGER&#10;    DECLARE Passed : BOOLEAN&#10;ENDTYPE&#10;&#10;DECLARE TopStudent : StudentRec&#10;TopStudent.StudentID <- &quot;S90241&quot;&#10;TopStudent.Score <- 95&#10;TopStudent.Passed <- TRUE"></textarea>
+    </div>
+
+    <!-- 2(b) 2D Array Traversal (5 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A 2D array `Grid` of size 4 rows by 5 columns contains integer values.</div>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px;">
+        Write Cambridge pseudocode to: [5 Marks]<br>
+        1. Declare the 2D array `Grid` with bounds 1 to 4 and 1 to 5 storing `INTEGER`.<br>
+        2. Use nested `FOR` loops to traverse every element, count how many elements contain negative values (i.e. `&lt; 0`), and calculate the grand sum of all elements.<br>
+        3. Output the negative count and grand sum.
+      </p>
+      <textarea class="input-code" id="ans-q2-b" placeholder="DECLARE Grid : ARRAY[1:4, 1:5] OF INTEGER&#10;DECLARE Row, Col, NegCount, GrandTotal : INTEGER&#10;NegCount <- 0&#10;GrandTotal <- 0&#10;FOR Row <- 1 TO 4&#10;    FOR Col <- 1 TO 5&#10;        GrandTotal <- GrandTotal + Grid[Row, Col]&#10;        IF Grid[Row, Col] < 0 THEN&#10;            NegCount <- NegCount + 1&#10;        ENDIF&#10;    NEXT Col&#10;NEXT Row&#10;OUTPUT &quot;Negative Count: &quot;, NegCount&#10;OUTPUT &quot;Grand Total: &quot;, GrandTotal"></textarea>
+    </div>
+
+    <!-- 2(c) Text File Processing Algorithm (6 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Text File Processing: A text file named `"Inventory.txt"` stores item details on alternating lines:</div>
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        Line 1: ItemName (STRING), Line 2: Quantity (INTEGER string), Line 3: Next ItemName, Line 4: Next Quantity...<br>
+        Write a complete Cambridge pseudocode algorithm to: [6 Marks]<br>
+        • Open the file in read mode.<br>
+        • Loop through the file until `EOF()` is reached.<br>
+        • Read each item's name and its quantity string.<br>
+        • If quantity is less than 10 (i.e. low stock), output `ItemName` and a warning `"REORDER REQUIRED"`.<br>
+        • Ensure the file is safely closed at the end.
+      </p>
+      <textarea class="input-code" id="ans-q2-c" placeholder="DECLARE ItemName : STRING&#10;DECLARE QtyStr : STRING&#10;DECLARE Qty : INTEGER&#10;OPENFILE &quot;Inventory.txt&quot; FOR READ&#10;WHILE NOT EOF(&quot;Inventory.txt&quot;)&#10;    READFILE &quot;Inventory.txt&quot;, ItemName&#10;    READFILE &quot;Inventory.txt&quot;, QtyStr&#10;    Qty <- STRING_TO_NUM(QtyStr)&#10;    IF Qty < 10 THEN&#10;        OUTPUT ItemName, &quot; REORDER REQUIRED&quot;&#10;    ENDIF&#10;ENDWHILE&#10;CLOSEFILE &quot;Inventory.txt&quot;"></textarea>
+    </div>
+
+    <!-- 2(d) Abstract Data Type: Queue (4 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(d) An Abstract Data Type (ADT) <strong>Linear Queue</strong> is implemented using a 1D array of 5 elements indexed 1 to 5.</div>
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        (i) Identify whether a Queue is a LIFO or FIFO structure, and name the two pointers used to track the elements: [2 Marks]<br>
+        (ii) Describe the exact conditions under which a Linear Queue cannot accept any further items (Queue Full) and what error this causes: [2 Marks]
+      </p>
+      <textarea class="input-text" id="ans-q2-d" placeholder="(i) FIFO (First In First Out) structure [1]. Pointers: FrontPointer (head) and RearPointer / TailPointer [1].&#10;(ii) Queue is full when RearPointer reaches the maximum index bound of the array (e.g. RearPointer = 5) [1]; attempting to insert (enqueue) an item causes a Queue Overflow error [1]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q2"></div>
+  </div>
+
+  <!-- ==================== SECTION C: CHAPTER 14 (20 MARKS) ==================== -->
+  <div class="section-banner">
+    <span>SECTION C: PROGRAMMING, STRING FUNCTIONS & MODULAR CODING (CHAPTER 14)</span>
+    <span>20 MARKS</span>
+  </div>
+
+  <!-- Q3 (Ch 14: 20 Marks) -->
+  <div class="q-card" id="qcard-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Operators DIV/MOD, String Manipulation & Complete Function Design</div>
+        <div class="q-citation">Citation: Cambridge 9618/22/M/J/24 Q4, 9618/21/O/N/24 Q6 & 9618/23/M/J/25 Q5</div>
+      </div>
+      <span class="marks-badge">20 Marks</span>
+    </div>
+
+    <!-- 3(a) DIV and MOD (4 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Arithmetic Operators `DIV` (integer division quotient) and `MOD` (remainder): [4 Marks]</div>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px;">Evaluate the following expressions and write your answers:</p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px;">
+        <div>
+          <label style="font-size: 13px; font-weight: 600;">(i) `37 DIV 5` = </label>
+          <input type="text" class="input-line" id="ans-q3-a1" placeholder="e.g. 7" style="max-width: 140px;">
+        </div>
+        <div>
+          <label style="font-size: 13px; font-weight: 600;">(ii) `37 MOD 5` = </label>
+          <input type="text" class="input-line" id="ans-q3-a2" placeholder="e.g. 2" style="max-width: 140px;">
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label style="font-size: 13.5px; font-weight: 600;">(iii) A duration is given in total minutes as variable `TotalMinutes`. Write two pseudocode assignment statements using `DIV` and `MOD` to calculate `Hours` and remaining `Mins`: [2 Marks]</label>
+        <textarea class="input-text" id="ans-q3-a3" placeholder="Hours <- TotalMinutes DIV 60 [1]&#10;Mins <- TotalMinutes MOD 60 [1]" style="min-height: 60px;"></textarea>
+      </div>
+    </div>
+
+    <!-- 3(b) Built-in String Functions (6 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Evaluate each of the following Cambridge built-in string expressions given `StrVal &lt;- "Cambridge9618"`: [6 Marks]</div>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px;">Note: Cambridge pseudocode strings are 1-indexed (first character is index 1).</p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div>
+          <label style="font-size: 13px; font-weight: 600;">(i) `LENGTH(StrVal)` = </label>
+          <input type="text" class="input-line" id="ans-q3-b1" placeholder="e.g. 13" style="max-width: 160px;">
+        </div>
+        <div>
+          <label style="font-size: 13px; font-weight: 600;">(ii) `LEFT(StrVal, 4)` = </label>
+          <input type="text" class="input-line" id="ans-q3-b2" placeholder='e.g. "Camb"' style="max-width: 160px;">
+        </div>
+        <div>
+          <label style="font-size: 13px; font-weight: 600;">(iii) `RIGHT(StrVal, 4)` = </label>
+          <input type="text" class="input-line" id="ans-q3-b3" placeholder='e.g. "9618"' style="max-width: 160px;">
+        </div>
+        <div>
+          <label style="font-size: 13px; font-weight: 600;">(iv) `MID(StrVal, 4, 3)` = </label>
+          <input type="text" class="input-line" id="ans-q3-b4" placeholder='e.g. "bri"' style="max-width: 160px;">
+        </div>
+        <div>
+          <label style="font-size: 13px; font-weight: 600;">(v) `CHR(ASC('A') + 2)` = </label>
+          <input type="text" class="input-line" id="ans-q3-b5" placeholder='e.g. "C"' style="max-width: 160px;">
+        </div>
+        <div>
+          <label style="font-size: 13px; font-weight: 600;">(vi) `LCASE(MID(StrVal, 1, 1))` = </label>
+          <input type="text" class="input-line" id="ans-q3-b6" placeholder='e.g. "c"' style="max-width: 160px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- 3(c) Writing a Modular Function in Pseudocode (10 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Algorithm Implementation: Write a modular Function in Cambridge Pseudocode: [10 Marks]</div>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px;">
+        A user enters an authentication password string `Password`. A function `ValidatePassword` is required to check whether the password meets security requirements:
+      </p>
+      <ul style="font-size: 13px; color: var(--text-muted); margin-left: 20px; margin-bottom: 8px;">
+        <li>Must have a length of at least 8 characters.</li>
+        <li>Must contain at least one uppercase letter (ASCII `'A'` to `'Z'`).</li>
+        <li>Must contain at least one numeric digit (ASCII `'0'` to `'9'`).</li>
+        <li>Returns `TRUE` if valid, otherwise returns `FALSE`.</li>
+      </ul>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px;">
+        Write complete Cambridge pseudocode for `FUNCTION ValidatePassword(Password : STRING) RETURNS BOOLEAN`. You must declare all local variables and use built-in functions such as `LENGTH`, `MID`, and `ASC`.
+      </p>
+      <textarea class="input-code" id="ans-q3-c" placeholder="FUNCTION ValidatePassword(Password : STRING) RETURNS BOOLEAN&#10;    DECLARE HasUpper : BOOLEAN&#10;    DECLARE HasDigit : BOOLEAN&#10;    DECLARE I : INTEGER&#10;    DECLARE Ch : CHAR&#10;    DECLARE AscVal : INTEGER&#10;&#10;    IF LENGTH(Password) < 8 THEN&#10;        RETURN FALSE&#10;    ENDIF&#10;&#10;    HasUpper <- FALSE&#10;    HasDigit <- FALSE&#10;&#10;    FOR I <- 1 TO LENGTH(Password)&#10;        Ch <- MID(Password, I, 1)&#10;        AscVal <- ASC(Ch)&#10;        IF AscVal >= ASC('A') AND AscVal <= ASC('Z') THEN&#10;            HasUpper <- TRUE&#10;        ENDIF&#10;        IF AscVal >= ASC('0') AND AscVal <= ASC('9') THEN&#10;            HasDigit <- TRUE&#10;        ENDIF&#10;    NEXT I&#10;&#10;    IF HasUpper = TRUE AND HasDigit = TRUE THEN&#10;        RETURN TRUE&#10;    ELSE&#10;        RETURN FALSE&#10;    ENDIF&#10;ENDFUNCTION"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q3"></div>
+  </div>
+
+  <!-- ==================== SECTION D: CHAPTER 15 (18 MARKS) ==================== -->
+  <div class="section-banner">
+    <span>SECTION D: SOFTWARE DEVELOPMENT, TESTING & MAINTENANCE (CHAPTER 15)</span>
+    <span>18 MARKS</span>
+  </div>
+
+  <!-- Q4 (Ch 15: 18 Marks) -->
+  <div class="q-card" id="qcard-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: PDLC Models, Error Types, Testing Methodologies & Maintenance</div>
+        <div class="q-citation">Citation: Cambridge 9618/22/M/J/25 Q5, 9618/21/O/N/24 Q2 & 9618/23/O/N/24 Q6</div>
+      </div>
+      <span class="marks-badge">18 Marks</span>
+    </div>
+
+    <!-- 4(a) PDLC & Waterfall vs Agile/RAD (4 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Program Development Life Cycle (PDLC): [4 Marks]</div>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px;">
+        (i) State the 5 main stages of the PDLC in sequential order: [2 Marks]<br>
+        (ii) Compare the <strong>Waterfall model</strong> with the <strong>Iterative / RAD (Rapid Application Development) model</strong>, highlighting one advantage of RAD over Waterfall: [2 Marks]
+      </p>
+      <textarea class="input-text" id="ans-q4-a" placeholder="(i) 1. Analysis, 2. Design, 3. Coding/Implementation, 4. Testing, 5. Maintenance [2].&#10;(ii) Waterfall is linear-sequential where each stage must finish before the next begins, making change difficult and costly. RAD is iterative, producing rapid interactive prototypes with frequent client feedback; advantage of RAD is early detection of requirement flaws and flexibility to change requirements during development [2]."></textarea>
+    </div>
+
+    <!-- 4(b) Error Types (4 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Categorize each of the following programming issues as a <strong>Syntax error</strong>, <strong>Runtime error</strong>, or <strong>Logic error</strong>: [4 Marks]</div>
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th>Scenario / Code Defect</th>
+            <th>Error Classification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align: left; padding: 10px;">(i) An identifier is spelled `WHLE` instead of `WHILE`, violating grammatical rules of the pseudocode/language translator.</td>
+            <td>
+              <select id="sel-q4-b1" style="padding: 6px; border-radius: 4px; border: 1px solid var(--border);">
+                <option value="">-- Select Error Type --</option>
+                <option value="Syntax">Syntax Error</option>
+                <option value="Runtime">Runtime Error</option>
+                <option value="Logic">Logic Error</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left; padding: 10px;">(ii) A loop attempts to divide a number by a variable whose value evaluates to `0` during execution.</td>
+            <td>
+              <select id="sel-q4-b2" style="padding: 6px; border-radius: 4px; border: 1px solid var(--border);">
+                <option value="">-- Select Error Type --</option>
+                <option value="Syntax">Syntax Error</option>
+                <option value="Runtime">Runtime Error</option>
+                <option value="Logic">Logic Error</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left; padding: 10px;">(iii) An algorithm calculates the average of two numbers using `Average &lt;- Num1 + Num2 / 2` instead of `(Num1 + Num2) / 2`.</td>
+            <td>
+              <select id="sel-q4-b3" style="padding: 6px; border-radius: 4px; border: 1px solid var(--border);">
+                <option value="">-- Select Error Type --</option>
+                <option value="Syntax">Syntax Error</option>
+                <option value="Runtime">Runtime Error</option>
+                <option value="Logic">Logic Error</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left; padding: 10px;">(iv) A program attempts to access element index `15` of an array declared with bounds `ARRAY[1:10]`.</td>
+            <td>
+              <select id="sel-q4-b4" style="padding: 6px; border-radius: 4px; border: 1px solid var(--border);">
+                <option value="">-- Select Error Type --</option>
+                <option value="Syntax">Syntax Error</option>
+                <option value="Runtime">Runtime Error</option>
+                <option value="Logic">Logic Error</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4(c) Testing Strategies & Test Data (8 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Testing Strategies & Test Data Design: [8 Marks]</div>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px;">
+        (i) Distinguish between <strong>White-box testing</strong> and <strong>Black-box testing</strong>: [2 Marks]<br>
+        (ii) Explain the purpose of a <strong>Stub</strong> in top-down modular testing: [2 Marks]
+      </p>
+      <textarea class="input-text" id="ans-q4-c1" placeholder="(i) White-box testing examines internal code paths, logic branches, and algorithms (tester has code visibility); Black-box testing checks system input against expected output according to requirements specification without knowledge of internal code structure [2].&#10;(ii) A stub is a dummy subroutine placeholder that simulates an unwritten module (returning fixed dummy test data), allowing higher-level modules to be tested without waiting for all child subroutines to be completed [2]."></textarea>
+
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 14px; margin-bottom: 6px;">
+        (iii) A function validates exam mark inputs which must be integers in the inclusive range <strong>0 to 100</strong>. Design test data for this function by completing the table below: [4 Marks]
+      </p>
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th>Type of Test Data</th>
+            <th>Sample Input Value</th>
+            <th>Expected System Output / Response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Normal Data</strong></td>
+            <td><input type="text" id="td-norm-in" placeholder="e.g. 75"></td>
+            <td><input type="text" id="td-norm-out" placeholder="Accepted / Valid"></td>
+          </tr>
+          <tr>
+            <td><strong>Boundary (Extreme) Data</strong></td>
+            <td><input type="text" id="td-bound-in" placeholder="e.g. 0 and 100"></td>
+            <td><input type="text" id="td-bound-out" placeholder="Accepted / Valid"></td>
+          </tr>
+          <tr>
+            <td><strong>Abnormal (Erroneous) Data</strong></td>
+            <td><input type="text" id="td-abnorm-in" placeholder="e.g. -5, 105, 'ABC'"></td>
+            <td><input type="text" id="td-abnorm-out" placeholder="Rejected / Error message"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4(d) Maintenance Types (2 marks) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(d) Software Maintenance: Classify the following maintenance activities as <strong>Corrective</strong>, <strong>Adaptive</strong>, or <strong>Perfective</strong>: [2 Marks]</div>
+      <p style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">
+        1. Updating an accounting module because government corporate tax rate changes from 20% to 22%:
+      </p>
+      <input type="text" class="input-line" id="ans-q4-d1" placeholder="e.g. Adaptive Maintenance">
+
+      <p style="font-size: 13px; font-weight: 600; margin-top: 10px; margin-bottom: 4px;">
+        2. Refactoring search code to replace a linear search with binary search to improve execution speed without altering functionality:
+      </p>
+      <input type="text" class="input-line" id="ans-q4-d2" placeholder="e.g. Perfective Maintenance">
+    </div>
+
+    <div class="feedback-box" id="fb-q4"></div>
+  </div>
+
+  <!-- ==================== SUBMISSION BUTTON ==================== -->
+  <div style="text-align: center; margin: 40px 0 20px 0;">
+    <button class="btn" style="font-size: 17px; padding: 16px 36px; box-shadow: 0 4px 14px rgba(15, 118, 110, 0.3);" onclick="submitExam()">
+      🚀 Submit & Generate Paper 2 Diagnostic Report (75 Marks)
+    </button>
+  </div>
+
+  <!-- ==================== REPORT MODAL ==================== -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="font-size: 22px; color: var(--primary); margin-bottom: 6px;">📊 Official Cambridge 9618 Paper 2 Diagnostic Report</h2>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">Automated Grading System calibrated to Cambridge International 2024–2026 Grade Thresholds.</p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="rep-score">0 / 75</div>
+        <div class="stat-label">Total Score</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-percent">0%</div>
+        <div class="stat-label">Percentage</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-grade" style="color: var(--primary);">GRADE --</div>
+        <div class="stat-label">Predicted Grade</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-status" style="font-size: 18px; line-height: 32px;">--</div>
+        <div class="stat-label">Cambridge Milestone</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 16px; margin: 20px 0 8px 0; color: #1e293b;">📋 Candidate Submission Record & Detailed Breakdown:</h3>
+    <textarea class="export-box" id="export-text" readonly></textarea>
+
+    <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap;">
+      <button class="btn" onclick="downloadReportTxt()">💾 Download Candidate Record (.txt)</button>
+      <button class="btn btn-secondary" onclick="copyReport()">📋 Copy Report to Clipboard</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// COUNTDOWN TIMER (120 Minutes)
+let timerSeconds = 120 * 60;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds / 60);
+  const s = timerSeconds % 60;
+  document.getElementById('exam-timer').innerText = 
+    `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+}
+
+function startTimer() {
+  if (!timerInterval) {
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) {
+        timerSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        alert('⏱️ Time has expired for the 2-Hour Paper 2 Grand Mock Exam! Please review and submit.');
+      }
+    }, 1000);
+  }
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function resetTimer() {
+  pauseTimer();
+  timerSeconds = 120 * 60;
+  updateTimerDisplay();
+}
+
+function evalRegex(text, patterns, maxMarks) {
+  if (!text) return 0;
+  let matches = 0;
+  for (const p of patterns) {
+    if (p.test(text)) matches++;
+  }
+  return Math.min(matches, maxMarks);
+}
+
+function submitExam() {
+  pauseTimer();
+  let totalScore = 0;
+  const maxScore = 75;
+  const breakdown = {};
+
+  // ==================== Q1 (Ch 12: 18 Marks) ====================
+  let q1Score = 0;
+  
+  // 1(a) Abstraction & Decomposition (4 marks)
+  const a1a = (document.getElementById('ans-q1-a').value || '').toLowerCase();
+  q1Score += evalRegex(a1a, [
+    /remov(ing|e).*detail|filter|essential|unnecessary/i,
+    /simplif|reduc.*complex|focus/i,
+    /break|divid.*(sub.*task|problem|module|smaller)/i,
+    /independen|reus(e|able)|manag(e|able)|parallel/i
+  ], 4);
+
+  // 1(b) BYVAL vs BYREF (4 marks)
+  const a1b = (document.getElementById('ans-q1-b').value || '').toLowerCase();
+  q1Score += evalRegex(a1b, [
+    /cop(y|ies)|new memory|value/i,
+    /address|pointer|reference|original/i,
+    /local|destroy|temporary|not reflect|unchanged/i,
+    /byref|change.*byref/i
+  ], 4);
+
+  // 1(c) Structure Charts symbols (5 marks)
+  let scSymbols = 0;
+  const c1 = (document.getElementById('ans-q1-c1').value || '').toLowerCase();
+  if (/data|parameter/i.test(c1)) scSymbols++;
+  const c2 = (document.getElementById('ans-q1-c2').value || '').toLowerCase();
+  if (/control|flag|boolean|status/i.test(c2)) scSymbols++;
+  const c3 = (document.getElementById('ans-q1-c3').value || '').toLowerCase();
+  if (/select|condition|decision|if/i.test(c3)) scSymbols++;
+  const c4 = (document.getElementById('ans-q1-c4').value || '').toLowerCase();
+  if (/iterat|loop|repeat/i.test(c4)) scSymbols++;
+  const c5 = (document.getElementById('ans-q1-c5').value || '').toLowerCase();
+  if (/hierarch|step|order|sequenc|module/i.test(c5)) scSymbols++;
+  q1Score += scSymbols;
+
+  // 1(d) Trace Table (5 marks)
+  let ttMarks = 0;
+  if (document.getElementById('tt-r0-tot').value.trim() === '0') ttMarks += 0.5;
+  if (document.getElementById('tt-r0-cnt').value.trim() === '0') ttMarks += 0.5;
+  if (document.getElementById('tt-r1-tot').value.trim() === '0') ttMarks += 0.5;
+  if (document.getElementById('tt-r1-cnt').value.trim() === '0') ttMarks += 0.5;
+  if (document.getElementById('tt-r2-tot').value.trim() === '25') ttMarks += 0.5;
+  if (document.getElementById('tt-r2-cnt').value.trim() === '1') ttMarks += 0.5;
+  if (document.getElementById('tt-r3-tot').value.trim() === '25') ttMarks += 0.5;
+  if (document.getElementById('tt-r3-cnt').value.trim() === '1') ttMarks += 0.5;
+  if (document.getElementById('tt-r4-tot').value.trim() === '61') ttMarks += 0.5;
+  if (document.getElementById('tt-r4-cnt').value.trim() === '2') ttMarks += 0.5;
+  if (document.getElementById('tt-r5-tot').value.trim() === '78') ttMarks += 0.5;
+  if (document.getElementById('tt-r5-cnt').value.trim() === '3') ttMarks += 0.5;
+  const finalOut = (document.getElementById('tt-final-out').value || '').toLowerCase();
+  if (/3.*78|valid count.*3|sum.*78/i.test(finalOut)) ttMarks += 1;
+  
+  const q1dFinal = Math.min(Math.round(ttMarks), 5);
+  q1Score += q1dFinal;
+
+  breakdown['Q1 (Computational Thinking & Trace Table)'] = `${q1Score} / 18 Marks`;
+  totalScore += q1Score;
+  document.getElementById('fb-q1').className = 'feedback-box show';
+  document.getElementById('fb-q1').innerHTML = `<strong>Examiner Mark: ${q1Score} / 18 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong><br>• (a) Abstraction definition [1], advantage [1]; Decomposition definition [1], advantage [1].<br>• (b) BYVAL copy [1], BYREF memory address [1]; Swap fails due to local copies destroyed [1], Solution: pass BYREF [1].<br>• (c) (i) Data parameter [1], (ii) Control flag [1], (iii) Selection/decision [1], (iv) Iteration [1], (v) Structure chart shows module hierarchy vs flowchart sequential steps [1].<br>• (d) Trace table: Total sequence (0, 25, 25, 61, 78) [2], Count sequence (0, 1, 1, 2, 3) [2], Output: Valid Count: 3, Sum: 78 [1].</div>`;
+
+  // ==================== Q2 (Ch 13: 19 Marks) ====================
+  let q2Score = 0;
+
+  // 2(a) Record Type (4 marks)
+  const a2a = (document.getElementById('ans-q2-a').value || '');
+  q2Score += evalRegex(a2a, [
+    /type\s+studentrec[\s\S]*endtype/i,
+    /studentid\s*:\s*string/i,
+    /score\s*:\s*integer/i,
+    /topstudent\.studentid.*s90241|topstudent\.score.*95|topstudent\.passed.*true/i
+  ], 4);
+
+  // 2(b) 2D Array Traversal (5 marks)
+  const a2b = (document.getElementById('ans-q2-b').value || '');
+  q2Score += evalRegex(a2b, [
+    /array\[1\s*:\s*4,\s*1\s*:\s*5\]\s+of\s+integer/i,
+    /for\s+\w+\s*<-\s*1\s+to\s+4/i,
+    /for\s+\w+\s*<-\s*1\s+to\s+5/i,
+    /grandtotal\s*<-\s*grandtotal\s*\+\s*grid/i,
+    /if.*<\s*0.*then[\s\S]*negcount\s*<-\s*negcount\s*\+\s*1/i
+  ], 5);
+
+  // 2(c) File Processing (6 marks)
+  const a2c = (document.getElementById('ans-q2-c').value || '');
+  q2Score += evalRegex(a2c, [
+    /openfile.*inventory\.txt.*for\s+read/i,
+    /while\s+not\s+eof\s*\(\s*["']?inventory\.txt["']?\s*\)/i,
+    /readfile.*inventory\.txt/i,
+    /if.*<\s*10.*then/i,
+    /output.*reorder required/i,
+    /closefile.*inventory\.txt/i
+  ], 6);
+
+  // 2(d) ADT Queue (4 marks)
+  const a2d = (document.getElementById('ans-q2-d').value || '').toLowerCase();
+  q2Score += evalRegex(a2d, [
+    /fifo|first in first out/i,
+    /front|head|rear|tail/i,
+    /rear.*(reach|equal|max|bound|5)|full/i,
+    /overflow/i
+  ], 4);
+
+  breakdown['Q2 (Records, 2D Arrays, Files & Queues)'] = `${q2Score} / 19 Marks`;
+  totalScore += q2Score;
+  document.getElementById('fb-q2').className = 'feedback-box show';
+  document.getElementById('fb-q2').innerHTML = `<strong>Examiner Mark: ${q2Score} / 19 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong><br>• (a) TYPE ... ENDTYPE [1], Field declarations [1], Declaration TopStudent [1], Dot notation assignments [1].<br>• (b) ARRAY[1:4, 1:5] OF INTEGER [1], Outer loop 1 TO 4 [1], Inner loop 1 TO 5 [1], GrandTotal accumulation [1], NegCount condition [1].<br>• (c) OPENFILE ... FOR READ [1], WHILE NOT EOF() [1], READFILE statements [1], IF Qty < 10 [1], OUTPUT warning [1], CLOSEFILE [1].<br>• (d) FIFO [1], FrontPointer and RearPointer [1], Full condition when Rear reaches maximum bound [1], Queue Overflow error [1].</div>`;
+
+  // ==================== Q3 (Ch 14: 20 Marks) ====================
+  let q3Score = 0;
+
+  // 3(a) DIV and MOD (4 marks)
+  if (document.getElementById('ans-q3-a1').value.trim() === '7') q3Score += 1;
+  if (document.getElementById('ans-q3-a2').value.trim() === '2') q3Score += 1;
+  const a3a3 = (document.getElementById('ans-q3-a3').value || '').toLowerCase();
+  q3Score += evalRegex(a3a3, [
+    /div\s*60/i,
+    /mod\s*60/i
+  ], 2);
+
+  // 3(b) Built-in String Functions (6 marks)
+  if (document.getElementById('ans-q3-b1').value.trim() === '13') q3Score += 1;
+  const b2 = document.getElementById('ans-q3-b2').value.trim().replace(/['"]/g, '');
+  if (b2.toLowerCase() === 'camb') q3Score += 1;
+  const b3 = document.getElementById('ans-q3-b3').value.trim().replace(/['"]/g, '');
+  if (b3 === '9618') q3Score += 1;
+  const b4 = document.getElementById('ans-q3-b4').value.trim().replace(/['"]/g, '');
+  if (b4.toLowerCase() === 'bri') q3Score += 1;
+  const b5 = document.getElementById('ans-q3-b5').value.trim().replace(/['"]/g, '');
+  if (b5.toUpperCase() === 'C') q3Score += 1;
+  const b6 = document.getElementById('ans-q3-b6').value.trim().replace(/['"]/g, '');
+  if (b6 === 'c') q3Score += 1;
+
+  // 3(c) Writing ValidatePassword Function (10 marks)
+  const a3c = (document.getElementById('ans-q3-c').value || '');
+  q3Score += evalRegex(a3c, [
+    /function\s+validatepassword\s*\(.*password\s*:\s*string\s*\)\s*returns\s+boolean/i,
+    /declare\s+.*boolean/i,
+    /if\s+length\s*\(password\)\s*<\s*8\s+then[\s\S]*return\s+false/i,
+    /for\s+\w+\s*<-\s*1\s+to\s+length\s*\(password\)/i,
+    /mid\s*\(password,\s*\w+,\s*1\)/i,
+    /asc\s*\(/i,
+    /asc\s*\(['"]A['"]\).*asc\s*\(['"]Z['"]\)|>=\s*65.*<=\s*90/i,
+    /asc\s*\(['"]0['"]\).*asc\s*\(['"]9['"]\)|>=\s*48.*<=\s*57/i,
+    /return\s+true/i,
+    /endfunction/i
+  ], 10);
+
+  breakdown['Q3 (DIV/MOD, String Functions & Modular Coding)'] = `${q3Score} / 20 Marks`;
+  totalScore += q3Score;
+  document.getElementById('fb-q3').className = 'feedback-box show';
+  document.getElementById('fb-q3').innerHTML = `<strong>Examiner Mark: ${q3Score} / 20 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong><br>• (a) 37 DIV 5 = 7 [1], 37 MOD 5 = 2 [1], TotalMinutes DIV 60 [1], TotalMinutes MOD 60 [1].<br>• (b) LENGTH = 13 [1], LEFT = "Camb" [1], RIGHT = "9618" [1], MID = "bri" [1], CHR = 'C' [1], LCASE = 'c' [1].<br>• (c) Function header with parameter & returns BOOLEAN [1], Local variable declarations [1], Length check < 8 returns FALSE [1], Loop 1 TO LENGTH(Password) [1], MID extracting single character [1], ASC conversion [1], Uppercase check [1], Digit check [1], Return TRUE if both flags set [1], ENDFUNCTION [1].</div>`;
+
+  // ==================== Q4 (Ch 15: 18 Marks) ====================
+  let q4Score = 0;
+
+  // 4(a) PDLC & Waterfall vs RAD (4 marks)
+  const a4a = (document.getElementById('ans-q4-a').value || '').toLowerCase();
+  q4Score += evalRegex(a4a, [
+    /analysis.*design.*cod(ing|e).*test.*mainten/i,
+    /5 stages|five stages|analysis|design|coding|testing|maintenance/i,
+    /linear|sequential|stage must finish/i,
+    /iterat|prototyp|feedback|early|flexib/i
+  ], 4);
+
+  // 4(b) Error Types (4 marks)
+  if (document.getElementById('sel-q4-b1').value === 'Syntax') q4Score += 1;
+  if (document.getElementById('sel-q4-b2').value === 'Runtime') q4Score += 1;
+  if (document.getElementById('sel-q4-b3').value === 'Logic') q4Score += 1;
+  if (document.getElementById('sel-q4-b4').value === 'Runtime') q4Score += 1;
+
+  // 4(c) Testing Strategies & Test Data (8 marks)
+  const a4c1 = (document.getElementById('ans-q4-c1').value || '').toLowerCase();
+  q4Score += evalRegex(a4c1, [
+    /white.*(internal|code|branch|path|structure)/i,
+    /black.*(specification|requirement|external|input.*output)/i,
+    /stub|dummy|placeholder|simulate/i,
+    /top-down|not.*yet.*written|without waiting/i
+  ], 4);
+
+  // 4(c)(iii) Test Data (4 marks)
+  let tdMarks = 0;
+  const normIn = document.getElementById('td-norm-in').value.trim();
+  const normOut = (document.getElementById('td-norm-out').value || '').toLowerCase();
+  if (normIn !== '' && parseInt(normIn) >= 1 && parseInt(normIn) <= 99 && /accept|valid|pass/i.test(normOut)) tdMarks += 1.5;
+
+  const boundIn = document.getElementById('td-bound-in').value.trim();
+  const boundOut = (document.getElementById('td-bound-out').value || '').toLowerCase();
+  if (/0|100/.test(boundIn) && /accept|valid|pass/i.test(boundOut)) tdMarks += 1.5;
+
+  const abIn = document.getElementById('td-abnorm-in').value.trim();
+  const abOut = (document.getElementById('td-abnorm-out').value || '').toLowerCase();
+  if (/-|\d{3}|[a-zA-Z]/.test(abIn) && /reject|error|invalid/i.test(abOut)) tdMarks += 1;
+
+  q4Score += Math.min(Math.round(tdMarks), 4);
+
+  // 4(d) Maintenance Types (2 marks)
+  const d1 = (document.getElementById('ans-q4-d1').value || '').toLowerCase();
+  if (/adapt/i.test(d1)) q4Score += 1;
+  const d2 = (document.getElementById('ans-q4-d2').value || '').toLowerCase();
+  if (/perfect/i.test(d2)) q4Score += 1;
+
+  breakdown['Q4 (PDLC, Testing Methodologies & Maintenance)'] = `${q4Score} / 18 Marks`;
+  totalScore += q4Score;
+  document.getElementById('fb-q4').className = 'feedback-box show';
+  document.getElementById('fb-q4').innerHTML = `<strong>Examiner Mark: ${q4Score} / 18 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong><br>• (a) Analysis, Design, Coding, Testing, Maintenance [2]; Waterfall linear vs RAD iterative prototyping [2].<br>• (b) (i) Syntax Error [1], (ii) Runtime Error (Division by zero) [1], (iii) Logic Error [1], (iv) Runtime Error (Index out of bounds) [1].<br>• (c) White-box (internal structure) vs Black-box (requirements) [2]; Stub simulates dummy subroutine [2]; Test data: Normal (1–99 accepted) [1.5], Boundary (0, 100 accepted) [1.5], Abnormal (<0, >100, string rejected) [1].<br>• (d) 1. Adaptive Maintenance [1], 2. Perfective Maintenance [1].</div>`;
+
+  // ==================== FINAL RESULTS & GRADING ====================
+  const percent = Math.round((totalScore / maxScore) * 100);
+  document.getElementById('rep-score').innerText = `${totalScore} / ${maxScore}`;
+  document.getElementById('rep-percent').innerText = `${percent}%`;
+
+  let gradeStr = "";
+  let statusStr = "";
+  let gradeColor = "";
+
+  if (percent >= 66) {
+    gradeStr = "GRADE A / A*";
+    statusStr = "EXCEEDED TARGET 🌟";
+    gradeColor = "#059669";
+  } else if (percent >= 57) {
+    gradeStr = "GRADE B";
+    statusStr = "EXCEEDED TARGET 👍";
+    gradeColor = "#0284c7";
+  } else if (percent >= 51) {
+    gradeStr = "GRADE C (MILESTONE PASSED)";
+    statusStr = "TARGET ACHIEVED ✅";
+    gradeColor = "#16a34a";
+  } else if (percent >= 45) {
+    gradeStr = "GRADE D (NEAR TARGET)";
+    statusStr = "REVIEW NEEDED ⚠️";
+    gradeColor = "#d97706";
+  } else {
+    gradeStr = "GRADE E / UNGRADED";
+    statusStr = "REVISION REQUIRED ❌";
+    gradeColor = "#dc2626";
+  }
+
+  const gEl = document.getElementById('rep-grade');
+  gEl.innerText = gradeStr;
+  gEl.style.color = gradeColor;
+
+  const sEl = document.getElementById('rep-status');
+  sEl.innerText = statusStr;
+  sEl.style.color = gradeColor;
+
+  // Build Export Text
+  let exportSummary = `=== CAMBRIDGE 9618 AS LEVEL: PAPER 2 FULL MOCK EXAM (75 MARKS - CH 12-15) ===\n`;
+  exportSummary += `Candidate: Mai Đăng Thành | Date: ${new Date().toLocaleDateString()} | Duration: 2 Hours Full Simulation\n`;
+  exportSummary += `Standard Benchmark: Grade C (>= 38/75, >= 51%)\n`;
+  exportSummary += `Target Excellence: Grade A/A* (>= 50/75, >= 66%)\n`;
+  exportSummary += `TOTAL SCORE: ${totalScore} / ${maxScore} Marks (${percent}%)\n`;
+  exportSummary += `OFFICIAL PREDICTED GRADE: ${gradeStr}\n`;
+  exportSummary += `CAMBRIDGE MILESTONE: ${statusStr}\n\n`;
+  exportSummary += `--- SECTION BREAKDOWN ---\n`;
+  for (const [sec, sc] of Object.entries(breakdown)) {
+    exportSummary += `• ${sec}: ${sc}\n`;
+  }
+  exportSummary += `\n--- CANDIDATE RECORD ---\n`;
+  exportSummary += `Q1 (Ch 12): (a) ${a1a.replace(/\n/g, ' ')} | (b) ${a1b.replace(/\n/g, ' ')} | (c) 1.${c1} 2.${c2} 3.${c3} 4.${c4} 5.${c5} | (d) TT Marks=${q1dFinal}/5\n`;
+  exportSummary += `Q2 (Ch 13): (a) ${a2a.replace(/\n/g, ' ')} | (b) ${a2b.replace(/\n/g, ' ')} | (c) ${a2c.replace(/\n/g, ' ')} | (d) ${a2d.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q3 (Ch 14): (a) 1.${document.getElementById('ans-q3-a1').value} 2.${document.getElementById('ans-q3-a2').value} 3.${a3a3.replace(/\n/g, ' ')} | (b) 1.${document.getElementById('ans-q3-b1').value} 2.${document.getElementById('ans-q3-b2').value} 3.${document.getElementById('ans-q3-b3').value} 4.${document.getElementById('ans-q3-b4').value} 5.${document.getElementById('ans-q3-b5').value} 6.${document.getElementById('ans-q3-b6').value} | (c) ${a3c.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q4 (Ch 15): (a) ${a4a.replace(/\n/g, ' ')} | (b) 1.${document.getElementById('sel-q4-b1').value} 2.${document.getElementById('sel-q4-b2').value} 3.${document.getElementById('sel-q4-b3').value} 4.${document.getElementById('sel-q4-b4').value} | (c) ${a4c1.replace(/\n/g, ' ')} [TD: ${normIn}/${boundIn}/${abIn}] | (d) 1.${d1} 2.${d2}\n`;
+  exportSummary += `\n====================================================================`;
+
+  document.getElementById('export-text').value = exportSummary;
+  document.getElementById('report-modal').style.display = 'block';
+  document.getElementById('report-modal').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copyReport() {
+  const text = document.getElementById('export-text');
+  text.select();
+  document.execCommand('copy');
+  alert('📋 Copied Paper 2 Grand Mock Exam diagnostic summary to clipboard! You can now paste it into the chat with Antigravity.');
+}
+
+function downloadReportTxt() {
+  const content = document.getElementById('export-text').value;
+  if (!content) {
+    alert('Please submit the exam first!');
+    return;
+  }
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Paper2_Grand_Mock_75Marks_${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

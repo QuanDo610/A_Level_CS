@@ -1,0 +1,126 @@
+================================================================================
+CAMBRIDGE INTERNATIONAL AS LEVEL COMPUTER SCIENCE (9618/11)
+OFFICIAL HOMEWORK EXAMINATION EVALUATION REPORT: PAPER 1 (THEORY FUNDAMENTALS)
+Candidate Name: MAI DANG THANH
+Date of Submission: 21/09/2026, 09:27:50
+Examination Source: Cambridge Past Paper 9618/11/M/J/24 (Full 75 Marks)
+Examiner: Cambridge CS Senior Examiner
+================================================================================
+
+FINAL RESULT & PERFORMANCE SUMMARY:
+--------------------------------------------------------------------------------
+• TOTAL SCORE: 47 / 75 Marks (62.7%)
+• CAMBRIDGE PREDICTED GRADE: GRADE B (Solid Merit)
+• PRIMARY TARGET STATUS: EXCEEDED TARGET (Goal: Grade C >= 39/75 Marks, Achieved: 47/75)
+• ATTEMPTED QUESTIONS EFFICIENCY: 47 / 59 Marks (79.7% - GRADE A LEVEL)
+• UNATTEMPTED MARKS: 16 Marks (Question 6: 11m, Question 8(c): 5m)
+
+--------------------------------------------------------------------------------
+DETAILED QUESTION-BY-QUESTION MARK SCHEME BREAKDOWN:
+--------------------------------------------------------------------------------
+
+[QUESTION 1: LOGIC GATES & BOOLEAN EXPRESSIONS] - SCORE: 3 / 3 Marks (100%)
+• (a) Logic gate identification: [1 / 1 Mark]
+  - Candidate: "NOR gate"
+  - Mark Scheme: NOR gate [1]. Output 1 only when both inputs are 0.
+• (b) Boolean Expression: [2 / 2 Marks]
+  - Candidate: "X= NOT A AND NOT((B XOR C)OR C)"
+  - Mark Scheme: X = NOT A AND ((B XOR C) NOR C) or NOT A AND NOT((B XOR C) OR C) [2].
+  - Examiner Note: Completely correct implementation of NOR logic and boolean precedence.
+
+--------------------------------------------------------------------------------
+[QUESTION 2: EMBEDDED SYSTEMS, STORAGE & STREAMING] - SCORE: 15 / 16 Marks (93.8%)
+• (a) Embedded system definition: [2 / 2 Marks]
+  - Candidate: "It is a dedicated microcontroller system built into a larger device to perform one specific function."
+  - Mark Scheme: Microcontroller/microprocessor in larger device [1]; dedicated to single function [1].
+• (b) Monitoring vs Control: [1 / 2 Marks]
+  - Candidate: "Monitoring system. It senses motion and records video to alert the user without directly activating an actuator to change the environment."
+  - Mark Scheme: Control system [1]. Justification: sensor input triggers active output actions (camera recording, speaker alert, transmission) [1].
+  - Examiner Note: Candidate provides high-level academic justification regarding absence of physical actuators affecting environment (awarded 1 mark for justification), but syllabus classifies automated alert/recording triggers as control.
+• (c)(i) RAM & ROM contents: [3 / 3 Marks]
+  - Candidate: RAM: Live video buffer data, temporary sensor readings [2/2]. ROM: Startup bootloader [1/1].
+• (c)(ii) NAND vs NOR Flash: [3 / 3 Marks]
+  - Candidate: Density (NAND higher) [1]; Read Speed (NOR faster random read XIP, NAND faster write) [1]; Applications (NOR bootloader, NAND video storage) [1].
+• (c)(iii) Buffer role: [2 / 2 Marks]
+  - Candidate: Smooths out playback, bridges speed/fluctuation mismatch [2].
+• (d)(i) Bit streaming definition: [1 / 1 Mark]
+  - Candidate: "Continuous transmission of digital data over a network in real-time sequence." [1].
+• (d)(ii) Real-time vs On-demand: [3 / 3 Marks]
+  - Candidate: Real-time: live, cannot pause [1.5]. On-demand: pre-recorded, user can pause/rewind [1.5].
+
+--------------------------------------------------------------------------------
+[QUESTION 3: SYSTEM SOFTWARE TRANSLATORS] - SCORE: 4 / 4 Marks (100%)
+• (a) Interpreter during debugging: [2 / 2 Marks]
+  - Candidate: "Interpreters run code line-by-line and stop immediately at errors, making debugging faster."
+  - Mark Scheme: Executes line-by-line, stops immediately at syntax error [1]; allows rapid edit-test cycle without full recompilation [1].
+• (b) Compiler for distribution: [2 / 2 Marks]
+  - Candidate: "Compiled executables run faster without needing the source code, protecting intellectual property."
+  - Mark Scheme: Machine code executable runs standalone/faster [1]; hides source code protecting IP [1].
+
+--------------------------------------------------------------------------------
+[QUESTION 4: ASSEMBLY LANGUAGE TRACING] - SCORE: 8 / 8 Marks (100%)
+• (a) Accumulator tracing: [4 / 4 Marks]
+  - Program 1: ACC = 4 [1/1] (LDD 20 -> 2; ADD #2 -> 4)
+  - Program 2: ACC = 5 [1/1] (LDX 22 -> Effective addr 23 -> 5)
+  - Program 3: ACC = 1 [1/1] (LDI 25 -> Addr 22 -> 3; INC -> 4; SUB 22 (3) -> 1)
+  - Program 4: ACC = 25 [1/1] (LDM #25 -> 25)
+• (b) Direct vs Indirect addressing: [4 / 4 Marks]
+  - Candidate: Direct operand contains actual memory address of data [2/2]; Indirect operand contains address that points to another address holding data [2/2].
+
+--------------------------------------------------------------------------------
+[QUESTION 5: SECURITY & PARITY CHECK] - SCORE: 9 / 11 Marks (81.8%)
+• (a) Client-server roles: [3 / 3 Marks]
+  - Candidate: Client sends requests & UI [1]; Server authenticates credentials [1], processes transactions & manages database [1].
+• (b) Parity block error identification: [1 / 3 Marks]
+  - Candidate: "Byte 2, Bit 5. Located by finding the intersection of the row and column with incorrect parity bits."
+  - Mark Scheme: Error is Byte 3, Bit 4 [2 Marks].
+  - Explanation credit: Awarded [1/1 Mark] for correctly stating error is located at intersection of row and column parity errors.
+• (c)(i) Firewall criteria: [2 / 2 Marks]
+  - Candidate: Source/Destination IP address [1]; Port number/protocol [1].
+• (c)(ii) AI in facial recognition: [3 / 3 Marks]
+  - Candidate: Extracts facial feature landmarks [1] into mathematical vector [1], compares against stored reference template [1].
+
+--------------------------------------------------------------------------------
+[QUESTION 6: DATABASES & SQL] - SCORE: 0 / 11 Marks (0%)
+• (a) Data dictionary vs Logical schema: [0 / 4 Marks] - [No Answer]
+  * Model Key: Data dictionary contains metadata (table structures, types, validation, permissions) [2]. Logical schema is ER model/relationships independent of physical storage [2].
+• (b) SQL ALTER TABLE Foreign Key: [0 / 3 Marks] - [No Answer]
+  * Model Key:
+    ALTER TABLE EVENT
+    ADD FOREIGN KEY (PlayerID) REFERENCES PLAYER(PlayerID);
+• (c) SQL Query (Aggregate & Group By): [0 / 4 Marks] - [No Answer]
+  * Model Key:
+    SELECT PlayerID, COUNT(EventID) AS TotalEvents
+    FROM EVENT
+    GROUP BY PlayerID;
+
+--------------------------------------------------------------------------------
+[QUESTION 7: BINARY ADDITION, BCD & GRAPHICS] - SCORE: 9 / 10 Marks (90.0%)
+• (a) Binary addition: [2 / 3 Marks]
+  - Candidate: 11111111 [2 Marks for correct sum]. Carry row omitted [-1 Mark].
+• (b) BCD representation & application: [3 / 3 Marks]
+  - Candidate: 1000 1001 0010 [2/2]; application: digital clocks [1/1].
+• (c) Bitmap vs Vector graphics: [4 / 4 Marks]
+  - Candidate: Storage: pixels vs mathematical equations [1]; Scalability: pixelates vs infinite scaling without quality loss [2]; File size: larger vs smaller [1].
+
+--------------------------------------------------------------------------------
+[QUESTION 8: TOPOLOGIES & IP ADDRESSING] - SCORE: 7 / 12 Marks (58.3%)
+• (a) Topologies table: [3 / 3 Marks]
+  - Row 1: Bus [1/1]
+  - Row 2: Star [1/1]
+  - Row 3: Mesh [1/1]
+• (b) Public vs Private IP: [4 / 4 Marks]
+  - Candidate: Public is globally unique & routable over Internet [2/2]; Private is local to LAN & non-routable on public Internet [2/2].
+• (c) IPv4 vs IPv6 differences: [0 / 5 Marks] - [No Answer]
+  * Model Key (Any 3 points):
+    1. Size: IPv4 is 32-bit (4 bytes); IPv6 is 128-bit (16 bytes) [2].
+    2. Format: IPv4 in denary separated by dots; IPv6 in hexadecimal separated by colons [2].
+    3. Address space: IPv4 ~4.3 billion (exhausted); IPv6 virtually infinite (2^128) [1].
+
+================================================================================
+EXAMINER'S STRATEGIC RECOMMENDATIONS FOR MAI DANG THANH:
+================================================================================
+1. EXCELLENT CORE MASTERY: In all attempted questions (Q1, Q2, Q3, Q4, Q5, Q7, Q8ab), Thanh performed with exceptional precision (47/59 = 79.7%, Grade A standard).
+2. TACTICAL TIME / ATTENTION MANAGEMENT: 16 marks were forfeited simply due to leaving Question 6 (SQL/Database) and Question 8(c) (IPv4 vs IPv6) completely blank. Thanh previously scored 10/10 in SQL in Chapter 10-11 Master Exam; leaving Q6 blank was purely a time management or oversight issue.
+3. PREVENTING LOST MARKS: Always write down the carry bits in binary addition questions (1 free mark). Double check parity calculation rows/columns.
+================================================================================

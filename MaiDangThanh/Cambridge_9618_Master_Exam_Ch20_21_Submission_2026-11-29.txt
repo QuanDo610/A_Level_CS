@@ -1,0 +1,125 @@
+=======================================================================
+CAMBRIDGE INTERNATIONAL AS & A LEVEL COMPUTER SCIENCE (9618)
+PAPER 3 ADVANCED THEORY: MASTER EXAM - CHAPTERS 20 & 21 (75 MARKS)
+CANDIDATE EXAM SUBMISSION & DIAGNOSTIC TRANSCRIPT
+=======================================================================
+Date & Time of Submission: 2026-11-29T15:21:51.071Z
+Time Elapsed: 01:15:13 (Allocated: 01:30:00)
+Completion Rate: 49 / 63 fields answered (78%)
+Exam Total Marks: 75 Marks
+  - Section A (Chapter 20: System Software): 40 Marks
+  - Section B (Chapter 21: Security & Cryptography): 35 Marks
+=======================================================================
+
+--- CANDIDATE DETAILED RESPONSES ---
+
+=== SECTION A: CHAPTER 20 — SYSTEM SOFTWARE (40 MARKS) ===
+
+[Q1(a) Virtual Machine Meaning & Hypervisor]
+A virtual machine (VM) is a software emulation of a physical computer running its own OS. Host resources  are allocated by the hypervisor, which creates, manages, and isolates VMs.
+
+[Q1(b) VM Benefits & Limitations]
+  Benefit 1: Isolates malware from the host OS
+  Benefit 2: Runs multiple OSs on one physical machine
+  Limitation 1: Slower performance due to emulation overhead
+  Limitation 2: Limited by host physical RAM resources
+
+[Q2(a) Process Control Block (PCB) Purpose & Items]
+A PCB stores process state/control data so the OS can suspend and resume processes. 3 items: Process ID (PID), Program Counter (PC), CPU register values
+
+[Q2(b) Paging vs Segmentation Distinctions]
+Block size: Paging = fixed-size blocks; Segmentation = variable-size logical blocks
+Visibility: Paging = invisible to programmer; Segmentation = reflects logical code/data modules
+Fragmentation: Paging = internal fragmentation; Segmentation = external fragmentation
+Mapping: Paging = page table (page + offset); Segmentation = segment table (segment +offset + limit)
+
+[Q3(a) Lexical Analysis Stage Tasks]
+Removes whitespace and comments
+Converts character streams into tokens
+Populates the symbol table (and flags illegal characters)
+
+[Q3(b) Syntax Analysis & Error Detection]
+Checks whether the token stream matches the language's grammar rules . 2 errors: Missing delimiter, malformed statement/syntax structure
+
+[Q4(a) Infix to RPN: 21 * (15 - 3 + 8) / 7]
+21 15 3 - 8 + * 7 /
+
+[Q4(b) Infix to RPN: 16 + ((9 - 7) / (18 + 6))]
+16 9 7 - 18 6 + / +
+
+[Q4(c) RPN to Infix: c d + a b - a c - * /]
+(c + d) / ((a - b) * (a - c))
+
+[Q4(d) RPN to Infix: 6 15 + 20 3 - - 27 9 * /]
+((6 + 15) - (20 - 3)) / (27 * 9)
+
+[Q5(a) Stack Algorithm for RPN Evaluation Process]
+[Unanswered]
+
+[Q5(b) Infix to RPN: ((18 - 15 + 3) * 5) / 12]
+18 15 - 3 + 5 * 12 /
+
+[Q5(c) Stack Trace Table for '16 3 * 36 6 / 18 6 - * +']
+  L3: -     -     -     -     6     -     -     6     -     -     -     
+  L2: -     3     -     36    36    6     18    18    12    72    -     
+  L1: 16    16    48    48    48    48    48    48    48    48    120   
+
+=== SECTION B: CHAPTER 21 — SECURITY & CRYPTOGRAPHY (35 MARKS) ===
+
+[Q6(a)(i) Cipher Text Definition]
+Cipher text: Encrypted data unreadable without the decryption key
+
+[Q6(a)(ii) Public Key Definition]
+Openly shared key used to encrypt messages for the owner or verify their signature
+
+[Q6(b) Symmetric vs Asymmetric Cryptography Differences]
+Keys: Symmetric = 1 shared key; Asymmetric = 2 keys (public + private)
+Key sharing: Symmetric = must securely share secret key; Asymmetric = public key shared openly, private kept secret
+Speed: Symmetric = fast/low CPU overhead; Asymmetric = slow/computationally heavy
+
+[Q7(a) Asymmetric Transmission for Confidentiality]
+Sender gets organisation's public key.
+Encrypts plaintext with organisation's public key
+Sends cipher text
+Organisation decrypts with its private key
+
+[Q7(b) Asymmetric Transmission for Authenticity & Non-Repudiation]
+Business encrypts/signs message with its private key
+Sends message + signature and shares its public key
+Customers decrypt/verify using business's public key
+Confirms sender identity and prevents denial
+
+[Q8(a) Digital Signature Generation & Verification Procedure]
+Sender hashes message to create a digest.
+
+Sender encrypts digest with private key (= digital signature) and sends both
+Receiver decrypts signature with sender's public key to get original digest
+Receiver re-hashes received message using same algorithm
+Compares digests: match = authentic & unaltered
+
+[Q8(b) Certificate Authority (CA) Role & Certificate Contents]
+CA role: Trusted third party that verifies identity and issues certificates linking identity to a public key.
+2 items: Owner's public key, CA's digital signature
+
+[Q9(a) SSL/TLS Protocol Purpose & Network Layer]
+Encrypts data, authenticates parties, and ensures integrity. 
+Layer: Between Transport (TCP) and Application layers
+
+[Q9(b) SSL/TLS Handshake Protocol Steps]
+[Unanswered]
+
+[Q9(c) Reason for Switching to Symmetric Session Keys]
+Symmetric encryption is much faster with lower CPU overhead for bulk data transfer
+
+[Q10(a) Purpose of Quantum Cryptography]
+Uses quantum mechanics (photon states) to securely exchange keys (QKD) and detect eavesdropping
+
+[Q10(b) Quantum Cryptography Benefits & Drawbacks]
+  Benefit 1: Any eavesdropping disturbs photon states and is detected
+  Benefit 2: Resistant to future quantum computer decryption attacks
+  Drawback 1: Very expensive, specialised hardware required
+  Drawback 2: Limited transmission distance due to photon loss/noise
+
+=======================================================================
+END OF EXAM TRANSCRIPT
+=======================================================================

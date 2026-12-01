@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Chapter 7 Coursebook Review: System Software</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+/* CHECKLIST */
+.checklist-item { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14.5px; }
+.checklist-item input { margin-top: 4px; cursor: pointer; }
+
+/* WORKED EXAMPLE BOX */
+.worked-example { background: #f0fdf4; border-left: 5px solid var(--accent-green); padding: 18px; border-radius: 6px; margin: 16px 0; font-size: 14.5px; }
+.we-title { font-weight: 800; color: #166534; font-size: 15px; margin-bottom: 8px; }
+
+/* MINI KNOWLEDGE-CHECK */
+.kc-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 8px; padding: 18px; margin: 18px 0; }
+.kc-title { font-weight: 800; color: #1e40af; font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.kc-toggle-btn { background: #2563eb; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.kc-answer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #93c5fd; font-size: 14px; color: #1e3a8a; }
+
+/* TABLE */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level 9618: Coursebook Chapter Review</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Chapter 7: System Software (Operating Systems & Translators)</div>
+    <div class="header-meta">
+      <span class="meta-tag">📚 Comprehensive Textbook Review</span>
+      <span class="meta-tag">⚙️ OS Management & Translators</span>
+      <span class="meta-tag">💡 Interactive Self-Check Questions</span>
+      <span class="meta-tag">🎯 Syllabus 9618 Target Checklist</span>
+    </div>
+  </header>
+
+  <!-- ==================== LEARNING OBJECTIVES ==================== -->
+  <div class="card">
+    <h2>🎯 Learning Objectives Checklist (Self-Evaluation)</h2>
+    <label class="checklist-item"><input type="checkbox"> Describe the primary functions of an Operating System (Memory, Processor, Hardware/IO, File, Security, UI).</label>
+    <label class="checklist-item"><input type="checkbox"> Explain how Memory Management and Process Scheduling support multi-tasking.</label>
+    <label class="checklist-item"><input type="checkbox"> Contrast the roles and benefits of Utility Software (Disk defragmentation, Full vs Incremental backup, Compression).</label>
+    <label class="checklist-item"><input type="checkbox"> Contrast Compilers, Interpreters, and Assemblers, identifying the appropriate translator for development vs release.</label>
+    <label class="checklist-item"><input type="checkbox"> Describe Two-Stage translation (Bytecode and Virtual Machine) for platform independence.</label>
+    <label class="checklist-item"><input type="checkbox"> Identify and explain presentation and debugging features of an Integrated Development Environment (IDE).</label>
+  </div>
+
+  <!-- ==================== SECTION 1: OS MANAGEMENT TASKS ==================== -->
+  <div class="card">
+    <h2>1. Operating System (OS) Management Tasks</h2>
+    <p>An <strong>Operating System</strong> is system software that manages computer hardware, system resources, and provides common services for application programs.</p>
+
+    <table class="review-table">
+      <tr>
+        <th>OS Management Task</th>
+        <th>Physical Function & Operational Role</th>
+      </tr>
+      <tr>
+        <td><strong>Memory Management</strong></td>
+        <td>
+          • Allocates primary memory (RAM) partitions/pages to running programs.<br>
+          • <span class="ms-point">Prevents processes from overwriting each other's memory space</span> (memory protection).<br>
+          • Manages <strong>Virtual Memory</strong> (paging and swapping to secondary storage when RAM is full).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Process Scheduling</strong></td>
+        <td>
+          • Allocates CPU time slices (<span class="kw-blue">quanta</span>) to active processes.<br>
+          • Manages process states: <span class="ms-point">Ready, Running, and Blocked</span>.<br>
+          • Implements scheduling algorithms (Round Robin, Shortest Job First, Priority queues) to ensure fair CPU sharing.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Hardware / Device Management</strong></td>
+        <td>
+          • Uses <span class="kw-blue">Device Drivers</span> to communicate with peripherals.<br>
+          • Implements <strong>Spooling</strong> (Simultaneous Peripheral Operations On-Line) and hardware buffers for slow devices like printers.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>File Management</strong></td>
+        <td>
+          • Manages hierarchical directory file systems.<br>
+          • Controls file access permissions (Read, Write, Execute).<br>
+          • Maintains the File Allocation Table (FAT) tracking file cluster locations on disk.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Security Management</strong></td>
+        <td>Provides user authentication (passwords, biometrics), user access privilege levels, and audit logs.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 2: MULTI-TASKING ==================== -->
+  <div class="card">
+    <h2>2. How the OS Supports Multi-Tasking</h2>
+
+    <div class="worked-example">
+      <div class="we-title">📐 Key Concept: Memory Management + Process Management = Multi-Tasking</div>
+      <p>Multi-tasking allows a computer system to appear to execute multiple applications concurrently:</p>
+      <ul>
+        <li><strong>Memory Management Role:</strong> The OS loads multiple programs into distinct, isolated RAM partitions or pages. It ensures that Program A cannot read or write to Program B's memory area, preserving system stability and security [1].</li>
+        <li><strong>Process Management Role:</strong> The OS scheduler allocates tiny slices of CPU processing time (clock cycles/quanta) to each ready process in turn. Because the CPU switches between processes at microsecond speeds, human users perceive simultaneous execution [1].</li>
+      </ul>
+    </div>
+
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 1: Disk Defragmentation</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc1')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> Describe what a disk defragmenter utility does and explain why it improves file access performance on a magnetic hard disk (HDD).</p>
+      <div class="kc-answer" id="kc1">
+        <strong>Answer & Explanation:</strong><br>
+        1. Over time, files are deleted and created, causing new files to be split across non-contiguous clusters across the hard disk (fragmentation).<br>
+        2. The defragmenter <span class="ms-point">reorganises non-contiguous file blocks into contiguous (adjacent) sectors</span> on the disk platters.<br>
+        3. This significantly <span class="kw-green">reduces physical read/write head movement</span> across the disk surface, speeding up file access and loading times.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3: TRANSLATORS ==================== -->
+  <div class="card">
+    <h2>3. Translators: Compilers vs Interpreters vs Assemblers</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Attribute</th>
+        <th>Compiler</th>
+        <th>Interpreter</th>
+      </tr>
+      <tr>
+        <td><strong>Translation Method</strong></td>
+        <td>Translates the <span class="kw-blue">entire source code at once</span> into independent machine code (`.exe`).</td>
+        <td>Translates and executes source code <span class="kw-blue">line-by-line</span> in real-time.</td>
+      </tr>
+      <tr>
+        <td><strong>Execution Speed</strong></td>
+        <td><span class="kw-green">Very fast runtime execution</span> (pre-translated machine code).</td>
+        <td>Slower execution speed (every line must be re-interpreted every time it runs).</td>
+      </tr>
+      <tr>
+        <td><strong>Best Stage of Development</strong></td>
+        <td><strong>Final Release / Production:</strong> Creates standalone executable, protects intellectual property (source code hidden).</td>
+        <td><strong>Software Testing & Debugging:</strong> Stops immediately at error line; values of variables can be inspected easily.</td>
+      </tr>
+      <tr>
+        <td><strong>Deployment Requirement</strong></td>
+        <td>Does not require the compiler software on the end-user machine.</td>
+        <td>Requires the interpreter software to be installed on every target computer.</td>
+      </tr>
+    </table>
+
+    <div class="worked-example">
+      <div class="we-title">⚙️ Two-Stage Translation (Java Bytecode & Virtual Machine)</div>
+      <p>Some languages (e.g. Java) use a hybrid two-stage translation approach to achieve <strong>platform independence</strong>:</p>
+      <ol style="margin-left: 20px;">
+        <li><strong>Stage 1 (Compiler):</strong> Compiles human-readable source code into an intermediate, machine-independent code called <span class="kw-blue">Bytecode</span>.</li>
+        <li><strong>Stage 2 (Virtual Machine / Interpreter):</strong> A software emulator called the <span class="kw-green">Java Virtual Machine (JVM)</span> interprets and runs the bytecode on the specific target hardware (Windows, Mac, Linux).</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 4: IDE FEATURES ==================== -->
+  <div class="card">
+    <h2>4. Integrated Development Environment (IDE) Features</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Category</th>
+        <th>IDE Feature</th>
+        <th>How it Helps the Software Developer</th>
+      </tr>
+      <tr>
+        <td rowspan="2"><strong>Presentation Features</strong></td>
+        <td><strong>Prettyprinting / Auto-indentation</strong></td>
+        <td>Automatically formats code indentation and spacing according to language standards to make control structures (loops, if-statements) visually clear.</td>
+      </tr>
+      <tr>
+        <td><strong>Syntax Highlighting / Colour Coding</strong></td>
+        <td>Colours keywords, variables, string literals, and comments in distinct colours, allowing syntax errors to be spotted immediately.</td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>Debugging Features</strong></td>
+        <td><strong>Single Stepping</strong></td>
+        <td>Executes program code one statement at a time, allowing the programmer to observe the exact flow of execution and internal logic.</td>
+      </tr>
+      <tr>
+        <td><strong>Breakpoints</strong></td>
+        <td>Pauses program execution at a specific designated line of code so variables and system state can be inspected.</td>
+      </tr>
+      <tr>
+        <td><strong>Watch Window / Variable Inspector</strong></td>
+        <td>Displays the changing values of selected variables in real-time as the code executes line by line.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== VOCABULARY GLOSSARY ==================== -->
+  <div class="card">
+    <h2>📚 Chapter 7 Vocabulary & Glossary</h2>
+    <table class="review-table">
+      <tr>
+        <th>Term</th>
+        <th>Official CAIE Definition</th>
+      </tr>
+      <tr>
+        <td><strong>Device Driver</strong></td>
+        <td>A specialized software program that enables the Operating System to communicate and interact with a specific hardware peripheral device.</td>
+      </tr>
+      <tr>
+        <td><strong>Spooling</strong></td>
+        <td>The temporary storage of input or output jobs in a queue on disk or in RAM until a slow peripheral (e.g. a printer) is ready to process them.</td>
+      </tr>
+      <tr>
+        <td><strong>Bytecode</strong></td>
+        <td>An intermediate, platform-independent code generated by compiling source code, designed to be executed by a virtual machine.</td>
+      </tr>
+      <tr>
+        <td><strong>Virtual Memory</strong></td>
+        <td>A memory management technique where secondary storage space (hard disk / SSD) is allocated to act as temporary extension of physical RAM.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Chapter 10 Coursebook Review: Database & Data Modelling</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+/* CHECKLIST */
+.checklist-item { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14.5px; }
+.checklist-item input { margin-top: 4px; cursor: pointer; }
+
+/* WORKED EXAMPLE BOX */
+.worked-example { background: #f0fdf4; border-left: 5px solid var(--accent-green); padding: 18px; border-radius: 6px; margin: 16px 0; font-size: 14.5px; }
+.we-title { font-weight: 800; color: #166534; font-size: 15px; margin-bottom: 8px; }
+
+/* CODE BOX */
+.sql-box { background: #0f172a; color: #38bdf8; font-family: monospace; font-size: 13.5px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.5; white-space: pre-wrap; }
+
+/* MINI KNOWLEDGE-CHECK */
+.kc-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 8px; padding: 18px; margin: 18px 0; }
+.kc-title { font-weight: 800; color: #1e40af; font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.kc-toggle-btn { background: #2563eb; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.kc-answer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #93c5fd; font-size: 14px; color: #1e3a8a; }
+
+/* TABLE */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level 9618: Coursebook Chapter Review</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Chapter 10: Database & Data Modelling</div>
+    <div class="header-meta">
+      <span class="meta-tag">📚 Comprehensive Textbook Review</span>
+      <span class="meta-tag">🗄️ Relational Databases, Normalisation & SQL</span>
+      <span class="meta-tag">💡 Interactive Self-Check Questions</span>
+      <span class="meta-tag">🎯 Syllabus 9618 Target Checklist</span>
+    </div>
+  </header>
+
+  <!-- ==================== LEARNING OBJECTIVES ==================== -->
+  <div class="card">
+    <h2>🎯 Learning Objectives Checklist (Self-Evaluation)</h2>
+    <label class="checklist-item"><input type="checkbox"> Contrast File-Based (Flat-File) systems with Relational Database Management Systems (RDBMS).</label>
+    <label class="checklist-item"><input type="checkbox"> Define database keys: Primary Key, Foreign Key, Composite Key, Candidate Key, and Secondary Key.</label>
+    <label class="checklist-item"><input type="checkbox"> Explain Referential Integrity and how it prevents orphan records in relational schemas.</label>
+    <label class="checklist-item"><input type="checkbox"> Draw and interpret Entity-Relationship Diagrams (ERD) for 1:1, 1:M, and M:N relationships.</label>
+    <label class="checklist-item"><input type="checkbox"> Master Database Normalisation: 1NF (atomic/no repeating groups), 2NF (no partial dependencies), and 3NF (no transitive dependencies).</label>
+    <label class="checklist-item"><input type="checkbox"> Write SQL scripts: DDL (CREATE TABLE, ALTER TABLE, PRIMARY/FOREIGN KEY) and DML (SELECT, WHERE, GROUP BY, ORDER BY).</label>
+    <label class="checklist-item"><input type="checkbox"> Describe the role and facilities of a DBMS (Data dictionary, Query processor, Developer tools).</label>
+  </div>
+
+  <!-- ==================== SECTION 1: FLAT FILES VS RELATIONAL ==================== -->
+  <div class="card">
+    <h2>1. Flat Files vs Relational Databases</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Problem in File-Based (Flat File) Systems</th>
+        <th>How a Relational Database Solves It</th>
+      </tr>
+      <tr>
+        <td><strong>Data Redundancy / Duplication</strong><br>The same customer address or item name is copied repeatedly into every transaction file.</td>
+        <td><span class="kw-green">Data is stored once in normalized tables</span> and linked using foreign keys.</td>
+      </tr>
+      <tr>
+        <td><strong>Data Inconsistency</strong><br>Updating a customer's phone number in one file leaves outdated numbers in other files.</td>
+        <td>Updating the record in the parent table updates the single source of truth for the entire organization.</td>
+      </tr>
+      <tr>
+        <td><strong>Lack of Referential Integrity</strong><br>Transactions can reference non-existent customer IDs (orphan records).</td>
+        <td>The DBMS enforces <span class="ms-point">referential integrity constraints</span>: a foreign key must correspond to a valid primary key.</td>
+      </tr>
+      <tr>
+        <td><strong>Complex Querying</strong><br>Extracting cross-referenced reports requires custom programmatic file parsers.</td>
+        <td>Provides declarative <span class="kw-blue">Structured Query Language (SQL)</span> for rapid, flexible querying across joined tables.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 2: RELATIONAL KEYS ==================== -->
+  <div class="card">
+    <h2>2. Relational Database Terminology & Keys</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Key / Term</th>
+        <th>Cambridge Mark Scheme Definition</th>
+        <th>Example</th>
+      </tr>
+      <tr>
+        <td><strong>Primary Key (PK)</strong></td>
+        <td>A unique attribute (or combination of attributes) chosen to <span class="kw-blue">uniquely identify each record (tuple)</span> in a table.</td>
+        <td><code>CustomerID</code> in <code>CUSTOMER</code></td>
+      </tr>
+      <tr>
+        <td><strong>Foreign Key (FK)</strong></td>
+        <td>An attribute in one table that is the <span class="ms-point">primary key of another related table</span>, establishing a logical link between them.</td>
+        <td><code>CustomerID</code> in <code>ORDER</code> linking to <code>CUSTOMER</code></td>
+      </tr>
+      <tr>
+        <td><strong>Composite Key</strong></td>
+        <td>A primary key composed of <span class="kw-green">two or more attributes</span> combined together to uniquely identify a record.</td>
+        <td><code>(StudentID, ExamID)</code> in <code>STUDENT_EXAM</code></td>
+      </tr>
+      <tr>
+        <td><strong>Referential Integrity</strong></td>
+        <td>A relational rule ensuring that foreign key values in a child table must always match an existing primary key value in the referenced parent table.</td>
+        <td>Cannot create an order for <code>CustomerID = 999</code> if customer 999 does not exist.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 3: NORMALISATION ==================== -->
+  <div class="card">
+    <h2>3. Database Normalisation (1NF &rarr; 2NF &rarr; 3NF)</h2>
+    <p><strong>Normalisation</strong> is a formal mathematical design technique that systematically decomposes complex tables into smaller, well-structured tables to eliminate redundancy and update anomalies.</p>
+
+    <div class="worked-example">
+      <div class="we-title">📐 The 3 Normal Forms Demystified</div>
+      
+      <h3>1. First Normal Form (1NF):</h3>
+      <ul>
+        <li>All attribute values are <span class="kw-blue">atomic</span> (indivisible).</li>
+        <li>Contains <span class="kw-red">no repeating groups</span> or arrays of data.</li>
+        <li>A primary key is identified.</li>
+      </ul>
+
+      <h3>2. Second Normal Form (2NF):</h3>
+      <ul>
+        <li>The table must be in <strong>1NF</strong>.</li>
+        <li>Contains <span class="kw-red">NO partial functional dependencies</span>: every non-key attribute must be fully functionally dependent on the <em>entire</em> primary key. (This rule applies specifically when the primary key is composite!).</li>
+      </ul>
+
+      <h3>3. Third Normal Form (3NF):</h3>
+      <ul>
+        <li>The table must be in <strong>2NF</strong>.</li>
+        <li>Contains <span class="kw-red">NO transitive dependencies</span>: no non-key attribute is dependent on another non-key attribute. (All non-key attributes must depend <em>only</em> on the primary key).</li>
+      </ul>
+    </div>
+
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 1: Identifying Transitive Dependency</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc1')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> A table has fields: <code>InvoiceID (PK), InvoiceDate, CustomerID, CustomerName, CustomerAddress</code>. Why is this table in 2NF but NOT in 3NF?</p>
+      <div class="kc-answer" id="kc1">
+        <strong>Answer & Explanation:</strong><br>
+        1. The primary key is single (<code>InvoiceID</code>), so there are no partial dependencies &rarr; table is in 2NF [1].<br>
+        2. However, <code>CustomerName</code> and <code>CustomerAddress</code> depend directly on <code>CustomerID</code> (a non-key attribute), NOT solely on <code>InvoiceID</code>.<br>
+        3. This is a <span class="highlight-term">transitive dependency</span> ($InvoiceID \rightarrow CustomerID \rightarrow CustomerName$). To reach 3NF, customer fields must be separated into a distinct <code>CUSTOMER</code> table.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 4: SQL SCRIPTS ==================== -->
+  <div class="card">
+    <h2>4. Structured Query Language (SQL) Mastery</h2>
+
+    <h3>A. Data Definition Language (DDL)</h3>
+    <div class="sql-box">
+-- Creating Table with Primary Key & Foreign Key
+CREATE TABLE SALE (
+    SaleID VARCHAR(10) NOT NULL,
+    SaleDate DATE NOT NULL,
+    CustomerID VARCHAR(8),
+    PRIMARY KEY (SaleID),
+    FOREIGN KEY (CustomerID) REFERENCES CUSTOMER(CustomerID)
+);
+
+-- Altering Table to Add Foreign Key Link
+ALTER TABLE EVENT
+ADD FOREIGN KEY (PlayerID) REFERENCES PLAYER(PlayerID);</div>
+
+    <h3>B. Data Manipulation Language (DML Querying)</h3>
+    <div class="sql-box">
+-- Query with WHERE, GROUP BY, and Aggregation (COUNT, SUM)
+SELECT PlayerID, COUNT(EventID) AS TotalEvents
+FROM EVENT
+WHERE EventStatus = 'Completed'
+GROUP BY PlayerID
+ORDER BY TotalEvents DESC;</div>
+  </div>
+
+  <!-- ==================== VOCABULARY GLOSSARY ==================== -->
+  <div class="card">
+    <h2>📚 Chapter 10 Vocabulary & Glossary</h2>
+    <table class="review-table">
+      <tr>
+        <th>Term</th>
+        <th>Official CAIE Definition</th>
+      </tr>
+      <tr>
+        <td><strong>Data Dictionary</strong></td>
+        <td>A centralized repository within a DBMS containing comprehensive metadata about database tables, field names, data types, validation rules, and relationships.</td>
+      </tr>
+      <tr>
+        <td><strong>Candidate Key</strong></td>
+        <td>Any attribute or minimal set of attributes that could uniquely identify each tuple in a relation, from which the primary key is selected.</td>
+      </tr>
+      <tr>
+        <td><strong>Transitive Dependency</strong></td>
+        <td>A functional dependency between two or more non-key attributes where attribute A determines attribute B, which in turn determines attribute C.</td>
+      </tr>
+      <tr>
+        <td><strong>Partial Dependency</strong></td>
+        <td>A condition where a non-key attribute is dependent on only a part of a composite primary key rather than the whole composite key.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Chapter 12 Review: Algorithm Design and Problem-Solving</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV / TOC */
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list li a { text-decoration: none; color: var(--primary-light); font-weight: 600; font-size: 13.5px; background: #eff6ff; padding: 4px 10px; border-radius: 6px; transition: 0.2s; }
+.toc-list li a:hover { background: #dbeafe; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* CALLOUTS */
+.callout-tip { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-warn { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLES */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #38bdf8; font-family: "Courier New", monospace; font-size: 13.5px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.45; white-space: pre-wrap; }
+
+/* INTERACTIVE CHECK */
+.quiz-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; }
+.quiz-q { font-weight: 700; color: #1e293b; margin-bottom: 10px; font-size: 14.5px; }
+.toggle-btn { background: var(--primary-light); color: white; border: none; padding: 6px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+.quiz-ans { display: none; margin-top: 10px; padding: 12px; background: #ecfdf5; border-left: 4px solid var(--accent-green); border-radius: 4px; font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📘 Cambridge AS Level Computer Science (9618)</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px;">Chapter 12 Coursebook Review: Algorithm Design and Problem-Solving (Paper 2)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🏛️ Hodder Cambridge AS Level Textbook: Chapter 12</span>
+      <span class="meta-tag">🧠 Computational Thinking & Modular Design</span>
+      <span class="meta-tag">📊 Structure Charts, Flowcharts & Trace Tables</span>
+      <span class="meta-tag">⚙️ Subroutines: BYVAL vs BYREF & Scope</span>
+    </div>
+  </header>
+
+  <div class="toc-box">
+    <div class="toc-title">📑 Quick Navigation Index:</div>
+    <ul class="toc-list">
+      <li><a href="#sec-computational">12.01 Computational Thinking</a></li>
+      <li><a href="#sec-flowcharts">12.02 ISO Flowcharts</a></li>
+      <li><a href="#sec-structure">12.03 Structure Charts</a></li>
+      <li><a href="#sec-subroutines">12.04 Procedures vs Functions</a></li>
+      <li><a href="#sec-parameters">12.05 Parameter Passing (BYVAL / BYREF)</a></li>
+      <li><a href="#sec-trace">12.06 Dry-Running & Trace Tables</a></li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="card" id="sec-computational">
+    <h2>12.01 Computational Thinking: Abstraction & Decomposition</h2>
+    <p>Before writing a single line of pseudocode or high-level program code, software engineers apply computational thinking principles:</p>
+
+    <table class="review-table">
+      <tr>
+        <th style="width: 25%;">Concept</th>
+        <th style="width: 45%;">Cambridge Definition</th>
+        <th style="width: 30%;">Exam Marking Keyword</th>
+      </tr>
+      <tr>
+        <td><strong>Abstraction</strong></td>
+        <td>The process of filtering out unnecessary or irrelevant details from a problem and focusing solely on the <strong>essential characteristics</strong>.</td>
+        <td><code>Reduces complexity</code>, <code>filters irrelevant details</code></td>
+      </tr>
+      <tr>
+        <td><strong>Decomposition</strong></td>
+        <td>Breaking down a complex problem into <strong>smaller, manageable, self-contained sub-problems</strong> that can be tackled independently.</td>
+        <td><code>Smaller sub-tasks</code>, <code>independent testing</code>, <code>team development</code></td>
+      </tr>
+      <tr>
+        <td><strong>Stepwise Refinement</strong></td>
+        <td>The process of repeatedly decomposing a high-level task into successive levels of finer detail until each sub-task is directly translatable into program statements.</td>
+        <td><code>Successive levels of detail</code>, <code>top-down approach</code></td>
+      </tr>
+    </table>
+
+    <div class="quiz-box">
+      <div class="quiz-q">❓ Mini Knowledge-Check: Why does decomposition accelerate commercial software development?</div>
+      <button class="toggle-btn" onclick="toggleAns('ans-c1')">Show Cambridge Mark Scheme</button>
+      <div id="ans-c1" class="quiz-ans">
+        <strong>Mark Scheme points:</strong><br>
+        1. Different modules can be assigned to different programmers/teams concurrently [1].<br>
+        2. Modules can be tested and debugged in isolation before integration [1].<br>
+        3. Promotes reuse of existing tested library routines [1].
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="card" id="sec-flowcharts">
+    <h2>12.02 ISO Standard Flowcharts (ISO 5807)</h2>
+    <p>In Cambridge 9618 Paper 2, candidates must accurately identify and draw standard ISO flowchart symbols:</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Shape</th>
+        <th>Symbol Name</th>
+        <th>Permitted Operations & Rules</th>
+      </tr>
+      <tr>
+        <td><strong>Oval / Pill shape</strong></td>
+        <td>Terminator</td>
+        <td>Marks the <strong>START</strong> or <strong>STOP</strong> of an algorithm or subroutine.</td>
+      </tr>
+      <tr>
+        <td><strong>Parallelogram</strong></td>
+        <td>Input / Output</td>
+        <td>Reading input from user (e.g. <code>INPUT Age</code>) or writing output to screen (e.g. <code>OUTPUT "Total"</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Rectangle</strong></td>
+        <td>Process</td>
+        <td>Internal calculations, variable assignments (e.g. <code>Count &larr; Count + 1</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Diamond</strong></td>
+        <td>Decision</td>
+        <td>Conditional evaluation yielding Boolean outcomes (must have two labeled exit lines: <strong>TRUE / FALSE</strong> or <strong>YES / NO</strong>).</td>
+      </tr>
+      <tr>
+        <td><strong>Double-sided Rectangle</strong></td>
+        <td>Predefined Process / Subroutine</td>
+        <td>Indicates a modular call to an external procedure or function.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="card" id="sec-structure">
+    <h2>12.03 Structure Charts & Interface Conventions</h2>
+    <p>A structure chart visualizes the hierarchical decomposition of a software system into modules and shows how data and control signals flow between them.</p>
+
+    <div class="callout-rule">
+      <strong>📌 CAMBRIDGE 9618 STRUCTURE CHART RULES:</strong><br>
+      • <strong>Module Box:</strong> Represents a subroutine (procedure/function).<br>
+      • <strong>Open Circle Arrow (&cir;&rarr;):</strong> <em>Data Parameter</em> (raw variable value passed between modules).<br>
+      • <strong>Solid/Filled Circle Arrow (&bull;&rarr;):</strong> <em>Control Flag</em> (boolean/status signal such as <code>Valid</code>, <code>Found</code>, <code>EOF</code> that controls execution flow).<br>
+      • <strong>Diamond at Module Base:</strong> <em>Selection</em> (conditional branch determining which sub-module is invoked).<br>
+      • <strong>Curved Circular Arrow:</strong> <em>Iteration</em> (repeated execution / loop calling child modules).
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="card" id="sec-subroutines">
+    <h2>12.04 Modular Subroutines: Procedures vs Functions</h2>
+    <p>Modular programming organizes algorithms into discrete, manageable subroutines:</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Feature</th>
+        <th>PROCEDURE</th>
+        <th>FUNCTION</th>
+      </tr>
+      <tr>
+        <td><strong>Return Value</strong></td>
+        <td>Does <strong>NOT</strong> return a value directly.</td>
+        <td>Must return a <strong>single value</strong> of declared type.</td>
+      </tr>
+      <tr>
+        <td><strong>Invocation</strong></td>
+        <td>Called as a standalone statement: <code>CALL CalculateTotal(Subtotal)</code></td>
+        <td>Called within an expression: <code>Result &larr; Sqrt(Num) + 10</code></td>
+      </tr>
+      <tr>
+        <td><strong>Header Syntax</strong></td>
+        <td><code>PROCEDURE Name(param : Type)</code></td>
+        <td><code>FUNCTION Name(param : Type) RETURNS Type</code></td>
+      </tr>
+      <tr>
+        <td><strong>Termination</strong></td>
+        <td><code>ENDPROCEDURE</code></td>
+        <td><code>RETURN &lt;value&gt;</code> followed by <code>ENDFUNCTION</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="card" id="sec-parameters">
+    <h2>12.05 Parameter Passing Mechanics: BYVAL vs BYREF & Scope</h2>
+
+    <div class="callout-warn">
+      ⚠️ <strong>HIGH-FREQUENCY EXAM TRAP (BYVAL vs BYREF):</strong><br>
+      In Cambridge 9618 pseudocode, default parameter passing is <strong>BYVAL</strong>.<br>
+      • <strong>Pass by Value (`BYVAL`):</strong> A local copy of the actual argument's value is created in the subroutine. Modifications affect only the local copy and are destroyed upon exit. The caller's variable remains unchanged.<br>
+      • <strong>Pass by Reference (`BYREF`):</strong> The memory address (pointer) of the caller's variable is passed. Any change inside the subroutine directly alters the caller's original variable in memory!
+    </div>
+
+    <h3>Classic Swap Routine Case:</h3>
+    <div class="code-box">// Fails if parameters are BYVAL:
+PROCEDURE Swap(BYREF X : INTEGER, BYREF Y : INTEGER)
+    DECLARE Temp : INTEGER
+    Temp &larr; X
+    X &larr; Y
+    Y &larr; Temp
+ENDPROCEDURE</div>
+
+    <h3>Variable Scope:</h3>
+    <ul>
+      <li><strong>Local Variable:</strong> Declared inside a subroutine; accessible only within that module; created on invocation and destroyed on exit. Prevents accidental side-effects and naming collisions.</li>
+      <li><strong>Global Variable:</strong> Declared in the main program outside all subroutines; accessible anywhere; exists throughout execution. Excessive use causes unintended side-effects and makes debugging difficult.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="card" id="sec-trace">
+    <h2>12.06 Dry-Running & Trace Tables</h2>
+    <p>A trace table is a structured dry-run technique used to track variable values step-by-step through iterative algorithms to identify logic errors and test boundary conditions.</p>
+
+    <div class="callout-tip">
+      💡 <strong>EXAM TECHNIQUE FOR TRACE TABLES:</strong><br>
+      1. Write variable updates only when their values actually change.<br>
+      2. Record conditions clearly as <code>TRUE</code> or <code>FALSE</code>.<br>
+      3. Track the exact output generated in dedicated output columns.
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

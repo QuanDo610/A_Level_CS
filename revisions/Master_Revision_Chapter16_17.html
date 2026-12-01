@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Master Revision: Chapters 16 & 17</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV TABS */
+.nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; position: sticky; top: 10px; z-index: 100; background: var(--bg); padding: 6px 0; }
+.tab-btn { background: var(--card-bg); border: 1.5px solid var(--border); padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; color: var(--text-muted); font-size: 14px; }
+.tab-btn.active { background: var(--primary-light); color: white; border-color: var(--primary-light); box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+
+/* CONTENT SECTION */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.key-box { background: #eff6ff; border-left: 5px solid var(--primary-light); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.warn-box { background: #fff1f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.tip-box { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLES */
+.revision-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.revision-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.revision-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.revision-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #38bdf8; font-family: "Courier New", monospace; font-size: 13.5px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.5; white-space: pre-wrap; }
+
+/* ACCORDIONS */
+.acc-btn { background: #f1f5f9; border: 1px solid var(--border); width: 100%; text-align: left; padding: 12px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+.acc-btn:hover { background: #e2e8f0; }
+.acc-content { display: none; padding: 14px 16px; background: white; border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>👑 Cambridge 9618 A Level: Master Revision</h1>
+    <div class="header-meta">
+      <span class="meta-tag">Paper 3 Advanced Theory</span>
+      <span class="meta-tag">Chapters 16 & 17 Master Synthesis</span>
+      <span class="meta-tag">Hodder Syllabus 2024–2026</span>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('ch16')">📦 Chapter 16: Data Representation</button>
+    <button class="tab-btn" onclick="showTab('ch17')">🌐 Chapter 17: Communication & Protocols</button>
+    <button class="tab-btn" onclick="showTab('comparisons')">⚖️ Core Comparative Matrices</button>
+    <button class="tab-btn" onclick="showTab('pitfalls')">🚨 Examiner Pitfalls & Traps</button>
+    <button class="tab-btn" onclick="showTab('qa')">⚡ Interactive Oral Flashcards</button>
+  </div>
+
+  <!-- TAB 1: CHAPTER 16 -->
+  <div class="tab-content active" id="tab-ch16">
+    <div class="card">
+      <h2>Chapter 16: Advanced Data Representation & Floating-Point</h2>
+      
+      <div class="key-box">
+        <strong>1. User-Defined Data Types:</strong>
+        <br>• <strong>Non-Composite Types:</strong> Do not reference other data types.
+        <br>&nbsp;&nbsp;- <em>Enumerated Type:</em> Explicit list of ordered ordinal values (e.g. <code>TYPE TSeason = (Spring, Summer, Autumn, Winter)</code>). Restricts assignment to allowed states, preventing logic errors.
+        <br>&nbsp;&nbsp;- <em>Pointer Type:</em> Variable holding a memory address (e.g. <code>TYPE TNodePtr = ^TNode</code>). Essential for dynamic linked structures.
+        <br>• <strong>Composite Types:</strong> Constructed from other data types.
+        <br>&nbsp;&nbsp;- <em>Record:</em> Multi-field structure with differing types (e.g. <code>TYPE TStudent ... ENDTYPE</code>).
+        <br>&nbsp;&nbsp;- <em>Set:</em> Collection of distinct values with set operations (Union, Intersection, Difference, Membership <code>IN</code>).
+      </div>
+
+      <div class="key-box">
+        <strong>2. File Organisation vs Access Methods:</strong>
+        <table class="revision-table" style="margin-top: 10px;">
+          <tr>
+            <th>Organisation</th>
+            <th>Storage Layout</th>
+            <th>Access Method</th>
+            <th>Key Advantage</th>
+          </tr>
+          <tr>
+            <td><strong>Serial</strong></td>
+            <td>Chronological arrival order (no sorting)</td>
+            <td>Serial only (start to finish)</td>
+            <td>Fast appending for audit logs and batch transaction queues.</td>
+          </tr>
+          <tr>
+            <td><strong>Sequential</strong></td>
+            <td>Sorted logically by Primary Key</td>
+            <td>Sequential (start to finish)</td>
+            <td>Optimal for periodic 100% batch processing (e.g. monthly payroll).</td>
+          </tr>
+          <tr>
+            <td><strong>Indexed Sequential</strong></td>
+            <td>Sorted by Key with separate Index table</td>
+            <td>Sequential OR Direct via Index</td>
+            <td>Fast individual record search via index while retaining batch sequential efficiency.</td>
+          </tr>
+          <tr>
+            <td><strong>Direct / Random</strong></td>
+            <td>Calculated physical address via Hashing</td>
+            <td>Direct access via Key hashing</td>
+            <td>Instant $O(1)$ real-time lookup (airline/hotel reservation systems).</td>
+          </tr>
+        </table>
+        <p style="margin-top: 8px;"><em>Hashing Collisions:</em> Handled via <strong>Open Addressing (Linear Probing)</strong>, <strong>Chaining</strong>, or a <strong>Separate Overflow Area</strong>.</p>
+      </div>
+
+      <div class="key-box">
+        <strong>3. Floating-Point Numbers & Normalisation:</strong>
+        <br>• Value $= \text{Mantissa} \times 2^{\text{Exponent}}$, where both are in Two's Complement.
+        <br>• <strong>Normalisation Rule:</strong>
+        <br>&nbsp;&nbsp;- Positive Number: Mantissa starts with <strong><code>01</code></strong> ($0.1\dots_2$).
+        <br>&nbsp;&nbsp;- Negative Number: Mantissa starts with <strong><code>10</code></strong> ($1.0\dots_2$).
+        <br>• <strong>Benefits:</strong>
+        <br>&nbsp;&nbsp;1. Maximises precision (accuracy) by removing redundant leading sign bits.
+        <br>&nbsp;&nbsp;2. Ensures a unique 1-to-1 binary representation for every non-zero real number.
+        <br>• <strong>Trade-Off:</strong>
+        <br>&nbsp;&nbsp;- More Mantissa bits $\to$ Higher precision, smaller range.
+        <br>&nbsp;&nbsp;- More Exponent bits $\to$ Larger range, lower precision.
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CHAPTER 17 -->
+  <div class="tab-content" id="tab-ch17">
+    <div class="card">
+      <h2>Chapter 17: Communication & Internet Technologies</h2>
+      
+      <div class="key-box">
+        <strong>1. Circuit Switching vs Packet Switching:</strong>
+        <br>• <strong>Circuit Switching:</strong> Dedicated physical path established before transmission. Guaranteed bandwidth, constant transmission speed, no packets out of order. Inefficient bandwidth utilization, setup delay.
+        <br>• <strong>Packet Switching:</strong> Data split into packets. Each packet routed independently along dynamic paths. Shared bandwidth (multiplexing), robust against router failures. Packets may arrive out of order and require reassembly.
+      </div>
+
+      <div class="key-box">
+        <strong>2. TCP/IP 4-Layer Protocol Suite:</strong>
+        <table class="revision-table" style="margin-top: 10px;">
+          <tr>
+            <th>Layer</th>
+            <th>Primary Functions</th>
+            <th>Core Protocols</th>
+          </tr>
+          <tr>
+            <td><strong>Application</strong></td>
+            <td>Interacts with user software; formats messages and APIs.</td>
+            <td>HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS</td>
+          </tr>
+          <tr>
+            <td><strong>Transport</strong></td>
+            <td>Host-to-host end-to-end delivery; packet segmentation; assigns Port numbers.</td>
+            <td>TCP (reliable, sequenced, connection-oriented), UDP (fast, connectionless)</td>
+          </tr>
+          <tr>
+            <td><strong>Internet</strong></td>
+            <td>Logical addressing via IP addresses; packet routing across distinct networks.</td>
+            <td>IP (IPv4/IPv6), ICMP, ARP</td>
+          </tr>
+          <tr>
+            <td><strong>Network Access</strong></td>
+            <td>Direct node-to-node framing; physical MAC addressing; electronic/optical transmission.</td>
+            <td>Ethernet (IEEE 802.3), Wi-Fi (IEEE 802.11)</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="key-box">
+        <strong>3. CSMA/CD in Ethernet (5 Steps):</strong>
+        <br>1. <em>Carrier Sense:</em> Station listens to cable; verifies channel is idle.
+        <br>2. <em>Transmission:</em> Station sends frame.
+        <br>3. <em>Collision Detection:</em> Station continues listening; detects voltage spike if simultaneous transmission occurs.
+        <br>4. <em>Jam Signal:</em> Station aborts and broadcasts jam signal so all nodes detect collision.
+        <br>5. <em>Random Backoff:</em> Colliding nodes wait a random time before retrying.
+      </div>
+
+      <div class="key-box">
+        <strong>4. BitTorrent Peer-to-Peer Protocol:</strong>
+        <br>• <em>Torrent file:</em> Metadata (Tracker URL, file chunks, SHA-1 checksum hashes).
+        <br>• <em>Tracker:</em> Central coordinator server maintaining registry of active peers in the swarm.
+        <br>• <em>Swarm:</em> Connected mesh of peers sharing the torrent.
+        <br>• <em>Seed:</em> Peer with 100% complete file who only uploads.
+        <br>• <em>Leech:</em> Peer downloading missing chunks while uploading acquired chunks.
+        <br>• <em>Choking / Tit-for-Tat:</em> Bandwidth throttled to free-riders who refuse to upload.
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: COMPARISONS -->
+  <div class="tab-content" id="tab-comparisons">
+    <div class="card">
+      <h2>⚖️ Core Comparative Matrices for Paper 3</h2>
+
+      <h3>1. Email Protocols: SMTP vs POP3 vs IMAP</h3>
+      <table class="revision-table">
+        <tr>
+          <th>Protocol</th>
+          <th>Direction & Role</th>
+          <th>Server Storage Behavior</th>
+          <th>Multi-Device Suitability</th>
+        </tr>
+        <tr>
+          <td><strong>SMTP</strong></td>
+          <td>Push: Client $\to$ Mail Server, and Server $\to$ Server</td>
+          <td>Transient relay storage</td>
+          <td>N/A (Sending only)</td>
+        </tr>
+        <tr>
+          <td><strong>POP3</strong></td>
+          <td>Pull: Server $\to$ Client</td>
+          <td>Deletes from server upon download (default)</td>
+          <td>Poor (only 1 primary device)</td>
+        </tr>
+        <tr>
+          <td><strong>IMAP</strong></td>
+          <td>Sync: Server $\leftrightarrow$ Client</td>
+          <td>Master copy remains permanently on server</td>
+          <td>Excellent (real-time sync across all devices)</td>
+        </tr>
+      </table>
+
+      <h3>2. Normalisation Quick Reference</h3>
+      <table class="revision-table">
+        <tr>
+          <th>Number Type</th>
+          <th>Sign Bit</th>
+          <th>Next Bit</th>
+          <th>Starting Bits</th>
+          <th>Why this specific pattern?</th>
+        </tr>
+        <tr>
+          <td><strong>Positive Normalised</strong></td>
+          <td><code>0</code> (Positive)</td>
+          <td><code>1</code></td>
+          <td><strong><code>01</code></strong></td>
+          <td>$0.1_2$ represents the largest possible positive fraction between $0.5$ and $1.0$.</td>
+        </tr>
+        <tr>
+          <td><strong>Negative Normalised</strong></td>
+          <td><code>1</code> (Negative)</td>
+          <td><code>0</code></td>
+          <td><strong><code>10</code></strong></td>
+          <td>$1.0_2$ has weight $-1$, representing values between $-1.0$ and $-0.5$.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 4: PITFALLS -->
+  <div class="tab-content" id="tab-pitfalls">
+    <div class="card">
+      <h2>🚨 Top Cambridge Examiner Pitfalls & Traps (Chapters 16 & 17)</h2>
+
+      <div class="warn-box">
+        <strong>Trap 1: Confusing File Organisation with File Access</strong><br>
+        • <em>Mistake:</em> Writing "Direct file access" when asked to name the "File organisation".<br>
+        • <em>Correction:</em> Organisation is <strong>Direct (or Random) File Organisation</strong>. Access is <strong>Direct Access</strong>.
+      </div>
+
+      <div class="warn-box">
+        <strong>Trap 2: Normalising Negative Numbers Incorrectly</strong><br>
+        • <em>Mistake:</em> Forgetting that a normalised negative number must start with <code>10</code> and accidentally leaving it as <code>11</code>.<br>
+        • <em>Correction:</em> A mantissa starting with <code>11</code> has redundant sign bits (unnormalised)! Shift left and decrement exponent until it starts with <code>10</code>.
+      </div>
+
+      <div class="warn-box">
+        <strong>Trap 3: Thinking a Torrent File Contains the Actual Video or Program</strong><br>
+        • <em>Mistake:</em> Stating that downloading the <code>.torrent</code> file downloads the media content.<br>
+        • <em>Correction:</em> The torrent file contains only <strong>metadata</strong> (Tracker URL, piece hashes, file layout). It is typically only a few kilobytes.
+      </div>
+
+      <div class="warn-box">
+        <strong>Trap 4: Claiming Circuit Switching Packets Arrive Out of Order</strong><br>
+        • <em>Mistake:</em> Writing that packets can arrive out of sequence in circuit switching.<br>
+        • <em>Correction:</em> In circuit switching, data travels along a single continuous dedicated path; data always arrives in sequence. Packets only arrive out of order in <strong>packet switching</strong>.
+      </div>
+
+      <div class="warn-box">
+        <strong>Trap 5: Confusing Underflow with Overflow</strong><br>
+        • <em>Mistake:</em> Calling a very tiny number like $0.000000000001$ an overflow.<br>
+        • <em>Correction:</em> A number too large in magnitude to fit is <strong>Overflow</strong>. A number too tiny (too close to zero) to be represented with negative exponents is <strong>Underflow</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: ORAL FLASHCARDS -->
+  <div class="tab-content" id="tab-qa">
+    <div class="card">
+      <h2>⚡ Interactive Oral Flashcards (Click to Test & Reveal)</h2>
+
+      <button class="acc-btn" onclick="toggleAcc('qa1')">Q1: What is an enumerated data type and why use it? <span>▼</span></button>
+      <div class="acc-content" id="qa1">
+        <strong>Mark Scheme Answer:</strong> An enumerated data type is a non-composite user-defined type formed by an ordered list of named discrete values.<br>
+        <strong>Benefit:</strong> Enhances program clarity and self-documentation, while strict compiler type checking prevents accidental assignment of invalid out-of-range values.
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc('qa2')">Q2: How does direct access locate a record in a file? <span>▼</span></button>
+      <div class="acc-content" id="qa2">
+        <strong>Mark Scheme Answer:</strong> The record's primary key is passed to a mathematical <strong>hashing function</strong>, which calculates the exact physical record address directly, allowing instant retrieval without searching previous records.
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc('qa3')">Q3: Why must a floating-point number be normalised? (2 Marks) <span>▼</span></button>
+      <div class="acc-content" id="qa3">
+        <strong>Mark Scheme Answer:</strong><br>
+        1. It maximizes the precision / accuracy of the represented number by using the maximum number of significant fractional bits.<br>
+        2. It ensures that every non-zero real number has a unique single binary representation.
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc('qa4')">Q4: Name the 4 layers of the TCP/IP stack in descending order. <span>▼</span></button>
+      <div class="acc-content" id="qa4">
+        <strong>Mark Scheme Answer:</strong><br>
+        1. Application Layer<br>
+        2. Transport Layer<br>
+        3. Internet (Network) Layer<br>
+        4. Network Access (Link) Layer
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc('qa5')">Q5: Explain the role of a Tracker server in the BitTorrent protocol. <span>▼</span></button>
+      <div class="acc-content" id="qa5">
+        <strong>Mark Scheme Answer:</strong> The tracker is a central server that coordinates peers by maintaining an updated list of all active peers (IP addresses and ports) currently downloading or uploading that specific torrent (the swarm).
+      </div>
+
+      <button class="acc-btn" onclick="toggleAcc('qa6')">Q6: What is the purpose of CSMA/CD in an Ethernet network? <span>▼</span></button>
+      <div class="acc-content" id="qa6">
+        <strong>Mark Scheme Answer:</strong> It regulates access to a shared transmission medium, detecting simultaneous transmissions (collisions), broadcasting a jam signal to abort transmission, and scheduling retransmissions after random delays.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

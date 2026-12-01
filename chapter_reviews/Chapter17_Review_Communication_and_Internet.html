@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Chapter 17 Review: Communication and Internet Technologies</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV / TOC */
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list li a { text-decoration: none; color: var(--primary-light); font-weight: 600; font-size: 13.5px; background: #eff6ff; padding: 4px 10px; border-radius: 6px; transition: 0.2s; }
+.toc-list li a:hover { background: #dbeafe; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* CALLOUTS */
+.callout-tip { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-warn { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-purple { background: #f5f3ff; border-left: 5px solid var(--accent-purple); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLES */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+
+/* DIAGRAM BOX */
+.diagram-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 18px; margin: 16px 0; }
+
+/* TOGGLE ANSWER */
+.btn-toggle { background: var(--primary); color: white; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; margin-top: 8px; transition: 0.2s; }
+.btn-toggle:hover { background: var(--primary-light); }
+.ans-box { display: none; background: #f1f5f9; border-left: 4px solid var(--primary); padding: 12px 16px; margin-top: 8px; border-radius: 4px; font-size: 13.5px; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #38bdf8; font-family: "Courier New", monospace; font-size: 13.5px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.5; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>📘 Cambridge 9618 A Level: Chapter 17 Review</h1>
+    <div class="header-meta">
+      <span class="meta-tag">Syllabus Section 3.2: Communication & Internet</span>
+      <span class="meta-tag">Paper 3 Advanced Theory</span>
+      <span class="meta-tag">Hodder CS Textbook Chapter 17</span>
+    </div>
+  </header>
+
+  <div class="toc-box">
+    <div class="toc-title">📑 Table of Contents</div>
+    <ul class="toc-list">
+      <li><a href="#sec1">1. Circuit Switching vs Packet Switching</a></li>
+      <li><a href="#sec2">2. Network Protocols & The Layered Stack</a></li>
+      <li><a href="#sec3">3. The TCP/IP Protocol Suite</a></li>
+      <li><a href="#sec4">4. Ethernet & CSMA/CD</a></li>
+      <li><a href="#sec5">5. Application-Layer Protocols</a></li>
+      <li><a href="#sec6">6. Peer-to-Peer & BitTorrent File Sharing</a></li>
+      <li><a href="#sec7">7. Exam Questions & Marking Guide</a></li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="card" id="sec1">
+    <h2>1. Circuit Switching vs Packet Switching</h2>
+    
+    <p>Data transmission across digital wide area networks relies on two fundamentally different switching paradigms:</p>
+
+    <table class="review-table">
+      <tr>
+        <th style="width: 20%;">Feature</th>
+        <th style="width: 40%;">Circuit Switching</th>
+        <th style="width: 40%;">Packet Switching</th>
+      </tr>
+      <tr>
+        <td><strong>Connection Setup</strong></td>
+        <td>A <strong>dedicated physical transmission path (circuit)</strong> must be negotiated and established between sender and receiver before any data can be transferred.</td>
+        <td><strong>No pre-allocated circuit is needed.</strong> Data is split into independent blocks called <strong>packets</strong> and transmitted immediately.</td>
+      </tr>
+      <tr>
+        <td><strong>Routing Path</strong></td>
+        <td>All communication travels along the exact same fixed physical route for the entire duration of the session.</td>
+        <td>Each packet is routed independently through network routers along the best available path at that specific instant.</td>
+      </tr>
+      <tr>
+        <td><strong>Bandwidth Utilization</strong></td>
+        <td><strong>Dedicated / Reserved:</strong> The full channel bandwidth is locked to the connection even during periods of silence or inactivity.</td>
+        <td><strong>Shared / Multiplexed:</strong> Channels are shared among multiple users simultaneously. Unused bandwidth is immediately consumed by other packets.</td>
+      </tr>
+      <tr>
+        <td><strong>Packet Arrival Order</strong></td>
+        <td>Guaranteed to arrive in exact chronological sequence because there is only one fixed physical path.</td>
+        <td>Packets may take different physical routes and arrive <strong>out of order</strong>. Destination host must reassemble packets using sequence numbers.</td>
+      </tr>
+      <tr>
+        <td><strong>Failure Resilience</strong></td>
+        <td>If any intermediate switch or physical cable along the circuit fails, the entire connection is broken and must be restarted.</td>
+        <td>Highly resilient: Routers automatically detect congested or dead nodes and route remaining packets around the failure point.</td>
+      </tr>
+      <tr>
+        <td><strong>Typical Applications</strong></td>
+        <td>Traditional Public Switched Telephone Networks (PSTN), dedicated leased lines, real-time uncompressed video links.</td>
+        <td>The World Wide Web (HTTP/HTTPS), Email (SMTP/POP3/IMAP), file downloads, VoIP streaming.</td>
+      </tr>
+    </table>
+
+    <div class="callout-rule">
+      <strong>Cambridge Exam Keywords: Packet Switching</strong><br>
+      • Data split into small discrete chunks called <strong>packets</strong>.<br>
+      • Each packet contains a <strong>Header</strong> (Source IP, Destination IP, Sequence number, Packet length) and a <strong>Payload</strong> (Data).<br>
+      • Packets travel independently through intermediate <strong>routers</strong> via multiple paths.<br>
+      • Packets are reordered and checked for errors at the destination.
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="card" id="sec2">
+    <h2>2. Network Protocols and The Layered Stack</h2>
+
+    <div class="callout-tip">
+      <strong>Definition of a Network Protocol:</strong><br>
+      A formal set of rules and agreed standards that determine how data is transmitted, formatted, sequenced, and error-checked across a computer network between communicating entities.
+    </div>
+
+    <h3>Why Use a Layered Protocol Stack?</h3>
+    <p>Network communication is implemented as a <strong>stack of modular layers</strong>. Each layer has specific, well-defined responsibilities and provides services to the layer immediately above it:</p>
+    <ul>
+      <li><strong>Modularity and Decomposition:</strong> Breaks a massive engineering challenge into manageable, self-contained functional layers.</li>
+      <li><strong>Separation of Concerns:</strong> High-level application software does not need to know whether the physical network uses copper wire, optical fiber, or 5G wireless.</li>
+      <li><strong>Hardware / Software Independence:</strong> Changes or upgrades made to one layer (e.g. migrating from IPv4 to IPv6, or 1Gbps Ethernet to 10Gbps Ethernet) do not require alterations to other layers.</li>
+      <li><strong>Interoperability:</strong> Ensures devices from competing manufacturers can communicate seamlessly worldwide using common standardized interfaces.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="card" id="sec3">
+    <h2>3. The TCP/IP Protocol Suite (4-Layer Model)</h2>
+
+    <table class="review-table">
+      <tr>
+        <th style="width: 22%;">Layer Name</th>
+        <th style="width: 48%;">Core Functions & Responsibilities</th>
+        <th style="width: 30%;">Protocols & PDU Name</th>
+      </tr>
+      <tr>
+        <td><strong>4. Application Layer</strong></td>
+        <td>
+          • Directly interacts with user software applications and network services.<br>
+          • Formats messages, handles requests/responses, and encodes data.
+        </td>
+        <td>
+          <strong>Protocols:</strong> HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS, BitTorrent<br>
+          <strong>PDU:</strong> Application Message / Data
+        </td>
+      </tr>
+      <tr>
+        <td><strong>3. Transport Layer</strong></td>
+        <td>
+          • Provides host-to-host <strong>end-to-end communication</strong>.<br>
+          • Splits data into segments and handles packet reassembly.<br>
+          • Assigns <strong>Port Numbers</strong> to direct data to the correct application process.<br>
+          • <strong>TCP:</strong> Connection-oriented, reliable, guaranteed delivery, flow control via windowing, sequence numbers, and acknowledgments.<br>
+          • <strong>UDP:</strong> Connectionless, lightweight, fast, no acknowledgments (used for DNS, video streaming).
+        </td>
+        <td>
+          <strong>Protocols:</strong> TCP, UDP<br>
+          <strong>PDU:</strong> Segment (TCP) / Datagram (UDP)
+        </td>
+      </tr>
+      <tr>
+        <td><strong>2. Internet / Network Layer</strong></td>
+        <td>
+          • Handles logical addressing using <strong>IP Addresses</strong>.<br>
+          • Determines the optimal path across multiple intermediate networks (<strong>Routing</strong>).<br>
+          • Encapsulates transport segments into network packets.
+        </td>
+        <td>
+          <strong>Protocols:</strong> IP (IPv4 / IPv6), ICMP, ARP, RARP<br>
+          <strong>PDU:</strong> IP Datagram / Packet
+        </td>
+      </tr>
+      <tr>
+        <td><strong>1. Network Access / Link Layer</strong></td>
+        <td>
+          • Responsible for direct transmission between adjacent nodes on the same local network.<br>
+          • Uses physical hardware addressing (<strong>MAC Addresses</strong>).<br>
+          • Converts frames into physical electronic/optical signals (bits) on transmission media.
+        </td>
+        <td>
+          <strong>Protocols:</strong> Ethernet (IEEE 802.3), Wi-Fi (IEEE 802.11)<br>
+          <strong>PDU:</strong> Frame / Physical Bits
+        </td>
+      </tr>
+    </table>
+
+    <h3>Encapsulation and Decapsulation</h3>
+    <div class="callout-purple">
+      <strong>Data Encapsulation (Down the stack):</strong> As application data moves down the stack at the sender, each layer prepends its own specific <strong>Header</strong> (and the link layer appends a Trailer/Checksum).<br>
+      • Application Data $\to$ + TCP Header (Ports, Seq#) = <strong>Segment</strong> $\to$ + IP Header (IP Addrs) = <strong>Packet</strong> $\to$ + MAC Header + FCS = <strong>Frame</strong>.<br><br>
+      <strong>Data Decapsulation (Up the stack):</strong> As the incoming frame arrives at the receiver, each layer strips its corresponding header, processes the metadata, and passes the remaining payload up to the next layer.
+    </div>
+
+    <h3>Anatomy of IP Packet vs TCP Segment Header</h3>
+    <table class="review-table">
+      <tr>
+        <th>Protocol Unit</th>
+        <th>Key Header Fields</th>
+        <th>Purpose in Transmission</th>
+      </tr>
+      <tr>
+        <td><strong>TCP Header</strong></td>
+        <td>
+          • Source Port & Destination Port<br>
+          • Sequence Number<br>
+          • Acknowledgment Number<br>
+          • Checksum & Window Size
+        </td>
+        <td>
+          Identifies the target application service (e.g. port 80 for web). Ensures all segments are reordered sequentially and missing segments are retransmitted.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>IP Header</strong></td>
+        <td>
+          • Source IP Address<br>
+          • Destination IP Address<br>
+          • Time to Live (TTL)<br>
+          • Protocol Identifier
+        </td>
+        <td>
+          Identifies originating and destination network nodes. TTL decrements at each hop, preventing packets from looping infinitely in the network.
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="card" id="sec4">
+    <h2>4. Ethernet Protocol Stack & CSMA/CD</h2>
+    <p>Ethernet is the ubiquitous technology used in Local Area Networks (LANs), operating at the Network Access layer. It is subdivided into two sub-layers:</p>
+    <ul>
+      <li><strong>Logical Link Control (LLC):</strong> Interfaces with the network layer above, managing flow control and error notification.</li>
+      <li><strong>Media Access Control (MAC):</strong> Assembles frames, appends physical MAC addresses, and arbitrates access to the shared medium.</li>
+    </ul>
+
+    <div class="callout-rule">
+      <strong>What is a MAC Address?</strong><br>
+      A unique 48-bit (6-byte) physical hardware address burned into every Network Interface Card (NIC). Represented as 12 hexadecimal characters (e.g. <code>00:1A:2B:3C:4D:5E</code>).<br>
+      • First 24 bits: Organizationally Unique Identifier (OUI - identifies the manufacturer).<br>
+      • Last 24 bits: Serial number assigned by the manufacturer.
+    </div>
+
+    <h3>CSMA/CD (Carrier Sense Multiple Access with Collision Detection)</h3>
+    <p>When multiple computers share a broadcast medium (bus or half-duplex hub), collisions occur if two stations transmit simultaneously. CSMA/CD manages access through 5 distinct phases:</p>
+
+    <div class="code-box">Phase 1: Carrier Sense (Listen Before Talking)
+  Device checks if the transmission cable is idle (no voltage signal detected).
+Phase 2: Transmission
+  If medium is clear, device begins transmitting its Ethernet frame.
+Phase 3: Collision Detection (Listen While Talking)
+  Device continues monitoring the cable during transmission. If two nodes transmit simultaneously, voltages superimpose, causing a collision.
+Phase 4: Jam Signal
+  The detecting node immediately aborts its transmission and broadcasts an amplified JAM SIGNAL across the entire network segment so all nodes know a collision occurred.
+Phase 5: Exponential Random Backoff
+  Both colliding stations wait for a randomly generated time delay before returning to Phase 1. Using random delays prevents immediate repeat collisions.</div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="card" id="sec5">
+    <h2>5. Application-Layer Protocols (Web & Email)</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Protocol</th>
+        <th>Full Name & Port</th>
+        <th>Operational Mechanism & Role</th>
+        <th>Distinguishing Characteristics</th>
+      </tr>
+      <tr>
+        <td><strong>HTTP / HTTPS</strong></td>
+        <td>HyperText Transfer Protocol<br>Port 80 / 443 (Secure)</td>
+        <td>Enables web browsers (clients) to request and web servers to transmit HTML documents, multimedia, and APIs.</td>
+        <td>
+          • Request/Response model (GET, POST).<br>
+          • Stateless protocol.<br>
+          • HTTPS encrypts communication using <strong>TLS/SSL</strong>.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>FTP</strong></td>
+        <td>File Transfer Protocol<br>Ports 20 & 21</td>
+        <td>Used to transfer files directly between client and server across networks.</td>
+        <td>
+          • Employs <strong>two separate connections</strong>: Port 21 for Control/Commands and Port 20 for actual Data transfer.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>SMTP</strong></td>
+        <td>Simple Mail Transfer Protocol<br>Port 25 / 587</td>
+        <td>Used to <strong>push (send)</strong> email messages from an email client to a mail server, and to <strong>relay</strong> emails between mail servers.</td>
+        <td>
+          • Push-only protocol.<br>
+          • Cannot be used to pull emails from a server into an email client.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>POP3</strong></td>
+        <td>Post Office Protocol 3<br>Port 110 / 995</td>
+        <td>Used by email clients to <strong>retrieve (pull)</strong> email messages from the mail server.</td>
+        <td>
+          • Downloads emails to the local hard drive and <strong>deletes them from the server</strong> by default.<br>
+          • Unsuitable when user accesses email from multiple devices (phone, laptop, tablet).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>IMAP</strong></td>
+        <td>Internet Message Access Protocol<br>Port 143 / 993</td>
+        <td>Used by email clients to access and manage email messages stored on a remote server.</td>
+        <td>
+          • <strong>Synchronizes</strong> folders and mail states across all devices.<br>
+          • Emails remain stored on the server; changes reflect everywhere.
+        </td>
+      </tr>
+    </table>
+
+    <div class="callout-tip">
+      <strong>How Webmail Works (e.g. Gmail via Browser):</strong><br>
+      1. User's browser communicates with the Mail Web Server via <strong>HTTP/HTTPS</strong> to compose and view mail.<br>
+      2. The Webmail Server uses <strong>SMTP</strong> to forward the email across the Internet to the recipient's mail server.<br>
+      3. The recipient accesses the email either via webmail (HTTP/HTTPS) or via an email client using IMAP/POP3.
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="card" id="sec6">
+    <h2>6. Peer-to-Peer (P2P) File Sharing & BitTorrent</h2>
+
+    <p>In traditional <strong>Client-Server</strong> downloads, every user downloads the entire file from a central server. As thousands of users join, the server's upload bandwidth becomes saturated, choking transfer speeds. <strong>P2P networks (such as BitTorrent)</strong> overcome this by making every downloader also an uploader.</p>
+
+    <div class="diagram-box">
+      <div style="font-weight: 700; font-size: 16px; margin-bottom: 10px; color: var(--primary);">BitTorrent Protocol Architecture</div>
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        A file is partitioned into hundreds of small chunks. Peers exchange chunks with each other concurrently.
+      </p>
+    </div>
+
+    <table class="review-table">
+      <tr>
+        <th style="width: 25%;">BitTorrent Term</th>
+        <th style="width: 75%;">Official Cambridge Mark Scheme Definition & Function</th>
+      </tr>
+      <tr>
+        <td><strong>Torrent File</strong></td>
+        <td>A small metadata file downloaded first by the user. It contains the URL of the <strong>Tracker Server</strong>, file names, piece sizes, and cryptographic SHA-1 checksum hashes of each chunk to verify data integrity. Does <em>not</em> contain the actual content!</td>
+      </tr>
+      <tr>
+        <td><strong>Tracker</strong></td>
+        <td>A central coordination server that maintains a real-time list of all active peers (IP addresses and ports) currently uploading or downloading that torrent file. Directs new peers to join the swarm.</td>
+      </tr>
+      <tr>
+        <td><strong>Swarm</strong></td>
+        <td>The connected mesh/network of all peers currently participating in downloading and uploading the same torrent.</td>
+      </tr>
+      <tr>
+        <td><strong>Seed / Seeder</strong></td>
+        <td>A peer that possesses the <strong>complete 100% copy</strong> of the file and continues to upload chunks to others in the swarm without downloading.</td>
+      </tr>
+      <tr>
+        <td><strong>Leech / Leecher</strong></td>
+        <td>A peer that is actively downloading missing chunks while uploading already downloaded chunks to other peers in the swarm. (Also describes free-riders who stop uploading once finished).</td>
+      </tr>
+      <tr>
+        <td><strong>Chunks / Pieces</strong></td>
+        <td>The original large file is divided into equal small segments (e.g. 256 KB to 2 MB). Peers employ the <strong>Rarest-First Algorithm</strong>: requesting the rarest chunks in the swarm first to prevent chunks from vanishing.</td>
+      </tr>
+      <tr>
+        <td><strong>Choking / Tit-for-Tat</strong></td>
+        <td>An incentive algorithm to eliminate free-riders. A peer preferentially uploads chunks to peers who provide fast upload speeds in return. Peers who do not upload or upload too slowly are <strong>choked</strong> (temporarily refused download bandwidth).</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="card" id="sec7">
+    <h2>7. Essential Exam Questions & Mark Scheme Practice</h2>
+
+    <div style="margin-bottom: 20px;">
+      <p><strong>Question 1:</strong> An email message is transmitted from one computer user to another across the Internet using packet switching.</p>
+      <p>(a) State two items contained within an IP packet header other than the payload.<br>
+      (b) Explain the role of routers in sending this email across the Internet.<br>
+      (c) Explain why packet switching is an appropriate method for sending email.</p>
+      <button class="btn-toggle" onclick="toggleAns('ans1')">View Mark Scheme Answer</button>
+      <div class="ans-box" id="ans1">
+        • <strong>(a) Header items:</strong> Source IP address, Destination IP address, Packet sequence number, Time to Live (TTL), Header checksum.<br>
+        • <strong>(b) Role of Routers:</strong> Routers inspect the destination IP address of each incoming packet, check their routing tables, and forward the packet along the most efficient available physical path towards the next hop/destination.<br>
+        • <strong>(c) Why appropriate:</strong> Email is not a real-time interactive stream (tolerant to packet latency and arrival delay). Packet switching maximizes channel utilization because bandwidth is shared and not locked down when no data is being sent.
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <p><strong>Question 2:</strong> A user downloads a Linux operating system ISO image file using the BitTorrent protocol.</p>
+      <p>(a) Describe the function of the tracker.<br>
+      (b) Explain what is meant by a seed and a swarm.<br>
+      (c) Explain how the BitTorrent protocol prevents users from acting as free-riders (leechers who do not upload).</p>
+      <button class="btn-toggle" onclick="toggleAns('ans2')">View Mark Scheme Answer</button>
+      <div class="ans-box" id="ans2">
+        • <strong>(a) Tracker:</strong> A server that keeps an up-to-date central registry of all active peers downloading/uploading the file and communicates their IP addresses to new connecting peers.<br>
+        • <strong>(b) Seed:</strong> A peer possessing a 100% complete copy of the file who only uploads.<br>
+        <strong>Swarm:</strong> The collective group of all peers connected together sharing that file.<br>
+        • <strong>(c) Preventing free-riders:</strong> BitTorrent implements a <strong>choking / tit-for-tat</strong> algorithm. Peers measure the download speed received from other peers. If a peer refuses to upload or uploads at very low bandwidth, other peers will choke (block) sending data to that peer.
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <p><strong>Question 3:</strong> Contrast the use of POP3 and IMAP for retrieving emails.</p>
+      <button class="btn-toggle" onclick="toggleAns('ans3')">View Mark Scheme Answer</button>
+      <div class="ans-box" id="ans3">
+        • <strong>POP3:</strong> Downloads emails from the mail server to a single local device and deletes them from the server by default. Changes made locally (e.g. marking read, organizing folders) are not reflected on the server.<br>
+        • <strong>IMAP:</strong> Maintains emails on the remote server and synchronizes folder structure, read states, and messages across multiple client devices.
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

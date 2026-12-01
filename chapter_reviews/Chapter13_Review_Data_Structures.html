@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Chapter 13 Review: Data Types and Structures</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV / TOC */
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list li a { text-decoration: none; color: var(--primary-light); font-weight: 600; font-size: 13.5px; background: #eff6ff; padding: 4px 10px; border-radius: 6px; transition: 0.2s; }
+.toc-list li a:hover { background: #dbeafe; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* CALLOUTS */
+.callout-tip { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-warn { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLES */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #38bdf8; font-family: "Courier New", monospace; font-size: 13.5px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.45; white-space: pre-wrap; }
+
+/* INTERACTIVE CHECK */
+.quiz-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; }
+.quiz-q { font-weight: 700; color: #1e293b; margin-bottom: 10px; font-size: 14.5px; }
+.toggle-btn { background: var(--primary-light); color: white; border: none; padding: 6px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+.quiz-ans { display: none; margin-top: 10px; padding: 12px; background: #ecfdf5; border-left: 4px solid var(--accent-green); border-radius: 4px; font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📘 Cambridge AS Level Computer Science (9618)</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px;">Chapter 13 Coursebook Review: Data Types and Structures (Paper 2)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🏛️ Hodder Cambridge AS Level Textbook: Chapter 13</span>
+      <span class="meta-tag">🗂️ User-Defined Records (TYPE ... ENDTYPE)</span>
+      <span class="meta-tag">🔢 1D & 2D Array Data Structures</span>
+      <span class="meta-tag">📁 Text File Processing (READ / WRITE / APPEND)</span>
+      <span class="meta-tag">🥞 Abstract Data Types (Stacks, Queues, Linked Lists)</span>
+    </div>
+  </header>
+
+  <div class="toc-box">
+    <div class="toc-title">📑 Quick Navigation Index:</div>
+    <ul class="toc-list">
+      <li><a href="#sec-datatypes">13.01 Standard Data Types</a></li>
+      <li><a href="#sec-records">13.02 User-Defined Record Types</a></li>
+      <li><a href="#sec-1darrays">13.03 One-Dimensional (1D) Arrays</a></li>
+      <li><a href="#sec-2darrays">13.04 Two-Dimensional (2D) Arrays</a></li>
+      <li><a href="#sec-files">13.05 Text File Handling</a></li>
+      <li><a href="#sec-adts">13.06 Abstract Data Types (ADTs)</a></li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="card" id="sec-datatypes">
+    <h2>13.01 Standard Data Types in Cambridge 9618</h2>
+    <p>Every variable must be declared with a specific data type before use:</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Data Type</th>
+        <th>Description</th>
+        <th>Example Declaration & Assignment</th>
+      </tr>
+      <tr>
+        <td><strong>INTEGER</strong></td>
+        <td>Whole positive or negative number (no decimal part).</td>
+        <td><code>DECLARE Score : INTEGER<br>Score &larr; 95</code></td>
+      </tr>
+      <tr>
+        <td><strong>REAL</strong></td>
+        <td>Number with fractional / decimal part (floating-point).</td>
+        <td><code>DECLARE Average : REAL<br>Average &larr; 84.75</code></td>
+      </tr>
+      <tr>
+        <td><strong>CHAR</strong></td>
+        <td>A single alphanumeric character enclosed in single quotes.</td>
+        <td><code>DECLARE Grade : CHAR<br>Grade &larr; 'A'</code></td>
+      </tr>
+      <tr>
+        <td><strong>STRING</strong></td>
+        <td>A sequence of zero or more characters in double quotes.</td>
+        <td><code>DECLARE StudentName : STRING<br>StudentName &larr; "Mai Dang Thanh"</code></td>
+      </tr>
+      <tr>
+        <td><strong>BOOLEAN</strong></td>
+        <td>Logical value holding either <code>TRUE</code> or <code>FALSE</code>.</td>
+        <td><code>DECLARE Found : BOOLEAN<br>Found &larr; FALSE</code></td>
+      </tr>
+      <tr>
+        <td><strong>DATE</strong></td>
+        <td>A calendar date.</td>
+        <td><code>DECLARE ExamDate : DATE<br>ExamDate &larr; 10/05/2026</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="card" id="sec-records">
+    <h2>13.02 User-Defined Data Types: The Record Type</h2>
+    <p>A <strong>record</strong> is a composite user-defined data type that groups related items of <em>different data types</em> into a single unit. Each individual item in a record is called a <strong>field</strong>.</p>
+
+    <div class="callout-rule">
+      <strong>📌 CAMBRIDGE 9618 RECORD DECLARATION SYNTAX:</strong><br>
+      <div class="code-box">TYPE &lt;TypeIdentifier&gt;
+    DECLARE &lt;Field1&gt; : &lt;DataType&gt;
+    DECLARE &lt;Field2&gt; : &lt;DataType&gt;
+    ...
+ENDTYPE</div>
+    </div>
+
+    <h3>Worked Example 13.01: Declaring and Accessing a Record</h3>
+    <div class="code-box">// 1. Define the Record Type
+TYPE StudentRecord
+    DECLARE StudentID : STRING
+    DECLARE StudentName : STRING
+    DECLARE Marks : INTEGER
+    DECLARE Passed : BOOLEAN
+ENDTYPE
+
+// 2. Declare a variable of this custom record type
+DECLARE Candidate : StudentRecord
+
+// 3. Access and assign values to individual fields using DOT NOTATION (.)
+Candidate.StudentID &larr; "ST9618"
+Candidate.StudentName &larr; "Mai Dang Thanh"
+Candidate.Marks &larr; 96
+Candidate.Passed &larr; TRUE
+
+// 4. Output record fields
+OUTPUT "Candidate Name: ", Candidate.StudentName</div>
+
+    <div class="quiz-box">
+      <div class="quiz-q">❓ Mini Knowledge-Check: What is the primary difference between an Array and a Record?</div>
+      <button class="toggle-btn" onclick="toggleAns('ans-rec1')">Show Answer</button>
+      <div id="ans-rec1" class="quiz-ans">
+        <strong>Cambridge Key Answer:</strong><br>
+        • An <strong>Array</strong> is a collection of elements that must all have the <strong>same data type</strong> (homogeneous).<br>
+        • A <strong>Record</strong> is a collection of fields that can have <strong>different data types</strong> (heterogeneous).
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="card" id="sec-1darrays">
+    <h2>13.03 One-Dimensional (1D) Arrays</h2>
+    <p>An array is an indexed collection of items of the <strong>same data type</strong> stored contiguously in memory.</p>
+
+    <div class="callout-rule">
+      <strong>📌 1D ARRAY SYNTAX:</strong><br>
+      <code>DECLARE &lt;ArrayName&gt; : ARRAY[&lt;LowerBound&gt;:&lt;UpperBound&gt;] OF &lt;DataType&gt;</code>
+    </div>
+
+    <div class="code-box">// Declaration of an array of 5 integers (indexed 1 to 5)
+DECLARE Scores : ARRAY[1:5] OF INTEGER
+
+// Traversing and populating an array using a FOR loop
+FOR i &larr; 1 TO 5
+    INPUT Scores[i]
+NEXT i
+
+// Finding total and average
+DECLARE Total : INTEGER
+Total &larr; 0
+FOR i &larr; 1 TO 5
+    Total &larr; Total + Scores[i]
+NEXT i
+OUTPUT "Average = ", Total / 5</div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="card" id="sec-2darrays">
+    <h2>13.04 Two-Dimensional (2D) Arrays</h2>
+    <p>A 2D array organizes data into a table of <strong>rows and columns</strong>.</p>
+
+    <div class="callout-rule">
+      <strong>📌 2D ARRAY SYNTAX:</strong><br>
+      <code>DECLARE Grid : ARRAY[&lt;RowLower&gt;:&lt;RowUpper&gt;, &lt;ColLower&gt;:&lt;ColUpper&gt;] OF &lt;DataType&gt;</code>
+    </div>
+
+    <div class="code-box">// Declaration of a 3-row, 4-column matrix
+DECLARE Grid : ARRAY[1:3, 1:4] OF INTEGER
+DECLARE Row : INTEGER
+DECLARE Col : INTEGER
+
+// Initialising all elements of 2D array to 0 using nested loops
+FOR Row &larr; 1 TO 3
+    FOR Col &larr; 1 TO 4
+        Grid[Row, Col] &larr; 0
+    NEXT Col
+NEXT Row</div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="card" id="sec-files">
+    <h2>13.05 Text File Handling</h2>
+    <p>Data stored in RAM variables is volatile and lost when the program ends. Text files provide <strong>persistent storage</strong> on secondary storage.</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Operation</th>
+        <th>Pseudocode Command</th>
+        <th>Notes & Rules</th>
+      </tr>
+      <tr>
+        <td><strong>Open for Reading</strong></td>
+        <td><code>OPENFILE "Data.txt" FOR READ</code></td>
+        <td>File must already exist. File pointer starts at beginning.</td>
+      </tr>
+      <tr>
+        <td><strong>Open for Writing</strong></td>
+        <td><code>OPENFILE "Data.txt" FOR WRITE</code></td>
+        <td>Creates new file or overwrites/erases existing content.</td>
+      </tr>
+      <tr>
+        <td><strong>Open for Appending</strong></td>
+        <td><code>OPENFILE "Data.txt" FOR APPEND</code></td>
+        <td>Adds new lines at the end without erasing existing content.</td>
+      </tr>
+      <tr>
+        <td><strong>Read Line</strong></td>
+        <td><code>READFILE "Data.txt", LineData</code></td>
+        <td>Reads one line of text into variable <code>LineData</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Write Line</strong></td>
+        <td><code>WRITEFILE "Data.txt", LineData</code></td>
+        <td>Writes value of <code>LineData</code> as a line to the file.</td>
+      </tr>
+      <tr>
+        <td><strong>Check End of File</strong></td>
+        <td><code>EOF("Data.txt")</code></td>
+        <td>Returns <code>TRUE</code> when the end of the file is reached.</td>
+      </tr>
+      <tr>
+        <td><strong>Close File</strong></td>
+        <td><code>CLOSEFILE "Data.txt"</code></td>
+        <td>Flushes buffers and releases file lock. Mandatory in 9618!</td>
+      </tr>
+    </table>
+
+    <h3>Standard Algorithm: Reading Entire File Line-by-Line</h3>
+    <div class="code-box">DECLARE NextLine : STRING
+OPENFILE "Results.txt" FOR READ
+
+WHILE NOT EOF("Results.txt") DO
+    READFILE "Results.txt", NextLine
+    OUTPUT NextLine
+ENDWHILE
+
+CLOSEFILE "Results.txt"</div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="card" id="sec-adts">
+    <h2>13.06 Abstract Data Types (ADTs): Stacks, Queues, Linked Lists</h2>
+    <p>An Abstract Data Type is a collection of data items defined by its logical behavior and allowed operations, rather than its physical implementation.</p>
+
+    <table class="review-table">
+      <tr>
+        <th>ADT</th>
+        <th>Access Logic</th>
+        <th>Key Pointers & Operations</th>
+      </tr>
+      <tr>
+        <td><strong>Stack</strong></td>
+        <td><strong>LIFO</strong> (Last In, First Out)</td>
+        <td>
+          • <code>TopOfStackPointer</code> tracks top element.<br>
+          • <code>Push()</code> adds an item to top (check <code>StackFull</code> first).<br>
+          • <code>Pop()</code> removes top item (check <code>StackEmpty</code> first).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Queue</strong></td>
+        <td><strong>FIFO</strong> (First In, First Out)</td>
+        <td>
+          • <code>FrontPointer / HeadPointer</code>: index where items leave.<br>
+          • <code>RearPointer / TailPointer</code>: index where items join.<br>
+          • <code>Enqueue()</code> adds at rear; <code>Dequeue()</code> removes from front.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Linked List</strong></td>
+        <td>Dynamic node chain connected via pointers</td>
+        <td>
+          • Each node contains <strong>Data</strong> and a <strong>Pointer</strong>.<br>
+          • <code>StartPointer</code> points to first node.<br>
+          • Last node pointer is <code>NULL</code> (represented by <code>-1</code> or <code>0</code>).
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+<script>
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

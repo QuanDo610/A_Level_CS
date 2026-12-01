@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Chapter 1 Coursebook Review: Information Representation</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+/* CHECKLIST */
+.checklist-item { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14.5px; }
+.checklist-item input { margin-top: 4px; cursor: pointer; }
+
+/* WORKED EXAMPLE BOX */
+.worked-example { background: #f0fdf4; border-left: 5px solid var(--accent-green); padding: 18px; border-radius: 6px; margin: 16px 0; font-size: 14.5px; }
+.we-title { font-weight: 800; color: #166534; font-size: 15px; margin-bottom: 8px; }
+
+/* MINI KNOWLEDGE-CHECK */
+.kc-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 8px; padding: 18px; margin: 18px 0; }
+.kc-title { font-weight: 800; color: #1e40af; font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.kc-toggle-btn { background: #2563eb; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.kc-answer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #93c5fd; font-size: 14px; color: #1e3a8a; }
+
+/* TABLE */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level 9618: Coursebook Chapter Review</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Chapter 1: Information Representation</div>
+    <div class="header-meta">
+      <span class="meta-tag">📚 Comprehensive Textbook Review</span>
+      <span class="meta-tag">📐 Worked Step-by-Step Examples</span>
+      <span class="meta-tag">💡 Interactive Self-Check Questions</span>
+      <span class="meta-tag">🎯 Syllabus 9618 Target Checklist</span>
+    </div>
+  </header>
+
+  <!-- ==================== PART 0: LEARNING OBJECTIVES ==================== -->
+  <div class="card">
+    <h2>🎯 Learning Objectives Checklist (Self-Evaluation)</h2>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">Check off the skills below as you master them throughout this chapter:</p>
+    
+    <label class="checklist-item"><input type="checkbox"> Convert positive and negative denary integers to/from Binary and Hexadecimal.</label>
+    <label class="checklist-item"><input type="checkbox"> Represent negative numbers using Two's Complement and understand Overflow error causes.</label>
+    <label class="checklist-item"><input type="checkbox"> Understand Binary Coded Decimal (BCD) and its use cases in 7-segment displays and finance.</label>
+    <label class="checklist-item"><input type="checkbox"> Compare ASCII and Unicode (UTF-8, UTF-16, UTF-32) character sets.</label>
+    <label class="checklist-item"><input type="checkbox"> Differentiate Bitmap and Vector graphics and calculate image file sizes in KiB and MiB.</label>
+    <label class="checklist-item"><input type="checkbox"> Understand Sound digitisation (Sampling rate, Resolution, ADC, Nyquist's Theorem).</label>
+    <label class="checklist-item"><input type="checkbox"> Contrast Lossless and Lossy data compression and know when each must be used.</label>
+  </div>
+
+  <!-- ==================== SECTION 1: NUMBER SYSTEMS & CONVERSIONS ==================== -->
+  <div class="card">
+    <h2>1. Number Systems & Binary Calculations</h2>
+    <p>Computers operate exclusively in binary ($0$ and $1$). However, human programmers use <strong>Hexadecimal (Base-16)</strong> for compactness, readability, and fewer transcription errors (1 hex digit = <span class="kw-blue">4 bits / 1 nibble</span>).</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Denary (Base-10)</th>
+        <th>Binary (4-Bit Nibble)</th>
+        <th>Hexadecimal (Base-16)</th>
+        <th>Denary (Base-10)</th>
+        <th>Binary (4-Bit Nibble)</th>
+        <th>Hexadecimal (Base-16)</th>
+      </tr>
+      <tr><td>0</td><td>0000</td><td>0</td><td>8</td><td>1000</td><td>8</td></tr>
+      <tr><td>1</td><td>0001</td><td>1</td><td>9</td><td>1001</td><td>9</td></tr>
+      <tr><td>2</td><td>0010</td><td>2</td><td>10</td><td>1010</td><td>A</td></tr>
+      <tr><td>3</td><td>0011</td><td>3</td><td>11</td><td>1011</td><td>B</td></tr>
+      <tr><td>4</td><td>0100</td><td>4</td><td>12</td><td>1100</td><td>C</td></tr>
+      <tr><td>5</td><td>0101</td><td>5</td><td>13</td><td>1101</td><td>D</td></tr>
+      <tr><td>6</td><td>0110</td><td>6</td><td>14</td><td>1110</td><td>E</td></tr>
+      <tr><td>7</td><td>0111</td><td>7</td><td>15</td><td>1111</td><td>F</td></tr>
+    </table>
+
+    <div class="worked-example">
+      <div class="we-title">📐 Worked Example 1: Convert Negative Denary (-69) to 8-Bit Two's Complement</div>
+      <ol style="margin-left: 20px;">
+        <li>Convert $+69$ to 8-bit binary: <span class="kw-blue">0100 0101</span> ($64 + 4 + 1$).</li>
+        <li>Invert all bits (One's Complement): <span class="kw-red">1011 1010</span>.</li>
+        <li>Add $1$: $$1011 1010 + 1 = \mathbf{1011 1011}$$</li>
+        <li><strong>Alternative Shortcut Method:</strong> Working from right to left, keep all bits identical up to and including the first '1', then flip all remaining bits to the left:
+          $$0100010\mathbf{1} \longrightarrow \mathbf{10111011}$$
+        </li>
+      </ol>
+    </div>
+
+    <!-- Mini Knowledge Check -->
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 1: Two's Complement & Overflow</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc1')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> What is the 8-bit dynamic range of Two's Complement, and why does $120 + 20$ produce an overflow error?</p>
+      <div class="kc-answer" id="kc1">
+        <strong>Answer & Explanation:</strong><br>
+        1. An 8-bit Two's complement integer has a range from <span class="kw-red">-128 to +127</span> (\(-2^7\) to \(+2^7 - 1\)).<br>
+        2. The sum $120 + 20 = 140$, which <span class="highlight-term">exceeds the maximum positive capacity (+127)</span>.<br>
+        3. A carry bit is generated into the Most Significant Bit (MSB/Sign bit), turning the sign bit into a 1 (making the result interpret as a negative number: $-116$), which is an <span class="kw-red">Arithmetic Overflow Error</span>.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 2: IMAGES (BITMAP VS VECTOR) ==================== -->
+  <div class="card">
+    <h2>2. Image Representation: Bitmap vs Vector Graphics</h2>
+    
+    <table class="review-table">
+      <tr>
+        <th>Attribute</th>
+        <th>Bitmap Graphics (.bmp, .png, .jpg)</th>
+        <th>Vector Graphics (.svg)</th>
+      </tr>
+      <tr>
+        <td><strong>Basic Composition</strong></td>
+        <td>A 2D matrix/grid of <span class="kw-blue">pixels</span> (picture elements).</td>
+        <td>Geometric shapes (paths, circles, rectangles) defined by a <span class="ms-point">drawing list</span>.</td>
+      </tr>
+      <tr>
+        <td><strong>Rescaling Quality</strong></td>
+        <td><span class="kw-red">Pixelates (loses sharpness)</span> when enlarged.</td>
+        <td><span class="kw-green">Scales infinitely without quality loss</span> (recalculated mathematically).</td>
+      </tr>
+      <tr>
+        <td><strong>File Header Content</strong></td>
+        <td>Stores <span class="highlight-term">metadata</span>: Dimensions (width $\times$ height), Colour Depth (bpp), Compression type.</td>
+        <td>Stores XML vector tags, coordinates, fill colour, stroke thickness.</td>
+      </tr>
+    </table>
+
+    <div class="worked-example">
+      <div class="we-title">📐 Worked Example 2: Calculating Image File Size in Kibibytes (KiB) & Mebibytes (MiB)</div>
+      <p>A photo has a resolution of $2048 \times 1536$ pixels and a colour depth of 24 bits (3 bytes per pixel):</p>
+      $$\text{Total Pixels} = 2048 \times 1536 = 3,145,728 \text{ pixels}$$
+      $$\text{File Size (bytes)} = 3,145,728 \times 3 = 9,437,184 \text{ bytes}$$
+      $$\text{File Size (KiB)} = \frac{9,437,184}{1024} = 9216 \text{ KiB}$$
+      $$\text{File Size (MiB)} = \frac{9216}{1024} = \mathbf{9 \text{ MiB}}$$
+    </div>
+
+    <!-- Mini Knowledge Check -->
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 2: Bitmap File Header</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc2')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> Why is the actual file size of a bitmap image on disk always slightly larger than the calculated raw pixel data size?</p>
+      <div class="kc-answer" id="kc2">
+        <strong>Answer & Explanation:</strong><br>
+        Because the file contains a <span class="ms-point">File Header</span> containing metadata (dimensions, colour depth, resolution, compression method). This header occupies a fixed number of extra bytes at the beginning of the file so image viewers know how to render the pixels correctly.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3: SOUND & COMPRESSION ==================== -->
+  <div class="card">
+    <h2>3. Sound Digitisation & Compression Principles</h2>
+
+    <h3>Sound Digitisation Steps:</h3>
+    <ol style="margin-left: 20px;">
+      <li>Microphone converts sound waves into a continuous analogue electrical signal.</li>
+      <li><strong>Band-limiting filter:</strong> Eliminates frequencies above the audible limit to <span class="kw-red">prevent aliasing distortion</span>.</li>
+      <li><strong>Analogue-to-Digital Converter (ADC):</strong> Samples analogue wave amplitudes at regular time intervals and quantises them into binary integers.</li>
+    </ol>
+
+    <div class="worked-example">
+      <div class="we-title">📐 Worked Example 3: Nyquist's Theorem & Sound Calculation</div>
+      <p><strong>Nyquist's Theorem:</strong> The sampling frequency must be <span class="kw-red">at least twice (≥ 2×) the highest frequency</span> in the original sound to allow perfect reproduction without aliasing.</p>
+      <p>Human hearing reaches $\approx 20\text{ kHz}$ $\longrightarrow$ CD audio sampling rate is set to <span class="kw-blue">44.1 kHz</span> ($> 2 \times 20\text{ kHz}$).</p>
+      $$\text{Audio File Size (bits)} = \text{Sampling Rate (Hz)} \times \text{Sampling Resolution (bits)} \times \text{Duration (s)} \times \text{Channels}$$
+    </div>
+
+    <!-- Mini Knowledge Check -->
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question 3: Lossless vs Lossy Compression</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc3')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> Explain why lossy compression can be used on audio/video streaming, but cannot be used on computer programs or text files.</p>
+      <div class="kc-answer" id="kc3">
+        <strong>Answer & Explanation:</strong><br>
+        1. <span class="highlight-term">Lossy compression permanently discards data</span> that human eyes or ears cannot easily perceive (imperceptible audio frequencies or minor colour nuances).<br>
+        2. In computer program code (.py, .exe) or text, <span class="kw-red">every single bit represents critical syntax or instructions</span>. Losing or altering even one bit will cause fatal syntax errors, corrupted words, or runtime crashes.<br>
+        3. Therefore, text and code <span class="ms-point">strictly require lossless compression</span> (which allows 100% exact decompression).
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VOCABULARY GLOSSARY ==================== -->
+  <div class="card">
+    <h2>📚 Chapter 1 Vocabulary & Glossary</h2>
+    <table class="review-table">
+      <tr>
+        <th>Term</th>
+        <th>Official CAIE Definition</th>
+      </tr>
+      <tr>
+        <td><strong>Pixel</strong></td>
+        <td>The smallest addressable element that makes up an image.</td>
+      </tr>
+      <tr>
+        <td><strong>Colour Depth</strong></td>
+        <td>The number of bits allocated to represent the colour of each individual pixel.</td>
+      </tr>
+      <tr>
+        <td><strong>Sampling Rate</strong></td>
+        <td>The number of sound sample measurements taken per second (measured in Hertz / kHz).</td>
+      </tr>
+      <tr>
+        <td><strong>Sampling Resolution</strong></td>
+        <td>The number of bits allocated to represent the amplitude level of each sound sample.</td>
+      </tr>
+      <tr>
+        <td><strong>Run-Length Encoding (RLE)</strong></td>
+        <td>A lossless compression algorithm that replaces repeating identical consecutive data values with a count and the value itself.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggleAnswer(id) {
+  const el = document.getElementById(id);
+  if (el.style.display === 'block') {
+    el.style.display = 'none';
+  } else {
+    el.style.display = 'block';
+  }
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

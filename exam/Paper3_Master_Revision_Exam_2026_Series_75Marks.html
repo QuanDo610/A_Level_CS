@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Paper 3 Advanced Theory • MASTER REVISION EXAM (2026 Series - 75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e1b4b;
+  --primary-light: #3730a3;
+  --accent: #6366f1;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #09090b 0%, #1e1b4b 45%, #312e81 100%); color: white; padding: 28px 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 18px rgba(0,0,0,0.18); border-bottom: 3px solid #818cf8; }
+h1 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.14); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+.timer-display { font-size: 24px; font-weight: 800; color: #1e1b4b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #eef2ff; border-left: 4px solid #4f46e5; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e1b4b; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 12px; padding: 24px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #1e1b4b; }
+.q-citation { font-size: 12px; font-weight: 700; color: #3730a3; background: #e0e7ff; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS - ZERO HINTS IN PLACEHOLDER */
+textarea.input-text { width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.45; }
+textarea.input-text:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15); }
+
+textarea.code-editor { width: 100%; min-height: 150px; padding: 12px; border: 1px solid #475569; background: #090d16; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.55; border-radius: 6px; margin-top: 6px; resize: vertical; tab-size: 4; }
+textarea.code-editor:focus { outline: none; border-color: #818cf8; box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25); }
+
+input.input-line { width: 100%; max-width: 520px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--accent); outline: none; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e1b4b; color: white; padding: 9px 10px; border: 1px solid #312e81; text-align: left; }
+.exam-table td { padding: 9px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #090d16; color: #f8fafc; padding: 14px 18px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.55; margin: 10px 0; overflow-x: auto; border: 1px solid #1e293b; white-space: pre-wrap; tab-size: 4; }
+
+/* BUTTONS */
+.btn { background: var(--primary-light); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #312e81; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MS */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f0fdf4; border-left: 4px solid var(--success); padding: 14px; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: #14532d; }
+
+/* REPORT MODAL */
+.report-modal { background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--primary-light); margin-top: 26px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary-light); }
+.stat-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.export-box { background: #090d16; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 14px; border-radius: 8px; width: 100%; height: 260px; overflow-y: auto; margin-top: 12px; white-space: pre-wrap; border: 1px solid #334155; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🏛️ Cambridge International AS & A Level Computer Science (9618)</h1>
+    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Paper 3 Advanced Theory • COMPREHENSIVE MASTER REVISION EXAM (May/June 2026 Series)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🎓 Candidate: <strong>MAI ĐĂNG THÀNH</strong></span>
+      <span class="meta-tag">📅 Series: <strong>Summer 2026 (Components 31, 32, 33 Consolidated)</strong></span>
+      <span class="meta-tag">⏱️ Official Exam Duration: <strong>1 Hour 30 Minutes (90 Mins)</strong></span>
+      <span class="meta-tag">🎯 Total Score: <strong>75 Marks</strong></span>
+      <span class="meta-tag">🔍 Level: <strong>A Level Core Advanced Theory</strong></span>
+    </div>
+  </header>
+
+  <!-- CONTROL BAR -->
+  <div class="control-bar">
+    <div>
+      <span style="font-size: 13px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Official Exam Countdown</span>
+      <div class="timer-display" id="exam-timer">01:30:00</div>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <button class="btn btn-secondary" onclick="toggleTimer()" id="timer-toggle-btn">⏸️ Pause</button>
+      <button class="btn btn-secondary" onclick="resetTimer()">🔄 Reset</button>
+      <button class="btn btn-secondary" onclick="toggleMarkSchemes()" id="ms-toggle-btn">👁️ Toggle Mark Schemes</button>
+      <button class="btn" onclick="submitExamAndGenerateReport()">🏁 Submit Exam (Nộp Bài)</button>
+    </div>
+  </div>
+
+  <!-- NOTICE BOX -->
+  <div class="notice-box">
+    <strong>📋 CHỈ DẪN ÔN TẬP TỔNG HỢP PAPER 3 (SERIES MAY/JUNE 2026):</strong><br>
+    • Đề thi được thiết kế tổng hợp toàn diện các dạng câu hỏi chuẩn từ cả 3 đề thi thật mùa hè 2026: <strong>9618/31</strong>, <strong>9618/32</strong>, và <strong>9618/33</strong>.<br>
+    • Toàn bộ 11 chuyên đề cốt lõi của A Level Paper 3 được kiểm tra nghiêm ngặt: <em>User-Defined Types, File Organisation, Floating-Point, Network Protocols, Virtual Machines, Logic Gates & K-Maps, RPN Compilers, Cryptography, AI & A* Search, Algorithms & Complexity, Programming Paradigms (Prolog, OOP & Assembly)</em>.<br>
+    • <strong>Quy chuẩn phòng thi:</strong> Hoàn toàn không có gợi ý trong placeholder (`placeholder=""`). Nút xem Mark Scheme mặc định ẩn và chỉ bật khi đối chiếu chấm điểm.
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 1: USER-DEFINED DATA TYPES (6 MARKS)                            -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: User-Defined Data Types • Composite & Non-Composite Structures</div>
+        <span class="q-citation">Source: Cambridge 9618/31/M/J/26 Q1 & 9618/32/M/J/26 Q1 & 9618/33/M/J/26 Q1</span>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">1(a) A record data type is a composite user-defined data type. Identify two other types of composite user-defined data types. [2 Marks]</div>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 4px;">1.</p>
+      <input type="text" class="input-line" id="q1_a_t1" placeholder="">
+      <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px; margin-bottom: 4px;">2.</p>
+      <input type="text" class="input-line" id="q1_a_t2" placeholder="">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">1(b) Pointers in user-defined data types:</div>
+      <p style="font-size: 14px;"><strong>(i)</strong> State the purpose of a pointer user-defined data type. [1 Mark]</p>
+      <textarea class="input-text" id="q1_b_purpose" placeholder=""></textarea>
+      <p style="font-size: 14px; margin-top: 8px;"><strong>(ii)</strong> Write the pseudocode statement to declare a pointer data type called <code>Word</code> to be used with <code>STRING</code> data. [1 Mark]</p>
+      <div class="code-box" style="padding: 6px 12px; margin: 4px 0;">TYPE Word = ...</div>
+      <input type="text" class="input-line" id="q1_b_pointer_decl" placeholder="">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">1(c) An enumerated data type is required to store the types of animals in a children's zoo: <code>Alpaca, Chicken, Donkey, Duck, Goat, Pony, Sheep</code>.</div>
+      <p style="font-size: 14px;"><strong>(i)</strong> Write the pseudocode statement to declare this enumerated type called <code>Animals</code>. [1 Mark]</p>
+      <input type="text" class="input-line" id="q1_c_enum_decl" placeholder="">
+      <p style="font-size: 14px; margin-top: 8px;"><strong>(ii)</strong> State one key property of an enumerated data type. [1 Mark]</p>
+      <textarea class="input-text" id="q1_c_property" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q1 -->
+    <div class="feedback-box" id="ms-q1">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 1 - 6 Marks]:</strong><br>
+        • <strong>1(a) [2 Marks]:</strong> Set [1], Class / Object [1]. (Do NOT allow record).<br>
+        • <strong>1(b)(i) [1 Mark]:</strong> A user-defined data type that is used to reference a memory location / store memory address [1]. (Do NOT allow "point/pointer" as the purpose).<br>
+        • <strong>1(b)(ii) [1 Mark]:</strong> <code>TYPE Word = ^STRING</code> OR <code>TYPE Word = POINTER TO STRING</code> [1].<br>
+        • <strong>1(c)(i) [1 Mark]:</strong> <code>TYPE Animals = (Alpaca, Chicken, Donkey, Duck, Goat, Pony, Sheep)</code> [1]. (Order must be exact, no quotation marks around elements).<br>
+        • <strong>1(c)(ii) [1 Mark]:</strong> Any one from: The list is complete / contains all possible values // Cannot change values after declaration / fixed length // The list is ordinal / ordered // Elements are unique / not repeated [1].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 2: FILE ORGANISATION & ACCESS METHODS (6 MARKS)                  -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: File Organisation Methods • Random, Sequential & Serial Files</div>
+        <span class="q-citation">Source: Cambridge 9618/31/M/J/26 Q2 & 9618/32/M/J/26 Q4 & 9618/33/M/J/26 Q3</span>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">2(a) Random File Organisation:</div>
+      <p style="font-size: 14px;"><strong>(i)</strong> State one appropriate application where random file organisation is used and justify your choice. [1 Mark]</p>
+      <textarea class="input-text" id="q2_a_random_app" placeholder=""></textarea>
+      <p style="font-size: 14px; margin-top: 8px;"><strong>(ii)</strong> Describe how a record is accessed directly in a random file using a hashing algorithm, and explain what happens if a collision occurs. [2 Marks]</p>
+      <textarea class="input-text" id="q2_a_hashing_collision" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">2(b) Sequential File Organisation: State one example where sequential file organisation is used and describe how a master file is updated using a transaction file. [2 Marks]</div>
+      <textarea class="input-text" id="q2_b_sequential" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">2(c) Serial File Organisation: Describe how records are arranged in a serial file and how a specific record is searched for. [1 Mark]</div>
+      <textarea class="input-text" id="q2_c_serial" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q2 -->
+    <div class="feedback-box" id="ms-q2">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 2 - 6 Marks]:</strong><br>
+        • <strong>2(a)(i) [1 Mark]:</strong> Booking system (e.g. airline, cinema tickets) / Banking ATM / Real-time database where records need immediate individual direct access without searching through all prior records [1].<br>
+        • <strong>2(a)(ii) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;- Hashing algorithm is applied to the record key field to calculate the direct physical memory/disk address [1].<br>
+        &nbsp;&nbsp;- If a collision occurs (slot already occupied), a collision resolution strategy is employed (e.g. open addressing / linear probing searching sequentially for next free slot OR closed addressing / chaining via linked overflow list) [1].<br>
+        • <strong>2(b) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;- Appropriate example: Payroll processing / utility billing / batch processing [1].<br>
+        &nbsp;&nbsp;- Updating: Both master and transaction files are sorted on identical key; records are read sequentially in a single pass; matching transaction records update the master record and the result is written to a new master file [1].<br>
+        • <strong>2(c) [1 Mark]:</strong> Records are stored in chronological order (order of arrival / appended at the end of file); search requires sequential access starting from the beginning checking each record one by one until a match is found or EOF is reached [1].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 3: BINARY FLOATING-POINT REPRESENTATION (8 MARKS)                 -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Binary Floating-Point Representation, Normalisation & Rounding Errors</div>
+        <span class="q-citation">Source: Cambridge 9618/33/M/J/26 Q5 & 9618/32/M/J/26 Q3 & 9618/31/M/J/26 Q3</span>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">3(a) In a computer system, floating-point numbers are stored using:</div>
+      <ul style="font-size: 13.5px; margin-left: 20px; color: #475569; margin-bottom: 8px;">
+        <li>12 bits for the mantissa (in two's complement)</li>
+        <li>4 bits for the exponent (in two's complement)</li>
+      </ul>
+      <p style="font-size: 14px;">Convert the denary number <strong>$-18.5625$</strong> into a normalised floating-point binary number. Show your full working. [4 Marks]</p>
+      <p style="font-size: 13px; font-weight: 600; margin-top: 6px;">Working (Binary conversion, two's complement, normalisation shift):</p>
+      <textarea class="input-text" id="q3_a_working" placeholder=""></textarea>
+      
+      <table class="exam-table" style="max-width: 600px; margin-top: 10px;">
+        <thead>
+          <tr>
+            <th style="width: 70%; text-align: center;">Mantissa (12 bits)</th>
+            <th style="width: 30%; text-align: center;">Exponent (4 bits)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" class="input-line" style="text-align: center; letter-spacing: 3px;" id="q3_a_mantissa" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; letter-spacing: 3px;" id="q3_a_exponent" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">3(b) A normalised floating-point representation with a 12-bit mantissa and 4-bit exponent stores the following binary pattern:</div>
+      <div class="code-box" style="text-align: center; font-size: 15px; letter-spacing: 2px;">Mantissa: 1 0 1 1 0 1 0 0 0 1 1 0     Exponent: 0 1 1 0</div>
+      <p style="font-size: 14px; margin-top: 6px;">Convert this floating-point number into its denary value. Show your working. [2 Marks]</p>
+      <textarea class="input-text" id="q3_b_working" placeholder=""></textarea>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Denary Answer:</p>
+      <input type="text" class="input-line" id="q3_b_denary_res" placeholder="">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">3(c) Precision & Errors: Explain the difference between Absolute Error and Relative Error when representing real numbers in floating-point binary. [2 Marks]</div>
+      <textarea class="input-text" id="q3_c_errors" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q3 -->
+    <div class="feedback-box" id="ms-q3">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 3 - 7 Marks]:</strong><br>
+        • <strong>3(a) [4 Marks]:</strong><br>
+        &nbsp;&nbsp;- Step 1: Positive binary of $18.5625 = 16 + 2 + 0.5 + 0.0625 = 010010.100100_2$ [1m].<br>
+        &nbsp;&nbsp;- Step 2: Two's complement (invert bits and add 1): $101101.011100_2$ [1m].<br>
+        &nbsp;&nbsp;- Step 3: Normalise: shift binary point 5 places left to obtain $1.01101011100 \times 2^5$.<br>
+        &nbsp;&nbsp;- Mantissa (12 bits): <strong><code>101101011100</code></strong> [1m].<br>
+        &nbsp;&nbsp;- Exponent (4 bits): $+5 = <strong><code>0101</code></strong> [1m].<br>
+        • <strong>3(b) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;- Exponent $0110_2 = +6$. Shift binary point 6 places to the right: $1011010.00110_2$ [1m].<br>
+        &nbsp;&nbsp;- Evaluation of two's complement: $-64 + 16 + 8 + 2 + 0.125 + 0.0625 = <strong>-37.8125</strong>$ (or $-37 \frac{13}{16}$) [1m].<br>
+        • <strong>3(c) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;- Absolute error: The actual numerical difference between the real/true value and the stored/approximated floating-point representation [1m].<br>
+        &nbsp;&nbsp;- Relative error: The absolute error divided by the actual true value (often expressed as a percentage) to indicate proportional accuracy [1m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 4: PROTOCOLS & COMPUTER ARCHITECTURE (6 MARKS)                  -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Networking Protocols (TCP/IP) & Parallel Computing Architectures</div>
+        <span class="q-citation">Source: Cambridge 9618/31/M/J/26 Q4 & 9618/33/M/J/26 Q4</span>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">4(a) The TCP/IP protocol suite consists of four layers. Match each TCP/IP layer to its primary description. [3 Marks]</div>
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 25%;">TCP/IP Layer</th>
+            <th style="width: 75%;">Description & Core Responsibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Application Layer</strong></td>
+            <td><input type="text" class="input-line" id="q4_a_app" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><strong>Transport Layer</strong></td>
+            <td><input type="text" class="input-line" id="q4_a_trans" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><strong>Internet Layer</strong></td>
+            <td><input type="text" class="input-line" id="q4_a_net" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">4(b) Parallel Computer Systems & Flynn's Taxonomy:</div>
+      <p style="font-size: 14px;"><strong>(i)</strong> Describe two characteristics of Massively Parallel Computers. [2 Marks]</p>
+      <textarea class="input-text" id="q4_b_parallel" placeholder=""></textarea>
+      <p style="font-size: 14px; margin-top: 8px;"><strong>(ii)</strong> Under Flynn's taxonomy, state the fundamental difference between SIMD and MISD computer architectures. [1 Mark]</p>
+      <textarea class="input-text" id="q4_b_flynn" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q4 -->
+    <div class="feedback-box" id="ms-q4">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 4 - 6 Marks]:</strong><br>
+        • <strong>4(a) [3 Marks]:</strong><br>
+        &nbsp;&nbsp;- Application: Contains programs/protocols that exchange application data directly (HTTP, FTP, SMTP, DNS, POP3) [1m].<br>
+        &nbsp;&nbsp;- Transport: Manages host-to-host end-to-end communication; splits data into segments; ensures packets arrive in sequence without errors via flow/error control (TCP/UDP) [1m].<br>
+        &nbsp;&nbsp;- Internet: Identifies intended network and host; packages segments into IP packets; handles logical IP addressing and routing across routers [1m].<br>
+        • <strong>4(b)(i) [2 Marks]:</strong> Massively parallel computers link together thousands/large numbers of processors/computers to act as a single powerful machine [1m]; all processors work simultaneously on different parts of the same problem communicating via high-speed interconnected data networks or shared memory pools [1m].<br>
+        • <strong>4(b)(ii) [1 Mark]:</strong> In SIMD (Single Instruction Multiple Data), all processing units execute the identical instruction simultaneously on different data items; in MISD (Multiple Instruction Single Data), multiple processing units perform different instructions concurrently on a single shared data stream [1m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 5: VIRTUAL MACHINES & EMULATION (5 MARKS)                       -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Virtual Machines • Hardware Emulation, Benefits & Limitations</div>
+        <span class="q-citation">Source: Cambridge 9618/32/M/J/26 Q5 & 9618/31/M/J/26 Q5</span>
+      </div>
+      <span class="marks-badge">5 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">5(a) Explain what is meant by the term <em>Virtual Machine</em>. Include the concepts of Guest OS and Host OS in your explanation. [2 Marks]</div>
+      <textarea class="input-text" id="q5_a_definition" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">5(b) Virtual Machine Trade-Offs:</div>
+      <p style="font-size: 14px;"><strong>(i)</strong> Outline two distinct benefits of using a virtual machine. [2 Marks]</p>
+      <textarea class="input-text" id="q5_b_benefits" placeholder=""></textarea>
+      <p style="font-size: 14px; margin-top: 8px;"><strong>(ii)</strong> Outline one significant limitation of using a virtual machine compared to running directly on native physical hardware. [1 Mark]</p>
+      <textarea class="input-text" id="q5_b_limitations" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q5 -->
+    <div class="feedback-box" id="ms-q5">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 5 - 5 Marks]:</strong><br>
+        • <strong>5(a) [2 Marks]:</strong> A virtual machine is a software program that emulates the architecture and functionality of a physical computer [1m]; it allows an independent Guest Operating System to run inside an isolated sandbox on top of the physical machine's Host Operating System [1m].<br>
+        • <strong>5(b)(i) [2 Marks]:</strong> Any two from: Can execute software/legacy apps written for a completely different instruction set architecture (ISA) // Sandboxed security: malware or OS crashes inside the VM do not infect or crash the host machine // Cost savings: run multiple virtual server instances on a single physical server hardware without buying additional hardware [2m].<br>
+        • <strong>5(b)(ii) [1 Mark]:</strong> Degraded performance / slower execution speed due to the software translation/emulation layer overhead // Cannot directly access host's specialized hardware capabilities (e.g. low-level graphics acceleration) [1m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 6: LOGIC GATES, K-MAPS & STATIC HAZARDS (8 MARKS)                -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Boolean Algebra, Karnaugh Maps (K-maps) & Static Hazards</div>
+        <span class="q-citation">Source: Cambridge 9618/31/M/J/26 Q6 & 9618/32/M/J/26 Q7 & 9618/33/M/J/26 Q6</span>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">6(a) A logic circuit with 3 inputs $A, B, C$ produces intermediate gate signals $P = \overline{A \cdot B}$, $Q = \overline{B \oplus C}$, $R = B + C$, and final output $Z = P \cdot (Q \oplus R)$. Complete the truth table below. [3 Marks]</div>
+      <table class="exam-table" style="max-width: 580px;">
+        <thead>
+          <tr>
+            <th style="width: 12%; text-align: center;">$A$</th>
+            <th style="width: 12%; text-align: center;">$B$</th>
+            <th style="width: 12%; text-align: center;">$C$</th>
+            <th style="width: 16%; text-align: center;">$P$</th>
+            <th style="width: 16%; text-align: center;">$Q$</th>
+            <th style="width: 16%; text-align: center;">$R$</th>
+            <th style="width: 16%; text-align: center;">$Z$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align: center;">0</td><td style="text-align: center;">0</td><td style="text-align: center;">0</td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r1_p" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r1_q" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r1_r" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r1_z" placeholder=""></td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">0</td><td style="text-align: center;">0</td><td style="text-align: center;">1</td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r2_p" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r2_q" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r2_r" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r2_z" placeholder=""></td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">1</td><td style="text-align: center;">0</td><td style="text-align: center;">0</td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r3_p" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r3_q" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r3_r" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r3_z" placeholder=""></td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">1</td><td style="text-align: center;">1</td><td style="text-align: center;">1</td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r4_p" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r4_q" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r4_r" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center; width: 45px;" id="q6_a_r4_z" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">6(b) The following 4-variable Karnaugh Map (K-map) represents a logic function with inputs $A, B, C, D$:</div>
+      <table class="exam-table" style="max-width: 440px; text-align: center; margin: 10px 0;">
+        <thead>
+          <tr>
+            <th style="text-align: center;">$CD \backslash AB$</th>
+            <th style="text-align: center;">00</th>
+            <th style="text-align: center;">01</th>
+            <th style="text-align: center;">11</th>
+            <th style="text-align: center;">10</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="font-weight: bold;">00</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td style="font-weight: bold;">01</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td style="font-weight: bold;">11</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td style="font-weight: bold;">10</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 14px;"><strong>(i)</strong> Identify the optimal loop(s) of 1s in the K-map to produce an optimal sum-of-products. [1 Mark]</p>
+      <textarea class="input-text" id="q6_b_loops" placeholder=""></textarea>
+      <p style="font-size: 14px; margin-top: 8px;"><strong>(ii)</strong> Write the simplified minimal Sum-of-Products (SOP) Boolean expression for this K-map. [2 Marks]</p>
+      <input type="text" class="input-line" id="q6_b_sop" placeholder="">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">6(c) Static 1-Hazards: Explain what is meant by a <em>static 1-hazard</em> in digital logic circuits and explain how it can be eliminated. [1 Mark]</div>
+      <textarea class="input-text" id="q6_c_hazard" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q6 -->
+    <div class="feedback-box" id="ms-q6">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 6 - 7 Marks]:</strong><br>
+        • <strong>6(a) [3 Marks]:</strong><br>
+        &nbsp;&nbsp;Row (0,0,0): P=1, Q=1, R=0, Z=0 [1m].<br>
+        &nbsp;&nbsp;Row (0,0,1): P=1, Q=0, R=1, Z=1 [1m].<br>
+        &nbsp;&nbsp;Row (1,0,0): P=1, Q=1, R=0, Z=0; Row (1,1,1): P=0, Q=1, R=1, Z=0 [1m].<br>
+        • <strong>6(b)(i) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;- Loop 1: Group of four 1s forming column $AB = 01$ (cells 00, 01, 11, 10 in column 01) [1m].<br>
+        &nbsp;&nbsp;- Loop 2: Group of four 1s across top and bottom rows corners in columns 01 and 11 (cells $CD=00$ and $CD=10$ across $AB=01$ and $11$) [1m].<br>
+        • <strong>6(b)(ii) [2 Marks]:</strong> Column loop simplifies to $\overline{A} \cdot B$. Corner loop simplifies to $B \cdot \overline{D}$. Combined minimal expression: <strong>$\overline{A} \cdot B + B \cdot \overline{D}$</strong> (or factored $B \cdot (\overline{A} + \overline{D})$) [2m].<br>
+        • <strong>6(c) [1 Mark]:</strong> A static 1-hazard occurs when an input transition between two adjacent 1s in a K-map causes a temporary output glitch/drop to 0 due to unequal propagation delays across logic gates [1m]. It is eliminated by adding an overlapping redundant consensus loop term to cover the transition [1m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 7: COMPILERS, RPN & STACK EVALUATION (7 MARKS)                  -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Reverse Polish Notation (RPN), Compilers & Stack Evaluation Algorithm</div>
+        <span class="q-citation">Source: Cambridge 9618/31/M/J/26 Q7 & 9618/32/M/J/26 Q6 & 9618/33/M/J/26 Q7</span>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">7(a) Convert the following infix expressions into Reverse Polish Notation (RPN): [2 Marks]</div>
+      <p style="font-size: 14px;"><strong>(i)</strong> <code>21 * (15 - 3 + 8) / 7</code></p>
+      <input type="text" class="input-line" id="q7_a1_rpn" placeholder="">
+      <p style="font-size: 14px; margin-top: 8px;"><strong>(ii)</strong> <code>16 + ((9 - 7) / (18 + 6))</code></p>
+      <input type="text" class="input-line" id="q7_a2_rpn" placeholder="">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">7(b) Describe the step-by-step algorithm of using a stack to evaluate an expression written in Reverse Polish Notation (RPN). [2 Marks]</div>
+      <textarea class="input-text" id="q7_b_algorithm" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">7(c) Trace Table: Dry-run the evaluation of the RPN expression <code>18 15 - 3 + 5 * 12 /</code> using a stack. Show the stack contents after each token is processed. [3 Marks]</div>
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 15%;">Token</th>
+            <th style="width: 40%;">Action Taken</th>
+            <th style="width: 45%;">Stack Contents (Bottom &rarr; Top)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>18</code></td>
+            <td>Push 18</td>
+            <td><input type="text" class="input-line" id="q7_c_r1" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>15</code></td>
+            <td>Push 15</td>
+            <td><input type="text" class="input-line" id="q7_c_r2" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>-</code></td>
+            <td>Pop 15, Pop 18, Evaluate 18 - 15 = 3, Push 3</td>
+            <td><input type="text" class="input-line" id="q7_c_r3" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>3</code></td>
+            <td>Push 3</td>
+            <td><input type="text" class="input-line" id="q7_c_r4" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>+</code></td>
+            <td>Pop 3, Pop 3, Evaluate 3 + 3 = 6, Push 6</td>
+            <td><input type="text" class="input-line" id="q7_c_r5" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>5</code></td>
+            <td>Push 5</td>
+            <td><input type="text" class="input-line" id="q7_c_r6" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>*</code></td>
+            <td>Pop 5, Pop 6, Evaluate 6 * 5 = 30, Push 30</td>
+            <td><input type="text" class="input-line" id="q7_c_r7" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>12</code></td>
+            <td>Push 12</td>
+            <td><input type="text" class="input-line" id="q7_c_r8" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>/</code></td>
+            <td>Pop 12, Pop 30, Evaluate 30 / 12 = 2.5, Push 2.5</td>
+            <td><input type="text" class="input-line" id="q7_c_r9" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- MARK SCHEME Q7 -->
+    <div class="feedback-box" id="ms-q7">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 7 - 7 Marks]:</strong><br>
+        • <strong>7(a)(i) [1 Mark]:</strong> <code>21 15 3 - 8 + * 7 /</code> [1m].<br>
+        • <strong>7(a)(ii) [1 Mark]:</strong> <code>16 9 7 - 18 6 + / +</code> [1m].<br>
+        • <strong>7(b) [2 Marks]:</strong> Read tokens left to right [1m]; if number, push onto stack; if operator, pop two operands, apply operator, push result onto stack [1m].<br>
+        • <strong>7(c) [3 Marks]:</strong><br>
+        &nbsp;&nbsp;- Stack states: <code>[18]</code> &rarr; <code>[18, 15]</code> &rarr; <code>[3]</code> &rarr; <code>[3, 3]</code> &rarr; <code>[6]</code> &rarr; <code>[6, 5]</code> &rarr; <code>[30]</code> &rarr; <code>[30, 12]</code> &rarr; <code>[2.5]</code> [3m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 8: CRYPTOGRAPHY & QUANTUM ENCRYPTION (7 MARKS)                   -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Symmetric vs Asymmetric Cryptography, Digital Signatures & Quantum QKD</div>
+        <span class="q-citation">Source: Cambridge 9618/31/M/J/26 Q8 & 9618/32/M/J/26 Q8 & 9618/33/M/J/26 Q8</span>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">8(a) Compare Symmetric Key Cryptography and Asymmetric Key Cryptography in terms of key distribution and computational speed. [2 Marks]</div>
+      <textarea class="input-text" id="q8_a_sym_vs_asym" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">8(b) Digital Signatures: Describe the sequence of steps carried out to produce a digital signature and verify it upon receipt. [2 Marks]</div>
+      <textarea class="input-text" id="q8_b_signature" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">8(c) Quantum Cryptography & Quantum Key Distribution (QKD): State the fundamental physical principle enabling QKD to detect eavesdropping. [2 Marks]</div>
+      <textarea class="input-text" id="q8_c_quantum" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q8 -->
+    <div class="feedback-box" id="ms-q8">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 8 - 6 Marks]:</strong><br>
+        • <strong>8(a) [2 Marks]:</strong> Symmetric uses one shared secret key for encryption and decryption; asymmetric uses a public/private key pair [1m]. Symmetric is significantly faster computationally; asymmetric eliminates the risk of transmitting the secret key over insecure channels [1m].<br>
+        • <strong>8(b) [3 Marks]:</strong> Sender hashes message with hashing algorithm to create a digest; encrypts digest using sender's private key to form digital signature [1m]; recipient decrypts signature with sender's public key to obtain original digest [1m]; recipient hashes message and compares both digests to ensure authenticity, integrity, and non-repudiation [1m].<br>
+        • <strong>8(c) [2 Marks]:</strong> Uses quantum properties of photons (polarization states) [1m]; by the Heisenberg Uncertainty Principle / Observer Effect, any attempt by an eavesdropper to measure or intercept photons fundamentally alters their quantum state, creating detectable errors that reveal interception [1m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 9: AI, MACHINE LEARNING & A* SEARCH ALGORITHM (8 MARKS)          -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q9">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 9: Machine Learning Models & Heuristic Graph Search (A* Algorithm)</div>
+        <span class="q-citation">Source: Cambridge 9618/31/M/J/26 Q9 & 9618/33/M/J/26 Q9 & 9618/32/M/J/26 Q9</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">9(a) Explain the difference between Supervised Learning and Unsupervised Learning in Artificial Intelligence. [2 Marks]</div>
+      <textarea class="input-text" id="q9_a_learning" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">9(b) Explain what is meant by <em>Regression Methods</em> in machine learning. [2 Marks]</div>
+      <textarea class="input-text" id="q9_b_regression" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">9(c) The A* Algorithm is used to find the shortest path from start node $W$ to goal node $E$ on a graph with heuristic evaluation function $f(n) = g(n) + h(n)$:</div>
+      <div style="background: #f1f5f9; padding: 12px 16px; border-radius: 6px; font-size: 13.5px; margin: 8px 0;">
+        • Nodes and Heuristics $h(n)$: $W(18), N_1(15), N_2(14), N_3(13), N_4(9), N_5(7), N_6(3), E(0)$.<br>
+        • Edge weights $g$: $W \rightarrow N_1 (6), W \rightarrow N_2 (4), W \rightarrow N_3 (7), N_2 \rightarrow N_5 (7), N_5 \rightarrow N_4 (2), N_5 \rightarrow N_6 (4), N_5 \rightarrow E (11), N_6 \rightarrow E (3)$.
+      </div>
+      <p style="font-size: 14px;">Complete the A* Search Table below and identify the final optimal path. [4 Marks]</p>
+
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 30%;">Current Path</th>
+            <th style="width: 20%; text-align: center;">Destination Node</th>
+            <th style="width: 15%; text-align: center;">Cost $g(n)$</th>
+            <th style="width: 15%; text-align: center;">Heuristic $h(n)$</th>
+            <th style="width: 20%; text-align: center;">Total $f = g + h$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>W</code></td><td style="text-align: center;">W</td><td style="text-align: center;">0</td><td style="text-align: center;">18</td><td style="text-align: center;">18</td>
+          </tr>
+          <tr>
+            <td><code>W &rarr; N1</code></td><td style="text-align: center;">N1</td><td style="text-align: center;">6</td><td style="text-align: center;">15</td><td style="text-align: center;">21</td>
+          </tr>
+          <tr>
+            <td><input type="text" class="input-line" id="q9_c_r3_path" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r3_node" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r3_g" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r3_h" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r3_f" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="input-line" id="q9_c_r4_path" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r4_node" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r4_g" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r4_h" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r4_f" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="input-line" id="q9_c_r5_path" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r5_node" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r5_g" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r5_h" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r5_f" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="input-line" id="q9_c_r6_path" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r6_node" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r6_g" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r6_h" placeholder=""></td>
+            <td><input type="text" class="input-line" style="text-align: center;" id="q9_c_r6_f" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size: 14px; font-weight: 600; margin-top: 6px;">Final Optimal Path from W to E:</p>
+      <input type="text" class="input-line" id="q9_c_final_path" placeholder="">
+    </div>
+
+    <!-- MARK SCHEME Q9 -->
+    <div class="feedback-box" id="ms-q9">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 9 - 8 Marks]:</strong><br>
+        • <strong>9(a) [2 Marks]:</strong> Supervised uses labelled data with known outcomes to train models to make predictions/classifications [1m]; Unsupervised uses unlabelled data without target outcomes to identify hidden patterns, similarities, and clusters [1m].<br>
+        • <strong>9(b) [2 Marks]:</strong> A supervised learning technique that finds a mathematical function / line of best fit that maps how independent variables influence continuous numerical dependent variable outcomes [2m].<br>
+        • <strong>9(c) [4 Marks]:</strong><br>
+        &nbsp;&nbsp;- Row 3: $W \rightarrow N_2$, Dest: $N_2$, $g=4$, $h=14$, $f=18$ [1m].<br>
+        &nbsp;&nbsp;- Row 4: $W \rightarrow N_3$, Dest: $N_3$, $g=7$, $h=13$, $f=20$ [1m].<br>
+        &nbsp;&nbsp;- Row 5: $W \rightarrow N_2 \rightarrow N_5$, Dest: $N_5$, $g=11$, $h=7$, $f=18$ [1m].<br>
+        &nbsp;&nbsp;- Row 6: $W \rightarrow N_2 \rightarrow N_5 \rightarrow N_6$, Dest: $N_6$, $g=15$, $h=3$, $f=18$ [1m].<br>
+        &nbsp;&nbsp;- Final Path: <strong><code>W &rarr; N2 &rarr; N5 &rarr; N6 &rarr; E</code></strong> (Total cost $15 + 3 = 18$) [1m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 10: ALGORITHMS & FILE SEARCH PSEUDOCODE (9 MARKS)                 -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q10">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 10: Sorting Algorithms, Binary Search Pseudocode & Big O Complexity</div>
+        <span class="q-citation">Source: Cambridge 9618/31/M/J/26 Q10 & 9618/33/M/J/26 Q10</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">10(a) Insertion Sort Algorithm: Explain why the worst-case time complexity of an insertion sort algorithm is $O(N^2)$. [2 Marks]</div>
+      <textarea class="input-text" id="q10_a_insertion" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">10(b) Binary Search Algorithm Implementation:</div>
+      <p style="font-size: 13.5px; color: #475569; margin-bottom: 6px;">
+        A program declares a 1D array globally as <code>PartName[1:1000000] OF STRING</code>, sorted in ascending alphabetical order.<br>
+        Write pseudocode for <code>FUNCTION PartSearch(Target : STRING) RETURNS INTEGER</code>.
+      </p>
+      <ul style="font-size: 13.5px; margin-left: 20px; color: #475569; margin-bottom: 8px;">
+        <li>Use <code>Left</code>, <code>Right</code>, and <code>Mid</code> index pointers.</li>
+        <li>Iterate while <code>Left <= Right</code>.</li>
+        <li>If <code>PartName[Mid] = Target</code>, return <code>Mid</code>.</li>
+        <li>Otherwise, adjust <code>Left</code> or <code>Right</code> accordingly.</li>
+        <li>If not found, return <code>-1</code>.</li>
+      </ul>
+      <textarea class="code-editor" id="q10_b_bin_code" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">10(c) State the Big O worst-case Time Complexity and Space Complexity of this Binary Search algorithm. [2 Marks]</div>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 4px;">Time Complexity:</p>
+      <input type="text" class="input-line" id="q10_c_time" placeholder="">
+      <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px; margin-bottom: 4px;">Space Complexity:</p>
+      <input type="text" class="input-line" id="q10_c_space" placeholder="">
+    </div>
+
+    <!-- MARK SCHEME Q10 -->
+    <div class="feedback-box" id="ms-q10">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 10 - 8 Marks]:</strong><br>
+        • <strong>10(a) [2 Marks]:</strong> Worst case occurs when the list is sorted in reverse order [1m]; each element $i$ must be compared and shifted past all $i-1$ preceding elements, requiring $\sum_{i=1}^{N-1} i = \frac{N(N-1)}{2} \approx \frac{1}{2}N^2$ operations, which is $O(N^2)$ [1m].<br>
+        • <strong>10(b) [5 Marks]:</strong><br>
+        <div class="code-box">FUNCTION PartSearch(Target : STRING) RETURNS INTEGER
+    DECLARE Left, Right, Mid : INTEGER
+    Left &larr; 1
+    Right &larr; 1000000
+    WHILE Left &lt;= Right
+        Mid &larr; (Left + Right) DIV 2
+        IF PartName[Mid] = Target
+            THEN
+                RETURN Mid
+            ELSE
+                IF PartName[Mid] &gt; Target
+                    THEN
+                        Right &larr; Mid - 1
+                    ELSE
+                        Left &larr; Mid + 1
+                ENDIF
+        ENDIF
+    ENDWHILE
+    RETURN -1
+ENDFUNCTION</div>
+        • <strong>10(c) [2 Marks]:</strong> Worst-case Time Complexity: <strong>$O(\log N)$</strong> (or $O(\log_2 N)$) [1m]; Space Complexity: <strong>$O(1)$</strong> (constant auxiliary memory since it is an iterative search using static variables) [1m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- QUESTION 11: PROGRAMMING PARADIGMS (10 MARKS)                            -->
+  <!-- ========================================================================= -->
+  <div class="q-card" id="card-q11">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 11: Programming Paradigms • Declarative (Prolog) & Object-Oriented (OOP)</div>
+        <span class="q-citation">Source: Cambridge 9618/31/M/J/26 Q11 & 9618/32/M/J/26 Q11 & 9618/33/M/J/26 Q11</span>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">11(a) Declarative Logic Programming (Prolog): A database contains facts about customers and cinema devices:</div>
+      <div class="code-box">01 device(projector).
+02 device(large_tv).
+03 device(bluray_player).
+10 customer(petrov).
+11 customer(margaret).
+16 owns(projector, petrov).
+18 owns(projector, susan).
+19 owns(projector, sammy).
+22 wants(main_speakers, margaret).</div>
+      <p style="font-size: 14px;"><strong>(i)</strong> Betty is a customer who owns a large TV and wants a Blu-ray player. Write the three Prolog facts to add this information. [1 Mark]</p>
+      <textarea class="code-editor" style="min-height: 80px;" id="q11_a1_facts" placeholder=""></textarea>
+      <p style="font-size: 14px; margin-top: 8px;"><strong>(ii)</strong> State the result returned by the goal query: <code>owns(projector, Owner)</code>. [1 Mark]</p>
+      <input type="text" class="input-line" id="q11_a2_query" placeholder="">
+      <p style="font-size: 14px; margin-top: 8px;"><strong>(iii)</strong> Write a Prolog rule <code>customer_owns(C, D)</code> which is TRUE if customer <code>C</code> owns device <code>D</code>. [1 Mark]</p>
+      <input type="text" class="input-line" id="q11_a3_rule" placeholder="">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">11(b) Object-Oriented Programming (OOP): Design a class called <code>Node</code> for a linked data structure. [4 Marks]</div>
+      <ul style="font-size: 13.5px; margin-left: 20px; color: #475569; margin-bottom: 8px;">
+        <li>Private attribute <code>Content</code> of type <code>STRING</code>.</li>
+        <li>Private attribute <code>Pointer</code> of type <code>INTEGER</code>.</li>
+        <li>Public constructor <code>NEW</code> taking two parameters and initializing both attributes.</li>
+      </ul>
+      <textarea class="code-editor" id="q11_b_oop_code" placeholder=""></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">11(c) Assembly Language & Addressing Modes: Explain the difference between Direct Addressing (e.g. <code>LDD 232</code>) and Indirect Addressing (e.g. <code>LDI 232</code>). [2 Marks]</div>
+      <textarea class="input-text" id="q11_c_assembly" placeholder=""></textarea>
+    </div>
+
+    <!-- MARK SCHEME Q11 -->
+    <div class="feedback-box" id="ms-q11">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [Question 11 - 9 Marks]:</strong><br>
+        • <strong>11(a)(i) [2 Marks]:</strong><br>
+        &nbsp;&nbsp;<code>customer(betty).</code><br>
+        &nbsp;&nbsp;<code>owns(large_tv, betty).</code><br>
+        &nbsp;&nbsp;<code>wants(bluray_player, betty).</code> [2m].<br>
+        • <strong>11(a)(ii) [1 Mark]:</strong> <code>Owner = petrov, susan, sammy</code> [1m].<br>
+        • <strong>11(a)(iii) [1 Mark]:</strong> <code>customer_owns(C, D) :- customer(C), device(D), owns(D, C).</code> [1m].<br>
+        • <strong>11(b) [4 Marks]:</strong><br>
+        <div class="code-box">CLASS Node
+    PRIVATE Content : STRING
+    PRIVATE Pointer : INTEGER
+
+    PUBLIC PROCEDURE NEW(NewContent : STRING, NewPointer : INTEGER)
+        Content &larr; NewContent
+        Pointer &larr; NewPointer
+    ENDPROCEDURE
+ENDCLASS</div>
+        • <strong>11(c) [2 Marks]:</strong> In Direct Addressing (<code>LDD 232</code>), the operand 232 is the actual memory address where the data to be loaded is stored [1m]; in Indirect Addressing (<code>LDI 232</code>), address 232 holds a pointer to another memory location where the actual data resides (requires two memory accesses) [1m].
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- FINAL SUBMISSION & REPORT MODAL                                          -->
+  <!-- ========================================================================= -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="color: var(--primary-light); margin-bottom: 10px;">📋 Paper 3 Advanced Theory Examination Diagnostic Transcript</h2>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">
+      Candidate: <strong>MAI ĐĂNG THÀNH</strong> | Exam: <strong>Cambridge 9618/31/32/33 Summer 2026 Master Revision (75 Marks)</strong>
+    </p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="stat-answered">0 / 11</div>
+        <div class="stat-label">Questions Attempted</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-time">00:00:00</div>
+        <div class="stat-label">Total Time Taken</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" style="color: var(--success);" id="stat-status">READY</div>
+        <div class="stat-label">Submission Status</div>
+      </div>
+    </div>
+
+    <textarea class="export-box" id="export-text" readonly></textarea>
+
+    <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="btn" onclick="downloadSubmissionFile()">💾 Download Submission (.txt)</button>
+      <button class="btn btn-secondary" onclick="window.print()">🖨️ Print Exam / PDF</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('report-modal').style.display='none'">✖ Close Modal</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==========================================
+// EXAM TIMER (1 HOUR 30 MINS = 5400 SECONDS)
+// ==========================================
+let totalSeconds = 5400;
+let timerRunning = true;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  let formatted = 
+    String(hrs).padStart(2, '0') + ':' + 
+    String(mins).padStart(2, '0') + ':' + 
+    String(secs).padStart(2, '0');
+  let el = document.getElementById('exam-timer');
+  if (el) el.textContent = formatted;
+
+  if (totalSeconds <= 600) {
+    if (el) el.style.color = '#dc2626';
+  }
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (timerRunning) {
+      if (totalSeconds > 0) {
+        totalSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        alert('⏰ Official Exam Time Expired (1 Hour 30 Mins)! Please submit your exam.');
+      }
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  let btn = document.getElementById('timer-toggle-btn');
+  if (btn) btn.textContent = timerRunning ? '⏸️ Pause' : '▶️ Resume';
+}
+
+function resetTimer() {
+  if (confirm('Are you sure you want to reset the exam timer back to 01:30:00?')) {
+    totalSeconds = 5400;
+    timerRunning = true;
+    updateTimerDisplay();
+    let btn = document.getElementById('timer-toggle-btn');
+    if (btn) btn.textContent = '⏸️ Pause';
+  }
+}
+
+startTimer();
+
+// ==========================================
+// TOGGLE MARK SCHEMES
+// ==========================================
+let msVisible = false;
+function toggleMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 11; i++) {
+    let el = document.getElementById('ms-q' + i);
+    if (el) {
+      if (msVisible) el.classList.add('show');
+      else el.classList.remove('show');
+    }
+  }
+  let btn = document.getElementById('ms-toggle-btn');
+  if (btn) btn.textContent = msVisible ? '🙈 Hide Mark Schemes' : '👁️ Toggle Mark Schemes';
+}
+
+// ==========================================
+// SUBMIT EXAM & GENERATE TRANSCRIPT
+// ==========================================
+function submitExamAndGenerateReport() {
+  let timeSpentSecs = 5400 - totalSeconds;
+  let spentHrs = Math.floor(timeSpentSecs / 3600);
+  let spentMins = Math.floor((timeSpentSecs % 3600) / 60);
+  let spentSecs = timeSpentSecs % 60;
+  let timeStr = `${String(spentHrs).padStart(2, '0')}:${String(spentMins).padStart(2, '0')}:${String(spentSecs).padStart(2, '0')}`;
+
+  let answeredCount = 0;
+  for (let i = 1; i <= 11; i++) {
+    let card = document.getElementById('card-q' + i);
+    if (card) {
+      let inputs = card.querySelectorAll('input, textarea');
+      let hasAns = false;
+      inputs.forEach(inp => {
+        if (inp.value && inp.value.trim().length > 0) hasAns = true;
+      });
+      if (hasAns) answeredCount++;
+    }
+  }
+
+  document.getElementById('stat-answered').textContent = `${answeredCount} / 11`;
+  document.getElementById('stat-time').textContent = timeStr;
+
+  let sub = `================================================================================
+CAMBRIDGE INTERNATIONAL AS & A LEVEL COMPUTER SCIENCE (9618)
+PAPER 3: ADVANCED THEORY (2026 SERIES COMPREHENSIVE MASTER REVISION)
+OFFICIAL CANDIDATE SUBMISSION TRANSCRIPT
+================================================================================
+Candidate Name: MAI ĐĂNG THÀNH
+Exam Code: 9618/31/32/33 Summer 2026 Consolidated Master Revision
+Official Time Allowed: 1 Hour 30 Minutes (90 Mins)
+Candidate Time Taken: ${timeStr}
+Questions Attempted: ${answeredCount} / 11 Questions
+Total Marks: 75 Marks
+================================================================================
+
+`;
+
+  // Q1
+  sub += `--- QUESTION 1: USER-DEFINED DATA TYPES [6 Marks] ---
+`;
+  sub += `1(a) Composite Types: 1. ${document.getElementById('q1_a_t1').value.trim() || '[No Answer]'} | 2. ${document.getElementById('q1_a_t2').value.trim() || '[No Answer]'}
+`;
+  sub += `1(b)(i) Pointer Purpose: ${document.getElementById('q1_b_purpose').value.trim() || '[No Answer]'}
+`;
+  sub += `1(b)(ii) Pointer Declaration: ${document.getElementById('q1_b_pointer_decl').value.trim() || '[No Answer]'}
+`;
+  sub += `1(c)(i) Enumerated Declaration: ${document.getElementById('q1_c_enum_decl').value.trim() || '[No Answer]'}
+`;
+  sub += `1(c)(ii) Enumerated Property: ${document.getElementById('q1_c_property').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q2
+  sub += `--- QUESTION 2: FILE ORGANISATION & ACCESS [6 Marks] ---
+`;
+  sub += `2(a)(i) Random File Application: ${document.getElementById('q2_a_random_app').value.trim() || '[No Answer]'}
+`;
+  sub += `2(a)(ii) Hashing & Collision: ${document.getElementById('q2_a_hashing_collision').value.trim() || '[No Answer]'}
+`;
+  sub += `2(b) Sequential Master/Transaction: ${document.getElementById('q2_b_sequential').value.trim() || '[No Answer]'}
+`;
+  sub += `2(c) Serial Organisation: ${document.getElementById('q2_c_serial').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q3
+  sub += `--- QUESTION 3: BINARY FLOATING-POINT REPRESENTATION [8 Marks] ---
+`;
+  sub += `3(a) Working:
+${document.getElementById('q3_a_working').value.trim() || '[No Answer]'}
+    Mantissa: ${document.getElementById('q3_a_mantissa').value.trim() || '-'} | Exponent: ${document.getElementById('q3_a_exponent').value.trim() || '-'}
+`;
+  sub += `3(b) Binary to Denary Working:
+${document.getElementById('q3_b_working').value.trim() || '[No Answer]'}
+    Denary Result: ${document.getElementById('q3_b_denary_res').value.trim() || '[No Answer]'}
+`;
+  sub += `3(c) Absolute vs Relative Error:
+${document.getElementById('q3_c_errors').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q4
+  sub += `--- QUESTION 4: PROTOCOLS & COMPUTER ARCHITECTURE [6 Marks] ---
+`;
+  sub += `4(a) TCP/IP Matching:
+    Application: ${document.getElementById('q4_a_app').value.trim() || '[No Answer]'}
+    Transport:   ${document.getElementById('q4_a_trans').value.trim() || '[No Answer]'}
+    Internet:    ${document.getElementById('q4_a_net').value.trim() || '[No Answer]'}
+`;
+  sub += `4(b)(i) Massively Parallel Computers:
+${document.getElementById('q4_b_parallel').value.trim() || '[No Answer]'}
+`;
+  sub += `4(b)(ii) SIMD vs MISD:
+${document.getElementById('q4_b_flynn').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q5
+  sub += `--- QUESTION 5: VIRTUAL MACHINES & EMULATION [5 Marks] ---
+`;
+  sub += `5(a) Definition (Guest/Host OS):
+${document.getElementById('q5_a_definition').value.trim() || '[No Answer]'}
+`;
+  sub += `5(b)(i) Benefits:
+${document.getElementById('q5_b_benefits').value.trim() || '[No Answer]'}
+`;
+  sub += `5(b)(ii) Limitation:
+${document.getElementById('q5_b_limitations').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q6
+  sub += `--- QUESTION 6: BOOLEAN ALGEBRA & K-MAPS [8 Marks] ---
+`;
+  sub += `6(a) Truth Table Rows:
+    Row 000: P=${document.getElementById('q6_a_r1_p').value.trim()} Q=${document.getElementById('q6_a_r1_q').value.trim()} R=${document.getElementById('q6_a_r1_r').value.trim()} Z=${document.getElementById('q6_a_r1_z').value.trim()}
+    Row 001: P=${document.getElementById('q6_a_r2_p').value.trim()} Q=${document.getElementById('q6_a_r2_q').value.trim()} R=${document.getElementById('q6_a_r2_r').value.trim()} Z=${document.getElementById('q6_a_r2_z').value.trim()}
+    Row 100: P=${document.getElementById('q6_a_r3_p').value.trim()} Q=${document.getElementById('q6_a_r3_q').value.trim()} R=${document.getElementById('q6_a_r3_r').value.trim()} Z=${document.getElementById('q6_a_r3_z').value.trim()}
+    Row 111: P=${document.getElementById('q6_a_r4_p').value.trim()} Q=${document.getElementById('q6_a_r4_q').value.trim()} R=${document.getElementById('q6_a_r4_r').value.trim()} Z=${document.getElementById('q6_a_r4_z').value.trim()}
+`;
+  sub += `6(b)(i) K-Map Loops: ${document.getElementById('q6_b_loops').value.trim() || '[No Answer]'}
+`;
+  sub += `6(b)(ii) Minimal SOP: ${document.getElementById('q6_b_sop').value.trim() || '[No Answer]'}
+`;
+  sub += `6(c) Static 1-Hazard: ${document.getElementById('q6_c_hazard').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q7
+  sub += `--- QUESTION 7: COMPILERS & RPN STACK [7 Marks] ---
+`;
+  sub += `7(a)(i) RPN 1: ${document.getElementById('q7_a1_rpn').value.trim() || '[No Answer]'}
+`;
+  sub += `7(a)(ii) RPN 2: ${document.getElementById('q7_a2_rpn').value.trim() || '[No Answer]'}
+`;
+  sub += `7(b) Stack Algorithm:
+${document.getElementById('q7_b_algorithm').value.trim() || '[No Answer]'}
+`;
+  sub += `7(c) Stack States:
+    18: ${document.getElementById('q7_c_r1').value.trim()} | 15: ${document.getElementById('q7_c_r2').value.trim()} | -: ${document.getElementById('q7_c_r3').value.trim()}
+    3:  ${document.getElementById('q7_c_r4').value.trim()} | +: ${document.getElementById('q7_c_r5').value.trim()} | 5: ${document.getElementById('q7_c_r6').value.trim()}
+    *:  ${document.getElementById('q7_c_r7').value.trim()} | 12: ${document.getElementById('q7_c_r8').value.trim()} | /: ${document.getElementById('q7_c_r9').value.trim()}
+
+`;
+
+  // Q8
+  sub += `--- QUESTION 8: CRYPTOGRAPHY & QUANTUM ENCRYPTION [7 Marks] ---
+`;
+  sub += `8(a) Symmetric vs Asymmetric:
+${document.getElementById('q8_a_sym_vs_asym').value.trim() || '[No Answer]'}
+`;
+  sub += `8(b) Digital Signature Steps:
+${document.getElementById('q8_b_signature').value.trim() || '[No Answer]'}
+`;
+  sub += `8(c) Quantum QKD Principle:
+${document.getElementById('q8_c_quantum').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q9
+  sub += `--- QUESTION 9: AI & A* HEURISTIC SEARCH [8 Marks] ---
+`;
+  sub += `9(a) Supervised vs Unsupervised:
+${document.getElementById('q9_a_learning').value.trim() || '[No Answer]'}
+`;
+  sub += `9(b) Regression Methods:
+${document.getElementById('q9_b_regression').value.trim() || '[No Answer]'}
+`;
+  sub += `9(c) A* Search Table:
+    R3: Path=${document.getElementById('q9_c_r3_path').value.trim()} Node=${document.getElementById('q9_c_r3_node').value.trim()} g=${document.getElementById('q9_c_r3_g').value.trim()} h=${document.getElementById('q9_c_r3_h').value.trim()} f=${document.getElementById('q9_c_r3_f').value.trim()}
+    R4: Path=${document.getElementById('q9_c_r4_path').value.trim()} Node=${document.getElementById('q9_c_r4_node').value.trim()} g=${document.getElementById('q9_c_r4_g').value.trim()} h=${document.getElementById('q9_c_r4_h').value.trim()} f=${document.getElementById('q9_c_r4_f').value.trim()}
+    R5: Path=${document.getElementById('q9_c_r5_path').value.trim()} Node=${document.getElementById('q9_c_r5_node').value.trim()} g=${document.getElementById('q9_c_r5_g').value.trim()} h=${document.getElementById('q9_c_r5_h').value.trim()} f=${document.getElementById('q9_c_r5_f').value.trim()}
+    R6: Path=${document.getElementById('q9_c_r6_path').value.trim()} Node=${document.getElementById('q9_c_r6_node').value.trim()} g=${document.getElementById('q9_c_r6_g').value.trim()} h=${document.getElementById('q9_c_r6_h').value.trim()} f=${document.getElementById('q9_c_r6_f').value.trim()}
+    Final Optimal Path: ${document.getElementById('q9_c_final_path').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q10
+  sub += `--- QUESTION 10: ALGORITHMS & BINARY SEARCH [9 Marks] ---
+`;
+  sub += `10(a) Insertion Sort O(N^2):
+${document.getElementById('q10_a_insertion').value.trim() || '[No Answer]'}
+`;
+  sub += `10(b) PartSearch() Binary Search Pseudocode:
+${document.getElementById('q10_b_bin_code').value.trim() || '[No Answer]'}
+`;
+  sub += `10(c) Complexities: Time=${document.getElementById('q10_c_time').value.trim() || '-'} | Space=${document.getElementById('q10_c_space').value.trim() || '-'}
+
+`;
+
+  // Q11
+  sub += `--- QUESTION 11: PROGRAMMING PARADIGMS (PROLOG, OOP, ASSEMBLY) [10 Marks] ---
+`;
+  sub += `11(a)(i) Prolog Facts:
+${document.getElementById('q11_a1_facts').value.trim() || '[No Answer]'}
+`;
+  sub += `11(a)(ii) Prolog Query: ${document.getElementById('q11_a2_query').value.trim() || '[No Answer]'}
+`;
+  sub += `11(a)(iii) Prolog Rule: ${document.getElementById('q11_a3_rule').value.trim() || '[No Answer]'}
+`;
+  sub += `11(b) Node Class OOP Pseudocode:
+${document.getElementById('q11_b_oop_code').value.trim() || '[No Answer]'}
+`;
+  sub += `11(c) Direct vs Indirect Addressing:
+${document.getElementById('q11_c_assembly').value.trim() || '[No Answer]'}
+`;
+
+  document.getElementById('export-text').value = sub;
+  let modal = document.getElementById('report-modal');
+  modal.style.display = 'block';
+  modal.scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadSubmissionFile() {
+  let content = document.getElementById('export-text').value;
+  let blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Paper3_MasterRevision_MaiDangThanh_2026.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// RENDER ALL MATH WITH KATEX
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+</script>
+</body>
+</html>

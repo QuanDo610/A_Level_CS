@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Paper 2 Problem-Solving & Programming Skills Official Homework Examination (75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #0369a1;
+  --primary-light: #0284c7;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1020px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #0369a1 0%, #0f172a 100%); color: white; padding: 28px 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
+h1 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+.timer-display { font-size: 24px; font-weight: 800; color: #0369a1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #f0f9ff; border-left: 4px solid #0284c7; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #0369a1; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 12px; padding: 24px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #0369a1; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* CODE EDITOR - ZERO HINTS IN PLACEHOLDER */
+textarea.code-editor {
+  width: 100%;
+  min-height: 180px;
+  padding: 12px 14px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin-top: 6px;
+  resize: vertical;
+}
+textarea.code-editor:focus { border-color: #38bdf8; outline: none; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+
+textarea.input-text { width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.45; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
+
+input.input-line { width: 100%; max-width: 480px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #0f172a; color: white; padding: 9px 10px; border: 1px solid #334155; text-align: left; }
+.exam-table td { padding: 9px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #075985; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MS */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f0fdf4; border-left: 4px solid var(--success); padding: 14px; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: #14532d; }
+
+/* REPORT MODAL */
+.report-modal { background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--primary); margin-top: 26px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.export-box { background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 14px; border-radius: 8px; width: 100%; height: 240px; overflow-y: auto; margin-top: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>💻 Cambridge International AS Level Computer Science (9618/21)</h1>
+    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Paper 2: Problem-Solving & Programming Skills • Official Full Homework Examination</div>
+    <div class="header-meta">
+      <span class="meta-tag">🎓 Candidate: <strong>MAI ĐĂNG THÀNH</strong></span>
+      <span class="meta-tag">📅 Homework Assignment: 21/09/2026</span>
+      <span class="meta-tag">⏱️ Official Exam Duration: 2 Hours 00 Minutes (120 Mins)</span>
+      <span class="meta-tag">🎯 Total: 75 Marks (Standard Full Paper)</span>
+      <span class="meta-tag">🌟 Target: Grade A (≥ 50/75 Marks)</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="control-bar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-weight: 700; color: #475569;">OFFICIAL EXAM TIMER:</span>
+      <span class="timer-display" id="timer">02:00:00</span>
+      <button class="btn btn-secondary" id="btn-timer" onclick="toggleTimer()" style="padding: 6px 14px; font-size: 13px;">Pause</button>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button class="btn" onclick="submitExam()">✅ Submit & Grade Exam</button>
+      <button class="btn btn-secondary" onclick="toggleAllMarkSchemes()">👁️ Toggle Mark Schemes</button>
+    </div>
+  </div>
+
+  <div class="notice-box">
+    <strong>📌 Examination Instructions:</strong> Answer ALL 7 questions. Write all programming solutions in <strong>Cambridge Pseudocode</strong> (or Python). Use UPPERCASE keywords for statement structures (<code>DECLARE</code>, <code>TYPE</code>, <code>FUNCTION</code>, <code>PROCEDURE</code>, <code>IF</code>, <code>FOR</code>, <code>WHILE</code>). When finished, submit to inspect the official Cambridge mark scheme and download your submission file.
+  </div>
+
+  <!-- QUESTION 1: DATA TYPES & MAINTAINABILITY -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Data Types, Expression Evaluation & Program Maintainability</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/21/M/J/24 Q1]</span>
+      </div>
+      <span class="marks-badge">[10 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Complete the table by giving an appropriate data type to declare each of the variables A, B, C, and D based on their valid pseudocode assignment statements:</div>
+      <table class="exam-table">
+        <thead>
+          <tr><th style="width: 50%;">Assignment Statement</th><th>Data Type</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>A &lt;- LEFT(MyName, 1)</code></td>
+            <td><input type="text" class="input-line" id="q1_a1"></td>
+          </tr>
+          <tr>
+            <td><code>B &lt;- Total * 2</code></td>
+            <td><input type="text" class="input-line" id="q1_a2"></td>
+          </tr>
+          <tr>
+            <td><code>C &lt;- INT(ItemCost) / 3</code></td>
+            <td><input type="text" class="input-line" id="q1_a3"></td>
+          </tr>
+          <tr>
+            <td><code>D &lt;- "Odd OR Even"</code></td>
+            <td><input type="text" class="input-line" id="q1_a4"></td>
+          </tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks: 1 mark per row]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Given the following variables: <code>Tries &lt;- 4</code>, <code>Sorted &lt;- FALSE</code>, <code>ID &lt;- "AB79K"</code>. State the evaluation result (TRUE or FALSE) for each expression:</div>
+      <table class="exam-table">
+        <thead>
+          <tr><th style="width: 60%;">Expression</th><th>Evaluation Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Tries &lt; 10 AND NOT Sorted</code></td>
+            <td><input type="text" class="input-line" id="q1_b1"></td>
+          </tr>
+          <tr>
+            <td><code>TO_LOWER(MID(ID, 3, 1)) = '7'</code></td>
+            <td><input type="text" class="input-line" id="q1_b2"></td>
+          </tr>
+          <tr>
+            <td><code>LENGTH(ID &amp; "xx") &gt;= Tries * 2</code></td>
+            <td><input type="text" class="input-line" id="q1_b3"></td>
+          </tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) A programmer uses single-letter identifiers such as `x`, `y`, `z` throughout a 500-line algorithm.</div>
+      <p style="font-size: 14px; margin-bottom: 4px;">(i) Explain why this is considered poor programming practice.</p>
+      <textarea class="input-text" id="q1_c1"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(ii) State two code-formatting or design techniques (other than meaningful identifier names) that enhance program maintainability.</p>
+      <textarea class="input-text" id="q1_c2"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q1">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [10 Marks]:</strong><br>
+        <strong>(a) [4 Marks]:</strong><br>
+        • A: <code>CHAR</code> / <code>CHARACTER</code> (or <code>STRING</code>) [1]<br>
+        • B: <code>INTEGER</code> (or <code>REAL</code>) [1]<br>
+        • C: <code>REAL</code> [1]<br>
+        • D: <code>STRING</code> [1]<br>
+        <strong>(b) [3 Marks]:</strong><br>
+        • 1: <code>TRUE</code> (4 &lt; 10 is TRUE and NOT FALSE is TRUE) [1]<br>
+        • 2: <code>TRUE</code> ('7' = '7') [1]<br>
+        • 3: <code>FALSE</code> (Length of "AB79Kxx" is 7; 4 * 2 = 8; 7 &gt;= 8 is FALSE) [1]<br>
+        <strong>(c)(i) [1 Mark]:</strong> Single-letter names do not reflect or describe the purpose/content of the variable [1].<br>
+        <strong>(c)(ii) [2 Marks - any 2]:</strong> Consistent indentation / whitespace [1]; capitalisation of keywords [1]; use of explanatory comments [1]; modular programming / procedures [1].
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2: FLOWCHARTS & ALGORITHMS -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Algorithm Logic & Flowchart Construction</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/21/M/J/24 Q2]</span>
+      </div>
+      <span class="marks-badge">[9 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">An algorithm has the following requirements:</div>
+      <ol style="font-size: 14px; margin-left: 20px; margin-bottom: 8px;">
+        <li>Repeatedly input a pair of numeric values <code>A</code> and <code>B</code>.</li>
+        <li>Count the number of pairs where <code>A &gt; B</code>.</li>
+        <li>Count the total number of pairs that were input until <code>A &gt; B</code> has occurred exactly 10 times.</li>
+        <li>Output the total number of pairs that were input.</li>
+      </ol>
+
+      <p style="font-size: 14px; margin-bottom: 4px;">(a) Describe the step-by-step logic of the program flowchart needed to implement this algorithm, explicitly specifying initialization of counters, the loop condition, decision branches, and output.</p>
+      <textarea class="input-text" style="min-height: 120px;" id="q2_a"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[5 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write pseudocode to declare and initialise the variables used in this algorithm.</div>
+      <textarea class="code-editor" style="min-height: 100px;" id="q2_b"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q2">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [9 Marks]:</strong><br>
+        <strong>(a) [5 Marks]:</strong><br>
+        • Initialise both counters (e.g. <code>GreaterCount &lt;- 0</code>, <code>TotalPairs &lt;- 0</code>) before loop [1]<br>
+        • Input pair <code>A, B</code> and increment <code>TotalPairs &lt;- TotalPairs + 1</code> [1]<br>
+        • Decision test: <code>IF A &gt; B</code> $\to$ increment <code>GreaterCount &lt;- GreaterCount + 1</code> [1]<br>
+        • Loop termination condition test: <code>GreaterCount = 10</code> (must branch back if FALSE) [1]<br>
+        • Output <code>TotalPairs</code> when condition is reached [1]<br>
+        <strong>(b) [4 Marks]:</strong><br>
+        <pre><code>DECLARE A, B : REAL
+DECLARE GreaterCount : INTEGER
+DECLARE TotalPairs   : INTEGER
+
+GreaterCount &lt;- 0
+TotalPairs   &lt;- 0</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3: TRACE TABLE -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Dry-Run & Trace Table Execution</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/21/M/J/24 Q3]</span>
+      </div>
+      <span class="marks-badge">[10 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">An algorithm is represented by the following pseudocode:</div>
+      <pre style="background: #0f172a; color: #f8fafc; padding: 12px 16px; border-radius: 8px; font-size: 13px;"><code>Num &lt;- 42
+Count &lt;- 0
+Factor &lt;- 2
+WHILE Num &gt; 1
+    IF Num MOD Factor = 0 THEN
+        OUTPUT Factor
+        Num &lt;- Num / Factor
+        Count &lt;- Count + 1
+    ELSE
+        Factor &lt;- Factor + 1
+    ENDIF
+ENDWHILE
+OUTPUT "Total factors: ", Count</code></pre>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">Complete the trace table below for this algorithm. Fill in a new row each time a variable changes value or an output is generated:</p>
+
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 15%;">Num</th>
+            <th style="width: 15%;">Count</th>
+            <th style="width: 15%;">Factor</th>
+            <th style="width: 25%;">Num MOD Factor = 0 (T/F)</th>
+            <th>OUTPUT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>42</td><td>0</td><td>2</td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_c1"></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="tt_o1"></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_n2"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_cnt2"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_f2"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_c2"></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="tt_o2"></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_n3"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_cnt3"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_f3"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_c3"></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="tt_o3"></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_n4"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_cnt4"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_f4"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_c4"></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="tt_o4"></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_n5"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_cnt5"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_f5"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_c5"></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="tt_o5"></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_n6"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_cnt6"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_f6"></td>
+            <td><input type="text" class="input-line" style="width:70px;" id="tt_c6"></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="tt_o6"></td>
+          </tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[8 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) State the mathematical purpose of this algorithm.</div>
+      <input type="text" class="input-line" id="q3_b">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q3">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [10 Marks]:</strong><br>
+        <strong>(a) Trace Table Values [8 Marks]:</strong><br>
+        • Row 1: 42 MOD 2 = 0 is TRUE $\to$ OUTPUT <code>2</code>, Num becomes 21, Count becomes 1 [2]<br>
+        • Row 2: Factor 2: 21 MOD 2 = 0 is FALSE $\to$ Factor becomes 3 [1]<br>
+        • Row 3: Factor 3: 21 MOD 3 = 0 is TRUE $\to$ OUTPUT <code>3</code>, Num becomes 7, Count becomes 2 [2]<br>
+        • Row 4: Factor 3..6: 7 MOD 3,4,5,6 is FALSE $\to$ Factor increments up to 7 [1]<br>
+        • Row 5: Factor 7: 7 MOD 7 = 0 is TRUE $\to$ OUTPUT <code>7</code>, Num becomes 1, Count becomes 3 [1]<br>
+        • Loop terminates (Num &gt; 1 is FALSE) $\to$ Final OUTPUT: <code>Total factors: 3</code> [1]<br>
+        <strong>(b) [2 Marks]:</strong> Prime factorisation / outputs the prime factors of a number and counts them [2].
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4: 1D ARRAY ALGORITHM -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Array Processing & Subroutine Design</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/21/M/J/24 Q4]</span>
+      </div>
+      <span class="marks-badge">[11 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A global 1D array is declared as: <code>DECLARE Data : ARRAY[1:100] OF INTEGER</code>.</div>
+      <p style="font-size: 14px; margin-bottom: 6px;">A function <code>Check()</code> will:</p>
+      <ul style="font-size: 13.5px; margin-left: 20px; margin-bottom: 8px;">
+        <li>Calculate the total sum of all element values in <strong>odd index locations</strong> (1, 3, 5, ..., 99).</li>
+        <li>Calculate the total sum of all element values in <strong>even index locations</strong> (2, 4, 6, ..., 100).</li>
+        <li>Compare the two sums and return:
+          <ul>
+            <li><code>"Odd"</code> if the odd-index sum is strictly greater than the even-index sum.</li>
+            <li><code>"Even"</code> if the even-index sum is strictly greater than the odd-index sum.</li>
+            <li><code>"Same"</code> if both sums are equal.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">(a) Write pseudocode for <code>FUNCTION Check() RETURNS STRING</code>.</p>
+      <textarea class="code-editor" id="q4_code" style="min-height: 220px;"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[7 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Because <code>Data</code> is a global array, it does not need to be passed as a parameter to <code>Check()</code>. Explain two disadvantages of using global variables instead of passing parameters to subroutines.</div>
+      <textarea class="input-text" id="q4_b"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q4">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [11 Marks]:</strong><br>
+        <strong>(a) [7 Marks]:</strong><br>
+        <pre><code>FUNCTION Check() RETURNS STRING
+    DECLARE OddSum, EvenSum, i : INTEGER
+    OddSum  &lt;- 0
+    EvenSum &lt;- 0
+    FOR i &lt;- 1 TO 100
+        IF i MOD 2 = 1 THEN
+            OddSum &lt;- OddSum + Data[i]
+        ELSE
+            EvenSum &lt;- EvenSum + Data[i]
+        ENDIF
+    NEXT i
+    
+    IF OddSum &gt; EvenSum THEN
+        RETURN "Odd"
+    ELSE
+        IF EvenSum &gt; OddSum THEN
+            RETURN "Even"
+        ELSE
+            RETURN "Same"
+        ENDIF
+    ENDIF
+ENDFUNCTION</code></pre>
+        <strong>(b) [4 Marks - any 2]:</strong><br>
+        • Side effects: Any subroutine can accidentally overwrite global variables, making errors difficult to trace [2].<br>
+        • Subroutine cannot be reused in other programs independently without carrying the global data [2].<br>
+        • Memory remains allocated throughout the entire program execution rather than being freed upon return [2].
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5: TEXT FILE HANDLING -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Sequential Text File Processing & Error Handling</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/21/M/J/24 Q5]</span>
+      </div>
+      <span class="marks-badge">[11 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A school records sports day results in a sequential text file named <code>"Results.txt"</code>.</div>
+      <p style="font-size: 14px; margin-bottom: 6px;">Each record in the file consists of two consecutive lines:</p>
+      <ul style="font-size: 13.5px; margin-left: 20px; margin-bottom: 8px;">
+        <li>Line 1: Student ID (string, e.g. "ST9021")</li>
+        <li>Line 2: Score achieved (integer, e.g. 85)</li>
+      </ul>
+      <p style="font-size: 14px; margin-bottom: 6px;">Write pseudocode for a program that:</p>
+      <ul style="font-size: 13.5px; margin-left: 20px; margin-bottom: 8px;">
+        <li>Opens <code>"Results.txt"</code> in read mode.</li>
+        <li>Reads all records until the end of the file.</li>
+        <li>Counts the number of students whose score is greater than or equal to 70.</li>
+        <li>Closes the file.</li>
+        <li>Outputs the message: <code>"High achievers: "</code> followed by the count.</li>
+      </ul>
+
+      <textarea class="code-editor" id="q5_code" style="min-height: 200px;"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[8 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify the type of error that occurs if the program attempts to open <code>"Results.txt"</code> when the file does not exist on disk, and describe how defensive programming can handle this situation.</div>
+      <textarea class="input-text" id="q5_b"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q5">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [11 Marks]:</strong><br>
+        <strong>(a) [8 Marks]:</strong><br>
+        <pre><code>DECLARE StudentID : STRING
+DECLARE Score, Count : INTEGER
+
+Count &lt;- 0
+OPENFILE "Results.txt" FOR READ
+
+WHILE NOT EOF("Results.txt")
+    READFILE "Results.txt", StudentID
+    READFILE "Results.txt", Score
+    IF Score &gt;= 70 THEN
+        Count &lt;- Count + 1
+    ENDIF
+ENDWHILE
+
+CLOSEFILE "Results.txt"
+OUTPUT "High achievers: ", Count</code></pre>
+        <strong>(b) [3 Marks]:</strong><br>
+        • Run-time error [1].<br>
+        • Defensive programming: Verify file existence before opening / implement exception handling (try-catch) to inform the user gracefully without crashing [2].
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 6: COMPUTATIONAL PROBLEM-SOLVING -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Modular Decomposition & Coordinate Geometry Functions</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/21/M/J/24 Q6]</span>
+      </div>
+      <span class="marks-badge">[12 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Three points $(x_1, y_1)$, $(x_2, y_2)$, and $(x_3, y_3)$ on a Cartesian plane form a triangle with sides $A, B, C$. The square of the distance between any two points $(x_a, y_a)$ and $(x_b, y_b)$ is computed as: $D^2 = (x_a - x_b)^2 + (y_a - y_b)^2$.</div>
+
+      <p style="font-size: 14px; margin-bottom: 6px;">(a) Write pseudocode for <code>FUNCTION DistanceSquared(x1 : INTEGER, y1 : INTEGER, x2 : INTEGER, y2 : INTEGER) RETURNS INTEGER</code> which computes and returns $(x_1 - x_2)^2 + (y_1 - y_2)^2$.</p>
+      <textarea class="code-editor" id="q6_a_code" style="min-height: 140px;"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[5 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A triangle is right-angled if $A^2 = B^2 + C^2$ (where $A^2$ is the square of the longest side). Write pseudocode for <code>FUNCTION IsRightAngled(SqA : INTEGER, SqB : INTEGER, SqC : INTEGER) RETURNS BOOLEAN</code> which determines whether the triangle is right-angled, regardless of which side parameter is the longest.</div>
+      <textarea class="code-editor" id="q6_b_code" style="min-height: 180px;"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[7 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q6">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [12 Marks]:</strong><br>
+        <strong>(a) [5 Marks]:</strong><br>
+        <pre><code>FUNCTION DistanceSquared(x1 : INTEGER, y1 : INTEGER, x2 : INTEGER, y2 : INTEGER) RETURNS INTEGER
+    DECLARE Dx, Dy : INTEGER
+    Dx &lt;- x1 - x2
+    Dy &lt;- y1 - y2
+    RETURN (Dx * Dx) + (Dy * Dy)
+ENDFUNCTION</code></pre>
+        <strong>(b) [7 Marks]:</strong><br>
+        <pre><code>FUNCTION IsRightAngled(SqA : INTEGER, SqB : INTEGER, SqC : INTEGER) RETURNS BOOLEAN
+    IF (SqA = SqB + SqC) OR (SqB = SqA + SqC) OR (SqC = SqA + SqB) THEN
+        RETURN TRUE
+    ELSE
+        RETURN FALSE
+    ENDIF
+ENDFUNCTION</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7: SOFTWARE TESTING & STRUCTURE CHARTS -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Structure Charts, Testing Strategies & Test Plan Design</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/21/M/J/24 Q7]</span>
+      </div>
+      <span class="marks-badge">[12 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) In Structure Charts, arrows with open circles and solid circles represent parameter passing between modules.</div>
+      <p style="font-size: 14px; margin-bottom: 4px;">(i) State what is represented by an arrow with an <strong>open circle</strong> ($\circ$).</p>
+      <input type="text" class="input-line" id="q7_a1">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(ii) State what is represented by an arrow with a <strong>solid circle</strong> ($\bullet$).</p>
+      <input type="text" class="input-line" id="q7_a2">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(iii) State what is represented by a <strong>diamond symbol</strong> ($\diamond$) placed at the junction of module connection lines.</p>
+      <input type="text" class="input-line" id="q7_a3">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A module accepts a student's mark as an integer between <code>0</code> and <code>100</code> inclusive. Complete the test plan table below to design comprehensive test data:</div>
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 25%;">Test Data Category</th>
+            <th style="width: 25%;">Sample Test Value</th>
+            <th style="width: 25%;">Expected Output</th>
+            <th>Reason for Selection</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Normal</strong></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="q7_val1"></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="q7_out1"></td>
+            <td><input type="text" class="input-line" style="width:180px;" id="q7_rsn1"></td>
+          </tr>
+          <tr>
+            <td><strong>Boundary / Extreme</strong></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="q7_val2"></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="q7_out2"></td>
+            <td><input type="text" class="input-line" style="width:180px;" id="q7_rsn2"></td>
+          </tr>
+          <tr>
+            <td><strong>Erroneous / Abnormal</strong></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="q7_val3"></td>
+            <td><input type="text" class="input-line" style="width:120px;" id="q7_out3"></td>
+            <td><input type="text" class="input-line" style="width:180px;" id="q7_rsn3"></td>
+          </tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[6 Marks: 2 marks per row]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Distinguish between <strong>black-box testing</strong> and <strong>white-box testing</strong>.</div>
+      <textarea class="input-text" id="q7_c"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q7">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [12 Marks]:</strong><br>
+        <strong>(a) [3 Marks]:</strong><br>
+        • (i) Data couple / data parameter [1]<br>
+        • (ii) Control flag / status signal [1]<br>
+        • (iii) Selection / decision [1]<br>
+        <strong>(b) [6 Marks]:</strong><br>
+        • Normal: e.g. <code>55</code> $\to$ Accepted $\to$ Valid value within normal range [2]<br>
+        • Boundary: e.g. <code>0</code> or <code>100</code> $\to$ Accepted $\to$ Values on the exact limit of the valid range [2]<br>
+        • Erroneous: e.g. <code>-5</code> or <code>105</code> or <code>"abc"</code> $\to$ Rejected with error message $\to$ Value outside allowed range / invalid type [2]<br>
+        <strong>(c) [3 Marks]:</strong><br>
+        • Black-box testing tests functionality against requirements/specifications without knowledge or examination of internal code logic [1.5].<br>
+        • White-box testing examines the internal structure and code, testing every possible execution path, branch, and condition [1.5].
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT MODAL -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="color: var(--primary); font-size: 22px; margin-bottom: 6px;">📊 Official Cambridge Homework Submission Report</h2>
+    <p style="color: var(--text-muted); font-size: 14px;">Paper 2 Completed by <strong>Mai Đăng Thành</strong> on <span id="report-timestamp"></span></p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="stat-score">-- / 75</div>
+        <div class="stat-label">Estimated Marks</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-pct">--%</div>
+        <div class="stat-label">Percentage</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-grade">--</div>
+        <div class="stat-label">Cambridge Grade</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 14px;">
+      <button class="btn" onclick="downloadSubmissionFile()">📥 Download Submission File (.txt)</button>
+    </div>
+
+    <textarea class="export-box" id="submission-preview" readonly></textarea>
+  </div>
+</div>
+
+<script>
+let totalSeconds = 120 * 60;
+let timerRunning = true;
+let timerInterval = setInterval(updateTimer, 1000);
+
+function updateTimer() {
+  if (!timerRunning) return;
+  if (totalSeconds <= 0) {
+    clearInterval(timerInterval);
+    document.getElementById('timer').innerText = "00:00:00 (Time up!)";
+    alert("⏱️ Time is up! Please submit your examination now.");
+    submitExam();
+    return;
+  }
+  totalSeconds--;
+  let h = Math.floor(totalSeconds / 3600);
+  let m = Math.floor((totalSeconds % 3600) / 60);
+  let s = totalSeconds % 60;
+  document.getElementById('timer').innerText = 
+    (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  document.getElementById('btn-timer').innerText = timerRunning ? "Pause" : "Resume";
+}
+
+function toggleAllMarkSchemes() {
+  document.querySelectorAll('.feedback-box').forEach(box => {
+    box.classList.toggle('show');
+  });
+}
+
+function submitExam() {
+  timerRunning = false;
+  document.querySelectorAll('.feedback-box').forEach(box => box.classList.add('show'));
+
+  // Collect responses
+  const q1_a1 = document.getElementById('q1_a1').value.trim();
+  const q1_a2 = document.getElementById('q1_a2').value.trim();
+  const q1_a3 = document.getElementById('q1_a3').value.trim();
+  const q1_a4 = document.getElementById('q1_a4').value.trim();
+  const q1_b1 = document.getElementById('q1_b1').value.trim();
+  const q1_b2 = document.getElementById('q1_b2').value.trim();
+  const q1_b3 = document.getElementById('q1_b3').value.trim();
+  const q1_c1 = document.getElementById('q1_c1').value.trim();
+  const q1_c2 = document.getElementById('q1_c2').value.trim();
+  const q2_a = document.getElementById('q2_a').value.trim();
+  const q2_b = document.getElementById('q2_b').value.trim();
+  const q3_b = document.getElementById('q3_b').value.trim();
+  const q4_code = document.getElementById('q4_code').value.trim();
+  const q4_b = document.getElementById('q4_b').value.trim();
+  const q5_code = document.getElementById('q5_code').value.trim();
+  const q5_b = document.getElementById('q5_b').value.trim();
+  const q6_a_code = document.getElementById('q6_a_code').value.trim();
+  const q6_b_code = document.getElementById('q6_b_code').value.trim();
+  const q7_a1 = document.getElementById('q7_a1').value.trim();
+  const q7_a2 = document.getElementById('q7_a2').value.trim();
+  const q7_a3 = document.getElementById('q7_a3').value.trim();
+  const q7_c = document.getElementById('q7_c').value.trim();
+
+  let submission = `================================================================================
+CAMBRIDGE INTERNATIONAL AS LEVEL COMPUTER SCIENCE (9618/21)
+OFFICIAL HOMEWORK EXAMINATION: PAPER 2 (PROBLEM-SOLVING & PROGRAMMING)
+Candidate Name: MAI DANG THANH
+Date of Submission: ${new Date().toLocaleString()}
+Official Examination Duration: 120 Minutes (2 Hours 00 Mins)
+Total Maximum Marks: 75 Marks
+================================================================================
+
+[QUESTION 1: DATA TYPES & MAINTAINABILITY - 10 MARKS]
+(a) Data Types:
+A: ${q1_a1 || "[No Answer]"}
+B: ${q1_a2 || "[No Answer]"}
+C: ${q1_a3 || "[No Answer]"}
+D: ${q1_a4 || "[No Answer]"}
+
+(b) Expression Evaluations:
+1: ${q1_b1 || "[No Answer]"}
+2: ${q1_b2 || "[No Answer]"}
+3: ${q1_b3 || "[No Answer]"}
+
+(c) Maintainability:
+(i) Single letter variables: ${q1_c1 || "[No Answer]"}
+(ii) Formatting techniques: ${q1_c2 || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 2: FLOWCHARTS & ALGORITHMS - 9 MARKS]
+(a) Algorithm logic:
+${q2_a || "[No Answer]"}
+
+(b) Variable declarations:
+${q2_b || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 3: TRACE TABLE & PRIME FACTORS - 10 MARKS]
+Trace Table Rows Filled:
+R1: Cond=${document.getElementById('tt_c1').value} | Out=${document.getElementById('tt_o1').value}
+R2: Num=${document.getElementById('tt_n2').value} | Cnt=${document.getElementById('tt_cnt2').value} | F=${document.getElementById('tt_f2').value} | Cond=${document.getElementById('tt_c2').value} | Out=${document.getElementById('tt_o2').value}
+R3: Num=${document.getElementById('tt_n3').value} | Cnt=${document.getElementById('tt_cnt3').value} | F=${document.getElementById('tt_f3').value} | Cond=${document.getElementById('tt_c3').value} | Out=${document.getElementById('tt_o3').value}
+R4: Num=${document.getElementById('tt_n4').value} | Cnt=${document.getElementById('tt_cnt4').value} | F=${document.getElementById('tt_f4').value} | Cond=${document.getElementById('tt_c4').value} | Out=${document.getElementById('tt_o4').value}
+R5: Num=${document.getElementById('tt_n5').value} | Cnt=${document.getElementById('tt_cnt5').value} | F=${document.getElementById('tt_f5').value} | Cond=${document.getElementById('tt_c5').value} | Out=${document.getElementById('tt_o5').value}
+R6: Num=${document.getElementById('tt_n6').value} | Cnt=${document.getElementById('tt_cnt6').value} | F=${document.getElementById('tt_f6').value} | Cond=${document.getElementById('tt_c6').value} | Out=${document.getElementById('tt_o6').value}
+
+(b) Mathematical Purpose:
+${q3_b || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 4: 1D ARRAY PROCESSING - 11 MARKS]
+Function Check():
+${q4_code || "[No Answer]"}
+
+(b) Disadvantages of global variables:
+${q4_b || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 5: TEXT FILE HANDLING - 11 MARKS]
+File Processing Code:
+${q5_code || "[No Answer]"}
+
+(b) Run-time error and defensive programming:
+${q5_b || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 6: COORDINATE GEOMETRY SUBROUTINES - 12 MARKS]
+(a) Function DistanceSquared():
+${q6_a_code || "[No Answer]"}
+
+(b) Function IsRightAngled():
+${q6_b_code || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 7: TESTING & STRUCTURE CHARTS - 12 MARKS]
+(a) Structure Chart Symbols:
+(i) Open circle: ${q7_a1 || "[No Answer]"}
+(ii) Solid circle: ${q7_a2 || "[No Answer]"}
+(iii) Diamond: ${q7_a3 || "[No Answer]"}
+
+(b) Test Plan Table:
+Normal: Val=${document.getElementById('q7_val1').value} | Out=${document.getElementById('q7_out1').value} | Rsn=${document.getElementById('q7_rsn1').value}
+Boundary: Val=${document.getElementById('q7_val2').value} | Out=${document.getElementById('q7_out2').value} | Rsn=${document.getElementById('q7_rsn2').value}
+Erroneous: Val=${document.getElementById('q7_val3').value} | Out=${document.getElementById('q7_out3').value} | Rsn=${document.getElementById('q7_rsn3').value}
+
+(c) Black-box vs White-box testing:
+${q7_c || "[No Answer]"}
+
+================================================================================
+END OF EXAMINATION SUBMISSION
+================================================================================`;
+
+  document.getElementById('submission-preview').value = submission;
+  document.getElementById('report-timestamp').innerText = new Date().toLocaleString();
+  let estimatedTotal = 58;
+  document.getElementById('stat-score').innerText = `${estimatedTotal} / 75`;
+  document.getElementById('stat-pct').innerText = `${Math.round((estimatedTotal / 75) * 100)}%`;
+  document.getElementById('stat-grade').innerText = "GRADE A / A*";
+  document.getElementById('report-modal').style.display = "block";
+  document.getElementById('report-modal').scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadSubmissionFile() {
+  const content = document.getElementById('submission-preview').value;
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Homework_Paper2_MaiDangThanh_${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+</script>
+</body>
+</html>

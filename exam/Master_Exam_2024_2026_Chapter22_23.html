@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Paper 3 Advanced Theory • MASTER EXAM: Chapters 22 & 23 (75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #0f172a;
+  --primary-indigo: #1e1b4b;
+  --accent-blue: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-purple: #7c3aed;
+  --accent-amber: #d97706;
+  --accent-green: #059669;
+  --accent-red: #dc2626;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #090d16 0%, #1e1b4b 50%, #0369a1 100%);
+  color: white;
+  padding: 30px 32px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+  border-bottom: 4px solid #38bdf8;
+}
+h1 { font-size: 22px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.timer-display {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary-indigo);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+.btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* BUTTONS */
+.btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:hover { background: #1d4ed8; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+.btn-toggle-ms { background: #0284c7; }
+.btn-toggle-ms:hover { background: #0369a1; }
+.btn-submit { background: #059669; }
+.btn-submit:hover { background: #047857; }
+
+/* NOTICE BOX */
+.notice-box {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: #1e3a8a;
+  line-height: 1.5;
+}
+
+/* SECTION DIVIDERS */
+.section-banner {
+  background: linear-gradient(90deg, #1e1b4b, #2563eb);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 10px;
+  margin: 32px 0 20px 0;
+  font-weight: 800;
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-banner span.badge {
+  background: rgba(255,255,255,0.22);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+}
+
+/* QUESTION CARD */
+.q-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #1e1b4b; }
+.q-citation {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1e40af;
+  background: #dbeafe;
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 4px;
+}
+.marks-badge {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 750;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 650; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUTS - MANDATORY EMPTY PLACEHOLDER */
+textarea.input-text {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 6px;
+  font-family: inherit;
+  resize: vertical;
+  line-height: 1.45;
+}
+textarea.input-text:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea.code-editor {
+  width: 100%;
+  min-height: 160px;
+  padding: 12px;
+  border: 1px solid #475569;
+  background: #090d16;
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  border-radius: 6px;
+  margin-top: 6px;
+  resize: vertical;
+  tab-size: 4;
+}
+textarea.code-editor:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+input.input-line {
+  width: 100%;
+  max-width: 580px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 6px;
+}
+input.input-line:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+}
+
+/* CODE BOX FORMAT */
+.code-box {
+  background: #090d16;
+  color: #f8fafc;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 10px 0;
+  overflow-x: auto;
+  border: 1px solid #1e293b;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+
+/* EXAM TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e1b4b; color: white; padding: 9px 10px; border: 1px solid #312e81; text-align: left; }
+.exam-table td { padding: 9px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* FEEDBACK & MARK SCHEMES (HIDDEN BY DEFAULT) */
+.feedback-box {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  display: none;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #0284c7;
+}
+.feedback-box.show { display: block; }
+.ms-header { font-weight: 750; color: #0369a1; margin-bottom: 8px; font-size: 14.5px; }
+.ms-content { font-size: 13.5px; line-height: 1.55; color: #1e293b; }
+.ms-content ul, .ms-content ol { margin-left: 20px; margin-top: 6px; }
+.ms-content li { margin-bottom: 4px; }
+.mp-tag { font-weight: 700; color: #0284c7; }
+
+@media (max-width: 768px) {
+  body { padding: 12px 8px; }
+  .control-bar { flex-direction: column; align-items: stretch; }
+  .timer-display { text-align: center; }
+  .btn-group { justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <h1>Cambridge International AS & A Level Computer Science 9618</h1>
+    <div style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #38bdf8;">
+      PAPER 3 ADVANCED THEORY &bull; MASTER EXAM: CHAPTERS 22 & 23
+    </div>
+    <div class="header-meta">
+      <span class="meta-tag">Syllabus: Cambridge 9618 A-Level</span>
+      <span class="meta-tag">Components: Paper 3 (31, 32, 33) & Question Bank</span>
+      <span class="meta-tag">Total: 75 Marks</span>
+      <span class="meta-tag">Duration: 1 Hour 30 Minutes</span>
+      <span class="meta-tag">Target Topics: Artificial Intelligence & Algorithms / ADTs</span>
+    </div>
+  </header>
+
+  <!-- CONTROL BAR -->
+  <div class="control-bar">
+    <div>
+      <span style="font-size: 12.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Exam Timer</span>
+      <div class="timer-display" id="exam-timer">01:30:00</div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" id="timer-toggle-btn" onclick="toggleTimer()">⏸️ Pause</button>
+      <button class="btn btn-secondary" onclick="resetTimer()">🔄 Reset</button>
+      <button class="btn btn-toggle-ms" id="ms-toggle-btn" onclick="toggleMarkSchemes()">👁️ Toggle Mark Schemes</button>
+      <button class="btn btn-submit" onclick="submitExamAndGenerateReport()">📥 Submit & Export Transcript</button>
+    </div>
+  </div>
+
+  <!-- NOTICE BOX -->
+  <div class="notice-box">
+    <strong>Instructions & Syllabus Directives:</strong>
+    <ul style="margin-left: 20px; margin-top: 6px;">
+      <li>Answer <strong>ALL</strong> questions across Section A (Chapter 22: Artificial Intelligence) and Section B (Chapter 23: Algorithms & Abstract Data Types).</li>
+      <li>Write your answers clearly in the spaces provided. No hints, choices, or template codes are given.</li>
+      <li>When tracing Dijkstra or A* search algorithms, follow the official Cambridge table convention and calculation format strictly.</li>
+      <li>In pseudocode questions, adhere strictly to Cambridge 9618 pseudocode standards (`FUNCTION ... ENDFUNCTION`, `WHILE ... ENDWHILE`, `FOR ... NEXT`).</li>
+      <li>You can toggle the official Cambridge mark schemes at any time using the <strong>👁️ Toggle Mark Schemes</strong> button.</li>
+    </ul>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION A: CHAPTER 22 — ARTIFICIAL INTELLIGENCE (38 MARKS)-->
+  <!-- ========================================================= -->
+  <div class="section-banner">
+    <span>SECTION A: CHAPTER 22 — ARTIFICIAL INTELLIGENCE</span>
+    <span class="badge">Total: 38 Marks</span>
+  </div>
+
+  <!-- QUESTION 1: MACHINE LEARNING PARADIGMS & REGRESSION (8 MARKS) -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Machine Learning Paradigms & Regression Methods</div>
+        <span class="q-citation">Source: 9618/31/M/J/26 Q9(a), 9618/32/M/J/26 Q9(a) & 9618/33/M/J/26 Q9(a)</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <!-- 1(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain how <em>supervised learning</em> and <em>unsupervised learning</em> are trained, referring to the nature of training data and their primary operational objectives. [4]</div>
+      <textarea class="input-text" id="ans-q1-a" style="min-height: 95px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 1(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain what is meant by <em>regression methods</em> in relation to machine learning. [3]</div>
+      <textarea class="input-text" id="ans-q1-b" style="min-height: 75px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 1(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) State the specific subset of Artificial Intelligence (AI) which makes use of an Artificial Neural Network (ANN) featuring multiple hidden layers. [1]</div>
+      <input type="text" class="input-line" id="ans-q1-c" placeholder="">
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q1">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 1</div>
+      <div class="ms-content">
+        <p><strong>1(a) Supervised vs Unsupervised Learning (Max 4 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Supervised learning makes use of <strong>labelled training data</strong> (input-output pairs).</li>
+          <li><span class="mp-tag">MP2:</span> ...to predict future events or classify unseen data based on past outcomes.</li>
+          <li><span class="mp-tag">MP3:</span> Unsupervised learning makes use of <strong>unlabelled training data</strong> // data provided without predefined instructions or expected correct outcomes.</li>
+          <li><span class="mp-tag">MP4:</span> ...to discover hidden patterns, relationships, intrinsic clusters, or anomalies/outliers within the dataset.</li>
+          <li><span class="mp-tag">MP5:</span> ...thereby progressively converging closer to the desired objective as training iterations proceed.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>1(b) Regression Methods (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> A supervised learning technique in machine learning.</li>
+          <li><span class="mp-tag">MP2:</span> It finds a continuous mathematical function // plots a line or curve of best fit // uses calculus/gradient descent to minimize loss.</li>
+          <li><span class="mp-tag">MP3:</span> ...that maps how independent variables (causes/inputs) influence a dependent variable (effect/output).</li>
+          <li><span class="mp-tag">MP4:</span> Used for forecasting continuous numerical trends and predicting quantitative outcomes.</li>
+          <li><span class="mp-tag">MP5:</span> The goal is to minimise the difference (e.g. Mean Squared Error) between predicted values and actual ground-truth values.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>1(c) Subset of AI:</strong></p>
+        <p><code style="font-weight:bold; color:#0369a1;">Deep learning</code> (<em>Examiner Note: 'Machine learning' alone is Not Enough because not all machine learning utilizes ANNs</em>).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2: GRAPH SEARCH: DIJKSTRA VS A* PRINCIPLES (7 MARKS) -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Graph Searching Principles: Dijkstra's vs A* Search</div>
+        <span class="q-citation">Source: 9618/32/M/J/26 Q9(b)(i) & Chapter 22 Syllabus 9618.3.5.2 - 9618.3.5.3</span>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <!-- 2(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Outline three fundamental differences between Dijkstra's algorithm and the A* search algorithm when finding paths on a graph. [3]</div>
+      <textarea class="input-text" id="ans-q2-a" style="min-height: 85px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 2(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) The A* search algorithm evaluates each candidate node \(n\) using the evaluation function: [2]
+      \[f(n) = g(n) + h(n)\]
+      Explain the meaning of both components \(g(n)\) and \(h(n)\).</div>
+      <textarea class="input-text" id="ans-q2-b" style="min-height: 65px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 2(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain what is meant by an <em>admissible heuristic</em> and state why admissibility is essential for the A* algorithm. [2]</div>
+      <textarea class="input-text" id="ans-q2-c" style="min-height: 65px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q2">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 2</div>
+      <div class="ms-content">
+        <p><strong>2(a) Differences between Dijkstra and A* (Any 3, 1 mark each):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> The A* algorithm directs search towards a specific destination using <strong>heuristics</strong> (educated estimates), whereas Dijkstra's algorithm searches uniformly outward without heuristic guidance.</li>
+          <li><span class="mp-tag">MP2:</span> The A* algorithm does not need to visit all nodes/vertices to locate the goal.</li>
+          <li><span class="mp-tag">MP3:</span> Dijkstra's algorithm calculates the shortest path from the source to <strong>all</strong> reachable nodes in the graph.</li>
+          <li><span class="mp-tag">MP4:</span> Dijkstra's algorithm is guaranteed to find the true shortest path under all non-negative edge conditions; A* finds the shortest path only if its heuristic function is admissible (and consistent).</li>
+          <li><span class="mp-tag">MP5:</span> The A* algorithm may fail to identify the optimal path if the heuristic overestimates true remaining cost.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>2(b) Evaluation Function Terms (1 mark each):</strong></p>
+        <ul>
+          <li><span class="mp-tag">\(g(n)\):</span> The exact accumulated path cost from the start/source node to the current node \(n\).</li>
+          <li><span class="mp-tag">\(h(n)\):</span> The estimated heuristic cost from the current node \(n\) to the target/goal node.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>2(c) Admissible Heuristic (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Definition (1 mark):</span> A heuristic \(h(n)\) is admissible if it <strong>never overestimates</strong> the actual true cost required to reach the goal node (\(h(n) \le h^*(n)\)).</li>
+          <li><span class="mp-tag">Significance (1 mark):</span> Ensures that the A* algorithm is mathematically guaranteed to return the optimal (lowest cost) path without terminating prematurely on a suboptimal route.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3: DIJKSTRA'S ALGORITHM GRAPH TRACE (8 MARKS) -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Dijkstra's Algorithm Shortest Path Graph Calculation</div>
+        <span class="q-citation">Source: 9618/31/M/J/26 Q9(b) & 9618/32/M/J/26 Q9(b)(ii)</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <!-- 3(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) A weighted graph connects the starting node <code>Begin</code> to nodes <code>P</code>, <code>Q</code>, <code>R</code>, <code>S</code>, <code>T</code>, and <code>U</code> as shown in <strong>Diagram 3.1</strong>.
+      <br>Calculate the best path and shortest distance from the <code>Begin</code> node to each of the nodes in the diagram using Dijkstra's algorithm. Show your working steps (initialisation, node visitation, tentative distance updates). [5]</div>
+      <!-- DIAGRAM 3.1: VISUAL SVG WEIGHTED GRAPH FOR DIJKSTRA -->
+      <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:18px 14px; margin:16px 0 20px 0; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+        <div style="font-weight:750; color:#1e1b4b; font-size:14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span>Diagram 3.1: Weighted Graph for Dijkstra's Shortest Path Algorithm</span>
+          <span style="font-size:12px; background:#e0e7ff; color:#3730a3; padding:3px 10px; border-radius:12px; font-weight:700;">Start: Begin</span>
+        </div>
+        <svg viewBox="0 0 660 380" width="100%" height="auto" style="max-height:380px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+          <defs>
+            <filter id="shadow-q3" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+          <!-- Graph Edges -->
+          <line x1="90" y1="310" x2="150" y2="190" stroke="#64748b" stroke-width="2.5" />
+          <line x1="90" y1="310" x2="320" y2="140" stroke="#64748b" stroke-width="2.5" />
+          <line x1="90" y1="310" x2="370" y2="310" stroke="#64748b" stroke-width="2.5" />
+          <line x1="150" y1="190" x2="150" y2="70" stroke="#64748b" stroke-width="2.5" />
+          <line x1="150" y1="190" x2="320" y2="140" stroke="#64748b" stroke-width="2.5" />
+          <line x1="150" y1="70" x2="520" y2="70" stroke="#64748b" stroke-width="2.5" />
+          <line x1="320" y1="140" x2="520" y2="70" stroke="#64748b" stroke-width="2.5" />
+          <line x1="520" y1="70" x2="530" y2="280" stroke="#64748b" stroke-width="2.5" />
+          <line x1="520" y1="70" x2="370" y2="310" stroke="#64748b" stroke-width="2.5" />
+          <line x1="370" y1="310" x2="530" y2="280" stroke="#64748b" stroke-width="2.5" />
+
+          <!-- Edge Weights -->
+          <rect x="108" y="240" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="121" y="255" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">9</text>
+
+          <rect x="192" y="215" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="205" y="230" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">6</text>
+
+          <rect x="216" y="315" width="28" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="230" y="330" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">21</text>
+
+          <rect x="137" y="120" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="150" y="135" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">5</text>
+
+          <rect x="222" y="152" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="235" y="167" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">2</text>
+
+          <rect x="322" y="50" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="335" y="65" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">5</text>
+
+          <rect x="407" y="90" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="420" y="105" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">8</text>
+
+          <rect x="527" y="165" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="540" y="180" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">3</text>
+
+          <rect x="432" y="182" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="445" y="197" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">6</text>
+
+          <rect x="437" y="282" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="450" y="297" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">4</text>
+
+          <!-- Nodes -->
+          <circle cx="90" cy="310" r="28" fill="#2563eb" stroke="#1d4ed8" stroke-width="2.5" filter="url(#shadow-q3)" />
+          <text x="90" y="315" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">Begin</text>
+
+          <circle cx="150" cy="190" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q3)" />
+          <text x="150" y="195" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">P</text>
+
+          <circle cx="150" cy="70" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q3)" />
+          <text x="150" y="75" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">Q</text>
+
+          <circle cx="320" cy="140" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q3)" />
+          <text x="320" y="145" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">R</text>
+
+          <circle cx="520" cy="70" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q3)" />
+          <text x="520" y="75" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">S</text>
+
+          <circle cx="530" cy="280" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q3)" />
+          <text x="530" y="285" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">T</text>
+
+          <circle cx="370" cy="310" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q3)" />
+          <text x="370" y="315" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">U</text>
+        </svg>
+      </div>
+
+      <textarea class="input-text" id="ans-q3-a" style="min-height: 120px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 3(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write your final calculated shortest distances from the <code>Begin</code> node into the answers table below: [3]</div>
+      <table class="exam-table" style="max-width: 600px; text-align: center;">
+        <thead>
+          <tr>
+            <th style="text-align:center;">P</th>
+            <th style="text-align:center;">Q</th>
+            <th style="text-align:center;">R</th>
+            <th style="text-align:center;">S</th>
+            <th style="text-align:center;">T</th>
+            <th style="text-align:center;">U</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" style="width:60px; text-align:center;" id="ans-q3-b-p" placeholder=""></td>
+            <td><input type="text" style="width:60px; text-align:center;" id="ans-q3-b-q" placeholder=""></td>
+            <td><input type="text" style="width:60px; text-align:center;" id="ans-q3-b-r" placeholder=""></td>
+            <td><input type="text" style="width:60px; text-align:center;" id="ans-q3-b-s" placeholder=""></td>
+            <td><input type="text" style="width:60px; text-align:center;" id="ans-q3-b-t" placeholder=""></td>
+            <td><input type="text" style="width:60px; text-align:center;" id="ans-q3-b-u" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q3">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 3</div>
+      <div class="ms-content">
+        <p><strong>3(a) Dijkstra Working Steps (Max 5 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Initialisation &mdash; setting `Begin` to 0.</li>
+          <li><span class="mp-tag">MP2:</span> Initialisation &mdash; setting all remaining nodes (P, Q, R, S, T, U) to \(\infty\).</li>
+          <li><span class="mp-tag">MP3:</span> Evidence of tentative distance values being updated as adjacent nodes are evaluated (e.g. from Begin, R is 6, P is updated from 9 to 6+2=8).</li>
+          <li><span class="mp-tag">MP4:</span> Evidence of marking visited / settled nodes in order of minimum tentative cost.</li>
+          <li><span class="mp-tag">MP5:</span> Evidence showing comparison of alternative routes to a node (e.g. for P: direct Begin&rarr;P is 9 vs Begin&rarr;R&rarr;P is 8; for S: direct Begin&rarr;S is 21 vs Begin&rarr;R&rarr;P&rarr;S is 14; for U: via T is 6+2+5+4+3=20 vs via S is 14+6=20).</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>3(b) Correct Shortest Distances (Max 3 marks):</strong></p>
+        <p><em>(Examiner Rule: 3 marks for all 6 correct, 2 marks for 4 or 5 correct, 1 mark for 2 or 3 correct)</em></p>
+        <table class="exam-table" style="max-width: 600px; text-align:center; font-weight:bold;">
+          <tr style="background:#1e1b4b; color:white;">
+            <th>P</th><th>Q</th><th>R</th><th>S</th><th>T</th><th>U</th>
+          </tr>
+          <tr>
+            <td style="color:#0369a1;">8</td>
+            <td style="color:#0369a1;">13</td>
+            <td style="color:#0369a1;">6</td>
+            <td style="color:#0369a1;">14</td>
+            <td style="color:#0369a1;">17</td>
+            <td style="color:#0369a1;">20</td>
+          </tr>
+        </table>
+        <p style="margin-top: 6px;"><em>Optimal Paths: R (Begin&rarr;R: 6), P (Begin&rarr;R&rarr;P: 8), Q (Begin&rarr;R&rarr;P&rarr;Q: 13), S (Begin&rarr;R&rarr;P&rarr;S: 14), T (Begin&rarr;R&rarr;P&rarr;Q&rarr;T: 17), U (Begin&rarr;R&rarr;P&rarr;S&rarr;U or via T: 20).</em></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4: A* SEARCH ALGORITHM TRACE TABLE (7 MARKS) -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: A* Search Algorithm Evaluation Table</div>
+        <span class="q-citation">Source: 9618/33/M/J/26 Q9(b)</span>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <!-- 4(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) The A* algorithm is used to find the best path between the start node <code>W</code> and the destination node <code>E</code> on the graph shown in <strong>Diagram 4.1</strong>.
+      <br>Calculate the best path between <code>W</code> and <code>E</code> using the A* algorithm. Show your working by completing the trace table below. The first two rows have been completed for you. [5]</div>
+      <!-- DIAGRAM 4.1: VISUAL SVG WEIGHTED GRAPH WITH HEURISTICS -->
+      <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:18px 14px; margin:16px 0 20px 0; box-shadow:0 2px 6px rgba(0,0,0,0.03);">
+        <div style="font-weight:750; color:#1e1b4b; font-size:14px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span>Diagram 4.1: Weighted Graph & Heuristics for A* Search (Node Circles show Heuristic \(h\); Lines show Path Costs)</span>
+          <span style="font-size:12px; background:#e0e7ff; color:#3730a3; padding:3px 10px; border-radius:12px; font-weight:700;">Start: W &bull; Destination: E</span>
+        </div>
+        <svg viewBox="0 0 820 390" width="100%" height="auto" style="max-height:410px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+          <defs>
+            <filter id="shadow-q4" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+          <!-- Graph Edges -->
+          <line x1="90" y1="210" x2="170" y2="95" stroke="#64748b" stroke-width="2.5" />
+          <line x1="90" y1="210" x2="320" y2="250" stroke="#64748b" stroke-width="2.5" />
+          <line x1="90" y1="210" x2="200" y2="340" stroke="#64748b" stroke-width="2.5" />
+          <line x1="170" y1="95" x2="370" y2="65" stroke="#64748b" stroke-width="2.5" />
+          <line x1="170" y1="95" x2="320" y2="250" stroke="#64748b" stroke-width="2.5" />
+          <line x1="320" y1="250" x2="200" y2="340" stroke="#64748b" stroke-width="2.5" />
+          <line x1="320" y1="250" x2="500" y2="140" stroke="#64748b" stroke-width="2.5" />
+          <line x1="200" y1="340" x2="620" y2="250" stroke="#64748b" stroke-width="2.5" />
+          <line x1="370" y1="65" x2="500" y2="140" stroke="#64748b" stroke-width="2.5" />
+          <line x1="500" y1="140" x2="620" y2="250" stroke="#64748b" stroke-width="2.5" />
+          <line x1="500" y1="140" x2="730" y2="140" stroke="#64748b" stroke-width="2.5" />
+          <line x1="370" y1="65" x2="730" y2="140" stroke="#64748b" stroke-width="2.5" />
+          <line x1="620" y1="250" x2="730" y2="140" stroke="#64748b" stroke-width="2.5" />
+
+          <!-- Edge Cost Badges -->
+          <rect x="108" y="137" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="121" y="152" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">6</text>
+
+          <rect x="187" y="217" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="200" y="232" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">4</text>
+
+          <rect x="125" y="275" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="138" y="290" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">7</text>
+
+          <rect x="257" y="65" width="28" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="271" y="80" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">12</text>
+
+          <rect x="237" y="165" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="250" y="180" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">3</text>
+
+          <rect x="242" y="295" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="255" y="310" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">2</text>
+
+          <rect x="402" y="182" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="415" y="197" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">7</text>
+
+          <rect x="397" y="302" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="410" y="317" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">4</text>
+
+          <rect x="427" y="85" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="440" y="100" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">4</text>
+
+          <rect x="552" y="192" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="565" y="207" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">2</text>
+
+          <rect x="601" y="122" width="28" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="615" y="137" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">11</text>
+
+          <rect x="542" y="85" width="26" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="555" y="100" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">3</text>
+
+          <rect x="666" y="192" width="28" height="20" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="680" y="207" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">12</text>
+
+          <!-- Graph Nodes -->
+          <!-- Node W -->
+          <circle cx="90" cy="210" r="23" fill="#2563eb" stroke="#1d4ed8" stroke-width="2.5" filter="url(#shadow-q4)" />
+          <text x="90" y="215" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">W</text>
+          <rect x="68" y="244" width="44" height="18" rx="3" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1" />
+          <text x="90" y="257" fill="#92400e" font-size="11" font-weight="750" text-anchor="middle">h=18</text>
+
+          <!-- Node N1 -->
+          <circle cx="170" cy="95" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q4)" />
+          <text x="170" y="100" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">N1</text>
+          <rect x="148" y="55" width="44" height="18" rx="3" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1" />
+          <text x="170" y="68" fill="#92400e" font-size="11" font-weight="750" text-anchor="middle">h=15</text>
+
+          <!-- Node N2 -->
+          <circle cx="320" cy="250" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q4)" />
+          <text x="320" y="255" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">N2</text>
+          <rect x="298" y="284" width="44" height="18" rx="3" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1" />
+          <text x="320" y="297" fill="#92400e" font-size="11" font-weight="750" text-anchor="middle">h=14</text>
+
+          <!-- Node N3 -->
+          <circle cx="200" cy="340" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q4)" />
+          <text x="200" y="345" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">N3</text>
+          <rect x="178" y="370" width="44" height="18" rx="3" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1" />
+          <text x="200" y="383" fill="#92400e" font-size="11" font-weight="750" text-anchor="middle">h=13</text>
+
+          <!-- Node N6 -->
+          <circle cx="370" cy="65" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q4)" />
+          <text x="370" y="70" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">N6</text>
+          <rect x="348" y="25" width="44" height="18" rx="3" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1" />
+          <text x="370" y="38" fill="#92400e" font-size="11" font-weight="750" text-anchor="middle">h=3</text>
+
+          <!-- Node N5 -->
+          <circle cx="500" cy="140" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q4)" />
+          <text x="500" y="145" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">N5</text>
+          <rect x="478" y="172" width="44" height="18" rx="3" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1" />
+          <text x="500" y="185" fill="#92400e" font-size="11" font-weight="750" text-anchor="middle">h=7</text>
+
+          <!-- Node N4 -->
+          <circle cx="620" cy="250" r="22" fill="#1e1b4b" stroke="#475569" stroke-width="2.5" filter="url(#shadow-q4)" />
+          <text x="620" y="255" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">N4</text>
+          <rect x="598" y="284" width="44" height="18" rx="3" fill="#fef3c7" stroke="#cbd5e1" stroke-width="1" />
+          <text x="620" y="297" fill="#92400e" font-size="11" font-weight="750" text-anchor="middle">h=9</text>
+
+          <!-- Node E (Goal) -->
+          <circle cx="730" cy="140" r="24" fill="#059669" stroke="#047857" stroke-width="2.5" filter="url(#shadow-q4)" />
+          <text x="730" y="145" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">E</text>
+          <rect x="708" y="174" width="44" height="18" rx="3" fill="#d1fae5" stroke="#a7f3d0" stroke-width="1" />
+          <text x="730" y="187" fill="#065f46" font-size="11" font-weight="750" text-anchor="middle">h=0</text>
+        </svg>
+      </div>
+
+
+      <div style="overflow-x: auto;">
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th style="width: 50px;">Step</th>
+              <th>Current Path</th>
+              <th style="width: 140px;">Destination Node</th>
+              <th>Cost of Path (\(g\))</th>
+              <th style="width: 110px;">Heuristic (\(h\))</th>
+              <th>Total (\(f = g + h\))</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td><td>W</td><td>W</td><td>0</td><td>18</td><td>18</td>
+            </tr>
+            <tr>
+              <td>2</td><td>W</td><td>N1</td><td>6</td><td>15</td><td>21</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r3-path" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r3-dest" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r3-g" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r3-h" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r3-f" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r4-path" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r4-dest" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r4-g" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r4-h" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r4-f" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r5-path" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r5-dest" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r5-g" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r5-h" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r5-f" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r6-path" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r6-dest" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r6-g" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r6-h" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r6-f" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r7-path" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r7-dest" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r7-g" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r7-h" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r7-f" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r8-path" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r8-dest" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r8-g" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r8-h" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r8-f" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r9-path" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r9-dest" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r9-g" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r9-h" placeholder=""></td>
+              <td><input type="text" class="input-line" style="width:100%;" id="ans-q4-r9-f" placeholder=""></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify the final optimal path discovered by the algorithm and state its total cost. [2]</div>
+      <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:6px;">
+        <div style="flex:1; min-width:260px;">
+          <label style="font-weight:600; font-size:13px;">Final Path:</label>
+          <input type="text" class="input-line" id="ans-q4-b-path" placeholder="">
+        </div>
+        <div style="flex:1; min-width:200px;">
+          <label style="font-weight:600; font-size:13px;">Total Path Cost (\(g\)):</label>
+          <input type="text" class="input-line" id="ans-q4-b-cost" placeholder="">
+        </div>
+      </div>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q4">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 4</div>
+      <div class="ms-content">
+        <p><strong>4(a) Completed A* Table (Max 5 marks):</strong></p>
+        <p><em>(Examiner Rule: Lines 3 & 4 can appear in either order; Lines 6, 7 & 8 can appear in any order; remaining rows must follow exact sequence)</em></p>
+        <table class="exam-table" style="font-family:ui-monospace, monospace; text-align:center;">
+          <tr style="background:#1e1b4b; color:white;">
+            <th>Step</th><th>Current Path</th><th>Dest Node</th><th>Cost (\(g\))</th><th>Heuristic (\(h\))</th><th>Total (\(f\))</th>
+          </tr>
+          <tr><td>1</td><td>W</td><td>W</td><td>0</td><td>18</td><td>18</td></tr>
+          <tr><td>2</td><td>W</td><td>N1</td><td>6</td><td>15</td><td>21</td></tr>
+          <tr style="background:#eff6ff;"><td>3</td><td>W</td><td>N2</td><td>4</td><td>14</td><td>18</td></tr>
+          <tr style="background:#eff6ff;"><td>4</td><td>W</td><td>N3</td><td>7</td><td>13</td><td>20</td></tr>
+          <tr style="background:#eff6ff;"><td>5</td><td>W &rarr; N2</td><td>N5</td><td>4 + 7 = 11</td><td>7</td><td>18</td></tr>
+          <tr style="background:#eff6ff;"><td>6</td><td>W &rarr; N2 &rarr; N5</td><td>N4</td><td>4 + 7 + 2 = 13</td><td>9</td><td>22</td></tr>
+          <tr style="background:#eff6ff;"><td>7</td><td>W &rarr; N2 &rarr; N5</td><td>N6</td><td>4 + 7 + 4 = 15</td><td>3</td><td>18</td></tr>
+          <tr style="background:#eff6ff;"><td>8</td><td>W &rarr; N2 &rarr; N5</td><td>E</td><td>4 + 7 + 11 = 22</td><td>0</td><td>22</td></tr>
+          <tr style="background:#eff6ff;"><td>9</td><td>W &rarr; N2 &rarr; N5 &rarr; N6</td><td>E</td><td>4 + 7 + 4 + 3 = 18</td><td>0</td><td>18</td></tr>
+        </table>
+        <p style="margin-top: 10px;"><strong>4(b) Final Path & Cost (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Final Path (1 mark):</span> <code style="font-weight:bold; color:#0369a1;">W &rarr; N2 &rarr; N5 &rarr; N6 &rarr; E</code></li>
+          <li><span class="mp-tag">Total Cost (1 mark):</span> <strong>18</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5: ANN & BACKPROPAGATION (8 MARKS) -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Artificial Neural Networks (ANN) & Backpropagation of Errors</div>
+        <span class="q-citation">Source: Chapter 22 Syllabus 9618.3.5.5 - 9618.3.5.6</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <!-- 5(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe the internal structure and forward computation of an Artificial Neural Network (ANN), making reference to layers, weights, biases, and activation functions. [4]</div>
+      <textarea class="input-text" id="ans-q5-a" style="min-height: 95px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 5(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain how the <em>Backpropagation of Errors</em> algorithm is utilized to train an Artificial Neural Network, detailing the sequence of steps from error calculation to weight adjustment. [4]</div>
+      <textarea class="input-text" id="ans-q5-b" style="min-height: 95px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q5">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 5</div>
+      <div class="ms-content">
+        <p><strong>5(a) Structure & Forward Pass of ANN (Max 4 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> An ANN is structured into interconnected layers of artificial neurons: an <strong>Input Layer</strong> (receives raw features), one or more <strong>Hidden Layers</strong> (extract representations), and an <strong>Output Layer</strong> (produces prediction).</li>
+          <li><span class="mp-tag">MP2:</span> Connections between nodes possess numerical <strong>weights</strong> that scale input signals.</li>
+          <li><span class="mp-tag">MP3:</span> Each neuron computes a weighted sum of all incoming signals and adds a <strong>bias</strong> term (\(z = \sum w_i x_i + b\)).</li>
+          <li><span class="mp-tag">MP4:</span> The aggregated value is passed through a non-linear <strong>activation function</strong> (e.g. Sigmoid, ReLU) to determine the neuron's activation state and introduce non-linearity into the model.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>5(b) Backpropagation Training Procedure (Max 4 marks):</strong></p>
+        <ol>
+          <li><span class="mp-tag">MP1:</span> An input vector is fed through the network in a forward pass to produce an output prediction.</li>
+          <li><span class="mp-tag">MP2:</span> An <strong>error / loss value</strong> is calculated at the output layer by comparing the actual network output against the expected ground-truth target (\(E = 	ext{Target} - 	ext{Output}\)).</li>
+          <li><span class="mp-tag">MP3:</span> The calculated error is propagated backwards through the network layers (from output layer back towards input layer) using the mathematical chain rule.</li>
+          <li><span class="mp-tag">MP4:</span> The gradient of the loss function is computed with respect to each weight, and synaptic weights (and biases) are updated proportionally (using Gradient Descent and learning rate) to minimize overall loss across training epochs.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION B: CHAPTER 23 — ALGORITHMS & ADTS (37 MARKS)      -->
+  <!-- ========================================================= -->
+  <div class="section-banner">
+    <span>SECTION B: CHAPTER 23 — ALGORITHMS &amp; ABSTRACT DATA TYPES</span>
+    <span class="badge">Total: 37 Marks</span>
+  </div>
+
+  <!-- QUESTION 6: INSERTION SORT ALGORITHM & COMPLEXITY (9 MARKS) -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Insertion Sort Algorithm Implementation & Big O Analysis</div>
+        <span class="q-citation">Source: 9618/31/M/J/26 Q10(a)(b)(c)</span>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <!-- 6(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) An insertion sort algorithm is used to sort the unique ID numbers of club members into ascending order. These unique ID numbers are kept in a 1D array <code>MemberID</code>. The corresponding names of the members are stored in a parallel 1D array <code>Names</code>.
+      <div class="code-box">DECLARE MemberID : ARRAY[0:499] OF INTEGER
+DECLARE Names : ARRAY[0:499] OF STRING</div>
+      The table below defines the variables to be used in this algorithm:
+      <table class="exam-table" style="max-width: 600px; margin: 8px 0;">
+        <tr><th>Identifier</th><th>Data Type</th><th>Description</th></tr>
+        <tr><td><code>Count</code></td><td>INTEGER</td><td>Main loop counter to iterate through the entire array</td></tr>
+        <tr><td><code>Temp1</code></td><td>INTEGER</td><td>Temporary holding location for current member ID</td></tr>
+        <tr><td><code>Temp2</code></td><td>STRING</td><td>Temporary holding location for current member name</td></tr>
+        <tr><td><code>Insert</code></td><td>INTEGER</td><td>Counter to show current insertion position</td></tr>
+      </table>
+      Write pseudocode for an insertion sort to arrange the unique ID numbers into ascending order. Make sure that the data in both arrays is shifted as required so that data with the same index continues to apply to the same person. Use the given identifiers. Assume all variables have been declared. [5]</div>
+      <textarea class="code-editor" id="ans-q6-a" placeholder=""></textarea>
+    </div>
+
+    <!-- 6(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Describe the factors, other than changing the algorithm, that affect the time efficiency of the insertion sort algorithm. [3]</div>
+      <textarea class="input-text" id="ans-q6-b" style="min-height: 75px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 6(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) State the Big O notation for the worst-case time complexity of the insertion sort algorithm. [1]</div>
+      <input type="text" class="input-line" style="max-width: 250px;" id="ans-q6-c" placeholder="">
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q6">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 6</div>
+      <div class="ms-content">
+        <p><strong>6(a) Insertion Sort Pseudocode (Max 5 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Outer loop iterating through array starting from the second element (index 1 to 499).</li>
+          <li><span class="mp-tag">MP2:</span> Storing current array items into `Temp1` and `Temp2`.</li>
+          <li><span class="mp-tag">MP3:</span> Initialising insertion index `Insert  Count - 1`.</li>
+          <li><span class="mp-tag">MP4:</span> Inner loop with correct compound conditions (`Insert >= 0 AND MemberID[Insert] > Temp1`).</li>
+          <li><span class="mp-tag">MP5:</span> Shifting elements of both arrays one position to the right (`MemberID[Insert + 1]  MemberID[Insert]`).</li>
+          <li><span class="mp-tag">MP6:</span> Decrementing insertion pointer (`Insert  Insert - 1`).</li>
+          <li><span class="mp-tag">MP7:</span> Placing temporary values into vacated position (`MemberID[Insert + 1]  Temp1` and `Names[Insert + 1]  Temp2`).</li>
+        </ul>
+        <div class="code-box">FOR Count  1 TO 499
+    Temp1  MemberID[Count]
+    Temp2  Names[Count]
+    Insert  Count - 1
+    WHILE Insert >= 0 AND MemberID[Insert] > Temp1
+        MemberID[Insert + 1]  MemberID[Insert]
+        Names[Insert + 1]  Names[Insert]
+        Insert  Insert - 1
+    ENDWHILE
+    MemberID[Insert + 1]  Temp1
+    Names[Insert + 1]  Temp2
+NEXT Count</div>
+        <p style="margin-top: 10px;"><strong>6(b) Factors Affecting Time Efficiency (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> <strong>Array size / Number of elements \(n\):</strong> Execution time scales quadratically; fewer elements dramatically improve sorting speed.</li>
+          <li><span class="mp-tag">MP2:</span> <strong>Initial ordering of elements:</strong> If array is already substantially sorted, insertion sort approaches near-linear time \(O(n)\) with minimal shifts.</li>
+          <li><span class="mp-tag">MP3:</span> If array is in reverse order, it forces maximum element comparisons and shifts (\(O(n^2)\)).</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>6(c) Big O Worst-Case Complexity:</strong></p>
+        <p><code style="font-weight:bold; color:#0369a1;">O(n^2)</code> (<em>Must be completely correct including brackets</em>).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7: BINARY SEARCH IMPLEMENTATION & COMPLEXITY (9 MARKS) -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Binary Search Algorithm & Comparative Search Efficiency</div>
+        <span class="q-citation">Source: 9618/33/M/J/26 Q10(a)(b) & 9618/32/M/J/26 Q10(a)</span>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <!-- 7(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) A program declares a globally sorted 1D array as <code>PartName[1:1000000] OF STRING</code>. The function <code>PartSearch</code> performs a binary search on the array. Complete the table below to define the variables used in the function. [2]</div>
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 150px;">Identifier</th>
+            <th style="width: 150px;">Data Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Left</code></td>
+            <td><input type="text" class="input-line" id="ans-q7-a-left-type" placeholder=""></td>
+            <td><input type="text" class="input-line" id="ans-q7-a-left-desc" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>Right</code></td>
+            <td><input type="text" class="input-line" id="ans-q7-a-right-type" placeholder=""></td>
+            <td><input type="text" class="input-line" id="ans-q7-a-right-desc" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>Mid</code></td>
+            <td><input type="text" class="input-line" id="ans-q7-a-mid-type" placeholder=""></td>
+            <td><input type="text" class="input-line" id="ans-q7-a-mid-desc" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>Target</code></td>
+            <td><input type="text" class="input-line" id="ans-q7-a-target-type" placeholder=""></td>
+            <td><input type="text" class="input-line" id="ans-q7-a-target-desc" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 7(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write the pseudocode for the function <code>PartSearch</code> to perform a binary search on <code>PartName</code> using all variables from 7(a). If <code>Target</code> is found, return its array index; otherwise, return -1. [5]</div>
+      <textarea class="code-editor" id="ans-q7-b" placeholder=""></textarea>
+    </div>
+
+    <!-- 7(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Two examples of searching algorithms are a linear search and a binary search. Describe how increasing the number of data items in the file to be searched affects the time efficiency of these algorithms. Refer to Big O notation in your answer. [2]</div>
+      <textarea class="input-text" id="ans-q7-c" style="min-height: 70px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q7">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 7</div>
+      <div class="ms-content">
+        <p><strong>7(a) Binary Search Variable Table (Max 2 marks — 1 mark per 2 correct rows):</strong></p>
+        <table class="exam-table" style="max-width:600px;">
+          <tr><th>Identifier</th><th>Data Type</th><th>Description</th></tr>
+          <tr><td>Left</td><td>INTEGER</td><td>Lowest / start index in the current search range</td></tr>
+          <tr><td>Right</td><td>INTEGER</td><td>Highest / end index in the current search range</td></tr>
+          <tr><td>Mid</td><td>INTEGER</td><td>Middle / centre index in the current search range</td></tr>
+          <tr><td>Target</td><td>STRING</td><td>The string item to be located</td></tr>
+        </table>
+        <p style="margin-top: 10px;"><strong>7(b) Binary Search Pseudocode (Max 5 marks):</strong></p>
+        <div class="code-box">FUNCTION PartSearch(Target : STRING) RETURNS INTEGER
+    DECLARE Left : INTEGER
+    DECLARE Right : INTEGER
+    DECLARE Mid : INTEGER
+    Left  1
+    Right  1000000
+    WHILE Left <= Right
+        Mid  (Left + Right) DIV 2
+        IF PartName[Mid] = Target THEN
+            RETURN Mid
+        ELSE
+            IF PartName[Mid] < Target THEN
+                Left  Mid + 1
+            ELSE
+                Right  Mid - 1
+            ENDIF
+        ENDIF
+    ENDWHILE
+    RETURN -1
+ENDFUNCTION</div>
+        <p style="margin-top: 10px;"><strong>7(c) Impact on Search Efficiency (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Linear Search:</span> Execution time scales <strong>linearly</strong> with the number of items \(n\) &mdash; worst-case complexity is \(\mathbf{O(n)}\).</li>
+          <li><span class="mp-tag">Binary Search:</span> Execution time scales <strong>logarithmically</strong> &mdash; doubling items only adds one comparison &mdash; worst-case complexity is \(\mathbf{O(\log n)}\).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 8: LINKED LISTS & FREE LIST MANAGEMENT (7 MARKS) -->
+  <div class="q-card" id="card-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Abstract Data Types: Linked Lists & Free List Management</div>
+        <span class="q-citation">Source: Chapter 23 Syllabus 9618.3.6.2</span>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <!-- 8(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) A linked list of records is implemented in static memory using two parallel 1D arrays: <code>Data[1:100]</code> and <code>Pointer[1:100]</code>. Explain the role of the pointers <code>StartPointer</code> and <code>FreeListPtr</code>. [3]</div>
+      <textarea class="input-text" id="ans-q8-a" style="min-height: 80px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 8(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Outline the step-by-step procedure required to insert a new node with data value <code>NewVal</code> into an <em>ordered</em> linked list, updating both the free list and existing pointers. [4]</div>
+      <textarea class="input-text" id="ans-q8-b" style="min-height: 95px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q8">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 8</div>
+      <div class="ms-content">
+        <p><strong>8(a) Linked List Pointers Role (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">StartPointer (1 mark):</span> Stores the array index of the first logical node in the linked list (or contains a null pointer e.g. -1 if list is empty).</li>
+          <li><span class="mp-tag">FreeListPtr (1 mark):</span> Stores the index of the first available unused node in the pool of free memory slots.</li>
+          <li><span class="mp-tag">Pointer Array (1 mark):</span> Each element in `Pointer[i]` stores the array index of the next consecutive logical node in sequence, linking the chain.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>8(b) Insertion Procedure in Ordered Linked List (Max 4 marks):</strong></p>
+        <ol>
+          <li><span class="mp-tag">MP1:</span> Check whether the free list is empty (`FreeListPtr = -1`); if empty, report an overflow error.</li>
+          <li><span class="mp-tag">MP2:</span> Allocate the next free node: store `NewVal` into `Data[FreeListPtr]`, and advance `FreeListPtr` to `Pointer[FreeListPtr]`.</li>
+          <li><span class="mp-tag">MP3:</span> Traverse the list starting from `StartPointer` using two pointers (`CurrentNode` and `PreviousNode`) until a node with value greater than `NewVal` is found or end of list is reached.</li>
+          <li><span class="mp-tag">MP4:</span> If inserting at the head, set the new node's pointer to `StartPointer` and update `StartPointer` to point to the new node; otherwise, set new node's pointer to `Pointer[PreviousNode]` and update `Pointer[PreviousNode]` to point to the new node.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 9: BINARY SEARCH TREES & TRAVERSALS (6 MARKS) -->
+  <div class="q-card" id="card-q9">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 9: Binary Search Trees (BST) & Tree Traversals</div>
+        <span class="q-citation">Source: Chapter 23 Syllabus 9618.3.6.3</span>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <!-- 9(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe the algorithm to search for a specific target value in a Binary Search Tree (BST), explaining how the search space is pruned at each step. [3]</div>
+      <textarea class="input-text" id="ans-q9-a" style="min-height: 80px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 9(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify the three standard recursive tree traversal methods (In-Order, Pre-Order, Post-Order) and describe the operational order of visiting nodes for each. [3]</div>
+      <textarea class="input-text" id="ans-q9-b" style="min-height: 80px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q9">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 9</div>
+      <div class="ms-content">
+        <p><strong>9(a) BST Search Algorithm (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Begin at the root node pointer.</li>
+          <li><span class="mp-tag">MP2:</span> Compare the target key with the current node's value: if equal, search terminates successfully.</li>
+          <li><span class="mp-tag">MP3:</span> If target key is smaller than current node, branch to the <strong>left child pointer</strong>; if greater, branch to the <strong>right child pointer</strong>. Repeat until found or null pointer encountered (target not present).</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>9(b) Tree Traversals (1 mark per traversal):</strong></p>
+        <ul>
+          <li><span class="mp-tag">In-Order Traversal:</span> Traverse Left Subtree &rarr; Visit Root Node &rarr; Traverse Right Subtree. (<em>Visits nodes in sorted ascending order</em>).</li>
+          <li><span class="mp-tag">Pre-Order Traversal:</span> Visit Root Node &rarr; Traverse Left Subtree &rarr; Traverse Right Subtree. (<em>Used for cloning or serializing tree structure</em>).</li>
+          <li><span class="mp-tag">Post-Order Traversal:</span> Traverse Left Subtree &rarr; Traverse Right Subtree &rarr; Visit Root Node. (<em>Used for bottom-up node deletion or reverse Polish evaluation</em>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 10: HASH TABLES & GRAPH REPRESENTATION (6 MARKS) -->
+  <div class="q-card" id="card-q10">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 10: Hash Tables & Graph Internal Representation</div>
+        <span class="q-citation">Source: Chapter 23 Syllabus 9618.3.6.4 - 9618.3.6.5</span>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <!-- 10(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) A hash table uses a hash function to compute array indices. Distinguish between <em>Open Hashing (Linear Probing)</em> and <em>Closed Hashing (Chaining)</em> when resolving hash collisions. [3]</div>
+      <textarea class="input-text" id="ans-q10-a" style="min-height: 80px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 10(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Compare an <em>Adjacency Matrix</em> and an <em>Adjacency List</em> for storing a graph, evaluating memory efficiency for dense versus sparse graphs. [3]</div>
+      <textarea class="input-text" id="ans-q10-b" style="min-height: 80px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q10">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 10</div>
+      <div class="ms-content">
+        <p><strong>10(a) Collision Resolution Methods (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Open Hashing / Linear Probing (1.5 marks):</span> When a computed address is already occupied, the algorithm searches sequentially through consecutive adjacent slots in the array until an empty cell is found and inserts the record there.</li>
+          <li><span class="mp-tag">Closed Hashing / Chaining (1.5 marks):</span> Each table bucket contains a pointer to a linked list; all colliding records hashing to the identical address are appended to that bucket's linked list without displacing other keys.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>10(b) Graph Representations (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Adjacency Matrix:</span> A 2D array of size \(V 	imes V\) consuming \(O(V^2)\) memory space. Highly efficient for <strong>dense graphs</strong> (where many edges exist) and permits \(O(1)\) edge lookup.</li>
+          <li><span class="mp-tag">Adjacency List:</span> An array of linked lists consuming \(O(V + E)\) memory space. Much more space-efficient for <strong>sparse graphs</strong> (where few edges exist) because zero memory is wasted recording nonexistent edges.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM FOOTER -->
+  <div style="text-align: center; margin: 36px 0 20px 0;">
+    <button class="btn btn-submit" style="padding: 12px 28px; font-size: 15px;" onclick="submitExamAndGenerateReport()">
+      📥 Complete Exam &amp; Export Diagnostic Transcript
+    </button>
+  </div>
+
+</div>
+
+<!-- JAVASCRIPT EXAM CONTROLLER -->
+<script>
+// ==========================================
+// EXAM TIMER (1 HOUR 30 MINS = 5400 SECONDS)
+// ==========================================
+let totalSeconds = 5400;
+let timerRunning = true;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  let formatted = 
+    String(hrs).padStart(2, '0') + ':' + 
+    String(mins).padStart(2, '0') + ':' + 
+    String(secs).padStart(2, '0');
+  let el = document.getElementById('exam-timer');
+  if (el) el.textContent = formatted;
+
+  if (totalSeconds <= 600) {
+    if (el) el.style.color = '#dc2626';
+  }
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (timerRunning) {
+      if (totalSeconds > 0) {
+        totalSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        alert('⏰ Official Exam Time Expired (1 Hour 30 Mins)! Please submit your exam.');
+      }
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  let btn = document.getElementById('timer-toggle-btn');
+  if (btn) btn.textContent = timerRunning ? '⏸️ Pause' : '▶️ Resume';
+}
+
+function resetTimer() {
+  if (confirm('Are you sure you want to reset the exam timer back to 01:30:00?')) {
+    totalSeconds = 5400;
+    timerRunning = true;
+    updateTimerDisplay();
+    let btn = document.getElementById('timer-toggle-btn');
+    if (btn) btn.textContent = '⏸️ Pause';
+  }
+}
+
+startTimer();
+
+// ==========================================
+// TOGGLE MARK SCHEMES
+// ==========================================
+let msVisible = false;
+function toggleMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 10; i++) {
+    let el = document.getElementById('ms-q' + i);
+    if (el) {
+      if (msVisible) el.classList.add('show');
+      else el.classList.remove('show');
+    }
+  }
+  let btn = document.getElementById('ms-toggle-btn');
+  if (btn) btn.textContent = msVisible ? '🙈 Hide Mark Schemes' : '👁️ Toggle Mark Schemes';
+}
+
+// ==========================================
+// SUBMIT EXAM & GENERATE TRANSCRIPT
+// ==========================================
+function submitExamAndGenerateReport() {
+  let timeSpentSecs = 5400 - totalSeconds;
+  let spentHrs = Math.floor(timeSpentSecs / 3600);
+  let spentMins = Math.floor((timeSpentSecs % 3600) / 60);
+  let spentSecs = timeSpentSecs % 60;
+  let timeStr = `${String(spentHrs).padStart(2, '0')}:${String(spentMins).padStart(2, '0')}:${String(spentSecs).padStart(2, '0')}`;
+
+  let inputs = document.querySelectorAll('textarea, input[type="text"]');
+  let filledCount = 0;
+  let responses = {};
+
+  inputs.forEach(inp => {
+    if (inp.value && inp.value.trim() !== '') filledCount++;
+    if (inp.id) responses[inp.id] = inp.value ? inp.value.trim() : '';
+  });
+
+  let totalInputs = inputs.length;
+  let completionPct = Math.round((filledCount / totalInputs) * 100);
+
+  let transcript = `=======================================================================\n` +
+    `CAMBRIDGE INTERNATIONAL AS & A LEVEL COMPUTER SCIENCE (9618)\n` +
+    `PAPER 3 ADVANCED THEORY: MASTER EXAM - CHAPTERS 22 & 23 (75 MARKS)\n` +
+    `CANDIDATE EXAM SUBMISSION & DIAGNOSTIC TRANSCRIPT\n` +
+    `=======================================================================\n` +
+    `Date & Time of Submission: ${new Date().toISOString()}\n` +
+    `Time Elapsed: ${timeStr} (Allocated: 01:30:00)\n` +
+    `Completion Rate: ${filledCount} / ${totalInputs} fields answered (${completionPct}%)\n` +
+    `Exam Total Marks: 75 Marks\n` +
+    `  - Section A (Chapter 22: Artificial Intelligence): 38 Marks\n` +
+    `  - Section B (Chapter 23: Algorithms & Abstract Data Types): 37 Marks\n` +
+    `=======================================================================\n\n` +
+    `--- CANDIDATE DETAILED RESPONSES ---\n\n`;
+
+  // Section A: Chapter 22
+  transcript += `=== SECTION A: CHAPTER 22 — ARTIFICIAL INTELLIGENCE (38 MARKS) ===\n\n`;
+  transcript += `[Q1(a) Supervised vs Unsupervised Learning Training]\n${responses['ans-q1-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q1(b) Regression Methods Definition]\n${responses['ans-q1-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q1(c) Subset of AI Utilizing Deep ANNs]\n${responses['ans-q1-c'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q2(a) Dijkstra vs A* Search Algorithm Differences]\n${responses['ans-q2-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q2(b) A* Evaluation Function g(n) and h(n)]\n${responses['ans-q2-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q2(c) Admissible Heuristic Definition & Significance]\n${responses['ans-q2-c'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q3(a) Dijkstra Algorithm Graph Working Steps]\n${responses['ans-q3-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q3(b) Dijkstra Final Calculated Node Distances]\n` +
+    `  P: ${responses['ans-q3-b-p'] || '-'} | Q: ${responses['ans-q3-b-q'] || '-'} | R: ${responses['ans-q3-b-r'] || '-'}\n` +
+    `  S: ${responses['ans-q3-b-s'] || '-'} | T: ${responses['ans-q3-b-t'] || '-'} | U: ${responses['ans-q3-b-u'] || '-'}\n\n`;
+
+  transcript += `[Q4(a) A* Search Trace Table Rows]\n`;
+  for (let r = 3; r <= 9; r++) {
+    transcript += `  Row ${r}: Path=${responses[`ans-q4-r${r}-path`] || '-'}, Dest=${responses[`ans-q4-r${r}-dest`] || '-'}, g=${responses[`ans-q4-r${r}-g`] || '-'}, h=${responses[`ans-q4-r${r}-h`] || '-'}, f=${responses[`ans-q4-r${r}-f`] || '-'}\n`;
+  }
+  transcript += `\n[Q4(b) A* Final Discovered Path & Cost]\n` +
+    `  Path: ${responses['ans-q4-b-path'] || '[Unanswered]'}\n` +
+    `  Total Cost: ${responses['ans-q4-b-cost'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q5(a) Structure & Forward Pass of ANN]\n${responses['ans-q5-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q5(b) Backpropagation of Errors Algorithm Steps]\n${responses['ans-q5-b'] || '[Unanswered]'}\n\n`;
+
+  // Section B: Chapter 23
+  transcript += `=== SECTION B: CHAPTER 23 — ALGORITHMS & ADTS (37 MARKS) ===\n\n`;
+  transcript += `[Q6(a) Insertion Sort Pseudocode Implementation]\n${responses['ans-q6-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q6(b) Factors Affecting Insertion Sort Time Efficiency]\n${responses['ans-q6-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q6(c) Insertion Sort Worst-Case Big O Complexity]\n${responses['ans-q6-c'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q7(a) Binary Search Variables Definition Table]\n` +
+    `  Left: ${responses['ans-q7-a-left-type'] || '-'} - ${responses['ans-q7-a-left-desc'] || '-'}\n` +
+    `  Right: ${responses['ans-q7-a-right-type'] || '-'} - ${responses['ans-q7-a-right-desc'] || '-'}\n` +
+    `  Mid: ${responses['ans-q7-a-mid-type'] || '-'} - ${responses['ans-q7-a-mid-desc'] || '-'}\n` +
+    `  Target: ${responses['ans-q7-a-target-type'] || '-'} - ${responses['ans-q7-a-target-desc'] || '-'}\n\n`;
+  transcript += `[Q7(b) PartSearch Binary Search Pseudocode Function]\n${responses['ans-q7-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q7(c) Search Efficiency Comparison & Big O]\n${responses['ans-q7-c'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q8(a) Role of StartPointer and FreeListPtr in Linked List]\n${responses['ans-q8-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q8(b) Ordered Linked List Insertion Procedure]\n${responses['ans-q8-b'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q9(a) Binary Search Tree Search Algorithm]\n${responses['ans-q9-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q9(b) In-Order, Pre-Order, and Post-Order Traversals]\n${responses['ans-q9-b'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q10(a) Open Hashing (Linear Probing) vs Closed Hashing (Chaining)]\n${responses['ans-q10-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q10(b) Adjacency Matrix vs Adjacency List for Graphs]\n${responses['ans-q10-b'] || '[Unanswered]'}\n\n`;
+
+  transcript += `=======================================================================\n` +
+    `END OF EXAM TRANSCRIPT\n` +
+    `=======================================================================\n`;
+
+  let blob = new Blob([transcript], { type: 'text/plain;charset=utf-8' });
+  let a = document.createElement('a');
+  let nowStr = new Date().toISOString().slice(0,10);
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Master_Exam_Ch22_23_Submission_${nowStr}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  alert(`✅ Exam successfully submitted!\n\nCompletion: ${completionPct}% (${filledCount}/${totalInputs} fields)\nElapsed Time: ${timeStr}\n\nDiagnostic transcript file downloaded.`);
+}
+
+function renderAllMath() {
+  if (typeof renderMathInElement !== 'undefined') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ]
+    });
+  }
+}
+</script>
+</body>
+</html>

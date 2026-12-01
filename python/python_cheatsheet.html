@@ -1,0 +1,2900 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Master Cheatsheet | Chuẩn W3Schools & Computer Science</title>
+  
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- KaTeX CSS & JS for Math Rendering (Tuân thủ QUY_TAC_HIEN_THI_TOAN_HTML.md) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+
+  <style>
+    :root {
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-sidebar: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-dim: #94a3b8;
+      --border-color: #e2e8f0;
+      --border-focus: #3b82f6;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --primary-dark: #1d4ed8;
+      --accent-python-blue: #306998;
+      --accent-python-yellow: #ffd43b;
+      --accent-green: #10b981;
+      --accent-purple: #8b5cf6;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+      --code-comment: #64748b;
+      --code-keyword: #f43f5e;
+      --code-function: #38bdf8;
+      --code-string: #34d399;
+      --code-number: #fbbf24;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --sidebar-width: 290px;
+      --header-height: 70px;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #090d16;
+      --bg-card: #111827;
+      --bg-sidebar: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --border-color: #1e293b;
+      --primary-light: rgba(37, 99, 235, 0.15);
+      --code-bg: #030712;
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Top Navigation Bar */
+    header.top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-height);
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #306998 0%, #ffd43b 100%);
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title span.sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .search-box-wrapper {
+      position: relative;
+      width: 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.55rem 1rem 0.55rem 2.4rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-main);
+      font-size: 0.875rem;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+      width: 320px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .btn-action {
+      background: var(--bg-body);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Main Container & Sidebar */
+    .app-layout {
+      display: flex;
+      flex: 1;
+      max-width: 1720px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    aside.sidebar {
+      width: var(--sidebar-width);
+      position: sticky;
+      top: var(--header-height);
+      height: calc(100vh - var(--header-height));
+      overflow-y: auto;
+      padding: 1.5rem 1rem;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 5px;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 10px;
+    }
+
+    .nav-group-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin: 1.25rem 0 0.5rem 0.5rem;
+    }
+    .nav-group-title:first-child {
+      margin-top: 0;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.75rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+      line-height: 1.3;
+    }
+
+    .toc-link:hover {
+      color: var(--text-main);
+      background: var(--bg-body);
+    }
+
+    .toc-link.active {
+      color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 700;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Content Area */
+    main.content-area {
+      flex: 1;
+      padding: 2rem 2.5rem 5rem 2.5rem;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #38bdf8 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-banner::after {
+      content: "🐍";
+      position: absolute;
+      right: 2rem;
+      bottom: -1rem;
+      font-size: 8rem;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      max-width: 760px;
+      line-height: 1.5;
+    }
+
+    /* Filter pills bar */
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .pill-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover, .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    /* Cheatsheet Grid & Sections */
+    .section-container {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: calc(var(--header-height) + 1.5rem);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .cards-grid.full-width {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .card-header {
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-body);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .card-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      background: var(--border-color);
+      color: var(--text-muted);
+    }
+
+    .card-badge.cs {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .card-badge.w3 {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .card-body {
+      padding: 1.15rem;
+      flex: 1;
+      font-size: 0.875rem;
+    }
+
+    .card-body p {
+      margin-bottom: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    /* Code Blocks with Syntax Highlighting look */
+    .code-block-wrapper {
+      position: relative;
+      margin: 0.65rem 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .code-block-header {
+      background: #1e293b;
+      padding: 0.35rem 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      border-bottom: 1px solid #334155;
+    }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: 'Fira Code', Consolas, Monaco, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .btn-copy {
+      background: transparent;
+      border: 1px solid #475569;
+      color: #cbd5e1;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      background: #334155;
+      color: #ffffff;
+      border-color: #64748b;
+    }
+
+    .btn-copy.copied {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: white;
+    }
+
+    /* Syntax Tokens */
+    .kwd { color: #f43f5e; font-weight: 600; } /* Keyword */
+    .fn  { color: #38bdf8; }                   /* Function / Method */
+    .str { color: #34d399; }                   /* String */
+    .num { color: #fbbf24; }                   /* Number */
+    .com { color: #64748b; font-style: italic; } /* Comment */
+    .var { color: #f8fafc; }                   /* Variable */
+    .typ { color: #a78bfa; font-weight: 600; } /* Built-in type */
+    .out { color: #93c5fd; }                   /* Output / Return */
+
+    /* Data Tables */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    table.cs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    table.cs-table th {
+      background: var(--bg-body);
+      color: var(--text-main);
+      padding: 0.65rem 0.85rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    table.cs-table td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    table.cs-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.cs-table tr:hover td {
+      background: var(--primary-light);
+    }
+
+    code.inline-code {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82em;
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--primary-dark);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    [data-theme="dark"] code.inline-code {
+      color: #93c5fd;
+    }
+
+    /* Complexity Tags */
+    .badge-o {
+      font-family: 'Fira Code', monospace;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .badge-o.fast { background: #dcfce7; color: #15803d; }
+    .badge-o.mid  { background: #fef3c7; color: #b45309; }
+    .badge-o.slow { background: #fee2e2; color: #b91c1c; }
+
+    /* Key Notes & Alerts */
+    .alert-box {
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      margin: 0.75rem 0;
+      font-size: 0.825rem;
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      border-left: 4px solid;
+    }
+
+    .alert-box.info {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      color: #1e40af;
+    }
+    [data-theme="dark"] .alert-box.info {
+      background: rgba(30, 58, 138, 0.3);
+      color: #bfdbfe;
+    }
+
+    .alert-box.warn {
+      background: #fffbeb;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    [data-theme="dark"] .alert-box.warn {
+      background: rgba(120, 53, 15, 0.3);
+      color: #fde68a;
+    }
+
+    .alert-box.cs-tip {
+      background: #faf5ff;
+      border-color: #8b5cf6;
+      color: #5b21b6;
+    }
+    [data-theme="dark"] .alert-box.cs-tip {
+      background: rgba(88, 28, 135, 0.3);
+      color: #e9d5ff;
+    }
+
+    /* Floating Back to Top Button */
+    .btn-floating-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+
+    .btn-floating-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .btn-floating-top:hover {
+      transform: translateY(-3px);
+      background: var(--primary-dark);
+    }
+
+    /* Print Styles */
+    @media print {
+      header.top-nav, aside.sidebar, .btn-floating-top, .category-pills, .btn-action, .search-box-wrapper {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      .app-layout {
+        display: block !important;
+        max-width: 100% !important;
+      }
+      main.content-area {
+        padding: 0 !important;
+      }
+      .card {
+        page-break-inside: avoid;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        margin-bottom: 1rem !important;
+      }
+      pre.code-block {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #e2e8f0 !important;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      aside.sidebar {
+        display: none;
+      }
+      main.content-area {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header.top-nav {
+        padding: 0 1rem;
+      }
+      .search-box-wrapper {
+        display: none;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-banner {
+        padding: 1.5rem;
+      }
+      .hero-title {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <a href="#" class="brand-group">
+      <div class="logo-badge">🐍</div>
+      <div class="brand-title">
+        <span>PYTHON CHEATSHEET</span>
+        <span class="sub">W3Schools & Computer Science CS 9618</span>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <!-- Search Input -->
+      <div class="search-box-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm hàm, cú pháp, Big O..." autocomplete="off">
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <button class="btn-action" id="themeToggle" title="Chuyển chế độ sáng/tối">
+        <span id="themeIcon">🌙</span> <span class="hide-mobile">Giao diện</span>
+      </button>
+
+      <button class="btn-action" onclick="window.print()" title="In ra giấy / Lưu PDF">
+        🖨️ <span class="hide-mobile">In / PDF</span>
+      </button>
+
+      <a href="day_1_exercises.html" class="btn-action" title="Quay lại Bài tập Day 1">
+        📚 <span class="hide-mobile">Bài Tập</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Layout Container -->
+  <div class="app-layout">
+    
+    <!-- Sticky Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="nav-group-title">Nền tảng ngôn ngữ</div>
+      <a href="#sec-basics" class="toc-link">📌 1. Cú pháp & Kiểu dữ liệu</a>
+      <a href="#sec-operators" class="toc-link">⚙️ 2. Toán tử & Biểu thức</a>
+      <a href="#sec-strings" class="toc-link">🔤 3. Xử lý Chuỗi (Strings)</a>
+      <a href="#sec-control-flow" class="toc-link">🔀 4. Điều khiển & Vòng lặp</a>
+
+      <div class="nav-group-title">Cấu trúc dữ liệu</div>
+      <a href="#sec-lists" class="toc-link">📋 5. Lists & Tuples</a>
+      <a href="#sec-dicts-sets" class="toc-link">🗂️ 6. Dictionaries & Sets</a>
+
+      <div class="nav-group-title">Lập trình hàm & OOP</div>
+      <a href="#sec-functions" class="toc-link">⚡ 7. Hàm & Phạm vi biến</a>
+      <a href="#sec-oop" class="toc-link">🧱 8. Hướng đối tượng (OOP)</a>
+
+      <div class="nav-group-title">Nâng cao & Ứng dụng</div>
+      <a href="#sec-file-io" class="toc-link">📁 9. File I/O & JSON</a>
+      <a href="#sec-exceptions" class="toc-link">🛡️ 10. Xử lý Lỗi & Ngoại lệ</a>
+      <a href="#sec-builtins" class="toc-link">🧮 11. Built-in & Math Modules</a>
+
+      <div class="nav-group-title">Khoa học máy tính CS</div>
+      <a href="#sec-algorithms" class="toc-link">🧠 12. Thuật toán & Độ phức tạp</a>
+            <a href="#sec-pseudocode" class="toc-link">🔄 13. Mã giả 9618 ↔ Python</a>
+
+      <div class="nav-group-title">Cambridge A-Level (Ch 16-29)</div>
+      <a href="#sec-ch16-types" class="toc-link">🏷️ 14. Record & User Types (Ch 16)</a>
+      <a href="#sec-ch23-adts" class="toc-link">📦 15. ADTs: Stack, Queue, List, BST (Ch 23)</a>
+      <a href="#sec-ch24-recursion" class="toc-link">🔁 16. Đệ quy chuyên sâu (Ch 24)</a>
+      <a href="#sec-ch26-files" class="toc-link">💾 17. Nhị phân, Pickle & Seek (Ch 26)</a>
+      <a href="#sec-ch27-oop-adv" class="toc-link">🏛️ 18. OOP Nâng cao & Containment (Ch 27)</a>
+      <a href="#sec-ch28-bitwise" class="toc-link">🎛️ 19. Thao tác Bit & Masking (Ch 28)</a>
+      <a href="#sec-ch20-rpn" class="toc-link">📐 20. Hậu tố RPN & Hash Table (Ch 20, 23)</a>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-tags">
+          <span class="hero-tag">Python 3.10+</span>
+          <span class="hero-tag">W3Schools Certified Reference</span>
+          <span class="hero-tag">Cambridge CS 9618 Aligned</span>
+          <span class="hero-tag">Quick Tra Cứu</span>
+        </div>
+        <h1 class="hero-title">Python Cheatsheet Toàn Diện</h1>
+        <p class="hero-desc">
+          Bảng tra cứu cú pháp, cấu trúc dữ liệu, thuật toán và so sánh mã giả Cambridge Computer Science. Thiết kế tinh gọn, có ví dụ minh họa và thời gian thực thi (Big O).
+        </p>
+      </section>
+
+      <!-- Category Filter Pills -->
+      <div class="category-pills">
+        <button class="pill-btn active" data-filter="all">Tất cả mục</button>
+        <button class="pill-btn" data-filter="basics">Cơ bản & Toán tử</button>
+        <button class="pill-btn" data-filter="structures">Cấu trúc dữ liệu</button>
+        <button class="pill-btn" data-filter="functions">Hàm & OOP</button>
+        <button class="pill-btn" data-filter="files">File & Ngoại lệ</button>
+                <button class="pill-btn" data-filter="cs">Khoa học máy tính (CS)</button>
+        <button class="pill-btn" data-filter="alevel">🔥 A-Level Ch 16-29</button>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- SECTION 1: CÚ PHÁP CƠ BẢN & KIỂU DỮ LIỆU -->
+      <!-- ========================================== -->
+      <section id="sec-basics" class="section-container" data-cat="basics">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">📌</span>
+            1. Cú Pháp Cơ Bản & Kiểu Dữ Liệu
+          </h2>
+          <span class="card-badge w3">Cốt lõi W3Schools</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 1.1: Khai báo biến & Kiểu nguyên thủy -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Khai Báo Biến & Dynamic Typing</span>
+              <span class="card-badge">Variables</span>
+            </div>
+            <div class="card-body">
+              <p>Python là ngôn ngữ <em>Dynamically Typed</em>: không cần khai báo kiểu trước, kiểu dữ liệu được suy diễn tại thời điểm chạy (runtime).</p>
+              
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># Kiểu nguyên thủy phổ biến</span>
+<span class="var">age</span> = <span class="num">17</span>               <span class="com"># int (Số nguyên)</span>
+<span class="var">pi</span> = <span class="num">3.14159</span>          <span class="com"># float (Số thực dấu phẩy động)</span>
+<span class="var">name</span> = <span class="str">"Mai Đăng Thành"</span><span class="com"># str (Chuỗi ký tự)</span>
+<span class="var">is_passed</span> = <span class="kwd">True</span>       <span class="com"># bool (True hoặc False)</span>
+<span class="var">result</span> = <span class="kwd">None</span>          <span class="com"># NoneType (Tương đương NULL/Nil)</span>
+
+<span class="com"># Kiểm tra kiểu dữ liệu</span>
+<span class="fn">type</span>(<span class="var">age</span>)             <span class="com"># &lt;class 'int'&gt;</span>
+<span class="fn">isinstance</span>(<span class="var">age</span>, <span class="typ">int</span>)   <span class="com"># True</span></code></pre>
+              </div>
+
+              <div class="alert-box info">
+                <span>💡 <strong>Quy tắc đặt tên (PEP 8):</strong> Dùng chữ thường nối gạch dưới (snake_case) cho biến/hàm: <code>student_score</code>; dùng PascalCase cho Class: <code>StudentProfile</code>.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 1.2: Ép kiểu dữ liệu (Type Casting) -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Ép Kiểu Dữ Liệu (Type Casting)</span>
+              <span class="card-badge">Casting</span>
+            </div>
+            <div class="card-body">
+              <p>Chuyển đổi kiểu dữ liệu thủ công bằng các hàm dựng sẵn:</p>
+              
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># Chuyển đổi qua lại</span>
+<span class="var">x</span> = <span class="fn">int</span>(<span class="str">"125"</span>)      <span class="com"># 125 (từ str -> int)</span>
+<span class="var">y</span> = <span class="fn">float</span>(<span class="str">"19.5"</span>)   <span class="com"># 19.5 (từ str -> float)</span>
+<span class="var">s</span> = <span class="fn">str</span>(<span class="num">999</span>)        <span class="com"># '999' (từ int -> str)</span>
+
+<span class="com"># Chuyển đổi Boolean (Truthiness)</span>
+<span class="com"># Các giá trị Falsy: 0, 0.0, "", [], {}, None</span>
+<span class="fn">bool</span>(<span class="num">0</span>)             <span class="com"># False</span>
+<span class="fn">bool</span>(<span class="str">"Hello"</span>)       <span class="com"># True</span>
+<span class="fn">bool</span>([])            <span class="com"># False (danh sách rỗng)</span></code></pre>
+              </div>
+
+              <div class="alert-box warn">
+                <span>⚠️ <strong>Cẩn thận:</strong> <code>int("12.5")</code> sẽ ném lỗi <code>ValueError</code>. Phải chuyển <code>int(float("12.5"))</code>.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 1.3: Nhập & Xuất dữ liệu (Input & Print) -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Nhập Xuất & Định Dạng F-String</span>
+              <span class="card-badge">I/O</span>
+            </div>
+            <div class="card-body">
+              <p><code>input()</code> luôn trả về kiểu <strong>chuỗi (str)</strong>. Dùng F-string để nội suy chuỗi hiện đại và tốc độ cao nhất.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># Nhập số từ bàn phím</span>
+<span class="var">score</span> = <span class="fn">float</span>(<span class="fn">input</span>(<span class="str">"Nhập điểm thi: "</span>))
+
+<span class="com"># Xuất với print tùy biến</span>
+<span class="fn">print</span>(<span class="str">"Cambridge"</span>, <span class="str">"CS"</span>, <span class="num">9618</span>, <span class="var">sep</span>=<span class="str">"-"</span>, <span class="var">end</span>=<span class="str">"\n"</span>)
+<span class="com"># Kết quả: Cambridge-CS-9618</span>
+
+<span class="com"># F-String Formatting hiện đại</span>
+<span class="var">name</span> = <span class="str">"Thành"</span>
+<span class="var">avg</span> = <span class="num">9.4567</span>
+<span class="fn">print</span>(<span class="str">f"Học sinh: {<span class="var">name</span>}, Điểm: {<span class="var">avg</span>:.2f}"</span>)
+<span class="com"># Điểm: 9.46 (làm tròn 2 chữ số thập phân)</span>
+
+<span class="com"># F-string Debug (Python 3.8+)</span>
+<span class="var">x</span> = <span class="num">42</span>
+<span class="fn">print</span>(<span class="str">f"{<span class="var">x</span>=}"</span>)       <span class="com"># In ra: x=42</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 2: TOÁN TỬ & BIỂU THỨC -->
+      <!-- ========================================== -->
+      <section id="sec-operators" class="section-container" data-cat="basics">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">⚙️</span>
+            2. Toán Tử & Biểu Thức (Operators)
+          </h2>
+          <span class="card-badge cs">Cấu trúc nền tảng</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 2.1: Toán tử số học & Logic -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Toán Tử Số Học (Arithmetic)</span>
+              <span class="card-badge">Math</span>
+            </div>
+            <div class="card-body">
+              <div class="table-container">
+                <table class="cs-table">
+                  <thead>
+                    <tr>
+                      <th>Toán tử</th>
+                      <th>Tên gọi</th>
+                      <th>Ví dụ</th>
+                      <th>Kết quả</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>+</code>, <code>-</code>, <code>*</code></td>
+                      <td>Cộng, Trừ, Nhân</td>
+                      <td><code>10 + 5 * 2</code></td>
+                      <td><code>20</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>/</code></td>
+                      <td>Chia thực (Float)</td>
+                      <td><code>7 / 2</code></td>
+                      <td><code>3.5</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>//</code></td>
+                      <td>Chia lấy nguyên (Floor)</td>
+                      <td><code>7 // 2</code></td>
+                      <td><code>3</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>%</code></td>
+                      <td>Chia lấy dư (Modulo)</td>
+                      <td><code>7 % 2</code></td>
+                      <td><code>1</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>**</code></td>
+                      <td>Lũy thừa (Power)</td>
+                      <td><code>2 ** 3</code></td>
+                      <td><code>8</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="alert-box cs-tip">
+                <span>🎓 <strong>Khoa học máy tính:</strong> Phép chia <code>/</code> trong Python 3 luôn trả về số thực (float), kể cả khi chia hết: <code>4 / 2</code> cho ra <code>2.0</code>. Dùng <code>//</code> khi muốn kết quả nguyên.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2.2: So sánh, Logic, Membership -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Toán Tử So Sánh, Logic & Membership</span>
+              <span class="card-badge">Logic</span>
+            </div>
+            <div class="card-body">
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># So sánh giá trị: ==, !=, &lt;, &gt;, &lt;=, &gt;=</span>
+<span class="com"># Python cho phép chuỗi so sánh đẹp mắt:</span>
+<span class="num">10</span> &lt;= <span class="var">score</span> &lt;= <span class="num">20</span>    <span class="com"># Tương đương: score &gt;= 10 and score &lt;= 20</span>
+
+<span class="com"># Logic: and, or, not (viết chữ thường, không dùng &amp;&amp; || !)</span>
+<span class="var">is_valid</span> = (<span class="var">x</span> &gt; <span class="num">0</span>) <span class="kwd">and</span> <span class="kwd">not</span> (<span class="var">y</span> == <span class="num">0</span>)
+
+<span class="com"># Membership (Thuộc tập hợp): in, not in</span>
+<span class="str">"a"</span> <span class="kwd">in</span> <span class="str">"Cambridge"</span>    <span class="com"># True</span>
+<span class="num">5</span> <span class="kwd">not in</span> [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]    <span class="com"># True</span>
+
+<span class="com"># Identity: is, is not (So sánh định danh ô nhớ ID)</span>
+<span class="var">a</span> = [<span class="num">1</span>, <span class="num">2</span>]
+<span class="var">b</span> = [<span class="num">1</span>, <span class="num">2</span>]
+<span class="var">a</span> == <span class="var">b</span>                <span class="com"># True (nội dung bằng nhau)</span>
+<span class="var">a</span> <span class="kwd">is</span> <span class="var">b</span>                <span class="com"># False (2 object khác nhau trong RAM)</span>
+<span class="var">x</span> <span class="kwd">is</span> <span class="kwd">None</span>             <span class="com"># Chuẩn kiểm tra None: luôn dùng 'is None'</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 3: XỬ LÝ CHUỖI (STRINGS) -->
+      <!-- ========================================== -->
+      <section id="sec-strings" class="section-container" data-cat="basics">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🔤</span>
+            3. Xử Lý Chuỗi Ký Tự (Strings & Slicing)
+          </h2>
+          <span class="card-badge w3">Bất biến (Immutable)</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 3.1: Indexing & Slicing -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Cắt Chuỗi (String Slicing Master)</span>
+              <span class="card-badge">Slicing</span>
+            </div>
+            <div class="card-body">
+              <p>Cú pháp cắt lát: <code>sequence[start : stop : step]</code> (lấy từ <code>start</code> đến <code>stop - 1</code>).</p>
+              
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="var">s</span> = <span class="str">"PYTHON"</span>
+<span class="com">#  Chỉ số dương:   0   1   2   3   4   5</span>
+<span class="com">#  Ký tự:          P   Y   T   H   O   N</span>
+<span class="com">#  Chỉ số âm:     -6  -5  -4  -3  -2  -1</span>
+
+<span class="var">s</span>[<span class="num">0</span>]         <span class="com"># 'P' (phần tử đầu tiên)</span>
+<span class="var">s</span>[-<span class="num">1</span>]        <span class="com"># 'N' (phần tử cuối cùng)</span>
+<span class="var">s</span>[<span class="num">0</span>:<span class="num">3</span>]       <span class="com"># 'PYT' (từ index 0 đến 2)</span>
+<span class="var">s</span>[<span class="num">2</span>:]        <span class="com"># 'THON' (từ index 2 đến hết)</span>
+<span class="var">s</span>[:<span class="num">4</span>]        <span class="com"># 'PYTH' (từ đầu đến index 3)</span>
+<span class="var">s</span>[::<span class="num">2</span>]       <span class="com"># 'PTO' (bước nhảy step = 2)</span>
+<span class="var">s</span>[::-<span class="num">1</span>]      <span class="com"># 'NOHTYP' (Đảo ngược chuỗi siêu nhanh!)</span></code></pre>
+              </div>
+
+              <div class="alert-box warn">
+                <span>⚠️ <strong>Lưu ý CS:</strong> Chuỗi (String) là <em>Immutable</em> (bất biến). Bạn không thể gán <code>s[0] = 'J'</code>. Muốn sửa phải tạo chuỗi mới.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3.2: 12 Phương thức chuỗi hay dùng nhất -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Các Phương Thức Chuỗi Phổ Biến</span>
+              <span class="card-badge">Methods</span>
+            </div>
+            <div class="card-body">
+              <div class="table-container">
+                <table class="cs-table">
+                  <thead>
+                    <tr>
+                      <th>Phương thức</th>
+                      <th>Mô tả chức năng</th>
+                      <th>Ví dụ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>.strip()</code></td>
+                      <td>Xóa khoảng trắng ở 2 đầu chuỗi</td>
+                      <td><code>" hi ".strip() -> "hi"</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>.lower() / .upper()</code></td>
+                      <td>Chuyển chữ thường / hoa</td>
+                      <td><code>"Cs".lower() -> "cs"</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>.split(sep)</code></td>
+                      <td>Tách chuỗi thành danh sách (List)</td>
+                      <td><code>"a,b".split(",") -> ['a', 'b']</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>sep.join(list)</code></td>
+                      <td>Nối danh sách thành chuỗi</td>
+                      <td><code>"-".join(['a','b']) -> "a-b"</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>.replace(old, new)</code></td>
+                      <td>Thay thế chuỗi con</td>
+                      <td><code>"cat".replace("c","b") -> "bat"</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>.find(sub)</code></td>
+                      <td>Tìm vị trí index (-1 nếu không thấy)</td>
+                      <td><code>"abc".find("b") -> 1</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>.count(sub)</code></td>
+                      <td>Đếm số lần xuất hiện</td>
+                      <td><code>"banana".count("a") -> 3</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>.startswith() / .endswith()</code></td>
+                      <td>Kiểm tra đầu / đuôi chuỗi (Boolean)</td>
+                      <td><code>"file.py".endswith(".py")</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>.isdigit() / .isalpha()</code></td>
+                      <td>Kiểm tra toàn số / toàn chữ</td>
+                      <td><code>"123".isdigit() -> True</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 4: ĐIỀU KHIỂN & VÒNG LẶP -->
+      <!-- ========================================== -->
+      <section id="sec-control-flow" class="section-container" data-cat="basics">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🔀</span>
+            4. Cấu Trúc Rẽ Nhánh & Vòng Lặp
+          </h2>
+          <span class="card-badge cs">Control Flow</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 4.1: If - Elif - Else & Match Case -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Cấu Trúc Rẽ Nhánh (If / Match-Case)</span>
+              <span class="card-badge">Branching</span>
+            </div>
+            <div class="card-body">
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># 1. Cấu trúc if - elif - else tiêu chuẩn</span>
+<span class="kwd">if</span> <span class="var">score</span> &gt;= <span class="num">80</span>:
+    <span class="var">grade</span> = <span class="str">"A"</span>
+<span class="kwd">elif</span> <span class="var">score</span> &gt;= <span class="num">70</span>:
+    <span class="var">grade</span> = <span class="str">"B"</span>
+<span class="kwd">else</span>:
+    <span class="var">grade</span> = <span class="str">"C"</span>
+
+<span class="com"># 2. Toán tử ba ngôi (Ternary Operator)</span>
+<span class="var">status</span> = <span class="str">"Đậu"</span> <span class="kwd">if</span> <span class="var">score</span> &gt;= <span class="num">50</span> <span class="kwd">else</span> <span class="str">"Rớt"</span>
+
+<span class="com"># 3. Match-Case (Python 3.10+ giống Switch-Case trong CS)</span>
+<span class="kwd">match</span> <span class="var">status_code</span>:
+    <span class="kwd">case</span> <span class="num">200</span>:
+        <span class="fn">print</span>(<span class="str">"Thành công"</span>)
+    <span class="kwd">case</span> <span class="num">404</span>:
+        <span class="fn">print</span>(<span class="str">"Không tìm thấy"</span>)
+    <span class="kwd">case</span> <span class="var">_</span>:
+        <span class="fn">print</span>(<span class="str">"Mã lỗi mặc định"</span>)</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4.2: Vòng lặp For & While -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Vòng Lặp (For, While, Enumerate)</span>
+              <span class="card-badge">Loops</span>
+            </div>
+            <div class="card-body">
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># 1. For với range(start, stop, step)</span>
+<span class="kwd">for</span> <span class="var">i</span> <span class="kwd">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):       <span class="com"># i = 1, 2, 3, 4, 5</span>
+    <span class="fn">print</span>(<span class="var">i</span>)
+
+<span class="com"># 2. Lặp kèm chỉ số bằng enumerate()</span>
+<span class="var">fruits</span> = [<span class="str">"Táo"</span>, <span class="str">"Cam"</span>, <span class="str">"Xoài"</span>]
+<span class="kwd">for</span> <span class="var">idx</span>, <span class="var">item</span> <span class="kwd">in</span> <span class="fn">enumerate</span>(<span class="var">fruits</span>, <span class="var">start</span>=<span class="num">1</span>):
+    <span class="fn">print</span>(<span class="str">f"{<span class="var">idx</span>}: {<span class="var">item</span>}"</span>)
+
+<span class="com"># 3. Lặp song song 2 mảng với zip()</span>
+<span class="var">names</span> = [<span class="str">"An"</span>, <span class="str">"Bình"</span>]
+<span class="var">scores</span> = [<span class="num">90</span>, <span class="num">85</span>]
+<span class="kwd">for</span> <span class="var">n</span>, <span class="var">s</span> <span class="kwd">in</span> <span class="fn">zip</span>(<span class="var">names</span>, <span class="var">scores</span>):
+    <span class="fn">print</span>(<span class="str">f"{<span class="var">n</span>} được {<span class="var">s</span>} điểm"</span>)
+
+<span class="com"># 4. While loop & break/continue</span>
+<span class="var">count</span> = <span class="num">0</span>
+<span class="kwd">while</span> <span class="var">count</span> &lt; <span class="num">5</span>:
+    <span class="var">count</span> += <span class="num">1</span>
+    <span class="kwd">if</span> <span class="var">count</span> == <span class="num">3</span>: <span class="kwd">continue</span> <span class="com"># Bỏ qua lần này</span>
+    <span class="kwd">if</span> <span class="var">count</span> == <span class="num">5</span>: <span class="kwd">break</span>    <span class="com"># Dừng vòng lặp</span></code></pre>
+              </div>
+
+              <div class="alert-box cs-tip">
+                <span>💡 <strong>Điểm độc đáo của Python:</strong> Cấu trúc <code>for...else</code> và <code>while...else</code>. Khối <code>else</code> chỉ thực thi khi vòng lặp chạy hết bình thường (không bị ngắt bởi lệnh <code>break</code>). Thường dùng trong thuật toán tìm kiếm!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 5: CẤU TRÚC DỮ LIỆU (LISTS & TUPLES) -->
+      <!-- ========================================== -->
+      <section id="sec-lists" class="section-container" data-cat="structures">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">📋</span>
+            5. Lists & Tuples (Dãy Tuần Tự)
+          </h2>
+          <span class="card-badge cs">Cấu trúc dữ liệu</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 5.1: List Thao Tác & Comprehension -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">List (Danh Sách Có Thứ Tự, Mutable)</span>
+              <span class="card-badge">List</span>
+            </div>
+            <div class="card-body">
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="var">nums</span> = [<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>]
+
+<span class="com"># Thêm phần tử</span>
+<span class="var">nums</span>.<span class="fn">append</span>(<span class="num">40</span>)        <span class="com"># Thêm đuôi: [10, 20, 30, 40] - O(1)</span>
+<span class="var">nums</span>.<span class="fn">insert</span>(<span class="num">1</span>, <span class="num">15</span>)     <span class="com"># Chèn vị trí 1: [10, 15, 20, 30, 40] - O(n)</span>
+<span class="var">nums</span>.<span class="fn">extend</span>([<span class="num">50</span>, <span class="num">60</span>])  <span class="com"># Nối danh sách</span>
+
+<span class="com"># Xóa phần tử</span>
+<span class="var">nums</span>.<span class="fn">pop</span>()             <span class="com"># Xóa và lấy phần tử cuối - O(1)</span>
+<span class="var">nums</span>.<span class="fn">pop</span>(<span class="num">0</span>)            <span class="com"># Xóa phần tử đầu tiên - O(n)</span>
+<span class="var">nums</span>.<span class="fn">remove</span>(<span class="num">20</span>)        <span class="com"># Xóa phần tử có giá trị 20 đầu tiên</span>
+
+<span class="com"># Sắp xếp & Đảo ngược</span>
+<span class="var">nums</span>.<span class="fn">sort</span>()            <span class="com"># Sắp xếp tại chỗ (In-place sort)</span>
+<span class="var">nums</span>.<span class="fn">sort</span>(<span class="var">reverse</span>=<span class="kwd">True</span>)
+<span class="var">new_lst</span> = <span class="fn">sorted</span>(<span class="var">nums</span>) <span class="com"># Trả về mảng mới, giữ nguyên mảng cũ</span>
+
+<span class="com"># 🔥 List Comprehension (Tạo mảng cực nhanh)</span>
+<span class="var">squares</span> = [<span class="var">x</span>**<span class="num">2</span> <span class="kwd">for</span> <span class="var">x</span> <span class="kwd">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>)]          <span class="com"># [1, 4, 9, 16, 25]</span>
+<span class="var">evens</span> = [<span class="var">x</span> <span class="kwd">for</span> <span class="var">x</span> <span class="kwd">in</span> <span class="var">nums</span> <span class="kwd">if</span> <span class="var">x</span> % <span class="num">2</span> == <span class="num">0</span>]        <span class="com"># Lọc số chẵn</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5.2: Tuple (Bộ Bất Biến) -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Tuple (Bộ Giá Trị Bất Biến - Immutable)</span>
+              <span class="card-badge">Tuple</span>
+            </div>
+            <div class="card-body">
+              <p>Tuple lưu trữ các phần tử có thứ tự nhưng <strong>không thể sửa đổi</strong> sau khi tạo. Nhẹ hơn List và dùng được làm Key cho Dictionary.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># Tạo Tuple</span>
+<span class="var">point</span> = (<span class="num">10</span>, <span class="num">20</span>)
+<span class="var">single_item</span> = (<span class="num">5</span>,)      <span class="com"># Phải có dấu phẩy khi chỉ có 1 phần tử</span>
+
+<span class="com"># Unpacking (Trích xuất giá trị tiện lợi)</span>
+<span class="var">x</span>, <span class="var">y</span> = <span class="var">point</span>           <span class="com"># x = 10, y = 20</span>
+
+<span class="com"># Đổi giá trị 2 biến không cần biến tạm</span>
+<span class="var">a</span>, <span class="var">b</span> = <span class="num">5</span>, <span class="num">10</span>
+<span class="var">a</span>, <span class="var">b</span> = <span class="var">b</span>, <span class="var">a</span>            <span class="com"># a = 10, b = 5</span>
+
+<span class="com"># Extended Unpacking (*rest)</span>
+<span class="var">first</span>, *<span class="var">middle</span>, <span class="var">last</span> = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
+<span class="com"># first = 1, middle = [2, 3, 4], last = 5</span></code></pre>
+              </div>
+
+              <div class="alert-box cs-tip">
+                <span>🎓 <strong>So sánh CS:</strong> Tuple có kích thước cố định trong RAM, tốc độ lặp nhanh hơn List và an toàn cho đa luồng vì không sợ bị ghi đè ngẫu nhiên.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 6: DICTIONARIES & SETS -->
+      <!-- ========================================== -->
+      <section id="sec-dicts-sets" class="section-container" data-cat="structures">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🗂️</span>
+            6. Dictionaries & Sets (Bảng Băm Hash Table)
+          </h2>
+          <span class="card-badge cs">\(O(1)\) Lookup</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 6.1: Dictionary -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Dictionary (Key-Value Hash Map)</span>
+              <span class="card-badge">Dictionary</span>
+            </div>
+            <div class="card-body">
+              <p>Dictionary lưu trữ cặp khóa - giá trị. Tốc độ tìm kiếm theo khóa là \(O(1)\) trung bình.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="var">student</span> = {
+    <span class="str">"id"</span>: <span class="str">"CS9618"</span>,
+    <span class="str">"name"</span>: <span class="str">"Thành"</span>,
+    <span class="str">"grade"</span>: <span class="num">12</span>
+}
+
+<span class="com"># Truy xuất an toàn với .get() (tránh văng lỗi KeyError)</span>
+<span class="var">grade</span> = <span class="var">student</span>.<span class="fn">get</span>(<span class="str">"grade"</span>, <span class="num">0</span>)          <span class="com"># 12</span>
+<span class="var">email</span> = <span class="var">student</span>.<span class="fn">get</span>(<span class="str">"email"</span>, <span class="str">"Chưa có"</span>)   <span class="com"># 'Chưa có'</span>
+
+<span class="com"># Thêm / Cập nhật / Xóa</span>
+<span class="var">student</span>[<span class="str">"gpa"</span>] = <span class="num">3.9</span>                     <span class="com"># Thêm key mới</span>
+<span class="var">student</span>.<span class="fn">update</span>({<span class="str">"grade"</span>: <span class="num">12</span>, <span class="str">"room"</span>: <span class="str">"A1"</span>})
+<span class="var">removed_val</span> = <span class="var">student</span>.<span class="fn">pop</span>(<span class="str">"room"</span>)        <span class="com"># Xóa key và trả về value</span>
+
+<span class="com"># Duyệt Dictionary</span>
+<span class="kwd">for</span> <span class="var">key</span>, <span class="var">val</span> <span class="kwd">in</span> <span class="var">student</span>.<span class="fn">items</span>():
+    <span class="fn">print</span>(<span class="str">f"{<span class="var">key</span>} -&gt; {<span class="var">val</span>}"</span>)
+
+<span class="com"># Dictionary Comprehension</span>
+<span class="var">squares</span> = {<span class="var">x</span>: <span class="var">x</span>**<span class="num">2</span> <span class="kwd">for</span> <span class="var">x</span> <span class="kwd">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">4</span>)} <span class="com"># {1: 1, 2: 4, 3: 9}</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6.2: Set -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Set (Tập Hợp Duy Nhất, Không Trùng Lặp)</span>
+              <span class="card-badge">Set</span>
+            </div>
+            <div class="card-body">
+              <p>Set là tập hợp các phần tử không có thứ tự và không trùng lặp (duy nhất). Dựa trên Hash Table \(O(1)\).</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># Loại bỏ phần tử trùng lặp khỏi List</span>
+<span class="var">raw_list</span> = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">3</span>, <span class="num">3</span>, <span class="num">4</span>]
+<span class="var">unique_set</span> = <span class="fn">set</span>(<span class="var">raw_list</span>)   <span class="com"># {1, 2, 3, 4}</span>
+
+<span class="com"># Phép toán tập hợp (Set Theory)</span>
+<span class="var">A</span> = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>}
+<span class="var">B</span> = {<span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>}
+
+<span class="fn">print</span>(<span class="var">A</span> | <span class="var">B</span>)     <span class="com"># Hợp (Union): {1, 2, 3, 4, 5, 6}</span>
+<span class="fn">print</span>(<span class="var">A</span> &amp; <span class="var">B</span>)     <span class="com"># Giao (Intersection): {3, 4}</span>
+<span class="fn">print</span>(<span class="var">A</span> - <span class="var">B</span>)     <span class="com"># Hiệu (Difference - thuộc A không thuộc B): {1, 2}</span>
+<span class="fn">print</span>(<span class="var">A</span> ^ <span class="var">B</span>)     <span class="com"># Đối xứng (Symmetric Difference): {1, 2, 5, 6}</span>
+
+<span class="com"># Thêm / Xóa phần tử</span>
+<span class="var">A</span>.<span class="fn">add</span>(<span class="num">10</span>)
+<span class="var">A</span>.<span class="fn">discard</span>(<span class="num">99</span>)    <span class="com"># Xóa an toàn: không báo lỗi nếu không có</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 7: HÀM & PHẠM VI BIẾN -->
+      <!-- ========================================== -->
+      <section id="sec-functions" class="section-container" data-cat="functions">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">⚡</span>
+            7. Hàm & Phạm Vi Biến (Functions & Scope)
+          </h2>
+          <span class="card-badge w3">Tái sử dụng mã</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 7.1: Định nghĩa hàm, Default, Args, Kwargs -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Cú Pháp Hàm & *args, **kwargs</span>
+              <span class="card-badge">Functions</span>
+            </div>
+            <div class="card-body">
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># 1. Hàm cơ bản với Tham số mặc định &amp; Type Hinting</span>
+<span class="kwd">def</span> <span class="fn">calculate_total</span>(<span class="var">price</span>: <span class="typ">float</span>, <span class="var">tax_rate</span>: <span class="typ">float</span> = <span class="num">0.1</span>) -&gt; <span class="typ">float</span>:
+    <span class="str">"""Tính tổng tiền bao gồm thuế VAT."""</span>
+    <span class="kwd">return</span> <span class="var">price</span> * (<span class="num">1</span> + <span class="var">tax_rate</span>)
+
+<span class="com"># 2. *args (bộ đối số vị trí tùy ý - Tuple)</span>
+<span class="kwd">def</span> <span class="fn">sum_all</span>(*<span class="var">numbers</span>):
+    <span class="kwd">return</span> <span class="fn">sum</span>(<span class="var">numbers</span>)
+<span class="fn">sum_all</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>)         <span class="com"># Trả về 10</span>
+
+<span class="com"># 3. **kwargs (bộ đối số từ khóa - Dictionary)</span>
+<span class="kwd">def</span> <span class="fn">print_profile</span>(**<span class="var">info</span>):
+    <span class="kwd">for</span> <span class="var">k</span>, <span class="var">v</span> <span class="kwd">in</span> <span class="var">info</span>.<span class="fn">items</span>():
+        <span class="fn">print</span>(<span class="str">f"{<span class="var">k</span>}: {<span class="var">v</span>}"</span>)
+<span class="fn">print_profile</span>(<span class="var">name</span>=<span class="str">"Thành"</span>, <span class="var">major</span>=<span class="str">"CS"</span>)</code></pre>
+              </div>
+
+              <div class="alert-box warn">
+                <span>⚠️ <strong>Cạm bẫy Mutable Default:</strong> Không dùng list/dict làm giá trị mặc định: <code>def add(x, arr=[])</code>! Vì đối tượng <code>arr</code> sẽ bị dùng chung cho mọi lần gọi. Thay vào đó dùng <code>arr=None</code> và khởi tạo bên trong.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 7.2: Lambda & LEGB Rule -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Hàm Lambda & Quy Tắc Phạm Vi LEGB</span>
+              <span class="card-badge">LEGB Scope</span>
+            </div>
+            <div class="card-body">
+              <p>Thứ tự tìm kiếm biến của Python: <strong>L</strong>ocal &rarr; <strong>E</strong>nclosing &rarr; <strong>G</strong>lobal &rarr; <strong>B</strong>uilt-in.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># Hàm ẩn danh Lambda: lambda params: expression</span>
+<span class="var">square</span> = <span class="kwd">lambda</span> <span class="var">x</span>: <span class="var">x</span> ** <span class="num">2</span>
+<span class="fn">square</span>(<span class="num">5</span>)  <span class="com"># 25</span>
+
+<span class="com"># Sắp xếp danh sách phức tạp theo tiêu chí bằng lambda</span>
+<span class="var">students</span> = [(<span class="str">"An"</span>, <span class="num">85</span>), (<span class="str">"Bình"</span>, <span class="num">95</span>), (<span class="str">"Cường"</span>, <span class="num">70</span>)]
+<span class="var">students</span>.<span class="fn">sort</span>(<span class="var">key</span>=<span class="kwd">lambda</span> <span class="var">item</span>: <span class="var">item</span>[<span class="num">1</span>], <span class="var">reverse</span>=<span class="kwd">True</span>)
+
+<span class="com"># Từ khóa global &amp; nonlocal</span>
+<span class="var">counter</span> = <span class="num">0</span>
+<span class="kwd">def</span> <span class="fn">increment</span>():
+    <span class="kwd">global</span> <span class="var">counter</span>  <span class="com"># Báo cho Python sửa biến global bên ngoài</span>
+    <span class="var">counter</span> += <span class="num">1</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 8: HƯỚNG ĐỐI TƯỢNG (OOP) -->
+      <!-- ========================================== -->
+      <section id="sec-oop" class="section-container" data-cat="functions">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🧱</span>
+            8. Lập Trình Hướng Đối Tượng (OOP)
+          </h2>
+          <span class="card-badge cs">Trụ cột Cambridge CS</span>
+        </div>
+
+        <div class="cards-grid full-width">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">4 Trụ Cột OOP: Kế Thừa, Đóng Gói, Đa Hình & Dunder Methods</span>
+              <span class="card-badge cs">OOP Architecture</span>
+            </div>
+            <div class="card-body">
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># Lớp cha (Base / Parent Class)</span>
+<span class="kwd">class</span> <span class="typ">Person</span>:
+    <span class="var">species</span> = <span class="str">"Homo Sapiens"</span>  <span class="com"># Class Attribute (Dùng chung cho toàn bộ class)</span>
+
+    <span class="kwd">def</span> <span class="fn">__init__</span>(<span class="var">self</span>, <span class="var">name</span>: <span class="typ">str</span>, <span class="var">age</span>: <span class="typ">int</span>):
+        <span class="var">self</span>.<span class="var">name</span> = <span class="var">name</span>      <span class="com"># Public Attribute</span>
+        <span class="var">self</span>.<span class="var">_protected</span> = <span class="str">"Xem được trong subclass"</span>  <span class="com"># Quy ước Protected</span>
+        <span class="var">self</span>.<span class="var">__private</span> = <span class="str">"Bảo mật cao"</span>              <span class="com"># Đóng gói Private (Name Mangling)</span>
+
+    <span class="com"># Magic / Dunder method biểu diễn đối tượng thành chuỗi</span>
+    <span class="kwd">def</span> <span class="fn">__str__</span>(<span class="var">self</span>) -&gt; <span class="typ">str</span>:
+        <span class="kwd">return</span> <span class="str">f"{<span class="var">self</span>.<span class="var">name</span>} ({<span class="var">self</span>.<span class="var">age</span>} tuổi)"</span>
+
+    <span class="kwd">def</span> <span class="fn">speak</span>(<span class="var">self</span>):
+        <span class="fn">print</span>(<span class="str">f"{<span class="var">self</span>.<span class="var">name</span>} đang nói chuyện..."</span>)
+
+<span class="com"># Kế thừa (Inheritance) &amp; Đa hình (Polymorphism)</span>
+<span class="kwd">class</span> <span class="typ">Student</span>(<span class="typ">Person</span>):
+    <span class="kwd">def</span> <span class="fn">__init__</span>(<span class="var">self</span>, <span class="var">name</span>: <span class="typ">str</span>, <span class="var">age</span>: <span class="typ">int</span>, <span class="var">student_id</span>: <span class="typ">str</span>):
+        <span class="fn">super</span>().<span class="fn">__init__</span>(<span class="var">name</span>, <span class="var">age</span>)  <span class="com"># Gọi constructor của lớp cha</span>
+        <span class="var">self</span>.<span class="var">student_id</span> = <span class="var">student_id</span>
+
+    <span class="com"># Ghi đè phương thức (Method Overriding)</span>
+    <span class="kwd">def</span> <span class="fn">speak</span>(<span class="var">self</span>):
+        <span class="fn">print</span>(<span class="str">f"Học sinh {<span class="var">self</span>.<span class="var">name</span>} (Mã: {<span class="var">self</span>.<span class="var">student_id</span>}) đang thuyết trình!"</span>)
+
+<span class="com"># Khởi tạo Object</span>
+<span class="var">s</span> = <span class="typ">Student</span>(<span class="str">"Mai Đăng Thành"</span>, <span class="num">17</span>, <span class="str">"CS9618"</span>)
+<span class="var">s</span>.<span class="fn">speak</span>()   <span class="com"># Thực thi phương thức đã ghi đè của Student</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 9: FILE I/O & XỬ LÝ TỆP -->
+      <!-- ========================================== -->
+      <section id="sec-file-io" class="section-container" data-cat="files">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">📁</span>
+            9. Xử Lý Tệp & Định Dạng JSON / CSV
+          </h2>
+          <span class="card-badge w3">Context Manager</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 9.1: Đọc & Ghi File Văn Bản -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Đọc Ghi File Bằng 'with open()'</span>
+              <span class="card-badge">Text I/O</span>
+            </div>
+            <div class="card-body">
+              <p>Luôn dùng <code>with</code> context manager để file tự động đóng giải phóng tài nguyên kể cả khi xảy ra sự cố.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># 1. Ghi file mới ('w' = write, 'a' = append)</span>
+<span class="kwd">with</span> <span class="fn">open</span>(<span class="str">"students.txt"</span>, <span class="str">"w"</span>, <span class="var">encoding</span>=<span class="str">"utf-8"</span>) <span class="kwd">as</span> <span class="var">f</span>:
+    <span class="var">f</span>.<span class="fn">write</span>(<span class="str">"Thành,9.5\n"</span>)
+    <span class="var">f</span>.<span class="fn">writelines</span>([<span class="str">"An,8.0\n"</span>, <span class="str">"Bình,8.5\n"</span>])
+
+<span class="com"># 2. Đọc file an toàn qua từng dòng (tiết kiệm RAM)</span>
+<span class="kwd">with</span> <span class="fn">open</span>(<span class="str">"students.txt"</span>, <span class="str">"r"</span>, <span class="var">encoding</span>=<span class="str">"utf-8"</span>) <span class="kwd">as</span> <span class="var">f</span>:
+    <span class="kwd">for</span> <span class="var">line</span> <span class="kwd">in</span> <span class="var">f</span>:
+        <span class="var">line</span> = <span class="var">line</span>.<span class="fn">strip</span>()  <span class="com"># Xóa ký tự xuống dòng \n</span>
+        <span class="var">name</span>, <span class="var">score</span> = <span class="var">line</span>.<span class="fn">split</span>(<span class="str">","</span>)
+        <span class="fn">print</span>(<span class="str">f"{<span class="var">name</span>} - {<span class="var">score</span>}"</span>)</code></pre>
+              </div>
+
+              <div class="table-container">
+                <table class="cs-table">
+                  <thead>
+                    <tr><th>Mode</th><th>Ý nghĩa</th><th>Hành động khi tệp chưa tồn tại</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>'r'</code></td><td>Chỉ đọc (Read)</td><td>Báo lỗi <code>FileNotFoundError</code></td></tr>
+                    <tr><td><code>'w'</code></td><td>Ghi đè (Write)</td><td>Tự tạo mới file rỗng</td></tr>
+                    <tr><td><code>'a'</code></td><td>Ghi nối thêm (Append)</td><td>Tự tạo mới nếu chưa có</td></tr>
+                    <tr><td><code>'rb' / 'wb'</code></td><td>Chế độ nhị phân (Binary)</td><td>Dùng cho ảnh, pdf, audio...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 9.2: JSON Handling -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Đọc Ghi Dữ Liệu JSON Chuẩn</span>
+              <span class="card-badge">JSON</span>
+            </div>
+            <div class="card-body">
+              <p>Module <code>json</code> dùng để tuần tự hóa (serialize) Dictionary thành file JSON và ngược lại.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">import</span> <span class="var">json</span>
+
+<span class="var">data</span> = {
+    <span class="str">"subject"</span>: <span class="str">"Computer Science 9618"</span>,
+    <span class="str">"topics"</span>: [<span class="str">"Data Types"</span>, <span class="str">"OOP"</span>, <span class="str">"Algorithms"</span>],
+    <span class="str">"is_active"</span>: <span class="kwd">True</span>
+}
+
+<span class="com"># 1. Ghi ra tệp JSON (dump)</span>
+<span class="kwd">with</span> <span class="fn">open</span>(<span class="str">"data.json"</span>, <span class="str">"w"</span>, <span class="var">encoding</span>=<span class="str">"utf-8"</span>) <span class="kwd">as</span> <span class="var">f</span>:
+    <span class="var">json</span>.<span class="fn">dump</span>(<span class="var">data</span>, <span class="var">f</span>, <span class="var">indent</span>=<span class="num">4</span>, <span class="var">ensure_ascii</span>=<span class="kwd">False</span>)
+
+<span class="com"># 2. Đọc từ tệp JSON (load)</span>
+<span class="kwd">with</span> <span class="fn">open</span>(<span class="str">"data.json"</span>, <span class="str">"r"</span>, <span class="var">encoding</span>=<span class="str">"utf-8"</span>) <span class="kwd">as</span> <span class="var">f</span>:
+    <span class="var">loaded_data</span> = <span class="var">json</span>.<span class="fn">load</span>(<span class="var">f</span>)
+
+<span class="com"># 3. Chuyển chuỗi qua lại (dumps &amp; loads)</span>
+<span class="var">json_str</span> = <span class="var">json</span>.<span class="fn">dumps</span>(<span class="var">data</span>)      <span class="com"># Dict -> str</span>
+<span class="var">parsed_dict</span> = <span class="var">json</span>.<span class="fn">loads</span>(<span class="var">json_str</span>) <span class="com"># str -> Dict</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 10: XỬ LÝ LỖI & NGOẠI LỆ -->
+      <!-- ========================================== -->
+      <section id="sec-exceptions" class="section-container" data-cat="files">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🛡️</span>
+            10. Xử Lý Lỗi & Ngoại Lệ (Exception Handling)
+          </h2>
+          <span class="card-badge cs">Defensive Programming</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 10.1: Cấu trúc Try Except Else Finally -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Khối Try - Except - Else - Finally</span>
+              <span class="card-badge">Try/Except</span>
+            </div>
+            <div class="card-body">
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">try</span>:
+    <span class="var">num</span> = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Nhập số nguyên: "</span>))
+    <span class="var">result</span> = <span class="num">100</span> / <span class="var">num</span>
+<span class="kwd">except</span> <span class="typ">ValueError</span>:
+    <span class="fn">print</span>(<span class="str">"Lỗi: Bạn phải nhập một số nguyên hợp lệ!"</span>)
+<span class="kwd">except</span> <span class="typ">ZeroDivisionError</span>:
+    <span class="fn">print</span>(<span class="str">"Lỗi: Không thể chia cho số 0!"</span>)
+<span class="kwd">except</span> <span class="typ">Exception</span> <span class="kwd">as</span> <span class="var">e</span>:
+    <span class="fn">print</span>(<span class="str">f"Lỗi không xác định: {<span class="var">e</span>}"</span>)
+<span class="kwd">else</span>:
+    <span class="fn">print</span>(<span class="str">f"Phép tính thành công! Kết quả = {<span class="var">result</span>}"</span>)
+<span class="kwd">finally</span>:
+    <span class="fn">print</span>(<span class="str">"Khối finally: Luôn luôn chạy dù có lỗi hay không."</span>)
+
+<span class="com"># Chủ động kích hoạt ngoại lệ bằng 'raise'</span>
+<span class="kwd">def</span> <span class="fn">set_age</span>(<span class="var">age</span>: <span class="typ">int</span>):
+    <span class="kwd">if</span> <span class="var">age</span> &lt; <span class="num">0</span>:
+        <span class="kwd">raise</span> <span class="typ">ValueError</span>(<span class="str">"Tuổi không được âm!"</span>)</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 10.2: Các lỗi CS hay gặp nhất -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Bảng Các Ngoại Lệ Phổ Biến</span>
+              <span class="card-badge">Errors</span>
+            </div>
+            <div class="card-body">
+              <div class="table-container">
+                <table class="cs-table">
+                  <thead>
+                    <tr><th>Ngoại lệ</th><th>Nguyên nhân gây ra</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>IndexError</code></td><td>Truy cập ngoài phạm vi index của List: <code>lst[99]</code></td></tr>
+                    <tr><td><code>KeyError</code></td><td>Tìm một Key không tồn tại trong Dict</td></tr>
+                    <tr><td><code>TypeError</code></td><td>Phép toán sai kiểu: <code>"3" + 5</code></td></tr>
+                    <tr><td><code>ValueError</code></td><td>Kiểu đúng nhưng giá trị không hợp lệ: <code>int("abc")</code></td></tr>
+                    <tr><td><code>NameError</code></td><td>Dùng một biến chưa được định nghĩa trước</td></tr>
+                    <tr><td><code>FileNotFoundError</code></td><td>Mở file không tồn tại ở chế độ đọc <code>'r'</code></td></tr>
+                    <tr><td><code>RecursionError</code></td><td>Đệ quy vô tận vượt quá độ sâu ngăn xếp (Stack Overflow)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 11: BUILT-IN & THƯ VIỆN TOÁN HỌC -->
+      <!-- ========================================== -->
+      <section id="sec-builtins" class="section-container" data-cat="functions">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🧮</span>
+            11. Hàm Tích Hợp (Built-ins) & Modules Tiêu Chuẩn
+          </h2>
+          <span class="card-badge w3">Thư viện có sẵn</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 11.1: Built-in Functions -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Hàm Built-in Tiện Ích Cao</span>
+              <span class="card-badge">Built-ins</span>
+            </div>
+            <div class="card-body">
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="var">nums</span> = [<span class="num">5</span>, <span class="num">12</span>, <span class="num">3</span>, <span class="num">8</span>, <span class="num">1</span>]
+
+<span class="fn">len</span>(<span class="var">nums</span>)        <span class="com"># 5 (độ dài mảng)</span>
+<span class="fn">min</span>(<span class="var">nums</span>)        <span class="com"># 1 (nhỏ nhất)</span>
+<span class="fn">max</span>(<span class="var">nums</span>)        <span class="com"># 12 (lớn nhất)</span>
+<span class="fn">sum</span>(<span class="var">nums</span>)        <span class="com"># 29 (tổng mảng)</span>
+<span class="fn">abs</span>(-<span class="num">42</span>)         <span class="com"># 42 (giá trị tuyệt đối)</span>
+<span class="fn">round</span>(<span class="num">3.14159</span>, <span class="num">2</span>)<span class="com"># 3.14 (làm tròn số thập phân)</span>
+
+<span class="com"># Kiểm tra điều kiện hàng loạt</span>
+<span class="fn">all</span>([<span class="var">x</span> &gt; <span class="num">0</span> <span class="kwd">for</span> <span class="var">x</span> <span class="kwd">in</span> <span class="var">nums</span>])   <span class="com"># True (nếu TẤT CẢ đều đúng)</span>
+<span class="fn">any</span>([<span class="var">x</span> &gt; <span class="num">10</span> <span class="kwd">for</span> <span class="var">x</span> <span class="kwd">in</span> <span class="var">nums</span>])  <span class="com"># True (nếu CÓ ÍT NHẤT 1 phần tử đúng)</span>
+
+<span class="com"># Map &amp; Filter kết hợp Lambda</span>
+<span class="var">evens</span> = <span class="fn">list</span>(<span class="fn">filter</span>(<span class="kwd">lambda</span> <span class="var">x</span>: <span class="var">x</span> % <span class="num">2</span> == <span class="num">0</span>, <span class="var">nums</span>)) <span class="com"># [12, 8]</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 11.2: Math & Random -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Module math & random</span>
+              <span class="card-badge">Modules</span>
+            </div>
+            <div class="card-body">
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">import</span> <span class="var">math</span>
+<span class="kwd">import</span> <span class="var">random</span>
+
+<span class="com"># 1. Module math</span>
+<span class="var">math</span>.<span class="fn">sqrt</span>(<span class="num">25</span>)        <span class="com"># 5.0 (Căn bậc hai)</span>
+<span class="var">math</span>.<span class="fn">ceil</span>(<span class="num">4.1</span>)       <span class="com"># 5 (Làm tròn lên)</span>
+<span class="var">math</span>.<span class="fn">floor</span>(<span class="num">4.9</span>)      <span class="com"># 4 (Làm tròn xuống)</span>
+<span class="var">math</span>.<span class="var">pi</span>              <span class="com"># 3.141592653589793</span>
+
+<span class="com"># 2. Module random</span>
+<span class="var">random</span>.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">10</span>)       <span class="com"># Số nguyên ngẫu nhiên từ 1 đến 10 [inclusive]</span>
+<span class="var">random</span>.<span class="fn">choice</span>([<span class="str">"A"</span>, <span class="str">"B"</span>, <span class="str">"C"</span>]) <span class="com"># Chọn ngẫu nhiên 1 phần tử</span>
+<span class="var">cards</span> = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
+<span class="var">random</span>.<span class="fn">shuffle</span>(<span class="var">cards</span>)       <span class="com"># Xáo trộn mảng trực tiếp</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 12: THUẬT TOÁN & BIG O COMPLEXITY -->
+      <!-- ========================================== -->
+      <section id="sec-algorithms" class="section-container" data-cat="cs">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🧠</span>
+            12. Thuật Toán CS & Độ Phức Tạp (Big O)
+          </h2>
+          <span class="card-badge cs">Cambridge 9618 Papers</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 12.1: Binary Search Code -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Tìm Kiếm Nhị Phân (Binary Search) - \(O(\log n)\)</span>
+              <span class="card-badge cs">Algorithm</span>
+            </div>
+            <div class="card-body">
+              <p>Điều kiện tiên quyết: <strong>Danh sách phải được sắp xếp trước</strong>. Mỗi bước chia đôi không gian tìm kiếm.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">def</span> <span class="fn">binary_search</span>(<span class="var">arr</span>: <span class="typ">list</span>, <span class="var">target</span>: <span class="typ">int</span>) -&gt; <span class="typ">int</span>:
+    <span class="var">low</span> = <span class="num">0</span>
+    <span class="var">high</span> = <span class="fn">len</span>(<span class="var">arr</span>) - <span class="num">1</span>
+
+    <span class="kwd">while</span> <span class="var">low</span> &lt;= <span class="var">high</span>:
+        <span class="var">mid</span> = (<span class="var">low</span> + <span class="var">high</span>) // <span class="num">2</span>
+        <span class="kwd">if</span> <span class="var">arr</span>[<span class="var">mid</span>] == <span class="var">target</span>:
+            <span class="kwd">return</span> <span class="var">mid</span>  <span class="com"># Tìm thấy tại chỉ số mid</span>
+        <span class="kwd">elif</span> <span class="var">arr</span>[<span class="var">mid</span>] &lt; <span class="var">target</span>:
+            <span class="var">low</span> = <span class="var">mid</span> + <span class="num">1</span>
+        <span class="kwd">else</span>:
+            <span class="var">high</span> = <span class="var">mid</span> - <span class="num">1</span>
+            
+    <span class="kwd">return</span> -<span class="num">1</span>  <span class="com"># Không tìm thấy</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 12.2: Bubble Sort Code -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Sắp Xếp Nổi Bọt (Bubble Sort) - \(O(n^2)\)</span>
+              <span class="card-badge cs">Sorting</span>
+            </div>
+            <div class="card-body">
+              <p>Thuật toán kinh điển trong đề thi Cambridge Paper 4 với cờ hiệu tối ưu hóa <code>swapped</code>:</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">def</span> <span class="fn">bubble_sort</span>(<span class="var">arr</span>: <span class="typ">list</span>) -&gt; <span class="typ">list</span>:
+    <span class="var">n</span> = <span class="fn">len</span>(<span class="var">arr</span>)
+    <span class="kwd">for</span> <span class="var">i</span> <span class="kwd">in</span> <span class="fn">range</span>(<span class="var">n</span> - <span class="num">1</span>):
+        <span class="var">swapped</span> = <span class="kwd">False</span>
+        <span class="kwd">for</span> <span class="var">j</span> <span class="kwd">in</span> <span class="fn">range</span>(<span class="var">n</span> - <span class="num">1</span> - <span class="var">i</span>):
+            <span class="kwd">if</span> <span class="var">arr</span>[<span class="var">j</span>] &gt; <span class="var">arr</span>[<span class="var">j</span> + <span class="num">1</span>]:
+                <span class="com"># Hoán đổi giá trị (Swap)</span>
+                <span class="var">arr</span>[<span class="var">j</span>], <span class="var">arr</span>[<span class="var">j</span> + <span class="num">1</span>] = <span class="var">arr</span>[<span class="var">j</span> + <span class="num">1</span>], <span class="var">arr</span>[<span class="var">j</span>]
+                <span class="var">swapped</span> = <span class="kwd">True</span>
+        <span class="kwd">if</span> <span class="kwd">not</span> <span class="var">swapped</span>:
+            <span class="kwd">break</span>  <span class="com"># Mảng đã có thứ tự, ngắt sớm O(n)</span>
+    <span class="kwd">return</span> <span class="var">arr</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Big O Cheat Sheet Table -->
+        <div class="card" style="margin-top: 1.25rem;">
+          <div class="card-header">
+            <span class="card-title">Bảng Tra Cứu Độ Phức Tạp Thời Gian (Big O Cheat Sheet)</span>
+            <span class="card-badge cs">Time Complexity</span>
+          </div>
+          <div class="card-body">
+            <div class="table-container">
+              <table class="cs-table">
+                <thead>
+                  <tr>
+                    <th>Cấu trúc dữ liệu / Thao tác</th>
+                    <th>Truy cập (Index)</th>
+                    <th>Tìm kiếm (Search)</th>
+                    <th>Chèn (Insertion)</th>
+                    <th>Xóa (Deletion)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Python List</strong> (Dynamic Array)</td>
+                    <td><span class="badge-o fast">\(O(1)\)</span></td>
+                    <td><span class="badge-o slow">\(O(n)\)</span></td>
+                    <td><span class="badge-o fast">\(O(1)\)</span> cuối / <span class="badge-o slow">\(O(n)\)</span> đầu</td>
+                    <td><span class="badge-o fast">\(O(1)\)</span> cuối / <span class="badge-o slow">\(O(n)\)</span> đầu</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Python Dict</strong> (Hash Map)</td>
+                    <td><span class="badge-o fast">\(O(1)\)</span></td>
+                    <td><span class="badge-o fast">\(O(1)\)</span> theo Key</td>
+                    <td><span class="badge-o fast">\(O(1)\)</span></td>
+                    <td><span class="badge-o fast">\(O(1)\)</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Python Set</strong> (Hash Table)</td>
+                    <td>N/A (không thứ tự)</td>
+                    <td><span class="badge-o fast">\(O(1)\)</span></td>
+                    <td><span class="badge-o fast">\(O(1)\)</span></td>
+                    <td><span class="badge-o fast">\(O(1)\)</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Binary Search</strong> (Mảng sắp xếp)</td>
+                    <td>N/A</td>
+                    <td><span class="badge-o fast">\(O(\log n)\)</span></td>
+                    <td><span class="badge-o slow">\(O(n)\)</span></td>
+                    <td><span class="badge-o slow">\(O(n)\)</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Python .sort()</strong> (Timsort)</td>
+                    <td colspan="4" style="text-align: center;">Thời gian: <span class="badge-o mid">\(O(n \log n)\)</span> | Không gian bộ nhớ: <span class="badge-o mid">\(O(n)\)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 13: ĐỐI CHIẾU MÃ GIẢ 9618 & PYTHON -->
+      <!-- ========================================== -->
+      <section id="sec-pseudocode" class="section-container" data-cat="cs">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🔄</span>
+            13. Bảng Đối Chiếu Cambridge Pseudocode 9618 ↔ Python
+          </h2>
+          <span class="card-badge cs">Đặc sản Cambridge CS</span>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Chuyển Đổi Nhanh Giữa Mã Giả Đề Thi & Mã Python Thực Thi</span>
+            <span class="card-badge cs">Paper 2 & Paper 4</span>
+          </div>
+          <div class="card-body">
+            <div class="table-container">
+              <table class="cs-table">
+                <thead>
+                  <tr>
+                    <th>Khái niệm</th>
+                    <th>Cambridge Pseudocode (9618)</th>
+                    <th>Python 3 Tương Đương</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Khai báo biến</td>
+                    <td><code>DECLARE Score : INTEGER</code></td>
+                    <td><code>score = 0  # int</code> (Không cần khai báo)</td>
+                  </tr>
+                  <tr>
+                    <td>Phép gán</td>
+                    <td><code>Total &lt;- 0</code> hoặc <code>Total := 0</code></td>
+                    <td><code>total = 0</code></td>
+                  </tr>
+                  <tr>
+                    <td>Nhập / Xuất</td>
+                    <td><code>INPUT UserAge<br>OUTPUT "Tuổi là: ", UserAge</code></td>
+                    <td><code>user_age = int(input())<br>print("Tuổi là:", user_age)</code></td>
+                  </tr>
+                  <tr>
+                    <td>Vòng lặp FOR</td>
+                    <td><code>FOR i &lt;- 1 TO 10<br>&nbsp;&nbsp;OUTPUT i<br>NEXT i</code></td>
+                    <td><code>for i in range(1, 11):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)</code></td>
+                  </tr>
+                  <tr>
+                    <td>Vòng lặp REPEAT...UNTIL</td>
+                    <td><code>REPEAT<br>&nbsp;&nbsp;x &lt;- x + 1<br>UNTIL x &gt;= 5</code></td>
+                    <td><code>while True:<br>&nbsp;&nbsp;&nbsp;&nbsp;x += 1<br>&nbsp;&nbsp;&nbsp;&nbsp;if x &gt;= 5: break</code></td>
+                  </tr>
+                  <tr>
+                    <td>Khai báo mảng 1D</td>
+                    <td><code>DECLARE Numbers : ARRAY[1:10] OF INTEGER</code></td>
+                    <td><code>numbers = [0] * 10  # 0-indexed: 0..9</code></td>
+                  </tr>
+                  <tr>
+                    <td>Mảng 2 chiều (2D Array)</td>
+                    <td><code>DECLARE Grid : ARRAY[1:3, 1:3] OF INTEGER</code></td>
+                    <td><code>grid = [[0]*3 for _ in range(3)]</code></td>
+                  </tr>
+                  <tr>
+                    <td>Thủ tục (Procedure)</td>
+                    <td><code>PROCEDURE Greet(Name : STRING)<br>&nbsp;&nbsp;OUTPUT "Hi", Name<br>ENDPROCEDURE</code></td>
+                    <td><code>def greet(name: str) -&gt; None:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Hi", name)</code></td>
+                  </tr>
+                  <tr>
+                    <td>Hàm trả về (Function)</td>
+                    <td><code>FUNCTION Add(a: INT, b: INT) RETURNS INT<br>&nbsp;&nbsp;RETURN a + b<br>ENDFUNCTION</code></td>
+                    <td><code>def add(a: int, b: int) -&gt; int:<br>&nbsp;&nbsp;&nbsp;&nbsp;return a + b</code></td>
+                  </tr>
+                  <tr>
+                    <td>Mở & Đọc tệp</td>
+                    <td><code>OPENFILE "data.txt" FOR READ<br>READFILE "data.txt", Line<br>CLOSEFILE "data.txt"</code></td>
+                    <td><code>with open("data.txt", "r") as f:<br>&nbsp;&nbsp;&nbsp;&nbsp;line = f.readline()</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 14: USER-DEFINED TYPES (CH 16)     -->
+      <!-- ========================================== -->
+      <section id="sec-ch16-types" class="section-container" data-cat="alevel">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🏷️</span>
+            14. Kiểu Dữ Liệu Tự Định Nghĩa (User-Defined Types - Chapter 16)
+          </h2>
+          <span class="card-badge cs">Paper 4 Core</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 14.1: Record Type in Python -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Mô Phỏng Kiểu Bản Ghi (Record) Bằng Class</span>
+              <span class="card-badge cs">Ch 16 & 26</span>
+            </div>
+            <div class="card-body">
+              <p>Python không có từ khóa <code>RECORD</code> như Pseudocode hay Pascal. Sách giáo khoa Cambridge 9618 chuẩn quy định: định nghĩa một <code>class</code> không chứa phương thức nào khác ngoài constructor <code>__init__(self)</code> gán giá trị mặc định cho các trường.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># Mô phỏng TYPE CarRecord từ sách Cambridge Worked Example 26.01</span>
+<span class="kwd">class</span> <span class="typ">CarRecord</span>:
+    <span class="kwd">def</span> <span class="fn">__init__</span>(<span class="var">self</span>):
+        <span class="var">self</span>.<span class="var">VehicleID</span> = <span class="str">""</span>              <span class="com"># STRING (Mã duy nhất / Khóa bản ghi)</span>
+        <span class="var">self</span>.<span class="var">Registration</span> = <span class="str">""</span>           <span class="com"># STRING (Biển số xe)</span>
+        <span class="var">self</span>.<span class="var">DateOfRegistration</span> = <span class="kwd">None</span>   <span class="com"># DATE</span>
+        <span class="var">self</span>.<span class="var">EngineSize</span> = <span class="num">0</span>              <span class="com"># INTEGER (Dung tích xi lanh)</span>
+        <span class="var">self</span>.<span class="var">PurchasePrice</span> = <span class="num">0.00</span>        <span class="com"># CURRENCY / REAL (Giá mua)</span>
+
+<span class="com"># Khởi tạo 1 bản ghi</span>
+<span class="var">ThisCar</span> = <span class="typ">CarRecord</span>()
+<span class="var">ThisCar</span>.<span class="var">VehicleID</span> = <span class="str">"VN-9618"</span>
+<span class="var">ThisCar</span>.<span class="var">EngineSize</span> = <span class="num">2500</span>
+
+<span class="com"># Khởi tạo mảng gồm 100 bản ghi (Array of Records)</span>
+<span class="var">Car</span> = [<span class="typ">CarRecord</span>() <span class="kwd">for</span> <span class="var">_</span> <span class="kwd">in</span> <span class="fn">range</span>(<span class="num">100</span>)]
+<span class="var">Car</span>[<span class="num">1</span>].<span class="var">EngineSize</span> = <span class="num">2500</span>  <span class="com"># Gán cho phần tử thứ 2 trong danh sách</span></code></pre>
+              </div>
+
+              <div class="alert-box cs-tip">
+                <span>💡 <strong>Điểm thi Paper 4:</strong> Khi đề bài yêu cầu "Declare a record structure to store data", hãy viết một class rỗng chỉ có <code>__init__</code> như trên. Đây là chuẩn chấm điểm 100% của giám khảo Cambridge.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 14.2: Enumerated & Pointer Types -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Kiểu Liệt Kê (Enumerated) & Con Trỏ (Pointer)</span>
+              <span class="card-badge cs">Ch 16</span>
+            </div>
+            <div class="card-body">
+              <p>Các kiểu dữ liệu phi nguyên thủy do người lập trình tự thiết kế:</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># 1. Kiểu liệt kê (Enumerated Types)</span>
+<span class="kwd">from</span> <span class="var">enum</span> <span class="kwd">import</span> <span class="typ">Enum</span>
+
+<span class="kwd">class</span> <span class="typ">Month</span>(<span class="typ">Enum</span>):
+    <span class="var">JAN</span> = <span class="num">1</span>
+    <span class="var">FEB</span> = <span class="num">2</span>
+    <span class="var">MAR</span> = <span class="num">3</span>
+    <span class="com"># ...</span>
+
+<span class="var">current_month</span> = <span class="typ">Month</span>.<span class="var">JAN</span>
+<span class="fn">print</span>(<span class="var">current_month</span>.<span class="var">name</span>, <span class="var">current_month</span>.<span class="var">value</span>)  <span class="com"># JAN 1</span>
+
+<span class="com"># 2. Con trỏ (Pointer Types) trong Python</span>
+<span class="com"># Python quản lý con trỏ ngầm (Reference Pointer).</span>
+<span class="com"># Giá trị NULL Pointer tương ứng với 'None' (hoặc -1 khi biểu diễn trên mảng index).</span>
+<span class="var">ptr</span> = <span class="kwd">None</span>
+<span class="kwd">if</span> <span class="var">ptr</span> <span class="kwd">is</span> <span class="kwd">None</span>:
+    <span class="fn">print</span>(<span class="str">"Con trỏ rỗng (Null pointer)"</span>)</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 15: ADTS - CẤU TRÚC DỮ LIỆU (CH 23) -->
+      <!-- ========================================== -->
+      <section id="sec-ch23-adts" class="section-container" data-cat="alevel">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">📦</span>
+            15. Cấu Trúc Dữ Liệu Nâng Cao (Abstract Data Types - Chapter 23)
+          </h2>
+          <span class="card-badge cs">Trọng tâm Paper 4</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 15.1: Stack ADT -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Ngăn Xếp (Stack ADT - LIFO) Cài Đặt Trên Mảng 1D</span>
+              <span class="card-badge cs">Section 23.08</span>
+            </div>
+            <div class="card-body">
+              <p>Mô hình vào sau - ra trước (Last In, First Out). Quản lý bằng <code>TopPointer</code> và <code>BasePointer</code>.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="var">MAX_STACK</span> = <span class="num">10</span>
+<span class="var">stack</span> = [<span class="kwd">None</span>] * <span class="var">MAX_STACK</span>
+<span class="var">base_pointer</span> = <span class="num">0</span>
+<span class="var">top_pointer</span> = -<span class="num">1</span>  <span class="com"># -1 nghĩa là stack đang rỗng</span>
+
+<span class="kwd">def</span> <span class="fn">is_full</span>() -&gt; <span class="typ">bool</span>:
+    <span class="kwd">return</span> <span class="var">top_pointer</span> == <span class="var">MAX_STACK</span> - <span class="num">1</span>
+
+<span class="kwd">def</span> <span class="fn">is_empty</span>() -&gt; <span class="typ">bool</span>:
+    <span class="kwd">return</span> <span class="var">top_pointer</span> &lt; <span class="var">base_pointer</span>
+
+<span class="kwd">def</span> <span class="fn">push</span>(<span class="var">new_item</span>) -&gt; <span class="typ">bool</span>:
+    <span class="kwd">global</span> <span class="var">top_pointer</span>
+    <span class="kwd">if</span> <span class="fn">is_full</span>():
+        <span class="fn">print</span>(<span class="str">"Lỗi: Ngăn xếp đã đầy (Stack Overflow)!"</span>)
+        <span class="kwd">return</span> <span class="kwd">False</span>
+    <span class="var">top_pointer</span> += <span class="num">1</span>
+    <span class="var">stack</span>[<span class="var">top_pointer</span>] = <span class="var">new_item</span>
+    <span class="kwd">return</span> <span class="kwd">True</span>
+
+<span class="kwd">def</span> <span class="fn">pop</span>():
+    <span class="kwd">global</span> <span class="var">top_pointer</span>
+    <span class="kwd">if</span> <span class="fn">is_empty</span>():
+        <span class="fn">print</span>(<span class="str">"Lỗi: Ngăn xếp rỗng (Stack Underflow)!"</span>)
+        <span class="kwd">return</span> <span class="kwd">None</span>
+    <span class="var">item</span> = <span class="var">stack</span>[<span class="var">top_pointer</span>]
+    <span class="var">top_pointer</span> -= <span class="num">1</span>
+    <span class="kwd">return</span> <span class="var">item</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 15.2: Circular Queue ADT -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Hàng Đợi Vòng Tròn (Circular Queue ADT - FIFO)</span>
+              <span class="card-badge cs">Section 23.09</span>
+            </div>
+            <div class="card-body">
+              <p>Mô hình vào trước - ra trước (First In, First Out). Dùng phép chia dư <code>% MAX_SIZE</code> để xoay vòng con trỏ, tận dụng tối đa vùng nhớ.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="var">MAX_QUEUE</span> = <span class="num">5</span>
+<span class="var">queue</span> = [<span class="kwd">None</span>] * <span class="var">MAX_QUEUE</span>
+<span class="var">head_pointer</span> = <span class="num">0</span>
+<span class="var">tail_pointer</span> = -<span class="num">1</span>
+<span class="var">num_items</span> = <span class="num">0</span>
+
+<span class="kwd">def</span> <span class="fn">enqueue</span>(<span class="var">new_item</span>) -&gt; <span class="typ">bool</span>:
+    <span class="kwd">global</span> <span class="var">tail_pointer</span>, <span class="var">num_items</span>
+    <span class="kwd">if</span> <span class="var">num_items</span> == <span class="var">MAX_QUEUE</span>:
+        <span class="fn">print</span>(<span class="str">"Hàng đợi đã đầy!"</span>)
+        <span class="kwd">return</span> <span class="kwd">False</span>
+    <span class="var">tail_pointer</span> = (<span class="var">tail_pointer</span> + <span class="num">1</span>) % <span class="var">MAX_QUEUE</span>  <span class="com"># Xoay vòng modulo</span>
+    <span class="var">queue</span>[<span class="var">tail_pointer</span>] = <span class="var">new_item</span>
+    <span class="var">num_items</span> += <span class="num">1</span>
+    <span class="kwd">return</span> <span class="kwd">True</span>
+
+<span class="kwd">def</span> <span class="fn">dequeue</span>():
+    <span class="kwd">global</span> <span class="var">head_pointer</span>, <span class="var">num_items</span>
+    <span class="kwd">if</span> <span class="var">num_items</span> == <span class="num">0</span>:
+        <span class="fn">print</span>(<span class="str">"Hàng đợi rỗng!"</span>)
+        <span class="kwd">return</span> <span class="kwd">None</span>
+    <span class="var">item</span> = <span class="var">queue</span>[<span class="var">head_pointer</span>]
+    <span class="var">head_pointer</span> = (<span class="var">head_pointer</span> + <span class="num">1</span>) % <span class="var">MAX_QUEUE</span>
+    <span class="var">num_items</span> -= <span class="num">1</span>
+    <span class="kwd">return</span> <span class="var">item</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 15.3: Linked List ADT with Arrays -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Danh Sách Liên Kết (Linked List) Cài Đặt Bằng Mảng</span>
+              <span class="card-badge cs">Section 23.06</span>
+            </div>
+            <div class="card-body">
+              <p>Mô phỏng con trỏ trên mảng theo quy cách đề thi Cambridge: Quản lý nút trống bằng <code>FreePointer</code> và nút bắt đầu bằng <code>HeadPointer</code>.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">class</span> <span class="typ">ListNode</span>:
+    <span class="kwd">def</span> <span class="fn">__init__</span>(<span class="var">self</span>, <span class="var">data</span>=<span class="kwd">None</span>, <span class="var">pointer</span>=-<span class="num">1</span>):
+        <span class="var">self</span>.<span class="var">data</span> = <span class="var">data</span>
+        <span class="var">self</span>.<span class="var">pointer</span> = <span class="var">pointer</span>  <span class="com"># Con trỏ tới vị trí node kế tiếp (-1 = rỗng)</span>
+
+<span class="com"># Khởi tạo mảng 10 nodes</span>
+<span class="var">SIZE</span> = <span class="num">10</span>
+<span class="var">linked_list</span> = [<span class="typ">ListNode</span>(<span class="kwd">None</span>, <span class="var">i</span> + <span class="num">1</span>) <span class="kwd">for</span> <span class="var">i</span> <span class="kwd">in</span> <span class="fn">range</span>(<span class="var">SIZE</span>)]
+<span class="var">linked_list</span>[-<span class="num">1</span>].<span class="var">pointer</span> = -<span class="num">1</span>  <span class="com"># Nút cuối trỏ về NULL (-1)</span>
+<span class="var">head_pointer</span> = -<span class="num">1</span>             <span class="com"># Bắt đầu danh sách</span>
+<span class="var">free_pointer</span> = <span class="num">0</span>              <span class="com"># Vị trí node trống đầu tiên</span>
+
+<span class="kwd">def</span> <span class="fn">insert_node</span>(<span class="var">new_item</span>):
+    <span class="kwd">global</span> <span class="var">head_pointer</span>, <span class="var">free_pointer</span>
+    <span class="kwd">if</span> <span class="var">free_pointer</span> == -<span class="num">1</span>:
+        <span class="fn">print</span>(<span class="str">"Danh sách đã đầy!"</span>); <span class="kwd">return</span> <span class="kwd">False</span>
+    
+    <span class="com"># Lấy node từ free list</span>
+    <span class="var">new_idx</span> = <span class="var">free_pointer</span>
+    <span class="var">free_pointer</span> = <span class="var">linked_list</span>[<span class="var">new_idx</span>].<span class="var">pointer</span>
+    <span class="var">linked_list</span>[<span class="var">new_idx</span>].<span class="var">data</span> = <span class="var">new_item</span>
+
+    <span class="com"># Tìm vị trí chèn theo thứ tự tăng dần</span>
+    <span class="var">prev</span>, <span class="var">curr</span> = -<span class="num">1</span>, <span class="var">head_pointer</span>
+    <span class="kwd">while</span> <span class="var">curr</span> != -<span class="num">1</span> <span class="kwd">and</span> <span class="var">linked_list</span>[<span class="var">curr</span>].<span class="var">data</span> &lt; <span class="var">new_item</span>:
+        <span class="var">prev</span> = <span class="var">curr</span>
+        <span class="var">curr</span> = <span class="var">linked_list</span>[<span class="var">curr</span>].<span class="var">pointer</span>
+
+    <span class="kwd">if</span> <span class="var">prev</span> == -<span class="num">1</span>:  <span class="com"># Chèn đầu</span>
+        <span class="var">linked_list</span>[<span class="var">new_idx</span>].<span class="var">pointer</span> = <span class="var">head_pointer</span>
+        <span class="var">head_pointer</span> = <span class="var">new_idx</span>
+    <span class="kwd">else</span>:            <span class="com"># Chèn giữa hoặc cuối</span>
+        <span class="var">linked_list</span>[<span class="var">new_idx</span>].<span class="var">pointer</span> = <span class="var">linked_list</span>[<span class="var">prev</span>].<span class="var">pointer</span>
+        <span class="var">linked_list</span>[<span class="var">prev</span>].<span class="var">pointer</span> = <span class="var">new_idx</span>
+    <span class="kwd">return</span> <span class="kwd">True</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 15.4: Binary Search Tree (BST) -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Cây Nhị Phân Tìm Kiếm (Binary Search Tree - BST)</span>
+              <span class="card-badge cs">Section 23.07</span>
+            </div>
+            <div class="card-body">
+              <p>Mỗi nút lưu trữ: con trỏ trái (nhỏ hơn), dữ liệu và con trỏ phải (lớn hơn). Duyệt cây theo thứ tự <strong>In-Order (Trái - Gốc - Phải)</strong> cho ra kết quả sắp xếp tăng dần!</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">class</span> <span class="typ">TreeNode</span>:
+    <span class="kwd">def</span> <span class="fn">__init__</span>(<span class="var">self</span>, <span class="var">data</span>=<span class="kwd">None</span>):
+        <span class="var">self</span>.<span class="var">left_pointer</span> = -<span class="num">1</span>
+        <span class="var">self</span>.<span class="var">data</span> = <span class="var">data</span>
+        <span class="var">self</span>.<span class="var">right_pointer</span> = -<span class="num">1</span>
+
+<span class="var">tree</span> = [<span class="typ">TreeNode</span>() <span class="kwd">for</span> <span class="var">_</span> <span class="kwd">in</span> <span class="fn">range</span>(<span class="num">20</span>)]
+<span class="var">root_pointer</span> = -<span class="num">1</span>
+<span class="var">free_pointer</span> = <span class="num">0</span>
+
+<span class="com"># Duyệt In-Order đệ quy (In ra danh sách đã sắp xếp)</span>
+<span class="kwd">def</span> <span class="fn">in_order_traversal</span>(<span class="var">node_idx</span>):
+    <span class="kwd">if</span> <span class="var">node_idx</span> != -<span class="num">1</span>:
+        <span class="fn">in_order_traversal</span>(<span class="var">tree</span>[<span class="var">node_idx</span>].<span class="var">left_pointer</span>)   <span class="com"># Duyệt nhánh trái</span>
+        <span class="fn">print</span>(<span class="var">tree</span>[<span class="var">node_idx</span>].<span class="var">data</span>, <span class="var">end</span>=<span class="str">" "</span>)              <span class="com"># Thăm gốc</span>
+        <span class="fn">in_order_traversal</span>(<span class="var">tree</span>[<span class="var">node_idx</span>].<span class="var">right_pointer</span>)  <span class="com"># Duyệt nhánh phải</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 15.5: Insertion Sort -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Sắp Xếp Chèn (Insertion Sort - Task 23.03)</span>
+              <span class="card-badge cs">Section 23.03</span>
+            </div>
+            <div class="card-body">
+              <p>Mô phỏng cách sắp xếp bài trên tay: rút từng lá bài chưa sắp xếp và chèn lùi vào vị trí chính xác trong phần đã sắp xếp.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">def</span> <span class="fn">insertion_sort</span>(<span class="var">arr</span>: <span class="typ">list</span>) -&gt; <span class="typ">list</span>:
+    <span class="kwd">for</span> <span class="var">i</span> <span class="kwd">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="fn">len</span>(<span class="var">arr</span>)):
+        <span class="var">key</span> = <span class="var">arr</span>[<span class="var">i</span>]
+        <span class="var">j</span> = <span class="var">i</span> - <span class="num">1</span>
+        <span class="com"># Di chuyển các phần tử lớn hơn key về sau 1 vị trí</span>
+        <span class="kwd">while</span> <span class="var">j</span> &gt;= <span class="num">0</span> <span class="kwd">and</span> <span class="var">arr</span>[<span class="var">j</span>] &gt; <span class="var">key</span>:
+            <span class="var">arr</span>[<span class="var">j</span> + <span class="num">1</span>] = <span class="var">arr</span>[<span class="var">j</span>]
+            <span class="var">j</span> -= <span class="num">1</span>
+        <span class="var">arr</span>[<span class="var">j</span> + <span class="num">1</span>] = <span class="var">key</span>
+    <span class="kwd">return</span> <span class="var">arr</span>
+
+<span class="com"># Độ phức tạp: Tốt nhất O(n), Xấu nhất O(n^2), Bộ nhớ O(1) in-place</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 16: ĐỆ QUY CHUYÊN SÂU (CH 24)       -->
+      <!-- ========================================== -->
+      <section id="sec-ch24-recursion" class="section-container" data-cat="alevel">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🔁</span>
+            16. Kỹ Thuật Đệ Quy & Ngăn Xếp Lệnh (Recursion - Chapter 24)
+          </h2>
+          <span class="card-badge cs">Paper 3 & Paper 4</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 16.1: Recursive Rules & Call Stack -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">3 Yếu Tố Bắt Buộc & Bảng Vết Call Stack</span>
+              <span class="card-badge cs">Call Stack</span>
+            </div>
+            <div class="card-body">
+              <p>Mỗi lần gọi đệ quy, Python cấp phát một Stack Frame trên vùng nhớ Call Stack (chứa địa chỉ trả về, tham số và biến cục bộ). Khi chạm Base Case, các khung ngăn xếp được hoàn trả theo thứ tự LIFO.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">def</span> <span class="fn">factorial</span>(<span class="var">n</span>: <span class="typ">int</span>) -&gt; <span class="typ">int</span>:
+    <span class="com"># 1. Base Case (Điều kiện dừng chặn đứng vô hạn)</span>
+    <span class="kwd">if</span> <span class="var">n</span> &lt;= <span class="num">1</span>:
+        <span class="kwd">return</span> <span class="num">1</span>
+    <span class="com"># 2. Recursive Step (Gọi chính nó với bài toán nhỏ hơn)</span>
+    <span class="kwd">else</span>:
+        <span class="kwd">return</span> <span class="var">n</span> * <span class="fn">factorial</span>(<span class="var">n</span> - <span class="num">1</span>)
+
+<span class="com"># Kiểm tra và tăng giới hạn độ sâu đệ quy trong Python</span>
+<span class="kwd">import</span> <span class="var">sys</span>
+<span class="fn">print</span>(<span class="var">sys</span>.<span class="fn">getrecursionlimit</span>())  <span class="com"># Mặc định là 1000</span>
+<span class="var">sys</span>.<span class="fn">setrecursionlimit</span>(<span class="num">2000</span>)     <span class="com"># Nâng giới hạn khi cần</span></code></pre>
+              </div>
+
+              <div class="alert-box warn">
+                <span>⚠️ <strong>Lỗi RecursionError:</strong> Nếu thiếu Base Case hoặc gọi đệ quy quá sâu (> 1000 lần), Python sẽ ném lỗi <code>RecursionError: maximum recursion depth exceeded</code> để ngăn chặn sập tiến trình hệ điều hành (Stack Overflow).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 16.2: Classic Recursive Algorithms -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Các Bài Toán Đệ Quy Thường Gặp Trong Đề Thi</span>
+              <span class="card-badge cs">Patterns</span>
+            </div>
+            <div class="card-body">
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># 1. Tìm kiếm nhị phân đệ quy (Recursive Binary Search)</span>
+<span class="kwd">def</span> <span class="fn">binary_search_rec</span>(<span class="var">arr</span>, <span class="var">low</span>, <span class="var">high</span>, <span class="var">target</span>):
+    <span class="kwd">if</span> <span class="var">low</span> &gt; <span class="var">high</span>:
+        <span class="kwd">return</span> -<span class="num">1</span>  <span class="com"># Base Case 1: Không tìm thấy</span>
+    <span class="var">mid</span> = (<span class="var">low</span> + <span class="var">high</span>) // <span class="num">2</span>
+    <span class="kwd">if</span> <span class="var">arr</span>[<span class="var">mid</span>] == <span class="var">target</span>:
+        <span class="kwd">return</span> <span class="var">mid</span> <span class="com"># Base Case 2: Tìm thấy</span>
+    <span class="kwd">elif</span> <span class="var">arr</span>[<span class="var">mid</span>] &lt; <span class="var">target</span>:
+        <span class="kwd">return</span> <span class="fn">binary_search_rec</span>(<span class="var">arr</span>, <span class="var">mid</span> + <span class="num">1</span>, <span class="var">high</span>, <span class="var">target</span>)
+    <span class="kwd">else</span>:
+        <span class="kwd">return</span> <span class="fn">binary_search_rec</span>(<span class="var">arr</span>, <span class="var">low</span>, <span class="var">mid</span> - <span class="num">1</span>, <span class="var">target</span>)
+
+<span class="com"># 2. Tính lũy thừa nhanh O(log n)</span>
+<span class="kwd">def</span> <span class="fn">power</span>(<span class="var">base</span>: <span class="typ">int</span>, <span class="var">exp</span>: <span class="typ">int</span>) -&gt; <span class="typ">int</span>:
+    <span class="kwd">if</span> <span class="var">exp</span> == <span class="num">0</span>: <span class="kwd">return</span> <span class="num">1</span>
+    <span class="kwd">if</span> <span class="var">exp</span> % <span class="num">2</span> == <span class="num">0</span>:
+        <span class="var">half</span> = <span class="fn">power</span>(<span class="var">base</span>, <span class="var">exp</span> // <span class="num">2</span>)
+        <span class="kwd">return</span> <span class="var">half</span> * <span class="var">half</span>
+    <span class="kwd">return</span> <span class="var">base</span> * <span class="fn">power</span>(<span class="var">base</span>, <span class="var">exp</span> - <span class="num">1</span>)</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 17: NHỊ PHÂN, PICKLE & SEEK (CH 26) -->
+      <!-- ========================================== -->
+      <section id="sec-ch26-files" class="section-container" data-cat="alevel">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">💾</span>
+            17. Xử Lý Tệp Nhị Phân & Truy Xuất Trực Tiếp (Chapter 26)
+          </h2>
+          <span class="card-badge cs">Pickle & Seek</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 17.1: Sequential File with Pickle -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Xử Lý Tệp Nhị Phân Tuần Tự (Module pickle)</span>
+              <span class="card-badge cs">Section 26.02</span>
+            </div>
+            <div class="card-body">
+              <p>Tuần tự hóa cả đối tượng (Record/Object) ra đĩa. Kỹ thuật bắt <code>EOFError</code> để đọc hết tệp mà không bị crash chương trình.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">import</span> <span class="var">pickle</span>
+
+<span class="com"># 1. Ghi tuần tự mảng Record vào tệp nhị phân (.DAT)</span>
+<span class="var">car_file</span> = <span class="fn">open</span>(<span class="str">'CarFile.DAT'</span>, <span class="str">'wb'</span>)  <span class="com"># 'wb' = Write Binary</span>
+<span class="kwd">for</span> <span class="var">i</span> <span class="kwd">in</span> <span class="fn">range</span>(<span class="num">100</span>):
+    <span class="var">pickle</span>.<span class="fn">dump</span>(<span class="var">Car</span>[<span class="var">i</span>], <span class="var">car_file</span>)     <span class="com"># Ghi nguyên vẹn 1 đối tượng Record</span>
+<span class="var">car_file</span>.<span class="fn">close</span>()
+
+<span class="com"># 2. Đọc toàn bộ bản ghi từ tệp nhị phân với vòng lặp EOF</span>
+<span class="var">car_file</span> = <span class="fn">open</span>(<span class="str">'CarFile.DAT'</span>, <span class="str">'rb'</span>)  <span class="com"># 'rb' = Read Binary</span>
+<span class="var">LoadedCars</span> = []
+<span class="kwd">while</span> <span class="kwd">True</span>:
+    <span class="kwd">try</span>:
+        <span class="var">record</span> = <span class="var">pickle</span>.<span class="fn">load</span>(<span class="var">car_file</span>)
+        <span class="var">LoadedCars</span>.<span class="fn">append</span>(<span class="var">record</span>)
+    <span class="kwd">except</span> <span class="typ">EOFError</span>:  <span class="com"># End Of File: Dấu hiệu đã đọc hết tệp</span>
+        <span class="kwd">break</span>
+<span class="var">car_file</span>.<span class="fn">close</span>()</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 17.2: Random Access Files -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Truy Xuất Trực Tiếp Bằng Seek & Kích Thước Record</span>
+              <span class="card-badge cs">Random Access</span>
+            </div>
+            <div class="card-body">
+              <p>Di chuyển con trỏ tệp trực tiếp đến địa chỉ byte bằng <code>f.seek(address)</code>. Công thức tính địa chỉ byte cho bản ghi thứ $n$ có kích thước $S$ bytes:</p>
+              <p>$$	ext{Address} = (n - 1) 	imes S + 1$$</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">import</span> <span class="var">pickle</span>
+
+<span class="var">RECORD_SIZE</span> = <span class="num">58</span>  <span class="com"># Kích thước mỗi bản ghi (Bytes)</span>
+
+<span class="kwd">def</span> <span class="fn">save_record_direct</span>(<span class="var">slot_number</span>: <span class="typ">int</span>, <span class="var">car_obj</span>):
+    <span class="com"># Mở chế độ đọc/ghi nhị phân 'rb+'</span>
+    <span class="kwd">with</span> <span class="fn">open</span>(<span class="str">'CarFile.DAT'</span>, <span class="str">'rb+'</span>) <span class="kwd">as</span> <span class="var">f</span>:
+        <span class="var">address</span> = (<span class="var">slot_number</span> - <span class="num">1</span>) * <span class="var">RECORD_SIZE</span>
+        <span class="var">f</span>.<span class="fn">seek</span>(<span class="var">address</span>)             <span class="com"># Nhảy ngay tới vị trí cần ghi</span>
+        <span class="var">pickle</span>.<span class="fn">dump</span>(<span class="var">car_obj</span>, <span class="var">f</span>)
+
+<span class="kwd">def</span> <span class="fn">read_record_direct</span>(<span class="var">slot_number</span>: <span class="typ">int</span>):
+    <span class="kwd">with</span> <span class="fn">open</span>(<span class="str">'CarFile.DAT'</span>, <span class="str">'rb'</span>) <span class="kwd">as</span> <span class="var">f</span>:
+        <span class="var">address</span> = (<span class="var">slot_number</span> - <span class="num">1</span>) * <span class="var">RECORD_SIZE</span>
+        <span class="var">f</span>.<span class="fn">seek</span>(<span class="var">address</span>)
+        <span class="kwd">return</span> <span class="var">pickle</span>.<span class="fn">load</span>(<span class="var">f</span>)       <span class="com"># Đọc bản ghi tại vị trí chỉ định O(1)</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 18: OOP NÂNG CAO & CONTAINMENT (CH 27) -->
+      <!-- ========================================== -->
+      <section id="sec-ch27-oop-adv" class="section-container" data-cat="alevel">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🏛️</span>
+            18. OOP Nâng Cao, Kế Thừa & Containment (Chapter 27)
+          </h2>
+          <span class="card-badge cs">Paper 4 Long Coding Question</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 18.1: Encapsulation & Properties -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Đóng Gói & 2 Cách Viết Properties Theo Sách CS</span>
+              <span class="card-badge cs">Section 27.03</span>
+            </div>
+            <div class="card-body">
+              <p>Thuộc tính Private có tiền tố <code>__</code>. Có 2 phong cách định nghĩa thuộc tính:</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">class</span> <span class="typ">Car</span>:
+    <span class="kwd">def</span> <span class="fn">__init__</span>(<span class="var">self</span>, <span class="var">vehicle_id</span>: <span class="typ">str</span>, <span class="var">engine_size</span>: <span class="typ">int</span>):
+        <span class="var">self</span>.<span class="var">__VehicleID</span> = <span class="var">vehicle_id</span>   <span class="com"># Private attribute</span>
+        <span class="var">self</span>.<span class="var">__EngineSize</span> = <span class="var">engine_size</span>
+        <span class="var">self</span>.<span class="var">__PurchasePrice</span> = <span class="num">0.00</span>
+
+    <span class="com"># Cách 1: Getter & Setter truyền thống (Chuẩn đề thi)</span>
+    <span class="kwd">def</span> <span class="fn">get_vehicle_id</span>(<span class="var">self</span>) -&gt; <span class="typ">str</span>:
+        <span class="kwd">return</span> <span class="var">self</span>.<span class="var">__VehicleID</span>
+
+    <span class="kwd">def</span> <span class="fn">set_purchase_price</span>(<span class="var">self</span>, <span class="var">price</span>: <span class="typ">float</span>):
+        <span class="kwd">if</span> <span class="var">price</span> &gt;= <span class="num">0</span>: <span class="var">self</span>.<span class="var">__PurchasePrice</span> = <span class="var">price</span>
+
+    <span class="com"># Cách 2: Decorator @property (Chuẩn Python hiện đại trong sách)</span>
+    <span class="var">@property</span>
+    <span class="kwd">def</span> <span class="fn">PurchasePrice</span>(<span class="var">self</span>) -&gt; <span class="typ">float</span>:
+        <span class="kwd">return</span> <span class="var">self</span>.<span class="var">__PurchasePrice</span>
+
+    <span class="var">@PurchasePrice</span>.<span class="fn">setter</span>
+    <span class="kwd">def</span> <span class="fn">PurchasePrice</span>(<span class="var">self</span>, <span class="var">val</span>: <span class="typ">float</span>):
+        <span class="var">self</span>.<span class="var">__PurchasePrice</span> = <span class="var">val</span></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 18.2: Containment / Aggregation -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Quan Hệ Thành Phần / Kết Hợp (Containment - "Has-a")</span>
+              <span class="card-badge cs">Section 27.07</span>
+            </div>
+            <div class="card-body">
+              <p>Khác với Kế thừa (Inheritance - "Is-a"), Containment là quan hệ một đối tượng lớn chứa một tập hợp các đối tượng thành phần (Ví dụ: <code>Course</code> chứa danh sách các <code>Lesson</code> và <code>Assessment</code>).</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">class</span> <span class="typ">Lesson</span>:
+    <span class="kwd">def</span> <span class="fn">__init__</span>(<span class="var">self</span>, <span class="var">title</span>: <span class="typ">str</span>, <span class="var">duration</span>: <span class="typ">int</span>, <span class="var">lab</span>: <span class="typ">bool</span>):
+        <span class="var">self</span>.<span class="var">__title</span> = <span class="var">title</span>
+        <span class="var">self</span>.<span class="var">__duration</span> = <span class="var">duration</span>
+        <span class="var">self</span>.<span class="var">__requires_lab</span> = <span class="var">lab</span>
+
+<span class="kwd">class</span> <span class="typ">Assessment</span>:
+    <span class="kwd">def</span> <span class="fn">__init__</span>(<span class="var">self</span>, <span class="var">title</span>: <span class="typ">str</span>, <span class="var">max_marks</span>: <span class="typ">int</span>):
+        <span class="var">self</span>.<span class="var">__title</span> = <span class="var">title</span>
+        <span class="var">self</span>.<span class="var">__max_marks</span> = <span class="var">max_marks</span>
+
+<span class="kwd">class</span> <span class="typ">Course</span>:
+    <span class="kwd">def</span> <span class="fn">__init__</span>(<span class="var">self</span>, <span class="var">name</span>: <span class="typ">str</span>):
+        <span class="var">self</span>.<span class="var">__course_name</span> = <span class="var">name</span>
+        <span class="var">self</span>.<span class="var">__lessons</span> = []         <span class="com"># Chứa tối đa 50 đối tượng Lesson</span>
+        <span class="var">self</span>.<span class="var">__assessment</span> = <span class="kwd">None</span>    <span class="com"># Chứa 1 đối tượng Assessment</span>
+
+    <span class="kwd">def</span> <span class="fn">add_lesson</span>(<span class="var">self</span>, <span class="var">title</span>, <span class="var">duration</span>, <span class="var">lab</span>):
+        <span class="var">self</span>.<span class="var">__lessons</span>.<span class="fn">append</span>(<span class="typ">Lesson</span>(<span class="var">title</span>, <span class="var">duration</span>, <span class="var">lab</span>))
+
+    <span class="kwd">def</span> <span class="fn">add_assessment</span>(<span class="var">self</span>, <span class="var">title</span>, <span class="var">max_marks</span>):
+        <span class="var">self</span>.<span class="var">__assessment</span> = <span class="typ">Assessment</span>(<span class="var">title</span>, <span class="var">max_marks</span>)</code></pre>
+              </div>
+
+              <div class="alert-box cs-tip">
+                <span>🎓 <strong>Thu gom rác (Garbage Collection):</strong> Python tự động quản lý bộ nhớ Private Heap bằng cơ chế Đếm tham chiếu (Reference Counting) kết hợp bộ dò chu trình rác (Generational GC), lập trình viên không cần giải phóng bộ nhớ thủ công như C/C++.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 19: THAO TÁC BIT (CH 28)           -->
+      <!-- ========================================== -->
+      <section id="sec-ch28-bitwise" class="section-container" data-cat="alevel">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">🎛️</span>
+            19. Thao Tác Bit & Low-Level Programming (Chapter 28)
+          </h2>
+          <span class="card-badge cs">Bit Masking</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 19.1: 6 Bitwise Operators -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Bảng 6 Toán Tử Bitwise Trong Python</span>
+              <span class="card-badge cs">Operators</span>
+            </div>
+            <div class="card-body">
+              <div class="table-container">
+                <table class="cs-table">
+                  <thead>
+                    <tr><th>Toán tử</th><th>Tên gọi</th><th>Ví dụ nhị phân</th><th>Kết quả</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>&amp;</code></td><td>Bitwise AND</td><td><code>0b1100 &amp; 0b1010</code></td><td><code>0b1000 (8)</code></td></tr>
+                    <tr><td><code>|</code></td><td>Bitwise OR</td><td><code>0b1100 | 0b1010</code></td><td><code>0b1110 (14)</code></td></tr>
+                    <tr><td><code>^</code></td><td>Bitwise XOR</td><td><code>0b1100 ^ 0b1010</code></td><td><code>0b0110 (6)</code></td></tr>
+                    <tr><td><code>~</code></td><td>Bitwise NOT</td><td><code>~0b00000101</code></td><td><code>-6 (Two's comp)</code></td></tr>
+                    <tr><td><code>&lt;&lt;</code></td><td>Dịch trái (x 2^n)</td><td><code>0b0011 &lt;&lt; 2</code></td><td><code>0b1100 (12)</code></td></tr>
+                    <tr><td><code>&gt;&gt;</code></td><td>Dịch phải (// 2^n)</td><td><code>0b1100 &gt;&gt; 2</code></td><td><code>0b0011 (3)</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 19.2: 4 Bit Masking Recipes -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">4 Thao Tác Mặt Nạ Bit (Bit Masking Recipes)</span>
+              <span class="card-badge cs">Trọng tâm thi</span>
+            </div>
+            <div class="card-body">
+              <p>Mặt nạ bit (Mask) cho phép kiểm tra, bật hoặc tắt các cờ trạng thái (Status Flags) tại bit thứ $n$ (tính từ 0 từ phải sang trái):</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="com"># 1. Kiểm tra bit thứ n có đang BẬT (1) hay không</span>
+<span class="kwd">def</span> <span class="fn">is_bit_set</span>(<span class="var">number</span>: <span class="typ">int</span>, <span class="var">n</span>: <span class="typ">int</span>) -&gt; <span class="typ">bool</span>:
+    <span class="kwd">return</span> (<span class="var">number</span> &amp; (<span class="num">1</span> &lt;&lt; <span class="var">n</span>)) != <span class="num">0</span>
+
+<span class="com"># 2. Bật bit thứ n thành 1 (Set Bit)</span>
+<span class="kwd">def</span> <span class="fn">set_bit</span>(<span class="var">number</span>: <span class="typ">int</span>, <span class="var">n</span>: <span class="typ">int</span>) -&gt; <span class="typ">int</span>:
+    <span class="kwd">return</span> <span class="var">number</span> | (<span class="num">1</span> &lt;&lt; <span class="var">n</span>)
+
+<span class="com"># 3. Tắt bit thứ n thành 0 (Clear Bit)</span>
+<span class="kwd">def</span> <span class="fn">clear_bit</span>(<span class="var">number</span>: <span class="typ">int</span>, <span class="var">n</span>: <span class="typ">int</span>) -&gt; <span class="typ">int</span>:
+    <span class="kwd">return</span> <span class="var">number</span> &amp; ~(<span class="num">1</span> &lt;&lt; <span class="var">n</span>)
+
+<span class="com"># 4. Đảo bit thứ n: 0 -&gt; 1, 1 -&gt; 0 (Toggle Bit)</span>
+<span class="kwd">def</span> <span class="fn">toggle_bit</span>(<span class="var">number</span>: <span class="typ">int</span>, <span class="var">n</span>: <span class="typ">int</span>) -&gt; <span class="typ">int</span>:
+    <span class="kwd">return</span> <span class="var">number</span> ^ (<span class="num">1</span> &lt;&lt; <span class="var">n</span>)</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SECTION 20: RPN & HASH TABLES (CH 20 & 23) -->
+      <!-- ========================================== -->
+      <section id="sec-ch20-rpn" class="section-container" data-cat="alevel">
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="section-icon">📐</span>
+            20. Biểu Thức Hậu Tố (RPN) & Bảng Băm (Chapters 20 & 23)
+          </h2>
+          <span class="card-badge cs">Algorithms</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 20.1: Reverse Polish Notation Evaluation -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Tính Giá Trị Biểu Thức Hậu Tố RPN Bằng Stack</span>
+              <span class="card-badge cs">Chapter 20</span>
+            </div>
+            <div class="card-body">
+              <p>Biểu thức RPN (Reverse Polish Notation) không cần dấu ngoặc. Ví dụ: biểu thức trung tố <code>(3 + 4) * 2</code> viết thành RPN là <code>3 4 + 2 *</code>.</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="kwd">def</span> <span class="fn">evaluate_rpn</span>(<span class="var">tokens</span>: <span class="typ">list</span>) -&gt; <span class="typ">int</span>:
+    <span class="var">stack</span> = []
+    <span class="kwd">for</span> <span class="var">token</span> <span class="kwd">in</span> <span class="var">tokens</span>:
+        <span class="kwd">if</span> <span class="var">token</span> <span class="kwd">in</span> [<span class="str">'+'</span>, <span class="str">'-'</span>, <span class="str">'*'</span>, <span class="str">'/'</span>]:
+            <span class="com"># Lấy 2 toán hạng trên đỉnh ngăn xếp (Lưu ý thứ tự b rồi a)</span>
+            <span class="var">b</span> = <span class="var">stack</span>.<span class="fn">pop</span>()
+            <span class="var">a</span> = <span class="var">stack</span>.<span class="fn">pop</span>()
+            <span class="kwd">if</span> <span class="var">token</span> == <span class="str">'+'</span>: <span class="var">res</span> = <span class="var">a</span> + <span class="var">b</span>
+            <span class="kwd">elif</span> <span class="var">token</span> == <span class="str">'-'</span>: <span class="var">res</span> = <span class="var">a</span> - <span class="var">b</span>
+            <span class="kwd">elif</span> <span class="var">token</span> == <span class="str">'*'</span>: <span class="var">res</span> = <span class="var">a</span> * <span class="var">b</span>
+            <span class="kwd">elif</span> <span class="var">token</span> == <span class="str">'/'</span>: <span class="var">res</span> = <span class="var">a</span> // <span class="var">b</span>
+            <span class="var">stack</span>.<span class="fn">append</span>(<span class="var">res</span>)
+        <span class="kwd">else</span>:
+            <span class="var">stack</span>.<span class="fn">append</span>(<span class="fn">int</span>(<span class="var">token</span>))  <span class="com"># Toán hạng -> Push vào stack</span>
+    <span class="kwd">return</span> <span class="var">stack</span>.<span class="fn">pop</span>()
+
+<span class="com"># In ra 14: (3 + 4) * 2</span>
+<span class="fn">print</span>(<span class="fn">evaluate_rpn</span>([<span class="str">'3'</span>, <span class="str">'4'</span>, <span class="str">'+'</span>, <span class="str">'2'</span>, <span class="str">'*'</span>]))</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 20.2: Hash Table with Linear Probing -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Bảng Băm & Xử Lý Va Chạm Bằng Dò Tuyến Tính</span>
+              <span class="card-badge cs">Section 23.11</span>
+            </div>
+            <div class="card-body">
+              <p>Hàm băm tính địa chỉ: <code>address = key % table_size</code>. Khi xảy ra va chạm (Collision), dò sang ô trống tiếp theo (Linear Probing).</p>
+
+              <div class="code-block-wrapper">
+                <div class="code-block-header">
+                  <span>python</span>
+                  <button class="btn-copy">📋 Copy</button>
+                </div>
+                <pre class="code-block"><code><span class="var">TABLE_SIZE</span> = <span class="num">10</span>
+<span class="var">hash_table</span> = [<span class="kwd">None</span>] * <span class="var">TABLE_SIZE</span>
+
+<span class="kwd">def</span> <span class="fn">hash_func</span>(<span class="var">key</span>: <span class="typ">int</span>) -&gt; <span class="typ">int</span>:
+    <span class="kwd">return</span> <span class="var">key</span> % <span class="var">TABLE_SIZE</span>
+
+<span class="kwd">def</span> <span class="fn">hash_insert</span>(<span class="var">key</span>: <span class="typ">int</span>, <span class="var">value</span>):
+    <span class="var">addr</span> = <span class="fn">hash_func</span>(<span class="var">key</span>)
+    <span class="var">start_addr</span> = <span class="var">addr</span>
+    <span class="kwd">while</span> <span class="var">hash_table</span>[<span class="var">addr</span>] <span class="kwd">is not</span> <span class="kwd">None</span>:
+        <span class="var">addr</span> = (<span class="var">addr</span> + <span class="num">1</span>) % <span class="var">TABLE_SIZE</span>  <span class="com"># Dò tuyến tính vòng tròn</span>
+        <span class="kwd">if</span> <span class="var">addr</span> == <span class="var">start_addr</span>:
+            <span class="fn">print</span>(<span class="str">"Bảng băm đã đầy!"</span>); <span class="kwd">return</span> <span class="kwd">False</span>
+    <span class="var">hash_table</span>[<span class="var">addr</span>] = (<span class="var">key</span>, <span class="var">value</span>)
+    <span class="kwd">return</span> <span class="kwd">True</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button id="btnTop" class="btn-floating-top" title="Lên đầu trang">⬆️</button>
+
+  <script>
+    // 1. Dark / Light Theme Toggle with LocalStorage
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const htmlElement = document.documentElement;
+
+    function applyTheme(theme) {
+      htmlElement.setAttribute('data-theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '☀️';
+      } else {
+        themeIcon.textContent = '🌙';
+      }
+      localStorage.setItem('py_cheat_theme', theme);
+    }
+
+    const savedTheme = localStorage.getItem('py_cheat_theme') || 
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = htmlElement.getAttribute('data-theme');
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    // 2. Copy Code Snippet Button
+    document.querySelectorAll('.btn-copy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pre = btn.closest('.code-block-wrapper').querySelector('pre.code-block');
+        const codeText = pre.innerText;
+        navigator.clipboard.writeText(codeText).then(() => {
+          const originalText = btn.innerHTML;
+          btn.innerHTML = '✅ Đã chép!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.classList.remove('copied');
+          }, 2000);
+        });
+      });
+    });
+
+    // 3. Category Filter Pills
+    const filterButtons = document.querySelectorAll('.pill-btn');
+    const sections = document.querySelectorAll('.section-container');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        sections.forEach(sec => {
+          if (filter === 'all' || sec.getAttribute('data-cat') === filter) {
+            sec.style.display = 'block';
+          } else {
+            sec.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 4. Live Search Filter
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.card');
+
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        if (query === '' || text.includes(query)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      // Nếu đang search thì hiện tất cả section để tìm thấy card
+      if (query !== '') {
+        sections.forEach(sec => sec.style.display = 'block');
+      }
+    });
+
+    // 5. Scroll spy for Sidebar Active Link
+    const tocLinks = document.querySelectorAll('.toc-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        const secTop = sec.offsetTop;
+        if (pageYOffset >= secTop - 120) {
+          current = sec.getAttribute('id');
+        }
+      });
+
+      tocLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+
+      // Show/Hide Floating Top Button
+      const btnTop = document.getElementById('btnTop');
+      if (window.scrollY > 400) {
+        btnTop.classList.add('show');
+      } else {
+        btnTop.classList.remove('show');
+      }
+    });
+
+    document.getElementById('btnTop').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

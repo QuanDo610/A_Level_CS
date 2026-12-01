@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Master Revision: Chapters 14 & 15</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV TABS */
+.nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; position: sticky; top: 10px; z-index: 100; background: var(--bg); padding: 6px 0; }
+.tab-btn { background: var(--card-bg); border: 1.5px solid var(--border); padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; color: var(--text-muted); font-size: 14px; }
+.tab-btn.active { background: var(--primary-light); color: white; border-color: var(--primary-light); box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+
+/* CONTENT SECTION */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-trap { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-ms { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLE */
+.revision-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.revision-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.revision-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.revision-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CASE STUDIES */
+.case-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin: 12px 0; }
+.score-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level Computer Science (9618): Master Revision</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Comprehensive Knowledge Synthesizer • Chapters 14 & 15 (Final Chapters of Paper 2)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🔤 Chapter 14: String Manipulation & Programming</span>
+      <span class="meta-tag">🔄 Chapter 15: Software Lifecycle, Testing & Maintenance</span>
+      <span class="meta-tag">🏛️ Paper 2 Past Papers & Mark Schemes</span>
+      <span class="meta-tag">🎯 Key Terms Highlighted</span>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('ch14')">🔤 Chapter 14: String Functions & Operators</button>
+    <button class="tab-btn" onclick="showTab('ch15')">🔄 Chapter 15: Testing, Errors & Maintenance</button>
+    <button class="tab-btn" onclick="showTab('cases')">⚖️ Examiner Marking Case Studies</button>
+    <button class="tab-btn" onclick="showTab('matrix')">📋 Core Keyword Quick-Check Matrix</button>
+  </div>
+
+  <!-- ==================== TAB 1: CHAPTER 14 ==================== -->
+  <div id="tab-ch14" class="tab-content active">
+    
+    <div class="card">
+      <h2>1. Built-In String Functions in Cambridge 9618</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Function</th>
+          <th>Definition</th>
+          <th>Example</th>
+          <th>Mark Scheme Rule</th>
+        </tr>
+        <tr>
+          <td><code>MID(Str, Start, Len)</code></td>
+          <td>Extracts substring starting at <code>Start</code> for <code>Len</code> characters.</td>
+          <td><code>MID("SCIENCE", 4, 3) &rarr; "ENC"</code></td>
+          <td><span class="ms-point">Strictly 1-indexed</span> [1]</td>
+        </tr>
+        <tr>
+          <td><code>LENGTH(Str)</code></td>
+          <td>Returns total character count.</td>
+          <td><code>LENGTH("AS9618") &rarr; 6</code></td>
+          <td>Used as upper limit in string loops [1]</td>
+        </tr>
+        <tr>
+          <td><code>ASC(Char)</code> & <code>CHR(Code)</code></td>
+          <td>Converts character to ASCII code and vice versa.</td>
+          <td><code>ASC('A') &rarr; 65</code><br><code>CHR(66) &rarr; 'B'</code></td>
+          <td>Used for shift ciphers & alphabetic validation [1]</td>
+        </tr>
+        <tr>
+          <td><code>DIV</code> & <code>MOD</code></td>
+          <td>Integer quotient vs integer remainder.</td>
+          <td><code>23 DIV 5 &rarr; 4</code><br><code>23 MOD 5 &rarr; 3</code></td>
+          <td><code>DIV</code> discards fraction [1]; <code>MOD</code> gives remainder [1]</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Standard Pattern: String Cleaning & Character Checking</h2>
+      <div class="callout-rule">
+        📌 <strong>HOW TO LOOP THROUGH A STRING SAFELY:</strong><br>
+        <code>FOR i &larr; 1 TO LENGTH(MyStr)</code><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<code>NextChar &larr; MID(MyStr, i, 1)</code><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<code>IF NextChar &ge; 'A' AND NextChar &le; 'Z' THEN ...</code><br>
+        <code>NEXT i</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: CHAPTER 15 ==================== -->
+  <div id="tab-ch15" class="tab-content">
+    
+    <div class="card">
+      <h2>1. The 3 Types of Programming Errors</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Error Type</th>
+          <th>When Detected</th>
+          <th>Definition & Cambridge Exam Key Answer</th>
+        </tr>
+        <tr>
+          <td><strong>Syntax Error</strong></td>
+          <td>Compilation / Parsing</td>
+          <td>Code breaks the <span class="highlight-term">grammatical rules</span> of the language [1] (e.g. misspelled keyword, unclosed string).</td>
+        </tr>
+        <tr>
+          <td><strong>Runtime Error</strong></td>
+          <td>Execution (crashes program)</td>
+          <td>Program attempts an <span class="kw-red">illegal operation</span> during execution [1] (e.g. division by zero, out-of-bounds array index).</td>
+        </tr>
+        <tr>
+          <td><strong>Logic Error</strong></td>
+          <td>Execution (completes normally)</td>
+          <td>Flawed algorithm; program produces <span class="highlight-term">incorrect output</span> [1] despite running without crashing.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Testing Methods & Test Data</h2>
+      <div class="callout-ms">
+        📋 <strong>CAMBRIDGE TESTING DEFINITIONS:</strong><br>
+        • <strong>White-box Testing:</strong> Testing internal structure/logic paths with full knowledge of source code [1].<br>
+        • <strong>Black-box Testing:</strong> Testing program functions against specifications without knowledge of code [1].<br>
+        • <strong>Stub Testing:</strong> Using dummy placeholder subroutines returning predetermined values to test top-level flow [1].<br>
+        • <strong>Normal Data:</strong> Expected valid data within acceptable range [1].<br>
+        • <strong>Boundary (Extreme) Data:</strong> Values at the exact upper and lower limits of acceptable range [1].<br>
+        • <strong>Abnormal (Erroneous) Data:</strong> Invalid data outside range or wrong data type that should be rejected [1].
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. The 3 Types of Software Maintenance</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Maintenance</th>
+          <th>Trigger & Purpose</th>
+          <th>Cambridge Scenario Keyword</th>
+        </tr>
+        <tr>
+          <td><strong>Corrective</strong></td>
+          <td>Fixing bugs or errors discovered during operational use.</td>
+          <td><code>Bug patch</code>, <code>crash fix</code></td>
+        </tr>
+        <tr>
+          <td><strong>Adaptive</strong></td>
+          <td>Modifying software to adapt to environmental changes (OS, hardware, laws).</td>
+          <td><code>New OS version</code>, <code>new tax rate</code></td>
+        </tr>
+        <tr>
+          <td><strong>Perfective</strong></td>
+          <td>Improving software performance or adding user-requested features.</td>
+          <td><code>Performance speedup</code>, <code>new UI feature</code></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: CASE STUDIES ==================== -->
+  <div id="tab-cases" class="tab-content">
+    <div class="card">
+      <h2>Examiner Marking Case Studies</h2>
+
+      <div class="case-card">
+        <h3>Case 1: Boundary vs Normal Data</h3>
+        <p><em>Scenario: An algorithm accepts ages from 11 to 18 inclusive. Identify test data.</em></p>
+        <div class="score-badge badge-100">Full Credit Response (3/3 Marks)</div>
+        <p>• <strong>Normal data:</strong> 15 [1] (valid age within 11-18)<br>
+        • <strong>Boundary data:</strong> 11 and 18 [1] (exact upper and lower limits)<br>
+        • <strong>Abnormal data:</strong> 10, 19, or "Ten" [1] (values outside range or wrong type rejected)</p>
+      </div>
+
+      <div class="case-card">
+        <h3>Case 2: Adaptive vs Corrective Maintenance</h3>
+        <p><em>Scenario: A company updates its invoicing software because the government increased sales tax from 8% to 10%.</em></p>
+        <div class="score-badge badge-0">Student A (0/2 Marks)</div>
+        <p>"Corrective maintenance because the tax calculation was wrong." &rarr; <span class="kw-red">Zero credit: The software had no bug; external legislation changed.</span></p>
+
+        <div class="score-badge badge-100">Student B (2/2 Marks)</div>
+        <p>"<strong>Adaptive maintenance</strong> [1]. The software is being altered to adapt to a change in the external environment / tax legislation [1]."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: MATRIX ==================== -->
+  <div id="tab-matrix" class="tab-content">
+    <div class="card">
+      <h2>Core Keyword Quick-Check Matrix (Chapters 14 & 15)</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Topic</th>
+          <th>Common Misconceptions (Avoid ❌)</th>
+          <th>Official Cambridge Mark Point (Use ✅)</th>
+        </tr>
+        <tr>
+          <td>String Indexing</td>
+          <td>Starting at index 0 (Python habit)</td>
+          <td>Always 1-indexed in Cambridge pseudocode (`MID(s, 1, 1)`)</td>
+        </tr>
+        <tr>
+          <td>Division</td>
+          <td>Confusing `DIV` with `/`</td>
+          <td>`DIV` = whole quotient; `MOD` = remainder</td>
+        </tr>
+        <tr>
+          <td>Error Types</td>
+          <td>Calling an unhandled crash a syntax error</td>
+          <td>Crashes during runtime = Runtime Error; Wrong answer = Logic Error</td>
+        </tr>
+        <tr>
+          <td>Boundary Data</td>
+          <td>Giving 12 and 17 as boundary for 11..18</td>
+          <td>Boundary must be the exact edge values: 11 and 18</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

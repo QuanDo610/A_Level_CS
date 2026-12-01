@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Master Revision: Chapters 5 & 6</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV BAR */
+.nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; position: sticky; top: 10px; z-index: 100; background: var(--bg); padding: 6px 0; }
+.tab-btn { background: var(--card-bg); border: 1.5px solid var(--border); padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; color: var(--text-muted); font-size: 14px; }
+.tab-btn.active { background: var(--primary-light); color: white; border-color: var(--primary-light); box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+
+/* CONTENT SECTION */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & BOXES */
+.card { background: var(--card-bg); border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
+
+/* HIGHLIGHT STYLES */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-trap { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-ms { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLE */
+.revision-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.revision-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.revision-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.revision-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CASE STUDIES */
+.case-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin: 12px 0; }
+.score-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level Computer Science (9618): Master Revision</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Comprehensive Knowledge Synthesizer • Chapters 5 & 6</div>
+    <div class="header-meta">
+      <span class="meta-tag">⚙️ Chapter 5: Processor Fundamentals</span>
+      <span class="meta-tag">💻 Chapter 6: Assembly Language</span>
+      <span class="meta-tag">🏛️ Past Papers & Mark Schemes (2024–2026)</span>
+      <span class="meta-tag">🎯 Key Terms Highlighted</span>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('ch5')">⚙️ Chapter 5: Processor Fundamentals</button>
+    <button class="tab-btn" onclick="showTab('ch6')">💻 Chapter 6: Assembly Language</button>
+    <button class="tab-btn" onclick="showTab('cases')">⚖️ Examiner Marking Case Studies</button>
+    <button class="tab-btn" onclick="showTab('matrix')">📋 Core Keyword Quick-Check Matrix</button>
+  </div>
+
+  <!-- ==================== TAB 1: CHAPTER 5 ==================== -->
+  <div id="tab-ch5" class="tab-content active">
+    
+    <!-- 1. Von Neumann Architecture & Registers -->
+    <div class="card">
+      <h2>1. The Von Neumann Model & Special-Purpose Registers</h2>
+      <p>The <strong>Von Neumann Architecture</strong> holds that data and program instructions are stored together as binary in a <span class="highlight-term">single shared memory (RAM)</span>.</p>
+
+      <table class="revision-table">
+        <tr>
+          <th>Register</th>
+          <th>Full Name & Purpose in Processor</th>
+          <th>Directionality / Connection</th>
+        </tr>
+        <tr>
+          <td><strong>PC</strong></td>
+          <td><strong>Program Counter</strong>: Holds the <span class="ms-point">memory address of the NEXT instruction</span> to be fetched. Increments automatically.</td>
+          <td>Sends address to MAR via internal bus</td>
+        </tr>
+        <tr>
+          <td><strong>MAR</strong></td>
+          <td><strong>Memory Address Register</strong>: Holds the <span class="kw-blue">memory address currently being accessed</span> in RAM.</td>
+          <td>Directly connected to the <span class="kw-red">Address Bus (Unidirectional)</span></td>
+        </tr>
+        <tr>
+          <td><strong>MDR</strong></td>
+          <td><strong>Memory Data Register</strong>: Temporarily holds <span class="ms-point">data/instruction fetched from or waiting to be written to RAM</span>.</td>
+          <td>Directly connected to the <span class="kw-green">Data Bus (Bidirectional)</span></td>
+        </tr>
+        <tr>
+          <td><strong>CIR</strong></td>
+          <td><strong>Current Instruction Register</strong>: Holds the <span class="highlight-term">current instruction while it is being decoded and executed</span>.</td>
+          <td>Feeds opcode to Control Unit decoder</td>
+        </tr>
+        <tr>
+          <td><strong>ACC</strong></td>
+          <td><strong>Accumulator</strong>: Stores the <span class="kw-green">results of arithmetic/logical operations</span> performed by the ALU.</td>
+          <td>ALU working register</td>
+        </tr>
+        <tr>
+          <td><strong>IX</strong></td>
+          <td><strong>Index Register</strong>: Holds an offset value added to a base address during <span class="kw-blue">indexed addressing</span>.</td>
+          <td>Calculates target effective address</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 2. System Buses & F-E Cycle RTN -->
+    <div class="card">
+      <h2>2. System Buses & The Fetch-Execute (F-E) Cycle</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>System Bus</th>
+          <th>Direction</th>
+          <th>What it Carries & Performance Significance</th>
+        </tr>
+        <tr>
+          <td><strong>Address Bus</strong></td>
+          <td><span class="kw-red">Unidirectional</span></td>
+          <td>Carries physical memory addresses. Width ($n$ bits) determines <span class="ms-point">maximum addressable RAM capacity ($2^n$ bytes)</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Data Bus</strong></td>
+          <td><span class="kw-green">Bidirectional</span></td>
+          <td>Transfers raw data/instructions. Width determines <span class="ms-point">word size transferred per clock cycle</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Control Bus</strong></td>
+          <td><span class="kw-green">Bidirectional</span></td>
+          <td>Transmits timing and control signals (Memory Read, Memory Write, Clock, Reset, Interrupt lines).</td>
+        </tr>
+      </table>
+
+      <h3>Official Cambridge Register Transfer Notation (RTN):</h3>
+      <div class="callout-ms">
+        📋 <strong>CAMBRIDGE RTN FETCH STAGE:</strong><br>
+        1. <code>MAR &larr; [PC]</code> [1]<br>
+        2. <code>PC &larr; [PC] + 1</code> [1]<br>
+        3. <code>MDR &larr; [[MAR]]</code> [1]<br>
+        4. <code>CIR &larr; [MDR]</code> [1]<br>
+        5. <code>Decode & Execute</code> [1]
+      </div>
+    </div>
+
+    <!-- 3. Interrupts Handling Sequence -->
+    <div class="card">
+      <h2>3. The Complete Interrupt Handling Protocol</h2>
+      <p>An <strong>Interrupt</strong> is a signal generated by hardware or software alerting the CPU to pause normal execution.</p>
+
+      <div class="callout-rule">
+        <strong>⚙️ STEP-BY-STEP INTERRUPT HANDLING:</strong><br>
+        1. At the <span class="ms-point">end of each F-E cycle</span>, the processor checks for active interrupt signals.<br>
+        2. If priority is higher than current task, current contents of <span class="kw-red">PC and CPU registers are pushed onto the Stack</span> in RAM [1].<br>
+        3. The address of the corresponding <span class="kw-blue">Interrupt Service Routine (ISR)</span> is loaded into the Program Counter [1].<br>
+        4. The CPU executes the ISR instructions to service the device [1].<br>
+        5. Upon completion, the saved register values and original return address are <span class="kw-green">popped off the Stack back into CPU registers and PC</span> [1].<br>
+        6. The original interrupted process resumes cleanly without data corruption.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: CHAPTER 6 ==================== -->
+  <div id="tab-ch6" class="tab-content">
+    
+    <!-- 1. Two-Pass Assembler -->
+    <div class="card">
+      <h2>1. The Two-Pass Assembler & Symbol Table</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Pass 1 of Assembler</th>
+          <th>Pass 2 of Assembler</th>
+        </tr>
+        <tr>
+          <td>
+            • Scans source code, strips comments & whitespace.<br>
+            • Checks for syntax errors in mnemonics.<br>
+            • <span class="kw-green">Builds the Symbol Table</span>: maps all labels/identifiers to their relative memory addresses.<br>
+            • Resolves assembler directives.
+          </td>
+          <td>
+            • Translates mnemonics into binary/hex <span class="ms-point">machine code opcodes</span>.<br>
+            • Replaces label references with <span class="ms-point">actual memory addresses from the Symbol Table</span>.<br>
+            • Generates executable object code (machine code binary file) and outputs error report.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 2. Addressing Modes Comparison -->
+    <div class="card">
+      <h2>2. Cambridge 9618 Addressing Modes</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>Addressing Mode</th>
+          <th>Syntax</th>
+          <th>How Operand is Handled</th>
+          <th>Exam Example</th>
+        </tr>
+        <tr>
+          <td><strong>Immediate</strong></td>
+          <td><code>#n</code> / <code>#B...</code></td>
+          <td>Operand <strong>is the actual data value</strong>.</td>
+          <td><code>LDM #50</code> &rarr; ACC = 50</td>
+        </tr>
+        <tr>
+          <td><strong>Direct / Absolute</strong></td>
+          <td><code>&lt;address&gt;</code></td>
+          <td>Operand <strong>is the memory address</strong> holding the data value.</td>
+          <td><code>LDD 100</code> &rarr; ACC = [100]</td>
+        </tr>
+        <tr>
+          <td><strong>Indirect</strong></td>
+          <td><code>@&lt;address&gt;</code> / <code>LDI</code></td>
+          <td>Operand holds an address containing a <strong>pointer to the target address</strong>.</td>
+          <td><code>LDI 100</code> &rarr; ACC = [[100]]</td>
+        </tr>
+        <tr>
+          <td><strong>Indexed</strong></td>
+          <td><code>&lt;address&gt;</code> + IX</td>
+          <td>Target address is calculated from <strong>Base address + Contents of Index Register (IX)</strong>.</td>
+          <td><code>LDX 200</code> &rarr; ACC = [200 + IX]</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 3. Bit Manipulation & Masking -->
+    <div class="card">
+      <h2>3. Bit Masking & Logical Shift Operations</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>Instruction</th>
+          <th>Logic Function</th>
+          <th>Bit Masking Application</th>
+        </tr>
+        <tr>
+          <td><code>AND #B...</code></td>
+          <td>Bitwise AND</td>
+          <td><span class="ms-point">Tests / Isolates specific bits</span>. (e.g. <code>AND #B00001000</code> checks if bit 3 is 1).</td>
+        </tr>
+        <tr>
+          <td><code>OR #B...</code></td>
+          <td>Bitwise OR</td>
+          <td><span class="ms-point">Forces / Sets specific bits to 1</span> without changing other bits.</td>
+        </tr>
+        <tr>
+          <td><code>XOR #B...</code></td>
+          <td>Bitwise XOR</td>
+          <td><span class="ms-point">Inverts / Toggles specific bits</span>. (e.g. <code>XOR #B11110000</code> inverts upper nibble).</td>
+        </tr>
+        <tr>
+          <td><code>LSL #n</code></td>
+          <td>Logical Shift Left</td>
+          <td><span class="kw-green">Multiplies an unsigned integer by $2^n$</span> (fills right with 0s).</td>
+        </tr>
+        <tr>
+          <td><code>LSR #n</code></td>
+          <td>Logical Shift Right</td>
+          <td><span class="kw-green">Divides an unsigned integer by $2^n$</span> (fills left with 0s).</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: CASE STUDIES ==================== -->
+  <div id="tab-cases" class="tab-content">
+    <div class="card">
+      <h2>Examiner Marking Breakdown: Chapters 5 & 6</h2>
+
+      <!-- Case 1: Interrupt Handling -->
+      <div class="case-card">
+        <h3>Question: "Explain how an interrupt is detected and handled during the F-E cycle." [4 Marks]</h3>
+        <div>
+          <span class="score-badge badge-0">0 / 4 Marks:</span>
+          <p><em>"The computer stops what it is doing and runs the interrupt."</em></p>
+          <small style="color: #64748b;">(Examiner: Vague, colloquial. Fails to mention end of F-E cycle, stack, ISR, or restoring state).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-50">2 / 4 Marks:</span>
+          <p><em>"An interrupt is checked at the end of the F-E cycle [1] and the CPU runs the ISR [1]."</em></p>
+          <small style="color: #64748b;">(Examiner: 2 marks for check timing and ISR execution. Misses saving/restoring register state to/from Stack).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-100">4 / 4 Marks (Full Credit):</span>
+          <p><em>"1. Checked at the end of the current F-E cycle [1].<br>2. Current contents of PC and CPU registers are saved onto the Stack [1].<br>3. Address of Interrupt Service Routine (ISR) is loaded into PC and executed [1].<br>4. Saved register values are restored from Stack to resume original process [1]."</em></p>
+        </div>
+      </div>
+
+      <!-- Case 2: Addressing Modes -->
+      <div class="case-card">
+        <h3>Question: "Describe the difference between Direct and Indirect addressing." [2 Marks]</h3>
+        <div>
+          <span class="score-badge badge-100">2 / 2 Marks (Full Credit):</span>
+          <p><em>"1. In Direct addressing, the operand contains the memory address where the data is stored [1].<br>2. In Indirect addressing, the operand contains a memory address that holds the pointer/address of the target data [1]."</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: SUMMARY MATRIX ==================== -->
+  <div id="tab-matrix" class="tab-content">
+    <div class="card">
+      <h2>Core Keyword Quick-Check Matrix (Chapters 5 & 6)</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Topic / Component</th>
+          <th>Must-Know Technical Keywords</th>
+          <th>Exam Application</th>
+        </tr>
+        <tr>
+          <td><strong>Address Bus</strong></td>
+          <td><span class="kw-red">Unidirectional</span>, carries memory addresses, width determines <span class="kw-green">max addressable RAM ($2^n$)</span></td>
+          <td>Hardware calculation questions</td>
+        </tr>
+        <tr>
+          <td><strong>Data Bus</strong></td>
+          <td><span class="kw-green">Bidirectional</span>, carries data/instructions, width determines word size</td>
+          <td>Bus performance questions</td>
+        </tr>
+        <tr>
+          <td><strong>F-E Cycle RTN</strong></td>
+          <td><code>MAR <- [PC]</code>, <code>PC <- [PC] + 1</code>, <code>MDR <- [[MAR]]</code>, <code>CIR <- [MDR]</code></td>
+          <td>Free 3–4 marks on Paper 1</td>
+        </tr>
+        <tr>
+          <td><strong>Interrupts</strong></td>
+          <td><span class="ms-point">Save PC/Registers to Stack</span>, load ISR, execute, restore from Stack</td>
+          <td>Process management questions</td>
+        </tr>
+        <tr>
+          <td><strong>Two-Pass Assembler</strong></td>
+          <td>Pass 1 creates <span class="kw-blue">Symbol Table</span>; Pass 2 generates machine code binary</td>
+          <td>System software questions</td>
+        </tr>
+        <tr>
+          <td><strong>Bit Masking</strong></td>
+          <td><code>AND</code> (test/isolate), <code>OR</code> (set to 1), <code>XOR</code> (invert/toggle), <code>LSL/LSR</code> (multiply/divide by $2^n$)</td>
+          <td>Assembly manipulation questions</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+  if (tabId === 'ch5') {
+    document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+    document.getElementById('tab-ch5').classList.add('active');
+  } else if (tabId === 'ch6') {
+    document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+    document.getElementById('tab-ch6').classList.add('active');
+  } else if (tabId === 'cases') {
+    document.querySelector('.tab-btn:nth-child(3)').classList.add('active');
+    document.getElementById('tab-cases').classList.add('active');
+  } else if (tabId === 'matrix') {
+    document.querySelector('.tab-btn:nth-child(4)').classList.add('active');
+    document.getElementById('tab-matrix').classList.add('active');
+  }
+
+  setTimeout(renderAllMath, 50);
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

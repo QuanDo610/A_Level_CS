@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge International AS Level 9618 - Paper 1 Full Mock Examination (75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.5; }
+.container { max-width: 1020px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 24px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* EXAM CONTROLS BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.timer-display { font-size: 20px; font-weight: 800; color: #1e3a8a; font-family: monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e3a8a; }
+
+/* SECTION BANNER */
+.section-banner { background: #0f172a; color: #f8fafc; padding: 14px 20px; border-radius: 8px; font-weight: 700; font-size: 16px; margin: 34px 0 16px 0; display: flex; justify-content: space-between; align-items: center; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 10px; padding: 22px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 700; font-size: 16px; color: #1e3a8a; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS */
+textarea.input-text { width: 100%; min-height: 80px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.4; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+input.input-line { width: 100%; max-width: 420px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+.mcq-option { display: block; margin: 6px 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: 0.15s; }
+.mcq-option:hover { background: #f8fafc; }
+.mcq-option input { margin-right: 10px; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+.exam-table th { background: #1e293b; color: white; padding: 10px; border: 1px solid #334155; text-align: left; }
+.exam-table td { padding: 10px; border: 1px solid var(--border); vertical-align: top; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #172554; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MARK SCHEME */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f8fafc; border-left: 4px solid var(--primary-light); padding: 12px; margin-top: 10px; font-size: 13.5px; line-height: 1.5; }
+
+/* REPORT CARD */
+.report-modal { background: white; border-radius: 12px; padding: 28px; border: 2px solid var(--primary); margin-top: 30px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 16px 0; }
+.stat-box { background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+
+.export-box { background: #0f172a; color: #f8fafc; font-family: monospace; font-size: 12.5px; padding: 16px; border-radius: 8px; width: 100%; height: 260px; overflow-y: auto; margin-top: 14px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📋 Cambridge International AS Level Computer Science (9618/12)</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px;">Paper 1: Theory Fundamentals • Comprehensive Grand Mock Exam</div>
+    <div class="header-meta">
+      <span class="meta-tag">📚 Chapters 1 – 10 Full Syllabus Coverage</span>
+      <span class="meta-tag">⏱️ Duration: 1 Hour 30 Minutes</span>
+      <span class="meta-tag">📊 Total Marks: Exactly 75 Marks</span>
+      <span class="meta-tag">🎯 Standard Benchmark: Grade C (≥ 39/75)</span>
+    </div>
+  </header>
+
+  <div class="control-bar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-weight: 700; color: var(--text-muted);">EXAM TIMER:</span>
+      <span class="timer-display" id="exam-timer">90:00</span>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn btn-secondary" onclick="startTimer()">Start Timer</button>
+      <button class="btn btn-secondary" onclick="pauseTimer()">Pause</button>
+      <button class="btn btn-secondary" onclick="resetTimer()">Reset</button>
+    </div>
+  </div>
+
+  <div class="notice-box">
+    <strong>📌 OFFICIAL CAMBRIDGE EXAMINATION INSTRUCTIONS:</strong><br>
+    • This paper contains <strong>9 multi-part questions totaling 75 marks</strong> covering all 10 syllabus chapters of Paper 1.<br>
+    • All questions are extracted directly from the official <strong>2024–2026 Cambridge 9618 Past Papers</strong>.<br>
+    • Write your answers in academic English. Focus on precise Cambridge technical keywords.<br>
+    • Once finished, click <strong>"Submit & Generate Paper 1 Final Diagnostic Report"</strong> at the bottom to receive automated marking, official mark scheme breakdowns, and download your submission `.txt` file.
+  </div>
+
+  <!-- ==================== QUESTION 1 (CH 1: 8 MARKS) ==================== -->
+  <div class="q-card" id="qcard-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Binary Representation & Sound Digitisation</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/25 Q1 & 9618/12/O/N/24 Q1</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Represent the denary number <strong>$-75$</strong> as an 8-bit two's complement binary integer: [2 Marks]</div>
+      <input type="text" class="input-line" id="ans-q1-a" placeholder="e.g. 10110101">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain what an <strong>arithmetic overflow error</strong> is when performing binary addition in an 8-bit register. [2 Marks]</div>
+      <textarea class="input-text" id="ans-q1-b" placeholder="Occurs when the result of a binary addition exceeds the maximum positive or negative value that can be represented in 8 bits [1], causing a carry bit to spill into the sign bit (MSB) resulting in an incorrect sign/value [1]..."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) A digital recording has a sampling rate of <strong>44.1 kHz</strong> and a sampling resolution of <strong>16 bits</strong>: [4 Marks]</div>
+      <p style="font-size: 13.5px; color: var(--text-muted);">
+        (i) Explain what is meant by a sampling rate of 44.1 kHz and a sampling resolution of 16 bits: [2 Marks]<br>
+      </p>
+      <textarea class="input-text" id="ans-q1-c1" placeholder="44.1 kHz means 44,100 sound samples are captured per second [1]; 16-bit resolution means each sample amplitude is stored as a 16-bit binary value across 2^16 discrete voltage levels [1]..."></textarea>
+      
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 8px;">
+        (ii) State <strong>Nyquist's Theorem</strong> and explain why a band-limiting filter is used before the Analogue-to-Digital Converter (ADC): [2 Marks]<br>
+      </p>
+      <textarea class="input-text" id="ans-q1-c2" placeholder="Nyquist theorem states the sampling rate must be at least twice the highest frequency component [1]; band-limiting filter removes frequencies above the Nyquist limit to prevent aliasing distortion [1]..."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q1"></div>
+  </div>
+
+  <!-- ==================== QUESTION 2 (CH 2: 8 MARKS) ==================== -->
+  <div class="q-card" id="qcard-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Network Protocols (CSMA/CD), NAT & DNS Resolution</div>
+        <div class="q-citation">Citation: Cambridge 9618/12/M/J/25 Q3 & 9618/13/O/N/24 Q8</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Outline the sequence of steps executed by a device using the <strong>CSMA/CD</strong> protocol when a collision is detected on an Ethernet bus: [4 Marks]</div>
+      <textarea class="input-text" id="ans-q2-a" placeholder="1. Carrier sense: Device listens to cable before transmitting [1].&#10;2. Collision detection: Senses voltage spike when another node transmits simultaneously [1].&#10;3. Immediately halts transmission and broadcasts a Jamming Signal to alert all nodes [1].&#10;4. Both stations wait a random backoff time period before re-sensing the carrier line [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Describe the role of <strong>Network Address Translation (NAT)</strong> and explain how a web browser uses the <strong>DNS hierarchy</strong> to resolve a domain name into an IP address: [4 Marks]</div>
+      <textarea class="input-text" id="ans-q2-b" placeholder="NAT: Translates private local IP addresses to a single public IP address on the router, conserving IPv4 addresses and hiding internal topology [2].&#10;DNS: Browser queries local resolver; if uncached, asks Root Server -> TLD Server (.com/.org) -> Authoritative DNS Server which returns the numeric IP address [2]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q2"></div>
+  </div>
+
+  <!-- ==================== QUESTION 3 (CH 3: 8 MARKS) ==================== -->
+  <div class="q-card" id="qcard-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Primary Memory (SRAM vs DRAM) & Secondary Storage (HDD vs SSD)</div>
+        <div class="q-citation">Citation: Cambridge 9618/13/M/J/25 Q4 & 9618/11/O/N/25 Q3</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Contrast <strong>Dynamic RAM (DRAM)</strong> and <strong>Static RAM (SRAM)</strong> at the physical component level and identify the primary application of each in a personal computer: [4 Marks]</div>
+      <textarea class="input-text" id="ans-q3-a" placeholder="DRAM: Each bit consists of 1 capacitor + 1 transistor [1]; requires periodic charge refreshing as capacitors leak charge [1]; used for main system RAM [1].&#10;SRAM: Uses flip-flop circuits (multiple transistors) [1]; holds charge without refreshing; used for high-speed processor cache memory (L1/L2/L3) [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain how data is stored physically on a <strong>Solid State Drive (SSD)</strong> using NAND flash memory and state two advantages of SSDs over magnetic Hard Disk Drives (HDDs): [4 Marks]</div>
+      <textarea class="input-text" id="ans-q3-b" placeholder="SSD: Uses floating-gate transistors to trap electrons within insulated oxide layers to store binary states non-volatily [2].&#10;Advantages: No moving parts (shock resistant/durable) [1]; significantly faster random access read/write speeds [1]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q3"></div>
+  </div>
+
+  <!-- ==================== QUESTION 4 (CH 4: 8 MARKS) ==================== -->
+  <div class="q-card" id="qcard-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Logic Gates & Truth Table Construction</div>
+        <div class="q-citation">Citation: Cambridge 9618/12/M/J/25 Q5 & 9618/13/M/J/24 Q1</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) State the official Cambridge definition for the operation of a 2-input <strong>XOR gate</strong>: [2 Marks]</div>
+      <textarea class="input-text" id="ans-q4-a" placeholder="Output is 1 if and only if the inputs are different / exactly one input is 1 [1]; output is 0 if both inputs are identical [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Complete the truth table for the Boolean logic expression: $$X = \text{NOT } (A \text{ AND } (B \text{ XOR } C))$$ [6 Marks]</div>
+      <table class="exam-table" style="text-align: center;">
+        <tr>
+          <th>A</th><th>B</th><th>C</th><th>B XOR C</th><th>A AND (B XOR C)</th><th>Final Output X</th>
+        </tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><input type="text" class="input-line" style="width:50px; text-align:center;" id="tt-1" placeholder="1"></td></tr>
+        <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td><input type="text" class="input-line" style="width:50px; text-align:center;" id="tt-2" placeholder="1"></td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td><input type="text" class="input-line" style="width:50px; text-align:center;" id="tt-3" placeholder="1"></td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td><input type="text" class="input-line" style="width:50px; text-align:center;" id="tt-4" placeholder="1"></td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td><input type="text" class="input-line" style="width:50px; text-align:center;" id="tt-5" placeholder="1"></td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td><input type="text" class="input-line" style="width:50px; text-align:center;" id="tt-6" placeholder="0"></td></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td><input type="text" class="input-line" style="width:50px; text-align:center;" id="tt-7" placeholder="0"></td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td><input type="text" class="input-line" style="width:50px; text-align:center;" id="tt-8" placeholder="1"></td></tr>
+      </table>
+    </div>
+
+    <div class="feedback-box" id="fb-q4"></div>
+  </div>
+
+  <!-- ==================== QUESTION 5 (CH 5: 8 MARKS) ==================== -->
+  <div class="q-card" id="qcard-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Fetch-Execute Cycle (RTN) & Interrupt Handling</div>
+        <div class="q-citation">Citation: Cambridge 9618/13/M/J/25 Q2 & 9618/12/M/J/25 Q1(b)</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Write the four sequential stages of the Fetch cycle using standard <strong>Register Transfer Notation (RTN)</strong>: [4 Marks]</div>
+      <div style="display: grid; grid-template-columns: 80px 1fr; gap: 8px;">
+        <div>Step 1:</div><div><input type="text" class="input-line" id="ans-q5-rtn1" placeholder="MAR <- [PC]"></div>
+        <div>Step 2:</div><div><input type="text" class="input-line" id="ans-q5-rtn2" placeholder="PC <- [PC] + 1"></div>
+        <div>Step 3:</div><div><input type="text" class="input-line" id="ans-q5-rtn3" placeholder="MDR <- [[MAR]]"></div>
+        <div>Step 4:</div><div><input type="text" class="input-line" id="ans-q5-rtn4" placeholder="CIR <- [MDR]"></div>
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain how an interrupt signal is detected and handled by the processor: [4 Marks]</div>
+      <textarea class="input-text" id="ans-q5-b" placeholder="1. Checked at the end of the current F-E cycle [1].&#10;2. Current contents of PC and CPU registers are pushed onto the Stack [1].&#10;3. Starting address of the Interrupt Service Routine (ISR) is loaded into the PC and executed [1].&#10;4. Saved register values are restored from Stack to resume original program [1]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q5"></div>
+  </div>
+
+  <!-- ==================== QUESTION 6 (CH 6: 8 MARKS) ==================== -->
+  <div class="q-card" id="qcard-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Assembly Language Addressing Modes & Bit Manipulation</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/24 Q5 & 9618/12/O/N/24 Q7</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Memory location <code>100</code> holds value <code>180</code>; Location <code>180</code> holds <code>45</code>; Index Register <code>IX = 5</code>. State the value loaded into ACC: [4 Marks]</div>
+      <div style="display: grid; grid-template-columns: 160px 1fr; gap: 8px;">
+        <div><code>LDM #100</code> &rarr; ACC = </div><div><input type="text" class="input-line" id="ans-q6-a1" placeholder="100"></div>
+        <div><code>LDD 100</code>  &rarr; ACC = </div><div><input type="text" class="input-line" id="ans-q6-a2" placeholder="180"></div>
+        <div><code>LDI 100</code>  &rarr; ACC = </div><div><input type="text" class="input-line" id="ans-q6-a3" placeholder="45"></div>
+        <div><code>LDX 100</code>  &rarr; Target Address = </div><div><input type="text" class="input-line" id="ans-q6-a4" placeholder="105"></div>
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) ACC holds 8-bit binary <code>1100 1010</code>. Write the 8-bit binary result in ACC after running each instruction independently: [4 Marks]</div>
+      <div style="display: grid; grid-template-columns: 200px 1fr; gap: 8px;">
+        <div><code>AND #B11110000</code> &rarr; </div><div><input type="text" class="input-line" id="ans-q6-b1" placeholder="11000000"></div>
+        <div><code>OR  #B00001111</code> &rarr; </div><div><input type="text" class="input-line" id="ans-q6-b2" placeholder="11001111"></div>
+        <div><code>XOR #B11111111</code> &rarr; </div><div><input type="text" class="input-line" id="ans-q6-b3" placeholder="00110101"></div>
+        <div><code>LSL #2</code>         &rarr; </div><div><input type="text" class="input-line" id="ans-q6-b4" placeholder="00101000"></div>
+      </div>
+    </div>
+
+    <div class="feedback-box" id="fb-q6"></div>
+  </div>
+
+  <!-- ==================== QUESTION 7 (CH 7: 8 MARKS) ==================== -->
+  <div class="q-card" id="qcard-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: OS Multi-Tasking Support & Translators</div>
+        <div class="q-citation">Citation: Cambridge 9618/12/M/J/24 Q6 & Q8</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain how the Operating System's <strong>memory management</strong> and <strong>process scheduling</strong> support multi-tasking: [4 Marks]</div>
+      <textarea class="input-text" id="ans-q7-a" placeholder="Memory management: Allocates isolated memory partitions/pages to each running program [1] and prevents processes from overwriting or corrupting each other's data [1].&#10;Process scheduling: Allocates tiny slices of CPU time (time slices / quanta) to ready processes [1] and switches rapidly between them using scheduling algorithms [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A developer writes a program. Explain why an <strong>interpreter</strong> is preferred during coding/debugging, but a <strong>compiler</strong> is preferred for final distribution: [4 Marks]</div>
+      <textarea class="input-text" id="ans-q7-b" placeholder="Interpreter during debugging: Executes line-by-line and halts immediately at first error [1], allowing variables to be inspected without waiting for full recompilation [1].&#10;Compiler for distribution: Translates entire code into an independent machine code executable (.exe) that executes faster [1] and hides original source code to protect intellectual property [1]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q7"></div>
+  </div>
+
+  <!-- ==================== QUESTION 8 (CH 8: 9 MARKS) ==================== -->
+  <div class="q-card" id="qcard-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Data Integrity (Validation & Parity) and Network Firewalls</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/M/J/24 Q7 & 9618/13/M/J/24 Q9</div>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Select the appropriate <strong>validation check</strong> for each scenario: [3 Marks]</div>
+      <div style="display: grid; grid-template-columns: 260px 1fr; gap: 8px;">
+        <div>User age must be between 18 and 65:</div>
+        <div>
+          <select class="input-line" id="ans-q8-v1">
+            <option value="">-- Select check --</option>
+            <option value="range">Range Check</option>
+            <option value="format">Format Check</option>
+            <option value="length">Length Check</option>
+          </select>
+        </div>
+        <div>Postal code pattern `LLNN NLL`:</div>
+        <div>
+          <select class="input-line" id="ans-q8-v2">
+            <option value="">-- Select check --</option>
+            <option value="format">Format / Pattern Check</option>
+            <option value="range">Range Check</option>
+            <option value="presence">Presence Check</option>
+          </select>
+        </div>
+        <div>Password cannot be left blank:</div>
+        <div>
+          <select class="input-line" id="ans-q8-v3">
+            <option value="">-- Select check --</option>
+            <option value="presence">Presence Check</option>
+            <option value="length">Length Check</option>
+            <option value="range">Range Check</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain how a <strong>parity block check</strong> allows a single-bit transmission error to be both detected and automatically corrected: [3 Marks]</div>
+      <textarea class="input-text" id="ans-q8-b" placeholder="Bytes are arranged in a 2D matrix with parity calculated for each row and column [1]. The intersection of the faulty row parity and column parity pinpoints the exact bit that flipped [1], allowing the receiver to invert it back to its correct state [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Describe how a <strong>firewall</strong> protects a private corporate network from external unauthorized access: [3 Marks]</div>
+      <textarea class="input-text" id="ans-q8-c" placeholder="Inspects incoming and outgoing network packets [1], examines headers for source/destination IP addresses and port numbers [1], matches against pre-set security criteria and blocks/drops unauthorized packets [1]."></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q8"></div>
+  </div>
+
+  <!-- ==================== QUESTION 9 (CH 9 & 10: 10 MARKS) ==================== -->
+  <div class="q-card" id="qcard-q9">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 9: Software Licensing & Relational Database Normalisation/SQL</div>
+        <div class="q-citation">Citation: Cambridge 9618/11/O/N/24 Q7 & 9618/12/O/N/24 Q6</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain the fundamental difference between <strong>Commercial (Proprietary) software</strong> and <strong>Free & Open-Source Software (FOSS)</strong>: [4 Marks]</div>
+      <textarea class="input-text" id="ans-q9-a" placeholder="Commercial: Users purchase a licence to use the compiled software under a strict EULA [1]; source code is closed/secret and modifying/redistributing is forbidden [1].&#10;FOSS: Source code is freely accessible to anyone [1]; users have the legal right to study, modify, and redistribute the program [1]."></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A database table <code>SALE</code> stores customer purchases:
+        <br>• <code>SaleID</code>: Primary key, text 8 characters
+        <br>• <code>CustomerID</code>: Foreign key referencing <code>CUSTOMER(CustomerID)</code>, text 8 characters
+        <br>• <code>SaleDate</code>: Date of purchase
+        <br><br>Write an SQL script to define the table <code>SALE</code> with appropriate keys: [6 Marks]
+      </div>
+      <textarea class="input-text" style="font-family: monospace;" id="ans-q9-b" placeholder="CREATE TABLE SALE (&#10;    SaleID VARCHAR(8) NOT NULL,&#10;    CustomerID VARCHAR(8),&#10;    SaleDate DATE,&#10;    PRIMARY KEY (SaleID),&#10;    FOREIGN KEY (CustomerID) REFERENCES CUSTOMER(CustomerID)&#10;);"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q9"></div>
+  </div>
+
+  <!-- SUBMIT BUTTON -->
+  <div style="text-align: center; margin: 40px 0;">
+    <button class="btn" style="padding: 18px 45px; font-size: 18px; width: 100%; max-width: 500px;" onclick="gradePaper1Final()">
+      📊 SUBMIT & GENERATE PAPER 1 FINAL DIAGNOSTIC REPORT
+    </button>
+  </div>
+
+  <!-- REPORT CARD MODAL -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="font-size: 24px; color: var(--primary); text-align: center; margin-bottom: 4px;">🏆 CAMBRIDGE AS LEVEL 9618: PAPER 1 GRAND DIAGNOSTIC REPORT</h2>
+    <p style="text-align: center; color: var(--text-muted); font-size: 14px;">Official 75-Mark Simulation • Comprehensive Past Paper Exam (Chapters 1 – 10)</p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="rep-score">0 / 75</div>
+        <div class="stat-label">Total Score</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-percent">0%</div>
+        <div class="stat-label">Percentage</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-grade" style="color: #059669;">GRADE C</div>
+        <div class="stat-label">Official Predicted Grade</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="rep-status" style="font-size: 16px;">TARGET ACHIEVED</div>
+        <div class="stat-label">Cambridge Milestone</div>
+      </div>
+    </div>
+
+    <div style="margin: 20px 0;">
+      <h3 style="font-size: 15px; margin-bottom: 6px;">📋 Copyable Diagnostic Output for Teacher:</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">Click below to download the official submission file (.txt) or copy the text summary to send to your teacher!</p>
+      <div style="display: flex; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
+        <button class="btn btn-secondary" onclick="copyReport()" style="flex: 1; min-width: 200px;">📋 Click to Copy Exam Output</button>
+        <button class="btn" onclick="downloadReportTxt()" style="flex: 1; min-width: 200px; background: #059669;">📥 Download Submission File (.txt)</button>
+      </div>
+      <textarea class="export-box" id="export-text" readonly></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+let timerSeconds = 5400; // 90 minutes
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds / 60);
+  const s = timerSeconds % 60;
+  document.getElementById('exam-timer').innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+function startTimer() {
+  if (!timerInterval) {
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) {
+        timerSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        alert('⏰ Time is up! Please review and submit your exam.');
+      }
+    }, 1000);
+  }
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function resetTimer() {
+  pauseTimer();
+  timerSeconds = 5400;
+  updateTimerDisplay();
+}
+
+function evalRegex(text, regexList, maxMarks) {
+  let earned = 0;
+  regexList.forEach(r => {
+    if (r.test(text)) earned++;
+  });
+  return Math.min(maxMarks, earned);
+}
+
+function gradePaper1Final() {
+  let totalScore = 0;
+  const maxScore = 75;
+  let breakdown = {};
+
+  // Q1 (8 Marks)
+  let q1Score = 0;
+  const a1a = (document.getElementById('ans-q1-a').value || '').trim().replace(/\s+/g, '');
+  if (a1a === '10110101') q1Score += 2;
+  const a1b = (document.getElementById('ans-q1-b').value || '').toLowerCase();
+  q1Score += evalRegex(a1b, [/exceed.*8 bits|maximum|represent/i, /carry.*sign bit|msb|most significant bit|incorrect/i], 2);
+  const a1c1 = (document.getElementById('ans-q1-c1').value || '').toLowerCase();
+  q1Score += evalRegex(a1c1, [/44,100|samples per second/i, /16 bits|2\^16|discrete/i], 2);
+  const a1c2 = (document.getElementById('ans-q1-c2').value || '').toLowerCase();
+  q1Score += evalRegex(a1c2, [/twice|2x|highest frequency/i, /aliasing|distortion|filter/i], 2);
+
+  breakdown['Q1 (Binary, Overflow & Audio Nyquist)'] = `${q1Score} / 8 Marks`;
+  totalScore += q1Score;
+  document.getElementById('fb-q1').className = 'feedback-box show';
+  document.getElementById('fb-q1').innerHTML = `<strong>Examiner Mark: ${q1Score} / 8 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) 10110101 [2]; (b) Result exceeds 8 bits [1], carry into sign bit/MSB [1]; (c)(i) 44,100 samples/sec [1], 16-bit amplitude mapping [1]; (c)(ii) Rate at least 2x highest frequency [1], removes frequencies to prevent aliasing [1].</div>`;
+
+  // Q2 (8 Marks)
+  let q2Score = 0;
+  const a2a = (document.getElementById('ans-q2-a').value || '').toLowerCase();
+  q2Score += evalRegex(a2a, [/carrier sense|listen/i, /collision|voltage/i, /jam|jamming signal|halt/i, /random.*backoff|wait/i], 4);
+  const a2b = (document.getElementById('ans-q2-b').value || '').toLowerCase();
+  q2Score += evalRegex(a2b, [/nat|private.*public|conserve/i, /root.*tld.*authoritative|dns/i], 4);
+
+  breakdown['Q2 (CSMA/CD, NAT & DNS)'] = `${q2Score} / 8 Marks`;
+  totalScore += q2Score;
+  document.getElementById('fb-q2').className = 'feedback-box show';
+  document.getElementById('fb-q2').innerHTML = `<strong>Examiner Mark: ${q2Score} / 8 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Carrier sense [1], collision detect [1], jam signal [1], random backoff [1]; (b) NAT maps private to public IP [2], DNS hierarchy (Root -> TLD -> Authoritative) [2].</div>`;
+
+  // Q3 (8 Marks)
+  let q3Score = 0;
+  const a3a = (document.getElementById('ans-q3-a').value || '').toLowerCase();
+  q3Score += evalRegex(a3a, [/capacitor.*transistor/i, /refresh|charge/i, /flip.flop/i, /cache/i], 4);
+  const a3b = (document.getElementById('ans-q3-b').value || '').toLowerCase();
+  q3Score += evalRegex(a3b, [/floating.gate|trap.*electron/i, /oxide/i, /no moving parts|shock/i, /faster/i], 4);
+
+  breakdown['Q3 (DRAM/SRAM & HDD/SSD)'] = `${q3Score} / 8 Marks`;
+  totalScore += q3Score;
+  document.getElementById('fb-q3').className = 'feedback-box show';
+  document.getElementById('fb-q3').innerHTML = `<strong>Examiner Mark: ${q3Score} / 8 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) DRAM: capacitor+transistor [1], refresh [1]; SRAM: flip-flop [1], cache [1]; (b) SSD: floating-gate traps electrons [2]; Advantages: no moving parts [1], faster random access [1].</div>`;
+
+  // Q4 (8 Marks)
+  let q4Score = 0;
+  const a4a = (document.getElementById('ans-q4-a').value || '').toLowerCase();
+  q4Score += evalRegex(a4a, [/different|exactly one/i, /both.*same|identical|both 0.*both 1/i], 2);
+  const ttAns = ['1', '1', '1', '1', '1', '0', '0', '1'];
+  let ttCorrect = 0;
+  for (let i = 1; i <= 8; i++) {
+    if ((document.getElementById(`tt-${i}`).value || '').trim() === ttAns[i-1]) ttCorrect++;
+  }
+  let ttMarks = (ttCorrect === 8) ? 6 : (ttCorrect >= 6 ? 4 : (ttCorrect >= 4 ? 2 : 0));
+  q4Score += ttMarks;
+
+  breakdown['Q4 (XOR Definition & Truth Table)'] = `${q4Score} / 8 Marks`;
+  totalScore += q4Score;
+  document.getElementById('fb-q4').className = 'feedback-box show';
+  document.getElementById('fb-q4').innerHTML = `<strong>Examiner Mark: ${q4Score} / 8 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Output 1 if inputs different [1], output 0 if both identical [1]; (b) Outputs: 1, 1, 1, 1, 1, 0, 0, 1 [6].</div>`;
+
+  // Q5 (8 Marks)
+  let q5Score = 0;
+  const r1 = (document.getElementById('ans-q5-rtn1').value || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (r1.includes('MAR<-[PC]') || r1.includes('MAR<--[PC]')) q5Score += 1;
+  const r2 = (document.getElementById('ans-q5-rtn2').value || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (r2.includes('PC<-[PC]+1') || r2.includes('PC<--[PC]+1') || r2.includes('PC<-PC+1')) q5Score += 1;
+  const r3 = (document.getElementById('ans-q5-rtn3').value || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (r3.includes('MDR<-[[MAR]]') || r3.includes('MDR<--[[MAR]]') || r3.includes('MDR<-[MAR]')) q5Score += 1;
+  const r4 = (document.getElementById('ans-q5-rtn4').value || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (r4.includes('CIR<-[MDR]') || r4.includes('CIR<--[MDR]')) q5Score += 1;
+
+  const a5b = (document.getElementById('ans-q5-b').value || '').toLowerCase();
+  q5Score += evalRegex(a5b, [/end of.*cycle/i, /push.*stack|save.*register/i, /isr|interrupt service routine/i, /restore.*stack|pop/i], 4);
+
+  breakdown['Q5 (F-E Cycle RTN & Interrupts)'] = `${q5Score} / 8 Marks`;
+  totalScore += q5Score;
+  document.getElementById('fb-q5').className = 'feedback-box show';
+  document.getElementById('fb-q5').innerHTML = `<strong>Examiner Mark: ${q5Score} / 8 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) MAR<-[PC] [1], PC<-[PC]+1 [1], MDR<-[[MAR]] [1], CIR<-[MDR] [1]; (b) Check at end of cycle [1], push to Stack [1], execute ISR [1], restore from Stack [1].</div>`;
+
+  // Q6 (8 Marks)
+  let q6Score = 0;
+  if ((document.getElementById('ans-q6-a1').value || '').trim() === '100') q6Score += 1;
+  if ((document.getElementById('ans-q6-a2').value || '').trim() === '180') q6Score += 1;
+  if ((document.getElementById('ans-q6-a3').value || '').trim() === '45') q6Score += 1;
+  if ((document.getElementById('ans-q6-a4').value || '').trim() === '105') q6Score += 1;
+
+  if ((document.getElementById('ans-q6-b1').value || '').trim().replace(/\s+/g, '') === '11000000') q6Score += 1;
+  if ((document.getElementById('ans-q6-b2').value || '').trim().replace(/\s+/g, '') === '11001111') q6Score += 1;
+  if ((document.getElementById('ans-q6-b3').value || '').trim().replace(/\s+/g, '') === '00110101') q6Score += 1;
+  if ((document.getElementById('ans-q6-b4').value || '').trim().replace(/\s+/g, '') === '00101000') q6Score += 1;
+
+  breakdown['Q6 (Addressing Modes & Bit Masking)'] = `${q6Score} / 8 Marks`;
+  totalScore += q6Score;
+  document.getElementById('fb-q6').className = 'feedback-box show';
+  document.getElementById('fb-q6').innerHTML = `<strong>Examiner Mark: ${q6Score} / 8 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) 100 [1], 180 [1], 45 [1], 105 [1]; (b) 11000000 [1], 11001111 [1], 00110101 [1], 00101000 [1].</div>`;
+
+  // Q7 (8 Marks)
+  let q7Score = 0;
+  const a7a = (document.getElementById('ans-q7-a').value || '').toLowerCase();
+  q7Score += evalRegex(a7a, [/partition|page|separate.*space/i, /protect|prevent.*overwrit/i, /time slice|quanta|fraction/i, /switch.*rapid|schedule/i], 4);
+  const a7b = (document.getElementById('ans-q7-b').value || '').toLowerCase();
+  q7Score += evalRegex(a7b, [/line.by.line|each line/i, /halt.*error|inspect.*variable/i, /executable|\.exe|standalone/i, /source.*code.*hidden|intellectual property/i], 4);
+
+  breakdown['Q7 (OS Multi-Tasking & Translators)'] = `${q7Score} / 8 Marks`;
+  totalScore += q7Score;
+  document.getElementById('fb-q7').className = 'feedback-box show';
+  document.getElementById('fb-q7').innerHTML = `<strong>Examiner Mark: ${q7Score} / 8 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Memory partitions [1], prevents overwriting [1], time slices (quanta) [1], rapid scheduling [1]; (b) Interpreter line-by-line [1], halts at error [1]; Compiler creates .exe [1], protects source code [1].</div>`;
+
+  // Q8 (9 Marks)
+  let q8Score = 0;
+  if (document.getElementById('ans-q8-v1').value === 'range') q8Score += 1;
+  if (document.getElementById('ans-q8-v2').value === 'format') q8Score += 1;
+  if (document.getElementById('ans-q8-v3').value === 'presence') q8Score += 1;
+  const a8b = (document.getElementById('ans-q8-b').value || '').toLowerCase();
+  q8Score += evalRegex(a8b, [/matrix|row.*column|2d/i, /intersect|pinpoint/i, /invert|correct/i], 3);
+  const a8c = (document.getElementById('ans-q8-c').value || '').toLowerCase();
+  q8Score += evalRegex(a8c, [/inspect.*packet/i, /ip|port/i, /rule|block|drop/i], 3);
+
+  breakdown['Q8 (Validation, Parity Block & Firewall)'] = `${q8Score} / 9 Marks`;
+  totalScore += q8Score;
+  document.getElementById('fb-q8').className = 'feedback-box show';
+  document.getElementById('fb-q8').innerHTML = `<strong>Examiner Mark: ${q8Score} / 9 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Range [1], Format [1], Presence [1]; (b) Row/column matrix [1], intersection pinpoints bit [1], automatically inverts to correct [1]; (c) Inspects packets [1], checks IP/port [1], blocks unauthorized packets [1].</div>`;
+
+  // Q9 (10 Marks)
+  let q9Score = 0;
+  const a9a = (document.getElementById('ans-q9-a').value || '').toLowerCase();
+  q9Score += evalRegex(a9a, [/commercial.*licence|eula/i, /closed.*source|cannot.*modify/i, /foss.*open.*source|freely/i, /right.*modify|redistribute/i], 4);
+  const a9b = (document.getElementById('ans-q9-b').value || '').toLowerCase();
+  q9Score += evalRegex(a9b, [
+    /create table sale/i,
+    /saleid/i,
+    /customerid/i,
+    /saledate.*date/i,
+    /primary key.*saleid/i,
+    /foreign key.*customerid.*references customer/i
+  ], 6);
+
+  breakdown['Q9 (Licensing & SQL DDL)'] = `${q9Score} / 10 Marks`;
+  totalScore += q9Score;
+  document.getElementById('fb-q9').className = 'feedback-box show';
+  document.getElementById('fb-q9').innerHTML = `<strong>Examiner Mark: ${q9Score} / 10 Marks</strong><div class="ms-container"><strong>Mark Scheme:</strong> (a) Commercial: paid EULA [1], closed source [1]; FOSS: open source [1], freedom to modify/redistribute [1]; (b) CREATE TABLE SALE [1], SaleID [1], CustomerID [1], SaleDate DATE [1], PRIMARY KEY (SaleID) [1], FOREIGN KEY (CustomerID) REFERENCES CUSTOMER(CustomerID) [1].</div>`;
+
+  // POPULATE REPORT MODAL
+  const percent = Math.round((totalScore / maxScore) * 100);
+  document.getElementById('rep-score').innerText = `${totalScore} / ${maxScore}`;
+  document.getElementById('rep-percent').innerText = `${percent}%`;
+
+  let gradeStr = "";
+  let statusStr = "";
+  let gradeColor = "";
+
+  if (percent >= 66) {
+    gradeStr = "GRADE A / A*";
+    statusStr = "EXCEEDED TARGET 🌟";
+    gradeColor = "#059669";
+  } else if (percent >= 57) {
+    gradeStr = "GRADE B";
+    statusStr = "EXCEEDED TARGET 👍";
+    gradeColor = "#2563eb";
+  } else if (percent >= 51) {
+    gradeStr = "GRADE C (MILESTONE PASSED)";
+    statusStr = "TARGET ACHIEVED ✅";
+    gradeColor = "#16a34a";
+  } else if (percent >= 45) {
+    gradeStr = "GRADE D (NEAR TARGET)";
+    statusStr = "REVIEW NEEDED ⚠️";
+    gradeColor = "#d97706";
+  } else {
+    gradeStr = "GRADE E / UNGRADED";
+    statusStr = "REVISION REQUIRED ❌";
+    gradeColor = "#dc2626";
+  }
+
+  const gEl = document.getElementById('rep-grade');
+  gEl.innerText = gradeStr;
+  gEl.style.color = gradeColor;
+
+  const sEl = document.getElementById('rep-status');
+  sEl.innerText = statusStr;
+  sEl.style.color = gradeColor;
+
+  // Build Export Text
+  let exportSummary = `=== CAMBRIDGE 9618 AS LEVEL: PAPER 1 FULL MOCK EXAM (75 MARKS - CH 1-10) ===\n`;
+  exportSummary += `Date: ${new Date().toLocaleDateString()} | Duration: 1h 30m Full Simulation\n`;
+  exportSummary += `Standard Benchmark: Grade C (>= 39/75, >= 51%)\n`;
+  exportSummary += `TOTAL SCORE: ${totalScore} / ${maxScore} Marks (${percent}%)\n`;
+  exportSummary += `OFFICIAL PREDICTED GRADE: ${gradeStr}\n`;
+  exportSummary += `CAMBRIDGE MILESTONE: ${statusStr}\n\n`;
+  exportSummary += `--- SECTION BREAKDOWN ---\n`;
+  for (const [sec, sc] of Object.entries(breakdown)) {
+    exportSummary += `• ${sec}: ${sc}\n`;
+  }
+  exportSummary += `\n--- CANDIDATE RECORD ---\n`;
+  exportSummary += `Q1: (a) ${a1a} | (b) ${a1b.replace(/\n/g, ' ')} | (c1) ${a1c1.replace(/\n/g, ' ')} | (c2) ${a1c2.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q2: (a) ${a2a.replace(/\n/g, ' ')} | (b) ${a2b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q3: (a) ${a3a.replace(/\n/g, ' ')} | (b) ${a3b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q4: (a) ${a4a.replace(/\n/g, ' ')} | (b) TT Correct=${ttCorrect}/8\n`;
+  exportSummary += `Q5: (a) 1.${r1} 2.${r2} 3.${r3} 4.${r4} | (b) ${a5b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q6: (a) ${document.getElementById('ans-q6-a1').value}, ${document.getElementById('ans-q6-a2').value}, ${document.getElementById('ans-q6-a3').value}, ${document.getElementById('ans-q6-a4').value} | (b) ${document.getElementById('ans-q6-b1').value}, ${document.getElementById('ans-q6-b2').value}, ${document.getElementById('ans-q6-b3').value}, ${document.getElementById('ans-q6-b4').value}\n`;
+  exportSummary += `Q7: (a) ${a7a.replace(/\n/g, ' ')} | (b) ${a7b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q8: (a) ${document.getElementById('ans-q8-v1').value}, ${document.getElementById('ans-q8-v2').value}, ${document.getElementById('ans-q8-v3').value} | (b) ${a8b.replace(/\n/g, ' ')} | (c) ${a8c.replace(/\n/g, ' ')}\n`;
+  exportSummary += `Q9: (a) ${a9a.replace(/\n/g, ' ')} | (b) ${a9b.replace(/\n/g, ' ')}\n`;
+  exportSummary += `\n====================================================================`;
+
+  document.getElementById('export-text').value = exportSummary;
+  document.getElementById('report-modal').style.display = 'block';
+  document.getElementById('report-modal').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copyReport() {
+  const text = document.getElementById('export-text');
+  text.select();
+  document.execCommand('copy');
+  alert('📋 Copied Paper 1 Grand Mock Exam summary to clipboard! You can now paste it into the chat with Antigravity.');
+}
+
+function downloadReportTxt() {
+  const content = document.getElementById('export-text').value;
+  if (!content) {
+    alert('Please submit the exam first!');
+    return;
+  }
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Paper1_Grand_Mock_75Marks_${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

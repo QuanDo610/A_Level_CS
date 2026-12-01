@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Master Revision: Chapters 9 & 10</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV BAR */
+.nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; position: sticky; top: 10px; z-index: 100; background: var(--bg); padding: 6px 0; }
+.tab-btn { background: var(--card-bg); border: 1.5px solid var(--border); padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; color: var(--text-muted); font-size: 14px; }
+.tab-btn.active { background: var(--primary-light); color: white; border-color: var(--primary-light); box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+
+/* CONTENT SECTION */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & BOXES */
+.card { background: var(--card-bg); border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
+
+/* HIGHLIGHT STYLES */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-trap { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-ms { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLE */
+.revision-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.revision-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.revision-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.revision-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CASE STUDIES */
+.case-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin: 12px 0; }
+.score-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level Computer Science (9618): Master Revision</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Comprehensive Knowledge Synthesizer • Chapters 9 & 10</div>
+    <div class="header-meta">
+      <span class="meta-tag">⚖️ Chapter 9: Ethics, Ownership & AI</span>
+      <span class="meta-tag">🗄️ Chapter 10: Database & Normalisation</span>
+      <span class="meta-tag">🏛️ Past Papers & Mark Schemes (2024–2026)</span>
+      <span class="meta-tag">🎯 Key Terms Highlighted</span>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('ch9')">⚖️ Chapter 9: Ethics & Ownership</button>
+    <button class="tab-btn" onclick="showTab('ch10')">🗄️ Chapter 10: Database & SQL</button>
+    <button class="tab-btn" onclick="showTab('cases')">⚖️ Examiner Marking Case Studies</button>
+    <button class="tab-btn" onclick="showTab('matrix')">📋 Core Keyword Quick-Check Matrix</button>
+  </div>
+
+  <!-- ==================== TAB 1: CHAPTER 9 ==================== -->
+  <div id="tab-ch9" class="tab-content active">
+    
+    <!-- 1. Software Licensing Models -->
+    <div class="card">
+      <h2>1. Software Ownership & Licensing Models</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>Licence Type</th>
+          <th>Source Code</th>
+          <th>Usage & Redistribution Rights</th>
+          <th>Cambridge Exam Keyword</th>
+        </tr>
+        <tr>
+          <td><strong>Commercial / Proprietary</strong></td>
+          <td><span class="kw-red">Closed</span></td>
+          <td>Purchased license to run software; <span class="ms-point">cannot copy, modify, reverse-engineer, or redistribute</span> without permission.</td>
+          <td>EULA agreement, financial revenue protection</td>
+        </tr>
+        <tr>
+          <td><strong>Free & Open Source (FOSS)</strong></td>
+          <td><span class="kw-green">Open</span></td>
+          <td><span class="kw-green">Free access to source code</span>; users have legal rights to study, modify, and redistribute.</td>
+          <td>Community collaboration, transparency</td>
+        </tr>
+        <tr>
+          <td><strong>Shareware</strong></td>
+          <td><span class="kw-red">Closed</span></td>
+          <td>Free for a <span class="ms-point">trial period or with limited functionality</span>; fee required for continued use / full feature unlock.</td>
+          <td>Trial evaluation, "try before you buy"</td>
+        </tr>
+        <tr>
+          <td><strong>Freeware</strong></td>
+          <td><span class="kw-red">Closed</span></td>
+          <td>Free of charge for full, permanent use; author retains copyright; <span class="kw-red">no modification allowed</span>.</td>
+          <td>Zero cost, author copyright maintained</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 2. Copyright & AI Ethics -->
+    <div class="card">
+      <h2>2. Copyright Protection & Artificial Intelligence (AI) Ethics</h2>
+
+      <div class="callout-ms">
+        ⚖️ <strong>WHY PROGRAMMERS SHOULD COPYRIGHT THEIR SOFTWARE:</strong><br>
+        1. Establishes <span class="ms-point">legal proof of intellectual property ownership</span> [1].<br>
+        2. Prevents <span class="ms-point">unauthorized copying, piracy, or distribution</span> by competitors [1].<br>
+        3. Protects the creator's <span class="kw-green">commercial financial investment and revenue</span> [1].
+      </div>
+
+      <div class="callout-rule">
+        🤖 <strong>ARTIFICIAL INTELLIGENCE ETHICAL ISSUES:</strong><br>
+        • <strong>Algorithmic Bias:</strong> AI models trained on historically biased data make unfair, discriminatory decisions against protected demographics.<br>
+        • <strong>Autonomous Liability:</strong> Unclear legal accountability when an autonomous machine (e.g. self-driving car, medical AI) causes harm or loss of life.<br>
+        • <strong>Workforce Displacement:</strong> Replacement of human workers leading to structural unemployment.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: CHAPTER 10 ==================== -->
+  <div id="tab-ch10" class="tab-content">
+    
+    <!-- 1. Relational Database Advantages -->
+    <div class="card">
+      <h2>1. Relational Databases vs File-Based Approach (Flat Files)</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>Flat File Limitation</th>
+          <th>Relational Database Advantage</th>
+        </tr>
+        <tr>
+          <td><strong>Data Redundancy</strong> (data duplicated across multiple files)</td>
+          <td><span class="kw-green">Eliminates redundancy</span>: data is stored in a single table and linked via foreign keys [1].</td>
+        </tr>
+        <tr>
+          <td><strong>Data Inconsistency</strong> (updating in one place leaves stale data elsewhere)</td>
+          <td><span class="kw-green">Enforces data consistency</span>: an update occurs in a single master record [1].</td>
+        </tr>
+        <tr>
+          <td><strong>Lack of Referential Integrity</strong></td>
+          <td><span class="ms-point">Referential integrity enforced by DBMS</span>: prevents child records with non-existent foreign keys [1].</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 2. Database Normalisation -->
+    <div class="card">
+      <h2>2. Database Normalisation (1NF, 2NF, 3NF)</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>Normal Form</th>
+          <th>Formal Cambridge Definition & Requirements</th>
+        </tr>
+        <tr>
+          <td><strong>First Normal Form (1NF)</strong></td>
+          <td>All attributes are <span class="kw-blue">atomic</span> (indivisible) [1], contains <span class="kw-red">no repeating groups</span> [1], and has an identified Primary Key [1].</td>
+        </tr>
+        <tr>
+          <td><strong>Second Normal Form (2NF)</strong></td>
+          <td>Must be in 1NF [1], and have <span class="highlight-term">NO partial functional dependencies</span>: all non-key attributes are fully functionally dependent on the ENTIRE primary key [1]. (Only applies when PK is composite).</td>
+        </tr>
+        <tr>
+          <td><strong>Third Normal Form (3NF)</strong></td>
+          <td>Must be in 2NF [1], and have <span class="highlight-term">NO transitive dependencies</span>: no non-key attribute depends on another non-key attribute (all non-key fields depend ONLY on the primary key) [1].</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 3. SQL Syntax -->
+    <div class="card">
+      <h2>3. Structured Query Language (SQL) DDL & DML</h2>
+
+      <div class="callout-ms">
+        📋 <strong>CAMBRIDGE SQL SCRIPTS:</strong><br>
+        • <strong>Create Table with Foreign Key:</strong><br>
+        <code>CREATE TABLE PERFORMANCE (<br>
+        &nbsp;&nbsp;PerformanceID VARCHAR(10) NOT NULL,<br>
+        &nbsp;&nbsp;ShowID VARCHAR(10),<br>
+        &nbsp;&nbsp;PRIMARY KEY (PerformanceID),<br>
+        &nbsp;&nbsp;FOREIGN KEY (ShowID) REFERENCES SHOW(ShowID)<br>
+        );</code><br><br>
+        • <strong>Alter Table to Link Foreign Key:</strong><br>
+        <code>ALTER TABLE EVENT<br>
+        ADD FOREIGN KEY (PlayerID) REFERENCES PLAYER(PlayerID);</code><br><br>
+        • <strong>Select Query with Aggregation & Grouping:</strong><br>
+        <code>SELECT ShowID, COUNT(PerformanceID) AS ScheduledCount<br>
+        FROM PERFORMANCE<br>
+        GROUP BY ShowID;</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: CASE STUDIES ==================== -->
+  <div id="tab-cases" class="tab-content">
+    <div class="card">
+      <h2>Examiner Marking Breakdown: Chapters 9 & 10</h2>
+
+      <!-- Case 1: Normalisation -->
+      <div class="case-card">
+        <h3>Question: "Describe what is meant by a table being in Third Normal Form (3NF)." [3 Marks]</h3>
+        <div>
+          <span class="score-badge badge-0">0 / 3 Marks:</span>
+          <p><em>"The database is completely cleaned up and has no duplicate rows."</em></p>
+          <small style="color: #64748b;">(Examiner: Vague, colloquial without technical normalisation terms).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-50">1 / 3 Marks:</span>
+          <p><em>"The table is in 2NF [1] and has no redundancy."</em></p>
+          <small style="color: #64748b;">(Examiner: Only 1 mark for stating it is in 2NF. Fails to define transitive dependency).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-100">3 / 3 Marks (Full Credit):</span>
+          <p><em>"1. The table is in Second Normal Form (2NF) [1].<br>2. Contains NO transitive dependencies [1].<br>3. Every non-key attribute is dependent solely on the primary key, and not on any other non-key attribute [1]."</em></p>
+        </div>
+      </div>
+
+      <!-- Case 2: Software Licensing -->
+      <div class="case-card">
+        <h3>Question: "Explain the difference between Free Software (FOSS) and Freeware." [2 Marks]</h3>
+        <div>
+          <span class="score-badge badge-100">2 / 2 Marks (Full Credit):</span>
+          <p><em>"In Free Software (FOSS), users have access to the source code and the legal right to modify and redistribute it [1]. In Freeware, the software is free of charge to use, but the source code remains closed and copyrighted, meaning users cannot modify or inspect it [1]."</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: SUMMARY MATRIX ==================== -->
+  <div id="tab-matrix" class="tab-content">
+    <div class="card">
+      <h2>Core Keyword Quick-Check Matrix (Chapters 9 & 10)</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Topic / Component</th>
+          <th>Must-Know Technical Keywords</th>
+          <th>Exam Application</th>
+        </tr>
+        <tr>
+          <td><strong>Commercial License</strong></td>
+          <td><span class="kw-red">Closed source</span>, paid EULA license, cannot modify or redistribute</td>
+          <td>Software licensing questions</td>
+        </tr>
+        <tr>
+          <td><strong>FOSS License</strong></td>
+          <td><span class="kw-green">Open source</span>, free access to source code, freedom to study/modify/redistribute</td>
+          <td>Software licensing questions</td>
+        </tr>
+        <tr>
+          <td><strong>Shareware</strong></td>
+          <td><span class="ms-point">Trial period</span> / limited features, payment required for full access</td>
+          <td>Software licensing questions</td>
+        </tr>
+        <tr>
+          <td><strong>Relational DB</strong></td>
+          <td>Eliminates <span class="kw-green">data redundancy</span>, enforces referential integrity, avoids anomalies</td>
+          <td>Database theory questions</td>
+        </tr>
+        <tr>
+          <td><strong>1NF</strong></td>
+          <td><span class="kw-blue">Atomic attributes</span>, no repeating groups, primary key identified</td>
+          <td>Normalisation questions</td>
+        </tr>
+        <tr>
+          <td><strong>2NF</strong></td>
+          <td>In 1NF, <span class="highlight-term">no partial functional dependencies</span> (applies to composite PK)</td>
+          <td>Normalisation questions</td>
+        </tr>
+        <tr>
+          <td><strong>3NF</strong></td>
+          <td>In 2NF, <span class="highlight-term">no transitive dependencies</span> (non-key depends ONLY on PK)</td>
+          <td>Normalisation questions</td>
+        </tr>
+        <tr>
+          <td><strong>SQL DDL</strong></td>
+          <td><code>CREATE TABLE</code>, <code>PRIMARY KEY</code>, <code>FOREIGN KEY REFERENCES</code>, <code>ALTER TABLE</code></td>
+          <td>Database scripting questions</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+  if (tabId === 'ch9') {
+    document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+    document.getElementById('tab-ch9').classList.add('active');
+  } else if (tabId === 'ch10') {
+    document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+    document.getElementById('tab-ch10').classList.add('active');
+  } else if (tabId === 'cases') {
+    document.querySelector('.tab-btn:nth-child(3)').classList.add('active');
+    document.getElementById('tab-cases').classList.add('active');
+  } else if (tabId === 'matrix') {
+    document.querySelector('.tab-btn:nth-child(4)').classList.add('active');
+    document.getElementById('tab-matrix').classList.add('active');
+  }
+
+  setTimeout(renderAllMath, 50);
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Master Revision: Chapters 12 & 13</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV TABS */
+.nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; position: sticky; top: 10px; z-index: 100; background: var(--bg); padding: 6px 0; }
+.tab-btn { background: var(--card-bg); border: 1.5px solid var(--border); padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; color: var(--text-muted); font-size: 14px; }
+.tab-btn.active { background: var(--primary-light); color: white; border-color: var(--primary-light); box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+
+/* CONTENT SECTION */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
+
+/* HIGHLIGHTS */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-trap { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-ms { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLE */
+.revision-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.revision-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.revision-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.revision-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CASE STUDIES */
+.case-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin: 12px 0; }
+.score-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level Computer Science (9618): Master Revision</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Comprehensive Knowledge Synthesizer • Chapters 12 & 13 (Paper 2)</div>
+    <div class="header-meta">
+      <span class="meta-tag">📊 Chapter 12: Algorithm Design & Subroutines</span>
+      <span class="meta-tag">🗂️ Chapter 13: Data Types, Records, Arrays & Files</span>
+      <span class="meta-tag">🏛️ Paper 2 Past Papers & Mark Schemes</span>
+      <span class="meta-tag">🎯 Key Terms Highlighted</span>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('ch12')">📊 Chapter 12: Algorithm Design</button>
+    <button class="tab-btn" onclick="showTab('ch13')">🗂️ Chapter 13: Data Types & Structures</button>
+    <button class="tab-btn" onclick="showTab('cases')">⚖️ Examiner Marking Case Studies</button>
+    <button class="tab-btn" onclick="showTab('matrix')">📋 Core Keyword Quick-Check Matrix</button>
+  </div>
+
+  <!-- ==================== TAB 1: CHAPTER 12 ==================== -->
+  <div id="tab-ch12" class="tab-content active">
+    
+    <div class="card">
+      <h2>1. Computational Thinking Core Definitions</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Concept</th>
+          <th>Official Definition</th>
+          <th>Mark Scheme Point</th>
+        </tr>
+        <tr>
+          <td><strong>Abstraction</strong></td>
+          <td>Filtering out unnecessary details to <span class="highlight-term">focus only on essential characteristics</span>.</td>
+          <td>Reduces conceptual complexity [1]</td>
+        </tr>
+        <tr>
+          <td><strong>Decomposition</strong></td>
+          <td>Breaking down a complex problem into <span class="ms-point">smaller, manageable, self-contained sub-problems</span>.</td>
+          <td>Enables independent testing, debugging, and team development [1]</td>
+        </tr>
+        <tr>
+          <td><strong>Stepwise Refinement</strong></td>
+          <td>Successively decomposing high-level tasks into <span class="ms-point">finer levels of detail</span> until steps can be coded.</td>
+          <td>Produces structured, modular, maintainable code [1]</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Structure Chart Symbols & Conventions</h2>
+      <div class="callout-ms">
+        📋 <strong>CAMBRIDGE MARKING CRITERIA FOR STRUCTURE CHARTS:</strong><br>
+        • <strong>Data Parameter:</strong> Arrow with an <span class="ms-point">open circle (&cir;&rarr;)</span> passing data values [1].<br>
+        • <strong>Control Flag:</strong> Arrow with a <span class="kw-red">solid/filled circle (&bull;&rarr;)</span> passing boolean status signals (e.g. <code>Found</code>, <code>Error</code>) [1].<br>
+        • <strong>Selection:</strong> Diamond shape at module base indicating conditional call [1].<br>
+        • <strong>Iteration:</strong> Curved circular arrow indicating loop repetition [1].
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Subroutines & Parameter Passing Mechanics</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Mechanism</th>
+          <th>How It Works</th>
+          <th>Cambridge Exam Consequence</th>
+        </tr>
+        <tr>
+          <td><strong>Pass by Value (`BYVAL`)</strong></td>
+          <td>Creates a <span class="highlight-term">local copy</span> of the variable inside the subroutine.</td>
+          <td>Caller's original variable <span class="kw-red">remains unchanged</span> upon return [1]. Inefficient for large arrays [1].</td>
+        </tr>
+        <tr>
+          <td><strong>Pass by Reference (`BYREF`)</strong></td>
+          <td>Passes the <span class="ms-point">memory address / pointer</span> of the variable.</td>
+          <td>Any modification inside subroutine <span class="kw-green">directly alters the caller's variable</span> [1].</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: CHAPTER 13 ==================== -->
+  <div id="tab-ch13" class="tab-content">
+    
+    <div class="card">
+      <h2>1. User-Defined Records vs Arrays</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Structure</th>
+          <th>Data Types Allowed</th>
+          <th>Syntax Example</th>
+        </tr>
+        <tr>
+          <td><strong>Record (`TYPE ... ENDTYPE`)</strong></td>
+          <td>Can contain <span class="ms-point">different data types</span> (heterogeneous) in named fields.</td>
+          <td>
+            <code>TYPE Book<br>&nbsp;&nbsp;DECLARE Title : STRING<br>&nbsp;&nbsp;DECLARE Price : REAL<br>ENDTYPE</code>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Array (`ARRAY[...] OF ...`)</strong></td>
+          <td>Must contain elements of the <span class="highlight-term">same data type</span> (homogeneous), accessed by index.</td>
+          <td>
+            <code>DECLARE Scores : ARRAY[1:50] OF INTEGER</code>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Text File Processing in Cambridge Pseudocode</h2>
+      <div class="callout-rule">
+        📌 <strong>MANDATORY 4-STEP PATTERN FOR FILE READING:</strong><br>
+        1. <code>OPENFILE &lt;Filename&gt; FOR READ</code><br>
+        2. <code>WHILE NOT EOF(&lt;Filename&gt;) DO</code><br>
+        3. &nbsp;&nbsp;&nbsp;&nbsp;<code>READFILE &lt;Filename&gt;, &lt;Variable&gt;</code><br>
+        4. <code>ENDWHILE</code><br>
+        5. <code>CLOSEFILE &lt;Filename&gt;</code> (Marks deducted if missing!)
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Abstract Data Types (ADTs) Overview</h2>
+      <table class="revision-table">
+        <tr>
+          <th>ADT</th>
+          <th>Discipline</th>
+          <th>Pointers Used</th>
+          <th>Error Conditions</th>
+        </tr>
+        <tr>
+          <td><strong>Stack</strong></td>
+          <td>LIFO (Last In First Out)</td>
+          <td><code>TopPointer</code></td>
+          <td>Overflow (Push when full), Underflow (Pop when empty)</td>
+        </tr>
+        <tr>
+          <td><strong>Queue</strong></td>
+          <td>FIFO (First In First Out)</td>
+          <td><code>HeadPointer</code> (Front), <code>TailPointer</code> (Rear)</td>
+          <td>Queue Full, Queue Empty</td>
+        </tr>
+        <tr>
+          <td><strong>Linked List</strong></td>
+          <td>Chained Nodes (Data + Pointer)</td>
+          <td><code>StartPointer</code>, <code>FreeListPointer</code>, <code>NULL (-1)</code></td>
+          <td>List Full, List Empty</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: CASE STUDIES ==================== -->
+  <div id="tab-cases" class="tab-content">
+    <div class="card">
+      <h2>Examiner Marking Case Studies</h2>
+
+      <div class="case-card">
+        <h3>Case 1: Parameter Passing in Swap Routine</h3>
+        <p><em>Question: Explain why the procedure failed to swap values in the calling routine.</em></p>
+        <div class="score-badge badge-0">Student A (0/3 Marks)</div>
+        <p>"Because the procedure was wrong and didn't return anything." &rarr; <span class="kw-red">Zero credit: Fails to mention BYVAL or local copy.</span></p>
+
+        <div class="score-badge badge-100">Student B (3/3 Marks)</div>
+        <p>"The parameters were passed <strong>by value (BYVAL)</strong> by default [1]. This created a <strong>local copy</strong> of the variables inside the procedure [1]. When the procedure ended, the copies were discarded, leaving the original variables in the main program <strong>unaltered</strong> [1]." &rarr; <span class="kw-green">Full 3/3 marks awarded!</span></p>
+      </div>
+
+      <div class="case-card">
+        <h3>Case 2: Array vs Record Distinction</h3>
+        <p><em>Question: State one key difference between an array and a record structure.</em></p>
+        <div class="score-badge badge-100">Candidate Response (2/2 Marks)</div>
+        <p>"An array contains multiple elements of the <strong>same data type</strong> indexed numerically [1], whereas a record contains multiple fields that can have <strong>different data types</strong> accessed via field identifiers using dot notation [1]."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: MATRIX ==================== -->
+  <div id="tab-matrix" class="tab-content">
+    <div class="card">
+      <h2>Core Keyword Quick-Check Matrix (Chapters 12 & 13)</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Topic</th>
+          <th>High-Alert Traps (Avoid ❌)</th>
+          <th>Must-Include Key Answer (Use ✅)</th>
+        </tr>
+        <tr>
+          <td>Structure Charts</td>
+          <td>Confusing circle types</td>
+          <td>Open circle = Data parameter; Solid circle = Control flag</td>
+        </tr>
+        <tr>
+          <td>Subroutine Call</td>
+          <td>Calling function with `CALL`</td>
+          <td>Procedures use `CALL`; Functions called in expressions</td>
+        </tr>
+        <tr>
+          <td>Records</td>
+          <td>Using square brackets `Record[Field]`</td>
+          <td>Use dot notation `Record.Field`</td>
+        </tr>
+        <tr>
+          <td>File Handling</td>
+          <td>Forgetting to close file</td>
+          <td>Always include `CLOSEFILE &lt;Filename&gt;`</td>
+        </tr>
+        <tr>
+          <td>Loop Bounds</td>
+          <td>Off-by-one errors with array bounds</td>
+          <td>Check lower and upper bounds explicitly (e.g. 1 TO 100)</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30 Days of Python - Bài Tập Day 1</title>
+  <!-- KaTeX for rendering mathematical formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --secondary: #10b981;
+      --accent: #f59e0b;
+      --dark: #0f172a;
+      --gray-900: #111827;
+      --gray-800: #1f2937;
+      --gray-700: #374151;
+      --gray-600: #4b5563;
+      --gray-200: #e5e7eb;
+      --gray-100: #f3f4f6;
+      --gray-50: #f9fafb;
+      --white: #ffffff;
+      --code-bg: #1e293b;
+      --code-text: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f8fafc;
+      color: var(--gray-800);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: var(--white);
+      padding: 2.5rem 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "🐍";
+      position: absolute;
+      right: 1.5rem;
+      bottom: -0.5rem;
+      font-size: 6rem;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      max-width: 650px;
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background-color: var(--gray-200);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+      border-radius: 9999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Quick Ref Card */
+    .cheat-sheet {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cheat-sheet h2 {
+      font-size: 1.2rem;
+      color: var(--gray-900);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-box {
+      background-color: var(--gray-50);
+      border-left: 4px solid var(--primary);
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .info-box h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+      color: var(--primary-dark);
+    }
+
+    /* Exercise Sections */
+    .level-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+
+    .level-header {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .level-header.l1 { background: #eff6ff; color: #1e40af; }
+    .level-header.l2 { background: #ecfdf5; color: #065f46; }
+    .level-header.l3 { background: #fef3c7; color: #92400e; }
+    .level-header.bonus { background: #fdf2f8; color: #9d174d; }
+
+    .level-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .level-desc {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      margin-left: auto;
+    }
+
+    .task-list {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .task-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 0.75rem;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .task-item:hover {
+      background-color: var(--gray-50);
+    }
+
+    .task-item input[type="checkbox"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .task-content {
+      flex: 1;
+    }
+
+    .task-content p {
+      margin-bottom: 0.35rem;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      color: var(--gray-600);
+    }
+
+    code {
+      background-color: #e2e8f0;
+      color: #0f172a;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      overflow-x: auto;
+      margin-top: 0.5rem;
+      position: relative;
+    }
+
+    /* Accordion / Details */
+    details {
+      margin-top: 0.75rem;
+      border: 1px dashed var(--gray-200);
+      border-radius: 8px;
+      background: var(--gray-50);
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--primary);
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    summary:hover {
+      background-color: var(--primary-light);
+    }
+
+    .details-content {
+      padding: 0.75rem 1rem 1rem;
+      border-top: 1px dashed var(--gray-200);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--gray-600);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-reset {
+      background: none;
+      border: none;
+      color: var(--gray-600);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      color: #dc2626;
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .progress-card, .btn-reset, details summary {
+        display: none;
+      }
+      details[open] .details-content {
+        display: block;
+      }
+      .level-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <span class="badge">30 Days of Python • Ngày 1</span>
+      <h1>Bài Tập Lập Trình Python - Day 1</h1>
+      <p class="subtitle">Khởi đầu với môi trường Python, Interactive Shell, các phép toán số học cơ bản, kiểu dữ liệu nguyên thủy và viết kịch bản đầu tiên.</p>
+    </header>
+
+    <!-- Progress Tracker -->
+    <div class="progress-card">
+      <div class="progress-header">
+        <span>Tiến độ hoàn thành</span>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <a href="python_cheatsheet.html" style="color: #2563eb; font-weight: 600; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.3rem;">📖 Python Cheatsheet</a>
+          <button class="btn-reset" onclick="resetProgress()">Làm lại từ đầu</button>
+          <span id="progress-percent" style="color: var(--primary); font-size: 1.1rem;">0%</span>
+        </div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <!-- Quick Reference -->
+    <div class="cheat-sheet">
+      <h2>💡 Tóm Tắt Lý Thuyết Day 1 Cần Nhớ</h2>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>Toán tử số học (Arithmetic Operators)</h3>
+          <p><code>+</code> (Cộng), <code>-</code> (Trừ), <code>*</code> (Nhân), <code>/</code> (Chia thực)</p>
+          <p><code>%</code> (Chia dư), <code>//</code> (Chia lấy nguyên), <code>**</code> (Lũy thừa)</p>
+        </div>
+        <div class="info-box">
+          <h3>Kiểu dữ liệu cơ bản (Data Types)</h3>
+          <p><code>int</code>: 10, -5 &nbsp;|&nbsp; <code>float</code>: 3.14, -0.5</p>
+          <p><code>complex</code>: 1 + 2j &nbsp;|&nbsp; <code>str</code>: "Xin chào"</p>
+          <p><code>bool</code>: True / False &nbsp;|&nbsp; <code>list</code>, <code>tuple</code>, <code>dict</code>, <code>set</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL 1 -->
+    <section class="level-card">
+      <div class="level-header l1">
+        <span style="font-size: 1.5rem;">💻</span>
+        <div>
+          <div class="level-title">Level 1: Thao Tác Với Python Interactive Shell</div>
+        </div>
+        <span class="level-desc">Thực hiện trực tiếp trên Terminal / CMD</span>
+      </div>
+
+      <div class="task-list">
+        <!-- Task 1 -->
+        <div class="task-item">
+          <input type="checkbox" id="t1" onchange="updateProgress()">
+          <div class="task-content">
+            <p class="task-text"><strong>1. Kiểm tra phiên bản Python đã cài đặt:</strong> Mở Terminal / CMD và gõ lệnh kiểm tra.</p>
+            <details>
+              <summary>Gợi ý câu lệnh</summary>
+              <div class="details-content">
+                <pre><code>python --version
+# hoặc nếu dùng macOS / Linux:
+python3 --version</code></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Task 2 -->
+        <div class="task-item">
+          <input type="checkbox" id="t2" onchange="updateProgress()">
+          <div class="task-content">
+            <p class="task-text"><strong>2. Mở Python Shell và tính toán:</strong> Gõ <code>python3</code> (hoặc <code>python</code>) để vào shell. Thực hiện các phép tính với 2 số <strong>3</strong> và <strong>4</strong>:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.3rem;">
+              <li>Cộng (<code>3 + 4</code>)</li>
+              <li>Trừ (<code>3 - 4</code>)</li>
+              <li>Nhân (<code>3 * 4</code>)</li>
+              <li>Chia lấy dư (<code>3 % 4</code>)</li>
+              <li>Chia thực (<code>3 / 4</code>)</li>
+              <li>Lũy thừa (<code>3 ** 4</code>)</li>
+              <li>Chia lấy phần nguyên (<code>3 // 4</code>)</li>
+            </ul>
+            <details>
+              <summary>Gợi ý & Kết quả đối chiếu</summary>
+              <div class="details-content">
+                <pre><code>>>> 3 + 4   # Kết quả: 7
+>>> 3 - 4   # Kết quả: -1
+>>> 3 * 4   # Kết quả: 12
+>>> 3 % 4   # Kết quả: 3 (3 chia 4 được 0 dư 3)
+>>> 3 / 4   # Kết quả: 0.75
+>>> 3 ** 4  # Kết quả: 81 (3 mũ 4)
+>>> 3 // 4  # Kết quả: 0 (phần nguyên)</code></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Task 3 -->
+        <div class="task-item">
+          <input type="checkbox" id="t3" onchange="updateProgress()">
+          <div class="task-content">
+            <p class="task-text"><strong>3. Nhập các chuỗi ký tự (Strings) vào shell:</strong></p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.3rem;">
+              <li>Tên của bạn (VD: <code>"Thanh"</code>)</li>
+              <li>Họ của bạn (VD: <code>"Mai"</code>)</li>
+              <li>Quốc gia của bạn (VD: <code>"Vietnam"</code>)</li>
+              <li>Chuỗi <code>"I am enjoying 30 days of python"</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Task 4 -->
+        <div class="task-item">
+          <input type="checkbox" id="t4" onchange="updateProgress()">
+          <div class="task-content">
+            <p class="task-text"><strong>4. Dùng hàm <code>type()</code> để kiểm tra kiểu dữ liệu của các giá trị:</strong></p>
+            <p>Kiểm tra lần lượt: <code>10</code>, <code>9.8</code>, <code>3.14</code>, <code>4 - 4j</code>, <code>['Asabeneh', 'Python', 'Finland']</code>, Tên bạn, Họ bạn, Quốc gia bạn.</p>
+            <details>
+              <summary>Gợi ý & Kết quả</summary>
+              <div class="details-content">
+                <pre><code>>>> type(10)                             # &lt;class 'int'&gt;
+>>> type(9.8)                            # &lt;class 'float'&gt;
+>>> type(3.14)                           # &lt;class 'float'&gt;
+>>> type(4 - 4j)                         # &lt;class 'complex'&gt;
+>>> type(['Asabeneh', 'Python', 'Finland']) # &lt;class 'list'&gt;
+>>> type("Thanh")                        # &lt;class 'str'&gt;</code></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 2 -->
+    <section class="level-card">
+      <div class="level-header l2">
+        <span style="font-size: 1.5rem;">📁</span>
+        <div>
+          <div class="level-title">Level 2: Viết Script File Đầu Tiên (helloworld.py)</div>
+        </div>
+        <span class="level-desc">Tạo và chạy file mã nguồn</span>
+      </div>
+
+      <div class="task-list">
+        <!-- Task 5 -->
+        <div class="task-item">
+          <input type="checkbox" id="t5" onchange="updateProgress()">
+          <div class="task-content">
+            <p class="task-text"><strong>1. Tạo cấu trúc thư mục:</strong></p>
+            <p>Tạo một thư mục con tên là <code>day_1</code>, bên trong tạo file có tên <code>helloworld.py</code>.</p>
+          </div>
+        </div>
+
+        <!-- Task 6 -->
+        <div class="task-item">
+          <input type="checkbox" id="t6" onchange="updateProgress()">
+          <div class="task-content">
+            <p class="task-text"><strong>2. Viết mã nguồn vào file:</strong></p>
+            <p>Viết lại toàn bộ các phép tính và bài kiểm tra kiểu dữ liệu ở Level 1 vào file <code>helloworld.py</code>. <em>Lưu ý: trong file phải dùng hàm <code>print()</code> thì mới hiển thị ra màn hình khi chạy.</em></p>
+            <details>
+              <summary>Mẫu file helloworld.py hoàn chỉnh</summary>
+              <div class="details-content">
+                <pre><code># Phép tính số học cơ bản
+print(3 + 4)
+print(3 - 4)
+print(3 * 4)
+print(3 % 4)
+print(3 / 4)
+print(3 ** 4)
+print(3 // 4)
+
+# Chuỗi ký tự
+print("Thanh")
+print("Mai")
+print("Vietnam")
+print("I am enjoying 30 days of python")
+
+# Kiểm tra kiểu dữ liệu
+print(type(10))
+print(type(9.8))
+print(type(3.14))
+print(type(4 - 4j))
+print(type(['Asabeneh', 'Python', 'Finland']))
+print(type("Thanh"))
+print(type("Vietnam"))</code></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Task 7 -->
+        <div class="task-item">
+          <input type="checkbox" id="t7" onchange="updateProgress()">
+          <div class="task-content">
+            <p class="task-text"><strong>3. Chạy file từ Terminal:</strong></p>
+            <p>Mở Terminal, dùng lệnh <code>cd</code> di chuyển vào thư mục <code>day_1</code> và thực thi kịch bản bằng lệnh <code>python helloworld.py</code> (hoặc <code>python3 helloworld.py</code>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 3 -->
+    <section class="level-card">
+      <div class="level-header l3">
+        <span style="font-size: 1.5rem;">🧠</span>
+        <div>
+          <div class="level-title">Level 3: Kiểu Dữ Liệu & Vận Dụng Toán Học</div>
+        </div>
+        <span class="level-desc">Nâng cao tư duy cú pháp</span>
+      </div>
+
+      <div class="task-list">
+        <!-- Task 8 -->
+        <div class="task-item">
+          <input type="checkbox" id="t8" onchange="updateProgress()">
+          <div class="task-content">
+            <p class="task-text"><strong>1. Cho ví dụ về tất cả các kiểu dữ liệu cốt lõi trong Python:</strong></p>
+            <p>Tạo các biến đại diện cho: Số nguyên (<code>Integer</code>), Số thực (<code>Float</code>), Số phức (<code>Complex</code>), Chuỗi (<code>String</code>), Đúng/Sai (<code>Boolean</code>), Danh sách (<code>List</code>), Bộ giá trị (<code>Tuple</code>), Tập hợp (<code>Set</code>), Từ điển (<code>Dictionary</code>).</p>
+            <details>
+              <summary>Code tham khảo</summary>
+              <div class="details-content">
+                <pre><code># Số học (Numbers)
+my_int = 25
+my_float = 3.14159
+my_complex = 2 + 3j
+
+# Chuỗi (String)
+my_str = "Học Python mỗi ngày"
+
+# Boolean
+is_studying = True
+
+# List (có thể thay đổi được, có thứ tự)
+my_list = ["Python", "JavaScript", "C++"]
+
+# Tuple (cố định, không thể thay đổi sau khi tạo)
+my_tuple = ("Hà Nội", "Đà Nẵng", "TP.HCM")
+
+# Set (tập hợp các phần tử duy nhất, không trùng lặp)
+my_set = {1, 2, 3, 4, 5}
+
+# Dictionary (cặp khóa: giá trị)
+my_dict = {
+    "name": "Thành",
+    "age": 18,
+    "course": "30 Days of Python"
+}
+
+# In thử kiểu dữ liệu
+print(type(my_int))
+print(type(my_list))
+print(type(my_dict))</code></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Task 9 -->
+        <div class="task-item">
+          <input type="checkbox" id="t9" onchange="updateProgress()">
+          <div class="task-content">
+            <p class="task-text"><strong>2. Tính khoảng cách Euclid (Euclidean Distance):</strong></p>
+            <p>Tính khoảng cách giữa hai điểm trong mặt phẳng tọa độ: <strong>A(2, 3)</strong> và <strong>B(10, 8)</strong>.</p>
+            <p><em>Công thức toán học:</em></p>
+            <div style="margin: 0.5rem 0; padding: 0.5rem; background: #fff; border-radius: 6px; text-align: center; border: 1px solid var(--gray-200);">
+              $$ d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} = ((x_2 - x_1)^2 + (y_2 - y_1)^2)^{0.5} $$
+            </div>
+            <details>
+              <summary>Gợi ý cách tính bằng Python thuần</summary>
+              <div class="details-content">
+                <pre><code># Tọa độ điểm 1: (x1, y1) = (2, 3)
+x1, y1 = 2, 3
+
+# Tọa độ điểm 2: (x2, y2) = (10, 8)
+x2, y2 = 10, 8
+
+# Tính khoảng cách d
+# Căn bậc 2 tương đương với lũy thừa 0.5 (** 0.5)
+distance = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+
+print("Khoảng cách giữa hai điểm A và B là:", distance)
+# Kết quả mong đợi: ~ 9.433981132056603</code></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BONUS CHALLENGE -->
+    <section class="level-card">
+      <div class="level-header bonus">
+        <span style="font-size: 1.5rem;">🌟</span>
+        <div>
+          <div class="level-title">Bonus Challenge: Tấm Danh Thiếp Python</div>
+        </div>
+        <span class="level-desc">Thử thách sáng tạo</span>
+      </div>
+
+      <div class="task-list">
+        <div class="task-item">
+          <input type="checkbox" id="t10" onchange="updateProgress()">
+          <div class="task-content">
+            <p class="task-text"><strong>Tạo một file <code>my_card.py</code> in ra thông tin giới thiệu bản thân được định dạng đẹp mắt:</strong></p>
+            <p>Sử dụng toán tử nhân chuỗi <code>"=" * 35</code> để tạo khung viền.</p>
+            <details>
+              <summary>Mẫu tham khảo</summary>
+              <div class="details-content">
+                <pre><code>border = "=" * 36
+print(border)
+print("     THÔNG TIN LẬP TRÌNH VIÊN     ")
+print(border)
+print(" Họ và tên : Mai Đăng Thành")
+print(" Mục tiêu  : Hoàn thành 30 Days of Python")
+print(" Ngôn ngữ  : Python 3")
+print(" Trạng thái: Đang bắt đầu Day 1 🚀")
+print(border)</code></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>Nguồn tài liệu: <a href="https://github.com/asabeneh/30-days-of-python" target="_blank" rel="noopener">30 Days of Python by Asabeneh</a></p>
+      <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #9ca3af;">Chúc bạn hoàn thành xuất sắc chặng đường 30 ngày chinh phục Python!</p>
+    </footer>
+  </div>
+
+  <script>
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    const progressBar = document.getElementById('progress-bar');
+    const progressPercent = document.getElementById('progress-percent');
+    const STORAGE_KEY = 'python_day1_progress';
+
+    // Load saved progress
+    function loadProgress() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      checkboxes.forEach(cb => {
+        if (saved[cb.id]) {
+          cb.checked = true;
+          cb.closest('.task-item').classList.add('completed');
+        }
+      });
+      calculateProgress();
+    }
+
+    // Save and update
+    function updateProgress() {
+      const saved = {};
+      checkboxes.forEach(cb => {
+        saved[cb.id] = cb.checked;
+        if (cb.checked) {
+          cb.closest('.task-item').classList.add('completed');
+        } else {
+          cb.closest('.task-item').classList.remove('completed');
+        }
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      calculateProgress();
+    }
+
+    function calculateProgress() {
+      const total = checkboxes.length;
+      const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+      const percent = Math.round((checked / total) * 100);
+
+      progressBar.style.width = percent + '%';
+      progressPercent.textContent = percent + '%';
+    }
+
+    function resetProgress() {
+      if (confirm('Bạn có chắc muốn xóa tiến độ và làm lại từ đầu không?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        checkboxes.forEach(cb => {
+          cb.checked = false;
+          cb.closest('.task-item').classList.remove('completed');
+        });
+        calculateProgress();
+      }
+    }
+
+    // Initialize
+    loadProgress();
+
+    // Render KaTeX Math
+    function triggerKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '\\(', right: '\\)', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", triggerKaTeX);
+    window.addEventListener("load", triggerKaTeX);
+  </script>
+</body>
+</html>

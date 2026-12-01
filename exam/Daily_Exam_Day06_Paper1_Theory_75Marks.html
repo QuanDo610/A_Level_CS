@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Paper 1 Theory Fundamentals Official Examination (75 Marks) - Day 06</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #091e42 0%, #1e3a8a 60%, #1e293b 100%); color: white; padding: 28px 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
+h1 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+.timer-display { font-size: 24px; font-weight: 800; color: #1e3a8a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e3a8a; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 12px; padding: 24px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #1e3a8a; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS - ZERO HINTS IN PLACEHOLDER */
+textarea.input-text { width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.45; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+textarea.code-editor { width: 100%; min-height: 110px; padding: 12px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.5; border-radius: 6px; margin-top: 6px; resize: vertical; tab-size: 4; }
+textarea.code-editor:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+
+input.input-line { width: 100%; max-width: 480px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e293b; color: white; padding: 9px 10px; border: 1px solid #334155; text-align: left; }
+.exam-table td { padding: 9px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #f8fafc; padding: 14px 18px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.5; margin: 10px 0; overflow-x: auto; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #172554; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MS */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f0fdf4; border-left: 4px solid var(--success); padding: 14px; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: #14532d; }
+
+/* REPORT MODAL */
+.report-modal { background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--primary); margin-top: 26px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.export-box { background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 14px; border-radius: 8px; width: 100%; height: 240px; overflow-y: auto; margin-top: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🏛️ Cambridge International AS & A Level Computer Science (9618/13)</h1>
+    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Paper 1: Theory Fundamentals • Official Examination (Series October/November 2024 - Variant 13)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🎓 Candidate: <strong>MAI ĐĂNG THÀNH</strong></span>
+      <span class="meta-tag">📅 Exam Date: 05/10/2026 (Day 06)</span>
+      <span class="meta-tag">⏱️ Official Exam Duration: 1 Hour 30 Minutes (90 Mins)</span>
+      <span class="meta-tag">💯 Maximum Score: <strong>75 Marks</strong></span>
+      <span class="meta-tag">🎯 Target: Grade A* (≥ 60/75)</span>
+    </div>
+  </header>
+
+  <!-- CONTROL & TIMER BAR -->
+  <div class="control-bar">
+    <div>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Time Remaining:</span>
+      <div class="timer-display" id="timer">01:30:00</div>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+      <button class="btn btn-secondary" onclick="toggleAllMarkSchemes()">👁️ Toggle Mark Schemes (Review Only)</button>
+      <button class="btn" onclick="submitExamAndGenerateReport()">💾 Nộp Bài & Xuất File Chẩn Đoán</button>
+    </div>
+  </div>
+
+  <!-- NOTICE BOX -->
+  <div class="notice-box">
+    <strong>⚠️ Cambridge Examination Rules & Instructions:</strong>
+    <ul style="margin-left: 20px; margin-top: 6px; font-size: 13.5px;">
+      <li>Answer <strong>ALL</strong> questions. <strong>Zero tolerance for blank answers</strong>: hãy viết ít nhất các từ khóa và khái niệm cốt lõi để vớt điểm partial credit.</li>
+      <li>Write your answers clearly in the designated text boxes and tables. <strong>Zero hints</strong> are provided in text areas to simulate authentic examination conditions.</li>
+      <li>For calculations and SQL statements, follow official syntax guidelines.</li>
+      <li>When finished, click <strong>"Nộp Bài & Xuất File Chẩn Đoán"</strong> to review marking rubrics and download your complete answer transcript.</li>
+    </ul>
+  </div>
+
+  <!-- QUESTION 1 -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Logic Gates, Logic Circuit Expressions & Circuit Design</div>
+        <div class="q-citation">Source: Cambridge 9618/13/O/N/24 • Q1 • 5 Marks</div>
+      </div>
+      <span class="marks-badge">5 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe the operation of a 2-input XOR gate. [1 Mark]</div>
+      <textarea class="input-text" id="q1_a_xor" placeholder="" style="min-height: 70px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write the logic expression for the following logic circuit: [2 Marks]</div>
+      <div style="background: #f1f5f9; padding: 12px 16px; border-radius: 8px; margin-bottom: 10px; font-size: 13.5px;">
+        <strong>Circuit Description:</strong><br>
+        • Gate 1 is a <strong>NOR</strong> gate with inputs <strong>A</strong> and <strong>B</strong>.<br>
+        • Gate 2 is an <strong>OR</strong> gate with inputs <strong>A</strong> and <strong>B</strong>.<br>
+        • Gate 3 is an <strong>AND</strong> gate taking the outputs of Gate 1 and Gate 2 as its inputs.<br>
+        • Gate 4 is an <strong>AND</strong> gate with inputs <strong>B</strong> and <strong>C</strong>.<br>
+        • Final Gate 5 is a <strong>NAND</strong> gate taking the output of Gate 3 and Gate 4 to produce output <strong>X</strong>.
+      </div>
+      <p style="font-size: 13.5px; font-weight: 600;">Logic expression for X:</p>
+      <input type="text" class="input-line" id="q1_b_exp" placeholder="" style="max-width: 100%; font-family: monospace;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Draw or describe the logic circuit gate connections for the logic expression: [2 Marks]</div>
+      <div style="font-family: ui-monospace, Menlo, monospace; font-size: 15px; background: #f1f5f9; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; font-weight: 700; color: #1e3a8a;">
+        X = ((NOT A AND (B AND C)) OR (B NAND C)) AND NOT A
+      </div>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 6px;">Specify the list of gates, their input signals, and how intermediate outputs feed into subsequent gates to produce output X:</p>
+      <textarea class="input-text" id="q1_c_circuit" placeholder="" style="min-height: 90px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q1">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q1 - 5 Marks):</strong><br>
+        <strong>(a) Operation of 2-input XOR Gate [1 Mark]:</strong><br>
+        • Output is only 1 if one input is 1 and the other is 0 // Output is only 1 if both inputs are different // Output is only 0 if both inputs are the same.<br><br>
+        <strong>(b) Logic Expression for Circuit [2 Marks]:</strong><br>
+        • 1 mark for: <code>((A NOR B) AND (A OR B))</code><br>
+        • 1 mark for: <code>NAND (B AND C)</code><br>
+        &rarr; <strong>Full expression:</strong> <code>X = ((A NOR B) AND (A OR B)) NAND (B AND C)</code><br><br>
+        <strong>(c) Circuit Construction [2 Marks]:</strong><br>
+        • 1 mark for: NOT gate (on A), two correct AND gates (<code>(B AND C)</code> and <code>NOT A AND (B AND C)</code>), and NAND gate (<code>B NAND C</code>).<br>
+        • 1 mark for: OR gate combining the sub-expressions, and final AND gate with NOT A to produce output X.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2 -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: RAM Types (DRAM vs SRAM) & Memory Buffers with Magnetic HDD</div>
+        <div class="q-citation">Source: Cambridge 9618/13/O/N/24 • Q2 • 6 Marks</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A memory buffer uses Dynamic RAM (DRAM).</div>
+      <div class="sub-q-title">(a) Identify two differences between DRAM and Static RAM (SRAM). [2 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Difference 1:</p>
+      <input type="text" class="input-line" id="q2_a_diff1" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Difference 2:</p>
+      <input type="text" class="input-line" id="q2_a_diff2" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain how a memory buffer is used when a computer is transferring data to its magnetic hard disk drive (HDD). [4 Marks]</div>
+      <textarea class="input-text" id="q2_b_buffer" placeholder="" style="min-height: 100px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q2">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q2 - 6 Marks):</strong><br>
+        <strong>(a) DRAM vs SRAM Differences (Max 2):</strong><br>
+        • DRAM requires constant refreshing / recharging (capacitors lose charge), but SRAM does not need to be constantly refreshed.<br>
+        • DRAM generally has higher capacity / bit density per chip, but SRAM generally has lower capacity per chip.<br>
+        • DRAM has slower access times than SRAM (SRAM is faster).<br>
+        • DRAM is less expensive per bit than SRAM.<br>
+        • DRAM uses capacitors and a single transistor per bit, SRAM uses flip-flops / latches (multiple transistors per bit).<br><br>
+        <strong>(b) Memory Buffer in Magnetic HDD Transfer (Max 4):</strong><br>
+        • The computer (processor/bus) and the hard disk drive transmit and receive data at different speeds // The computer transfers data much faster than the magnetic HDD can write/receive.<br>
+        • The buffer is used as a temporary storage area in RAM.<br>
+        • ... so that the computer can transfer data to the buffer at high processor speed.<br>
+        • ... and is not held up / idle waiting for slow mechanical data transfer to finish.<br>
+        • ... and so that data is transferred to the hard disk drive from the buffer at the HDD's slower operating rate.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3 -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Automated Systems & Control vs Monitoring Justification</div>
+        <div class="q-citation">Source: Cambridge 9618/13/O/N/24 • Q3 • 3 Marks</div>
+      </div>
+      <span class="marks-badge">3 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A car has an automatic braking system. A sensor is used to measure the distance to objects that are in front of the car.<br>The car automatically brakes if an object is too close to the front of the car or the distance between the car and the object is decreasing too quickly. The closer the object is to the front of the car, the harder the car brakes so that the car slows down more quickly.<br><br>Explain the reasons why the automatic braking system of the car is a control system. [3 Marks]</div>
+      <textarea class="input-text" id="q3_control_just" placeholder="" style="min-height: 100px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q3">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q3 - 3 Marks):</strong><br>
+        • 1 mark for each point (max 3):<br>
+        - The system uses <strong>feedback</strong> (the output of the system affects the next input measured).<br>
+        - The system acts independently / autonomously without human intervention.<br>
+        - Input sensor data causes actuators to apply brakes.<br>
+        - ... braking physically decreases/changes the car's speed and distance to the obstacle in front.<br>
+        - ... this new measured distance is then used by the microprocessor to determine whether and how hard the car continues to brake.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4 -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Relational Databases, SQL DDL/DML, Normalisation & Data Integrity</div>
+        <div class="q-citation">Source: Cambridge 9618/13/O/N/24 • Q4 • 19 Marks</div>
+      </div>
+      <span class="marks-badge">19 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A company makes ice cream and sells it to shops. The company’s owner has designed a relational database, <code>ICECREAM</code>, to store data about their ice cream and customers. Some tables are given:
+        <ul style="margin-left: 20px; margin-top: 6px; font-size: 13.5px; font-family: monospace;">
+          <li>BATCH(<u>BatchID</u>, Type, Flavour, Size, SellingPrice, EndDate)</li>
+          <li>CUSTOMER(<u>CustomerID</u>, CompanyName, EmailAddress, TelephoneNumber)</li>
+          <li>SALE(<u>SaleID</u>, BatchID, CustomerID, Quantity, Date)</li>
+        </ul>
+      </div>
+
+      <div class="sub-q-title" style="margin-top: 12px;">(a) Identify two foreign keys in the table <code>SALE</code> and the table that each foreign key references: [2 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Foreign key 1 & Referenced Table:</p>
+      <input type="text" class="input-line" id="q4_a_fk1" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Foreign key 2 & Referenced Table:</p>
+      <input type="text" class="input-line" id="q4_a_fk2" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write an SQL script to return the total quantity of ice cream sold to the customer with the ID of <code>0034E</code> in the year 2023. [3 Marks]</div>
+      <textarea class="code-editor" id="q4_b_sql" placeholder="" style="min-height: 90px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c)(i) Sample data for the table <code>BATCH</code> is shown:</div>
+      <table class="exam-table" style="max-width: 650px;">
+        <thead>
+          <tr>
+            <th>BatchID</th>
+            <th>Type</th>
+            <th>Flavour</th>
+            <th>Size</th>
+            <th>SellingPrice</th>
+            <th>EndDate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>KlV12</td><td>Plain</td><td>Vanilla</td><td>1</td><td>2.20</td><td>12/12/2024</td></tr>
+          <tr><td>RlC14</td><td>Plain</td><td>Chocolate</td><td>0.5</td><td>1.80</td><td>12/12/2024</td></tr>
+          <tr><td>TYL1</td><td>Non-dairy</td><td>Lemon</td><td>0.5</td><td>2.10</td><td>01/02/2025</td></tr>
+          <tr><td>FYV2</td><td>Non-dairy</td><td>Vanilla</td><td>0.25</td><td>1.50</td><td>02/02/2025</td></tr>
+          <tr><td>BIV13</td><td>Plain</td><td>Vanilla</td><td>1</td><td>2.20</td><td>02/02/2024</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 14px; margin: 8px 0;">Write an SQL script to define the table <code>BATCH</code>. Include constraints (restrictions) on data that can be entered into each field where appropriate. [5 Marks]</p>
+      <textarea class="code-editor" id="q4_c_i_sql" placeholder="" style="min-height: 140px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c)(ii) The table <code>BATCH</code> is not normalised (attributes Type, Flavour, Size, SellingPrice depend on ice cream product rather than individual manufacturing batch).<br>Normalise the database table <code>BATCH</code>. Write the table definitions for your new tables, identifying primary and foreign keys. (Do not change or include the tables CUSTOMER and SALE). [4 Marks]</div>
+      <textarea class="input-text" id="q4_c_ii_norm" placeholder="" style="min-height: 110px; font-family: monospace;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) Define the following database terms: [2 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Entity:</p>
+      <input type="text" class="input-line" id="q4_d_entity" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Attribute:</p>
+      <input type="text" class="input-line" id="q4_d_attr" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(e) A Database Management System (DBMS) supports data integrity. Explain how a DBMS supports data integrity. [3 Marks]</div>
+      <textarea class="input-text" id="q4_e_integrity" placeholder="" style="min-height: 90px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q4">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q4 - 19 Marks):</strong><br>
+        <strong>(a) Foreign Keys in SALE [2 Marks]:</strong><br>
+        • Foreign Key: <code>BatchID</code> &rarr; references table <code>BATCH</code>.<br>
+        • Foreign Key: <code>CustomerID</code> &rarr; references table <code>CUSTOMER</code>.<br><br>
+        <strong>(b) Total Quantity SQL Query [3 Marks]:</strong><br>
+        <code>SELECT SUM(Quantity)<br>
+        FROM SALE<br>
+        WHERE CustomerID = '0034E'<br>
+        AND Date &gt;= #01/01/2023# AND Date &lt;= #31/12/2023#;</code><br>
+        <em>(1 mark for SELECT SUM(Quantity), 1 mark for FROM SALE WHERE CustomerID = '0034E', 1 mark for Date range filter).</em><br><br>
+        <strong>(c)(i) CREATE TABLE BATCH SQL DDL [5 Marks]:</strong><br>
+        <code>CREATE TABLE BATCH (<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;BatchID VARCHAR(6) NOT NULL,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Type VARCHAR(20) NOT NULL,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Flavour VARCHAR(20) NOT NULL,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;Size DECIMAL(4,2),<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;SellingPrice CURRENCY,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;EndDate DATE,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;PRIMARY KEY (BatchID)<br>
+        );</code><br>
+        • 1 mark: CREATE TABLE BATCH with parentheses.<br>
+        • 1 mark: BatchID, Type, Flavour as VARCHAR.<br>
+        • 1 mark: Suitable constraints (NOT NULL, PRIMARY KEY).<br>
+        • 1 mark: Size as DECIMAL/FLOAT, SellingPrice as CURRENCY/DECIMAL, EndDate as DATE.<br>
+        • 1 mark: PRIMARY KEY identified as BatchID.<br><br>
+        <strong>(c)(ii) Normalisation of BATCH Table [4 Marks]:</strong><br>
+        • Create a separate table for Ice cream product (e.g. <code>ICE_CREAM</code>) containing: <code>Type, Flavour, Size, SellingPrice</code>.<br>
+        • Define a suitable Primary Key for product (e.g. <code>IceCreamID</code>).<br>
+        • In <code>BATCH</code> table, retain: <code>BatchID (PK), IceCreamID (FK), EndDate</code>.<br>
+        • Example table definitions:<br>
+        &nbsp;&nbsp;<code>ICE_CREAM(<u>IceCreamID</u>, Type, Flavour, Size, SellingPrice)</code><br>
+        &nbsp;&nbsp;<code>BATCH(<u>BatchID</u>, IceCreamID*, EndDate)</code><br><br>
+        <strong>(d) Database Definitions [2 Marks]:</strong><br>
+        • <strong>Entity:</strong> A real-world object / person / concept about which data is stored, represented as a table.<br>
+        • <strong>Attribute:</strong> A single item of data / property / field stored about an entity, represented as a column in a table.<br><br>
+        <strong>(e) DBMS Support for Data Integrity [3 Marks]:</strong><br>
+        • Referential integrity is enforced: prevents orphan records by ensuring every Foreign Key matches an existing Primary Key.<br>
+        • Supports cascade update / cascade delete: when a record is updated or deleted in the primary table, related records update automatically.<br>
+        • Enforces domain integrity and validation rules (e.g., data types, range checks, NOT NULL constraints, unique keys).
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5 -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Software Licences & Professional Ethical Bodies</div>
+        <div class="q-citation">Source: Cambridge 9618/13/O/N/24 • Q5 • 6 Marks</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Complete the table by writing the type of software licence each statement describes: [3 Marks]</div>
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th>Statement Description</th>
+            <th style="width: 250px;">Software Licence Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A fee is charged for the software. The source code cannot be accessed. Users do not get a free trial.</td>
+            <td><input type="text" class="input-line" id="q5_a_lic1" placeholder="" style="max-width: 100%;"></td>
+          </tr>
+          <tr>
+            <td>Users can try the software before buying it. Users may not be able to access all features during the trial.</td>
+            <td><input type="text" class="input-line" id="q5_a_lic2" placeholder="" style="max-width: 100%;"></td>
+          </tr>
+          <tr>
+            <td>Software is usually free of charge. Users can access the source code and alter the program to their needs.</td>
+            <td><input type="text" class="input-line" id="q5_a_lic3" placeholder="" style="max-width: 100%;"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A computer programmer is a member of a professional ethical body (such as the British Computer Society or IEEE/ACM).<br>Describe the benefits to the computer programmer and their clients of being a member of a professional ethical body. [3 Marks]</div>
+      <textarea class="input-text" id="q5_b_ethics" placeholder="" style="min-height: 90px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q5">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q5 - 6 Marks):</strong><br>
+        <strong>(a) Software Licences [3 Marks]:</strong><br>
+        1. <strong>Commercial (Proprietary)</strong> licence.<br>
+        2. <strong>Shareware</strong> licence.<br>
+        3. <strong>Open Source / Free Software</strong> licence.<br><br>
+        <strong>(b) Benefits of Professional Ethical Body (Max 3):</strong><br>
+        • The body provides established ethical guidelines / code of conduct &rarr; so clients and staff know the expected professional standards.<br>
+        • The programmer does not have to invent ethics independently; standards are formalized and clearly written down.<br>
+        • Clients know the programmer is reputable and qualified (entry standards / certification give formal recognition of competence).<br>
+        • The professional body offers guidance, support, and legal advice when facing ethical dilemmas.<br>
+        • Provides continuous professional development (CPD) and training courses to keep skills up to date.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 6 -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Character Sets, Bitmaps, Lossy Compression & Sound Digitisation</div>
+        <div class="q-citation">Source: Cambridge 9618/13/O/N/24 • Q6 • 9 Marks</div>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) A character set is used to represent characters in a computer. Identify and describe one character set. [2 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Character set [1 Mark]:</p>
+      <input type="text" class="input-line" id="q6_a_set" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Description [1 Mark]:</p>
+      <textarea class="input-text" id="q6_a_desc" placeholder="" style="min-height: 70px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) The colour of each pixel in a bitmapped image is represented by 8 bits.</div>
+      <div class="sub-q-title">(i) State the number of different colours that can be represented. [1 Mark]</div>
+      <input type="text" class="input-line" id="q6_b_i_colours" placeholder="" style="max-width: 100%;">
+
+      <div class="sub-q-title" style="margin-top: 10px;">(ii) State the effect on the file size of increasing the colour depth of the image. [1 Mark]</div>
+      <input type="text" class="input-line" id="q6_b_ii_effect" placeholder="" style="max-width: 100%;">
+
+      <div class="sub-q-title" style="margin-top: 10px;">(iii) The image is compressed using lossy compression. Explain the reasons why lossy compression is suitable for images. [2 Marks]</div>
+      <textarea class="input-text" id="q6_b_iii_lossy" placeholder="" style="min-height: 80px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c)(i) Explain how an analogue sound wave is converted into digital data. [2 Marks]</div>
+      <textarea class="input-text" id="q6_c_i_sound" placeholder="" style="min-height: 80px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c)(ii) Describe one method that can be used to decrease the file size of a sound file. [2 Marks]</div>
+      <textarea class="input-text" id="q6_c_ii_methods" placeholder="" style="min-height: 80px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q6">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q6 - 9 Marks):</strong><br>
+        <strong>(a) Character Set [2 Marks]:</strong><br>
+        • <strong>ASCII:</strong> Uses 7 bits (standard, 128 characters) or 8 bits (extended, 256 characters) per character; covers Latin alphabet, numbers, symbols.<br>
+        • OR <strong>Unicode:</strong> Uses 8, 16, or 32 bits (UTF-8, UTF-16, UTF-32); supports over 140,000 characters from all written languages and emojis.<br><br>
+        <strong>(b)(i) Colours with 8 bits [1 Mark]:</strong><br>
+        • <strong>256</strong> (or $2^8$).<br><br>
+        <strong>(b)(ii) Effect on File Size [1 Mark]:</strong><br>
+        • Increased file size.<br><br>
+        <strong>(b)(iii) Why Lossy Compression is Suitable (Max 2):</strong><br>
+        • The human eye cannot easily perceive slight differences in shade, color gradations, and high-frequency visual details removed by lossy algorithms.<br>
+        • Produces a substantially larger decrease in file size compared to lossless compression.<br><br>
+        <strong>(c)(i) Analogue to Digital Sound Conversion [2 Marks]:</strong><br>
+        • The amplitude / voltage / magnitude of the analogue sound wave is measured at set, regular time intervals (sampled).<br>
+        • Each sampled measurement is converted into an approximate binary integer number (quantisation) and stored in sequential order.<br><br>
+        <strong>(c)(ii) Method to Decrease Sound File Size [2 Marks]:</strong><br>
+        • <em>Decrease sampling rate:</em> Fewer samples/readings are measured and stored per second.<br>
+        • <em>Decrease sampling resolution:</em> Fewer bits are allocated per sample, reducing the bit depth.<br>
+        • <em>Remove inaudible frequencies:</em> Frequencies outside the human hearing range (below 20 Hz or above 20 kHz) are filtered out.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7 -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Assembly Tracing (LDD, LDI, LDM) & Clearing Registers with Bitwise Logic</div>
+        <div class="q-citation">Source: Cambridge 9618/13/O/N/24 • Q7 • 6 Marks</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">Current memory contents:
+        <table class="exam-table" style="max-width: 450px; margin: 8px 0;">
+          <tr><td><strong>Address:</strong></td><td>50</td><td>51</td><td>52</td><td>53</td><td>54</td><td>55</td><td>56</td></tr>
+          <tr><td><strong>Data:</strong></td><td>54</td><td>55</td><td>50</td><td>52</td><td>100</td><td>25</td><td>50</td></tr>
+        </table>
+        Initial register values: <strong>ACC = 50</strong>, <strong>IX = 45</strong>.<br><br>
+        (a) Complete the table by writing the final content of the ACC after each program has run: [3 Marks]
+      </div>
+      <table class="exam-table" style="max-width: 500px;">
+        <thead>
+          <tr>
+            <th style="width: 50px;">Set</th>
+            <th>Instructions</th>
+            <th style="width: 160px;">Final ACC content</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><code>LDD 50<br>ADD #4<br>ADD 54</code></td>
+            <td><input type="text" class="input-line" id="q7_a_acc1" placeholder="" style="width: 100%;"></td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><code>LDI 53<br>DEC ACC<br>ADD 56</code></td>
+            <td><input type="text" class="input-line" id="q7_a_acc2" placeholder="" style="width: 100%;"></td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><code>LDM #55<br>SUB #5</code></td>
+            <td><input type="text" class="input-line" id="q7_a_acc3" placeholder="" style="width: 100%;"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain how bit manipulation can be used to clear all the data in an 8-bit register (set all bits to 0). Write the bit manipulation instruction that will be used. [3 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Explanation (2 Marks):</p>
+      <textarea class="input-text" id="q7_b_exp" placeholder="" style="min-height: 80px;"></textarea>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Bit manipulation instruction (1 Mark):</p>
+      <input type="text" class="input-line" id="q7_b_inst" placeholder="" style="max-width: 100%; font-family: monospace;">
+    </div>
+
+    <div class="feedback-box" id="fb-q7">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q7 - 6 Marks):</strong><br>
+        <strong>(a) Assembly Tracing [3 Marks]:</strong><br>
+        • <strong>Set 1:</strong> <code>LDD 50</code> &rarr; ACC = contents of 50 = 54; <code>ADD #4</code> &rarr; 54 + 4 = 58; <code>ADD 54</code> &rarr; 58 + contents of 54 (100) = <strong>158</strong>.<br>
+        • <strong>Set 2:</strong> <code>LDI 53</code> &rarr; contents of 53 is 52; loads contents of address 52 = 50; <code>DEC ACC</code> &rarr; 50 - 1 = 49; <code>ADD 56</code> &rarr; 49 + contents of 56 (50) = <strong>99</strong>.<br>
+        • <strong>Set 3:</strong> <code>LDM #55</code> &rarr; loads immediate value 55 into ACC; <code>SUB #5</code> &rarr; 55 - 5 = <strong>50</strong>.<br><br>
+        <strong>(b) Clearing Register via Bit Manipulation [3 Marks]:</strong><br>
+        • <strong>Explanation (2m):</strong><br>
+        - A bitwise operation is performed with a mask of all zeros (or XORing register with itself).<br>
+        - When bitwise ANDed with 0, any bit value (0 or 1) results in 0, clearing all bit positions in the register.<br>
+        • <strong>Instruction (1m):</strong> <code>AND B00000000</code> (or <code>AND #0</code> / <code>AND &00</code> / <code>XOR ACC</code>).
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 8 -->
+  <div class="q-card" id="card-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Hexadecimal Conversion, Two's Complement & Binary Shift Operations</div>
+        <div class="q-citation">Source: Cambridge 9618/13/O/N/24 • Q8 • 6 Marks</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Convert the hexadecimal number <code>1FAB</code> into denary. Show your working: [1 Mark]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Working:</p>
+      <input type="text" class="input-line" id="q8_a_work" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Denary value:</p>
+      <input type="text" class="input-line" id="q8_a_ans" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain how to convert the two’s complement integer <code>10011111</code> into denary. Give the denary value after conversion. [3 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Explanation of conversion method (2 Marks):</p>
+      <textarea class="input-text" id="q8_b_exp" placeholder="" style="min-height: 80px;"></textarea>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Denary value (1 Mark):</p>
+      <input type="text" class="input-line" id="q8_b_val" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Describe the difference between a right logical binary shift and a right arithmetic binary shift. [2 Marks]</div>
+      <textarea class="input-text" id="q8_c_shifts" placeholder="" style="min-height: 80px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q8">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q8 - 6 Marks):</strong><br>
+        <strong>(a) Hexadecimal 1FAB Conversion [1 Mark]:</strong><br>
+        • $1 	imes 16^3 + 15 	imes 16^2 + 10 	imes 16^1 + 11 	imes 16^0 = 4096 + 3840 + 160 + 11 = \mathbf{8107}$.<br><br>
+        <strong>(b) Two's Complement Integer 10011111 Conversion [3 Marks]:</strong><br>
+        • <em>Method 1:</em> Treat the MSB as $-128$: $-128 + 16 + 8 + 4 + 2 + 1 = \mathbf{-97}$.<br>
+        • <em>Method 2:</em> Invert all bits (producing $01100000$) and add $1$ (giving $01100001 = 97$), then negate: $\mathbf{-97}$.<br>
+        • 2 marks for clear explanation, 1 mark for correct denary value: <strong>-97</strong>.<br><br>
+        <strong>(c) Logical vs Arithmetic Right Shift [2 Marks]:</strong><br>
+        • A <strong>right logical shift</strong> moves all bits to the right and always inserts zeros (0) into the vacated leftmost bit positions.<br>
+        • A <strong>right arithmetic shift</strong> moves all bits to the right but preserves/copies the sign bit (MSB) into the leftmost bit position to maintain the sign of negative numbers.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 9 -->
+  <div class="q-card" id="card-q9">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 9: Wide Area Networks (WAN), Transmission Media, Bit Streaming & IP Routing</div>
+        <div class="q-citation">Source: Cambridge 9618/13/O/N/24 • Q9 • 14 Marks</div>
+      </div>
+      <span class="marks-badge">14 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A computer is connected to a Local Area Network (LAN) that connects to a Wide Area Network (WAN).</div>
+      <div class="sub-q-title">(a) Describe the characteristics of a WAN. [2 Marks]</div>
+      <textarea class="input-text" id="q9_a_wan" placeholder="" style="min-height: 80px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Copper cable can be used to transmit data in a network. Complete the table by identifying and describing two other transmission media that can be used to transfer data in the WAN: [4 Marks]</div>
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 220px;">Transmission Medium</th>
+            <th>Description of How Data is Transmitted</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" class="input-line" id="q9_b_m1_name" placeholder="" style="max-width: 100%;"></td>
+            <td><input type="text" class="input-line" id="q9_b_m1_desc" placeholder="" style="max-width: 100%;"></td>
+          </tr>
+          <tr>
+            <td><input type="text" class="input-line" id="q9_b_m2_name" placeholder="" style="max-width: 100%;"></td>
+            <td><input type="text" class="input-line" id="q9_b_m2_desc" placeholder="" style="max-width: 100%;"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) The computer on the LAN is used for real-time video conferences. Explain how bit streaming is used in a real-time video conference. [4 Marks]</div>
+      <textarea class="input-text" id="q9_c_streaming" placeholder="" style="min-height: 100px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d)(i) The LAN has a router. The router has a public IP address and a private IP address.<br>State the purpose of a public IP address and a private IP address: [2 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Public IP address:</p>
+      <input type="text" class="input-line" id="q9_d_i_pub" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Private IP address:</p>
+      <input type="text" class="input-line" id="q9_d_i_priv" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d)(ii) The LAN uses subnetting. Describe the purpose of subnetting in a network. [2 Marks]</div>
+      <textarea class="input-text" id="q9_d_ii_subnet" placeholder="" style="min-height: 80px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q9">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q9 - 14 Marks):</strong><br>
+        <strong>(a) Characteristics of WAN [2 Marks]:</strong><br>
+        • Covers a large geographical area (e.g. across cities, countries, or globally).<br>
+        • Uses external / public telecommunication infrastructure (e.g. telephone lines, undersea cables, satellites).<br>
+        • Employs non-dedicated, shared communication links.<br><br>
+        <strong>(b) Transmission Media in WAN [4 Marks]:</strong><br>
+        • <strong>Fibre optic cable:</strong> Transmits data as pulses of light through thin strands of glass/plastic fibres; immune to electromagnetic interference.<br>
+        • <strong>Radio waves / Microwaves / Satellite links:</strong> Transmits data wirelessly as electromagnetic radio waves across specific high-frequency bands.<br><br>
+        <strong>(c) Real-time Bit Streaming [4 Marks]:</strong><br>
+        • Video and audio captured by camera/mic are compressed before transmission.<br>
+        • Data is transmitted continuously as a series of bits across the network in real-time packets.<br>
+        • On the receiving device, data enters a buffer before display.<br>
+        • The buffer smooths out network jitter and playback delay.<br>
+        • Because it is real-time, data cannot be paused/rewound, and discarded packets are not re-requested.<br><br>
+        <strong>(d)(i) Public vs Private IP Purpose [2 Marks]:</strong><br>
+        • <strong>Public IP:</strong> Enables the router to be uniquely identified and accessible on the external Internet / WAN.<br>
+        • <strong>Private IP:</strong> Uniquely identifies each host computer / device within the internal private LAN.<br><br>
+        <strong>(d)(ii) Purpose of Subnetting [2 Marks]:</strong><br>
+        • Divides a larger network into smaller, logical sub-networks (subnets).<br>
+        • Reduces broadcast network traffic and congestion (isolates traffic within subnets).<br>
+        • Enhances network security and compartmentalisation (easier network management and troubleshooting).
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMISSION & REPORT SECTION -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="color: var(--primary); margin-bottom: 8px;">📋 Báo Cáo Chẩn Đoán Bài Thi (Diagnostic Exam Transcript)</h2>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">Bản ghi dữ liệu bài làm của Mai Đăng Thành đã được đóng gói thành công. Thầy/Cô có thể sao chép văn bản bên dưới hoặc tải tệp <code>.txt</code> về máy để chấm điểm chi tiết:</p>
+    
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val">75</div>
+        <div class="stat-label">Tổng Điểm Barem (Marks)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="time-spent-stat">00:00</div>
+        <div class="stat-label">Thời Gian Làm Bài</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">9 / 9</div>
+        <div class="stat-label">Số Câu Hoàn Thành</div>
+      </div>
+    </div>
+
+    <textarea class="export-box" id="export-text" readonly></textarea>
+    
+    <div style="display: flex; gap: 12px; margin-top: 14px;">
+      <button class="btn" onclick="downloadSubmissionFile()">📥 Tải File Chẩn Đoán (.txt)</button>
+      <button class="btn btn-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Lên Đầu Trang</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// TIMER IMPLEMENTATION (90 MINUTES)
+let totalSeconds = 90 * 60;
+let timerRunning = true;
+let secondsElapsed = 0;
+
+let timerInterval = setInterval(function() {
+  if (!timerRunning) return;
+  if (totalSeconds <= 0) {
+    clearInterval(timerInterval);
+    alert('⏱️ Hết giờ làm bài thi Paper 1 (90 phút)! Hệ thống sẽ tự động tổng hợp câu trả lời của bạn.');
+    submitExamAndGenerateReport();
+    return;
+  }
+  totalSeconds--;
+  secondsElapsed++;
+  
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  
+  let formatted = (hrs < 10 ? "0" + hrs : hrs) + ":" + 
+                  (mins < 10 ? "0" + mins : mins) + ":" + 
+                  (secs < 10 ? "0" + secs : secs);
+  document.getElementById('timer').innerText = formatted;
+}, 1000);
+
+// TOGGLE MARK SCHEMES
+let msVisible = false;
+function toggleAllMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 9; i++) {
+    let fb = document.getElementById('fb-q' + i);
+    if (fb) {
+      if (msVisible) fb.classList.add('show');
+      else fb.classList.remove('show');
+    }
+  }
+}
+
+// SUBMISSION GENERATOR
+function submitExamAndGenerateReport() {
+  timerRunning = false;
+  
+  let spentMins = Math.floor(secondsElapsed / 60);
+  let spentSecs = secondsElapsed % 60;
+  let timeStr = `${spentMins}m ${spentSecs < 10 ? '0' + spentSecs : spentSecs}s`;
+  document.getElementById('time-spent-stat').innerText = timeStr;
+
+  let sub = `================================================================================
+`;
+  sub += `CAMBRIDGE INTERNATIONAL AS & A LEVEL COMPUTER SCIENCE (9618/13)
+`;
+  sub += `PAPER 1: THEORY FUNDAMENTALS - OFFICIAL EXAMINATION SUBMISSION (DAY 06)
+`;
+  sub += `Candidate Name: MAI DANG THANH
+`;
+  sub += `Exam Date: 2026-10-05
+`;
+  sub += `Source: Cambridge 9618/13/O/N/2024
+`;
+  sub += `Allocated Duration: 90 Minutes (1h 30m)
+`;
+  sub += `Time Taken: ${timeStr}
+`;
+  sub += `================================================================================
+
+`;
+
+  // Q1
+  sub += `--- QUESTION 1: LOGIC GATES & CIRCUIT EXPRESSIONS [5 Marks] ---
+`;
+  sub += `1(a) XOR Gate Operation: ${document.getElementById('q1_a_xor').value.trim() || '[No Answer]'}
+`;
+  sub += `1(b) Circuit Expression: ${document.getElementById('q1_b_exp').value.trim() || '[No Answer]'}
+`;
+  sub += `1(c) Logic Circuit Gate Connections:
+${document.getElementById('q1_c_circuit').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q2
+  sub += `--- QUESTION 2: RAM TYPES & HDD BUFFER [6 Marks] ---
+`;
+  sub += `2(a) DRAM vs SRAM Differences:
+`;
+  sub += `    Diff 1: ${document.getElementById('q2_a_diff1').value.trim() || '[No Answer]'}
+`;
+  sub += `    Diff 2: ${document.getElementById('q2_a_diff2').value.trim() || '[No Answer]'}
+`;
+  sub += `2(b) Memory Buffer in HDD Transfer:
+${document.getElementById('q2_b_buffer').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q3
+  sub += `--- QUESTION 3: AUTOMATED BRAKING CONTROL SYSTEM [3 Marks] ---
+`;
+  sub += `3 Justification as Control System:
+${document.getElementById('q3_control_just').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q4
+  sub += `--- QUESTION 4: RELATIONAL DATABASE & SQL [19 Marks] ---
+`;
+  sub += `4(a) Foreign Key 1: ${document.getElementById('q4_a_fk1').value.trim() || '[No Answer]'}
+`;
+  sub += `    Foreign Key 2: ${document.getElementById('q4_a_fk2').value.trim() || '[No Answer]'}
+`;
+  sub += `4(b) SQL Script Total Quantity:
+${document.getElementById('q4_b_sql').value.trim() || '[No Answer]'}
+`;
+  sub += `4(c)(i) CREATE TABLE BATCH SQL DDL:
+${document.getElementById('q4_c_i_sql').value.trim() || '[No Answer]'}
+`;
+  sub += `4(c)(ii) Normalised Table Definitions:
+${document.getElementById('q4_c_ii_norm').value.trim() || '[No Answer]'}
+`;
+  sub += `4(d) Entity Definition:    ${document.getElementById('q4_d_entity').value.trim() || '[No Answer]'}
+`;
+  sub += `    Attribute Definition: ${document.getElementById('q4_d_attr').value.trim() || '[No Answer]'}
+`;
+  sub += `4(e) DBMS Data Integrity Support:
+${document.getElementById('q4_e_integrity').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q5
+  sub += `--- QUESTION 5: SOFTWARE LICENCES & PROFESSIONAL BODIES [6 Marks] ---
+`;
+  sub += `5(a) Licences:
+`;
+  sub += `    Statement 1: ${document.getElementById('q5_a_lic1').value.trim() || '[No Answer]'}
+`;
+  sub += `    Statement 2: ${document.getElementById('q5_a_lic2').value.trim() || '[No Answer]'}
+`;
+  sub += `    Statement 3: ${document.getElementById('q5_a_lic3').value.trim() || '[No Answer]'}
+`;
+  sub += `5(b) Benefits of Professional Body:
+${document.getElementById('q5_b_ethics').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q6
+  sub += `--- QUESTION 6: CHARACTER SETS, BITMAPS & SOUND [9 Marks] ---
+`;
+  sub += `6(a) Character Set: ${document.getElementById('q6_a_set').value.trim() || '[No Answer]'}
+`;
+  sub += `    Description:   ${document.getElementById('q6_a_desc').value.trim() || '[No Answer]'}
+`;
+  sub += `6(b)(i) Distinct Colours: ${document.getElementById('q6_b_i_colours').value.trim() || '[No Answer]'}
+`;
+  sub += `6(b)(ii) File Size Effect: ${document.getElementById('q6_b_ii_effect').value.trim() || '[No Answer]'}
+`;
+  sub += `6(b)(iii) Lossy Suitability: ${document.getElementById('q6_b_iii_lossy').value.trim() || '[No Answer]'}
+`;
+  sub += `6(c)(i) Sound Digitisation: ${document.getElementById('q6_c_i_sound').value.trim() || '[No Answer]'}
+`;
+  sub += `6(c)(ii) Method to Decrease File Size: ${document.getElementById('q6_c_ii_methods').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q7
+  sub += `--- QUESTION 7: ASSEMBLY TRACING & CLEARING REGISTER [6 Marks] ---
+`;
+  sub += `7(a) Assembly Tracing:
+`;
+  sub += `    Set 1 (LDD 50; ADD #4; ADD 54):  ACC = ${document.getElementById('q7_a_acc1').value.trim() || '[No Answer]'}
+`;
+  sub += `    Set 2 (LDI 53; DEC ACC; ADD 56): ACC = ${document.getElementById('q7_a_acc2').value.trim() || '[No Answer]'}
+`;
+  sub += `    Set 3 (LDM #55; SUB #5):         ACC = ${document.getElementById('q7_a_acc3').value.trim() || '[No Answer]'}
+`;
+  sub += `7(b) Clearing Register:
+`;
+  sub += `    Explanation: ${document.getElementById('q7_b_exp').value.trim() || '[No Answer]'}
+`;
+  sub += `    Instruction: ${document.getElementById('q7_b_inst').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q8
+  sub += `--- QUESTION 8: HEX, TWO'S COMPLEMENT & SHIFTS [6 Marks] ---
+`;
+  sub += `8(a) Hex 1FAB Working: ${document.getElementById('q8_a_work').value.trim() || '[No Answer]'}
+`;
+  sub += `    Denary:            ${document.getElementById('q8_a_ans').value.trim() || '[No Answer]'}
+`;
+  sub += `8(b) Two's Complement 10011111:
+`;
+  sub += `    Explanation: ${document.getElementById('q8_b_exp').value.trim() || '[No Answer]'}
+`;
+  sub += `    Denary:      ${document.getElementById('q8_b_val').value.trim() || '[No Answer]'}
+`;
+  sub += `8(c) Logical vs Arithmetic Shift:
+${document.getElementById('q8_c_shifts').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q9
+  sub += `--- QUESTION 9: WAN, MEDIA, STREAMING & IP ADDRESSING [14 Marks] ---
+`;
+  sub += `9(a) WAN Characteristics:
+${document.getElementById('q9_a_wan').value.trim() || '[No Answer]'}
+`;
+  sub += `9(b) Transmission Media:
+`;
+  sub += `    Medium 1: ${document.getElementById('q9_b_m1_name').value.trim() || '[No Answer]'} | Desc: ${document.getElementById('q9_b_m1_desc').value.trim() || '[No Answer]'}
+`;
+  sub += `    Medium 2: ${document.getElementById('q9_b_m2_name').value.trim() || '[No Answer]'} | Desc: ${document.getElementById('q9_b_m2_desc').value.trim() || '[No Answer]'}
+`;
+  sub += `9(c) Bit Streaming in Video Conference:
+${document.getElementById('q9_c_streaming').value.trim() || '[No Answer]'}
+`;
+  sub += `9(d)(i) IP Address Purpose:
+`;
+  sub += `    Public IP:  ${document.getElementById('q9_d_i_pub').value.trim() || '[No Answer]'}
+`;
+  sub += `    Private IP: ${document.getElementById('q9_d_i_priv').value.trim() || '[No Answer]'}
+`;
+  sub += `9(d)(ii) Subnetting Purpose:
+${document.getElementById('q9_d_ii_subnet').value.trim() || '[No Answer]'}
+`;
+
+  document.getElementById('export-text').value = sub;
+  let modal = document.getElementById('report-modal');
+  modal.style.display = 'block';
+  modal.scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadSubmissionFile() {
+  let content = document.getElementById('export-text').value;
+  let blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Exam_Paper1_MaiDangThanh_2026-10-05.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// RENDER ALL MATH WITH KATEX
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+</script>
+</body>
+</html>

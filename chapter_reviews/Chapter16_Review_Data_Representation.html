@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Chapter 16 Review: Data Representation</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV / TOC */
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list li a { text-decoration: none; color: var(--primary-light); font-weight: 600; font-size: 13.5px; background: #eff6ff; padding: 4px 10px; border-radius: 6px; transition: 0.2s; }
+.toc-list li a:hover { background: #dbeafe; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* CALLOUTS */
+.callout-tip { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-warn { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-purple { background: #f5f3ff; border-left: 5px solid var(--accent-purple); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLES */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #38bdf8; font-family: "Courier New", monospace; font-size: 13.5px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.5; white-space: pre-wrap; }
+
+/* TOGGLE ANSWER */
+.btn-toggle { background: var(--primary); color: white; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; margin-top: 8px; transition: 0.2s; }
+.btn-toggle:hover { background: var(--primary-light); }
+.ans-box { display: none; background: #f1f5f9; border-left: 4px solid var(--primary); padding: 12px 16px; margin-top: 8px; border-radius: 4px; font-size: 13.5px; }
+
+/* VISUAL DIAGRAM */
+.diagram-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 18px; margin: 16px 0; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>📘 Cambridge 9618 A Level: Chapter 16 Review</h1>
+    <div class="header-meta">
+      <span class="meta-tag">Syllabus Section 3.1: Data Representation</span>
+      <span class="meta-tag">Paper 3 Advanced Theory</span>
+      <span class="meta-tag">Hodder CS Textbook Chapter 16</span>
+    </div>
+  </header>
+
+  <div class="toc-box">
+    <div class="toc-title">📑 Table of Contents</div>
+    <ul class="toc-list">
+      <li><a href="#sec1">1. User-Defined Data Types</a></li>
+      <li><a href="#sec2">2. Non-Composite vs Composite</a></li>
+      <li><a href="#sec3">3. File Organisation & Access</a></li>
+      <li><a href="#sec4">4. Floating-Point Numbers & Formats</a></li>
+      <li><a href="#sec5">5. Normalisation of Real Numbers</a></li>
+      <li><a href="#sec6">6. Underflow, Overflow & Rounding Errors</a></li>
+      <li><a href="#sec7">7. Exam Questions & Marking Guide</a></li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="card" id="sec1">
+    <h2>1. User-Defined Data Types</h2>
+    <p>A programming language provides <strong>built-in primitive data types</strong> (such as <code>INTEGER</code>, <code>REAL</code>, <code>CHAR</code>, <code>STRING</code>, <code>BOOLEAN</code>). However, complex real-world problems require programmers to design their own tailored data structures.</p>
+    
+    <div class="callout-rule">
+      <strong>Cambridge Definition: User-Defined Data Type</strong><br>
+      A data type derived from existing standard built-in data types (or previously defined user-defined types) created by a programmer to satisfy the specific requirements of an application.
+    </div>
+
+    <h3>Why Use User-Defined Data Types?</h3>
+    <ul>
+      <li><strong>Extends language capabilities:</strong> Allows the programmer to model domain-specific data accurately (e.g. days of the week, playing cards, employee records).</li>
+      <li><strong>Prevents invalid data:</strong> Compiler or runtime system enforces type checking, restricting variables to only allowed states (e.g. month cannot be assigned 13).</li>
+      <li><strong>Improves program clarity and maintainability:</strong> Self-documenting code that is easier to debug and audit.</li>
+      <li><strong>Enables abstraction:</strong> Groups related attributes together into a single cohesive entity.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="card" id="sec2">
+    <h2>2. Non-Composite vs Composite Data Types</h2>
+    
+    <table class="review-table">
+      <tr>
+        <th style="width: 25%;">Category</th>
+        <th style="width: 35%;">Definition & Mechanism</th>
+        <th style="width: 40%;">Cambridge 9618 Pseudocode & Examples</th>
+      </tr>
+      <tr>
+        <td><strong>Non-Composite:<br>Enumerated Type</strong></td>
+        <td>A discrete, ordered list of identifiers (values). Variables of this type can only hold one of the values explicitly declared in the definition.</td>
+        <td>
+          <div class="code-box">TYPE TSeason = (Spring, Summer, Autumn, Winter)
+TYPE TDay = (Mon, Tue, Wed, Thu, Fri, Sat, Sun)
+
+DECLARE CurrentSeason : TSeason
+CurrentSeason ← Summer</div>
+          <em>Note:</em> Values are ordinal (have an implied sequence order), but cannot be manipulated with direct arithmetic (e.g. cannot do <code>Summer + 1</code> in standard pseudocode).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Non-Composite:<br>Pointer Type</strong></td>
+        <td>A variable that stores the <strong>memory address</strong> of an object or data item rather than the value itself.</td>
+        <td>
+          <div class="code-box">TYPE TItemPointer = ^INTEGER
+DECLARE Ptr : TItemPointer</div>
+          Used to construct dynamic data structures such as linked lists, binary trees, and dynamic graphs.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Composite:<br>Record Type</strong></td>
+        <td>A collection of related fields (elements) which can be of <strong>different data types</strong> grouped under a single identifier.</td>
+        <td>
+          <div class="code-box">TYPE TStudent
+  DECLARE StudentID : STRING
+  DECLARE FullName  : STRING
+  DECLARE Mark      : REAL
+  DECLARE IsActive  : BOOLEAN
+ENDTYPE
+
+DECLARE NewStudent : TStudent
+NewStudent.StudentID ← "ST1024"</div>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Composite:<br>Set Type</strong></td>
+        <td>A collection of distinct elements of the same base type with no duplicates, supporting mathematical set operations (union $\cup$, intersection $\cap$, difference $-$, membership test <code>IN</code>).</td>
+        <td>
+          <div class="code-box">TYPE TLetterSet = SET OF CHAR
+DECLARE Vowels : TLetterSet
+Vowels ← ['A', 'E', 'I', 'O', 'U']
+
+IF 'E' IN Vowels THEN
+  OUTPUT "Vowel detected"
+ENDIF</div>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Composite:<br>Class / Object</strong></td>
+        <td>A blueprint in Object-Oriented Programming (OOP) that encapsulates both <strong>attributes (properties)</strong> and <strong>methods (routines)</strong>.</td>
+        <td>
+          Foundational to Paper 4 (Programming) and Chapter 27 (OOP). Combines state and behavior.
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="card" id="sec3">
+    <h2>3. File Organisation and Access Methods</h2>
+    
+    <div class="callout-tip">
+      <strong>Vital Cambridge Distinction: Organisation vs Access</strong><br>
+      • <strong>File Organisation:</strong> How the records are physically arranged and structured on secondary storage when written.<br>
+      • <strong>File Access:</strong> The software method used to locate and retrieve specific records from the file.
+    </div>
+
+    <table class="review-table">
+      <tr>
+        <th>File Organisation</th>
+        <th>Physical Structure on Disk</th>
+        <th>Applicable Access Methods</th>
+        <th>Typical Use Cases & Benefits</th>
+      </tr>
+      <tr>
+        <td><strong>Serial File</strong></td>
+        <td>Records are stored one after another in strictly <strong>chronological order</strong> (order of arrival). No key sequencing.</td>
+        <td><strong>Serial Access only:</strong> Must start from the beginning of the file and read sequentially until target record or EOF is reached.</td>
+        <td>
+          • Transaction logs and audit trails.<br>
+          • Batch input files (e.g. daily raw POS receipts).<br>
+          • Appending new records is very fast (placed at end of file).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Sequential File</strong></td>
+        <td>Records are ordered logically by a unique <strong>Key Field</strong> (Primary Key, e.g. CustomerID).</td>
+        <td><strong>Sequential Access:</strong> Read in key sequence from start. Efficient for processing all records in batch.</td>
+        <td>
+          • Master payroll files processed monthly.<br>
+          • Generating full ordered customer invoices.<br>
+          • Updating requires master file and transaction file merge.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Indexed Sequential File</strong></td>
+        <td>Records are stored sequentially in key order, and an auxiliary <strong>Index File</strong> is maintained containing key values paired with physical block disk pointers.</td>
+        <td>
+          • <strong>Sequential Access:</strong> Read records in order without the index.<br>
+          • <strong>Direct / Random Access:</strong> Search the smaller index file first to locate the disk block, then jump directly to the target record.
+        </td>
+        <td>
+          • High volume databases needing both monthly batch runs and fast individual customer lookups.<br>
+          • Index table fits into RAM, dramatically speeding up search times compared to full sequential scans.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Direct / Random Access File</strong></td>
+        <td>Records are stored at physical addresses calculated directly from the record's primary key using a <strong>Hashing Algorithm</strong>.</td>
+        <td><strong>Direct Access:</strong> Apply hash function to key to compute the exact storage address. Record is retrieved in $O(1)$ time without searching other records.</td>
+        <td>
+          • Real-time transactional booking systems (airline seats, hotel bookings).<br>
+          • Immediate record retrieval regardless of file size.
+        </td>
+      </tr>
+    </table>
+
+    <h3>Hashing Algorithms and Collision Handling</h3>
+    <div class="callout-purple">
+      <strong>What is a Collision (Synonym)?</strong><br>
+      A collision occurs when two different primary keys produce the identical storage address when processed by the hashing function (e.g. $Key_1 \pmod N = Key_2 \pmod N$).
+    </div>
+    <p>Methods to resolve hashing collisions:</p>
+    <ul>
+      <li><strong>Open Addressing (Linear Probing):</strong> The system searches sequentially for the next immediately available empty record slot in the file and stores the record there.</li>
+      <li><strong>Chaining:</strong> Each primary record slot contains a pointer. Colliding records are linked in a dynamic linked list starting from that base address.</li>
+      <li><strong>Separate Overflow Area:</strong> Colliding records are placed in a designated overflow file block, with a pointer linking from the main table slot.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="card" id="sec4">
+    <h2>4. Floating-Point Representation of Real Numbers</h2>
+    
+    <p>Real numbers (numbers with fractional parts) are represented in computers using <strong>floating-point notation</strong>. In Cambridge 9618, floating-point numbers consist of two parts, both stored in <strong>Two's Complement</strong> format:</p>
+
+    <div class="diagram-box">
+      <div style="display: inline-flex; gap: 10px; font-weight: bold; font-family: monospace; font-size: 16px;">
+        <div style="background: #e0f2fe; border: 2px solid #0284c7; padding: 12px 24px; border-radius: 8px;">
+          MANTISSA ($M$ bits)<br>
+          <span style="font-size: 12px; font-weight: normal; color: #0369a1;">Defines Precision (Fraction)</span>
+        </div>
+        <div style="background: #fef3c7; border: 2px solid #d97706; padding: 12px 24px; border-radius: 8px;">
+          EXPONENT ($E$ bits)<br>
+          <span style="font-size: 12px; font-weight: normal; color: #92400e;">Defines Range (Power of 2)</span>
+        </div>
+      </div>
+      <p style="margin-top: 12px; font-size: 14.5px;">
+        $$\text{Value} = \text{Mantissa} \times 2^{\text{Exponent}}$$
+      </p>
+    </div>
+
+    <div class="callout-rule">
+      <strong>The Implied Binary Point:</strong><br>
+      In Cambridge 9618, the mantissa is treated as a binary fraction. The <strong>implied binary point</strong> is located immediately after the most significant bit (the sign bit):<br>
+      $$\text{Mantissa: } b_0 \,.\, b_1 b_2 b_3 \dots b_n$$
+      • $b_0$ has weight $-1$ (negative sign weight in two's complement).<br>
+      • $b_1$ has weight $2^{-1} = 0.5$, $b_2$ has weight $2^{-2} = 0.25$, $b_3$ has weight $2^{-3} = 0.125$, and so on.
+    </div>
+
+    <h3>Trade-Off: Mantissa Bits vs Exponent Bits</h3>
+    <table class="review-table">
+      <tr>
+        <th>Design Modification</th>
+        <th>Impact on Range</th>
+        <th>Impact on Precision</th>
+        <th>Explanation for Cambridge Exams</th>
+      </tr>
+      <tr>
+        <td><strong>More bits allocated to Mantissa</strong><br>(fewer to Exponent)</td>
+        <td>Decreases Range 🔻</td>
+        <td>Increases Precision 🔺</td>
+        <td>More significant fractional digits can be stored, reducing rounding errors. However, the smaller exponent limits the largest and smallest magnitudes that can be represented.</td>
+      </tr>
+      <tr>
+        <td><strong>More bits allocated to Exponent</strong><br>(fewer to Mantissa)</td>
+        <td>Increases Range 🔺</td>
+        <td>Decreases Precision 🔻</td>
+        <td>Larger powers of 2 allow representing vastly larger or smaller numbers, but fewer fractional bits mean precision/accuracy is sacrificed.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="card" id="sec5">
+    <h2>5. Normalisation of Real Numbers</h2>
+
+    <div class="callout-tip">
+      <strong>Cambridge Rule: Normalised Form</strong><br>
+      A floating-point binary number is <strong>normalised</strong> if the sign bit and the bit immediately following it are <strong>different</strong>:
+      <ul>
+        <li>For a <strong>POSITIVE</strong> number: Mantissa starts with <strong><code>01</code></strong> ($0.1\dots_2$).</li>
+        <li>For a <strong>NEGATIVE</strong> number: Mantissa starts with <strong><code>10</code></strong> ($1.0\dots_2$).</li>
+      </ul>
+    </div>
+
+    <h3>Why Is Normalisation Necessary?</h3>
+    <ol>
+      <li><strong>Maximises Precision (Accuracy):</strong> Shifts out redundant leading sign bits (leading 0s for positive, leading 1s for negative), allowing the maximum number of significant data bits to fit into the mantissa.</li>
+      <li><strong>Unique Binary Representation:</strong> Without normalisation, the same denary number can be represented in multiple unnormalised ways (e.g. $0.01_2 \times 2^3$ and $0.1_2 \times 2^2$). Normalisation ensures a 1-to-1 unique mapping.</li>
+    </ol>
+
+    <h3>Worked Step-by-Step Conversion</h3>
+    <p><strong>Example: Convert denary $+6.75$ into 12-bit normalised floating-point (8-bit Mantissa, 4-bit Exponent):</strong></p>
+    <div class="code-box">Step 1: Convert denary to fixed-point binary
+  6.75 = 4 + 2 + 0.5 + 0.25 = 110.11 (binary)
+
+Step 2: Place implied binary point before the first significant bit
+  0.1101100 × 2^3
+
+Step 3: Check Normalisation
+  Mantissa starts with "01" -> Verified Positive Normalised!
+  8-bit Mantissa: 01101100
+
+Step 4: Convert Exponent (+3) into 4-bit Two's Complement
+  +3 = 0011
+
+Final 12-bit representation:
+  Mantissa: 01101100 | Exponent: 0011</div>
+
+    <p><strong>Example: Convert denary $-3.5$ into 12-bit normalised floating-point (8-bit Mantissa, 4-bit Exponent):</strong></p>
+    <div class="code-box">Step 1: Write positive equivalent in binary: +3.5 = 011.10
+Step 2: Two's complement for negative:
+  Bits:     011.10
+  Invert:   100.01
+  Add 1:    100.10 -> -3.5 = 100.10
+Step 3: Normalise: shift point so it starts with "10"
+  1.001000 × 2^2
+  Mantissa starts with "10" -> Verified Negative Normalised!
+  8-bit Mantissa: 10010000
+Step 4: Exponent (+2 in 4 bits): 0010
+
+Final 12-bit representation:
+  Mantissa: 10010000 | Exponent: 0010</div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="card" id="sec6">
+    <h2>6. Underflow, Overflow & Rounding Errors</h2>
+
+    <div class="callout-warn">
+      <strong>Overflow vs Underflow:</strong>
+      <ul>
+        <li><strong>Overflow:</strong> Occurs when the result of a calculation is too large in magnitude to be represented within the allocated exponent bits (exponent exceeds $+2^{E-1}-1$).</li>
+        <li><strong>Underflow:</strong> Occurs when the result of a calculation is too small in positive or negative magnitude (too close to zero) to be represented (exponent requires a value more negative than $-2^{E-1}$). Often rounded to absolute zero, causing loss of significance.</li>
+      </ul>
+    </div>
+
+    <h3>The Problem of Binary Rounding Errors</h3>
+    <p>In base 10, fractions like $\frac{1}{3} = 0.3333\dots$ cannot be represented exactly with finite decimal digits. Similarly, in base 2, fractions whose denominator is not a pure power of 2 ($2, 4, 8, 16, \dots$) produce <strong>infinite recurring binary fractions</strong>.</p>
+    <p>For example, denary $0.1$ in binary is:
+      $$0.1_{10} = 0.00011001100110011\dots_2$$
+    When truncated or rounded to fit in a finite mantissa, an approximation error is introduced.</p>
+
+    <div class="callout-tip">
+      <strong>Programming Consequence: Testing for Equality</strong><br>
+      In programming, testing two real numbers for direct equality (<code>IF X = 0.3 THEN</code>) frequently produces <code>FALSE</code> due to minute binary rounding discrepancies.<br>
+      <em>Correct approach:</em> Test whether the absolute difference is within a tiny acceptable tolerance ($\epsilon$):
+      <div class="code-box">IF ABS(CalculatedValue - ExpectedValue) < 0.00001 THEN ...</div>
+    </div>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="card" id="sec7">
+    <h2>7. Essential Exam Questions & Mark Scheme Practice</h2>
+
+    <div style="margin-bottom: 20px;">
+      <p><strong>Question 1:</strong> An 8-bit mantissa and a 4-bit exponent are both stored in two's complement. The following is a stored floating-point value:</p>
+      <div class="code-box">Mantissa: 10101000   Exponent: 0011</div>
+      <p>(a) State how you know the number is negative and normalised.<br>
+      (b) Calculate the denary equivalent of this floating-point number.</p>
+      <button class="btn-toggle" onclick="toggleAns('ans1')">View Mark Scheme Answer</button>
+      <div class="ans-box" id="ans1">
+        • <strong>(a) Negative:</strong> The most significant bit is <code>1</code>.<br>
+        • <strong>Normalised:</strong> The first two bits are different (<code>10</code>).<br>
+        • <strong>(b) Exponent:</strong> $0011_2 = +3$.<br>
+        • <strong>Mantissa:</strong> Binary fraction is $1.0101000_2$.<br>
+        Weightings: $-1 + 0.25 + 0.0625 = -0.6875$.<br>
+        • Value $= -0.6875 \times 2^3 = -0.6875 \times 8 = \mathbf{-5.5}$.
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <p><strong>Question 2:</strong> A file organisation method needs to be chosen for a customer loyalty system in a supermarket chain. The system stores customer ID, name, and total loyalty points. Every time a customer purchases goods at the checkout, their points balance must be updated immediately.</p>
+      <p>(a) Identify the most suitable file organisation method and justify your choice.<br>
+      (b) Describe one problem that may occur when writing records using this organisation and how it is resolved.</p>
+      <button class="btn-toggle" onclick="toggleAns('ans2')">View Mark Scheme Answer</button>
+      <div class="ans-box" id="ans2">
+        • <strong>(a) Organisation:</strong> Direct / Random file organisation.<br>
+        <strong>Justification:</strong> Allows immediate access to an individual record without sequentially reading through preceding customer records. Required for real-time checkout updates.<br>
+        • <strong>(b) Problem:</strong> Collision / Synonym occurs when two customer IDs hash to the same physical address.<br>
+        <strong>Resolution:</strong> Use linear probing (store in next available slot) or chaining with a linked list/overflow area.
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <p><strong>Question 3:</strong> Explain what is meant by an enumerated user-defined data type and explain one benefit of using it over integer constants.</p>
+      <button class="btn-toggle" onclick="toggleAns('ans3')">View Mark Scheme Answer</button>
+      <div class="ans-box" id="ans3">
+        • <strong>Meaning:</strong> A non-composite data type defined by an ordered list of named discrete values/identifiers.<br>
+        • <strong>Benefit:</strong> Improves code readability/self-documentation AND the compiler enforces type checking so that values outside the defined set cannot be accidentally assigned, reducing runtime logic bugs.
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

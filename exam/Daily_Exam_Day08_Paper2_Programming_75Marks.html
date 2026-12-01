@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Paper 2 Problem-Solving & Programming Official Examination (75 Marks) - Day 08</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #0284c7;
+  --primary-light: #38bdf8;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 50%, #0f172a 100%); color: white; padding: 28px 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 18px rgba(0,0,0,0.18); }
+h1 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+.timer-display { font-size: 24px; font-weight: 800; color: #0c4a6e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #f0f9ff; border-left: 4px solid #0284c7; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #0c4a6e; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 12px; padding: 24px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #0c4a6e; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS - ZERO HINTS IN PLACEHOLDER */
+textarea.input-text { width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.45; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2); }
+
+textarea.code-editor { width: 100%; min-height: 120px; padding: 12px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.5; border-radius: 6px; margin-top: 6px; resize: vertical; tab-size: 4; }
+textarea.code-editor:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25); }
+
+input.input-line { width: 100%; max-width: 520px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #0c4a6e; color: white; padding: 9px 10px; border: 1px solid #0284c7; text-align: left; }
+.exam-table td { padding: 9px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #f8fafc; padding: 14px 18px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; line-height: 1.55; margin: 10px 0; overflow-x: auto; white-space: pre-wrap; tab-size: 4; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #0369a1; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MS */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f0fdf4; border-left: 4px solid var(--success); padding: 14px; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: #14532d; }
+
+/* REPORT MODAL */
+.report-modal { background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--primary); margin-top: 26px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.export-box { background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 14px; border-radius: 8px; width: 100%; height: 240px; overflow-y: auto; margin-top: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🏛️ Cambridge International AS & A Level Computer Science (9618/22)</h1>
+    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Paper 2: Fundamental Problem-Solving & Programming Skills • Official Examination (Series October/November 2024 - Variant 22)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🎓 Candidate: <strong>MAI ĐĂNG THÀNH</strong></span>
+      <span class="meta-tag">📅 Exam Date: 10/10/2026 (Day 08)</span>
+      <span class="meta-tag">⏱️ Official Exam Duration: <strong>2 Hours 00 Minutes (120 Mins)</strong></span>
+      <span class="meta-tag">💯 Maximum Score: <strong>75 Marks</strong></span>
+      <span class="meta-tag">🎯 Target: Grade A* (≥ 55/75)</span>
+    </div>
+  </header>
+
+  <!-- CONTROL & TIMER BAR -->
+  <div class="control-bar">
+    <div>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Time Remaining:</span>
+      <div class="timer-display" id="timer">02:00:00</div>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+      <button class="btn btn-secondary" onclick="toggleAllMarkSchemes()">👁️ Toggle Mark Schemes (Review Only)</button>
+      <button class="btn" onclick="submitExamAndGenerateReport()">💾 Nộp Bài & Xuất File Chẩn Đoán</button>
+    </div>
+  </div>
+
+  <!-- NOTICE BOX -->
+  <div class="notice-box">
+    <strong>⚠️ Cambridge Examination Rules & Instructions (Paper 2 Programming):</strong>
+    <ul style="margin-left: 20px; margin-top: 6px; font-size: 13.5px;">
+      <li>Official Exam Duration: <strong>2 hours (120 minutes)</strong>. Total Marks: <strong>75 Marks</strong>.</li>
+      <li>Answer <strong>ALL</strong> questions. Zero tolerance for blank answers (hãy viết ít nhất các từ khóa và khung thuật toán để lấy partial credit).</li>
+      <li>Follow Cambridge pseudocode syntax conventions: <code>FUNCTION / ENDFUNCTION</code>, <code>PROCEDURE / ENDPROCEDURE</code>, <code>TYPE / ENDTYPE</code>, <code>OPENFILE / WRITEFILE / CLOSEFILE</code>, <code>MOD</code>, <code>DIV</code>, <code>INT()</code>, <code>RAND()</code>.</li>
+      <li><strong>Zero hints</strong> in placeholders to reflect genuine examination conditions.</li>
+    </ul>
+  </div>
+
+  <!-- QUESTION 1 (8 MARKS) -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Maintenance, IDE Debugging Tools & Data Types</div>
+        <div class="q-citation">Source: Cambridge 9618/22/O/N/24 • Q1 • 8 Marks</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A program has been released for general use. After a few months of use an error is detected where under certain circumstances it outputs an unexpected value.<br><br>(a) Identify the stage of the program development life cycle that this correction is made in. [1 Mark]</div>
+      <input type="text" class="input-line" id="q1_a_stage" placeholder="" style="max-width: 350px;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) The function <code>Lookup()</code> sometimes returns an incorrect value. An IDE is used to help locate the error using: <strong>watch window</strong>, <strong>single stepping</strong>, and <strong>breakpoint</strong>.<br>Explain these features including the chronological order in which they will be used to locate the error. [3 Marks]</div>
+      <textarea class="input-text" id="q1_b_ide" placeholder="" style="min-height: 90px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Identify two features of an IDE that will help during the coding of a new module. [2 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Feature 1:</p>
+      <input type="text" class="input-line" id="q1_c_f1" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Feature 2:</p>
+      <input type="text" class="input-line" id="q1_c_f2" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) Complete the table by giving the appropriate data type for each variable: [3 Marks]</div>
+      <table class="exam-table" style="max-width: 550px;">
+        <thead><tr><th>Variable name</th><th>Used to store</th><th>Data type</th></tr></thead>
+        <tbody>
+          <tr><td><code>Name</code></td><td>A customer name.</td><td><input type="text" class="input-line" id="q1_d_name" placeholder="" style="width: 100%;"></td></tr>
+          <tr><td><code>Index</code></td><td>An array index.</td><td><input type="text" class="input-line" id="q1_d_index" placeholder="" style="width: 100%;"></td></tr>
+          <tr><td><code>Result</code></td><td>The result of the division of any two non-zero numbers.</td><td><input type="text" class="input-line" id="q1_d_result" placeholder="" style="width: 100%;"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="feedback-box" id="fb-q1">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q1 - 8 Marks):</strong><br>
+        <strong>(a) Life Cycle Stage [1 Mark]:</strong><br>
+        • (Corrective) <strong>Maintenance</strong>.<br><br>
+        <strong>(b) IDE Debugging Tools & Order [3 Marks]:</strong><br>
+        1. Set a <strong>breakpoint</strong> at the start of or just before the call to <code>Lookup()</code> to run the program at full speed until that point.<br>
+        2. Set up a <strong>watch window</strong> on key variables/expressions inside <code>Lookup()</code> to monitor values.<br>
+        3. Use <strong>single stepping</strong> to execute line-by-line through <code>Lookup()</code>, watching variable state changes until the error point is identified.<br><br>
+        <strong>(c) Coding Features of an IDE [2 Marks]:</strong><br>
+        • Context-sensitive prompt / auto-completion (IntelliSense).<br>
+        • Syntax checking / dynamic error highlighting.<br>
+        • Automatic code indentation / formatting.<br>
+        • Code folding / bracket matching.<br><br>
+        <strong>(d) Data Types [3 Marks]:</strong><br>
+        • <code>Name</code>: <strong>STRING</strong>.<br>
+        • <code>Index</code>: <strong>INTEGER</strong>.<br>
+        • <code>Result</code>: <strong>REAL</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2 (8 MARKS) -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: String Manipulation & Masking Sensitive Card Numbers</div>
+        <div class="q-citation">Source: Cambridge 9618/22/O/N/24 • Q2 • 8 Marks</div>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">When a bank card number is displayed, all characters except the last four are replaced with the asterisk character '*'. Card numbers are stored as strings between 10 and 20 characters in length. Example: <code>"1234567890"</code> &rarr; <code>"******7890"</code>.<br><br>(a) Write pseudocode for function <code>Conceal(Card : STRING) RETURNS STRING</code>. It takes a card number string and returns a string in which '*' replaces all except the last four characters. [6 Marks]</div>
+      <textarea class="code-editor" id="q2_a_code" placeholder="" style="min-height: 180px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b)(i) Conceal will now process 100 card numbers stored in a 2D array <code>CardNumber</code>. Column 1 stores original strings, Column 2 stores modified strings. Write pseudocode to declare the array. [1 Mark]</div>
+      <input type="text" class="input-line" id="q2_b_i_decl" placeholder="" style="max-width: 100%; font-family: monospace;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b)(ii) The procedure modifies the array passed as a parameter. State how the array must be passed to allow modifications to be reflected in the caller. [1 Mark]</div>
+      <input type="text" class="input-line" id="q2_b_ii_param" placeholder="" style="max-width: 350px;">
+    </div>
+
+    <div class="feedback-box" id="fb-q2">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q2 - 8 Marks):</strong><br>
+        <strong>(a) Function Conceal() [6 Marks]:</strong><br>
+        <code>FUNCTION Conceal(Card : STRING) RETURNS STRING<br>
+        &nbsp;&nbsp;&nbsp;DECLARE NumStars, Index : INTEGER<br>
+        &nbsp;&nbsp;&nbsp;DECLARE Masked, LastFour : STRING<br>
+        &nbsp;&nbsp;&nbsp;NumStars &larr; LENGTH(Card) - 4<br>
+        &nbsp;&nbsp;&nbsp;Masked &larr; ""<br>
+        &nbsp;&nbsp;&nbsp;FOR Index &larr; 1 TO NumStars<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Masked &larr; Masked &amp; "*"<br>
+        &nbsp;&nbsp;&nbsp;NEXT Index<br>
+        &nbsp;&nbsp;&nbsp;LastFour &larr; RIGHT(Card, 4)<br>
+        &nbsp;&nbsp;&nbsp;RETURN Masked &amp; LastFour<br>
+        ENDFUNCTION</code><br><br>
+        <strong>(b)(i) 2D Array Declaration [1 Mark]:</strong><br>
+        <code>DECLARE CardNumber : ARRAY[1:100, 1:2] OF STRING</code><br><br>
+        <strong>(b)(ii) Parameter Passing [1 Mark]:</strong><br>
+        • Pass by reference (<strong>BYREF</strong>).
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3 (9 MARKS) -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Linear Data Structures: Stack Implementation in 1D Array</div>
+        <div class="q-citation">Source: Cambridge 9618/22/O/N/24 • Q3 • 9 Marks</div>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A program uses a stack to hold up to 60 numeric values. The array is declared in pseudocode:</div>
+      <div class="code-box">DECLARE ThisStack : ARRAY[1:60] OF REAL</div>
+      <p style="font-size: 13.5px;">Global variable <code>SP</code> points to the next available stack location (index). Global variable <code>OnStack</code> represents the count of values currently on the stack.</p>
+      
+      <div class="sub-q-title">(a)(i) State the initial values of <code>SP</code> and <code>OnStack</code> when the stack is empty. [1 Mark]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Initial SP:</p>
+      <input type="text" class="input-line" id="q3_a_sp" placeholder="" style="max-width: 150px;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Initial OnStack:</p>
+      <input type="text" class="input-line" id="q3_a_onstack" placeholder="" style="max-width: 150px;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a)(ii) Explain why the array elements do not need to be initialised to 0.0 when the stack is created. [2 Marks]</div>
+      <textarea class="input-text" id="q3_a_init" placeholder="" style="min-height: 70px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write pseudocode for function <code>Push(ThisValue : REAL) RETURNS BOOLEAN</code>. If the stack is full, return FALSE. Otherwise store ThisValue, update SP and OnStack, and return TRUE. [6 Marks]</div>
+      <textarea class="code-editor" id="q3_b_push_code" placeholder="" style="min-height: 180px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q3">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q3 - 9 Marks):</strong><br>
+        <strong>(a)(i) Initial Values [1 Mark]:</strong><br>
+        • <code>SP: 1</code> and <code>OnStack: 0</code>.<br><br>
+        <strong>(a)(ii) No Initialization Needed [2 Marks]:</strong><br>
+        • Unused array elements can never be read / popped until a value has first been pushed.<br>
+        • Pushing a new value directly overwrites whatever data was previously stored at that index.<br><br>
+        <strong>(b) Function Push() [6 Marks]:</strong><br>
+        <code>FUNCTION Push(ThisValue : REAL) RETURNS BOOLEAN<br>
+        &nbsp;&nbsp;&nbsp;IF OnStack = 60 THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RETURN FALSE<br>
+        &nbsp;&nbsp;&nbsp;ELSE<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ThisStack[SP] &larr; ThisValue<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SP &larr; SP + 1<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OnStack &larr; OnStack + 1<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RETURN TRUE<br>
+        &nbsp;&nbsp;&nbsp;ENDIF<br>
+        ENDFUNCTION</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4 (6 MARKS) -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Millisecond Tick Hardware Timer & Warning Countdown</div>
+        <div class="q-citation">Source: Cambridge 9618/22/O/N/24 • Q4 • 6 Marks</div>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A global integer variable <code>Tick</code> is continuously incremented every millisecond (1000 times/second).<br>Write pseudocode for procedure <code>Timer(Mins, Secs : INTEGER)</code>. It must:
+        <ul style="margin-left: 20px; font-size: 13.5px;">
+          <li>calculate the end time in ticks from current Tick</li>
+          <li>calculate a warning time that occurs 30 seconds before the end time</li>
+          <li>wait until the warning time, then output: <code>"30 seconds to go"</code></li>
+          <li>wait until the end time, then output: <code>"The time is up!"</code></li>
+        </ul>
+        [6 Marks]
+      </div>
+      <textarea class="code-editor" id="q4_timer_code" placeholder="" style="min-height: 190px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q4">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q4 - 6 Marks):</strong><br>
+        <code>PROCEDURE Timer(Mins, Secs : INTEGER)<br>
+        &nbsp;&nbsp;&nbsp;DECLARE WarningTick, EndTick : INTEGER<br>
+        &nbsp;&nbsp;&nbsp;EndTick &larr; Tick + (Mins * 60 + Secs) * 1000<br>
+        &nbsp;&nbsp;&nbsp;WarningTick &larr; EndTick - (30 * 1000)<br>
+        &nbsp;&nbsp;&nbsp;REPEAT<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// wait<br>
+        &nbsp;&nbsp;&nbsp;UNTIL Tick &gt;= WarningTick<br>
+        &nbsp;&nbsp;&nbsp;OUTPUT "30 seconds to go"<br>
+        &nbsp;&nbsp;&nbsp;REPEAT<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// wait<br>
+        &nbsp;&nbsp;&nbsp;UNTIL Tick &gt;= EndTick<br>
+        &nbsp;&nbsp;&nbsp;OUTPUT "The time is up!"<br>
+        ENDPROCEDURE</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5 (7 MARKS) -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Run-Time Errors, Infinite Loops & Selection Refactoring</div>
+        <div class="q-citation">Source: Cambridge 9618/22/O/N/24 • Q5 • 7 Marks</div>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A global 1D array <code>Data[1:100]</code> of type INTEGER is used in function <code>Process()</code>:</div>
+      <div class="code-box">FUNCTION Process(Number : INTEGER, Label : STRING) RETURNS STRING
+   DECLARE Index, Count : INTEGER
+   DECLARE ReturnValue : STRING
+   Count &larr; INT(100 / Number)
+   Index &larr; Data[Number]
+   CASE OF (Index MOD 2)
+      0 : ReturnValue &larr; TO_UPPER(RIGHT(Label, Count))
+      1 : ReturnValue &larr; "****"
+   ENDCASE
+   RETURN RetVal
+ENDFUNCTION</div>
+
+      <div class="sub-q-title">(a) The pseudocode contains statements that could generate a run-time error. Identify three such statements and explain the potential error: [3 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Statement 1 & Explanation:</p>
+      <input type="text" class="input-line" id="q5_a_st1" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Statement 2 & Explanation:</p>
+      <input type="text" class="input-line" id="q5_a_st2" placeholder="" style="max-width: 100%;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Statement 3 & Explanation:</p>
+      <input type="text" class="input-line" id="q5_a_st3" placeholder="" style="max-width: 100%;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify a programming construct that can cause a program to 'freeze' (stop responding) and explain why it occurs. [2 Marks]</div>
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 6px;">Construct:</p>
+      <input type="text" class="input-line" id="q5_b_construct" placeholder="" style="max-width: 350px;">
+      <p style="font-size: 13.5px; font-weight: 600; margin-top: 8px;">Explanation:</p>
+      <textarea class="input-text" id="q5_b_exp" placeholder="" style="min-height: 70px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Rewrite the selection construct inside <code>Process()</code> without using CASE (use an IF statement). [2 Marks]</div>
+      <textarea class="code-editor" id="q5_c_if_code" placeholder="" style="min-height: 100px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q5">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q5 - 7 Marks):</strong><br>
+        <strong>(a) Potential Run-Time Errors [3 Marks]:</strong><br>
+        • <code>Count &larr; INT(100 / Number)</code> &rarr; Division by zero if <code>Number = 0</code>.<br>
+        • <code>Index &larr; Data[Number]</code> &rarr; Array index out of bounds if Number &lt; 1 or Number &gt; 100.<br>
+        • <code>ReturnValue &larr; TO_UPPER(RIGHT(Label, Count))</code> &rarr; Right function parameter error if Count &gt; LENGTH(Label) or Count &lt; 0.<br>
+        • <code>RETURN RetVal</code> &rarr; Variable RetVal does not exist (typo for ReturnValue).<br><br>
+        <strong>(b) Freezing Construct [2 Marks]:</strong><br>
+        • Construct: Pre-conditional / Post-conditional loop (WHILE ... ENDWHILE / REPEAT ... UNTIL).<br>
+        • Explanation: An <strong>infinite loop</strong> occurs because the loop termination condition is never satisfied.<br><br>
+        <strong>(c) Selection Refactoring [2 Marks]:</strong><br>
+        <code>IF Index MOD 2 = 0 THEN<br>
+        &nbsp;&nbsp;&nbsp;ReturnValue &larr; TO_UPPER(RIGHT(Label, Count))<br>
+        ELSE<br>
+        &nbsp;&nbsp;&nbsp;ReturnValue &larr; "****"<br>
+        ENDIF</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 6 (9 MARKS) -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Random Generation, Arrays & Preventing Repetition</div>
+        <div class="q-citation">Source: Cambridge 9618/22/O/N/24 • Q6 • 9 Marks</div>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A sandwich shop has arrays: <code>Filling[1:35] OF STRING</code> and <code>Bread[1:10] OF STRING</code>. Unused elements are empty strings (""). A procedure <code>Special()</code> randomly generates a daily special sandwich with two distinct fillings and one bread type.<br><br>(a) Write pseudocode for procedure <code>Special()</code>. It must randomly select Filling 1 and Filling 2 (ensuring both are non-empty and different from each other), randomly select Bread (non-empty), and output: <code>"The daily special is &lt;Filling1&gt; and &lt;Filling2&gt; on &lt;Bread&gt; bread."</code><br>Use built-in <code>RAND(n)</code> (returns a real from 0 up to but not including n) and <code>INT()</code>. [7 Marks]</div>
+      <textarea class="code-editor" id="q6_a_code" placeholder="" style="min-height: 220px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Describe how the program design could be modified to prevent incompatible combinations (e.g. anchovies and peanut butter) from being selected together. [2 Marks]</div>
+      <textarea class="input-text" id="q6_b_incompatible" placeholder="" style="min-height: 80px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q6">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q6 - 9 Marks):</strong><br>
+        <strong>(a) Procedure Special() [7 Marks]:</strong><br>
+        <code>PROCEDURE Special()<br>
+        &nbsp;&nbsp;&nbsp;DECLARE Index : INTEGER<br>
+        &nbsp;&nbsp;&nbsp;DECLARE Filling1, Filling2, BreadType : STRING<br>
+        &nbsp;&nbsp;&nbsp;REPEAT<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Index &larr; INT(RAND(35)) + 1<br>
+        &nbsp;&nbsp;&nbsp;UNTIL Filling[Index] &lt;&gt; ""<br>
+        &nbsp;&nbsp;&nbsp;Filling1 &larr; Filling[Index]<br>
+        &nbsp;&nbsp;&nbsp;REPEAT<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Index &larr; INT(RAND(35)) + 1<br>
+        &nbsp;&nbsp;&nbsp;UNTIL Filling[Index] &lt;&gt; "" AND Filling[Index] &lt;&gt; Filling1<br>
+        &nbsp;&nbsp;&nbsp;Filling2 &larr; Filling[Index]<br>
+        &nbsp;&nbsp;&nbsp;REPEAT<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Index &larr; INT(RAND(10)) + 1<br>
+        &nbsp;&nbsp;&nbsp;UNTIL Bread[Index] &lt;&gt; ""<br>
+        &nbsp;&nbsp;&nbsp;BreadType &larr; Bread[Index]<br>
+        &nbsp;&nbsp;&nbsp;OUTPUT "The daily special is ", Filling1, " and ", Filling2, " on ", BreadType, " bread."<br>
+        ENDPROCEDURE</code><br><br>
+        <strong>(b) Incompatible Combinations [2 Marks]:</strong><br>
+        • Store prohibited pairs in a 2D lookup table / list of incompatible pairs.<br>
+        • After picking Filling 2, check if the pair (Filling1, Filling2) exists in the prohibited list; if found, reject and re-pick Filling 2.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7 (10 MARKS) -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Requirements Analysis, Data Modeling & Structure Charts</div>
+        <div class="q-citation">Source: Cambridge 9618/22/O/N/24 • Q7 • 10 Marks</div>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A coffee shop loyalty system sends automated promotion emails with discount vouchers to customers who have not visited recently.<br><br>(a) Identify three data items needed to implement this promotion and justify why each is required. [3 Marks]</div>
+      <textarea class="input-text" id="q7_a_items" placeholder="" style="min-height: 80px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify the computational thinking pillar used when focusing only on necessary information while ignoring irrelevant details (e.g. ignoring home address when sending an email). [1 Mark]</div>
+      <input type="text" class="input-line" id="q7_b_pillar" placeholder="" style="max-width: 350px;">
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Identify three aspects of program design that should be documented in a software design specification. [3 Marks]</div>
+      <textarea class="input-text" id="q7_c_spec" placeholder="" style="min-height: 80px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) A program contains three modules:
+        <ul style="margin-left: 20px; font-size: 13.5px;">
+          <li><code>Init()</code> has no parameters and returns a Boolean.</li>
+          <li><code>Reset(S : STRING)</code> takes a string and returns an Integer.</li>
+          <li><code>Check()</code> repeatedly calls <code>Init()</code> followed by <code>Reset()</code>.</li>
+        </ul>
+        <br>Describe the structure chart representing the relationship between these three modules, including parameters, return values, and the iteration symbol. [3 Marks]
+      </div>
+      <textarea class="input-text" id="q7_d_chart" placeholder="" style="min-height: 90px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q7">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q7 - 10 Marks):</strong><br>
+        <strong>(a) Data Items & Justification [3 Marks]:</strong><br>
+        • Customer Name: To personalize the greeting in the email.<br>
+        • Email Address: To transmit the message over the network.<br>
+        • Date of Last Visit: To filter and select customers whose last visit exceeds the inactive threshold.<br>
+        • Voucher Code: To provide the promotional discount.<br><br>
+        <strong>(b) Pillar [1 Mark]:</strong><br>
+        • <strong>Abstraction</strong>.<br><br>
+        <strong>(c) Design Aspects [3 Marks]:</strong><br>
+        • Data structures / Record definitions / Identifier table / Validation rules.<br>
+        • Structure charts / Hierarchy diagrams / Data Flow Diagrams (DFD).<br>
+        • Test plan / Test data / Expected outputs.<br>
+        • User interface layouts / Email templates.<br><br>
+        <strong>(d) Structure Chart [3 Marks]:</strong><br>
+        • Module <code>Check</code> is at the top level.<br>
+        • Subordinate modules <code>Init</code> and <code>Reset</code> connect below <code>Check</code>.<br>
+        • <code>Init</code> has no input parameters, returns Boolean flag upwards.<br>
+        • <code>Reset</code> receives String downwards, returns Integer upwards.<br>
+        • An iteration loop arrow surrounds both connections under <code>Check</code> to indicate repeated execution.
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 8 (16 MARKS) -->
+  <div class="q-card" id="card-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Record Arrays, Sequential File Writing & Versioning</div>
+        <div class="q-citation">Source: Cambridge 9618/22/O/N/24 • Q8 • 16 Marks</div>
+      </div>
+      <span class="marks-badge">16 Marks</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A multiplayer game manages 45 characters using a 1D array of records declared as:</div>
+      <div class="code-box">TYPE CharacterType
+   DECLARE Player : INTEGER     // 0 = unassigned, 1 to 6 = player number
+   DECLARE Role   : STRING      // "Builder", "Teacher", "Doctor"
+   DECLARE Name   : STRING      // Character name
+   DECLARE Level  : INTEGER     // Experience level
+ENDTYPE
+DECLARE Character : ARRAY[1:45] OF CharacterType</div>
+
+      <div class="sub-q-title">(a) Write pseudocode for procedure <code>Assign(ThisRole : STRING, ThisPlayer : INTEGER)</code>.<br>It searches <code>Character</code> for the first character where <code>Player = 0</code> and <code>Role = ThisRole</code>. If found, assigns <code>ThisPlayer</code> to <code>Player</code>, outputs: <code>"&lt;Name&gt; the &lt;Role&gt; has been assigned to player &lt;ThisPlayer&gt;"</code>. If not found, outputs: <code>"No characters with this role are available"</code>. [7 Marks]</div>
+      <textarea class="code-editor" id="q8_a_code" placeholder="" style="min-height: 200px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write pseudocode for procedure <code>Save()</code>. It opens a new file <code>SaveFile.txt</code>, loops through all 45 characters, formats each record into a single string with fields separated by <code>'^'</code> (caret), writes each string on a separate line, and closes the file. [7 Marks]</div>
+      <textarea class="code-editor" id="q8_b_code" placeholder="" style="min-height: 200px;"></textarea>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) An additional Boolean field <code>Status</code> is added to <code>CharacterType</code>. Describe how this Boolean field can be stored in the line of the text file. [2 Marks]</div>
+      <textarea class="input-text" id="q8_c_bool" placeholder="" style="min-height: 70px;"></textarea>
+    </div>
+
+    <div class="feedback-box" id="fb-q8">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme (Q8 - 16 Marks):</strong><br>
+        <strong>(a) Procedure Assign() [7 Marks]:</strong><br>
+        <code>PROCEDURE Assign(ThisRole : STRING, ThisPlayer : INTEGER)<br>
+        &nbsp;&nbsp;&nbsp;DECLARE Index : INTEGER<br>
+        &nbsp;&nbsp;&nbsp;DECLARE Found : BOOLEAN<br>
+        &nbsp;&nbsp;&nbsp;Found &larr; FALSE<br>
+        &nbsp;&nbsp;&nbsp;Index &larr; 1<br>
+        &nbsp;&nbsp;&nbsp;WHILE Index &lt;= 45 AND Found = FALSE<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF Character[Index].Player = 0 AND Character[Index].Role = ThisRole THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Character[Index].Player &larr; ThisPlayer<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Found &larr; TRUE<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ELSE<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Index &larr; Index + 1<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF<br>
+        &nbsp;&nbsp;&nbsp;ENDWHILE<br>
+        &nbsp;&nbsp;&nbsp;IF Found = TRUE THEN<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OUTPUT Character[Index].Name, " the ", Character[Index].Role, " has been assigned to player ", ThisPlayer<br>
+        &nbsp;&nbsp;&nbsp;ELSE<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OUTPUT "No characters with this role are available"<br>
+        &nbsp;&nbsp;&nbsp;ENDIF<br>
+        ENDPROCEDURE</code><br><br>
+        <strong>(b) Procedure Save() [7 Marks]:</strong><br>
+        <code>PROCEDURE Save()<br>
+        &nbsp;&nbsp;&nbsp;DECLARE Index : INTEGER<br>
+        &nbsp;&nbsp;&nbsp;DECLARE Line : STRING<br>
+        &nbsp;&nbsp;&nbsp;CONSTANT SEP = '^'<br>
+        &nbsp;&nbsp;&nbsp;OPENFILE "SaveFile.txt" FOR WRITE<br>
+        &nbsp;&nbsp;&nbsp;FOR Index &larr; 1 TO 45<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Line &larr; NUM_TO_STR(Character[Index].Player) &amp; SEP &amp; Character[Index].Role &amp; SEP &amp; Character[Index].Name &amp; SEP &amp; NUM_TO_STR(Character[Index].Level)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WRITEFILE "SaveFile.txt", Line<br>
+        &nbsp;&nbsp;&nbsp;NEXT Index<br>
+        &nbsp;&nbsp;&nbsp;CLOSEFILE "SaveFile.txt"<br>
+        ENDPROCEDURE</code><br><br>
+        <strong>(c) Storing Boolean Field in Text File [2 Marks]:</strong><br>
+        • Convert Boolean to a character or string (e.g. <code>"TRUE"</code> / <code>"FALSE"</code> or <code>'T'</code> / <code>'F'</code> or <code>'1'</code> / <code>'0'</code>).<br>
+        • Append the separator <code>'^'</code> followed by the converted string to the end of the line.
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMISSION & REPORT SECTION -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="color: var(--primary); margin-bottom: 8px;">📋 Báo Cáo Chẩn Đoán Bài Thi (Diagnostic Exam Transcript)</h2>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">Bản ghi bài làm Paper 2 (Day 08) của Mai Đăng Thành đã được đóng gói thành công:</p>
+    
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val">75</div>
+        <div class="stat-label">Tổng Điểm Barem (Marks)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="time-spent-stat">00:00</div>
+        <div class="stat-label">Thời Gian Làm Bài</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">8 / 8</div>
+        <div class="stat-label">Số Câu Hoàn Thành</div>
+      </div>
+    </div>
+
+    <textarea class="export-box" id="export-text" readonly></textarea>
+    
+    <div style="display: flex; gap: 12px; margin-top: 14px;">
+      <button class="btn" onclick="downloadSubmissionFile()">📥 Tải File Chẩn Đoán (.txt)</button>
+      <button class="btn btn-secondary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Lên Đầu Trang</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// TIMER (120 MINUTES = 7200 SECONDS)
+let totalSeconds = 120 * 60;
+let timerRunning = true;
+let secondsElapsed = 0;
+
+let timerInterval = setInterval(function() {
+  if (!timerRunning) return;
+  if (totalSeconds <= 0) {
+    clearInterval(timerInterval);
+    alert('⏱️ Hết giờ làm bài thi Paper 2 (120 phút)!');
+    submitExamAndGenerateReport();
+    return;
+  }
+  totalSeconds--;
+  secondsElapsed++;
+  
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  
+  let formatted = (hrs < 10 ? "0" + hrs : hrs) + ":" + 
+                  (mins < 10 ? "0" + mins : mins) + ":" + 
+                  (secs < 10 ? "0" + secs : secs);
+  document.getElementById('timer').innerText = formatted;
+}, 1000);
+
+// TOGGLE MARK SCHEMES
+let msVisible = false;
+function toggleAllMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 8; i++) {
+    let fb = document.getElementById('fb-q' + i);
+    if (fb) {
+      if (msVisible) fb.classList.add('show');
+      else fb.classList.remove('show');
+    }
+  }
+}
+
+// SUBMISSION GENERATOR
+function submitExamAndGenerateReport() {
+  timerRunning = false;
+  
+  let spentMins = Math.floor(secondsElapsed / 60);
+  let spentSecs = secondsElapsed % 60;
+  let timeStr = `${spentMins}m ${spentSecs < 10 ? '0' + spentSecs : spentSecs}s`;
+  document.getElementById('time-spent-stat').innerText = timeStr;
+
+  let sub = `================================================================================
+`;
+  sub += `CAMBRIDGE INTERNATIONAL AS & A LEVEL COMPUTER SCIENCE (9618/22)
+`;
+  sub += `PAPER 2: PROBLEM-SOLVING & PROGRAMMING - OFFICIAL SUBMISSION (DAY 08)
+`;
+  sub += `Candidate Name: MAI DANG THANH
+`;
+  sub += `Exam Date: 2026-10-10
+`;
+  sub += `Allocated Duration: 120 Minutes (2h 00m)
+`;
+  sub += `Time Taken: ${timeStr}
+`;
+  sub += `================================================================================
+
+`;
+
+  // Q1
+  sub += `--- QUESTION 1: MAINTENANCE & IDE TOOLS [8 Marks] ---
+`;
+  sub += `1(a) Stage:       ${document.getElementById('q1_a_stage').value.trim() || '[No Answer]'}
+`;
+  sub += `1(b) IDE Order:   ${document.getElementById('q1_b_ide').value.trim() || '[No Answer]'}
+`;
+  sub += `1(c) Feature 1:   ${document.getElementById('q1_c_f1').value.trim() || '[No Answer]'}
+`;
+  sub += `    Feature 2:   ${document.getElementById('q1_c_f2').value.trim() || '[No Answer]'}
+`;
+  sub += `1(d) Types: Name=${document.getElementById('q1_d_name').value.trim()} Index=${document.getElementById('q1_d_index').value.trim()} Result=${document.getElementById('q1_d_result').value.trim()}
+
+`;
+
+  // Q2
+  sub += `--- QUESTION 2: CONCEAL() & 2D ARRAY [8 Marks] ---
+`;
+  sub += `2(a) Conceal() Code:
+${document.getElementById('q2_a_code').value.trim() || '[No Answer]'}
+`;
+  sub += `2(b)(i) Declaration: ${document.getElementById('q2_b_i_decl').value.trim() || '[No Answer]'}
+`;
+  sub += `2(b)(ii) Parameter:  ${document.getElementById('q2_b_ii_param').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q3
+  sub += `--- QUESTION 3: STACK DATA STRUCTURE [9 Marks] ---
+`;
+  sub += `3(a)(i) SP=${document.getElementById('q3_a_sp').value.trim()} OnStack=${document.getElementById('q3_a_onstack').value.trim()}
+`;
+  sub += `3(a)(ii) Reason: ${document.getElementById('q3_a_init').value.trim() || '[No Answer]'}
+`;
+  sub += `3(b) Push() Code:
+${document.getElementById('q3_b_push_code').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q4
+  sub += `--- QUESTION 4: MILLISECOND TIMER [6 Marks] ---
+`;
+  sub += `${document.getElementById('q4_timer_code').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q5
+  sub += `--- QUESTION 5: RUN-TIME ERRORS & REFACTORING [7 Marks] ---
+`;
+  sub += `5(a) Stmt 1: ${document.getElementById('q5_a_st1').value.trim() || '-'}
+`;
+  sub += `    Stmt 2: ${document.getElementById('q5_a_st2').value.trim() || '-'}
+`;
+  sub += `    Stmt 3: ${document.getElementById('q5_a_st3').value.trim() || '-'}
+`;
+  sub += `5(b) Construct: ${document.getElementById('q5_b_construct').value.trim()} | Reason: ${document.getElementById('q5_b_exp').value.trim()}
+`;
+  sub += `5(c) IF Refactoring:
+${document.getElementById('q5_c_if_code').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q6
+  sub += `--- QUESTION 6: RANDOM GENERATOR & ARRAYS [9 Marks] ---
+`;
+  sub += `6(a) Special() Code:
+${document.getElementById('q6_a_code').value.trim() || '[No Answer]'}
+`;
+  sub += `6(b) Incompatible Solution: ${document.getElementById('q6_b_incompatible').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q7
+  sub += `--- QUESTION 7: ANALYSIS & STRUCTURE CHART [10 Marks] ---
+`;
+  sub += `7(a) Data Items:   ${document.getElementById('q7_a_items').value.trim() || '[No Answer]'}
+`;
+  sub += `7(b) CT Pillar:    ${document.getElementById('q7_b_pillar').value.trim() || '[No Answer]'}
+`;
+  sub += `7(c) Spec Aspects: ${document.getElementById('q7_c_spec').value.trim() || '[No Answer]'}
+`;
+  sub += `7(d) Chart Description: ${document.getElementById('q7_d_chart').value.trim() || '[No Answer]'}
+
+`;
+
+  // Q8
+  sub += `--- QUESTION 8: RECORD ARRAY & TEXT FILE SAVE [16 Marks] ---
+`;
+  sub += `8(a) Assign() Code:
+${document.getElementById('q8_a_code').value.trim() || '[No Answer]'}
+`;
+  sub += `8(b) Save() Code:
+${document.getElementById('q8_b_code').value.trim() || '[No Answer]'}
+`;
+  sub += `8(c) Boolean Storage: ${document.getElementById('q8_c_bool').value.trim() || '[No Answer]'}
+`;
+
+  document.getElementById('export-text').value = sub;
+  let modal = document.getElementById('report-modal');
+  modal.style.display = 'block';
+  modal.scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadSubmissionFile() {
+  let content = document.getElementById('export-text').value;
+  let blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Paper2_Day08_MaiDangThanh_2026-10-10.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// RENDER ALL MATH WITH KATEX
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+</script>
+</body>
+</html>

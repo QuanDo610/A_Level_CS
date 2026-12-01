@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Chapter 15 Review: Software Development</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV / TOC */
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list li a { text-decoration: none; color: var(--primary-light); font-weight: 600; font-size: 13.5px; background: #eff6ff; padding: 4px 10px; border-radius: 6px; transition: 0.2s; }
+.toc-list li a:hover { background: #dbeafe; }
+
+/* CARDS */
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
+
+/* CALLOUTS */
+.callout-tip { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-warn { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLES */
+.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.review-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CODE BOX */
+.code-box { background: #0f172a; color: #38bdf8; font-family: "Courier New", monospace; font-size: 13.5px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.45; white-space: pre-wrap; }
+
+/* INTERACTIVE CHECK */
+.quiz-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; }
+.quiz-q { font-weight: 700; color: #1e293b; margin-bottom: 10px; font-size: 14.5px; }
+.toggle-btn { background: var(--primary-light); color: white; border: none; padding: 6px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+.quiz-ans { display: none; margin-top: 10px; padding: 12px; background: #ecfdf5; border-left: 4px solid var(--accent-green); border-radius: 4px; font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📘 Cambridge AS Level Computer Science (9618)</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px;">Chapter 15 Coursebook Review: Software Development (Paper 2)</div>
+    <div class="header-meta">
+      <span class="meta-tag">🏛️ Hodder Cambridge AS Level Textbook: Chapter 15</span>
+      <span class="meta-tag">🔄 Program Development Life Cycle (PDLC / SDLC Models)</span>
+      <span class="meta-tag">⚡ State-Transition Diagrams & Error Classifications</span>
+      <span class="meta-tag">🧪 Testing Strategies & Test Data Types</span>
+      <span class="meta-tag">🛠️ Maintenance (Corrective, Adaptive, Perfective)</span>
+    </div>
+  </header>
+
+  <div class="toc-box">
+    <div class="toc-title">📑 Quick Navigation Index:</div>
+    <ul class="toc-list">
+      <li><a href="#sec-pdlc">15.01 Program Development Life Cycle & Models</a></li>
+      <li><a href="#sec-charts">15.02 Structure Charts & Interface Conventions</a></li>
+      <li><a href="#sec-std">15.03 State-Transition Diagrams (STDs)</a></li>
+      <li><a href="#sec-errors">15.04 Error Classification (Syntax, Runtime, Logic)</a></li>
+      <li><a href="#sec-testing">15.05 Testing Strategies (White-box, Black-box, Stub)</a></li>
+      <li><a href="#sec-testdata">15.06 Test Data Types (Normal, Boundary, Abnormal)</a></li>
+      <li><a href="#sec-maintenance">15.07 Software Maintenance Types</a></li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="card" id="sec-pdlc">
+    <h2>15.01 Program Development Life Cycle (PDLC) & Lifecycle Models</h2>
+    <p>The standard PDLC consists of five iterative stages:</p>
+    <ol style="margin-left: 24px; margin-bottom: 14px; line-height: 1.8;">
+      <li><strong>Analysis:</strong> Investigating the problem, gathering requirements, and producing a <em>Requirements Specification</em>.</li>
+      <li><strong>Design:</strong> Planning algorithms, data structures, user interfaces, flowcharts, and structure charts.</li>
+      <li><strong>Coding / Implementation:</strong> Writing program code and translating algorithms into executable software.</li>
+      <li><strong>Testing:</strong> Verifying program functionality against requirements using structured test plans and test data.</li>
+      <li><strong>Maintenance:</strong> Correcting discovered faults and updating the system throughout its operational life.</li>
+    </ol>
+
+    <h3>Comparison of Software Development Lifecycle Models:</h3>
+    <table class="review-table">
+      <tr>
+        <th>Development Model</th>
+        <th>Description & Key Characteristics</th>
+        <th>Main Advantages & Disadvantages</th>
+      </tr>
+      <tr>
+        <td><strong>Waterfall Model</strong></td>
+        <td>Linear, sequential approach where each stage must be completed and signed off before the next begins.</td>
+        <td>
+          <span style="color:var(--accent-green); font-weight:700;">+</span> Simple, structured, clear milestones.<br>
+          <span style="color:var(--accent-red); font-weight:700;">-</span> Inflexible; difficult to accommodate changing client requirements once underway.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Iterative Model</strong></td>
+        <td>Develops an initial simple version and progressively refines it through repeated development cycles.</td>
+        <td>
+          <span style="color:var(--accent-green); font-weight:700;">+</span> Early working versions produced; feedback gathered progressively.<br>
+          <span style="color:var(--accent-red); font-weight:700;">-</span> Can require more resources and management overhead.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Rapid Application Development (RAD)</strong></td>
+        <td>Emphasizes rapid prototyping and continuous user involvement rather than strict upfront planning.</td>
+        <td>
+          <span style="color:var(--accent-green); font-weight:700;">+</span> Fast delivery of working prototypes; highly responsive to user needs.<br>
+          <span style="color:var(--accent-red); font-weight:700;">-</span> Requires constant user participation; less suited for highly complex algorithmic systems.
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 2: STRUCTURE CHARTS -->
+  <div class="card" id="sec-charts">
+    <h2>15.02 Program Design Using Structure Charts (Coursebook Section 15.02 & 15.03)</h2>
+    <p>In Stage 2 (Design) of the PDLC, software architects construct <strong>Structure Charts</strong> to plan the modular architecture of the solution before coding begins. Structure charts represent the hierarchical decomposition of a program into subroutines and specify the interfaces between them.</p>
+
+    <div class="callout-rule">
+      <strong>📌 CAMBRIDGE 9618 STRUCTURE CHART GRAPHIC SYMBOLS:</strong><br>
+      • <strong>Module Box:</strong> Represents an independent subroutine (procedure or function).<br>
+      • <strong>Open Circle Arrow (&cir;&rarr;):</strong> <em>Data Parameter</em> passing raw variable data (e.g. <code>Score</code>, <code>Number</code>).<br>
+      • <strong>Solid/Filled Circle Arrow (&bull;&rarr;):</strong> <em>Control Flag</em> passing a Boolean or status signal (e.g. <code>Valid</code>, <code>Found</code>, <code>EOF</code>).<br>
+      • <strong>Diamond at Module Base:</strong> <em>Selection</em> (conditional decision determining which sub-module is called).<br>
+      • <strong>Curved Semi-Circular Arrow:</strong> <em>Iteration</em> (loop repetition calling subordinate modules repeatedly).
+    </div>
+
+    <div class="callout-tip">
+      👉 <strong>MASTER REFERENCE GUIDE:</strong> For interactive vector diagrams, symbol drills, and step-by-step conversion between Structure Charts and Pseudocode, open the dedicated guide:<br>
+      🔗 <a href="../practice/Cambridge_9618_Structure_Charts_Master_Guide.html" style="color: #2563eb; font-weight: 800; text-decoration: underline;">Cambridge 9618 Structure Charts Master Guide & Interactive Visualizer</a>
+    </div>
+
+    <h3>Deriving Pseudocode from a Structure Chart (Coursebook Section 15.03):</h3>
+    <div class="code-box">// Structure Chart showing Pyramid calling SetValues and OutputSpaces
+MODULE Pyramid
+    CALL SetValues(NumberOfSymbols, NumberOfSpaces)
+    REPEAT
+        CALL OutputSpaces(NumberOfSpaces)
+        CALL OutputSymbols(NumberOfSymbols)
+        CALL AdjustValues(NumberOfSpaces, NumberOfSymbols)
+    UNTIL NumberOfSymbols > MaxNumberOfSymbols
+ENDMODULE</div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="card" id="sec-std">
+    <h2>15.02 State-Transition Diagrams (STDs)</h2>
+    <p>A <strong>State-Transition Diagram (STD)</strong> models the behavior of a system (such as a vending machine, turnstile, or digital game) by describing all possible <strong>states</strong> and how the system transitions between them in response to <strong>events</strong> and <strong>conditions</strong>.</p>
+
+    <div class="callout-rule">
+      <strong>📌 STD COMPONENTS:</strong><br>
+      • <strong>State:</strong> Represented as a rectangle with rounded corners or an oval. Identifies the current condition/mode of the system.<br>
+      • <strong>Transition:</strong> An arrow connecting two states showing the direction of change.<br>
+      • <strong>Label:</strong> <code>Event [Condition] / Action</code><br>
+      &nbsp;&nbsp;- <em>Event:</em> The trigger that initiates the transition (e.g. <code>CoinInserted</code>).<br>
+      &nbsp;&nbsp;- <em>Condition:</em> Boolean test required for transition (e.g. <code>[Amount &ge; Price]</code>).<br>
+      &nbsp;&nbsp;- <em>Action:</em> Operation executed during the transition (e.g. <code>DispenseItem</code>).
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="card" id="sec-errors">
+    <h2>15.03 Error Classification: Syntax, Runtime, and Logic</h2>
+    <p>Cambridge 9618 examiners demand precision when distinguishing between the three categories of programming errors:</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Error Type</th>
+        <th>When Detected</th>
+        <th>Definition & Mechanism</th>
+        <th>Concrete Example</th>
+      </tr>
+      <tr>
+        <td><strong>Syntax Error</strong></td>
+        <td>During compilation or parsing (before execution).</td>
+        <td>Code violates the grammatical/syntactic rules of the programming language.</td>
+        <td>Misspelled keyword (<code>WHILEE</code>), missing closing parenthesis or quotation mark.</td>
+      </tr>
+      <tr>
+        <td><strong>Runtime Error</strong></td>
+        <td>During program execution (causes crash/halt).</td>
+        <td>An illegal or impossible operation is attempted that the CPU/operating system cannot complete.</td>
+        <td>Division by zero (<code>x / 0</code>), array index out of bounds, file not found.</td>
+      </tr>
+      <tr>
+        <td><strong>Logic Error</strong></td>
+        <td>Program runs to completion without crashing, but outputs wrong results.</td>
+        <td>Flawed algorithmic reasoning by the programmer; program behaves differently from design intent.</td>
+        <td>Using <code>></code> instead of <code><</code>, adding instead of multiplying, off-by-one loop error.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="card" id="sec-testing">
+    <h2>15.04 Testing Strategies & Methods</h2>
+
+    <table class="review-table">
+      <tr>
+        <th>Testing Strategy</th>
+        <th>Description & Approach</th>
+        <th>Key Purpose in Cambridge Exam</th>
+      </tr>
+      <tr>
+        <td><strong>White-Box Testing</strong></td>
+        <td>Testing the internal structure and logic paths of the source code. The tester has full access to the code and designs test cases to exercise <strong>every possible execution branch and path</strong>.</td>
+        <td>Verifies internal logic correctness and decision pathways.</td>
+      </tr>
+      <tr>
+        <td><strong>Black-Box Testing</strong></td>
+        <td>Testing program functionality against the specification <strong>without any knowledge of the internal code</strong>. Test cases evaluate inputs and expected outputs.</td>
+        <td>Verifies whether the software delivers all required functional requirements.</td>
+      </tr>
+      <tr>
+        <td><strong>Stub Testing</strong></td>
+        <td>Using dummy subroutines ("stubs") that return predetermined dummy values, allowing higher-level modules to be tested before all subordinate modules are written.</td>
+        <td>Facilitates top-down modular testing.</td>
+      </tr>
+      <tr>
+        <td><strong>Dry-Running (Walkthrough)</strong></td>
+        <td>Manually executing an algorithm on paper step-by-step using a trace table before running on a computer.</td>
+        <td>Catches logic errors and verifies loop variables without compiling.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="card" id="sec-testdata">
+    <h2>15.05 Test Data Types: Normal, Boundary, and Abnormal</h2>
+    <p>To comprehensively test validation routines and algorithms, Cambridge requires three specific categories of test data:</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Test Data Category</th>
+        <th>Definition</th>
+        <th>Example (Valid Mark Range: 0 to 100)</th>
+      </tr>
+      <tr>
+        <td><strong>Normal Data</strong></td>
+        <td>Valid data within expected range that should be accepted and processed correctly.</td>
+        <td><code>25</code>, <code>50</code>, <code>88</code></td>
+      </tr>
+      <tr>
+        <td><strong>Boundary (Extreme) Data</strong></td>
+        <td>Values at the absolute outer edges/limits of the acceptable range.</td>
+        <td><code>0</code> (lower boundary) and <code>100</code> (upper boundary)</td>
+      </tr>
+      <tr>
+        <td><strong>Abnormal (Erroneous) Data</strong></td>
+        <td>Invalid data outside the acceptable range or of incorrect data type that should be rejected with an error message.</td>
+        <td><code>-1</code>, <code>101</code>, <code>"Pass"</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="card" id="sec-maintenance">
+    <h2>15.06 Software Maintenance Types</h2>
+    <p>Software maintenance begins immediately after software is deployed to operational users:</p>
+
+    <table class="review-table">
+      <tr>
+        <th>Maintenance Type</th>
+        <th>Definition & Trigger</th>
+        <th>Example Scenario</th>
+      </tr>
+      <tr>
+        <td><strong>Corrective Maintenance</strong></td>
+        <td>Fixing residual bugs or faults discovered by users while the software is in operational use.</td>
+        <td>Patching a runtime crash that occurs when a user enters special characters.</td>
+      </tr>
+      <tr>
+        <td><strong>Adaptive Maintenance</strong></td>
+        <td>Modifying the software to adapt to changes in its external environment (operating systems, hardware, legislation).</td>
+        <td>Updating payroll software because national tax calculation rates were changed by the government.</td>
+      </tr>
+      <tr>
+        <td><strong>Perfective Maintenance</strong></td>
+        <td>Enhancing performance or adding new features requested by users to improve usability.</td>
+        <td>Redesigning the user dashboard to load twice as fast or adding a dark mode option.</td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+<script>
+function toggleAns(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

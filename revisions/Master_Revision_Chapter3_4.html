@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Master Revision: Chapters 3 & 4</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV BAR */
+.nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; position: sticky; top: 10px; z-index: 100; background: var(--bg); padding: 6px 0; }
+.tab-btn { background: var(--card-bg); border: 1.5px solid var(--border); padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; color: var(--text-muted); font-size: 14px; }
+.tab-btn.active { background: var(--primary-light); color: white; border-color: var(--primary-light); box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+
+/* CONTENT SECTION */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & BOXES */
+.card { background: var(--card-bg); border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
+
+/* HIGHLIGHT STYLES */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-trap { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-ms { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLE */
+.revision-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.revision-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.revision-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.revision-table tr:nth-child(even) { background: #f8fafc; }
+
+/* LOGIC SIMULATOR & GATE CARDS */
+.sim-box { background: #0f172a; color: white; padding: 22px; border-radius: 12px; margin: 18px 0; }
+.sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 16px; }
+@media (max-width: 850px) {
+  .sim-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 550px) {
+  .sim-grid { grid-template-columns: 1fr; }
+}
+.gate-card { background: #1e293b; border: 1.5px solid #334155; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.gate-name { font-weight: 800; font-size: 18px; color: #60a5fa; margin-bottom: 8px; border-bottom: 1px solid #334155; padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+.gate-desc { font-size: 13.5px; color: #cbd5e1; line-height: 1.5; margin-bottom: 10px; }
+.gate-formula { background: #0f172a; padding: 8px; border-radius: 6px; border: 1px solid #334155; text-align: center; color: #38bdf8; font-weight: bold; font-size: 14px; }
+
+/* CASE STUDIES */
+.case-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin: 12px 0; }
+.score-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level Computer Science (9618): Master Revision</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Comprehensive Knowledge Synthesizer • Chapters 3 & 4</div>
+    <div class="header-meta">
+      <span class="meta-tag">🖥️ Chapter 3: Hardware & Storage</span>
+      <span class="meta-tag">⚡ Chapter 4: Logic Gates & Circuits</span>
+      <span class="meta-tag">🏛️ Past Papers & Mark Schemes (2024–2026)</span>
+      <span class="meta-tag">🎯 Key Terms Highlighted</span>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('ch3')">🖥️ Chapter 3: Hardware & Storage</button>
+    <button class="tab-btn" onclick="showTab('ch4')">⚡ Chapter 4: Logic Gates & Circuits</button>
+    <button class="tab-btn" onclick="showTab('cases')">⚖️ Examiner Marking Case Studies</button>
+    <button class="tab-btn" onclick="showTab('summary')">📋 Key Term Quick-Check Matrix</button>
+  </div>
+
+  <!-- ==================== TAB 1: CHAPTER 3 ==================== -->
+  <div id="tab-ch3" class="tab-content active">
+    
+    <!-- 1. Embedded Systems -->
+    <div class="card">
+      <h2>1. Embedded Systems</h2>
+      <p>An <strong>Embedded System</strong> is a dedicated combination of computer hardware and software built into a larger mechanical or electrical device to perform a <span class="highlight-term">single dedicated task</span>.</p>
+      
+      <table class="revision-table">
+        <tr>
+          <th>Key Characteristics</th>
+          <th>Benefits</th>
+          <th>Drawbacks</th>
+        </tr>
+        <tr>
+          <td>
+            • <span class="ms-point">Dedicated single purpose</span><br>
+            • Microcontroller / Microprocessor on a single chip<br>
+            • Software/Firmware stored permanently in <span class="kw-blue">ROM / EEPROM</span><br>
+            • Operates in <span class="ms-point">real-time</span> with sensor inputs
+          </td>
+          <td>
+            • <span class="kw-green">Low manufacturing cost</span><br>
+            • Compact physical size<br>
+            • <span class="kw-green">Low power consumption</span><br>
+            • High reliability & rapid startup
+          </td>
+          <td>
+            • <span class="kw-red">Difficult to upgrade/modify hardware</span><br>
+            • Highly specialised (cannot run general apps)<br>
+            • Troubleshooting/debugging faults requires specialist equipment
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 2. Primary Memory: SRAM vs DRAM & ROM Types -->
+    <div class="card">
+      <h2>2. Primary Memory: RAM (SRAM vs DRAM) & ROM (PROM, EPROM, EEPROM)</h2>
+
+      <h3>A. Static RAM (SRAM) vs Dynamic RAM (DRAM)</h3>
+      <table class="revision-table">
+        <tr>
+          <th>Feature</th>
+          <th>Dynamic RAM (DRAM)</th>
+          <th>Static RAM (SRAM)</th>
+        </tr>
+        <tr>
+          <td><strong>Storage Mechanism</strong></td>
+          <td>Stores data as electric charges in a <span class="kw-blue">single capacitor + transistor</span></td>
+          <td>Stores data using <span class="kw-blue">flip-flops (4 to 6 transistors per bit)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Charge Refreshing</strong></td>
+          <td><span class="kw-red">Requires periodic charge refresh</span> (capacitors leak charge)</td>
+          <td><span class="kw-green">Does NOT require refreshing</span> (retains state while powered)</td>
+        </tr>
+        <tr>
+          <td><strong>Access Speed</strong></td>
+          <td>Slower access time</td>
+          <td><span class="kw-green">Significantly faster access time</span></td>
+        </tr>
+        <tr>
+          <td><strong>Cost & Density</strong></td>
+          <td><span class="ms-point">Much higher storage density per chip</span> & significantly cheaper</td>
+          <td>Lower storage density & more expensive per bit</td>
+        </tr>
+        <tr>
+          <td><strong>Primary Use Case</strong></td>
+          <td><span class="highlight-term">Main Computer Memory (RAM)</span></td>
+          <td><span class="highlight-term">CPU Cache Memory (L1, L2, L3 Cache)</span></td>
+        </tr>
+      </table>
+
+      <h3>B. ROM Types: PROM vs EPROM vs EEPROM</h3>
+      <table class="revision-table">
+        <tr>
+          <th>ROM Type</th>
+          <th>Full Name</th>
+          <th>How Data is Programmed / Erased</th>
+          <th>Typical Use Case</th>
+        </tr>
+        <tr>
+          <td><strong>PROM</strong></td>
+          <td>Programmable ROM</td>
+          <td>Programmed <span class="kw-blue">once</span> by blowing internal microscopic fuses; <span class="kw-red">cannot be erased or reprogrammed</span></td>
+          <td>Custom electronic products, game cartridges</td>
+        </tr>
+        <tr>
+          <td><strong>EPROM</strong></td>
+          <td>Erasable Programmable ROM</td>
+          <td>Erased by exposing the chip to <span class="kw-red">Ultraviolet (UV) light</span> through a quartz window; must be removed from circuit and <span class="highlight-term">erased entirely</span></td>
+          <td>Older BIOS chips, prototype development</td>
+        </tr>
+        <tr>
+          <td><strong>EEPROM</strong></td>
+          <td>Electrically Erasable Programmable ROM</td>
+          <td>Erased and rewritten <span class="kw-green">electrically</span> in-circuit <span class="ms-point">byte-by-byte or block-by-block</span> without removing from board</td>
+          <td><span class="ms-point">Flash memory drives, modern BIOS/firmware updates, smart cards</span></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 3. Secondary Storage: Magnetic vs Solid State vs Optical -->
+    <div class="card">
+      <h2>3. Secondary Storage Technologies</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>Storage Category</th>
+          <th>Principal Operation Mechanism</th>
+          <th>Advantages & Disadvantages</th>
+        </tr>
+        <tr>
+          <td><strong>Magnetic Storage (HDD, Tape)</strong></td>
+          <td>
+            • Data stored on <span class="kw-blue">rotating circular platters with magnetic coating</span>.<br>
+            • Read/write heads fly on a cushion of air over concentric <span class="ms-point">tracks and sectors</span>.<br>
+            • Electromagnets change the magnetic orientation (polarity) of iron particles to represent 1s and 0s.
+          </td>
+          <td>
+            • <span class="kw-green">Very cheap per gigabyte</span>, huge storage capacities (terabytes).<br>
+            • <span class="kw-red">Moving parts prone to mechanical wear/shock failure</span>, slower access times (latency).
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Solid State Storage (SSD, Flash)</strong></td>
+          <td>
+            • Uses <span class="kw-blue">NAND flash memory</span>.<br>
+            • Stores data by <span class="ms-point">trapping electrons in floating-gate transistors</span> (oxide layers retain charge without power).<br>
+            • Organized in pages (typically 4KB) and blocks (typically 128 pages).
+          </td>
+          <td>
+            • <span class="kw-green">No moving parts</span> (silent, shock-resistant, highly durable).<br>
+            • <span class="kw-green">Extremely fast random read/write speeds</span>.<br>
+            • <span class="kw-red">Higher cost per gigabyte</span>, finite write/erase cycle endurance.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Optical Storage (CD, DVD, Blu-ray)</strong></td>
+          <td>
+            • Laser beam shines on reflective disc surface.<br>
+            • Data stored as microscopic <span class="ms-point">pits and lands</span> along a single continuous spiral track.<br>
+            • Photodiode detects the change in light reflection as the laser moves over a pit/land boundary.
+          </td>
+          <td>
+            • <span class="kw-green">Highly portable</span>, cheap distribution medium.<br>
+            • <span class="kw-red">Low data capacity</span>, easily scratched, slow read/write speeds.
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 4. Sensors, Actuators & Hardware Buffers -->
+    <div class="card">
+      <h2>4. Sensors, Actuators & Hardware Memory Buffers</h2>
+
+      <h3>A. Common Sensors in Cambridge Exams</h3>
+      <ul>
+        <li><strong>Temperature Sensor:</strong> Measures thermal variations (e.g. climate control, engine monitoring, greenhouse).</li>
+        <li><strong>Infra-red / Motion Sensor:</strong> Detects body heat / motion (e.g. burglar alarms, video doorbells, automated lighting).</li>
+        <li><strong>Pressure Sensor:</strong> Measures physical force / weight (e.g. car occupancy sensor, bridge weighing system).</li>
+        <li><strong>Light Sensor (LDR):</strong> Measures ambient light levels (e.g. street lamps, smartphone brightness adjustment).</li>
+        <li><strong>Ultrasonic / Acoustic Sensor:</strong> Measures sound reflection distance (e.g. car parking sensors, robot obstacle avoidance).</li>
+      </ul>
+
+      <h3>B. The Crucial Role of Hardware Buffers</h3>
+      <div class="callout-ms">
+        📋 <strong>CAMBRIDGE MARK SCHEME POINT - Hardware Buffers:</strong><br>
+        A <strong>buffer</strong> is a temporary memory area (often in RAM) used when transferring data between components because:<br>
+        1. It <span class="ms-point">compensates for speed mismatches</span> between a fast device (e.g. CPU/RAM) and a slow peripheral device (e.g. Printer, Optical Drive, HDD) [1].<br>
+        2. It allows the fast processor to transfer a data block and immediately <span class="ms-point">continue executing other tasks without entering an idle wait state</span> [1].
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: CHAPTER 4 ==================== -->
+  <div id="tab-ch4" class="tab-content">
+    
+    <!-- 1. Logic Gates & Symbols -->
+    <div class="card">
+      <h2>1. The 6 Standard Logic Gates</h2>
+
+      <div class="sim-box">
+        <h3 style="color: #60a5fa; margin-top: 0;">⚡ Standard Gate Operations & Cambridge Mark Scheme Phrasing</h3>
+        <div class="sim-grid">
+          <div class="gate-card">
+            <div class="gate-name"><span>NOT Gate</span> <span>¬A</span></div>
+            <div class="gate-desc">Inverts the single input. Output is 1 if input is 0; Output is 0 if input is 1.</div>
+            <div class="gate-formula">$$X = \text{NOT } A = \overline{A}$$</div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-name"><span>AND Gate</span> <span>A · B</span></div>
+            <div class="gate-desc">Output is 1 <span class="kw-green">if and only if ALL inputs are 1</span>; otherwise output is 0.</div>
+            <div class="gate-formula">$$X = A \text{ AND } B = A \cdot B$$</div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-name"><span>OR Gate</span> <span>A + B</span></div>
+            <div class="gate-desc">Output is 1 <span class="kw-green">if AT LEAST ONE input is 1</span>; output is 0 if both are 0.</div>
+            <div class="gate-formula">$$X = A \text{ OR } B = A + B$$</div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-name"><span>NAND Gate</span> <span>¬(A · B)</span></div>
+            <div class="gate-desc">Universal Gate. Output is 0 only when all inputs are 1 (Inverted AND).</div>
+            <div class="gate-formula">$$X = \text{NOT } (A \text{ AND } B) = \overline{A \cdot B}$$</div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-name"><span>NOR Gate</span> <span>¬(A + B)</span></div>
+            <div class="gate-desc">Universal Gate. Output is 1 only when all inputs are 0 (Inverted OR).</div>
+            <div class="gate-formula">$$X = \text{NOT } (A \text{ OR } B) = \overline{A + B}$$</div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-name"><span>XOR Gate</span> <span>A ⊕ B</span></div>
+            <div class="gate-desc">Output is 1 <span class="kw-red">if inputs are DIFFERENT / exactly one input is 1</span>.</div>
+            <div class="gate-formula">$$X = A \text{ XOR } B = A \oplus B$$</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Truth Tables & Construction -->
+    <div class="card">
+      <h2>2. Standard Truth Table Patterns (3-Input Circuit)</h2>
+      <p>When completing a 3-input truth table ($A, B, C$), always follow the standard 8-row binary counting sequence:</p>
+
+      <table class="revision-table" style="text-align: center;">
+        <tr>
+          <th>Row</th>
+          <th>A</th>
+          <th>B</th>
+          <th>C</th>
+          <th>A AND B</th>
+          <th>B XOR C</th>
+          <th>NOT (B XOR C)</th>
+          <th>Final Output X</th>
+        </tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>3</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>4</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>5</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>6</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>7</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+      </table>
+
+      <div class="callout-rule">
+        📐 <strong>STRATEGY FOR 100% MARKS ON TRUTH TABLES:</strong><br>
+        1. Always draw intermediate columns for inner expressions (e.g. $(B \text{ XOR } C)$) on your scrap working space.<br>
+        2. Evaluate systematically row by row.<br>
+        3. Double check rows where $A=1$ vs $A=0$.
+      </div>
+    </div>
+
+    <!-- 3. Universal Gates -->
+    <div class="card">
+      <h2>3. Universal Logic Gates (NAND & NOR)</h2>
+      <p>A gate is termed <strong>Universal</strong> because <span class="ms-point">any basic logic function (AND, OR, NOT) can be constructed using only that single gate type</span>.</p>
+      <ul>
+        <li><strong>NOT using NAND:</strong> Tie both inputs together: $$A \text{ NAND } A = \text{NOT } A$$</li>
+        <li><strong>AND using NAND:</strong> Follow a NAND gate with an inverter (NAND): $$\text{NOT } (A \text{ NAND } B) = A \text{ AND } B$$</li>
+        <li><strong>OR using NAND:</strong> Invert both inputs first with NAND, then NAND the results: $$\overline{A} \text{ NAND } \overline{B} = A \text{ OR } B$$</li>
+      </ul>
+    </div>
+
+    <!-- 4. Logic Circuit Drawing Guide & Symbols -->
+    <div class="card">
+      <h2>4. How to Draw Logic Circuits (Step-by-Step Guide & CAIE Standard Symbols)</h2>
+      <p>Drawing logic circuits accurately is worth <strong>3 to 4 marks</strong> on Paper 1. Follow this systematic 4-step drawing protocol:</p>
+
+      <div class="callout-rule">
+        <strong>📋 THE 4-STEP LOGIC CIRCUIT DRAWING PROTOCOL:</strong><br>
+        1. <strong>Identify Inputs:</strong> Draw straight horizontal input lines on the left for all variables ($A, B, C$ or $P, Q, R$).<br>
+        2. <strong>Draw Inverters First:</strong> Place NOT gates immediately next to any inverted inputs (e.g. $\text{NOT } A, \text{NOT } B$).<br>
+        3. <strong>Build Inner Sub-Expressions:</strong> Work inside-out following parenthesis hierarchy (e.g. $(\text{NOT } B \text{ XOR } C)$).<br>
+        4. <strong>Combine into Final Output:</strong> Feed outputs of sub-circuits into the outer gate (e.g. AND, NAND) and label the final output wire ($X$).
+      </div>
+
+      <h3>Example CAIE Past Paper Circuit: $$X = \text{NOT } (\text{NOT } A \text{ AND } (\text{NOT } B \text{ XOR } C))$$</h3>
+      
+      <!-- Crisp SVG Logic Diagram -->
+      <div style="background: #0f172a; padding: 20px; border-radius: 10px; margin: 16px 0; text-align: center;">
+        <svg viewBox="0 0 650 240" style="width: 100%; max-width: 620px; height: auto; font-family: monospace; font-size: 13px;">
+          <!-- Wires -->
+          <!-- A wire -->
+          <text x="20" y="55" fill="#60a5fa" font-weight="bold">A</text>
+          <line x1="40" y1="50" x2="90" y2="50" stroke="#94a3b8" stroke-width="2"/>
+          <!-- NOT A gate -->
+          <polygon points="90,35 125,50 90,65" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="130" cy="50" r="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="135" y1="50" x2="380" y2="50" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- B wire -->
+          <text x="20" y="125" fill="#60a5fa" font-weight="bold">B</text>
+          <line x1="40" y1="120" x2="90" y2="120" stroke="#94a3b8" stroke-width="2"/>
+          <!-- NOT B gate -->
+          <polygon points="90,105 125,120 90,135" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="130" cy="120" r="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="135" y1="120" x2="220" y2="120" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- C wire -->
+          <text x="20" y="185" fill="#60a5fa" font-weight="bold">C</text>
+          <line x1="40" y1="180" x2="220" y2="180" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- XOR Gate (NOT B XOR C) -->
+          <!-- XOR curved line -->
+          <path d="M 215,105 Q 225,150 215,195" fill="none" stroke="#a855f7" stroke-width="2"/>
+          <path d="M 225,105 Q 235,150 225,195 Q 255,195 275,150 Q 255,105 225,105 Z" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+          <text x="238" y="154" fill="#e2e8f0" font-size="11">XOR</text>
+          
+          <!-- Wire from XOR to AND gate -->
+          <line x1="275" y1="150" x2="340" y2="150" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="340" y1="150" x2="340" y2="90" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="340" y1="90" x2="380" y2="90" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- AND Gate -->
+          <path d="M 380,40 L 415,40 A 30,30 0 0,1 415,100 L 380,100 Z" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+          <text x="395" y="74" fill="#e2e8f0" font-size="11">AND</text>
+          
+          <!-- Wire from AND to NOT gate -->
+          <line x1="445" y1="70" x2="490" y2="70" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- Final NOT Gate -->
+          <polygon points="490,55 525,70 490,85" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+          <circle cx="530" cy="70" r="4" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+          
+          <!-- Output wire X -->
+          <line x1="535" y1="70" x2="600" y2="70" stroke="#94a3b8" stroke-width="2"/>
+          <text x="610" y="75" fill="#22c55e" font-weight="bold" font-size="16">X</text>
+        </svg>
+      </div>
+
+      <div class="callout-trap">
+        ⚠️ <strong>CAMBRIDGE EXAM DRAWING RULES:</strong><br>
+        • Always use standard logic symbols (do not use block diagrams with text labels unless asked).<br>
+        • All lines must connect neatly to gates without gaps.<br>
+        • Inverting bubbles (circles) must be drawn clearly on NOT, NAND, and NOR gates.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: CASE STUDIES ==================== -->
+  <div id="tab-cases" class="tab-content">
+    <div class="card">
+      <h2>Examiner Marking Breakdown: Chapters 3 & 4</h2>
+
+      <!-- Case 1: DRAM vs SRAM -->
+      <div class="case-card">
+        <h3>Question: "Identify two disadvantages of using Dynamic RAM (DRAM) instead of Static RAM (SRAM)." [2 Marks]</h3>
+        <div>
+          <span class="score-badge badge-0">0 / 2 Marks:</span>
+          <p><em>"DRAM is dynamic so it changes all the time and is worse."</em></p>
+          <small style="color: #64748b;">(Examiner: Colloquial, meaningless repetition of the word dynamic. 0 marks).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-50">1 / 2 Marks:</span>
+          <p><em>"DRAM is slower than SRAM."</em></p>
+          <small style="color: #64748b;">(Examiner: Earns 1 mark for slower access time, but misses second point about charge refreshing/capacitors).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-100">2 / 2 Marks (Full Credit):</span>
+          <p><em>"1. DRAM requires continuous periodic charge refreshing because its capacitors leak charge [1].<br>2. DRAM has a significantly slower data access time compared to SRAM [1]."</em></p>
+        </div>
+      </div>
+
+      <!-- Case 2: EPROM vs EEPROM -->
+      <div class="case-card">
+        <h3>Question: "Give two differences between EPROM and EEPROM." [2 Marks]</h3>
+        <div>
+          <span class="score-badge badge-100">2 / 2 Marks (Full Credit):</span>
+          <p><em>"1. EPROM must be erased using Ultraviolet (UV) light through a quartz window, whereas EEPROM is erased electrically using voltage pulses [1].<br>2. EPROM must be removed from the circuit board and erased completely as a whole chip, whereas EEPROM can be erased in-circuit byte-by-byte or block-by-block [1]."</em></p>
+        </div>
+      </div>
+
+      <!-- Case 3: XOR Operation -->
+      <div class="case-card">
+        <h3>Question: "Describe the operation of a 2-input XOR gate." [2 Marks]</h3>
+        <div>
+          <span class="score-badge badge-100">2 / 2 Marks (Full Credit):</span>
+          <p><em>"1. The output is 1 (high) if the inputs are different / exactly one input is 1 [1].<br>2. The output is 0 (low) if both inputs are the same / both are 0 or both are 1 [1]."</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: SUMMARY MATRIX ==================== -->
+  <div id="tab-summary" class="tab-content">
+    <div class="card">
+      <h2>Core Keyword Quick-Check Matrix (Chapters 3 & 4)</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Topic / Component</th>
+          <th>Must-Know Technical Keywords</th>
+          <th>Exam Application</th>
+        </tr>
+        <tr>
+          <td><strong>Embedded System</strong></td>
+          <td><span class="kw-red">Dedicated single purpose</span>, microcontroller, firmware in ROM, real-time</td>
+          <td>Video doorbells, washing machines, car ECUs</td>
+        </tr>
+        <tr>
+          <td><strong>DRAM</strong></td>
+          <td><span class="kw-red">Capacitor + transistor</span>, leaks charge, <span class="kw-green">periodic refresh required</span>, cheaper, dense</td>
+          <td>Main RAM memory</td>
+        </tr>
+        <tr>
+          <td><strong>SRAM</strong></td>
+          <td><span class="kw-blue">Flip-flops</span>, <span class="kw-green">NO refresh required</span>, ultra-fast access time, expensive</td>
+          <td>CPU Cache (L1, L2, L3)</td>
+        </tr>
+        <tr>
+          <td><strong>EEPROM</strong></td>
+          <td><span class="kw-green">Erased electrically in-circuit</span>, byte-by-byte, non-volatile</td>
+          <td>Flash drives, SSDs, BIOS firmware</td>
+        </tr>
+        <tr>
+          <td><strong>Magnetic HDD</strong></td>
+          <td>Rotating platters, magnetic polarity, tracks and sectors, read/write heads</td>
+          <td>High-capacity bulk storage</td>
+        </tr>
+        <tr>
+          <td><strong>Solid State (SSD)</strong></td>
+          <td>NAND flash, <span class="kw-blue">floating-gate transistors</span>, electron trapping, no moving parts</td>
+          <td>High-speed boot drives</td>
+        </tr>
+        <tr>
+          <td><strong>Hardware Buffer</strong></td>
+          <td><span class="ms-point">Compensates for speed mismatch</span>, prevents CPU idle wait</td>
+          <td>Printer buffers, HDD write buffers</td>
+        </tr>
+        <tr>
+          <td><strong>XOR Gate</strong></td>
+          <td>Output is 1 <span class="kw-red">if inputs are DIFFERENT / exactly one 1</span></td>
+          <td>Binary half-adders, parity checkers</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+  if (tabId === 'ch3') {
+    document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+    document.getElementById('tab-ch3').classList.add('active');
+  } else if (tabId === 'ch4') {
+    document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+    document.getElementById('tab-ch4').classList.add('active');
+  } else if (tabId === 'cases') {
+    document.querySelector('.tab-btn:nth-child(3)').classList.add('active');
+    document.getElementById('tab-cases').classList.add('active');
+  } else if (tabId === 'summary') {
+    document.querySelector('.tab-btn:nth-child(4)').classList.add('active');
+    document.getElementById('tab-summary').classList.add('active');
+  }
+
+  setTimeout(renderAllMath, 50);
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

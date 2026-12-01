@@ -1,0 +1,151 @@
+================================================================================
+CAMBRIDGE INTERNATIONAL AS LEVEL COMPUTER SCIENCE (9618/21)
+OFFICIAL HOMEWORK EXAMINATION: PAPER 2 (PROBLEM-SOLVING & PROGRAMMING)
+Candidate Name: MAI DANG THANH
+Date of Submission: 23/09/2026, 23:13:41
+Official Examination Duration: 120 Minutes (2 Hours 00 Mins)
+Total Maximum Marks: 75 Marks
+================================================================================
+
+[QUESTION 1: DATA TYPES & MAINTAINABILITY - 10 MARKS]
+(a) Data Types:
+A: CHAR
+B: INTEGER
+C: REAL
+D: STRING
+
+(b) Expression Evaluations:
+1: TRUE
+2: TRUE
+3: FALSE
+
+(c) Maintainability:
+(i) Single letter variables: Single-letter names do not describe what the variable stores, making the code confusing and difficult to understand or debug.
+(ii) Formatting techniques: [No Answer]
+
+--------------------------------------------------------------------------------
+[QUESTION 2: FLOWCHARTS & ALGORITHMS - 9 MARKS]
+(a) Algorithm logic:
+Initialize CountPairs to 0 and CountTotal to 0.
+Read inputs A and B.
+Add 1 to CountTotal.
+Check if A > B. If yes, add 1 to CountPairs.
+Check if CountPairs = 10. If no, repeat from step 2.
+Display CountTotal and stop.
+
+(b) Variable declarations:
+DECLARE A : INTEGER
+DECLARE B : INTEGER
+DECLARE CountPairs : INTEGER
+DECLARE CountTotal : INTEGER
+
+CountPairs <- 0
+CountTotal <- 0
+
+--------------------------------------------------------------------------------
+[QUESTION 3: TRACE TABLE & PRIME FACTORS - 10 MARKS]
+Trace Table Rows Filled:
+R1: Cond=T | Out=2
+R2: Num=21 | Cnt=1 | F=2 | Cond=F | Out=
+R3: Num=21 | Cnt=1 | F=3 | Cond=T | Out=3
+R4: Num=7 | Cnt=2 | F=4 | Cond=F | Out=
+R5: Num=7 | Cnt=2 | F=5 | Cond=F | Out=
+R6: Num=7 | Cnt=3 | F=6 | Cond=T | Out=7
+
+(b) Mathematical Purpose:
+To find and output all prime factors of a number, and count how many prime factors it has.
+
+--------------------------------------------------------------------------------
+[QUESTION 4: 1D ARRAY PROCESSING - 11 MARKS]
+Function Check():
+FUNCTION Check() RETURNS STRING
+    DECLARE OddSum : INTEGER
+    DECLARE EvenSum : INTEGER
+    DECLARE Index : INTEGER
+
+    OddSum <- 0
+    EvenSum <- 0
+
+    FOR Index <- 1 TO 100
+        IF Index MOD 2 = 1 THEN
+            OddSum <- OddSum + Data[Index]
+        ELSE
+            EvenSum <- EvenSum + Data[Index]
+        ENDIF
+    NEXT Index
+
+    IF OddSum > EvenSum THEN
+        RETURN "Odd"
+    ELSE
+        IF EvenSum > OddSum THEN
+            RETURN "Even"
+        ELSE
+            RETURN "Same"
+        ENDIF
+    ENDIF
+ENDFUNCTION
+
+(b) Disadvantages of global variables:
+Any part of the program can accidentally modify the variable, leading to hard-to-find bugs.
+
+--------------------------------------------------------------------------------
+[QUESTION 5: TEXT FILE HANDLING - 11 MARKS]
+File Processing Code:
+DECLARE StudentID : STRING
+DECLARE Score : INTEGER
+DECLARE Count : INTEGER
+
+Count <- 0
+OPENFILE "Results.txt" FOR READ
+
+WHILE NOT EOF("Results.txt")
+    READFILE "Results.txt", StudentID
+    READFILE "Results.txt", Score
+    IF Score >= 70 THEN
+        Count <- Count + 1
+    ENDIF
+ENDWHILE
+
+CLOSEFILE "Results.txt"
+OUTPUT "High achievers: ", Count
+
+(b) Run-time error and defensive programming:
+Type of error: File NotFoundError
+
+--------------------------------------------------------------------------------
+[QUESTION 6: COORDINATE GEOMETRY SUBROUTINES - 12 MARKS]
+(a) Function DistanceSquared():
+FUNCTION DistanceSquared(x1 : INTEGER, y1 : INTEGER, x2 : INTEGER, y2 : INTEGER) RETURNS INTEGER
+    DECLARE DistSq : INTEGER
+    DistSq <- (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2)
+    RETURN DistSq
+ENDFUNCTION
+
+(b) Function IsRightAngled():
+FUNCTION IsRightAngled(SqA : INTEGER, SqB : INTEGER, SqC : INTEGER) RETURNS BOOLEAN
+    IF (SqA = SqB + SqC) OR (SqB = SqA + SqC) OR (SqC = SqA + SqB) THEN
+        RETURN TRUE
+    ELSE
+        RETURN FALSE
+    ENDIF
+ENDFUNCTION
+
+--------------------------------------------------------------------------------
+[QUESTION 7: TESTING & STRUCTURE CHARTS - 12 MARKS]
+(a) Structure Chart Symbols:
+(i) Open circle: Data coupling
+(ii) Solid circle: Control flag
+(iii) Diamond: Selection
+
+(b) Test Plan Table:
+Normal: Val=65 | Out=ACCEPT | Rsn=IN RANGE
+Boundary: Val=0 | Out=ACCEPT | Rsn=IN RANGE
+Erroneous: Val=-5 | Out=REJECT | Rsn=OUT RANGE
+
+(c) Black-box vs White-box testing:
+Black-box testing: Tests module functionality by comparing inputs to expected outputs without examining internal code structure.
+White-box testing: Tests code structure, logic paths, and internal execution flows by looking directly at the source code.
+
+================================================================================
+END OF EXAMINATION SUBMISSION
+================================================================================

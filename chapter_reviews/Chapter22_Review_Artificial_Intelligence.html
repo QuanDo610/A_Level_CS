@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Chapter 22 Review: Artificial Intelligence (AI)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e1b4b;
+  --primary-accent: #4338ca;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1080px; margin: 0 auto; }
+header { background: linear-gradient(135deg, #1e1b4b, #312e81, #0f172a); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: #312e81; margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list a { text-decoration: none; color: #4338ca; background: #eef2ff; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #c7d2fe; transition: all 0.2s; }
+.toc-list a:hover { background: #4338ca; color: white; }
+.section-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 26px 28px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.section-title { font-size: 20px; font-weight: 700; color: #1e1b4b; border-bottom: 2px solid #e0e7ff; padding-bottom: 8px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #ede9fe; color: #5b21b6; font-weight: 700; text-transform: uppercase; }
+.callout { border-left: 4px solid var(--accent-cyan); background: #f0f9ff; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+.callout.exam-tip { border-left-color: var(--accent-red); background: #fef2f2; }
+.callout.concept { border-left-color: var(--accent-purple); background: #faf5ff; }
+.callout.success { border-left-color: var(--accent-green); background: #f0fdf4; }
+.callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+table.data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+table.data-table th { background: #f1f5f9; color: #1e1b4b; font-weight: 700; }
+table.data-table tr:nth-child(even) { background: #f8fafc; }
+.diagram-container { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; }
+.diagram-caption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+.code-box {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: "Fira Code", "Courier New", Courier, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 16px 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap !important;
+  tab-size: 4;
+  margin: 14px 0;
+  border: 1px solid #334155;
+}
+.kw { color: #f43f5e; font-weight: 700; }
+.type { color: #38bdf8; }
+.str { color: #34d399; }
+.num { color: #fbbf24; }
+.com { color: #94a3b8; font-style: italic; }
+.op { color: #c084fc; font-weight: 700; }
+.q-box { border: 1px solid var(--border); border-radius: 8px; margin: 14px 0; overflow: hidden; }
+.q-header { background: #f8fafc; padding: 12px 18px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.q-header:hover { background: #f1f5f9; }
+.q-body { padding: 16px 18px; display: none; background: white; border-top: 1px solid var(--border); font-size: 13.5px; }
+.q-body.active { display: block; }
+.toggle-btn { font-size: 12px; background: #4338ca; color: white; padding: 4px 10px; border-radius: 4px; }
+</style>
+<script>
+function toggleAns(id) {
+  var el = document.getElementById(id);
+  if (el.classList.contains("active")) { el.classList.remove("active"); }
+  else { el.classList.add("active"); }
+}
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ]
+    });
+  }
+}
+</script>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Chapter 22: Artificial Intelligence (AI)</h1>
+  <div class="header-meta">
+    <span class="meta-tag">Syllabus: Cambridge International A Level Computer Science (9618)</span>
+    <span class="meta-tag">Paper: Paper 3 (Advanced Theory)</span>
+    <span class="meta-tag">Candidate: Mai Đăng Thành (A* Candidate)</span>
+    <span class="meta-tag">Core Topics: Graph Search (Dijkstra vs A*), Machine Learning Paradigms & Artificial Neural Networks (ANN)</span>
+  </div>
+</header>
+
+<div class="toc-box">
+  <div class="toc-title">Quick Navigation Menu:</div>
+  <ul class="toc-list">
+    <li><a href="#sec-overview">1. AI Definitions & Foundations</a></li>
+    <li><a href="#sec-dijkstra">2. Graph Searching: Dijkstra's Algorithm</a></li>
+    <li><a href="#sec-astar">3. Heuristic Search: The A* Algorithm</a></li>
+    <li><a href="#sec-ml">4. Machine Learning Categories & Expert Systems</a></li>
+    <li><a href="#sec-ann">5. Artificial Neural Networks & Backpropagation</a></li>
+    <li><a href="#sec-deep">6. Deep Learning Architecture</a></li>
+    <li><a href="#sec-exam">7. Cambridge Exam Practice & Mark Schemes</a></li>
+  </ul>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section-card" id="sec-overview">
+  <div class="section-title"><span>1. AI Definitions & Foundations</span> <span class="badge">9618.3.5.1</span></div>
+  <p>Defining <strong>Artificial Intelligence (AI)</strong> is nuanced because "intelligence" itself spans diverse cognitive tasks. A calculator executes complex arithmetic instantaneously, yet it is not considered intelligent because it follows rigid, pre-programmed mechanical formulas.</p>
+  
+  <div class="callout concept">
+    <div class="callout-title">Authoritative Cambridge Definitions</div>
+    <ul style="margin-left: 20px; margin-top: 4px;">
+      <li><strong>Elaine Rich (1983):</strong> <em>"Artificial Intelligence is concerned with how to make computers do things at which, at the moment, people are better."</em></li>
+      <li><strong>Operational Definition:</strong> The automation of intelligent behaviors, including learning from empirical experience, problem-solving in dynamic environments, understanding natural language, pattern recognition, and heuristic navigation.</li>
+    </ul>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Domain Category</th>
+        <th style="width: 40%;">Core Methodology</th>
+        <th style="width: 35%;">Typical 9618 Application</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Search Algorithms</strong></td>
+        <td>Traversing state-space graphs to locate optimal solutions or shortest paths between nodes.</td>
+        <td>GPS route navigation, robotics path planning, game playing (chess/checkers).</td>
+      </tr>
+      <tr>
+        <td><strong>Machine Learning</strong></td>
+        <td>Systems that acquire knowledge and tune internal policies/parameters automatically through experience.</td>
+        <td>Exam automated grading, product recommendations, spam filters, predictive maintenance.</td>
+      </tr>
+      <tr>
+        <td><strong>Artificial Neural Networks</strong></td>
+        <td>Biologically inspired interconnected processing nodes grouped in layers with weighted connections.</td>
+        <td>Handwriting recognition, speech synthesis (e.g. NETtalk), medical diagnostic imaging.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-card" id="sec-dijkstra">
+  <div class="section-title"><span>2. Graph Searching: Dijkstra's Algorithm</span> <span class="badge">9618.3.5.2</span></div>
+  <p>In graph theory, a <strong>graph</strong> consists of vertices (nodes) linked by edges, where edge labels denote costs, times, or distances. <strong>Dijkstra's Algorithm</strong> is a greedy graph search algorithm that finds the <em>shortest path from a single source node to ALL other nodes</em> in a weighted graph with non-negative edge weights.</p>
+
+  <div class="callout concept">
+    <div class="callout-title">Dijkstra's Structured Process</div>
+    <ol style="margin-left: 20px;">
+      <li>Initialize a set <code>ShortestPath = {}</code> and <code>RemainingNodes = {all nodes}</code>.</li>
+      <li>Set distance to source node $S = 0$; set distance to all other nodes $= \infty$.</li>
+      <li>While <code>ShortestPath</code> does not contain all nodes:
+        <ul>
+          <li>Pick the node $N$ from <code>RemainingNodes</code> with the <strong>minimum tentative distance</strong>.</li>
+          <li>Move $N$ from <code>RemainingNodes</code> into <code>ShortestPath</code>.</li>
+          <li>For each unvisited neighbor $V$ adjacent to $N$:
+            $$\text{NewDistance} = \text{Distance}(N) + \text{EdgeWeight}(N, V)$$
+            If $\text{NewDistance} < \text{Distance}(V)$, update $\text{Distance}(V) \leftarrow \text{NewDistance}$ and record path.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 740 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg">
+      <!-- Graph Nodes -->
+      <circle cx="80" cy="120" r="26" fill="#1e1b4b" stroke="#4338ca" stroke-width="3" />
+      <text x="80" y="126" fill="#ffffff" font-size="16" font-weight="bold" text-anchor="middle">A</text>
+      <text x="80" y="80" fill="#0284c7" font-size="12" font-weight="bold" text-anchor="middle">Source (d=0)</text>
+
+      <circle cx="260" cy="50" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+      <text x="260" y="56" fill="#1e3a8a" font-size="15" font-weight="bold" text-anchor="middle">B</text>
+
+      <circle cx="260" cy="190" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+      <text x="260" y="196" fill="#1e3a8a" font-size="15" font-weight="bold" text-anchor="middle">C</text>
+
+      <circle cx="480" cy="50" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+      <text x="480" y="56" fill="#1e3a8a" font-size="15" font-weight="bold" text-anchor="middle">D</text>
+
+      <circle cx="480" cy="190" r="24" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+      <text x="480" y="196" fill="#1e3a8a" font-size="15" font-weight="bold" text-anchor="middle">E</text>
+
+      <circle cx="660" cy="120" r="26" fill="#ecfdf5" stroke="#059669" stroke-width="3" />
+      <text x="660" y="126" fill="#065f46" font-size="16" font-weight="bold" text-anchor="middle">F</text>
+      <text x="660" y="80" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">Goal Node</text>
+
+      <!-- Edges and Labels -->
+      <line x1="104" y1="110" x2="238" y2="60" stroke="#64748b" stroke-width="2" />
+      <text x="165" y="75" fill="#dc2626" font-size="13" font-weight="bold">10</text>
+
+      <line x1="104" y1="130" x2="238" y2="180" stroke="#64748b" stroke-width="2" />
+      <text x="165" y="170" fill="#dc2626" font-size="13" font-weight="bold">15</text>
+
+      <line x1="260" y1="74" x2="260" y2="166" stroke="#64748b" stroke-width="2" />
+      <text x="268" y="125" fill="#dc2626" font-size="13" font-weight="bold">4</text>
+
+      <line x1="284" y1="50" x2="456" y2="50" stroke="#64748b" stroke-width="2" />
+      <text x="370" y="42" fill="#dc2626" font-size="13" font-weight="bold">12</text>
+
+      <line x1="284" y1="190" x2="456" y2="190" stroke="#64748b" stroke-width="2" />
+      <text x="370" y="210" fill="#dc2626" font-size="13" font-weight="bold">10</text>
+
+      <line x1="280" y1="65" x2="460" y2="175" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3" />
+      <text x="380" y="115" fill="#dc2626" font-size="13" font-weight="bold">8</text>
+
+      <line x1="504" y1="60" x2="638" y2="110" stroke="#64748b" stroke-width="2" />
+      <text x="580" y="75" fill="#dc2626" font-size="13" font-weight="bold">5</text>
+
+      <line x1="504" y1="180" x2="638" y2="130" stroke="#64748b" stroke-width="2" />
+      <text x="580" y="170" fill="#dc2626" font-size="13" font-weight="bold">9</text>
+    </svg>
+    <div class="diagram-caption">Figure 22.1: Weighted Graph Model for Shortest Path Exploration</div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Step</th>
+        <th>ShortestPath Set</th>
+        <th>Node Added</th>
+        <th>Distance Array [A, B, C, D, E, F]</th>
+        <th>Route Predecessor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Init</td>
+        <td>$\emptyset$</td>
+        <td>-</td>
+        <td>$[0, \infty, \infty, \infty, \infty, \infty]$</td>
+        <td>All None</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>$\{A\}$</td>
+        <td>A</td>
+        <td>$[0, 10, 15, \infty, \infty, \infty]$</td>
+        <td>B via A (10), C via A (15)</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>$\{A, B\}$</td>
+        <td>B (min d=10)</td>
+        <td>$[0, 10, 14, 22, 18, \infty]$</td>
+        <td>C via B ($10+4=14$), D via B ($10+12=22$), E via B ($10+8=18$)</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>$\{A, B, C\}$</td>
+        <td>C (min d=14)</td>
+        <td>$[0, 10, 14, 22, 18, \infty]$</td>
+        <td>Path to E ($14+10=24 > 18$, unchanged)</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>$\{A, B, C, E\}$</td>
+        <td>E (min d=18)</td>
+        <td>$[0, 10, 14, 22, 18, 27]$</td>
+        <td>F via E ($18+9=27$)</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>$\{A, B, C, E, D\}$</td>
+        <td>D (min d=22)</td>
+        <td>$[0, 10, 14, 22, 18, 27]$</td>
+        <td>F via D ($22+5=27$, identical distance)</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>$\{A, B, C, E, D, F\}$</td>
+        <td>F (min d=27)</td>
+        <td>$[0, 10, 14, 22, 18, 27]$</td>
+        <td><strong>Optimal Path: A &rarr; B &rarr; D &rarr; F (or A &rarr; B &rarr; E &rarr; F) = 27</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section-card" id="sec-astar">
+  <div class="section-title"><span>3. Heuristic Search: The A* Algorithm</span> <span class="badge">9618.3.5.3</span></div>
+  <p>Dijkstra's algorithm searches blindly in all directions (uniform-cost search) because it only knows the distance <em>already travelled</em>. When searching for a specific goal node, exploring in the opposite direction is computationally wasteful. The <strong>A* (A-Star) Algorithm</strong> resolves this by incorporating a <strong>heuristic function</strong>.</p>
+
+  <div class="callout concept">
+    <div class="callout-title">The A* Evaluation Function</div>
+    $$f(n) = g(n) + h(n)$$
+    <ul style="margin-left: 20px; margin-top: 6px;">
+      <li>$g(n)$: Exact path cost from the start node to current node $n$.</li>
+      <li>$h(n)$: Estimated heuristic cost from node $n$ to the destination (e.g. Euclidean straight-line distance $(x,y)$ coordinates).</li>
+      <li>$f(n)$: Total estimated cost of path through node $n$.</li>
+    </ul>
+  </div>
+
+  <div class="callout exam-tip">
+    <div class="callout-title">Critical Condition: Admissibility of the Heuristic</div>
+    For A* to guarantee finding the optimal shortest path, the heuristic $h(n)$ <strong>must be admissible</strong>:
+    $$h(n) \le h^*(n)$$
+    <em>It must never overestimate the true remaining cost to the goal</em>. A straight-line distance is admissible because no physical road can be shorter than a straight line between two spatial coordinates.
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Comparison Metric</th>
+        <th style="width: 37.5%;">Dijkstra's Algorithm</th>
+        <th style="width: 37.5%;">A* Search Algorithm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Evaluation Basis</strong></td>
+        <td>$f(n) = g(n)$ (distance travelled from start only).</td>
+        <td>$f(n) = g(n) + h(n)$ (cost so far $+$ estimated heuristic cost).</td>
+      </tr>
+      <tr>
+        <td><strong>Search Scope</strong></td>
+        <td>Finds shortest paths from source to <strong>ALL nodes</strong> indiscriminately.</td>
+        <td>Directed towards finding shortest path to a <strong>SPECIFIC destination node</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>Computational Efficiency</strong></td>
+        <td>Slower: expands nodes equally in all directions (circular wave).</td>
+        <td>Faster: expands nodes biased towards the goal direction (elliptical focus).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section-card" id="sec-ml">
+  <div class="section-title"><span>4. Machine Learning Categories & Expert Systems</span> <span class="badge">9618.3.5.4</span></div>
+  <p><strong>Machine Learning (ML)</strong> is a subfield of AI where a system automatically improves its performance at specific tasks through empirical data without being explicitly re-programmed.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 22%;">Paradigm</th>
+        <th style="width: 45%;">Operating Mechanism</th>
+        <th style="width: 33%;">Real-World Examples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Supervised Learning</strong></td>
+        <td>The system is trained using <strong>labeled training data</strong> consisting of inputs paired with expected correct target outputs. The model learns a mapping function to classify or predict unseen data.</td>
+        <td>Automatic exam marking with past graded samples; spam email classification; image label tagging.</td>
+      </tr>
+      <tr>
+        <td><strong>Unsupervised Learning</strong></td>
+        <td>The system is provided with <strong>unlabeled data without target classifications</strong>. Algorithms discover hidden patterns, underlying distributions, or groupings (clustering) autonomously.</td>
+        <td>E-commerce user recommendation clusters; fraud anomaly detection; genomic clustering.</td>
+      </tr>
+      <tr>
+        <td><strong>Reinforcement Learning</strong></td>
+        <td>An autonomous <strong>Agent</strong> interacts with a dynamic <strong>Environment</strong>. Based on its current <strong>State</strong>, the agent executes an <strong>Action</strong> according to a <strong>Policy</strong>, and receives a numerical <strong>Reward</strong> (positive) or <strong>Penalty</strong> (negative). Goal: maximize cumulative rewards via trial-and-error.</td>
+        <td>Robotics navigation in mazes; self-driving car lane tracking; mastering game strategies (AlphaGo, chess).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout exam-tip">
+    <div class="callout-title">Examiner Distinction: Expert Systems vs Machine Learning</div>
+    An <strong>Expert System</strong> (Inference Engine $+$ Knowledge Base of IF-THEN rules provided by human experts) is an AI application, but <strong>it is NOT Machine Learning</strong> because it cannot autonomously improve its performance through experience without human knowledge engineers manually updating its rule base.
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-card" id="sec-ann">
+  <div class="section-title"><span>5. Artificial Neural Networks (ANN) & Backpropagation</span> <span class="badge">9618.3.5.5</span></div>
+  <p>An <strong>Artificial Neural Network (ANN)</strong> is a computational model inspired by biological nervous systems, consisting of layers of interconnected processing elements called <strong>neurons (nodes)</strong>.</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 740 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="annArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4338ca" />
+        </marker>
+      </defs>
+      <!-- Layer Backgrounds -->
+      <rect x="30" y="20" width="140" height="220" rx="8" fill="#eff6ff" stroke="#bfdbfe" />
+      <text x="100" y="40" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle">INPUT LAYER</text>
+
+      <rect x="290" y="20" width="160" height="220" rx="8" fill="#faf5ff" stroke="#e9d5ff" />
+      <text x="370" y="40" fill="#6b21a8" font-size="12" font-weight="bold" text-anchor="middle">HIDDEN LAYER</text>
+
+      <rect x="570" y="20" width="140" height="220" rx="8" fill="#ecfdf5" stroke="#a7f3d0" />
+      <text x="640" y="40" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">OUTPUT LAYER</text>
+
+      <!-- Input Nodes -->
+      <circle cx="100" cy="80" r="20" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+      <text x="100" y="85" font-size="12" font-weight="bold" text-anchor="middle">x₁</text>
+
+      <circle cx="100" cy="140" r="20" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+      <text x="100" y="145" font-size="12" font-weight="bold" text-anchor="middle">x₂</text>
+
+      <circle cx="100" cy="200" r="20" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+      <text x="100" y="205" font-size="12" font-weight="bold" text-anchor="middle">x₃</text>
+
+      <!-- Hidden Nodes -->
+      <circle cx="370" cy="70" r="20" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+      <text x="370" y="75" font-size="12" font-weight="bold" text-anchor="middle">h₁</text>
+
+      <circle cx="370" cy="120" r="20" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+      <text x="370" y="125" font-size="12" font-weight="bold" text-anchor="middle">h₂</text>
+
+      <circle cx="370" cy="170" r="20" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+      <text x="370" y="175" font-size="12" font-weight="bold" text-anchor="middle">h₃</text>
+
+      <circle cx="370" cy="215" r="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+      <text x="370" y="220" font-size="11" font-weight="bold" text-anchor="middle">h₄</text>
+
+      <!-- Output Nodes -->
+      <circle cx="640" cy="100" r="20" fill="#ffffff" stroke="#059669" stroke-width="2" />
+      <text x="640" y="105" font-size="12" font-weight="bold" text-anchor="middle">y₁</text>
+
+      <circle cx="640" cy="170" r="20" fill="#ffffff" stroke="#059669" stroke-width="2" />
+      <text x="640" y="175" font-size="12" font-weight="bold" text-anchor="middle">y₂</text>
+
+      <!-- Interconnecting Weights (Sample Lines) -->
+      <line x1="120" y1="80" x2="350" y2="70" stroke="#94a3b8" stroke-width="1.2" />
+      <line x1="120" y1="80" x2="350" y2="120" stroke="#94a3b8" stroke-width="1.2" />
+      <line x1="120" y1="140" x2="350" y2="120" stroke="#94a3b8" stroke-width="1.5" />
+      <line x1="120" y1="140" x2="350" y2="170" stroke="#94a3b8" stroke-width="1.2" />
+      <line x1="120" y1="200" x2="350" y2="170" stroke="#94a3b8" stroke-width="1.2" />
+      <line x1="120" y1="200" x2="350" y2="215" stroke="#94a3b8" stroke-width="1.2" />
+
+      <line x1="390" y1="70" x2="620" y2="100" stroke="#64748b" stroke-width="1.5" />
+      <line x1="390" y1="120" x2="620" y2="100" stroke="#64748b" stroke-width="1.5" />
+      <line x1="390" y1="170" x2="620" y2="170" stroke="#64748b" stroke-width="1.5" />
+      <line x1="390" y1="215" x2="620" y2="170" stroke="#64748b" stroke-width="1.2" />
+    </svg>
+    <div class="diagram-caption">Figure 22.2: Multi-Layer Perceptron (Input Layer &rarr; Hidden Layer &rarr; Output Layer)</div>
+  </div>
+
+  <div class="callout concept">
+    <div class="callout-title">Neuron Mathematical Formulation</div>
+    For each neuron $j$, incoming signals $x_i$ are scaled by connection weights $w_{ij}$, summed with a bias $b_j$, and passed through an <strong>Activation Function</strong> $f$:
+    $$y_j = f\left(\sum_{i} w_{ij} x_i + b_j\right)$$
+    Common activation functions include Sigmoid ($\sigma(z) = \frac{1}{1 + e^{-z}}$) and ReLU ($\max(0, z)$), introducing non-linearity to model complex decision boundaries.
+  </div>
+
+  <div class="callout success">
+    <div class="callout-title">The 4 Steps of Backpropagation of Errors (Essential Cambridge 9618 Question)</div>
+    <ol style="margin-left: 20px;">
+      <li><strong>Forward Propagation:</strong> Training input data is fed through the input nodes, propagated through hidden layers using initial trial weights and activation functions, producing an output value.</li>
+      <li><strong>Error Calculation:</strong> The difference (error) between the computed output value and the known target/actual value is calculated at the output nodes:
+        $$\text{Error} = \text{Target} - \text{Actual Output}$$
+      </li>
+      <li><strong>Backward Propagation:</strong> The calculated error is propagated backwards through the network layer by layer (from output layer to hidden layers to input layer).</li>
+      <li><strong>Weight Adjustment:</strong> The synaptic weights and activation thresholds for each neuron are adjusted to minimize the error (using gradient descent). Steps 1–4 repeat across multiple epochs until errors converge.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section-card" id="sec-deep">
+  <div class="section-title"><span>6. Deep Learning Architecture</span> <span class="badge">9618.3.5.6</span></div>
+  <p>The human brain organizes cortical neurons hierarchically: early layers process basic stimuli (lines, edges), while deeper associative regions process abstract concepts (faces, semantics). <strong>Deep Learning</strong> is a class of machine learning utilizing artificial neural networks with <strong>multiple hidden layers</strong> to learn complex hierarchical feature representations.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Feature</th>
+        <th style="width: 37.5%;">Traditional Artificial Neural Networks (ANN)</th>
+        <th style="width: 37.5%;">Deep Learning Systems</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hidden Layers</strong></td>
+        <td>1 to 2 hidden layers (shallow architecture).</td>
+        <td>Dozens to hundreds of hierarchical hidden layers.</td>
+      </tr>
+      <tr>
+        <td><strong>Feature Extraction</strong></td>
+        <td>Requires manual feature engineering by human domain experts.</td>
+        <td>Extracts features automatically from raw unstructured data (pixels, raw sound waves).</td>
+      </tr>
+      <tr>
+        <td><strong>Hardware Demand</strong></td>
+        <td>Can be trained on standard CPUs.</td>
+        <td>Requires massively parallel GPUs / TPUs and massive datasets.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 7 -->
+<div class="section-card" id="sec-exam">
+  <div class="section-title"><span>7. Cambridge Exam Practice & Mark Schemes</span> <span class="badge">9618 Exam Workout</span></div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q1')">
+      <span>Q1: Distinguish between Dijkstra's algorithm and the A* search algorithm. [4 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q1">
+      <p><strong>Examiner Mark Scheme (1 mark per distinct point, max 4):</strong></p>
+      <ul style="margin-left: 20px;">
+        <li>Dijkstra calculates the shortest path from a start node to <strong>all other nodes</strong> in the graph, whereas A* is optimized to find the shortest path between a specific start and <strong>goal node</strong>.</li>
+        <li>Dijkstra only uses the path cost already travelled ($g(n)$).</li>
+        <li>A* uses both the path cost travelled ($g(n)$) AND a <strong>heuristic function</strong> ($h(n)$) estimating remaining distance to the target ($f(n) = g(n) + h(n)$).</li>
+        <li>A* searches more efficiently / explores fewer nodes towards the goal direction, whereas Dijkstra expands equally in all directions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q2')">
+      <span>Q2: Describe how Backpropagation of Errors is used to train an Artificial Neural Network. [4 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q2">
+      <p><strong>Examiner Mark Scheme (4 marks):</strong></p>
+      <ol style="margin-left: 20px;">
+        <li>Input data is passed forward through the network layers to calculate an output value. [1 mark]</li>
+        <li>An error value is computed at the output layer by comparing the calculated output with the known target value. [1 mark]</li>
+        <li>This error is propagated backwards through the hidden layers towards the input layer. [1 mark]</li>
+        <li>The weights and/or activation function parameters of the nodes in each layer are adjusted to reduce the error. [1 mark]</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q3')">
+      <span>Q3: Explain the difference between Supervised Learning, Unsupervised Learning, and Reinforcement Learning. [6 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q3">
+      <p><strong>Examiner Mark Scheme (2 marks each, max 6):</strong></p>
+      <ul style="margin-left: 20px;">
+        <li><strong>Supervised Learning (2 marks):</strong> The system is trained on <em>labeled data</em> where inputs are paired with known correct outputs. The algorithm adjusts parameters to match predictions with expected targets (e.g. grading exams, classifying images).</li>
+        <li><strong>Unsupervised Learning (2 marks):</strong> The system is fed <em>unlabeled data without predefined categories</em>. It identifies inherent clusters, patterns, or anomalies autonomously (e.g. customer segmentation).</li>
+        <li><strong>Reinforcement Learning (2 marks):</strong> An <em>agent learns via trial-and-error</em> by taking actions in an environment to maximize a cumulative <em>reward signal</em> based on its operational policy (e.g. game playing, robot navigation).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

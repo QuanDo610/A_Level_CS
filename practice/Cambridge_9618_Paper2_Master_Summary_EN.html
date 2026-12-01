@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge 9618 - Paper 2 Comprehensive Master Revision Guide</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #2563eb;
+            --secondary-hover: #1d4ed8;
+            --accent: #059669;
+            --accent-amber: #d97706;
+            --accent-rose: #e11d48;
+            --accent-purple: #7c3aed;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --code-bg: #0d1117;
+            --code-text: #e6edf3;
+            --highlight: #fef08a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.65; display: flex; }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 320px; background-color: var(--primary); color: white;
+            height: 100vh; position: fixed; overflow-y: auto; padding: 25px 15px;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.15); z-index: 100;
+        }
+        .sidebar-header { text-align: center; margin-bottom: 25px; border-bottom: 2px solid var(--secondary); padding-bottom: 15px; }
+        .sidebar-header h2 { font-size: 1.25rem; font-weight: 700; color: #f8fafc; letter-spacing: 0.5px; }
+        .sidebar-header .badge { display: inline-block; background: var(--secondary); color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: bold; margin-top: 6px; }
+        .sidebar-nav-group { font-size: 0.75rem; text-transform: uppercase; color: #64748b; font-weight: 800; margin: 15px 8px 6px 8px; letter-spacing: 1px; }
+        .sidebar ul { list-style: none; }
+        .sidebar ul li { margin-bottom: 4px; }
+        .sidebar ul li a {
+            color: #94a3b8; text-decoration: none; display: flex; align-items: center; gap: 8px;
+            padding: 8px 12px; border-radius: 6px; transition: all 0.2s ease; font-size: 0.88rem; font-weight: 500;
+        }
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: var(--secondary); color: #ffffff; transform: translateX(4px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 320px; padding: 40px 50px; width: calc(100% - 320px);
+            max-width: 1250px;
+        }
+        .header { margin-bottom: 35px; text-align: center; }
+        .header h1 { font-size: 2.6rem; color: var(--primary); font-weight: 800; letter-spacing: -0.5px; line-height: 1.2; }
+        .header p { color: var(--text-muted); font-size: 1.15rem; margin-top: 10px; max-width: 800px; margin-left: auto; margin-right: auto; }
+
+        /* Meta Banner */
+        .meta-banner {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb, #3b82f6);
+            color: white; border-radius: 16px; padding: 24px 32px; margin-bottom: 40px;
+            display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+        }
+        .meta-banner .stats { display: flex; gap: 30px; text-align: center; }
+        .meta-banner .stat-item h3 { font-size: 2rem; font-weight: 800; color: #fbbf24; }
+        .meta-banner .stat-item p { font-size: 0.8rem; color: #e0e7ff; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+
+        /* Chapter Cards */
+        .chapter-card {
+            background: var(--card-bg); border-radius: 16px; padding: 40px; margin-bottom: 45px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); border: 1px solid var(--border-color);
+            position: relative; overflow: hidden;
+        }
+        .chapter-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 7px; height: 100%;
+            background: var(--secondary);
+        }
+        .chapter-card.ch12::before { background: #3b82f6; }
+        .chapter-card.ch13::before { background: #10b981; }
+        .chapter-card.ch14::before { background: #f59e0b; }
+        .chapter-card.ch15::before { background: #8b5cf6; }
+        .chapter-card.traps::before { background: #e11d48; }
+
+        .chapter-card h2 { color: var(--primary); font-size: 1.85rem; border-bottom: 2px solid #f1f5f9; padding-bottom: 14px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; font-weight: 800; }
+        .chapter-card h3 { color: #1e3a8a; font-size: 1.35rem; margin-top: 30px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; font-weight: 700; }
+        .chapter-card h4 { color: #334155; font-size: 1.1rem; margin-top: 20px; margin-bottom: 10px; font-weight: 600; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05); font-size: 0.95rem; }
+        table th, table td { border: 1px solid var(--border-color); padding: 13px 18px; text-align: left; vertical-align: top; }
+        table th { background-color: #f1f5f9; color: var(--primary); font-weight: 700; }
+        table tr:nth-child(even) { background-color: #f8fafc; }
+        table tr:hover { background-color: #f1f5f9; }
+
+        /* Callout / Highlight Boxes */
+        .exam-tip {
+            background-color: #fffbeb; border-left: 5px solid var(--accent-amber);
+            padding: 18px 22px; margin: 20px 0; border-radius: 0 10px 10px 0;
+            color: #92400e; font-size: 0.96rem;
+        }
+        .exam-tip strong { color: #78350f; font-weight: 700; }
+
+        .keyword-box {
+            background-color: #eff6ff; border-left: 5px solid var(--secondary);
+            padding: 18px 22px; margin: 20px 0; border-radius: 0 10px 10px 0;
+            color: #1e40af; font-size: 0.96rem;
+        }
+        .keyword-box strong { color: #1e3a8a; font-weight: 700; }
+
+        .danger-trap {
+            background-color: #fff1f2; border-left: 5px solid var(--accent-rose);
+            padding: 18px 22px; margin: 20px 0; border-radius: 0 10px 10px 0;
+            color: #9f1239; font-size: 0.96rem;
+        }
+        .danger-trap strong { color: #881337; font-weight: 700; }
+
+        .success-box {
+            background-color: #ecfdf5; border-left: 5px solid var(--accent);
+            padding: 18px 22px; margin: 20px 0; border-radius: 0 10px 10px 0;
+            color: #065f46; font-size: 0.96rem;
+        }
+        .success-box strong { color: #064e3b; font-weight: 700; }
+
+        /* Code Box with Syntax Highlighting and Pre-wrap */
+        .code-box {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 22px 26px;
+            border-radius: 12px;
+            font-family: 'Consolas', 'Fira Code', 'Monaco', 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-size: 0.96rem;
+            line-height: 1.75;
+            border: 1px solid #30363d;
+            position: relative;
+            white-space: pre-wrap !important;
+            word-wrap: break-word !important;
+            tab-size: 4;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+        }
+        .code-box::before {
+            content: "● ● ●   CAMBRIDGE 9618 OFFICIAL PSEUDOCODE";
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #8b949e;
+            border-bottom: 1px solid #21262d;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+        .code-box .kw { color: #ff7b72; font-weight: 700; }
+        .code-box .type { color: #79c0ff; font-weight: 700; }
+        .code-box .str { color: #a5d6ff; }
+        .code-box .num { color: #f2cc60; font-weight: 600; }
+        .code-box .com { color: #8b949e; font-style: italic; }
+        .code-box .op { color: #d2a8ff; font-weight: 700; }
+
+        /* Accordions */
+        .accordion {
+            background-color: #f1f5f9; color: var(--primary); cursor: pointer;
+            padding: 16px 22px; width: 100%; border: none; text-align: left; outline: none;
+            font-size: 1.05rem; font-weight: 700; border-radius: 10px; transition: 0.25s;
+            margin-top: 16px; display: flex; justify-content: space-between; align-items: center;
+            border: 1px solid var(--border-color);
+        }
+        .accordion:hover { background-color: #e2e8f0; color: var(--secondary); }
+        .accordion::after { content: '➕'; font-size: 0.95rem; transition: transform 0.25s; }
+        .accordion.active::after { content: '➖'; }
+        
+        .panel {
+            padding: 0 22px; background-color: white; max-height: 0; overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1); border-left: 2px solid var(--secondary);
+            border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* Diagrams & Visual Shapes */
+        .flowchart-symbol-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; margin: 22px 0;
+        }
+        .flow-symbol-card {
+            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
+            padding: 18px; display: flex; flex-direction: column; align-items: center; text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .flow-symbol-card svg { margin-bottom: 12px; }
+        .flow-symbol-card h4 { font-size: 1.05rem; color: var(--primary); margin: 6px 0; }
+        .flow-symbol-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.4; }
+
+        /* Side-by-side comparison */
+        .two-col {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;
+        }
+
+        /* SVG Flowchart Container */
+        .svg-container {
+            background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
+            padding: 24px; margin: 20px 0; text-align: center; overflow-x: auto;
+        }
+
+        /* Checklist */
+        .checklist { list-style: none; padding-left: 5px; margin: 18px 0; }
+        .checklist li { margin-bottom: 14px; display: flex; align-items: flex-start; gap: 14px; }
+        .checklist input[type="checkbox"] { margin-top: 4px; transform: scale(1.3); accent-color: var(--secondary); cursor: pointer; }
+
+        @media (max-width: 950px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; }
+            .main-content { margin-left: 0; width: 100%; padding: 25px 20px; }
+            .two-col { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>📘 Paper 2 Master Guide</h2>
+            <span class="badge">Comprehensive English Edition</span>
+        </div>
+        
+        <div class="sidebar-nav-group">EXAM STRATEGY</div>
+        <ul>
+            <li><a href="#overview">📊 1. Exam Blueprint & Format</a></li>
+            <li><a href="#syntax-rules">✍️ 2. Cambridge Pseudocode Standard</a></li>
+        </ul>
+
+        <div class="sidebar-nav-group">CHAPTER 12: ALGORITHM DESIGN</div>
+        <ul>
+            <li><a href="#ch12-thinking">🧠 3. Computational Thinking</a></li>
+            <li><a href="#ch12-flowcharts">📐 4. Flowcharts Master Guide</a></li>
+            <li><a href="#ch12-struct">🏗️ 5. Structure Charts & Modules</a></li>
+            <li><a href="#ch12-subroutines">🔁 6. Procedures, Functions & Scope</a></li>
+            <li><a href="#ch12-params">🔄 7. BYVAL vs BYREF Parameter Passing</a></li>
+            <li><a href="#ch12-trace">📋 8. Trace Tables & Dry-Running</a></li>
+        </ul>
+
+        <div class="sidebar-nav-group">CHAPTER 13: DATA TYPES & ADTs</div>
+        <ul>
+            <li><a href="#ch13-types">📦 9. Data Types & Record (TYPE)</a></li>
+            <li><a href="#ch13-arrays">🔢 10. 1D & 2D Array Algorithms</a></li>
+            <li><a href="#ch13-files">📁 11. Sequential Text File Handling</a></li>
+            <li><a href="#ch13-adts">📚 12. Abstract Data Types (Stack, Queue, List)</a></li>
+        </ul>
+
+        <div class="sidebar-nav-group">CHAPTER 14: CODE & ALGORITHMS</div>
+        <ul>
+            <li><a href="#ch14-builtins">⚙️ 13. Built-in Functions & DIV/MOD</a></li>
+            <li><a href="#ch14-templates">💻 14. 8 Master Algorithm Templates</a></li>
+        </ul>
+
+        <div class="sidebar-nav-group">CHAPTER 15: SOFTWARE DEVELOPMENT</div>
+        <ul>
+            <li><a href="#ch15-pdlc">🔄 15. The 5 PDLC Stages & Models</a></li>
+            <li><a href="#ch15-errors">⚠️ 16. 3 Types of Program Errors</a></li>
+            <li><a href="#ch15-testing">🧪 17. Testing Strategies & Test Data</a></li>
+            <li><a href="#ch15-maint">🛠️ 18. Software Maintenance Categories</a></li>
+        </ul>
+
+        <div class="sidebar-nav-group">EXAM SUCCESS</div>
+        <ul>
+            <li><a href="#traps">🚨 19. The 10 Fatal Exam Traps</a></li>
+            <li><a href="#checklist">✅ 20. Revision Self-Checklist</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        
+        <div class="header">
+            <h1>CAMBRIDGE 9618 - PAPER 2 MASTER REVISION GUIDE</h1>
+            <p>Comprehensive English Handbook Covering Algorithm Design, Flowcharts, Pseudocode Syntax, Data Structures, and Software Engineering (Chapters 12–15)</p>
+        </div>
+
+        <!-- META STATS BANNER -->
+        <div class="meta-banner" id="overview">
+            <div>
+                <h2 style="font-size: 1.65rem; font-weight: 800;">Paper 2: Fundamental Problem-Solving and Programming Skills</h2>
+                <p style="margin-top: 6px; font-size: 0.95rem;">Target Standard: <strong>Grade A / A* (≥ 55 - 65 / 75 Marks)</strong></p>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>75</h3>
+                    <p>Total Marks</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2h 00m</h3>
+                    <p>Exam Time</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4</h3>
+                    <p>Syllabus Chapters</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exam-tip">
+            <strong>🎯 CAMBRIDGE MARK SCHEME WEIGHTING BREAKDOWN:</strong>
+            <br>• <strong>Writing Pseudocode (~40-45%):</strong> Designing subroutines (Procedures & Functions), file handling, nested array loops, user records, and string parsing.
+            <br>• <strong>Algorithms & Visual Representations (~35%):</strong> Designing/interpreting <strong>Flowcharts</strong>, completing <strong>Trace Tables</strong>, 2-way conversion between Structure Charts and Pseudocode, and dry-running logic.
+            <br>• <strong>Software Engineering Theory (~20-25%):</strong> Program Development Life Cycle (PDLC), error identification (Syntax, Runtime, Logic), designing test data tables (Normal, Boundary, Abnormal), testing methods (White-box, Black-box, Stub), and 3 forms of maintenance.
+        </div>
+
+        <!-- ==================== CAMBRIDGE PSEUDOCODE STANDARD ==================== -->
+        <div id="syntax-rules" class="chapter-card">
+            <h2><span>✍️</span> Cambridge Pseudocode Standard & Syntax Guidelines</h2>
+            <p>Cambridge 9618 marks strictly on adherence to the official pseudocode syllabus guide. Unlike general programming where indentation or variable naming is flexible, Cambridge has strict rules:</p>
+
+            <table>
+                <tr>
+                    <th style="width: 25%;">Rule Category</th>
+                    <th style="width: 35%;">Cambridge Required Format</th>
+                    <th style="width: 40%;">Strictly Prohibited Traps</th>
+                </tr>
+                <tr>
+                    <td><strong>Keywords</strong></td>
+                    <td>MUST be written in <strong>UPPERCASE</strong>:<br><code>DECLARE</code>, <code>IF ... THEN</code>, <code>FOR ... TO</code>, <code>WHILE ... DO</code>, <code>REPEAT ... UNTIL</code>, <code>FUNCTION</code>, <code>PROCEDURE</code></td>
+                    <td>Do not write lowercase keywords like <code>if</code>, <code>while</code>, <code>def</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Assignment Operator</strong></td>
+                    <td>Use the left arrow: <strong><code>←</code></strong><br>Example: <code>Counter ← Counter + 1</code></td>
+                    <td><strong>NEVER USE <code>=</code> FOR ASSIGNMENT!</strong> The equals sign <code>=</code> is strictly for comparison.</td>
+                </tr>
+                <tr>
+                    <td><strong>Equality Comparison</strong></td>
+                    <td>Use single equals: <strong><code>=</code></strong><br>Example: <code>IF Value = 100 THEN</code></td>
+                    <td>Do not use Python-style <code>==</code> for comparison.</td>
+                </tr>
+                <tr>
+                    <td><strong>Inequality (Not Equal)</strong></td>
+                    <td>Use: <strong><code>&lt;&gt;</code></strong><br>Example: <code>IF Status &lt;&gt; "ACTIVE" THEN</code></td>
+                    <td>Do not write <code>!=</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Block Terminations</strong></td>
+                    <td>Every compound construct must have an explicit closing statement:<br><code>ENDIF</code>, <code>NEXT Index</code>, <code>ENDWHILE</code>, <code>UNTIL condition</code>, <code>ENDFUNCTION</code>, <code>ENDPROCEDURE</code></td>
+                    <td>Never rely on indentation alone (like Python) without closing keywords.</td>
+                </tr>
+                <tr>
+                    <td><strong>Output / Input</strong></td>
+                    <td><code>OUTPUT "Text", Variable</code><br><code>INPUT Variable</code></td>
+                    <td>Do not write <code>print()</code>, <code>System.out.println()</code>, or <code>Console.WriteLine()</code>.</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ==================== CHAPTER 12 ==================== -->
+        <div id="ch12-thinking" class="chapter-card ch12">
+            <h2><span>🧩</span> Chapter 12: Algorithm Design and Problem-Solving</h2>
+
+            <h3>1. Computational Thinking Pillars</h3>
+            <div class="keyword-box">
+                <strong>1. Abstraction:</strong>
+                <br>• <em>Cambridge Definition:</em> Filtering out unnecessary details and keeping only the essential characteristics required to solve the problem.
+                <br>• <em>Purpose:</em> Reduces complexity, simplifies the model, and allows developers to focus on core functionality.
+                <br><br>
+                <strong>2. Decomposition:</strong>
+                <br>• <em>Cambridge Definition:</em> Breaking down a complex problem into smaller, self-contained, and manageable sub-problems (modules / subroutines).
+                <br>• <em>Benefits:</em>
+                <br>&nbsp;&nbsp;✔ Sub-tasks can be developed, tested, and debugged independently.
+                <br>&nbsp;&nbsp;✔ Facilitates parallel development by a team of programmers.
+                <br>&nbsp;&nbsp;✔ Promotes code reusability across multiple programs.
+                <br>&nbsp;&nbsp;✔ Makes future maintenance significantly easier.
+                <br><br>
+                <strong>3. Pattern Recognition:</strong> Identifying patterns and similarities among problems to apply previously solved techniques.
+                <br><strong>4. Algorithmic Thinking:</strong> Developing a step-by-step series of clear instructions to solve a problem.
+            </div>
+
+            <!-- ==================== DETAILED FLOWCHARTS SECTION ==================== -->
+            <h3 id="ch12-flowcharts">2. Flowcharts Master Guide (Symbols, Conventions & Logic)</h3>
+            <p>Flowcharts provide a standardized diagrammatic representation of an algorithm. In Cambridge Paper 2, candidates are frequently required to complete a partially drawn flowchart, trace a flowchart with sample data, or convert a flowchart into pseudocode.</p>
+
+            <div class="flowchart-symbol-grid">
+                <!-- Terminator -->
+                <div class="flow-symbol-card">
+                    <svg width="180" height="50" viewBox="0 0 180 50">
+                        <rect x="5" y="5" width="170" height="40" rx="20" ry="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                        <text x="90" y="30" font-size="14" font-weight="bold" fill="#0369a1" text-anchor="middle">START / STOP</text>
+                    </svg>
+                    <h4>Terminator (Oval / Rounded Rectangle)</h4>
+                    <p>Marks the starting and ending points of an algorithm, or the entry/return of a subroutine.</p>
+                </div>
+
+                <!-- Process -->
+                <div class="flow-symbol-card">
+                    <svg width="180" height="50" viewBox="0 0 180 50">
+                        <rect x="10" y="5" width="160" height="40" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                        <text x="90" y="30" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">Count ← Count + 1</text>
+                    </svg>
+                    <h4>Process (Rectangle)</h4>
+                    <p>Represents an internal action, arithmetic calculation, or variable assignment.</p>
+                </div>
+
+                <!-- Input / Output -->
+                <div class="flow-symbol-card">
+                    <svg width="180" height="50" viewBox="0 0 180 50">
+                        <polygon points="30,5 175,5 150,45 5,45" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+                        <text x="90" y="30" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">INPUT StudentScore</text>
+                    </svg>
+                    <h4>Input / Output (Parallelogram)</h4>
+                    <p>Represents reading data from a user/file (<code>INPUT</code>) or displaying data to screen/file (<code>OUTPUT</code>).</p>
+                </div>
+
+                <!-- Decision -->
+                <div class="flow-symbol-card">
+                    <svg width="180" height="60" viewBox="0 0 180 60">
+                        <polygon points="90,5 175,30 90,55 5,30" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+                        <text x="90" y="34" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">Score &gt;= 50 ?</text>
+                    </svg>
+                    <h4>Decision (Diamond)</h4>
+                    <p>Represents a logical condition test. <strong>Must always have two exiting paths labeled YES / NO (or TRUE / FALSE).</strong></p>
+                </div>
+
+                <!-- Subroutine -->
+                <div class="flow-symbol-card">
+                    <svg width="180" height="50" viewBox="0 0 180 50">
+                        <rect x="5" y="5" width="170" height="40" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+                        <line x1="25" y1="5" x2="25" y2="45" stroke="#7c3aed" stroke-width="2"/>
+                        <line x1="155" y1="5" x2="155" y2="45" stroke="#7c3aed" stroke-width="2"/>
+                        <text x="90" y="30" font-size="13" font-weight="bold" fill="#5b21b6" text-anchor="middle">CALL BubbleSort()</text>
+                    </svg>
+                    <h4>Subroutine / Predefined Process</h4>
+                    <p>Rectangle with double vertical lines. Represents a call to a separate Procedure or Function.</p>
+                </div>
+
+                <!-- Connector -->
+                <div class="flow-symbol-card">
+                    <svg width="180" height="50" viewBox="0 0 180 50">
+                        <circle cx="90" cy="25" r="18" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/>
+                        <text x="90" y="30" font-size="14" font-weight="bold" fill="#334155" text-anchor="middle">A</text>
+                    </svg>
+                    <h4>Connector (Circle)</h4>
+                    <p>Used to connect complex flow lines on the same page without cluttering intersecting lines.</p>
+                </div>
+            </div>
+
+            <h4>Core Flowchart Control Structures & Logic Patterns</h4>
+            <div class="two-col">
+                <div>
+                    <div class="keyword-box">
+                        <strong>Pre-Condition Loop (WHILE ... DO) in Flowcharts:</strong>
+                        <br>• The condition diamond is evaluated <strong>before entering</strong> the loop body.
+                        <br>• If the condition is <code>FALSE</code> initially, the loop body executes <strong>0 times</strong>.
+                        <br>• Exiting flow line bypasses the loop body entirely.
+                    </div>
+                </div>
+                <div>
+                    <div class="keyword-box">
+                        <strong>Post-Condition Loop (REPEAT ... UNTIL) in Flowcharts:</strong>
+                        <br>• The process body executes <strong>first</strong>.
+                        <br>• The condition diamond is evaluated at the bottom.
+                        <br>• The loop body executes <strong>at least once</strong>.
+                        <br>• When condition becomes <code>TRUE</code>, the loop terminates.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete Worked Flowchart Example -->
+            <button class="accordion">Complete Flowchart Walkthrough: High Score Validation (Click to View SVG & Logic)</button>
+            <div class="panel">
+                <p style="margin: 15px 0;">Below is an SVG flowchart illustrating an algorithm that reads scores until a sentinel value (-1) is entered, counts valid scores (&ge; 50), and outputs the count:</p>
+                
+                <div class="svg-container">
+                    <svg width="450" height="580" viewBox="0 0 450 580" style="max-width: 100%;">
+                        <!-- START -->
+                        <rect x="150" y="20" width="150" height="40" rx="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <text x="225" y="45" font-size="13" font-weight="bold" fill="#0369a1" text-anchor="middle">START</text>
+                        <line x1="225" y1="60" x2="225" y2="85" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+                        <!-- Init Count ← 0 -->
+                        <rect x="150" y="85" width="150" height="38" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                        <text x="225" y="108" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">PassCount ← 0</text>
+                        <line x1="225" y1="123" x2="225" y2="148" stroke="#334155" stroke-width="2"/>
+
+                        <!-- INPUT Score -->
+                        <polygon points="165,148 310,148 285,188 140,188" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+                        <text x="225" y="172" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">INPUT Score</text>
+                        <line x1="225" y1="188" x2="225" y2="215" stroke="#334155" stroke-width="2"/>
+
+                        <!-- Decision: Score = -1 ? -->
+                        <polygon points="225,215 320,250 225,285 130,250" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                        <text x="225" y="254" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">Score = -1 ?</text>
+                        
+                        <!-- Score = -1 YES branch -->
+                        <line x1="320" y1="250" x2="390" y2="250" stroke="#334155" stroke-width="2"/>
+                        <text x="345" y="242" font-size="11" font-weight="bold" fill="#15803d">YES</text>
+                        <line x1="390" y1="250" x2="390" y2="460" stroke="#334155" stroke-width="2"/>
+                        <line x1="390" y1="460" x2="310" y2="460" stroke="#334155" stroke-width="2"/>
+
+                        <!-- Score = -1 NO branch -->
+                        <line x1="225" y1="285" x2="225" y2="315" stroke="#334155" stroke-width="2"/>
+                        <text x="235" y="302" font-size="11" font-weight="bold" fill="#b91c1c">NO</text>
+
+                        <!-- Decision: Score >= 50 ? -->
+                        <polygon points="225,315 320,350 225,385 130,350" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                        <text x="225" y="354" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">Score &gt;= 50 ?</text>
+
+                        <!-- Score >= 50 YES branch -->
+                        <line x1="320" y1="350" x2="350" y2="350" stroke="#334155" stroke-width="2"/>
+                        <text x="328" y="342" font-size="11" font-weight="bold" fill="#15803d">YES</text>
+                        <line x1="350" y1="350" x2="350" y2="400" stroke="#334155" stroke-width="2"/>
+                        <line x1="350" y1="400" x2="310" y2="400" stroke="#334155" stroke-width="2"/>
+
+                        <!-- Process: PassCount ← PassCount + 1 -->
+                        <rect x="140" y="388" width="170" height="34" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                        <text x="225" y="410" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">PassCount ← PassCount + 1</text>
+
+                        <!-- Score >= 50 NO branch (bypass) -->
+                        <line x1="130" y1="350" x2="90" y2="350" stroke="#334155" stroke-width="2"/>
+                        <text x="105" y="342" font-size="11" font-weight="bold" fill="#b91c1c">NO</text>
+                        <line x1="90" y1="350" x2="90" y2="435" stroke="#334155" stroke-width="2"/>
+                        <line x1="225" y1="422" x2="225" y2="435" stroke="#334155" stroke-width="2"/>
+                        <line x1="90" y1="435" x2="225" y2="435" stroke="#334155" stroke-width="2"/>
+
+                        <!-- Loop Back up to INPUT Score -->
+                        <line x1="90" y1="435" x2="60" y2="435" stroke="#334155" stroke-width="2"/>
+                        <line x1="60" y1="435" x2="60" y2="168" stroke="#334155" stroke-width="2"/>
+                        <line x1="60" y1="168" x2="140" y2="168" stroke="#334155" stroke-width="2"/>
+
+                        <!-- OUTPUT PassCount -->
+                        <polygon points="160,442 310,442 285,482 135,482" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+                        <text x="225" y="466" font-size="13" font-weight="bold" fill="#065f46" text-anchor="middle">OUTPUT PassCount</text>
+                        <line x1="225" y1="482" x2="225" y2="510" stroke="#334155" stroke-width="2"/>
+
+                        <!-- STOP -->
+                        <rect x="150" y="510" width="150" height="40" rx="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <text x="225" y="535" font-size="13" font-weight="bold" fill="#0369a1" text-anchor="middle">STOP</text>
+                    </svg>
+                </div>
+
+                <p><strong>Equivalent Cambridge Pseudocode:</strong></p>
+                <div class="code-box">
+<span class="kw">DECLARE</span> PassCount, Score : <span class="type">INTEGER</span>
+
+PassCount <span class="op">←</span> <span class="num">0</span>
+<span class="kw">OUTPUT</span> <span class="str">"Enter first score (-1 to end): "</span>
+<span class="kw">INPUT</span> Score
+
+<span class="kw">WHILE</span> Score <span class="op">&lt;&gt;</span> -<span class="num">1</span> <span class="kw">DO</span>
+    <span class="kw">IF</span> Score <span class="op">&gt;=</span> <span class="num">50</span> <span class="kw">THEN</span>
+        PassCount <span class="op">←</span> PassCount + <span class="num">1</span>
+    <span class="kw">ENDIF</span>
+    <span class="kw">OUTPUT</span> <span class="str">"Enter next score (-1 to end): "</span>
+    <span class="kw">INPUT</span> Score
+<span class="kw">ENDWHILE</span>
+
+<span class="kw">OUTPUT</span> <span class="str">"Total candidate passes: "</span>, PassCount
+                </div>
+            </div>
+
+            <!-- ==================== STRUCTURE CHARTS ==================== -->
+            <h3 id="ch12-struct">3. Structure Charts (Modular Decomposition)</h3>
+            <p>A Structure Chart illustrates the top-down hierarchical modular organization of software. It portrays how large tasks are broken down into subordinate modules and how data and flags pass between them.</p>
+
+            <table>
+                <tr>
+                    <th style="width: 22%;">Symbol Name</th>
+                    <th style="width: 25%;">Diagrammatic Appearance</th>
+                    <th style="width: 53%;">Cambridge Mark Scheme Meaning</th>
+                </tr>
+                <tr>
+                    <td><strong>Module Box</strong></td>
+                    <td>Rectangle with name</td>
+                    <td>Represents a subroutine (Procedure or Function).</td>
+                </tr>
+                <tr>
+                    <td><strong>Invocation Line</strong></td>
+                    <td>Line connecting boxes</td>
+                    <td>Shows that the upper (parent) module calls the lower (child) module.</td>
+                </tr>
+                <tr>
+                    <td><strong>Data Couple</strong></td>
+                    <td>Arrow with <strong>OPEN circle</strong> (○─→)</td>
+                    <td>Represents a <strong>data parameter</strong> passed between modules (e.g., <code>Price</code>, <code>StudentID</code>).</td>
+                </tr>
+                <tr>
+                    <td><strong>Control Couple (Flag)</strong></td>
+                    <td>Arrow with <strong>SOLID circle</strong> (●─→)</td>
+                    <td>Represents a <strong>status flag</strong> (usually BOOLEAN) passed to control execution logic (e.g., <code>Found</code>, <code>EOF</code>, <code>IsValid</code>).</td>
+                </tr>
+                <tr>
+                    <td><strong>Selection</strong></td>
+                    <td><strong>Diamond (◇)</strong> at bottom of module</td>
+                    <td>Indicates that subordinate modules are called <strong>conditionally</strong> (based on an <code>IF ... THEN</code> decision).</td>
+                </tr>
+                <tr>
+                    <td><strong>Iteration</strong></td>
+                    <td><strong>Curved arrow (↻)</strong> across lines</td>
+                    <td>Indicates that subordinate modules are called <strong>repeatedly in a loop</strong>.</td>
+                </tr>
+            </table>
+
+            <!-- ==================== SUBROUTINES & SCOPE ==================== -->
+            <h3 id="ch12-subroutines">4. Procedures, Functions, and Variable Scope</h3>
+            <div class="two-col">
+                <div>
+                    <div class="keyword-box">
+                        <strong>PROCEDURE (Subroutine without return value):</strong>
+                        <br>• Executes a block of statements.
+                        <br>• Does <strong>NOT return a value</strong> directly in an assignment.
+                        <br>• Invoked with: <code>CALL ProcedureName(param1, param2)</code>
+                    </div>
+                </div>
+                <div>
+                    <div class="keyword-box">
+                        <strong>FUNCTION (Subroutine with return value):</strong>
+                        <br>• Executes calculations and <strong>MUST RETURN A VALUE</strong>.
+                        <br>• Header must contain: <code>RETURNS DataType</code>
+                        <br>• Body must execute: <code>RETURN Result</code>
+                        <br>• Called in an expression: <code>Result ← CalcArea(W, H)</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="keyword-box">
+                <strong>Variable Scope and Lifetime:</strong>
+                <br>• <strong>Local Variable:</strong> Declared inside a subroutine. Accessible <em>only</em> within that subroutine. Its memory is allocated upon subroutine entry and destroyed when the subroutine terminates.
+                <br>• <strong>Global Variable:</strong> Declared in the main program. Accessible from <em>any</em> part of the program throughout its entire execution lifecycle.
+                <br>• <strong>Why local variables are preferred:</strong> Prevents side-effects (unintended modification of data in other modules), optimizes memory usage, and ensures module independence.
+            </div>
+
+            <!-- ==================== PARAMETER PASSING ==================== -->
+            <h3 id="ch12-params">5. Parameter Passing: BYVAL vs BYREF (Crucial Exam Comparison)</h3>
+            <div class="danger-trap">
+                <strong>🚨 100% CERTAIN 3 TO 4 MARKS QUESTION:</strong>
+                <br>Be prepared to compare BYVAL and BYREF on definition, memory mechanism, effect on original variables, and practical suitability.
+            </div>
+
+            <table>
+                <tr>
+                    <th>Comparison Factor</th>
+                    <th>BYVAL (Pass By Value)</th>
+                    <th>BYREF (Pass By Reference)</th>
+                </tr>
+                <tr>
+                    <td><strong>Data Passed</strong></td>
+                    <td>A <strong>copy</strong> of the variable's value is created and passed into the subroutine.</td>
+                    <td>The <strong>memory address (pointer)</strong> of the original variable is passed into the subroutine.</td>
+                </tr>
+                <tr>
+                    <td><strong>Effect on Original Variable</strong></td>
+                    <td>Changes made to the parameter inside the subroutine <strong>have NO EFFECT</strong> on the original variable in the caller.</td>
+                    <td>Changes made to the parameter inside the subroutine <strong>DIRECTLY ALTER AND UPDATE</strong> the original variable in the caller.</td>
+                </tr>
+                <tr>
+                    <td><strong>Memory Overhead</strong></td>
+                    <td>Requires additional memory to store the duplicate copy (inefficient for large arrays).</td>
+                    <td>Extremely memory-efficient since no duplicate copy is allocated.</td>
+                </tr>
+                <tr>
+                    <td><strong>Ideal Use Case</strong></td>
+                    <td>When input data needs to be inspected without any risk of unintended modifications.</td>
+                    <td>When a Procedure needs to return multiple calculated values, or update a large array in-place.</td>
+                </tr>
+            </table>
+
+            <!-- ==================== TRACE TABLES ==================== -->
+            <h3 id="ch12-trace">6. Trace Tables & Dry-Running</h3>
+            <p>A Trace Table is a paper-based testing technique (dry run) used to track the values of variables step-by-step as an algorithm executes.</p>
+
+            <div class="exam-tip">
+                <strong>CAMBRIDGE RULES FOR COMPLETING TRACE TABLES:</strong>
+                <br>1. <strong>Only write a new value when that variable's value changes!</strong> Do not repeatedly copy unchanged values on every row unless instructed.
+                <br>2. <strong>Track iteration variables carefully:</strong> Every loop iteration should typically occupy a new row.
+                <br>3. <strong>Include the OUTPUT column:</strong> Write output messages exactly as formatted in the pseudocode (including spaces and punctuation).
+            </div>
+
+            <button class="accordion">Worked Trace Table Exercise (Click to Expand)</button>
+            <div class="panel">
+                <p style="margin: 10px 0;">Dry run the following pseudocode algorithm with the input sequence: <code>12, 5, 20, 0</code></p>
+                <div class="code-box">
+<span class="kw">DECLARE</span> Total, Num : <span class="type">INTEGER</span>
+Total <span class="op">←</span> <span class="num">0</span>
+<span class="kw">INPUT</span> Num
+
+<span class="kw">WHILE</span> Num <span class="op">&lt;&gt;</span> <span class="num">0</span> <span class="kw">DO</span>
+    <span class="kw">IF</span> Num <span class="op">&gt;</span> <span class="num">10</span> <span class="kw">THEN</span>
+        Total <span class="op">←</span> Total + Num
+    <span class="kw">ENDIF</span>
+    <span class="kw">INPUT</span> Num
+<span class="kw">ENDWHILE</span>
+
+<span class="kw">OUTPUT</span> <span class="str">"Final: "</span>, Total
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Num</th>
+                        <th>Num &gt; 10</th>
+                        <th>Total</th>
+                        <th>OUTPUT</th>
+                    </tr>
+                    <tr>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>0</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>TRUE</td>
+                        <td>12</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>FALSE</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td>TRUE</td>
+                        <td>32</td>
+                        <td>&nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>&nbsp;</td>
+                        <td>&nbsp;</td>
+                        <td>Final: 32</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- ==================== CHAPTER 13 ==================== -->
+        <div id="ch13-types" class="chapter-card ch13">
+            <h2><span>📦</span> Chapter 13: Data Types, Data Structures, and Files</h2>
+
+            <h3>1. Primitive & User-Defined Data Types</h3>
+            <p>Cambridge standard types: <code>INTEGER</code> (whole numbers), <code>REAL</code> (floating point numbers), <code>CHAR</code> (single character), <code>STRING</code> (text sequence), <code>BOOLEAN</code> (<code>TRUE</code> / <code>FALSE</code>), and <code>DATE</code>.</p>
+
+            <button class="accordion">User-Defined Record Types (TYPE ... ENDTYPE)</button>
+            <div class="panel">
+                <p style="margin: 10px 0;">A Composite Data Type grouping multiple related attributes under a single identifier:</p>
+                <div class="code-box">
+<span class="com">// 1. Define the Composite Record Definition</span>
+<span class="kw">TYPE</span> <span class="type">CandidateRecord</span>
+    <span class="kw">DECLARE</span> CandidateID : <span class="type">STRING</span>
+    <span class="kw">DECLARE</span> FullName    : <span class="type">STRING</span>
+    <span class="kw">DECLARE</span> FinalScore  : <span class="type">REAL</span>
+    <span class="kw">DECLARE</span> HasPassed   : <span class="type">BOOLEAN</span>
+<span class="kw">ENDTYPE</span>
+
+<span class="com">// 2. Declare variables and arrays of the custom type</span>
+<span class="kw">DECLARE</span> TopStudent : <span class="type">CandidateRecord</span>
+<span class="kw">DECLARE</span> Cohort     : <span class="kw">ARRAY</span>[<span class="num">1</span>:<span class="num">150</span>] <span class="kw">OF</span> <span class="type">CandidateRecord</span>
+
+<span class="com">// 3. Access individual attributes via the dot operator (.)</span>
+TopStudent.CandidateID <span class="op">←</span> <span class="str">"VN9618"</span>
+TopStudent.FinalScore  <span class="op">←</span> <span class="num">94.5</span>
+TopStudent.HasPassed   <span class="op">←</span> <span class="kw">TRUE</span>
+
+Cohort[<span class="num">1</span>].FullName <span class="op">←</span> <span class="str">"Mai Dang Thanh"</span>
+                </div>
+            </div>
+
+            <!-- ==================== ARRAYS ==================== -->
+            <h3 id="ch13-arrays">2. 1D & 2D Arrays</h3>
+            <div class="keyword-box">
+                <strong>Array Conventions in Cambridge:</strong>
+                <br>• Default indexing is <strong>1-based</strong>: <code>ARRAY[1:50] OF INTEGER</code>.
+                <br>• Syntax requires colon <code>:</code> for ranges and keyword <code>OF</code>: <code>DECLARE Matrix : ARRAY[1:10, 1:8] OF REAL</code>.
+            </div>
+
+            <div class="code-box">
+<span class="com">// 2D Array Traversal Pattern: Row-Major Traversal</span>
+<span class="kw">DECLARE</span> Grid : <span class="kw">ARRAY</span>[<span class="num">1</span>:<span class="num">10</span>, <span class="num">1</span>:<span class="num">8</span>] <span class="kw">OF</span> <span class="type">INTEGER</span>
+<span class="kw">DECLARE</span> Row, Col, Sum : <span class="type">INTEGER</span>
+
+Sum <span class="op">←</span> <span class="num">0</span>
+<span class="kw">FOR</span> Row <span class="op">←</span> <span class="num">1</span> <span class="kw">TO</span> <span class="num">10</span>
+    <span class="kw">FOR</span> Col <span class="op">←</span> <span class="num">1</span> <span class="kw">TO</span> <span class="num">8</span>
+        Grid[Row, Col] <span class="op">←</span> <span class="num">0</span> <span class="com">// Initialization</span>
+        Sum <span class="op">←</span> Sum + Grid[Row, Col]
+    <span class="kw">NEXT</span> Col
+<span class="kw">NEXT</span> Row
+            </div>
+
+            <!-- ==================== SEQUENTIAL FILES ==================== -->
+            <h3 id="ch13-files">3. Sequential Text File Handling</h3>
+            <table>
+                <tr>
+                    <th>File Mode</th>
+                    <th>Action on Non-Existent File</th>
+                    <th>Action on Existing File</th>
+                    <th>Typical Use Case</th>
+                </tr>
+                <tr>
+                    <td><code>READ</code></td>
+                    <td>Generates a Run-time Error</td>
+                    <td>Opens pointer at the beginning of the file</td>
+                    <td>Inspecting data without modification</td>
+                </tr>
+                <tr>
+                    <td><code>WRITE</code></td>
+                    <td>Creates a brand new file</td>
+                    <td><strong>Overwrites and erases</strong> all existing content</td>
+                    <td>Creating fresh reports from scratch</td>
+                </tr>
+                <tr>
+                    <td><code>APPEND</code></td>
+                    <td>Creates a brand new file</td>
+                    <td>Preserves existing data, positions pointer at <strong>end of file</strong></td>
+                    <td>Adding new log entries or customer records</td>
+                </tr>
+            </table>
+
+            <div class="code-box">
+<span class="com">// MASTER TEMPLATE: Sequential File Reading (WHILE NOT EOF)</span>
+<span class="kw">DECLARE</span> RecordLine : <span class="type">STRING</span>
+<span class="kw">DECLARE</span> RecordCount : <span class="type">INTEGER</span>
+
+RecordCount <span class="op">←</span> <span class="num">0</span>
+<span class="kw">OPENFILE</span> <span class="str">"Students.txt"</span> <span class="kw">FOR</span> <span class="kw">READ</span>
+
+<span class="kw">WHILE</span> <span class="kw">NOT</span> <span class="kw">EOF</span>(<span class="str">"Students.txt"</span>) <span class="kw">DO</span>
+    <span class="kw">READFILE</span> <span class="str">"Students.txt"</span>, RecordLine
+    RecordCount <span class="op">←</span> RecordCount + <span class="num">1</span>
+    <span class="kw">OUTPUT</span> <span class="str">"Record #"</span>, RecordCount, <span class="str">": "</span>, RecordLine
+<span class="kw">ENDWHILE</span>
+
+<span class="kw">CLOSEFILE</span> <span class="str">"Students.txt"</span> <span class="com">// MUST CLOSE FILE TO AVOID DATA LOSS!</span>
+            </div>
+
+            <!-- ==================== ADTs ==================== -->
+            <h3 id="ch13-adts">4. Abstract Data Types (Stack, Queue, Linked List)</h3>
+
+            <table>
+                <tr>
+                    <th>Abstract Data Type</th>
+                    <th>Mechanism</th>
+                    <th>Pointers Required</th>
+                    <th>Boundary Conditions</th>
+                </tr>
+                <tr>
+                    <td><strong>STACK</strong></td>
+                    <td><strong>LIFO</strong> (Last In, First Out)</td>
+                    <td><code>TopPointer</code> (points to the newest item). Initialized to <code>0</code>.</td>
+                    <td>
+                        • <strong>Stack Overflow:</strong> <code>TopPointer = MaxSize</code><br>
+                        • <strong>Stack Underflow:</strong> <code>TopPointer = 0</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>LINEAR QUEUE</strong></td>
+                    <td><strong>FIFO</strong> (First In, First Out)</td>
+                    <td>
+                        • <code>FrontPointer</code> (removal index)<br>
+                        • <code>RearPointer</code> (insertion index)
+                    </td>
+                    <td>
+                        • <strong>Queue Full:</strong> <code>RearPointer = MaxSize</code><br>
+                        • <strong>Queue Empty:</strong> <code>FrontPointer = 0</code> (or <code>FrontPointer &gt; RearPointer</code>)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>LINKED LIST</strong></td>
+                    <td>Dynamic linear node structure</td>
+                    <td>
+                        • <code>StartPointer</code> (first data node)<br>
+                        • <code>FreeListPointer</code> (first free node)<br>
+                        • <code>NullPointer</code> = <code>-1</code>
+                    </td>
+                    <td>
+                        • <strong>List Empty:</strong> <code>StartPointer = -1</code><br>
+                        • <strong>List Full:</strong> <code>FreeListPointer = -1</code>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ==================== CHAPTER 14 ==================== -->
+        <div id="ch14-builtins" class="chapter-card ch14">
+            <h2><span>⚙️</span> Chapter 14: Programming Syntax and Master Algorithms</h2>
+
+            <h3>1. Operators & Standard Built-in Functions</h3>
+            <div class="danger-trap">
+                <strong>🚨 CRITICAL OPERATOR SYNTAX:</strong>
+                <br>• <code>DIV</code>: Integer division (returns whole quotient). Example: <code>19 DIV 5 = 3</code>
+                <br>• <code>MOD</code>: Remainder division (returns modulus). Example: <code>19 MOD 5 = 4</code>
+                <br>• <code>&</code>: String concatenation. Example: <code>"Candidate: " & FullName</code>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Description</th>
+                    <th>Example Expression</th>
+                    <th>Evaluated Result</th>
+                </tr>
+                <tr>
+                    <td><code>LENGTH(s)</code></td>
+                    <td>Returns character count of string</td>
+                    <td><code>LENGTH("Computer")</code></td>
+                    <td><code>8</code> (INTEGER)</td>
+                </tr>
+                <tr>
+                    <td><code>LEFT(s, n)</code></td>
+                    <td>Returns leftmost n characters</td>
+                    <td><code>LEFT("SCIENCE", 3)</code></td>
+                    <td><code>"SCI"</code> (STRING)</td>
+                </tr>
+                <tr>
+                    <td><code>RIGHT(s, n)</code></td>
+                    <td>Returns rightmost n characters</td>
+                    <td><code>RIGHT("SCIENCE", 4)</code></td>
+                    <td><code>"ENCE"</code> (STRING)</td>
+                </tr>
+                <tr>
+                    <td><code>MID(s, start, len)</code></td>
+                    <td>Extracts len characters from start position</td>
+                    <td><code>MID("CAMBRIDGE", 4, 3)</code></td>
+                    <td><code>"BRI"</code> (STRING)</td>
+                </tr>
+                <tr>
+                    <td><code>UCASE(s) / LCASE(s)</code></td>
+                    <td>Converts string case</td>
+                    <td><code>UCASE("exam")</code></td>
+                    <td><code>"EXAM"</code> (STRING)</td>
+                </tr>
+                <tr>
+                    <td><code>ASC(c)</code></td>
+                    <td>Returns ASCII integer of character</td>
+                    <td><code>ASC('A')</code></td>
+                    <td><code>65</code> (INTEGER)</td>
+                </tr>
+                <tr>
+                    <td><code>CHR(ascii)</code></td>
+                    <td>Returns character for ASCII code</td>
+                    <td><code>CHR(66)</code></td>
+                    <td><code>'B'</code> (CHAR)</td>
+                </tr>
+                <tr>
+                    <td><code>INT(x)</code></td>
+                    <td>Truncates real number to integer</td>
+                    <td><code>INT(9.87)</code></td>
+                    <td><code>9</code> (INTEGER)</td>
+                </tr>
+                <tr>
+                    <td><code>NUM_TO_STR(n)</code></td>
+                    <td>Converts numeric to string</td>
+                    <td><code>NUM_TO_STR(2026)</code></td>
+                    <td><code>"2026"</code> (STRING)</td>
+                </tr>
+                <tr>
+                    <td><code>STR_TO_NUM(s)</code></td>
+                    <td>Converts string to numeric</td>
+                    <td><code>STR_TO_NUM("45.5")</code></td>
+                    <td><code>45.5</code> (REAL)</td>
+                </tr>
+            </table>
+
+            <!-- ==================== 8 MASTER CODE TEMPLATES ==================== -->
+            <h3 id="ch14-templates">2. The 8 Master Code Templates (Production-Ready Pseudocode)</h3>
+
+            <!-- Template 1: Linear Search -->
+            <button class="accordion">Template 1: Linear Search in 1D Array (Returns Index or -1)</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">FUNCTION</span> LinearSearch(SearchTarget : <span class="type">INTEGER</span>) <span class="kw">RETURNS</span> <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> Index : <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> Found : <span class="type">BOOLEAN</span>
+
+    Found <span class="op">←</span> <span class="kw">FALSE</span>
+    Index <span class="op">←</span> <span class="num">1</span>
+
+    <span class="kw">WHILE</span> (Found = <span class="kw">FALSE</span>) <span class="kw">AND</span> (Index <span class="op">&lt;=</span> MaxSize) <span class="kw">DO</span>
+        <span class="kw">IF</span> Numbers[Index] = SearchTarget <span class="kw">THEN</span>
+            Found <span class="op">←</span> <span class="kw">TRUE</span>
+        <span class="kw">ELSE</span>
+            Index <span class="op">←</span> Index + <span class="num">1</span>
+        <span class="kw">ENDIF</span>
+    <span class="kw">ENDWHILE</span>
+
+    <span class="kw">IF</span> Found = <span class="kw">TRUE</span> <span class="kw">THEN</span>
+        <span class="kw">RETURN</span> Index
+    <span class="kw">ELSE</span>
+        <span class="kw">RETURN</span> -<span class="num">1</span>
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDFUNCTION</span>
+                </div>
+            </div>
+
+            <!-- Template 2: Binary Search -->
+            <button class="accordion">Template 2: Binary Search (Iterative Implementation)</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">FUNCTION</span> BinarySearch(Target : <span class="type">INTEGER</span>) <span class="kw">RETURNS</span> <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> Low, High, Mid : <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> Found : <span class="type">BOOLEAN</span>
+
+    Low <span class="op">←</span> <span class="num">1</span>
+    High <span class="op">←</span> MaxSize
+    Found <span class="op">←</span> <span class="kw">FALSE</span>
+
+    <span class="kw">WHILE</span> (Low <span class="op">&lt;=</span> High) <span class="kw">AND</span> (Found = <span class="kw">FALSE</span>) <span class="kw">DO</span>
+        Mid <span class="op">←</span> (Low + High) <span class="kw">DIV</span> <span class="num">2</span>
+        <span class="kw">IF</span> SortedArray[Mid] = Target <span class="kw">THEN</span>
+            Found <span class="op">←</span> <span class="kw">TRUE</span>
+        <span class="kw">ELSE</span>
+            <span class="kw">IF</span> SortedArray[Mid] <span class="op">&lt;</span> Target <span class="kw">THEN</span>
+                Low <span class="op">←</span> Mid + <span class="num">1</span>
+            <span class="kw">ELSE</span>
+                High <span class="op">←</span> Mid - <span class="num">1</span>
+            <span class="kw">ENDIF</span>
+        <span class="kw">ENDIF</span>
+    <span class="kw">ENDWHILE</span>
+
+    <span class="kw">IF</span> Found = <span class="kw">TRUE</span> <span class="kw">THEN</span>
+        <span class="kw">RETURN</span> Mid
+    <span class="kw">ELSE</span>
+        <span class="kw">RETURN</span> -<span class="num">1</span>
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDFUNCTION</span>
+                </div>
+            </div>
+
+            <!-- Template 3: Optimized Bubble Sort -->
+            <button class="accordion">Template 3: Optimized Bubble Sort with Flag</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">PROCEDURE</span> BubbleSort()
+    <span class="kw">DECLARE</span> i, Boundary, Temp : <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> Swapped : <span class="type">BOOLEAN</span>
+
+    Boundary <span class="op">←</span> MaxSize - <span class="num">1</span>
+    <span class="kw">REPEAT</span>
+        Swapped <span class="op">←</span> <span class="kw">FALSE</span>
+        <span class="kw">FOR</span> i <span class="op">←</span> <span class="num">1</span> <span class="kw">TO</span> Boundary
+            <span class="kw">IF</span> Arr[i] <span class="op">&gt;</span> Arr[i + <span class="num">1</span>] <span class="kw">THEN</span>
+                Temp <span class="op">←</span> Arr[i]
+                Arr[i] <span class="op">←</span> Arr[i + <span class="num">1</span>]
+                Arr[i + <span class="num">1</span>] <span class="op">←</span> Temp
+                Swapped <span class="op">←</span> <span class="kw">TRUE</span>
+            <span class="kw">ENDIF</span>
+        <span class="kw">NEXT</span> i
+        Boundary <span class="op">←</span> Boundary - <span class="num">1</span>
+    <span class="kw">UNTIL</span> Swapped = <span class="kw">FALSE</span>
+<span class="kw">ENDPROCEDURE</span>
+                </div>
+            </div>
+
+            <!-- Template 4: Stack Operations -->
+            <button class="accordion">Template 4: Stack Operations (Push & Pop with Overflow/Underflow)</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">PROCEDURE</span> Push(NewItem : <span class="type">INTEGER</span>)
+    <span class="kw">IF</span> TopPointer = MaxSize <span class="kw">THEN</span>
+        <span class="kw">OUTPUT</span> <span class="str">"Stack Overflow: Cannot push onto full stack!"</span>
+    <span class="kw">ELSE</span>
+        TopPointer <span class="op">←</span> TopPointer + <span class="num">1</span>
+        Stack[TopPointer] <span class="op">←</span> NewItem
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDPROCEDURE</span>
+
+<span class="kw">FUNCTION</span> Pop() <span class="kw">RETURNS</span> <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> PoppedItem : <span class="type">INTEGER</span>
+    <span class="kw">IF</span> TopPointer = <span class="num">0</span> <span class="kw">THEN</span>
+        <span class="kw">OUTPUT</span> <span class="str">"Stack Underflow: Stack is empty!"</span>
+        <span class="kw">RETURN</span> -<span class="num">1</span>
+    <span class="kw">ELSE</span>
+        PoppedItem <span class="op">←</span> Stack[TopPointer]
+        TopPointer <span class="op">←</span> TopPointer - <span class="num">1</span>
+        <span class="kw">RETURN</span> PoppedItem
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDFUNCTION</span>
+                </div>
+            </div>
+
+            <!-- Template 5: Queue Operations -->
+            <button class="accordion">Template 5: Linear Queue (Enqueue & Dequeue)</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">PROCEDURE</span> Enqueue(NewData : <span class="type">STRING</span>)
+    <span class="kw">IF</span> RearPointer = MaxQueueSize <span class="kw">THEN</span>
+        <span class="kw">OUTPUT</span> <span class="str">"Queue Overflow: Queue is full!"</span>
+    <span class="kw">ELSE</span>
+        RearPointer <span class="op">←</span> RearPointer + <span class="num">1</span>
+        Queue[RearPointer] <span class="op">←</span> NewData
+        <span class="kw">IF</span> FrontPointer = <span class="num">0</span> <span class="kw">THEN</span>
+            FrontPointer <span class="op">←</span> <span class="num">1</span>
+        <span class="kw">ENDIF</span>
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDPROCEDURE</span>
+
+<span class="kw">FUNCTION</span> Dequeue() <span class="kw">RETURNS</span> <span class="type">STRING</span>
+    <span class="kw">DECLARE</span> RemovedItem : <span class="type">STRING</span>
+    <span class="kw">IF</span> (FrontPointer = <span class="num">0</span>) <span class="kw">OR</span> (FrontPointer <span class="op">&gt;</span> RearPointer) <span class="kw">THEN</span>
+        <span class="kw">OUTPUT</span> <span class="str">"Queue Underflow: Queue is empty!"</span>
+        <span class="kw">RETURN</span> <span class="str">""</span>
+    <span class="kw">ELSE</span>
+        RemovedItem <span class="op">←</span> Queue[FrontPointer]
+        FrontPointer <span class="op">←</span> FrontPointer + <span class="num">1</span>
+        <span class="kw">RETURN</span> RemovedItem
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDFUNCTION</span>
+                </div>
+            </div>
+
+            <!-- Template 6: String Parsing -->
+            <button class="accordion">Template 6: String Validation (e.g. Validating Format "ST-XXXX")</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">FUNCTION</span> ValidateStudentID(IDString : <span class="type">STRING</span>) <span class="kw">RETURNS</span> <span class="type">BOOLEAN</span>
+    <span class="kw">DECLARE</span> i : <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> CurrentChar : <span class="type">CHAR</span>
+
+    <span class="com">// Check total length must be exactly 7</span>
+    <span class="kw">IF</span> LENGTH(IDString) <span class="op">&lt;&gt;</span> <span class="num">7</span> <span class="kw">THEN</span>
+        <span class="kw">RETURN</span> <span class="kw">FALSE</span>
+    <span class="kw">ENDIF</span>
+
+    <span class="com">// Check prefix "ST-"</span>
+    <span class="kw">IF</span> LEFT(IDString, <span class="num">3</span>) <span class="op">&lt;&gt;</span> <span class="str">"ST-"</span> <span class="kw">THEN</span>
+        <span class="kw">RETURN</span> <span class="kw">FALSE</span>
+    <span class="kw">ENDIF</span>
+
+    <span class="com">// Check remaining 4 characters are all numeric digits ('0' to '9')</span>
+    <span class="kw">FOR</span> i <span class="op">←</span> <span class="num">4</span> <span class="kw">TO</span> <span class="num">7</span>
+        CurrentChar <span class="op">←</span> MID(IDString, i, <span class="num">1</span>)
+        <span class="kw">IF</span> (CurrentChar <span class="op">&lt;</span> <span class="str">'0'</span>) <span class="kw">OR</span> (CurrentChar <span class="op">&gt;</span> <span class="str">'9'</span>) <span class="kw">THEN</span>
+            <span class="kw">RETURN</span> <span class="kw">FALSE</span>
+        <span class="kw">ENDIF</span>
+    <span class="kw">NEXT</span> i
+
+    <span class="kw">RETURN</span> <span class="kw">TRUE</span>
+<span class="kw">ENDFUNCTION</span>
+                </div>
+            </div>
+
+            <!-- Template 7: File Aggregation -->
+            <button class="accordion">Template 7: File Processing, Counting & Highest Value Calculation</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">PROCEDURE</span> ProcessExamFile()
+    <span class="kw">DECLARE</span> LineText : <span class="type">STRING</span>
+    <span class="kw">DECLARE</span> Score, MaxScore, TotalScore, Count : <span class="type">INTEGER</span>
+
+    MaxScore <span class="op">←</span> -<span class="num">1</span>
+    TotalScore <span class="op">←</span> <span class="num">0</span>
+    Count <span class="op">←</span> <span class="num">0</span>
+
+    <span class="kw">OPENFILE</span> <span class="str">"Results.txt"</span> <span class="kw">FOR</span> <span class="kw">READ</span>
+    <span class="kw">WHILE</span> <span class="kw">NOT</span> <span class="kw">EOF</span>(<span class="str">"Results.txt"</span>) <span class="kw">DO</span>
+        <span class="kw">READFILE</span> <span class="str">"Results.txt"</span>, LineText
+        Score <span class="op">←</span> STR_TO_NUM(LineText)
+        Count <span class="op">←</span> Count + <span class="num">1</span>
+        TotalScore <span class="op">←</span> TotalScore + Score
+        <span class="kw">IF</span> Score <span class="op">&gt;</span> MaxScore <span class="kw">THEN</span>
+            MaxScore <span class="op">←</span> Score
+        <span class="kw">ENDIF</span>
+    <span class="kw">ENDWHILE</span>
+    <span class="kw">CLOSEFILE</span> <span class="str">"Results.txt"</span>
+
+    <span class="kw">IF</span> Count <span class="op">&gt;</span> <span class="num">0</span> <span class="kw">THEN</span>
+        <span class="kw">OUTPUT</span> <span class="str">"Candidates Processed: "</span>, Count
+        <span class="kw">OUTPUT</span> <span class="str">"Highest Score: "</span>, MaxScore
+        <span class="kw">OUTPUT</span> <span class="str">"Average Score: "</span>, TotalScore / Count
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDPROCEDURE</span>
+                </div>
+            </div>
+
+            <!-- Template 8: Linked List Traversal -->
+            <button class="accordion">Template 8: Linked List Traversal & Output</button>
+            <div class="panel">
+                <div class="code-box">
+<span class="kw">PROCEDURE</span> TraverseLinkedList()
+    <span class="kw">DECLARE</span> CurrentPointer : <span class="type">INTEGER</span>
+
+    CurrentPointer <span class="op">←</span> StartPointer
+    <span class="kw">WHILE</span> CurrentPointer <span class="op">&lt;&gt;</span> -<span class="num">1</span> <span class="kw">DO</span>
+        <span class="kw">OUTPUT</span> ListData[CurrentPointer]
+        CurrentPointer <span class="op">←</span> ListPointer[CurrentPointer]
+    <span class="kw">ENDWHILE</span>
+<span class="kw">ENDPROCEDURE</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== CHAPTER 15 ==================== -->
+        <div id="ch15-pdlc" class="chapter-card ch15">
+            <h2><span>🔄</span> Chapter 15: Software Engineering & Quality Assurance</h2>
+
+            <h3>1. The 5 Stages of the PDLC</h3>
+            <table>
+                <tr>
+                    <th>PDLC Stage</th>
+                    <th>Core Focus & Fact-Finding Activities</th>
+                    <th>Deliverables / Output Documentation</th>
+                </tr>
+                <tr>
+                    <td><strong>1. Analysis</strong></td>
+                    <td>Fact-finding via Interviews, Questionnaires, Document Inspection, Observation; Feasibility study.</td>
+                    <td>Requirements Specification Document.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Design</strong></td>
+                    <td>Creating Structure Charts, Flowcharts, Pseudocode algorithms, ER diagrams, Screen layouts, Test Plans.</td>
+                    <td>Program Design Specification, Test Plan.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Coding</strong></td>
+                    <td>Writing executable modular source code using programming languages; peer reviews.</td>
+                    <td>Program Source Code, Module Units.</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Testing</strong></td>
+                    <td>Executing code against comprehensive test cases using diverse Test Data to identify and resolve defects.</td>
+                    <td>Test Results, Defect / Bug Logs.</td>
+                </tr>
+                <tr>
+                    <td><strong>5. Maintenance</strong></td>
+                    <td>Post-deployment repairs, adapting to environmental changes, or optimizing functionality.</td>
+                    <td>Software Patches, Maintenance Logs.</td>
+                </tr>
+            </table>
+
+            <button class="accordion">Software Development Models Comparison (Waterfall vs Iterative vs RAD)</button>
+            <div class="panel">
+                <br>
+                <strong>1. Waterfall Model (Linear-Sequential):</strong>
+                <br>• Each phase must be 100% completed before the subsequent phase commences.
+                <br>• <em>Strengths:</em> Highly structured, disciplined milestones, easy to manage and document.
+                <br>• <em>Weaknesses:</em> Extremely inflexible to change; working software is delivered very late in the schedule.
+                <br><br>
+                <strong>2. Iterative Model:</strong>
+                <br>• Develops a barebones version initially and refines it through repeated cycles of design, code, and test.
+                <br><br>
+                <strong>3. RAD (Rapid Application Development):</strong>
+                <br>• Emphasizes rapid prototyping and frequent user feedback over heavy upfront documentation.
+                <br>• Ideal for projects with urgent deadlines and volatile client requirements.
+                <br><br>
+            </div>
+
+            <!-- ==================== 3 ERROR TYPES ==================== -->
+            <h3 id="ch15-errors">2. The 3 Types of Program Errors</h3>
+            <table>
+                <tr>
+                    <th style="width: 20%;">Error Category</th>
+                    <th style="width: 32%;">Cambridge Mark Scheme Definition</th>
+                    <th style="width: 24%;">Concrete Code Example</th>
+                    <th style="width: 24%;">Detection Mechanism</th>
+                </tr>
+                <tr>
+                    <td><strong>1. Syntax Error</strong></td>
+                    <td>A violation of the grammatical rules of the programming language.</td>
+                    <td>Typo in keyword: <code>WGILE</code> instead of <code>WHILE</code>; missing <code>ENDIF</code>; unbalanced parenthesis.</td>
+                    <td>Detected automatically by the <strong>Compiler or Interpreter</strong> during code translation.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Run-time Error</strong></td>
+                    <td>An error that occurs during program execution causing the software to <strong>crash or abort abnormally</strong>.</td>
+                    <td>Division by zero; array index out of bounds; file not found on disk.</td>
+                    <td>Detected while running; mitigated using error handling / exception routines.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Logic Error</strong></td>
+                    <td>A flaw in algorithm design that allows the program to run completely without crashing, but generates <strong>incorrect output</strong>.</td>
+                    <td>Using <code>+</code> instead of <code>*</code>; off-by-one boundary (<code>&lt;</code> instead of <code>&lt;=</code>); incorrect discount calculation.</td>
+                    <td>Detected via <strong>Dry-runs (Trace Tables)</strong>, Walkthroughs, and systematic Test Data.</td>
+                </tr>
+            </table>
+
+            <!-- ==================== TESTING & TEST DATA ==================== -->
+            <h3 id="ch15-testing">3. Testing Strategies & Test Data Design</h3>
+            <div class="keyword-box">
+                <strong>Testing Strategies:</strong>
+                <br>• <strong>Dry run:</strong> Manual paper execution using a <strong>Trace Table</strong> without running code on a computer.
+                <br>• <strong>Walkthrough:</strong> A formal peer-review meeting where the programmer guides colleagues through algorithm logic line by line.
+                <br>• <strong>White-box testing:</strong> Testing based on thorough knowledge of the <strong>internal source code structure</strong>. Every path, branch, and loop is exercised.
+                <br>• <strong>Black-box testing:</strong> Testing based purely on <strong>functional requirements and specification</strong> without examining internal code paths.
+                <br>• <strong>Stub testing:</strong> Using dummy placeholder subroutines (stubs) returning mock data to test higher-level modules before lower-level modules are written.
+            </div>
+
+            <div class="danger-trap">
+                <strong>🚨 TEST DATA DESIGN MATRIX: GUARANTEED EXAM QUESTION (4 TO 6 MARKS)</strong>
+                <br>Consider an input field accepting candidate Age in the valid range of <strong>11 to 18 inclusive</strong>:
+            </div>
+
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Cambridge Definition</th>
+                    <th>Example Values for [11 .. 18]</th>
+                    <th>Expected System Reaction</th>
+                </tr>
+                <tr>
+                    <td><strong>Normal Data</strong></td>
+                    <td>Valid data falling safely within the permissible boundaries.</td>
+                    <td><code>14</code>, <code>15</code>, <code>16</code></td>
+                    <td>Accepted and processed normally.</td>
+                </tr>
+                <tr>
+                    <td><strong>Boundary / Extreme Data</strong></td>
+                    <td>Valid data located at the <strong>exact outer limits (edges)</strong> of the allowed range.</td>
+                    <td><code>11</code> (lower limit) and <code>18</code> (upper limit)</td>
+                    <td>Accepted and processed normally.</td>
+                </tr>
+                <tr>
+                    <td><strong>Abnormal / Erroneous Data</strong></td>
+                    <td>Invalid data completely outside the acceptable range or of incorrect data type.</td>
+                    <td><code>10</code>, <code>19</code>, <code>-5</code>, <code>"Fifteen"</code></td>
+                    <td>Rejected with an informative error message.</td>
+                </tr>
+            </table>
+
+            <!-- ==================== MAINTENANCE ==================== -->
+            <h3 id="ch15-maint">4. Software Maintenance Categories</h3>
+            <table>
+                <tr>
+                    <th>Maintenance Category</th>
+                    <th>Core Objective</th>
+                    <th>Realistic Exam Scenario</th>
+                </tr>
+                <tr>
+                    <td><strong>Corrective Maintenance</strong></td>
+                    <td>Repairing <strong>bugs and faults</strong> discovered by users after the software has been deployed into production.</td>
+                    <td>Users report that entering an apostrophe in an address crashes the system; engineers release a bugfix patch.</td>
+                </tr>
+                <tr>
+                    <td><strong>Adaptive Maintenance</strong></td>
+                    <td>Modifying software to accommodate <strong>external environmental changes</strong> (new OS, new legislation, hardware migration).</td>
+                    <td>The government alters VAT tax rates from 10% to 8%; or the firm upgrades all desktop computers to Windows 11.</td>
+                </tr>
+                <tr>
+                    <td><strong>Perfective Maintenance</strong></td>
+                    <td><strong>Improving performance</strong>, enhancing speed, or adding convenience features even when no defects exist.</td>
+                    <td>Optimizing the search algorithm to reduce query response from 3 seconds to 0.2 seconds; introducing a Dark Mode theme.</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ==================== EXAM TRAPS ==================== -->
+        <div id="traps" class="chapter-card traps">
+            <h2><span>🚨</span> The 10 Fatal Exam Traps (Avoid Costly Mistakes on Paper 2)</h2>
+
+            <ul class="checklist">
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Trap 1: Using "=" for Variable Assignment instead of "←"</strong>
+                        <br><span style="color: #64748b;">In Cambridge Pseudocode, variable assignment MUST use the arrow: <code>Counter ← Counter + 1</code>. The equals sign <code>=</code> is strictly reserved for equality comparisons inside <code>IF</code> conditions.</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Trap 2: Forgetting "RETURNS" in FUNCTION Header or "RETURN" in Body</strong>
+                        <br><span style="color: #64748b;">Functions must state return type in the header: <code>FUNCTION Name(...) RETURNS DataType</code> and execute <code>RETURN Value</code>. Leaving either out loses the syntax mark.</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Trap 3: Omitting CLOSEFILE</strong>
+                        <br><span style="color: #64748b;">Whenever you write <code>OPENFILE</code>, you must remember <code>CLOSEFILE "Data.txt"</code> before exiting the subroutine.</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Trap 4: Misunderstanding the MID Function Arguments</strong>
+                        <br><span style="color: #64748b;">Cambridge <code>MID</code> syntax is <code>MID(string, start_index, length)</code>, NOT (start, end). For example, <code>MID("CAMBRIDGE", 4, 3)</code> returns <code>"BRI"</code> (3 characters starting at index 4).</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Trap 5: Confusing Boundary Data with Abnormal Data</strong>
+                        <br><span style="color: #64748b;">For range [1 .. 50]: Boundary Data MUST BE VALID edge values (<code>1</code> and <code>50</code>). Writing <code>0</code> or <code>51</code> as boundary values is incorrect; they are abnormal!</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Trap 6: Using Python Keywords in Cambridge Pseudocode</strong>
+                        <br><span style="color: #64748b;">Never write <code>def</code>, <code>len()</code>, <code>print()</code>, <code>//</code>, <code>==</code>, or <code>str.lower()</code>. Always write standard Cambridge pseudocode: <code>PROCEDURE / FUNCTION</code>, <code>LENGTH()</code>, <code>OUTPUT</code>, <code>DIV</code>, <code>=</code>, and <code>LCASE()</code>.</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Trap 7: Incorrect Array Declaration Syntax</strong>
+                        <br><span style="color: #64748b;">The required syntax is: <code>DECLARE ArrName : ARRAY[1:50] OF INTEGER</code>. Note the colon <code>:</code> after the identifier and the keyword <code>OF DataType</code>.</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Trap 8: Unlabeled Decision Exits in Flowcharts</strong>
+                        <br><span style="color: #64748b;">Every decision diamond in a flowchart MUST have its outgoing lines explicitly labeled <code>YES</code> and <code>NO</code> (or <code>TRUE</code> and <code>FALSE</code>). Unlabeled paths lose full logic marks.</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Trap 9: Using Parallelogram for Internal Calculations</strong>
+                        <br><span style="color: #64748b;">Parallelograms are strictly for <code>INPUT</code> and <code>OUTPUT</code>. Any mathematical calculation, count increment, or variable assignment must use a <strong>Rectangle (Process)</strong>.</span>
+                    </div>
+                </li>
+                <li>
+                    <input type="checkbox" checked disabled>
+                    <div>
+                        <strong>Trap 10: Writing Lowercase Pseudocode Keywords</strong>
+                        <br><span style="color: #64748b;">Cambridge mark schemes require all syntax keywords to be capitalized: <code>DECLARE</code>, <code>IF</code>, <code>THEN</code>, <code>ELSE</code>, <code>ENDIF</code>, <code>WHILE</code>, <code>DO</code>, <code>ENDWHILE</code>.</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ==================== REVISION CHECKLIST ==================== -->
+        <div id="checklist" class="chapter-card">
+            <h2><span>✅</span> Paper 2 Final Readiness Self-Checklist</h2>
+            <p>Go through each exam skill below. If you can confidently perform it, check it off:</p>
+
+            <ul class="checklist">
+                <li>
+                    <input type="checkbox">
+                    <div><strong>I can define Abstraction and Decomposition using Cambridge syllabus keywords.</strong></div>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <div><strong>I can identify and draw all 6 Flowchart symbols (Terminator, Process, I/O, Decision, Subroutine, Connector) and convert flowcharts to pseudocode.</strong></div>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <div><strong>I know the 6 Structure Chart symbols including Data Couple (○─→) and Control Flag (●─→).</strong></div>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <div><strong>I can thoroughly explain the difference between BYVAL and BYREF parameter passing.</strong></div>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <div><strong>I can declare and traverse 1D and 2D arrays and user-defined Record TYPEs.</strong></div>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <div><strong>I can write sequential file handling algorithms using OPENFILE, WHILE NOT EOF, and CLOSEFILE.</strong></div>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <div><strong>I know the algorithms for Linear Search, Binary Search, Bubble Sort, Stack Push/Pop, and Queue Enqueue/Dequeue.</strong></div>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <div><strong>I can accurately dry-run an algorithm using a Trace Table without skipping steps.</strong></div>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <div><strong>I can distinguish Syntax, Run-time, and Logic errors and design Normal, Boundary, and Abnormal test data.</strong></div>
+                </li>
+                <li>
+                    <input type="checkbox">
+                    <div><strong>I know the 3 types of Software Maintenance (Corrective, Adaptive, Perfective).</strong></div>
+                </li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; margin-bottom: 30px;">
+            <p style="color: var(--text-muted); font-size: 1.15rem; font-weight: 600;">
+                🚀 CAMBRIDGE 9618 PAPER 2 COMPREHENSIVE MASTER REVISION GUIDE 🚀
+            </p>
+            <p style="color: var(--secondary); font-size: 1.35rem; font-weight: 800; margin-top: 8px;">
+                Master Every Pseudocode Keyword, Flowchart Symbol & Mark Scheme Concept for Grade A*! 🥇
+            </p>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT FOR ACCORDIONS & SIDEBAR HIGHLIGHTING -->
+    <script>
+        // Accordion functionality
+        const accordions = document.querySelectorAll('.accordion');
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = (panel.scrollHeight + 80) + "px";
+                }
+            });
+        });
+
+        // Sidebar active link highlighting on scroll
+        const sections = document.querySelectorAll('.chapter-card, .meta-banner');
+        const navLinks = document.querySelectorAll('.sidebar ul li a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 140) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

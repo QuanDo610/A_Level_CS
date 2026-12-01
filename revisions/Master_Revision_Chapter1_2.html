@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Master Revision: Chapters 1 & 2</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+.container { max-width: 1050px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* NAV BAR */
+.nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; position: sticky; top: 10px; z-index: 100; background: var(--bg); padding: 6px 0; }
+.tab-btn { background: var(--card-bg); border: 1.5px solid var(--border); padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; color: var(--text-muted); font-size: 14px; }
+.tab-btn.active { background: var(--primary-light); color: white; border-color: var(--primary-light); box-shadow: 0 4px 10px rgba(37,99,235,0.25); }
+
+/* CONTENT SECTION */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & BOXES */
+.card { background: var(--card-bg); border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
+
+/* HIGHLIGHT STYLES */
+.kw-red { color: var(--accent-red); font-weight: 800; }
+.kw-green { color: var(--accent-green); font-weight: 800; }
+.kw-blue { color: var(--primary-light); font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-trap { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-ms { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+/* TABLE */
+.revision-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+.revision-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
+.revision-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+.revision-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CASE STUDIES */
+.case-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin: 12px 0; }
+.score-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>📖 Cambridge AS Level Computer Science (9618): Master Revision</h1>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Comprehensive Knowledge Synthesizer • Chapters 1 & 2</div>
+    <div class="header-meta">
+      <span class="meta-tag">📚 Coursebook Chapters 1 & 2</span>
+      <span class="meta-tag">🏛️ Past Papers & Mark Schemes (2024–2026)</span>
+      <span class="meta-tag">🎯 Key Terms Highlighted</span>
+      <span class="meta-tag">🔍 Examiner Point Breakdown</span>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('ch1')">📘 Chapter 1: Information Representation</button>
+    <button class="tab-btn" onclick="showTab('ch2')">🌐 Chapter 2: Communication & Networks</button>
+    <button class="tab-btn" onclick="showTab('cases')">⚖️ Examiner Marking Case Studies</button>
+    <button class="tab-btn" onclick="showTab('formulas')">📐 Formula & Unit Cheatsheet</button>
+  </div>
+
+  <!-- ==================== TAB 1: CHAPTER 1 ==================== -->
+  <div id="tab-ch1" class="tab-content active">
+    
+    <!-- 1. Number Systems -->
+    <div class="card">
+      <h2>1. Number Systems & Binary Data</h2>
+      
+      <h3>A. Hexadecimal Notation</h3>
+      <p>Computers process pure binary, but computer scientists write in hexadecimal because:</p>
+      <ul>
+        <li>It is <span class="highlight-term">much more compact</span> than binary (1 hex digit = <span class="kw-blue">4 bits / 1 nibble</span>).</li>
+        <li>It is <span class="ms-point">easier for humans to read, write, and debug</span> memory dumps and error codes.</li>
+        <li>It significantly <span class="ms-point">reduces human transcription errors</span> when copying long bit strings.</li>
+      </ul>
+
+      <h3>B. Two's Complement (Signed Integers)</h3>
+      <ul>
+        <li><strong>Formation Method:</strong> Invert all bits (One's complement) and <span class="kw-red">add 1</span> to the result.</li>
+        <li><strong>8-bit Dynamic Range:</strong> From <span class="kw-red">-128</span> to <span class="kw-green">+127</span> (General $n$-bit formula: <span class="kw-blue">\(-2^{n-1}\) to \(+2^{n-1}-1\)</span>).</li>
+        <li><strong>Arithmetic Overflow:</strong> Occurs when the result of an addition <span class="highlight-term">exceeds the allocated bit width</span>, corrupting the <span class="kw-red">Most Significant Bit (Sign Bit / MSB)</span>.</li>
+      </ul>
+
+      <div class="callout-trap">
+        ⚠️ <strong>CAMBRIDGE EXAM TRAP - Overflow:</strong> If the question asks *"Explain what causes an overflow error"*, you must write:
+        <br>1. The arithmetic sum <span class="ms-point">exceeds the maximum positive or negative limit</span> of the allocated bit storage [1].
+        <br>2. A carry bit is produced into the <span class="ms-point">Most Significant Bit (sign bit)</span>, causing the sign to become incorrect [1].
+      </div>
+
+      <h3>C. Binary Coded Decimal (BCD)</h3>
+      <ul>
+        <li>Each denary digit (0–9) is encoded individually into a <span class="kw-blue">4-bit nibble</span> (0000 to 1001).</li>
+        <li><strong>Applications:</strong> <span class="ms-point">7-segment digital displays</span> (digital clocks, calculators) and <span class="ms-point">financial calculations</span> (avoids fractional rounding errors caused by floating-point binary).</li>
+        <li><strong>Addition Correction Rule:</strong> If a nibble sum is <span class="kw-red">> 9 (1001)</span> or generates a carry, <span class="kw-red">add 0110 (denary 6)</span> to that nibble.</li>
+      </ul>
+    </div>
+
+    <!-- 2. Text Representation -->
+    <div class="card">
+      <h2>2. Character Sets: ASCII vs UNICODE</h2>
+      <table class="revision-table">
+        <tr>
+          <th>Feature</th>
+          <th>ASCII (Standard & Extended)</th>
+          <th>UNICODE (UTF-8, UTF-16, UTF-32)</th>
+        </tr>
+        <tr>
+          <td><strong>Bit Width</strong></td>
+          <td><span class="kw-red">7 bits</span> (128 chars) or <span class="kw-red">8 bits</span> (256 chars)</td>
+          <td><span class="kw-green">1 to 4 bytes (8 to 32 bits)</span> per character</td>
+        </tr>
+        <tr>
+          <td><strong>Language Scope</strong></td>
+          <td>Limited to <span class="highlight-term">English alphabet, digits, punctuation</span></td>
+          <td><span class="ms-point">All world languages, historical scripts, symbols, and emojis</span></td>
+        </tr>
+        <tr>
+          <td><strong>Storage Impact</strong></td>
+          <td>Very compact (1 byte per char)</td>
+          <td>Larger file size / consumes more bandwidth</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 3. Images: Bitmap vs Vector -->
+    <div class="card">
+      <h2>3. Image Representation: Bitmap vs Vector Graphics</h2>
+      
+      <table class="revision-table">
+        <tr>
+          <th>Dimension</th>
+          <th>Bitmap Graphics</th>
+          <th>Vector Graphics</th>
+        </tr>
+        <tr>
+          <td><strong>Structure</strong></td>
+          <td>Composed of a <span class="kw-blue">2D grid/matrix of pixels</span></td>
+          <td>Composed of <span class="ms-point">geometric objects / shapes</span></td>
+        </tr>
+        <tr>
+          <td><strong>Storage Method</strong></td>
+          <td>Stores the binary colour code of every individual pixel</td>
+          <td>Stores a <span class="ms-point">drawing list with mathematical formulas and properties</span> (coordinates, stroke, fill colour, radius)</td>
+        </tr>
+        <tr>
+          <td><strong>Rescaling</strong></td>
+          <td><span class="kw-red">Pixelates / loses sharpness</span> when enlarged</td>
+          <td><span class="kw-green">Scales infinitely without quality loss</span> (dimensions recalculated mathematically)</td>
+        </tr>
+        <tr>
+          <td><strong>File Size</strong></td>
+          <td>Larger file size (proportional to resolution & depth)</td>
+          <td>Generally much smaller file size for logos/drawings</td>
+        </tr>
+      </table>
+
+      <h3>File Header in Bitmap Files</h3>
+      <p>Stores essential <span class="kw-blue">metadata</span> that informs image software how to interpret raw pixel bytes:</p>
+      <ul>
+        <li><span class="ms-point">Image dimensions / Resolution</span> (Width × Height in pixels)</li>
+        <li><span class="ms-point">Colour depth</span> (bits per pixel - bpp)</li>
+        <li><span class="ms-point">Compression format type</span></li>
+      </ul>
+    </div>
+
+    <!-- 4. Sound & Compression -->
+    <div class="card">
+      <h2>4. Sound Digitisation & Data Compression</h2>
+
+      <h3>A. Sound Digitisation Process</h3>
+      <ol style="margin-left: 20px;">
+        <li>Microphone converts acoustic sound waves into an <span class="kw-blue">analogue electrical voltage</span>.</li>
+        <li><strong>Band-limiting filter:</strong> Removes inaudible high frequencies above the limit to <span class="kw-red">prevent aliasing / distortion</span>.</li>
+        <li><strong>Analogue-to-Digital Converter (ADC):</strong> <span class="ms-point">Samples the amplitude</span> of the wave at regular time intervals and converts it into <span class="ms-point">discrete binary integers</span>.</li>
+      </ol>
+
+      <div class="callout-rule">
+        📐 <strong>NYQUIST'S THEOREM:</strong> The sampling rate must be <span class="kw-red">at least twice (≥ 2×) the highest frequency</span> present in the audio signal to enable accurate reproduction without aliasing distortion.
+      </div>
+
+      <h3>B. Lossless vs Lossy Compression</h3>
+      <table class="revision-table">
+        <tr>
+          <th>Feature</th>
+          <th>Lossless Compression (RLE, Huffman)</th>
+          <th>Lossy Compression (JPEG, MP3, MP4)</th>
+        </tr>
+        <tr>
+          <td><strong>Mechanism</strong></td>
+          <td>Reduces file size <span class="kw-green">WITHOUT losing any original data</span> (100% exact reconstruction)</td>
+          <td><span class="kw-red">Permanently discards</span> redundant or imperceptible data</td>
+        </tr>
+        <tr>
+          <td><strong>Mandatory Use Cases</strong></td>
+          <td><span class="highlight-term">Executable program code (.exe, .py), text files, financial records</span></td>
+          <td>Streaming video, music streaming (MP3), photographs (JPEG)</td>
+        </tr>
+        <tr>
+          <td><strong>Why Lossy Fails for Text/Code</strong></td>
+          <td colspan="2"><span class="kw-red">In text or code, losing any character or altering binary bits causes syntax errors, corrupted words, or fatal execution crashes!</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: CHAPTER 2 ==================== -->
+  <div id="tab-ch2" class="tab-content">
+    
+    <!-- 1. Network Models -->
+    <div class="card">
+      <h2>1. Network Models & Architecture</h2>
+
+      <h3>A. Client-Server vs Peer-to-Peer (P2P)</h3>
+      <table class="revision-table">
+        <tr>
+          <th>Feature</th>
+          <th>Client-Server Architecture</th>
+          <th>Peer-to-Peer (P2P) Architecture</th>
+        </tr>
+        <tr>
+          <td><strong>Control & Privilege</strong></td>
+          <td><span class="kw-blue">Central server</span> controls resources and user access; clients make requests</td>
+          <td>Every workstation (node) has <span class="ms-point">equal privilege</span> and acts as both client & server</td>
+        </tr>
+        <tr>
+          <td><strong>Security & Backup</strong></td>
+          <td><span class="kw-green">Centralised security management & centralised backups</span> on server</td>
+          <td>Decentralised; backups and security must be managed individually on every node</td>
+        </tr>
+        <tr>
+          <td><strong>Traffic Distribution</strong></td>
+          <td>Server bandwidth can become a <span class="kw-red">bottleneck</span> during heavy traffic</td>
+          <td><span class="ms-point">Files download in parallel chunks from multiple peers</span>, eliminating bottlenecks</td>
+        </tr>
+      </table>
+
+      <h3>B. Thin-Client vs Thick-Client</h3>
+      <ul>
+        <li><strong>Thin-Client:</strong> Relies almost entirely on the <span class="ms-point">central server for processing power, software execution, and primary storage</span>. Local machine is low-cost with minimal specs.</li>
+        <li><strong>Thick-Client:</strong> High-performance local workstation that <span class="kw-blue">executes software and processes data locally</span> with standalone capability.</li>
+      </ul>
+    </div>
+
+    <!-- 2. Hardware & CSMA/CD -->
+    <div class="card">
+      <h2>2. LAN Hardware & Ethernet CSMA/CD Protocol</h2>
+
+      <h3>A. Network Switch vs Hub</h3>
+      <p>A <strong>Switch</strong> inspects incoming packet <span class="ms-point">destination MAC addresses</span> and forwards frames <span class="kw-green">exclusively to the specific recipient port</span>. It establishes <span class="kw-blue">dedicated point-to-point, full-duplex links</span>, entirely eliminating packet collisions.</p>
+
+      <h3>B. CSMA/CD Protocol (Carrier Sense Multiple Access with Collision Detection)</h3>
+      <p>Used on legacy half-duplex shared Ethernet bus networks:</p>
+      <ol style="margin-left: 20px;">
+        <li><strong>Carrier Sense:</strong> Node <span class="ms-point">listens to line voltage</span> before transmitting.</li>
+        <li><strong>Transmission:</strong> Transmits if line is idle; waits if busy.</li>
+        <li><strong>Collision Detection:</strong> Node continues listening for voltage spikes while transmitting.</li>
+        <li><strong>Action on Collision:</strong> 
+          <br>• <span class="kw-red">Halts transmission immediately</span> [1].
+          <br>• Broadcasts a <span class="kw-red">Jamming Signal</span> to alert all nodes [1].
+          <br>• Waits for a <span class="kw-blue">random backoff time period</span> before re-sensing carrier [1].
+        </li>
+      </ol>
+
+      <div class="callout-rule">
+        💡 <strong>WHY SWITCHED NETWORKS DO NOT NEED CSMA/CD:</strong> Modern switches create isolated point-to-point channels operating in <span class="kw-green">Full-Duplex mode</span> (simultaneous two-way traffic) &rarr; <span class="kw-red">Collisions cannot physically occur!</span>
+      </div>
+    </div>
+
+    <!-- 3. Transmission Media & Satellites -->
+    <div class="card">
+      <h2>3. Transmission Media & Satellite Latency</h2>
+
+      <table class="revision-table">
+        <tr>
+          <th>Transmission Medium</th>
+          <th>Bandwidth Capacity</th>
+          <th>Signal Attenuation</th>
+          <th>Electromagnetic Interference (EMI)</th>
+        </tr>
+        <tr>
+          <td><strong>Fibre-Optic Cable</strong></td>
+          <td><span class="kw-green">Immense / Highest Bandwidth</span></td>
+          <td><span class="kw-green">Very Low over long distances</span></td>
+          <td><span class="kw-green">100% Immune to EMI</span></td>
+        </tr>
+        <tr>
+          <td><strong>Twisted-Pair Copper</strong></td>
+          <td>Moderate Bandwidth</td>
+          <td>High Attenuation over distance</td>
+          <td><span class="kw-red">Susceptible to EMI & Cross-talk</span></td>
+        </tr>
+      </table>
+
+      <h3>GEO vs LEO Satellites</h3>
+      <ul>
+        <li><strong>Geostationary (GEO, ~35,786 km):</strong> Orbits at Earth's exact rotation rate; appears stationary; 3 satellites cover the globe; <span class="kw-red">High Latency</span> (~240ms round-trip delay).</li>
+        <li><strong>Low Earth Orbit (LEO, &lt; 2,000 km):</strong> Rapid orbit; <span class="kw-green">Extremely Low Latency</span>; requires constellations of 50+ satellites for continuous broadband coverage.</li>
+      </ul>
+    </div>
+
+    <!-- 4. Streaming, IP & DNS -->
+    <div class="card">
+      <h2>4. Bit Streaming, IP Addressing (CIDR), NAT & DNS</h2>
+
+      <h3>A. Media Buffer Dynamics</h3>
+      <ul>
+        <li><strong>Buffer Function:</strong> A reserved memory block that <span class="ms-point">temporarily stores pre-downloaded media frames to absorb network jitter</span> (speed fluctuations).</li>
+        <li><strong>Low-Water Mark:</strong> When buffer drops to this point, player <span class="kw-red">requests server to accelerate delivery</span>. If depleted to 0, playback <span class="kw-red">freezes (buffering)</span>.</li>
+        <li><strong>High-Water Mark:</strong> Prevents buffer memory overflow by <span class="kw-blue">pausing incoming download</span> until playback catches up.</li>
+      </ul>
+
+      <h3>B. IP Addressing & CIDR Subnetting</h3>
+      <ul>
+        <li><strong>IPv4 (32 bits):</strong> 4 dotted-decimal bytes (e.g. `192.168.1.1`). Split into <span class="kw-blue">NetID</span> and <span class="kw-green">HostID</span>.</li>
+        <li><strong>CIDR Prefix (/26):</strong> Indicates 26 bits for NetID. Remaining bits ($32 - 26 = 6$ bits) are for HostIDs &rarr; <span class="kw-blue">\(2^6 = 64\) total IP addresses</span> (62 usable).</li>
+        <li><strong>IPv6 (128 bits):</strong> Written as <span class="kw-green">8 groups of 4 hexadecimal characters</span> separated by colons. Resolves IPv4 exhaustion.</li>
+      </ul>
+
+      <h3>C. Network Address Translation (NAT)</h3>
+      <p>Translates multiple <span class="highlight-term">private non-routable IP addresses</span> on a LAN into a single <span class="ms-point">public routable IP address</span> on the Internet.</p>
+      <ul>
+        <li><span class="ms-point">Conserves scarce public IPv4 addresses</span>.</li>
+        <li><span class="ms-point">Conceals internal private IP topology</span> from external hackers (enhances security).</li>
+      </ul>
+
+      <h3>D. Domain Name System (DNS) Resolution Steps</h3>
+      <ol style="margin-left: 20px;">
+        <li>Browser sends domain lookup query (URL) to the <span class="kw-blue">local recursive DNS resolver</span>.</li>
+        <li>Resolver queries hierarchical database servers: <span class="ms-point">Root Server &rarr; TLD Server (.org) &rarr; Authoritative DNS Server</span>.</li>
+        <li>Authoritative server returns the matching <span class="kw-green">numeric IP address</span> back to the browser.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: CASE STUDIES ==================== -->
+  <div id="tab-cases" class="tab-content">
+    <div class="card">
+      <h2>Examiner Marking Breakdown: Why Students Earn or Lose Marks</h2>
+
+      <!-- Case 1 -->
+      <div class="case-card">
+        <h3>Question: "Explain why lossy compression is unsuitable for program files." [2 Marks]</h3>
+        <div>
+          <span class="score-badge badge-0">0 / 2 Marks (Vague):</span>
+          <p><em>"Because the program will not work when compressed."</em></p>
+          <small style="color: #64748b;">(Examiner Comment: No technical terminology. Fails to describe lossy compression mechanism).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-50">1 / 2 Marks (Partial Credit):</span>
+          <p><em>"Lossy compression permanently deletes data from the file."</em></p>
+          <small style="color: #64748b;">(Examiner Comment: Correctly states permanent data removal [1], but misses the exact consequence on code syntax/execution).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-100">2 / 2 Marks (Full Credit):</span>
+          <p><em>"1. Lossy compression permanently discards/deletes original data [1].<br>2. In program code, altering or losing any binary bits results in fatal syntax errors or corrupted instructions (lossless is required for 100% exact reproduction) [1]."</em></p>
+        </div>
+      </div>
+
+      <!-- Case 2 -->
+      <div class="case-card">
+        <h3>Question: "Describe what happens under CSMA/CD when a collision occurs." [3 Marks]</h3>
+        <div>
+          <span class="score-badge badge-50">1 / 3 Marks:</span>
+          <p><em>"The transmitting computer stops sending and waits."</em></p>
+          <small style="color: #64748b;">(Examiner Comment: 1 mark for halting transmission. Misses jamming signal and random backoff time).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-100">3 / 3 Marks (Full Credit):</span>
+          <p><em>"1. Station immediately halts data transmission [1].<br>2. Transmits a jamming signal to alert all connected network devices [1].<br>3. Waits a random backoff time period before re-sensing carrier and retrying [1]."</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: FORMULAS ==================== -->
+  <div id="tab-formulas" class="tab-content">
+    <div class="card">
+      <h2>Calculation Formulas & Binary Storage Units</h2>
+
+      <h3>A. Storage Units (IEC Binary vs SI Decimal)</h3>
+      <table class="revision-table">
+        <tr>
+          <th>Binary Unit (Base 2 - Used in CS 9618)</th>
+          <th>Denary / SI Unit (Base 10)</th>
+        </tr>
+        <tr>
+          <td><strong>1 Kibibyte (KiB)</strong> = <span class="kw-red">1024 Bytes</span> (\(2^{10}\))</td>
+          <td>1 Kilobyte (kB) = 1000 Bytes (\(10^3\))</td>
+        </tr>
+        <tr>
+          <td><strong>1 Mebibyte (MiB)</strong> = <span class="kw-red">1024 × 1024 = 1,048,576 Bytes</span> (\(2^{20}\))</td>
+          <td>1 Megabyte (MB) = 1,000,000 Bytes (\(10^6\))</td>
+        </tr>
+        <tr>
+          <td><strong>1 Gibibyte (GiB)</strong> = <span class="kw-red">1024³ = 1,073,741,824 Bytes</span> (\(2^{30}\))</td>
+          <td>1 Gigabyte (GB) = 1,000,000,000 Bytes (\(10^9\))</td>
+        </tr>
+      </table>
+
+      <h3>B. File Size Formulas</h3>
+      <div class="callout-rule">
+        <strong>Bitmap Image Size:</strong><br>
+        $$\text{Size (bits)} = \text{Width (pixels)} \times \text{Height (pixels)} \times \text{Colour Depth (bits)}$$
+        $$\text{Size (bytes)} = \frac{\text{Size (bits)}}{8}$$
+        $$\text{Size (MiB)} = \frac{\text{Size (bytes)}}{1024 \times 1024}$$
+      </div>
+
+      <div class="callout-rule">
+        <strong>Sound File Size:</strong><br>
+        $$\text{Size (bits)} = \text{Sampling Rate (Hz)} \times \text{Sampling Resolution (bits)} \times \text{Duration (s)} \times \text{Channels (1=Mono, 2=Stereo)}$$
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+  if (tabId === 'ch1') {
+    document.querySelector('.tab-btn:nth-child(1)').classList.add('active');
+    document.getElementById('tab-ch1').classList.add('active');
+  } else if (tabId === 'ch2') {
+    document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+    document.getElementById('tab-ch2').classList.add('active');
+  } else if (tabId === 'cases') {
+    document.querySelector('.tab-btn:nth-child(3)').classList.add('active');
+    document.getElementById('tab-cases').classList.add('active');
+  } else if (tabId === 'formulas') {
+    document.querySelector('.tab-btn:nth-child(4)').classList.add('active');
+    document.getElementById('tab-formulas').classList.add('active');
+  }
+
+  // Re-render math if newly visible tab contains unrendered math
+  setTimeout(renderAllMath, 50);
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(renderAllMath, 200);
+});
+</script>
+</body>
+</html>

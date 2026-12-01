@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper 1 - Theory Oral Quiz (Mark Schemes)</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #3b82f6;
+            --accent: #10b981;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --ms-text: #047857;
+            --border: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); display: flex; }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px; background-color: var(--primary); color: white;
+            height: 100vh; position: fixed; overflow-y: auto; padding: 20px 10px;
+        }
+        .sidebar h2 { font-size: 1.2rem; text-align: center; margin-bottom: 20px; border-bottom: 2px solid var(--secondary); padding-bottom: 10px; color: #f8fafc; }
+        .sidebar ul { list-style: none; }
+        .sidebar ul li { margin-bottom: 10px; }
+        .sidebar ul li a {
+            color: #cbd5e1; text-decoration: none; display: block; padding: 10px;
+            border-radius: 5px; transition: 0.3s; font-size: 0.95rem; font-weight: 500;
+        }
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: var(--secondary); color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px; padding: 40px; width: calc(100% - 280px); max-width: 1100px;
+        }
+        .header { margin-bottom: 40px; text-align: center; }
+        .header h1 { font-size: 2.2rem; color: var(--primary); }
+        .header p { color: #64748b; font-size: 1.1rem; margin-top: 5px; }
+        .notice { background-color: #fffbeb; color: #b45309; padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b; margin-bottom: 30px; font-weight: 500; }
+
+        .chapter-section {
+            background: var(--card-bg); border-radius: 12px; padding: 30px; margin-bottom: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border-top: 5px solid var(--secondary);
+        }
+        .chapter-section h2 { color: var(--primary); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
+        /* Q&A Cards */
+        .qa-card {
+            border: 1px solid var(--border); border-radius: 8px; margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .question {
+            background-color: #f8fafc; padding: 15px 20px; cursor: pointer;
+            font-weight: 600; font-size: 1.05rem; display: flex; justify-content: space-between;
+            align-items: center; transition: 0.2s; color: var(--primary);
+        }
+        .question:hover { background-color: #e2e8f0; }
+        .question::after { content: '▼'; font-size: 0.8rem; color: var(--secondary); transition: 0.3s; }
+        .qa-card.active .question::after { transform: rotate(180deg); }
+        
+        .answer {
+            padding: 0 20px; max-height: 0; overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            background-color: white; border-top: 1px solid transparent;
+        }
+        .qa-card.active .answer {
+            padding: 20px; border-top-color: var(--border);
+            max-height: 2500px;
+        }
+        
+        .answer ul { list-style-type: none; padding-left: 10px; }
+        .answer ul li { position: relative; padding-left: 20px; margin-bottom: 10px; line-height: 1.5; color: #334155; }
+        .answer ul li::before { content: '✅'; position: absolute; left: -5px; top: 1px; font-size: 0.9rem; }
+        .answer strong { color: var(--ms-text); font-weight: 700; background-color: #ecfdf5; padding: 0 4px; border-radius: 4px; }
+        .marks { font-size: 0.85rem; color: #64748b; font-weight: normal; margin-left: 10px; background: #e2e8f0; padding: 2px 8px; border-radius: 12px; }
+
+        /* Visual Aids */
+        .visual-aid {
+            background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; padding: 20px; margin-top: 15px;
+            display: flex; justify-content: space-around; align-items: center; gap: 15px; text-align: center; flex-wrap: wrap;
+        }
+        .v-box { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; min-width: 120px; font-weight: 500; font-size: 0.95rem; }
+        .v-box span { font-size: 2rem; display: block; margin-bottom: 5px; }
+        .v-arrow { color: #64748b; font-weight: bold; font-size: 1.5rem; display: flex; flex-direction: column; align-items: center; }
+        .v-arrow small { font-size: 0.75rem; color: #94a3b8; font-weight: normal; margin-top: 5px; }
+        .v-row { display: flex; align-items: center; gap: 15px; width: 100%; justify-content: center; margin-bottom: 10px; }
+        .v-circuit { font-family: 'Courier New', Courier, monospace; background: #1e293b; color: #a5b4fc; padding: 10px; border-radius: 5px; text-align: left; }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>🔥 Oral Quiz Paper 1</h2>
+        <ul>
+            <li><a href="#ch1">1. Info Representation</a></li>
+            <li><a href="#ch2">2. Communication</a></li>
+            <li><a href="#ch3">3. Hardware</a></li>
+            <li><a href="#ch5">5. Processor & F-E Cycle</a></li>
+            <li><a href="#ch6">6. Assembly Language</a></li>
+            <li><a href="#ch7">7. System Software</a></li>
+            <li><a href="#ch8">8. Security & Integrity</a></li>
+            <li><a href="#ch9">9. Ethics & Ownership</a></li>
+            <li><a href="#ch10">10. Databases & Normalisation</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Paper 1: Master Theory Q&A (Mark Schemes)</h1>
+            <p>Core Theory Questions with Visual Memory Aids</p>
+        </div>
+
+        <div class="notice">
+            📌 <strong>Instructions:</strong> All practical/calculation questions have been excluded. This guide focuses on descriptive theory questions that require specific Cambridge Mark Scheme <strong>keywords</strong>. Each answer includes a visual aid to help trigger memory recall.
+        </div>
+
+        <!-- CHAPTER 1 -->
+        <div id="ch1" class="chapter-section">
+            <h2>Chapter 1: Information Representation</h2>
+            
+            <div class="qa-card">
+                <div class="question">Q: Explain the difference between lossless and lossy compression. <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Lossless:</strong> The original file can be <strong>recreated / restored exactly</strong> as it was after decompression.</li>
+                        <li>It works by finding <strong>patterns / run-length encoding (RLE)</strong> or using a dictionary algorithm.</li>
+                        <li><strong>Lossy:</strong> Some data is <strong>permanently removed / discarded</strong>, and the file cannot be restored to its original state exactly.</li>
+                        <li>It works by removing less important data. Results in a much <strong>smaller file size</strong> compared to lossless.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-row">
+                            <div class="v-box"><span>📄</span> Original<br><small>10MB</small></div>
+                            <div class="v-arrow">Lossless ➔</div>
+                            <div class="v-box"><span>📦</span> Zipped<br><small>5MB</small></div>
+                            <div class="v-arrow">Unzip ➔</div>
+                            <div class="v-box" style="border-color: #10b981;"><span>📄</span> Exact Match<br><small>10MB</small></div>
+                        </div>
+                        <div class="v-row" style="margin-top: 10px;">
+                            <div class="v-box"><span>🖼️</span> Original<br><small>10MB</small></div>
+                            <div class="v-arrow">Lossy ➔</div>
+                            <div class="v-box"><span>🎨</span> JPEG<br><small>1MB</small></div>
+                            <div class="v-arrow">Open ➔</div>
+                            <div class="v-box" style="border-color: #ef4444;"><span>🌫️</span> Degraded<br><small>~1MB</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qa-card">
+                <div class="question">Q: Describe how vector graphics are represented in a computer. <span class="marks">[3 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li>Created using <strong>geometric shapes / objects</strong> (e.g. lines, circles, polygons).</li>
+                        <li>Uses <strong>mathematical formulas / calculations</strong> to draw the shapes.</li>
+                        <li>Each object has its own <strong>properties</strong> (e.g. fill color, line thickness, coordinates).</li>
+                        <li>They are <strong>scalable</strong>; the image does not pixelate when resized.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>🧮</span> Math Formula<br><small>circle(x=10, y=10, r=5)</small></div>
+                        <div class="v-arrow">➔<br><small>Scalable</small></div>
+                        <div class="v-box"><span>📐</span> Vector Shape<br><small>Never pixelates</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qa-card">
+                <div class="question">Q: Describe how a sound wave is sampled and converted into digital form. <span class="marks">[3 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li>The <strong>amplitude</strong> of the analog sound wave is measured.</li>
+                        <li>Measurements are taken at <strong>regular time intervals</strong> (sampling rate).</li>
+                        <li>Each sampled value is converted into a <strong>binary value</strong>.</li>
+                        <li>This process is performed by an <strong>ADC (Analog to Digital Converter)</strong>.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>〰️</span> Analog Wave<br><small>Continuous</small></div>
+                        <div class="v-arrow">ADC ➔<br><small>Measure Amplitude</small></div>
+                        <div class="v-box"><span>📊</span> Sampled<br><small>Time intervals</small></div>
+                        <div class="v-arrow">Convert ➔</div>
+                        <div class="v-box"><span>🔢</span> Binary<br><small>01101001</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 2 -->
+        <div id="ch2" class="chapter-section">
+            <h2>Chapter 2: Communication & Internet</h2>
+
+            <div class="qa-card">
+                <div class="question">Q: Explain how the CSMA/CD protocol operates on a bus network. <span class="marks">[5 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li>Before transmitting, a device checks if the channel is <strong>idle / listens to the cable</strong>.</li>
+                        <li>If the channel is busy, it will <strong>wait a random amount of time</strong> before trying again.</li>
+                        <li>If the channel is idle, the data is <strong>transmitted</strong>.</li>
+                        <li>While transmitting, the device continuously <strong>listens for collisions</strong>.</li>
+                        <li>If a collision is detected, it sends a <strong>jam signal</strong> to notify all other devices.</li>
+                        <li>Both transmitting devices stop and <strong>wait a random amount of time</strong> before attempting to retransmit.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>🎧</span> Listen<br><small>Is cable idle?</small></div>
+                        <div class="v-arrow">Yes ➔</div>
+                        <div class="v-box"><span>📡</span> Send & Listen<br><small>Check collision</small></div>
+                        <div class="v-arrow">💥 Collision! ➔</div>
+                        <div class="v-box"><span>🛑</span> Jam Signal<br><small>Wait random time</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qa-card">
+                <div class="question">Q: State the differences between the Client-Server and Peer-to-Peer network models. <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Client-Server:</strong> Features a <strong>central server</strong> that manages data, security, and responds to client requests.</li>
+                        <li>Data is <strong>centrally backed up</strong>. If the server fails, the network might go down.</li>
+                        <li><strong>Peer-to-Peer (P2P):</strong> All computers (nodes) have <strong>equal status</strong>; they act as both clients and servers.</li>
+                        <li>There is <strong>no central server</strong>; data is decentralized, and each user manages their own security and backups.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>👑</span> Client-Server<br><small>Central Server manages all</small></div>
+                        <div class="v-arrow">VS</div>
+                        <div class="v-box"><span>🤝</span> Peer-to-Peer<br><small>Equal nodes, decentralised</small></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="qa-card">
+                <div class="question">Q: Differentiate between a MAC address and an IP address. <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>MAC Address:</strong> The physical hardware address, permanently assigned by the <strong>NIC manufacturer</strong>.</li>
+                        <li>Used to uniquely identify a device within the <strong>same local area network (LAN)</strong>.</li>
+                        <li><strong>IP Address:</strong> The logical address, assigned by the <strong>network / ISP / Router</strong>, which can be dynamic and change.</li>
+                        <li>Used to route packets across different networks and the <strong>Internet</strong>.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>🏷️</span> MAC Address<br><small>Physical, Permanent (LAN)</small><br><small style="color:blue">00:1A:2B:3C:4D:5E</small></div>
+                        <div class="v-arrow">VS</div>
+                        <div class="v-box"><span>🌍</span> IP Address<br><small>Logical, Routable (WAN)</small><br><small style="color:blue">192.168.1.50</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 3 -->
+        <div id="ch3" class="chapter-section">
+            <h2>Chapter 3: Hardware</h2>
+
+            <div class="qa-card">
+                <div class="question">Q: Compare SRAM and DRAM. <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>SRAM:</strong> Constructed using <strong>flip-flops</strong>, whereas DRAM is built with <strong>transistors and capacitors</strong>.</li>
+                        <li><strong>DRAM:</strong> Needs to be <strong>refreshed continuously</strong> to retain data, while SRAM does not.</li>
+                        <li><strong>SRAM:</strong> Access speed is <strong>faster</strong> than DRAM.</li>
+                        <li><strong>SRAM:</strong> Typically used for <strong>Cache memory</strong> due to its speed and cost, whereas DRAM is used for <strong>Main memory (RAM)</strong>.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>⚡</span> SRAM (Cache)<br><small>Flip-flops, Fast, No refresh</small></div>
+                        <div class="v-arrow">VS</div>
+                        <div class="v-box"><span>🔋</span> DRAM (Main RAM)<br><small>Capacitors leak, Needs refresh 🔄</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qa-card">
+                <div class="question">Q: Describe the characteristics of an Embedded System. <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li>A computer system that is <strong>built into a larger device</strong>.</li>
+                        <li>Designed to perform a <strong>dedicated task / specific function</strong>.</li>
+                        <li>The firmware is usually stored in <strong>ROM / non-volatile memory</strong>.</li>
+                        <li>Often operates under <strong>real-time constraints</strong> and consumes low power.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>🚗</span> Larger Device<br><small>Car, Washing Machine</small></div>
+                        <div class="v-arrow">Contains ➔</div>
+                        <div class="v-box"><span>🖩</span> Microcontroller<br><small>ROM, Dedicated Task</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 5 -->
+        <div id="ch5" class="chapter-section">
+            <h2>Chapter 5: Processor Fundamentals</h2>
+
+            <div class="qa-card">
+                <div class="question">Q: Describe the sequence of events during the Fetch stage of the F-E cycle. <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li>The <strong>PC</strong> (Program Counter) holds the address of the next instruction.</li>
+                        <li>This address is copied from the PC to the <strong>MAR</strong> (Memory Address Register) via the address bus.</li>
+                        <li>The <strong>PC is incremented</strong>.</li>
+                        <li>The instruction at the MAR address is copied to the <strong>MDR</strong> (Memory Data Register) via the data bus.</li>
+                        <li>The instruction in the MDR is copied to the <strong>CIR</strong> (Current Instruction Register).</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-circuit" style="margin: 0 auto; width: 80%;">
+                            PC ➔ MAR<br>
+                            PC = PC + 1<br>
+                            MDR ➔ [MAR]<br>
+                            CIR ➔ MDR
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qa-card">
+                <div class="question">Q: Describe the roles of the Address Bus, Data Bus, and Control Bus. <span class="marks">[3 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Address Bus:</strong> Carries the memory address being read from or written to. It is <strong>unidirectional</strong>.</li>
+                        <li><strong>Data Bus:</strong> Carries the actual data or instructions. It is <strong>bidirectional</strong>.</li>
+                        <li><strong>Control Bus:</strong> Carries synchronization and control signals (e.g. read, write). It is <strong>bidirectional</strong>.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>🧠</span> CPU</div>
+                        <div style="display:flex; flex-direction: column; gap:10px;">
+                            <div class="v-arrow" style="flex-direction:row;">==============➔ <small>Address (Uni)</small></div>
+                            <div class="v-arrow" style="flex-direction:row;">🡄=============🡆 <small>Data (Bi)</small></div>
+                            <div class="v-arrow" style="flex-direction:row;">🡄=============🡆 <small>Control (Bi)</small></div>
+                        </div>
+                        <div class="v-box"><span>💾</span> RAM</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qa-card">
+                <div class="question">Q: Explain how the processor handles an Interrupt. <span class="marks">[5 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li>At the end of a fetch-execute cycle, the processor <strong>checks for interrupt signals</strong>.</li>
+                        <li>If an interrupt is present, the processor <strong>suspends the current program</strong>.</li>
+                        <li>The current status of the CPU (PC and registers) is <strong>pushed onto the Stack</strong> to save it.</li>
+                        <li>The PC is loaded with the start address of the <strong>ISR (Interrupt Service Routine)</strong>.</li>
+                        <li>Once the ISR has completed, the old register values are <strong>popped from the Stack</strong> and the original program resumes.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>⏸️</span> Suspend<br><small>Check Interrupt</small></div>
+                        <div class="v-arrow">Push ➔</div>
+                        <div class="v-box"><span>📚</span> Stack<br><small>Save PC/Status</small></div>
+                        <div class="v-arrow">Run ➔</div>
+                        <div class="v-box"><span>⚙️</span> ISR<br><small>Service routine</small></div>
+                        <div class="v-arrow">Pop ➔</div>
+                        <div class="v-box"><span>▶️</span> Resume<br><small>Original program</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 6 -->
+        <div id="ch6" class="chapter-section">
+            <h2>Chapter 6: Assembly Language</h2>
+
+            <div class="qa-card">
+                <div class="question">Q: State the difference between Immediate, Direct, Indirect, and Indexed addressing. <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Immediate:</strong> The operand is the <strong>actual value</strong> to be used.</li>
+                        <li><strong>Direct:</strong> The operand is the <strong>memory address</strong> of the actual data.</li>
+                        <li><strong>Indirect:</strong> The operand is an address that points to another memory location containing the <strong>actual address</strong> of the data.</li>
+                        <li><strong>Indexed:</strong> The actual address is calculated by adding the <strong>base address and the Index Register (IX)</strong>.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>#</span> Immediate<br><small>Value: 50</small></div>
+                        <div class="v-box"><span>📍</span> Direct<br><small>Address: 50</small></div>
+                        <div class="v-box"><span>🔗</span> Indirect<br><small>Address ➔ Address</small></div>
+                        <div class="v-box"><span>➕</span> Indexed<br><small>Base Addr + IX</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qa-card">
+                <div class="question">Q: Describe the two passes of a Two-Pass Assembler. <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Pass 1:</strong> Scans the source code, removes comments/whitespace. Builds the <strong>Symbol Table</strong> (labels and addresses).</li>
+                        <li><strong>Pass 2:</strong> Translates assembly to machine code. <strong>Replaces</strong> symbolic addresses in the code with absolute addresses from the Symbol Table.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>1️⃣</span> Pass 1<br><small>Build Symbol Table</small></div>
+                        <div class="v-arrow">➔</div>
+                        <div class="v-box"><span>📋</span> Symbol Table<br><small>Label=Address</small></div>
+                        <div class="v-arrow">➔</div>
+                        <div class="v-box"><span>2️⃣</span> Pass 2<br><small>Replace & Translate</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 7 -->
+        <div id="ch7" class="chapter-section">
+            <h2>Chapter 7: System Software</h2>
+
+            <div class="qa-card">
+                <div class="question">Q: Compare a Compiler and an Interpreter. <span class="marks">[5 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Compiler:</strong> Translates the <strong>entire source code</strong> in one go. <strong>Interpreter:</strong> Translates <strong>line by line</strong>.</li>
+                        <li><strong>Compiler:</strong> Produces a standalone <strong>executable file</strong> (.exe). <strong>Interpreter:</strong> Does not produce an executable.</li>
+                        <li><strong>Compiler:</strong> Reports <strong>all errors at the end</strong>. <strong>Interpreter:</strong> <strong>Stops at the first error</strong> (easier to debug).</li>
+                        <li><strong>Compiler:</strong> Output runs faster and protects the source code.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>📦</span> Compiler<br><small>All at once ➔ .exe</small></div>
+                        <div class="v-arrow">VS</div>
+                        <div class="v-box"><span>📜</span> Interpreter<br><small>Line by line, stops at error</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 8 -->
+        <div id="ch8" class="chapter-section">
+            <h2>Chapter 8: Security & Data Integrity</h2>
+
+            <div class="qa-card">
+                <div class="question">Q: How does a Firewall protect a network? <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li>It sits between the local network (LAN) and the external network (WAN).</li>
+                        <li>It <strong>monitors incoming and outgoing traffic</strong>.</li>
+                        <li>It checks the packets against a set of predetermined <strong>rules / criteria</strong>.</li>
+                        <li>It will <strong>block / drop traffic</strong> that does not meet the rules.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>🌐</span> Internet</div>
+                        <div class="v-arrow">➔</div>
+                        <div class="v-box"><span>🧱</span> Firewall<br><small>Checks Rules</small></div>
+                        <div class="v-arrow">➔</div>
+                        <div class="v-box"><span>💻</span> Safe LAN</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qa-card">
+                <div class="question">Q: Differentiate between Phishing and Pharming. <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Phishing:</strong> Sending <strong>fraudulent emails</strong> to trick the user into <strong>actively clicking</strong> a fake link.</li>
+                        <li><strong>Pharming:</strong> Installing <strong>malicious code</strong> on the user's hard drive/DNS. It <strong>automatically redirects</strong> the user to a fake website.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>🎣</span> Phishing<br><small>Fake Email ➔ User clicks</small></div>
+                        <div class="v-arrow">VS</div>
+                        <div class="v-box"><span>☣️</span> Pharming<br><small>Malicious code ➔ Auto redirect</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qa-card">
+                <div class="question">Q: Explain Data Validation vs Data Verification. <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Validation:</strong> An automated computer check to ensure the entered data is <strong>reasonable / acceptable / in the correct format</strong>.</li>
+                        <li><strong>Verification:</strong> Ensures that data is <strong>accurate / identical</strong> when copied. Usually done by humans (Visual check) or <strong>Double-entry</strong>.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>⚙️</span> Validation<br><small>Format/Range check</small></div>
+                        <div class="v-arrow">VS</div>
+                        <div class="v-box"><span>👥</span> Verification<br><small>Double-entry / Visual</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 9 -->
+        <div id="ch9" class="chapter-section">
+            <h2>Chapter 9: Ethics and Ownership</h2>
+
+            <div class="qa-card">
+                <div class="question">Q: Compare Commercial, Free, Open Source, and Shareware software. <span class="marks">[4 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>Commercial:</strong> Paid license, closed source, restricted distribution.</li>
+                        <li><strong>Free Software:</strong> Focuses on user <strong>freedoms</strong> (run, copy, modify, distribute). Source code provided.</li>
+                        <li><strong>Open Source:</strong> Source code provided for collaborative development under OSI rules.</li>
+                        <li><strong>Shareware:</strong> Closed source, distributed free of charge for a <strong>limited trial period</strong>. Must pay to continue using.</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>💰</span> Commercial<br><small>Paid, Closed</small></div>
+                        <div class="v-box"><span>🕊️</span> Free Software<br><small>User Freedoms</small></div>
+                        <div class="v-box"><span>🌍</span> Open Source<br><small>Shared Code</small></div>
+                        <div class="v-box"><span>⏳</span> Shareware<br><small>Trial Period</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 10 & 11 -->
+        <div id="ch10" class="chapter-section">
+            <h2>Chapter 10 & 11: Databases & Normalisation</h2>
+
+            <div class="qa-card">
+                <div class="question">Q: Describe the rules for First, Second, and Third Normal Form (1NF, 2NF, 3NF). <span class="marks">[3 marks]</span></div>
+                <div class="answer">
+                    <ul>
+                        <li><strong>1NF:</strong> The table has <strong>no repeating groups</strong>. All attributes are atomic. It must have a Primary Key.</li>
+                        <li><strong>2NF:</strong> The table is in 1NF and contains <strong>no partial dependencies</strong> (every non-key attribute must depend on the entire PK).</li>
+                        <li><strong>3NF:</strong> The table is in 2NF and contains <strong>no transitive dependencies</strong> (no non-key attribute is dependent on another non-key attribute).</li>
+                    </ul>
+                    <div class="visual-aid">
+                        <div class="v-box"><span>1️⃣</span> 1NF<br><small>Atomic, No repeating</small></div>
+                        <div class="v-arrow">➔</div>
+                        <div class="v-box"><span>2️⃣</span> 2NF<br><small>No partial deps</small></div>
+                        <div class="v-arrow">➔</div>
+                        <div class="v-box"><span>3️⃣</span> 3NF<br><small>No transitive deps</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; margin-bottom: 20px;">
+            <p style="color: #64748b; font-size: 1.1rem; font-weight: bold;">Document optimized for Pre-Exam Oral Revision.</p>
+            <p style="color: var(--secondary); font-size: 1.2rem; margin-top: 10px;">Best of luck to Thanh on tomorrow's Paper 1 exam! 🥇</p>
+        </div>
+    </div>
+
+    <script>
+        // Q&A Accordion Logic
+        const cards = document.querySelectorAll('.qa-card');
+        cards.forEach(card => {
+            card.querySelector('.question').addEventListener('click', () => {
+                card.classList.toggle('active');
+            });
+        });
+        
+        // Active link sidebar logic
+        const sections = document.querySelectorAll('.chapter-section');
+        const navLi = document.querySelectorAll('.sidebar ul li a');
+        window.onscroll = () => {
+            var current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute("id");
+                }
+            });
+            navLi.forEach((a) => {
+                a.classList.remove("active");
+                if (a.getAttribute("href").includes(current)) {
+                    a.classList.add("active");
+                }
+            });
+        };
+    </script>
+</body>
+</html>

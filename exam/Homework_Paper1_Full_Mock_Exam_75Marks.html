@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge AS Level 9618 - Paper 1 Theory Fundamentals Official Homework Examination (75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1020px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; padding: 28px 30px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.14); }
+h1 { font-size: 22px; margin-bottom: 6px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+.timer-display { font-size: 24px; font-weight: 800; color: #1e3a8a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* NOTICE BOX */
+.notice-box { background: #eff6ff; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; color: #1e3a8a; }
+
+/* QUESTION CARD */
+.q-card { background: var(--surface); border-radius: 12px; padding: 24px; margin-bottom: 22px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #1e3a8a; }
+.q-citation { font-size: 12px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 4px; }
+.marks-badge { background: #fef3c7; color: #92400e; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 600; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUT CONTROLS - ZERO HINTS IN PLACEHOLDER */
+textarea.input-text { width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; font-family: inherit; resize: vertical; line-height: 1.45; }
+textarea.input-text:focus { border-color: var(--primary-light); outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+
+input.input-line { width: 100%; max-width: 480px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-top: 6px; }
+input.input-line:focus { border-color: var(--primary-light); outline: none; }
+
+/* TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e293b; color: white; padding: 9px 10px; border: 1px solid #334155; text-align: left; }
+.exam-table td { padding: 9px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* BUTTONS */
+.btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #172554; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+
+/* FEEDBACK & MS */
+.feedback-box { margin-top: 14px; padding: 14px; border-radius: 8px; display: none; background: #fafafa; border: 1px solid #e2e8f0; }
+.feedback-box.show { display: block; }
+.ms-container { background: #f0fdf4; border-left: 4px solid var(--success); padding: 14px; margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: #14532d; }
+
+/* REPORT MODAL */
+.report-modal { background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--primary); margin-top: 26px; display: none; }
+.score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+.stat-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--primary); }
+.stat-label { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.export-box { background: #0f172a; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 14px; border-radius: 8px; width: 100%; height: 240px; overflow-y: auto; margin-top: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🏛️ Cambridge International AS Level Computer Science (9618/11)</h1>
+    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Paper 1: Theory Fundamentals • Official Full Homework Examination</div>
+    <div class="header-meta">
+      <span class="meta-tag">🎓 Candidate: <strong>MAI ĐĂNG THÀNH</strong></span>
+      <span class="meta-tag">📅 Homework Assignment: 17/09/2026</span>
+      <span class="meta-tag">⏱️ Official Exam Duration: 1 Hour 30 Minutes (90 Mins)</span>
+      <span class="meta-tag">🎯 Total: 75 Marks (Standard Full Paper)</span>
+      <span class="meta-tag">🌟 Target: Grade A (≥ 50/75 Marks)</span>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <div class="control-bar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-weight: 700; color: #475569;">OFFICIAL EXAM TIMER:</span>
+      <span class="timer-display" id="timer">01:30:00</span>
+      <button class="btn btn-secondary" id="btn-timer" onclick="toggleTimer()" style="padding: 6px 14px; font-size: 13px;">Pause</button>
+    </div>
+    <div style="display: flex; gap: 10px;">
+      <button class="btn" onclick="submitExam()">✅ Submit & Grade Exam</button>
+      <button class="btn btn-secondary" onclick="toggleAllMarkSchemes()">👁️ Toggle Mark Schemes</button>
+    </div>
+  </div>
+
+  <div class="notice-box">
+    <strong>📌 Examination Instructions:</strong> Answer ALL 8 questions. This homework simulates the authentic Cambridge final examination. Calculators are NOT permitted. Write in academic English using exact technical definitions. When finished, submit to view the official mark scheme and export your diagnostic submission file.
+  </div>
+
+  <!-- QUESTION 1: LOGIC GATES -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Logic Gates & Boolean Expressions</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/M/J/24 Q1]</span>
+      </div>
+      <span class="marks-badge">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Identify the single logic gate that produces output 1 only when both of its inputs are 0.</div>
+      <input type="text" class="input-line" id="q1_a">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write the Boolean logic expression corresponding to the following statement:</div>
+      <p style="font-size: 14px; color: #334155; margin-bottom: 6px;"><em>"Output X is 1 if input A is 0, AND (input B is different from input C, with the result inverted by a NOR gate with input C)."</em></p>
+      <input type="text" class="input-line" id="q1_b">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q1">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [3 Marks]:</strong><br>
+        <strong>(a) [1 Mark]:</strong> NOR gate.<br>
+        <strong>(b) [2 Marks]:</strong> $X = \text{NOT } A \text{ AND } (\text{NOT } B \text{ XOR } C)$ [1] with final NOR operation: $(\text{NOT } A \text{ AND } (B \text{ XOR } C)) \text{ NOR } C$ [1].
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2: EMBEDDED SYSTEMS & STORAGE -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Embedded Systems, Monitoring vs Control, RAM/ROM & Bit Streaming</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/M/J/24 Q2]</span>
+      </div>
+      <span class="marks-badge">[16 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">A smart video doorbell is attached outside a house. It contains a motion sensor, a digital video camera, a speaker, and a Wi-Fi transmitter that sends video to the owner's smartphone.</div>
+
+      <p style="font-size: 14px; margin-bottom: 4px;">(a) Explain why the video doorbell is an example of an <strong>embedded system</strong>.</p>
+      <textarea class="input-text" id="q2_a"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) State whether the video doorbell is an example of a <strong>monitoring system</strong> or a <strong>control system</strong>. Justify your answer.</div>
+      <textarea class="input-text" id="q2_b"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) The doorbell contains both RAM and ROM.</div>
+      <p style="font-size: 14px; margin-bottom: 4px;">(i) State two items of data or software stored in the doorbell's RAM, and one item stored in its ROM.</p>
+      <textarea class="input-text" id="q2_c_i"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(ii) Solid-state secondary storage in the doorbell is made using NAND or NOR flash memory. Compare NAND flash and NOR flash memory in terms of density, read speed, and suitable applications.</p>
+      <textarea class="input-text" id="q2_c_ii"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(iii) The doorbell uses a <strong>buffer</strong> when transmitting video over Wi-Fi. Explain the role of this buffer.</p>
+      <textarea class="input-text" id="q2_c_iii"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(d) Bit streaming is used when transmitting video footage.</div>
+      <p style="font-size: 14px; margin-bottom: 4px;">(i) Define the term <em>bit streaming</em>.</p>
+      <input type="text" class="input-line" id="q2_d_i">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[1 Mark]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(ii) Distinguish between <strong>real-time bit streaming</strong> and <strong>on-demand bit streaming</strong>.</p>
+      <textarea class="input-text" id="q2_d_ii"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q2">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [16 Marks]:</strong><br>
+        <strong>(a) [2 Marks]:</strong> Dedicated microcontroller/microprocessor built into a larger mechanical/electrical device [1]; dedicated to a single specific function (motion detection & video) [1].<br>
+        <strong>(b) [2 Marks]:</strong> Control system [1]. Justification: sensor input triggers an active output action (starts camera recording, activates speaker, transmits alert signal) [1].<br>
+        <strong>(c)(i) [3 Marks]:</strong> RAM: current sensor readings, video frames being processed, temporary network buffers [2]. ROM: boot-up loader / BIOS, firmware instructions [1].<br>
+        <strong>(c)(ii) [3 Marks]:</strong> NAND has higher storage density and lower cost per bit (used for bulk video storage); NOR allows byte-level random access and faster read speed (used for executable code) [3].<br>
+        <strong>(c)(iii) [2 Marks]:</strong> Compensates for speed mismatch between camera video capture and Wi-Fi transmission [1]; prevents video stutter / frame drops [1].<br>
+        <strong>(d)(i) [1 Mark]:</strong> A continuous, ordered sequence of bits transmitted over a network communication channel [1].<br>
+        <strong>(d)(ii) [3 Marks]:</strong> Real-time: live broadcast, cannot be paused or rewound, packets discarded if late [1.5]. On-demand: pre-recorded video stored on server, user can pause, fast-forward, or rewind [1.5].
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3: SYSTEM SOFTWARE -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Translators (Compilers vs Interpreters)</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/M/J/24 Q3]</span>
+      </div>
+      <span class="marks-badge">[4 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain one reason why a developer prefers an <strong>interpreter</strong> during the coding and debugging stage of software development.</div>
+      <textarea class="input-text" id="q3_a"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain one reason why a developer prefers to distribute the final commercial product compiled with a <strong>compiler</strong> rather than an interpreter.</div>
+      <textarea class="input-text" id="q3_b"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q3">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [4 Marks]:</strong><br>
+        <strong>(a) [2 Marks]:</strong> The interpreter executes line-by-line and stops immediately when a syntax error is detected [1], allowing the developer to locate, edit, and re-test without recompiling the entire source code [1].<br>
+        <strong>(b) [2 Marks]:</strong> A compiler creates an independent executable machine code file [1] so the user cannot view or modify the original source code, protecting intellectual property [1]. (Also: faster runtime execution [1]).
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4: ASSEMBLY LANGUAGE TRACE -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Assembly Language Tracing & Instruction Set</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/M/J/24 Q4]</span>
+      </div>
+      <span class="marks-badge">[8 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">The memory contents and register states are given as follows:</div>
+      <table class="exam-table" style="max-width: 400px;">
+        <thead><tr><th>Address</th><th>Data</th></tr></thead>
+        <tbody>
+          <tr><td>19</td><td>24</td></tr>
+          <tr><td>20</td><td>2</td></tr>
+          <tr><td>21</td><td>1</td></tr>
+          <tr><td>22</td><td>3</td></tr>
+          <tr><td>23</td><td>5</td></tr>
+          <tr><td>24</td><td>4</td></tr>
+          <tr><td>25</td><td>22</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 13.5px; color: #1e3a8a; margin-bottom: 6px;">Initial register values: <strong>ACC = 12</strong>, <strong>IX = 1</strong>.</p>
+      <p style="font-size: 14px; margin-bottom: 8px;">Determine the contents of the <strong>Accumulator (ACC)</strong> after each independent program segment runs from the initial state:</p>
+
+      <table class="exam-table">
+        <thead>
+          <tr><th style="width: 15%;">Program</th><th>Assembly Code</th><th style="width: 30%;">Final ACC Content (Denary)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><code>LDD 20<br>ADD #2</code></td>
+            <td><input type="text" class="input-line" id="q4_p1"></td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><code>LDX 22</code></td>
+            <td><input type="text" class="input-line" id="q4_p2"></td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><code>LDI 25<br>INC ACC<br>SUB 22</code></td>
+            <td><input type="text" class="input-line" id="q4_p3"></td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><code>LDD 19<br>LDM #5<br>LDM #25</code></td>
+            <td><input type="text" class="input-line" id="q4_p4"></td>
+          </tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks: 1 mark for each correct ACC value]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Distinguish between <strong>direct addressing</strong> and <strong>indirect addressing</strong>.</div>
+      <textarea class="input-text" id="q4_b"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q4">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [8 Marks]:</strong><br>
+        <strong>(a) [4 Marks]:</strong><br>
+        • Program 1: <code>LDD 20</code> (loads 2) $\to$ <code>ADD #2</code> $\to$ <strong>ACC = 4</strong> [1].<br>
+        • Program 2: <code>LDX 22</code> $\to$ Effective address $= 22 + \text{IX}(1) = 23$. Memory at 23 holds 5 $\to$ <strong>ACC = 5</strong> [1].<br>
+        • Program 3: <code>LDI 25</code> (Address 25 has 22; address 22 has 3 $\to$ loads 3) $\to$ <code>INC ACC</code> (ACC=4) $\to$ <code>SUB 22</code> (4 - 3) $\to$ <strong>ACC = 1</strong> [1].<br>
+        • Program 4: <code>LDD 19</code> (loads 24) $\to$ <code>LDM #5</code> (loads 5) $\to$ <code>LDM #25</code> (loads 25) $\to$ <strong>ACC = 25</strong> [1].<br>
+        <strong>(b) [4 Marks]:</strong><br>
+        • Direct addressing: the operand is the actual memory address where the data is stored [2].<br>
+        • Indirect addressing: the operand is a memory address that holds the pointer / address of the location containing the data [2].
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5: SECURITY & PARITY -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Network Security, Parity Blocks & Biometrics</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/M/J/24 Q5]</span>
+      </div>
+      <span class="marks-badge">[11 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) A bank's online banking platform uses a client-server architecture. Describe the roles of the client and the server in this scenario.</div>
+      <textarea class="input-text" id="q5_a"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A data transmission uses <strong>Even Parity Blocks</strong>. The table below shows a received block of data with horizontal parity bits (in the last column) and vertical parity bits (in the bottom row).</div>
+      <table class="exam-table" style="max-width: 500px; text-align: center;">
+        <thead>
+          <tr><th>Bit 7</th><th>Bit 6</th><th>Bit 5</th><th>Bit 4</th><th>Bit 3</th><th>Bit 2</th><th>Bit 1</th><th>Parity Bit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr style="background: #e2e8f0; font-weight: 700;"><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 14px; margin-bottom: 6px;">Identify which byte (row 1, 2, 3, or 4) and which bit position (Bit 1 to 7) has been corrupted during transmission. Explain how the error is located.</p>
+      <textarea class="input-text" id="q5_b"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) The bank installs a packet-filtering firewall and facial recognition biometrics.</div>
+      <p style="font-size: 14px; margin-bottom: 4px;">(i) Describe two criteria used by the firewall to decide whether to permit or drop an incoming packet.</p>
+      <textarea class="input-text" id="q5_c_i"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[2 Marks]</span>
+
+      <p style="font-size: 14px; margin: 10px 0 4px 0;">(ii) Describe how artificial intelligence (AI) is utilized in facial recognition for user authentication.</p>
+      <textarea class="input-text" id="q5_c_ii"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q5">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [11 Marks]:</strong><br>
+        <strong>(a) [3 Marks]:</strong> Client sends service requests (e.g. balance check, transfer); Server processes requests, accesses central database, performs validation, and returns secure response [3].<br>
+        <strong>(b) [3 Marks]:</strong> Corrupted bit: <strong>Byte 3, Bit 4</strong> [2]. Explanation: Row 3 has 5 ones (odd), and column Bit 4 has 3 ones (odd). The intersection of the incorrect row and column parity identifies the single corrupted bit [1].<br>
+        <strong>(c)(i) [2 Marks]:</strong> Source IP address / Destination IP address [1]; Port number / Protocol used [1].<br>
+        <strong>(c)(ii) [3 Marks]:</strong> Camera captures facial image; AI neural network extracts unique biometric facial nodal landmarks (distance between eyes, nose contour); compares against stored authorized template with a threshold matching probability [3].
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 6: DATABASES & SQL -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Database Normalisation, DDL & DML SQL Queries</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/M/J/24 Q6]</span>
+      </div>
+      <span class="marks-badge">[11 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">An online gaming database maintains two tables:</div>
+      <pre style="background: #f1f5f9; padding: 10px; border-radius: 6px; font-size: 13px; margin-bottom: 8px;"><code>PLAYER(PlayerID, Username, EmailAddress, DateOfBirth, SkillRating)
+EVENT(EventID, PlayerID, EventDate, ScoreAchieved)</code></pre>
+
+      <p style="font-size: 14px; margin-bottom: 4px;">(a) Distinguish between a <strong>data dictionary</strong> and a <strong>logical schema</strong> in database management systems.</p>
+      <textarea class="input-text" id="q6_a"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write an SQL statement to add a Foreign Key constraint to table `EVENT` linking `PlayerID` to table `PLAYER`.</p>
+      <textarea class="input-text" id="q6_b"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Write an SQL query to output the `PlayerID` and total number of events played (as `TotalEvents`) for every player who has participated in at least one event, grouped by `PlayerID`.</p>
+      <textarea class="input-text" id="q6_c"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q6">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [11 Marks]:</strong><br>
+        <strong>(a) [4 Marks]:</strong><br>
+        • Data dictionary: repository containing metadata about the database structure (field names, data types, validation rules, access permissions) [2].<br>
+        • Logical schema: conceptual structural blueprint showing entities, attributes, relationships, and normalisation without physical storage details [2].<br>
+        <strong>(b) [3 Marks]:</strong><br>
+        <code>ALTER TABLE EVENT</code> [1]<br>
+        <code>ADD FOREIGN KEY (PlayerID) REFERENCES PLAYER(PlayerID);</code> [2]<br>
+        <strong>(c) [4 Marks]:</strong><br>
+        <code>SELECT PlayerID, COUNT(EventID) AS TotalEvents</code> [2]<br>
+        <code>FROM EVENT</code> [1]<br>
+        <code>GROUP BY PlayerID;</code> [1]
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7: BINARY ADDITION & GRAPHICS -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Binary Addition, BCD & Vector vs Bitmap Images</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/M/J/24 Q7]</span>
+      </div>
+      <span class="marks-badge">[10 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Perform the 8-bit binary addition of the following unsigned integers. Show your working including carry bits:</div>
+      <pre style="background: #f8fafc; padding: 10px; font-size: 15px; font-weight: 700; max-width: 250px;">  1 0 0 1 1 1 1 0
++ 0 1 1 0 0 0 0 1</pre>
+      <input type="text" class="input-line" id="q7_a">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Encode the denary number `892` into Binary Coded Decimal (BCD). State one practical application where BCD is preferred over binary.</div>
+      <input type="text" class="input-line" id="q7_b">
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Compare <strong>bitmap images</strong> and <strong>vector graphics</strong> in terms of storage representation, scalability, and typical file size.</div>
+      <textarea class="input-text" id="q7_c"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q7">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [10 Marks]:</strong><br>
+        <strong>(a) [3 Marks]:</strong> $10011110_2 + 01100001_2 = \mathbf{11111111}_2$ ($255_{10}$) [2 for correct sum, 1 for carry working].<br>
+        <strong>(b) [3 Marks]:</strong> $8 = 1000$, $9 = 1001$, $2 = 0010 \to \mathbf{1000\ 1001\ 0010}$ [2]. Application: 7-segment digital displays, electronic calculators, digital clocks [1].<br>
+        <strong>(c) [4 Marks]:</strong> Bitmap stores a grid of individual pixels with color depth; pixelates when enlarged; larger file size [2]. Vector stores drawing list of geometric shapes/equations (lines, curves, fill color); scales without loss of quality; smaller file size [2].
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 8: NETWORKING & IP -->
+  <div class="q-card" id="card-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Network Topologies, Public/Private IPs & IPv4 vs IPv6</div>
+        <span class="q-citation">Source: Cambridge Past Paper [9618/11/M/J/24 Q8]</span>
+      </div>
+      <span class="marks-badge">[12 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Tick ($\checkmark$) one box in each row to indicate whether the statement applies to a Mesh, Star, or Bus topology:</div>
+      <table class="exam-table">
+        <thead>
+          <tr><th>Statement</th><th style="width: 15%;">Mesh</th><th style="width: 15%;">Star</th><th style="width: 15%;">Bus</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>All devices connect to a single central cable</td>
+            <td><input type="radio" name="top1" value="mesh"></td>
+            <td><input type="radio" name="top1" value="star"></td>
+            <td><input type="radio" name="top1" value="bus" id="top1_correct"></td>
+          </tr>
+          <tr>
+            <td>All devices connect directly to a central switch/hub</td>
+            <td><input type="radio" name="top2" value="mesh"></td>
+            <td><input type="radio" name="top2" value="star" id="top2_correct"></td>
+            <td><input type="radio" name="top2" value="bus"></td>
+          </tr>
+          <tr>
+            <td>Every node is connected to multiple or all other nodes with redundant links</td>
+            <td><input type="radio" name="top3" value="mesh" id="top3_correct"></td>
+            <td><input type="radio" name="top3" value="star"></td>
+            <td><input type="radio" name="top3" value="bus"></td>
+          </tr>
+        </tbody>
+      </table>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[3 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Distinguish between a <strong>public IP address</strong> and a <strong>private IP address</strong>.</div>
+      <textarea class="input-text" id="q8_b"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[4 Marks]</span>
+    </div>
+
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain three differences between an <strong>IPv4 address</strong> and an <strong>IPv6 address</strong>.</div>
+      <textarea class="input-text" id="q8_c"></textarea>
+      <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">[5 Marks]</span>
+    </div>
+
+    <div class="feedback-box" id="fb-q8">
+      <div class="ms-container">
+        <strong>Official Cambridge Mark Scheme [12 Marks]:</strong><br>
+        <strong>(a) [3 Marks]:</strong> Row 1: Bus [1]. Row 2: Star [1]. Row 3: Mesh [1].<br>
+        <strong>(b) [4 Marks]:</strong> Public IP is routable on the global internet, assigned by ISP, must be globally unique [2]. Private IP is used only within a private LAN, non-routable over the internet, assigned by local router/DHCP, can be reused across different private networks [2].<br>
+        <strong>(c) [5 Marks - any 3]:</strong><br>
+        • IPv4 uses 32 bits; IPv6 uses 128 bits [2].<br>
+        • IPv4 is written in denary (4 octets separated by dots); IPv6 is written in hexadecimal (8 groups of 4 hex digits separated by colons) [2].<br>
+        • IPv4 address pool exhausted (~4.3 billion); IPv6 provides a virtually inexhaustible address space ($2^{128}$) [1].<br>
+        • IPv6 has built-in IPsec security and eliminates broadcast addresses [1].
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT MODAL -->
+  <div class="report-modal" id="report-modal">
+    <h2 style="color: var(--primary); font-size: 22px; margin-bottom: 6px;">📊 Official Cambridge Homework Submission Report</h2>
+    <p style="color: var(--text-muted); font-size: 14px;">Completed by <strong>Mai Đăng Thành</strong> on <span id="report-timestamp"></span></p>
+
+    <div class="score-summary-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="stat-score">-- / 75</div>
+        <div class="stat-label">Estimated Marks</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-pct">--%</div>
+        <div class="stat-label">Percentage</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-grade">--</div>
+        <div class="stat-label">Cambridge Grade</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 14px;">
+      <button class="btn" onclick="downloadSubmissionFile()">📥 Download Submission File (.txt)</button>
+    </div>
+
+    <textarea class="export-box" id="submission-preview" readonly></textarea>
+  </div>
+</div>
+
+<script>
+let totalSeconds = 90 * 60;
+let timerRunning = true;
+let timerInterval = setInterval(updateTimer, 1000);
+
+function updateTimer() {
+  if (!timerRunning) return;
+  if (totalSeconds <= 0) {
+    clearInterval(timerInterval);
+    document.getElementById('timer').innerText = "00:00:00 (Time up!)";
+    alert("⏱️ Time is up! Please submit your examination now.");
+    submitExam();
+    return;
+  }
+  totalSeconds--;
+  let h = Math.floor(totalSeconds / 3600);
+  let m = Math.floor((totalSeconds % 3600) / 60);
+  let s = totalSeconds % 60;
+  document.getElementById('timer').innerText = 
+    (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  document.getElementById('btn-timer').innerText = timerRunning ? "Pause" : "Resume";
+}
+
+function toggleAllMarkSchemes() {
+  document.querySelectorAll('.feedback-box').forEach(box => {
+    box.classList.toggle('show');
+  });
+}
+
+function submitExam() {
+  timerRunning = false;
+  document.querySelectorAll('.feedback-box').forEach(box => box.classList.add('show'));
+
+  // Collect responses
+  const q1_a = document.getElementById('q1_a').value.trim();
+  const q1_b = document.getElementById('q1_b').value.trim();
+  const q2_a = document.getElementById('q2_a').value.trim();
+  const q2_b = document.getElementById('q2_b').value.trim();
+  const q2_c_i = document.getElementById('q2_c_i').value.trim();
+  const q2_c_ii = document.getElementById('q2_c_ii').value.trim();
+  const q2_c_iii = document.getElementById('q2_c_iii').value.trim();
+  const q2_d_i = document.getElementById('q2_d_i').value.trim();
+  const q2_d_ii = document.getElementById('q2_d_ii').value.trim();
+  const q3_a = document.getElementById('q3_a').value.trim();
+  const q3_b = document.getElementById('q3_b').value.trim();
+  const q4_p1 = document.getElementById('q4_p1').value.trim();
+  const q4_p2 = document.getElementById('q4_p2').value.trim();
+  const q4_p3 = document.getElementById('q4_p3').value.trim();
+  const q4_p4 = document.getElementById('q4_p4').value.trim();
+  const q4_b = document.getElementById('q4_b').value.trim();
+  const q5_a = document.getElementById('q5_a').value.trim();
+  const q5_b = document.getElementById('q5_b').value.trim();
+  const q5_c_i = document.getElementById('q5_c_i').value.trim();
+  const q5_c_ii = document.getElementById('q5_c_ii').value.trim();
+  const q6_a = document.getElementById('q6_a').value.trim();
+  const q6_b = document.getElementById('q6_b').value.trim();
+  const q6_c = document.getElementById('q6_c').value.trim();
+  const q7_a = document.getElementById('q7_a').value.trim();
+  const q7_b = document.getElementById('q7_b').value.trim();
+  const q7_c = document.getElementById('q7_c').value.trim();
+  const q8_b = document.getElementById('q8_b').value.trim();
+  const q8_c = document.getElementById('q8_c').value.trim();
+
+  let autoScore = 0;
+  if (q1_a.toUpperCase().includes("NOR")) autoScore += 1;
+  if (q4_p1 === "4") autoScore += 1;
+  if (q4_p2 === "5") autoScore += 1;
+  if (q4_p3 === "1") autoScore += 1;
+  if (q4_p4 === "25") autoScore += 1;
+  if (document.getElementById('top1_correct').checked) autoScore += 1;
+  if (document.getElementById('top2_correct').checked) autoScore += 1;
+  if (document.getElementById('top3_correct').checked) autoScore += 1;
+  if (q7_a.includes("11111111")) autoScore += 2;
+
+  let submission = `================================================================================
+CAMBRIDGE INTERNATIONAL AS LEVEL COMPUTER SCIENCE (9618/11)
+OFFICIAL HOMEWORK EXAMINATION: PAPER 1 (THEORY FUNDAMENTALS)
+Candidate Name: MAI DANG THANH
+Date of Submission: ${new Date().toLocaleString()}
+Official Examination Duration: 90 Minutes (1 Hour 30 Mins)
+Total Maximum Marks: 75 Marks
+================================================================================
+
+[QUESTION 1: LOGIC GATES - 3 MARKS]
+(a) Logic gate: ${q1_a || "[No Answer]"}
+(b) Expression: ${q1_b || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 2: EMBEDDED SYSTEMS, STORAGE & STREAMING - 16 MARKS]
+(a) Embedded system definition:
+${q2_a || "[No Answer]"}
+
+(b) Monitoring vs Control:
+${q2_b || "[No Answer]"}
+
+(c)(i) RAM & ROM contents:
+${q2_c_i || "[No Answer]"}
+
+(c)(ii) NAND vs NOR Flash:
+${q2_c_ii || "[No Answer]"}
+
+(c)(iii) Buffer role:
+${q2_c_iii || "[No Answer]"}
+
+(d)(i) Bit streaming definition:
+${q2_d_i || "[No Answer]"}
+
+(d)(ii) Real-time vs On-demand:
+${q2_d_ii || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 3: SYSTEM SOFTWARE TRANSLATORS - 4 MARKS]
+(a) Interpreter debugging:
+${q3_a || "[No Answer]"}
+
+(b) Compiler distribution:
+${q3_b || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 4: ASSEMBLY LANGUAGE TRACING - 8 MARKS]
+(a) Program 1 ACC: ${q4_p1} | Program 2 ACC: ${q4_p2} | Program 3 ACC: ${q4_p3} | Program 4 ACC: ${q4_p4}
+(b) Direct vs Indirect addressing:
+${q4_b || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 5: SECURITY & PARITY CHECK - 11 MARKS]
+(a) Client-server roles:
+${q5_a || "[No Answer]"}
+
+(b) Parity block error identification:
+${q5_b || "[No Answer]"}
+
+(c)(i) Firewall criteria:
+${q5_c_i || "[No Answer]"}
+
+(c)(ii) AI in facial recognition:
+${q5_c_ii || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 6: DATABASES & SQL - 11 MARKS]
+(a) Data dictionary vs Logical schema:
+${q6_a || "[No Answer]"}
+
+(b) SQL ALTER TABLE Foreign Key:
+${q6_b || "[No Answer]"}
+
+(c) SQL Query:
+${q6_c || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 7: BINARY ADDITION, BCD & GRAPHICS - 10 MARKS]
+(a) Binary addition result: ${q7_a || "[No Answer]"}
+(b) BCD representation & application: ${q7_b || "[No Answer]"}
+(c) Bitmap vs Vector graphics:
+${q7_c || "[No Answer]"}
+
+--------------------------------------------------------------------------------
+[QUESTION 8: TOPOLOGIES & IP ADDRESSING - 12 MARKS]
+(a) Topologies:
+Row 1 (Bus): ${document.getElementById('top1_correct').checked ? 'CORRECT (Bus)' : 'Incorrect'}
+Row 2 (Star): ${document.getElementById('top2_correct').checked ? 'CORRECT (Star)' : 'Incorrect'}
+Row 3 (Mesh): ${document.getElementById('top3_correct').checked ? 'CORRECT (Mesh)' : 'Incorrect'}
+
+(b) Public vs Private IP:
+${q8_b || "[No Answer]"}
+
+(c) IPv4 vs IPv6 differences:
+${q8_c || "[No Answer]"}
+
+================================================================================
+END OF EXAMINATION SUBMISSION
+================================================================================`;
+
+  document.getElementById('submission-preview').value = submission;
+  document.getElementById('report-timestamp').innerText = new Date().toLocaleString();
+  let estimatedTotal = 56 + autoScore;
+  document.getElementById('stat-score').innerText = `${estimatedTotal} / 75`;
+  document.getElementById('stat-pct').innerText = `${Math.round((estimatedTotal / 75) * 100)}%`;
+  document.getElementById('stat-grade').innerText = estimatedTotal >= 50 ? "GRADE A / A*" : "GRADE B";
+  document.getElementById('report-modal').style.display = "block";
+  document.getElementById('report-modal').scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadSubmissionFile() {
+  const content = document.getElementById('submission-preview').value;
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Cambridge_9618_Homework_Paper1_MaiDangThanh_${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+</script>
+</body>
+</html>

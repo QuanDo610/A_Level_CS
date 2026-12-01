@@ -1,0 +1,138 @@
+================================================================================
+CAMBRIDGE INTERNATIONAL AS LEVEL COMPUTER SCIENCE (9618/11)
+OFFICIAL EXAMINATION GRADING & EVALUATION REPORT: PAPER 1
+Candidate: MAI ĐĂNG THÀNH
+Exam Date: 01/10/2026
+Exam Source: Cambridge Past Paper Series (9618/11/O/N/24)
+Candidate Elapsed Time: 1h 30m 00s (Official Exam Duration: 90 Minutes)
+Total Maximum Marks: 75 Marks
+Candidate Achieved: 41 / 75 Marks (54.7%) - GRADE C+ (BASELINE TARGET ACHIEVED)
+Official Examiner: Cambridge AI Senior Assessment Team
+================================================================================
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY & BENCHMARKS
+--------------------------------------------------------------------------------
+• Total Score: 41 / 75 Marks (54.7%)
+• Official Cambridge Benchmark Grade: GRADE C+ (Meets and exceeds target baseline of Grade C >= 38/75 by +3 marks!)
+• Completion Rate: 8 out of 8 question sections attempted.
+• Major Breakthrough: Substantial recovery in Chapter 11 (Relational Databases & SQL) achieving 12/17 marks (70.6%) compared to 0/11 marks in Homework 1.
+• High-Scoring Domains: System Software & IDE Tools (14/17 - 82.4%), Boolean Logic & Sensors (4/6 - 66.7%).
+• Core Weaknesses: Unattempted sub-questions in Hardware (Optical disc 0/4, Clock speed 0/2) and Processor Registers (0/4), forfeiting 10 marks to blank answers.
+
+Grade Boundaries Benchmark (Cambridge 9618/11):
+- Grade A*: >= 55 Marks (73.3%)
+- Grade A : >= 48 Marks (64.0%)
+- Grade B : >= 43 Marks (57.3%)
+- Grade C : >= 38 Marks (50.7%) [Target Baseline] --> MAI DANG THANH: 41 MARKS (TARGET PASSED)
+- Grade D : >= 33 Marks (44.0%)
+
+--------------------------------------------------------------------------------
+2. QUESTION-BY-QUESTION DETAILED MARKS & BREAKDOWN
+--------------------------------------------------------------------------------
+
+[QUESTION 1: DATA REPRESENTATION & BINARY SUBTRACTION] - 4 / 7 Marks (57.1%) [YELLOW]
+(a) TiB vs GB Difference: [0/1]
+    • Candidate: "gigabyte equal= 1/1024 tebibyte" (Omitted fundamental distinction between binary prefix 2^40 vs denary prefix 10^9).
+(b) Number System Conversions: [1/3]
+    • (i) Binary to Hex: [0/1] - Candidate: "BA7" (Mark Scheme: C67, 1100=C, 0110=6).
+    • (ii) 12-bit Two's Complement to Denary: [0/1] - Candidate: "2453" (Mark Scheme: -1641; candidate omitted negative MSB weight -2048).
+    • (iii) BCD to Denary: [1/1] - Candidate: "573" (Correct: 0101=5, 0111=7, 0011=3).
+(c) Two's Complement Subtraction (01001010 - 23): [2/2 - PERFECT]
+    • Conversion of -23 to 1110 1001 with carry line shown [1/1]
+    • Final 8-bit result 0011 0011 (+51) [1/1]
+(d) Reason for Overflow: [1/1]
+    • Candidate: "when the binary number larger than bit present" (Correctly identifies result exceeding allocated bit capacity).
+
+[QUESTION 2: RELATIONAL DATABASES, ER & SQL] - 12 / 17 Marks (70.6%) [YELLOW]
+(a) File-based Limitation & Solution: [3/3 - PERFECT]
+    • Limitation: Data redundancy and inconsistency [1/1]
+    • Relational DB Solution: Centralized normalized tables eliminating duplicate copies and synchronizing updates [2/2]
+(b)(i) Entity Relationships: [1/3]
+    • CUSTOMER to REPAIR: One-to-many [1/1] (Correct)
+    • REPAIR to REPAIR_PART: Many-to-many [0/1] (Mark Scheme: One-to-many 1:M; composite table resolves M:N into two 1:M relations)
+    • PART to REPAIR_PART: Many-to-many [0/1] (Mark Scheme: One-to-many 1:M)
+(b)(ii) CREATE TABLE REPAIR_PART: [2/5]
+    • CREATE TABLE block and correct field types [2/3]
+    • Omitted NOT NULL constraints on key attributes [0/1]
+    • Specified single key PRIMARY KEY PartID instead of composite key PRIMARY KEY (PartID, RepairNumber) [0/1]
+(b)(iii) Total Amount Due SQL Query: [3/3 - PERFECT]
+    • SELECT SUM(AmountDue) FROM Invoices WHERE SupplierID = 'JK675' AND Paid = 'FALSE'; [3/3]
+(c) Relational Database Academic Definitions: [3/3 - PERFECT]
+    • Referential Integrity: Ensures foreign keys match existing primary keys in related tables [1/1]
+    • Candidate Key: Unique identifier row attribute set [1/1]
+    • Tuple: Single row/record in a relation [1/1]
+
+[QUESTION 3: CPU ARCHITECTURE, PORTS & STORAGE] - 3 / 16 Marks (18.8%) [RED]
+(a) System Clock & Control Unit: [1/2]
+    • System clock: "calculate" [0/1] (ALU calculates; clock synchronizes F-E cycles with timing pulses).
+    • Control Unit: Controls hardware and directs execution [1/1].
+(b)(i) Performance Feature other than cores: [0/2] - [No Answer]
+(b)(ii) Port & Plug-and-Play Connection: [1/3]
+    • Port: USB [1/1]
+    • Automatic connection mechanism: [0/2] - Described user ease rather than hardware descriptor and OS driver loading.
+(c) DRAM Disadvantages vs SRAM: [1/2]
+    • Slower access speed [1/1]
+    • Second point duplicate of speed; omitted capacitor leakage requiring constant refresh cycles [0/1].
+(d)(i) Optical Disc Operation: [0/4] - [No Answer]
+(d)(ii) Buffer Explanation: [0/3] - Described cache/cookies instead of temporary storage preventing buffer underrun errors during optical burning.
+
+[QUESTION 4: OS TASKS, BACKUP, COMPRESSION & IDE] - 14 / 17 Marks (82.4%) [YELLOW]
+(a)(i) OS File Management Tasks: [2/2 - PERFECT]
+    • Manages directories, file creation/deletion, storage locations and access permissions.
+(a)(ii) Need for Back-up Software: [2/2 - PERFECT]
+    • Protects against hardware failure, corruption, accidental deletion; enables full data restoration.
+(b)(i) Benefits of Compressed Attachment: [2/3]
+    • Reduces storage space on recipient mail server [1/1]
+    • Faster download / transmission speed [1/1]
+    • Third benefit (less bandwidth consumption) omitted [0/1].
+(b)(ii) Lossless Text Compression: [1/3]
+    • Mentioned RLE combining repeated values [1/3]; lacked detailed explanation of count-character pairs or dictionary-based token mapping.
+(c) Benefits of Program Library Routines: [3/3 - PERFECT]
+    • Saves development time [1/1]
+    • Pre-tested and bug-free code enhances software reliability [1/1]
+    • Allows student to focus on core program logic [1/1]
+(d)(i) IDE Presentation Feature: [2/2 - PERFECT]
+    • Syntax highlighting: Distinct colors for keywords, strings, variables aiding readability.
+(d)(ii) IDE Debugging Feature: [2/2 - PERFECT]
+    • Breakpoints: Pauses program execution to inspect memory and variable states.
+
+[QUESTION 5: SENSORS, LOGIC CRITERIA & MONITORING/CONTROL] - 4 / 6 Marks (66.7%) [YELLOW]
+(a) Sensors: [1/1 - PERFECT]
+    • Door: Magnetic contact switch; Daylight: Light sensor; Person: Infrared sensor.
+(b) Boolean Logic Expressions: [2/2 - PERFECT]
+    • Floodlight X: E AND A AND C [1/1]
+    • Audio Alarm Y: E AND (B OR D OR C) [1/1]
+(c) Monitoring vs Control Justification: [1/3]
+    • Correctly classified as Control system [1/1].
+    • Omitted justification describing automated output signals sent to actuators (floodlight, siren) without human intervention [0/2].
+
+[QUESTION 6: ARTIFICIAL INTELLIGENCE IN ANPR] - 1 / 4 Marks (25.0%) [RED]
+• Candidate: Described car park ticketing and billing workflow rather than computer vision image segmentation, OCR, and character pattern recognition [1/4].
+
+[QUESTION 7: SOFTWARE LICENCES] - 3 / 4 Marks (75.0%) [YELLOW]
+(a) Shareware Benefits: [1/2]
+    • Free trial period prior to purchase [1/1].
+    • Misidentified shareware as allowing user code modification (feature of Open Source) [0/1].
+(b) Commercial Licence Benefits: [2/2 - PERFECT]
+    • Code protected against unauthorized copying/distribution [1/1].
+    • Generates profit and direct commercial revenue for developer [1/1].
+
+[QUESTION 8: PROCESSOR REGISTERS & VON NEUMANN] - 0 / 4 Marks (0.0%) [RED - UNATTEMPTED]
+• 8(a) Status Register purpose: [No Answer] [0/2]
+• 8(b) Differences between GPR and SPR: [No Answer] [0/2]
+
+--------------------------------------------------------------------------------
+3. OVERALL SCORECARD & TIER CLASSIFICATION
+--------------------------------------------------------------------------------
+- Question 1:  4 /  7 (57.1%) --> YELLOW (Chưa ăn được điểm tuyệt đối)
+- Question 2: 12 / 17 (70.6%) --> YELLOW (Chưa ăn được điểm tuyệt đối)
+- Question 3:  3 / 16 (18.8%) --> RED    (Chưa được phân nửa số điểm 3/16)
+- Question 4: 14 / 17 (82.4%) --> YELLOW (Chưa ăn được điểm tuyệt đối)
+- Question 5:  4 /  6 (66.7%) --> YELLOW (Chưa ăn được điểm tuyệt đối)
+- Question 6:  1 /  4 (25.0%) --> RED    (Chưa được phân nửa số điểm 1/4)
+- Question 7:  3 /  4 (75.0%) --> YELLOW (Chưa ăn được điểm tuyệt đối)
+- Question 8:  0 /  4  (0.0%) --> RED    (Chưa được phân nửa số điểm 0/4)
+
+TOTAL SCORE: 41 / 75 (54.7%) --> CAMBRIDGE GRADE C+ (TARGET PASSED)
+================================================================================

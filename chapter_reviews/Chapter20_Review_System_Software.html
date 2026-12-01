@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Chapter 20 Review: System Software</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1080px; margin: 0 auto; }
+header { background: linear-gradient(135deg, #0f172a, #1e3a8a, #0369a1); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list a { text-decoration: none; color: var(--primary-light); background: #eff6ff; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #bfdbfe; transition: all 0.2s; }
+.toc-list a:hover { background: var(--primary-light); color: white; }
+.section-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 26px 28px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.section-title { font-size: 20px; font-weight: 700; color: var(--primary); border-bottom: 2px solid #e0e7ff; padding-bottom: 8px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #e0e7ff; color: var(--primary); font-weight: 700; text-transform: uppercase; }
+.callout { border-left: 4px solid var(--accent-cyan); background: #f0f9ff; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+.callout.exam-tip { border-left-color: var(--accent-red); background: #fef2f2; }
+.callout.concept { border-left-color: var(--accent-purple); background: #faf5ff; }
+.callout.success { border-left-color: var(--accent-green); background: #f0fdf4; }
+.callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+table.data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+table.data-table th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
+table.data-table tr:nth-child(even) { background: #f8fafc; }
+.diagram-container { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; }
+.diagram-caption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+.code-box {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: "Fira Code", "Courier New", Courier, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 16px 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap !important;
+  tab-size: 4;
+  margin: 14px 0;
+  border: 1px solid #334155;
+}
+.kw { color: #f43f5e; font-weight: 700; }
+.type { color: #38bdf8; }
+.str { color: #34d399; }
+.num { color: #fbbf24; }
+.com { color: #94a3b8; font-style: italic; }
+.op { color: #c084fc; font-weight: 700; }
+.q-box { border: 1px solid var(--border); border-radius: 8px; margin: 14px 0; overflow: hidden; }
+.q-header { background: #f8fafc; padding: 12px 18px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.q-header:hover { background: #f1f5f9; }
+.q-body { padding: 16px 18px; display: none; background: white; border-top: 1px solid var(--border); font-size: 13.5px; }
+.q-body.active { display: block; }
+.toggle-btn { font-size: 12px; background: var(--primary-light); color: white; padding: 4px 10px; border-radius: 4px; }
+</style>
+<script>
+function toggleAns(id) {
+  var el = document.getElementById(id);
+  if (el.classList.contains("active")) { el.classList.remove("active"); }
+  else { el.classList.add("active"); }
+}
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ]
+    });
+  }
+}
+</script>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Chapter 20: System Software</h1>
+  <div class="header-meta">
+    <span class="meta-tag">Syllabus: Cambridge International A Level Computer Science (9618)</span>
+    <span class="meta-tag">Paper: Paper 3 (Advanced Theory)</span>
+    <span class="meta-tag">Candidate: Mai Đăng Thành (A* Candidate)</span>
+    <span class="meta-tag">Focus: OS Kernels, Process States, Scheduling, Paging/Segmentation, Compilers & RPN</span>
+  </div>
+</header>
+
+<div class="toc-box">
+  <div class="toc-title">Quick Navigation Menu:</div>
+  <ul class="toc-list">
+    <li><a href="#sec-os">1. OS Architecture & Purposes</a></li>
+    <li><a href="#sec-process">2. Process Management & 5 States</a></li>
+    <li><a href="#sec-scheduling">3. CPU Scheduling Algorithms</a></li>
+    <li><a href="#sec-memory">4. Virtual Memory: Paging vs Segmentation</a></li>
+    <li><a href="#sec-io">5. I/O Management, Buffering & Spooling</a></li>
+    <li><a href="#sec-compiler">6. The 6-Stage Compilation Pipeline</a></li>
+    <li><a href="#sec-rpn">7. Reverse Polish Notation (RPN) & Stack</a></li>
+    <li><a href="#sec-exam">8. Cambridge Exam Practice & Mark Schemes</a></li>
+  </ul>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section-card" id="sec-os">
+  <div class="section-title"><span>1. Operating System Purposes & Architecture</span> <span class="badge">9618.3.3.1</span></div>
+  <p>An <strong>Operating System (OS)</strong> is a suite of programs that manages computer hardware resources and provides common services for application software, acting as an abstraction layer between user applications and the bare physical hardware.</p>
+  
+  <div class="diagram-container">
+    <svg viewBox="0 0 760 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hwGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+        <linearGradient id="kernGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+        <linearGradient id="osUtilGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+        <linearGradient id="appGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#10b981"/></linearGradient>
+        <linearGradient id="userGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+      </defs>
+      <rect x="30" y="160" width="700" height="36" rx="6" fill="url(#hwGrad)" />
+      <text x="380" y="183" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Layer 0: Physical Hardware (CPU, RAM, Storage, GPU, I/O Controllers)</text>
+      
+      <rect x="60" y="120" width="640" height="34" rx="6" fill="url(#kernGrad)" />
+      <text x="380" y="142" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Layer 1: OS Kernel (Process Scheduler, Memory Pager, Interrupt Handler, Hardware Drivers)</text>
+      
+      <rect x="90" y="80" width="580" height="34" rx="6" fill="url(#osUtilGrad)" />
+      <text x="380" y="102" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Layer 2: OS Services & Shell / System Call API (File System Manager, Device Drivers, GUI / CLI)</text>
+      
+      <rect x="120" y="42" width="520" height="32" rx="6" fill="url(#appGrad)" />
+      <text x="380" y="63" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Layer 3: User Applications (Web Browser, IDE, Database, Compiler)</text>
+      
+      <rect x="160" y="6" width="440" height="30" rx="6" fill="url(#userGrad)" />
+      <text x="380" y="26" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Layer 4: End User (Human Operator / Client Script)</text>
+    </svg>
+    <div class="diagram-caption">Figure 20.1: Layered Architecture of an Operating System</div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 28%;">Architecture Approach</th>
+        <th style="width: 36%;">Key Characteristics</th>
+        <th style="width: 36%;">Pros & Cons</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Layered OS Architecture</strong></td>
+        <td>System divided into distinct hierarchical layers (0 to N). Layer i can only invoke functions and data structures provided by layer i - 1.</td>
+        <td><strong>Pros:</strong> Modular, easy to debug, clear separation of privilege.<br><strong>Cons:</strong> Performance overhead due to repeated message passing through layers.</td>
+      </tr>
+      <tr>
+        <td><strong>Microkernel Architecture</strong></td>
+        <td>Keeps only minimal core mechanisms in privileged kernel space (IPC, basic scheduling, low-level memory). File systems, networking, and drivers run in user space as server processes.</td>
+        <td><strong>Pros:</strong> Highly crash-resilient; crashing driver does not panic kernel.<br><strong>Cons:</strong> Context-switching performance penalty.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-card" id="sec-process">
+  <div class="section-title"><span>2. Process Management & The 5-State Life Cycle</span> <span class="badge">9618.3.3.2</span></div>
+  <p>A <strong>Program</strong> is a passive collection of instructions stored on disk (executable file). A <strong>Process</strong> is an active program in execution, consisting of program code, current activity (Program Counter, registers), and memory allocations (stack, heap).</p>
+
+  <div class="callout concept">
+    <div class="callout-title">Process Control Block (PCB)</div>
+    A data structure maintained in operating system memory for every active process containing:
+    <ul style="margin-left: 20px; margin-top: 4px;">
+      <li><strong>PID (Process ID):</strong> Unique integer identifier.</li>
+      <li><strong>Process State:</strong> Current state (Ready, Running, Blocked, etc.).</li>
+      <li><strong>Program Counter (PC):</strong> Address of the next instruction to execute.</li>
+      <li><strong>Register State:</strong> Accumulator, Index registers, Flags saved during context switch.</li>
+      <li><strong>Memory Management Info:</strong> Page table pointers, segment base/limit registers.</li>
+      <li><strong>Accounting & Scheduling Info:</strong> CPU time consumed, priority level, quantum remaining.</li>
+      <li><strong>I/O Status Info:</strong> List of opened file descriptors, allocated I/O devices.</li>
+    </ul>
+  </div>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 760 270" width="100%" height="270" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e3a8a" />
+        </marker>
+        <marker id="arrowRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+        </marker>
+        <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+        </marker>
+      </defs>
+      <!-- NEW -->
+      <rect x="30" y="110" width="95" height="50" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+      <text x="77" y="140" fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle">NEW</text>
+      <!-- READY -->
+      <rect x="220" y="110" width="110" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+      <text x="275" y="140" fill="#1e3a8a" font-size="14" font-weight="bold" text-anchor="middle">READY</text>
+      <!-- RUNNING -->
+      <rect x="440" y="110" width="120" height="50" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+      <text x="500" y="140" fill="#065f46" font-size="14" font-weight="bold" text-anchor="middle">RUNNING</text>
+      <!-- BLOCKED -->
+      <rect x="330" y="215" width="120" height="45" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+      <text x="390" y="243" fill="#991b1b" font-size="13" font-weight="bold" text-anchor="middle">BLOCKED / WAIT</text>
+      <!-- TERMINATED -->
+      <rect x="640" y="110" width="100" height="50" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="2" />
+      <text x="690" y="140" fill="#374151" font-size="13" font-weight="bold" text-anchor="middle">TERMINATED</text>
+
+      <!-- Transitions -->
+      <path d="M 125 135 L 214 135" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow)" />
+      <text x="170" y="125" font-size="11" fill="#475569" text-anchor="middle">Admitted</text>
+
+      <path d="M 330 125 L 434 125" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)" />
+      <text x="385" y="118" font-size="11" fill="#059669" font-weight="bold" text-anchor="middle">Dispatch (CPU allocated)</text>
+
+      <path d="M 440 145 C 390 170 360 170 334 145" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+      <text x="385" y="175" font-size="11" fill="#2563eb" font-weight="bold" text-anchor="middle">Time slice expired / Preempted</text>
+
+      <path d="M 480 160 L 415 212" stroke="#dc2626" stroke-width="2" marker-end="url(#arrowRed)" />
+      <text x="470" y="195" font-size="11" fill="#dc2626" text-anchor="start">I/O request or event wait</text>
+
+      <path d="M 350 215 L 285 164" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)" />
+      <text x="280" y="200" font-size="11" fill="#059669" text-anchor="end">I/O completed / Event occurs</text>
+
+      <path d="M 560 135 L 634 135" stroke="#4b5563" stroke-width="2" marker-end="url(#arrow)" />
+      <text x="598" y="125" font-size="11" fill="#475569" text-anchor="middle">Exit / Done</text>
+    </svg>
+    <div class="diagram-caption">Figure 20.2: Five-State Process Life Cycle Model (Essential 9618 Transition Loop)</div>
+  </div>
+
+  <div class="callout exam-tip">
+    <div class="callout-title">Examiner Warning: Blocked vs Ready State Confusion</div>
+    A blocked process <strong>CANNOT directly transition to the Running state</strong>! When its pending I/O completes, the OS moves it to the <strong>Ready queue</strong>. It must wait for the CPU scheduler to allocate a processor time slice before it can run again.
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section-card" id="sec-scheduling">
+  <div class="section-title"><span>3. Process Scheduling Algorithms</span> <span class="badge">9618.3.3.3</span></div>
+  <p>The scheduler determines which process in the Ready queue is awarded CPU execution time. Scheduling can be classified as:</p>
+  <ul style="margin-left: 20px; margin-bottom: 14px;">
+    <li><strong>Non-Preemptive:</strong> Once CPU time is allocated to a process, it holds the CPU until it voluntarily terminates or blocks for I/O.</li>
+    <li><strong>Preemptive:</strong> The OS can forcibly interrupt a running process and move it back to the Ready queue (e.g. higher-priority process arrives or time quantum expires).</li>
+  </ul>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Algorithm</th>
+        <th>Type</th>
+        <th>Mechanism</th>
+        <th>Strengths & Weaknesses</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>First-Come, First-Served (FCFS)</strong></td>
+        <td>Non-preemptive</td>
+        <td>FIFO queue. Processes execute in exact order of arrival.</td>
+        <td>Simple, zero overhead. Suffer from the <em>convoy effect</em>: short jobs get stuck behind one long CPU-bound job.</td>
+      </tr>
+      <tr>
+        <td><strong>Shortest Job First (SJF)</strong></td>
+        <td>Non-preemptive (or Preemptive = SRTF)</td>
+        <td>Selects process with lowest estimated CPU burst time.</td>
+        <td>Provides optimal minimum average waiting time. Impossible to predict exact burst times in advance; causes starvation for long jobs.</td>
+      </tr>
+      <tr>
+        <td><strong>Round Robin (RR)</strong></td>
+        <td>Preemptive</td>
+        <td>Each process receives a fixed <em>time quantum</em> (q). If not completed, it is preempted and pushed to tail of Ready queue.</td>
+        <td>Fair, ensures interactive responsiveness. If quantum is too small: heavy context switch overhead; if quantum is too large: degrades into FCFS.</td>
+      </tr>
+      <tr>
+        <td><strong>Priority Scheduling</strong></td>
+        <td>Preemptive or Non-preemptive</td>
+        <td>Each process is assigned a priority integer. CPU allocated to highest priority.</td>
+        <td>Critical high-priority tasks run instantly. Can lead to <em>indefinite starvation</em> of low-priority tasks (resolved by <em>aging</em>: gradually increasing priority over time).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section-card" id="sec-memory">
+  <div class="section-title"><span>4. Memory Management: Paging vs Segmentation</span> <span class="badge">9618.3.3.4</span></div>
+  <p>Modern operating systems isolate processes and maximize memory utilization using <strong>Virtual Memory</strong>, allowing programs larger than physical RAM to execute seamlessly.</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 740 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrowBlue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+        </marker>
+      </defs>
+      <!-- Virtual Memory (Pages) -->
+      <rect x="30" y="30" width="160" height="180" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+      <text x="110" y="22" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle">Virtual Address Space</text>
+      <rect x="45" y="45" width="130" height="32" fill="#bfdbfe" stroke="#1d4ed8" />
+      <text x="110" y="65" font-size="11" text-anchor="middle">Logical Page 0</text>
+      <rect x="45" y="85" width="130" height="32" fill="#bbf7d0" stroke="#15803d" />
+      <text x="110" y="105" font-size="11" text-anchor="middle">Logical Page 1</text>
+      <rect x="45" y="125" width="130" height="32" fill="#fed7aa" stroke="#c2410c" />
+      <text x="110" y="145" font-size="11" text-anchor="middle">Logical Page 2</text>
+      <rect x="45" y="165" width="130" height="32" fill="#fecdd3" stroke="#be123c" />
+      <text x="110" y="185" font-size="11" text-anchor="middle">Logical Page 3</text>
+
+      <!-- Page Table -->
+      <rect x="270" y="40" width="200" height="160" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+      <text x="370" y="25" fill="#0369a1" font-size="13" font-weight="bold" text-anchor="middle">OS Page Table (Mapping)</text>
+      <text x="300" y="60" font-size="11" font-weight="bold" fill="#334155">Page #</text>
+      <text x="360" y="60" font-size="11" font-weight="bold" fill="#334155">Frame #</text>
+      <text x="430" y="60" font-size="11" font-weight="bold" fill="#334155">Present</text>
+      <line x1="270" y1="68" x2="470" y2="68" stroke="#cbd5e1" />
+      
+      <text x="305" y="88" font-size="11">0</text><text x="375" y="88" font-size="11">Frame 4</text><text x="445" y="88" font-size="11" fill="#059669">1</text>
+      <text x="305" y="116" font-size="11">1</text><text x="375" y="116" font-size="11">Frame 1</text><text x="445" y="116" font-size="11" fill="#059669">1</text>
+      <text x="305" y="144" font-size="11">2</text><text x="375" y="144" font-size="11">-- (Disk)</text><text x="445" y="144" font-size="11" fill="#dc2626">0</text>
+      <text x="305" y="172" font-size="11">3</text><text x="375" y="172" font-size="11">Frame 7</text><text x="445" y="172" font-size="11" fill="#059669">1</text>
+
+      <!-- Physical Memory (RAM) -->
+      <rect x="550" y="20" width="160" height="200" rx="6" fill="#f8fafc" stroke="#16a34a" stroke-width="1.5" />
+      <text x="630" y="14" fill="#15803d" font-size="12" font-weight="bold" text-anchor="middle">Physical RAM (Frames)</text>
+      <rect x="565" y="30" width="130" height="22" fill="#bbf7d0" stroke="#15803d" />
+      <text x="630" y="45" font-size="10" text-anchor="middle">Frame 1: Page 1</text>
+      <rect x="565" y="78" width="130" height="22" fill="#e2e8f0" stroke="#94a3b8" />
+      <text x="630" y="93" font-size="10" text-anchor="middle">Frame 2: OS Kernel</text>
+      <rect x="565" y="115" width="130" height="22" fill="#bfdbfe" stroke="#1d4ed8" />
+      <text x="630" y="130" font-size="10" text-anchor="middle">Frame 4: Page 0</text>
+      <rect x="565" y="160" width="130" height="22" fill="#fecdd3" stroke="#be123c" />
+      <text x="630" y="175" font-size="10" text-anchor="middle">Frame 7: Page 3</text>
+
+      <!-- Connecting arrows -->
+      <path d="M 175 100 L 270 115" stroke="#0284c7" stroke-dasharray="3,3" marker-end="url(#arrowBlue)" />
+      <path d="M 470 116 L 560 41" stroke="#15803d" marker-end="url(#arrowBlue)" />
+    </svg>
+    <div class="diagram-caption">Figure 20.3: Virtual Memory Paging Translation via Page Table</div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Feature</th>
+        <th style="width: 37.5%;">Paging</th>
+        <th style="width: 37.5%;">Segmentation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Block Size</strong></td>
+        <td><strong>Fixed size</strong> (typically 4 KB). Determined by hardware MMU.</td>
+        <td><strong>Variable size</strong>. Determined by logical units of program code.</td>
+      </tr>
+      <tr>
+        <td><strong>Division Nature</strong></td>
+        <td>Physical division: transparent to programmer.</td>
+        <td>Logical division: reflects program modules, procedures, arrays.</td>
+      </tr>
+      <tr>
+        <td><strong>Address Format</strong></td>
+        <td>[Page Number, Offset]</td>
+        <td>[Segment Number, Offset] (Offset compared to Segment Limit).</td>
+      </tr>
+      <tr>
+        <td><strong>Fragmentation</strong></td>
+        <td>Suffers from <strong>Internal Fragmentation</strong> (unused space within last page frame).</td>
+        <td>Suffers from <strong>External Fragmentation</strong> (free memory split into non-contiguous slices).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout concept">
+    <div class="callout-title">Key Concepts: Page Fault & Thrashing</div>
+    <ul style="margin-left: 20px;">
+      <li><strong>Page Fault:</strong> An interrupt generated by CPU MMU when a program accesses a virtual page that has its present bit set to 0 (not currently resident in physical RAM). The OS pauses the process, reads the missing page from disk into a free frame, updates the Page Table, and restarts the instruction.</li>
+      <li><strong>Thrashing:</strong> A critical condition where the system spends significantly more time swapping pages between RAM and disk than executing user instructions, causing system throughput to collapse to near zero. Caused by insufficient physical RAM relative to the active working sets of running processes.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-card" id="sec-io">
+  <div class="section-title"><span>5. I/O Management, Buffering & Spooling</span> <span class="badge">9618.3.3.5</span></div>
+  <p>Processors operate at nanosecond speeds, whereas peripheral devices operate at millisecond speeds. The OS manages this mismatch using specialized mechanisms:</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Mechanism</th>
+        <th style="width: 45%;">Operational Principles</th>
+        <th style="width: 30%;">Real-World Cambridge Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Buffering</strong></td>
+        <td>Temporarily holds data in dedicated RAM blocks while transferred between CPU and peripheral. Double buffering allows CPU to process Buffer A while peripheral writes to Buffer B.</td>
+        <td>Streaming video playback or disk read buffering.</td>
+      </tr>
+      <tr>
+        <td><strong>Spooling</strong> (Simultaneous Peripheral Operations On-Line)</td>
+        <td>Writes output data to a temporary storage file on secondary storage (hard drive/SSD queue) rather than sending directly to slow peripheral.</td>
+        <td><strong>Print Spooler:</strong> Multiple applications print concurrently without locking application execution.</td>
+      </tr>
+      <tr>
+        <td><strong>Direct Memory Access (DMA)</strong></td>
+        <td>Specialized controller transfers data directly between high-speed peripherals and RAM without routing through the CPU, freeing CPU to compute.</td>
+        <td>Gigabit Ethernet network transfers, SATA disk reads.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section-card" id="sec-compiler">
+  <div class="section-title"><span>6. The 6-Stage Compilation Pipeline</span> <span class="badge">9618.3.3.6</span></div>
+  <p>A compiler translates high-level source code into low-level machine code through two primary phases: <strong>Analysis (Front-End)</strong> and <strong>Synthesis (Back-End)</strong>.</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 760 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="stageArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e3a8a" />
+        </marker>
+      </defs>
+      <rect x="15" y="10" width="360" height="125" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-dasharray="4,4" />
+      <text x="195" y="28" fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle">PHASE 1: ANALYSIS (Front-End)</text>
+
+      <rect x="25" y="45" width="100" height="75" rx="6" fill="#ffffff" stroke="#2563eb" />
+      <text x="75" y="68" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Lexical</text>
+      <text x="75" y="85" font-size="10" fill="#475569" text-anchor="middle">Analysis</text>
+      <text x="75" y="105" font-size="9" fill="#059669" text-anchor="middle">Tokens + Symbol Table</text>
+
+      <path d="M 125 82 L 142 82" stroke="#1e3a8a" stroke-width="2" marker-end="url(#stageArrow)" />
+
+      <rect x="145" y="45" width="100" height="75" rx="6" fill="#ffffff" stroke="#2563eb" />
+      <text x="195" y="68" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">2. Syntax</text>
+      <text x="195" y="85" font-size="10" fill="#475569" text-anchor="middle">Analysis</text>
+      <text x="195" y="105" font-size="9" fill="#059669" text-anchor="middle">Parse Tree / Errors</text>
+
+      <path d="M 245 82 L 262 82" stroke="#1e3a8a" stroke-width="2" marker-end="url(#stageArrow)" />
+
+      <rect x="265" y="45" width="100" height="75" rx="6" fill="#ffffff" stroke="#2563eb" />
+      <text x="315" y="68" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">3. Semantic</text>
+      <text x="315" y="85" font-size="10" fill="#475569" text-anchor="middle">Analysis</text>
+      <text x="315" y="105" font-size="9" fill="#059669" text-anchor="middle">Type Checking</text>
+
+      <path d="M 365 82 L 392 82" stroke="#1e3a8a" stroke-width="2" marker-end="url(#stageArrow)" />
+
+      <rect x="395" y="10" width="350" height="125" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-dasharray="4,4" />
+      <text x="570" y="28" fill="#047857" font-size="12" font-weight="bold" text-anchor="middle">PHASE 2: SYNTHESIS (Back-End)</text>
+
+      <rect x="405" y="45" width="100" height="75" rx="6" fill="#ffffff" stroke="#059669" />
+      <text x="455" y="68" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">4. Interm.</text>
+      <text x="455" y="85" font-size="10" fill="#475569" text-anchor="middle">Code Gen</text>
+      <text x="455" y="105" font-size="9" fill="#0284c7" text-anchor="middle">RPN / 3AC</text>
+
+      <path d="M 505 82 L 522 82" stroke="#059669" stroke-width="2" marker-end="url(#stageArrow)" />
+
+      <rect x="525" y="45" width="100" height="75" rx="6" fill="#ffffff" stroke="#059669" />
+      <text x="575" y="68" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">5. Code</text>
+      <text x="575" y="85" font-size="10" fill="#475569" text-anchor="middle">Optimization</text>
+      <text x="575" y="105" font-size="9" fill="#0284c7" text-anchor="middle">Dead code cut</text>
+
+      <path d="M 625 82 L 642 82" stroke="#059669" stroke-width="2" marker-end="url(#stageArrow)" />
+
+      <rect x="645" y="45" width="90" height="75" rx="6" fill="#ffffff" stroke="#059669" />
+      <text x="690" y="68" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">6. Target</text>
+      <text x="690" y="85" font-size="10" fill="#475569" text-anchor="middle">Code Gen</text>
+      <text x="690" y="105" font-size="9" fill="#d97706" text-anchor="middle">Machine Code</text>
+
+      <rect x="60" y="145" width="640" height="26" rx="4" fill="#334155" />
+      <text x="380" y="162" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Symbol Table & Error Handler (Referenced & Updated Across All Stages)</text>
+    </svg>
+    <div class="diagram-caption">Figure 20.4: The 6-Stage Compilation Process Pipeline</div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 22%;">Stage</th>
+        <th style="width: 48%;">Specific Operations Performed</th>
+        <th style="width: 30%;">Outputs & Artifacts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Lexical Analysis</strong></td>
+        <td>
+          <ul style="margin-left: 16px;">
+            <li>Removes comments and whitespace characters.</li>
+            <li>Converts lexemes into fixed-length <strong>Tokens</strong> (Keywords, Identifiers, Operators).</li>
+            <li>Enters identifier names, data types, and initial scope into the <strong>Symbol Table</strong>.</li>
+          </ul>
+        </td>
+        <td>Stream of tokens; initialized Symbol Table.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Syntax Analysis</strong></td>
+        <td>
+          <ul style="margin-left: 16px;">
+            <li>Validates token stream against grammar rules using BNF (Backus-Naur Form) or syntax diagrams.</li>
+            <li>Constructs a hierarchical <strong>Abstract Syntax Tree (AST)</strong> / Parse Tree.</li>
+            <li>Records syntax errors with exact line numbers.</li>
+          </ul>
+        </td>
+        <td>Parse Tree / Syntax Tree; syntax error diagnostics.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Semantic Analysis</strong></td>
+        <td>
+          <ul style="margin-left: 16px;">
+            <li>Type checking: ensures operands match operators (e.g. no adding integer to string without cast).</li>
+            <li>Ensures variables are declared before use and checks scope visibility.</li>
+          </ul>
+        </td>
+        <td>Type-decorated AST.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Intermediate Code Generation</strong></td>
+        <td>
+          <ul style="margin-left: 16px;">
+            <li>Generates a machine-independent intermediate representation (Three-Address Code or Postfix/RPN).</li>
+            <li>Allows compiler to retarget new hardware architectures with minimal front-end rewrites.</li>
+          </ul>
+        </td>
+        <td>Intermediate Code (RPN / 3AC).</td>
+      </tr>
+      <tr>
+        <td><strong>5. Code Optimization</strong></td>
+        <td>
+          <ul style="margin-left: 16px;">
+            <li>Constant folding (e.g. evaluates 3 * 4 to 12 at compile-time).</li>
+            <li>Dead code elimination (removes unreachable branches).</li>
+            <li>Loop invariant hoisting (moves calculations outside loops).</li>
+          </ul>
+        </td>
+        <td>Optimized intermediate representation.</td>
+      </tr>
+      <tr>
+        <td><strong>6. Target Code Generation</strong></td>
+        <td>
+          <ul style="margin-left: 16px;">
+            <li>Translates optimized intermediate code into target CPU machine language or assembly.</li>
+            <li>Allocates CPU registers and calculates relative memory offsets.</li>
+          </ul>
+        </td>
+        <td>Relocatable object code (.obj / .o).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 7 -->
+<div class="section-card" id="sec-rpn">
+  <div class="section-title"><span>7. Reverse Polish Notation (RPN) & Stack Evaluation</span> <span class="badge">9618.3.3.7</span></div>
+  <p><strong>Reverse Polish Notation (RPN)</strong> (Postfix notation) places operators <em>after</em> their operands. In RPN, <strong>no parentheses are required</strong>, and operator precedence is inherently unambiguous, making it ideal for compiler evaluation using a <strong>Stack data structure</strong>.</p>
+
+  <div class="callout concept">
+    <div class="callout-title">Infix vs Postfix (RPN) Comparison</div>
+    $$\text{Infix: } (a + b) \times c \quad \Longrightarrow \quad \text{RPN: } a\ b\ +\ c\ \times$$
+    $$\text{Infix: } a + b \times c \quad \Longrightarrow \quad \text{RPN: } a\ b\ c\ \times\ +$$
+    $$\text{Infix: } (a - b) \div (c + d) \quad \Longrightarrow \quad \text{RPN: } a\ b\ -\ c\ d\ +\ \div$$
+  </div>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 740 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+      <text x="370" y="22" fill="#1e3a8a" font-size="13" font-weight="bold" text-anchor="middle">Stack Evaluation Trace for: 4  5  +  3  *</text>
+      
+      <!-- Step 1 -->
+      <rect x="30" y="50" width="100" height="120" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+      <rect x="40" y="135" width="80" height="28" fill="#bfdbfe" stroke="#1d4ed8" />
+      <text x="80" y="154" font-size="13" font-weight="bold" text-anchor="middle">4</text>
+      <text x="80" y="190" font-size="11" fill="#475569" text-anchor="middle">1. Read '4' (Push)</text>
+
+      <!-- Step 2 -->
+      <rect x="170" y="50" width="100" height="120" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+      <rect x="180" y="135" width="80" height="28" fill="#bfdbfe" stroke="#1d4ed8" />
+      <text x="220" y="154" font-size="13" font-weight="bold" text-anchor="middle">4</text>
+      <rect x="180" y="102" width="80" height="28" fill="#bfdbfe" stroke="#1d4ed8" />
+      <text x="220" y="121" font-size="13" font-weight="bold" text-anchor="middle">5</text>
+      <text x="220" y="190" font-size="11" fill="#475569" text-anchor="middle">2. Read '5' (Push)</text>
+
+      <!-- Step 3 -->
+      <rect x="310" y="50" width="100" height="120" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+      <rect x="320" y="135" width="80" height="28" fill="#bbf7d0" stroke="#15803d" />
+      <text x="360" y="154" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">9</text>
+      <text x="360" y="190" font-size="11" fill="#059669" font-weight="bold" text-anchor="middle">3. Read '+' (Add & Push 9)</text>
+
+      <!-- Step 4 -->
+      <rect x="450" y="50" width="100" height="120" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+      <rect x="460" y="135" width="80" height="28" fill="#bbf7d0" stroke="#15803d" />
+      <text x="500" y="154" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">9</text>
+      <rect x="460" y="102" width="80" height="28" fill="#bfdbfe" stroke="#1d4ed8" />
+      <text x="500" y="121" font-size="13" font-weight="bold" text-anchor="middle">3</text>
+      <text x="500" y="190" font-size="11" fill="#475569" text-anchor="middle">4. Read '3' (Push)</text>
+
+      <!-- Step 5 -->
+      <rect x="590" y="50" width="100" height="120" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+      <rect x="600" y="135" width="80" height="28" fill="#fed7aa" stroke="#ea580c" />
+      <text x="640" y="154" font-size="14" font-weight="bold" fill="#c2410c" text-anchor="middle">27</text>
+      <text x="640" y="190" font-size="11" fill="#ea580c" font-weight="bold" text-anchor="middle">5. Read '*' (Result: 27)</text>
+    </svg>
+    <div class="diagram-caption">Figure 20.5: Evaluating RPN Expression using an Evaluation Stack</div>
+  </div>
+
+  <div class="code-box">
+<span class="com">// Algorithm: Evaluate RPN Expression using Stack</span>
+<span class="kw">FUNCTION</span> <span class="type">EvaluateRPN</span>(Expression : <span class="type">STRING</span>) <span class="kw">RETURNS</span> <span class="type">REAL</span>
+    <span class="kw">DECLARE</span> EvalStack : <span class="type">STACK</span>
+    <span class="kw">FOR EACH</span> Item <span class="kw">IN</span> Expression
+        <span class="kw">IF</span> IsOperand(Item) <span class="kw">THEN</span>
+            EvalStack.Push(Item)
+        <span class="kw">ELSE IF</span> IsOperator(Item) <span class="kw">THEN</span>
+            Operand2 &larr; EvalStack.Pop()
+            Operand1 &larr; EvalStack.Pop()
+            Result &larr; ApplyOperator(Item, Operand1, Operand2)
+            EvalStack.Push(Result)
+        <span class="kw">ENDIF</span>
+    <span class="kw">ENDFOR</span>
+    <span class="kw">RETURN</span> EvalStack.Pop()
+<span class="kw">ENDFUNCTION</span></div>
+</div>
+
+<!-- SECTION 8 -->
+<div class="section-card" id="sec-exam">
+  <div class="section-title"><span>8. Cambridge Exam Practice & Mark Schemes</span> <span class="badge">9618 Questions</span></div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q1')">
+      <span>Q1: Explain the purpose of a Process Control Block (PCB) and state three items stored in it. [4 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q1">
+      <p><strong>Examiner Mark Scheme:</strong></p>
+      <ul style="margin-left: 20px;">
+        <li><strong>Purpose (1 mark):</strong> The PCB is a data structure in OS memory that holds all the essential execution context and state information required to manage and restart a specific process when it is switched out of the CPU.</li>
+        <li><strong>Stored Items (Any 3 for 1 mark each):</strong>
+          <ol>
+            <li><em>Process ID (PID)</em> / Process State (Ready, Running, Blocked).</li>
+            <li><em>Program Counter (PC)</em> / CPU Register states (Accumulator, Index registers).</li>
+            <li><em>Memory management details</em> (Page table pointers, segment registers).</li>
+            <li><em>Scheduling priority</em> / CPU time consumed.</li>
+            <li><em>List of open file descriptors / I/O device allocations.</em></li>
+          </ol>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q2')">
+      <span>Q2: Distinguish between Paging and Segmentation in virtual memory management. [4 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q2">
+      <p><strong>Examiner Mark Scheme (1 mark per distinct comparative point, max 4):</strong></p>
+      <ol style="margin-left: 20px;">
+        <li><strong>Size:</strong> Paging divides memory into <em>fixed-size blocks</em> (pages/frames), whereas Segmentation divides memory into <em>variable-sized logical blocks</em>.</li>
+        <li><strong>Perspective:</strong> Paging is a <em>physical division</em> managed by hardware MMU transparent to the programmer, whereas Segmentation is a <em>logical division</em> reflecting program modules/functions.</li>
+        <li><strong>Address translation:</strong> Paging uses [Page #, Offset], whereas Segmentation uses [Segment #, Offset] with an explicit Limit check.</li>
+        <li><strong>Fragmentation:</strong> Paging can cause <em>internal fragmentation</em>, whereas Segmentation suffers from <em>external fragmentation</em>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q3')">
+      <span>Q3: Describe two actions performed during the Lexical Analysis stage of compilation. [2 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q3">
+      <p><strong>Examiner Mark Scheme (Any 2, 1 mark each):</strong></p>
+      <ul style="margin-left: 20px;">
+        <li>Removes unnecessary characters such as comments and whitespace/tabs.</li>
+        <li>Replaces keywords, operators, and identifiers with predefined tokens / token streams.</li>
+        <li>Enters identifier names, scope, and detected data types into the Symbol Table.</li>
+        <li>Reports lexical errors (e.g. invalid identifier characters or numeric format violations).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q4')">
+      <span>Q4: Convert the following Infix expression to Reverse Polish Notation (RPN): (x + y) * (p - q / r). [3 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q4">
+      <p><strong>Step-by-step Derivation:</strong></p>
+      <ol style="margin-left: 20px;">
+        <li>Sub-expression (x + y) &rarr; x y +</li>
+        <li>Sub-expression (q / r) &rarr; q r /</li>
+        <li>Sub-expression (p - (q / r)) &rarr; p q r / -</li>
+        <li>Multiplication of both terms: x y + p q r / - *</li>
+      </ol>
+      <p style="margin-top: 8px;"><strong>Final RPN Answer:</strong> <code>x y + p q r / - *</code> [3 marks]</p>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
