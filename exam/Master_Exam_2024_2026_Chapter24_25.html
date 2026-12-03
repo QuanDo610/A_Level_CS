@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Paper 3 Advanced Theory • MASTER EXAM: Chapters 24 & 25 (75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #0f172a;
+  --primary-indigo: #1e1b4b;
+  --accent-blue: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-purple: #7c3aed;
+  --accent-amber: #d97706;
+  --accent-green: #059669;
+  --accent-red: #dc2626;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #090d16 0%, #1e1b4b 50%, #0369a1 100%);
+  color: white;
+  padding: 30px 32px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+  border-bottom: 4px solid #38bdf8;
+}
+h1 { font-size: 22px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.timer-display {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary-indigo);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+.btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* BUTTONS */
+.btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:hover { background: #1d4ed8; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+.btn-toggle-ms { background: #0284c7; }
+.btn-toggle-ms:hover { background: #0369a1; }
+.btn-submit { background: #059669; }
+.btn-submit:hover { background: #047857; }
+
+/* NOTICE BOX */
+.notice-box {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: #1e3a8a;
+  line-height: 1.5;
+}
+
+/* SECTION DIVIDERS */
+.section-banner {
+  background: linear-gradient(90deg, #1e1b4b, #2563eb);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 10px;
+  margin: 32px 0 20px 0;
+  font-weight: 800;
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-banner span.badge {
+  background: rgba(255,255,255,0.22);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+}
+
+/* QUESTION CARD */
+.q-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #1e1b4b; }
+.q-citation {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1e40af;
+  background: #dbeafe;
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 4px;
+}
+.marks-badge {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 750;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 650; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUTS - MANDATORY EMPTY PLACEHOLDER */
+textarea.input-text {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 6px;
+  font-family: inherit;
+  resize: vertical;
+  line-height: 1.45;
+}
+textarea.input-text:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea.code-editor {
+  width: 100%;
+  min-height: 165px;
+  padding: 12px;
+  border: 1px solid #475569;
+  background: #090d16;
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  border-radius: 6px;
+  margin-top: 6px;
+  resize: vertical;
+  tab-size: 4;
+}
+textarea.code-editor:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+input.input-line {
+  width: 100%;
+  max-width: 580px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 6px;
+}
+input.input-line:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+}
+
+input.table-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 13.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+input.table-input:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+}
+
+select.paradigm-select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13.5px;
+  background: #ffffff;
+  color: var(--text);
+}
+
+/* CODE BOX FORMAT - STRICT PRE-WRAP PRESERVATION */
+pre.code-box, .code-box {
+  background: #090d16;
+  color: #f8fafc;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 10px 0;
+  overflow-x: auto;
+  border: 1px solid #1e293b;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+pre.code-box code {
+  font-family: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+/* EXAM TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e1b4b; color: white; padding: 9px 10px; border: 1px solid #312e81; text-align: left; }
+.exam-table td { padding: 8px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* FEEDBACK & MARK SCHEMES (HIDDEN BY DEFAULT) */
+.feedback-box {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  display: none;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #0284c7;
+}
+.feedback-box.show { display: block; }
+.ms-header { font-weight: 750; color: #0369a1; margin-bottom: 8px; font-size: 14.5px; }
+.ms-content { font-size: 13.5px; line-height: 1.55; color: #1e293b; }
+.ms-content ul, .ms-content ol { margin-left: 20px; margin-top: 6px; }
+.ms-content li { margin-bottom: 4px; }
+.mp-tag { font-weight: 700; color: #0284c7; }
+
+@media (max-width: 768px) {
+  body { padding: 12px 8px; }
+  .control-bar { flex-direction: column; align-items: stretch; }
+  .timer-display { text-align: center; }
+  .btn-group { justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <h1>Cambridge International AS &amp; A Level Computer Science 9618</h1>
+    <div style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #38bdf8;">
+      PAPER 3 ADVANCED THEORY &bull; MASTER EXAM: CHAPTERS 24 &amp; 25
+    </div>
+    <div class="header-meta">
+      <span class="meta-tag">Syllabus: Cambridge 9618 A-Level</span>
+      <span class="meta-tag">Components: Paper 3 (2021–2026 Series) &amp; Coursebook</span>
+      <span class="meta-tag">Total: 75 Marks</span>
+      <span class="meta-tag">Duration: 1 Hour 30 Minutes</span>
+      <span class="meta-tag">Target Topics: Recursion &amp; Programming Paradigms</span>
+    </div>
+  </header>
+
+  <!-- CONTROL BAR -->
+  <div class="control-bar">
+    <div>
+      <span style="font-size: 12.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Exam Timer</span>
+      <div class="timer-display" id="exam-timer">01:30:00</div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" id="timer-toggle-btn" onclick="toggleTimer()">⏸️ Pause</button>
+      <button class="btn btn-secondary" onclick="resetTimer()">🔄 Reset</button>
+      <button class="btn btn-toggle-ms" id="ms-toggle-btn" onclick="toggleMarkSchemes()">👁️ Toggle Mark Schemes</button>
+      <button class="btn btn-submit" onclick="submitExamAndGenerateReport()">📥 Submit &amp; Export Transcript</button>
+    </div>
+  </div>
+
+  <!-- NOTICE BOX -->
+  <div class="notice-box">
+    <strong>Instructions &amp; Syllabus Directives:</strong>
+    <ul style="margin-left: 20px; margin-top: 6px;">
+      <li>Answer <strong>ALL</strong> questions across Section A (Chapter 24: Recursion) and Section B (Chapter 25: Programming Paradigms).</li>
+      <li>Write your answers clearly in the spaces provided. No hints or pre-filled code templates are provided.</li>
+      <li>When tracing recursive subroutines, record both the <strong>winding</strong> (recursive calls down to the base case) and <strong>unwinding</strong> (returns / post-call statements) strictly in chronological execution order.</li>
+      <li>In pseudocode questions, adhere strictly to Cambridge 9618 syntax (UPPERCASE keywords, <code>&larr;</code> for assignment, exact <code>CLASS ... ENDCLASS</code> / <code>FUNCTION ... ENDFUNCTION</code> blocks).</li>
+      <li>You can toggle the official Cambridge mark schemes at any time using the <strong>👁️ Toggle Mark Schemes</strong> button.</li>
+    </ul>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION A: CHAPTER 24 — RECURSION (38 MARKS)              -->
+  <!-- ========================================================= -->
+  <div class="section-banner">
+    <span>SECTION A: CHAPTER 24 — RECURSION</span>
+    <span class="badge">Total: 38 Marks</span>
+  </div>
+
+  <!-- QUESTION 1: CONCEPT & ESSENTIAL FEATURES OF RECURSION (8 MARKS) -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Concept, Essential Features &amp; Suitability of Recursion</div>
+        <span class="q-citation">Source: 9618/31/M/J/25 Q4(b)(c), 9618/31/O/N/25 Q9(b) &amp; 9618/32/M/J/25 Q11(b)</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <!-- 1(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Describe what is meant by <em>recursion</em>. [2]</div>
+      <textarea class="input-text" id="ans-q1-a" style="min-height: 70px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 1(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) State the three essential features required for a valid recursive subroutine. [3]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Feature 1:</label>
+        <input type="text" class="input-line" id="ans-q1-b-1" placeholder="">
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Feature 2:</label>
+        <input type="text" class="input-line" id="ans-q1-b-2" placeholder="">
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Feature 3:</label>
+        <input type="text" class="input-line" id="ans-q1-b-3" placeholder="">
+      </div>
+    </div>
+
+    <!-- 1(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) A binary tree is an Abstract Data Type (ADT) that a designer can implement using recursive algorithms.
+      <br>(i) Identify one feature of a problem or algorithm that makes it beneficial to use recursion. [1]
+      <br>(ii) Give one example of an application or mathematical problem that uses a recursive algorithm. [1]
+      <br>(iii) Identify one other ADT (besides a binary tree) that can be implemented using recursive algorithms. [1]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">(i) Feature:</label>
+        <input type="text" class="input-line" id="ans-q1-c-i" placeholder="">
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">(ii) Example:</label>
+        <input type="text" class="input-line" id="ans-q1-c-ii" placeholder="">
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">(iii) Other ADT:</label>
+        <input type="text" class="input-line" id="ans-q1-c-iii" placeholder="">
+      </div>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q1">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 1</div>
+      <div class="ms-content">
+        <p><strong>1(a) Meaning of Recursion (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> A process / technique of solving problems using a function, procedure, or subroutine that calls itself / is defined in terms of itself (general case).</li>
+          <li><span class="mp-tag">MP2:</span> ...until a terminating condition / base case is reached, when no further recursive calls are made.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>1(b) Three Essential Features of Recursion (1 mark each, Max 3):</strong></p>
+        <ol>
+          <li><span class="mp-tag">MP1:</span> It must have a <strong>base case</strong> / stopping condition (gives a result without calling itself).</li>
+          <li><span class="mp-tag">MP2:</span> It must have a <strong>general case</strong> where the subroutine calls itself.</li>
+          <li><span class="mp-tag">MP3:</span> It must change its state / parameters on each call so that it moves closer to and reaches the base case after a <strong>finite number of calls</strong>.</li>
+        </ol>
+        <p style="margin-top: 10px;"><strong>1(c) Suitability, Example &amp; Other ADT (1 mark each, Max 3):</strong></p>
+        <ul>
+          <li><span class="mp-tag">(i) Feature:</span> When a problem naturally breaks down into smaller, repetitive/self-similar versions of itself (or has multiple branching paths too complex for simple iteration).</li>
+          <li><span class="mp-tag">(ii) Example:</span> Calculating factorials ($n!$), Fibonacci sequence, compound interest, binary tree traversal, quicksort/merge sort, Towers of Hanoi, or evaluating RPN expressions.</li>
+          <li><span class="mp-tag">(iii) Other ADT:</span> <code>Stack</code> (or <code>Linked list</code> / <code>Graph</code>). <em>(Note: 9618/31/M/J/25 Q4(c) MS specifically awards Stack).</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2: COMPILER STACK MECHANICS, WINDING & UNWINDING (7 MARKS) -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Compiler Stack Mechanics, Stack Frames &amp; Unwinding</div>
+        <span class="q-citation">Source: 9618/32/O/N/25 Q12(b) &amp; 9618/32/O/N/23 Q9(c)</span>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <!-- 2(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain the reasons why a <em>stack</em> is a suitable Abstract Data Type (ADT) when executing a recursive algorithm. [3]</div>
+      <textarea class="input-text" id="ans-q2-a" style="min-height: 85px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 2(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain how a <em>compiler</em> makes use of a stack when translating and running recursive programming code. Refer explicitly to stack frames, <em>winding</em>, and <em>unwinding</em> in your answer. [4]</div>
+      <textarea class="input-text" id="ans-q2-b" style="min-height: 100px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q2">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 2</div>
+      <div class="ms-content">
+        <p><strong>2(a) Suitability of a Stack for Recursion (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Stacks store data in <strong>Last In First Out (LIFO)</strong> / First In Last Out (FILO) order.</li>
+          <li><span class="mp-tag">MP2:</span> Each time a recursive algorithm calls itself, state data (return address, parameters, local variables) is <strong>pushed</strong> onto the top of the stack.</li>
+          <li><span class="mp-tag">MP3:</span> When the base case is reached and the algorithm begins to <strong>unwind</strong>, data is <strong>popped</strong> off the stack in the exact reverse order in which it was pushed, restoring the previous call's state.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>2(b) Compiler Use of Stack for Recursion (Max 4 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> The compiler generates object code that allocates and manages a runtime call stack.</li>
+          <li><span class="mp-tag">MP2:</span> For each recursive call (<strong>winding</strong> phase), a <strong>stack frame</strong> containing the <em>return address</em> and current values of <em>local variables / parameters</em> is pushed onto the stack.</li>
+          <li><span class="mp-tag">MP3:</span> Once the <strong>base case</strong> is reached, the return value is produced and the <strong>unwinding</strong> phase begins.</li>
+          <li><span class="mp-tag">MP4:</span> As each call completes, its stack frame is popped off the stack, restoring the previous call's local variables and jumping back to the stored return address until control returns to the main program.</li>
+        </ul>
+        <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin-top:12px;">
+          <div style="font-size:12.5px; font-weight:700; color:#1e1b4b; margin-bottom:6px;">Visual Reference: Stack Frame Lifecycle (Winding vs Unwinding)</div>
+          <svg viewBox="0 0 740 165" width="100%" height="auto" style="max-height:175px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+            <defs>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/></marker>
+              <marker id="arr-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/></marker>
+            </defs>
+            <!-- Winding -->
+            <text x="145" y="18" font-size="12" font-weight="800" fill="#1d4ed8" text-anchor="middle">WINDING (PUSH Stack Frames)</text>
+            <rect x="40" y="118" width="210" height="32" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="145" y="138" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">Frame 1: n=3 | RetAddr: Line 160</text>
+            <rect x="40" y="78" width="210" height="32" rx="4" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="145" y="98" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">Frame 2: n=2 | RetAddr: Line 80</text>
+            <rect x="40" y="38" width="210" height="32" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="145" y="58" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">Frame 3: n=1 | RetAddr: Line 80</text>
+
+            <!-- Base Case Middle -->
+            <path d="M 260 55 L 320 55" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+            <rect x="328" y="34" width="115" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="385" y="53" font-size="11.5" font-weight="800" fill="#92400e" text-anchor="middle">BASE CASE</text>
+            <text x="385" y="69" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">n = 0 &rarr; Return 1</text>
+            <path d="M 445 55 L 495 55" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+            <!-- Unwinding -->
+            <text x="605" y="18" font-size="12" font-weight="800" fill="#047857" text-anchor="middle">UNWINDING (POP in LIFO Order)</text>
+            <rect x="502" y="38" width="210" height="32" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <text x="607" y="58" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">Pop Frame 3: 1 &times; 1 = 1</text>
+            <rect x="502" y="78" width="210" height="32" rx="4" fill="#a7f3d0" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <text x="607" y="98" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">Pop Frame 2: 2 &times; 1 = 2</text>
+            <rect x="502" y="118" width="210" height="32" rx="4" fill="#6ee7b7" stroke="#047857" stroke-width="1.5"/>
+            <text x="607" y="138" font-size="11" font-weight="700" fill="#064e3b" text-anchor="middle">Pop Frame 1: 3 &times; 2 = 6 &rarr; Main</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3: TRACING POWER(2, 4) & ITERATIVE CONVERSION (10 MARKS) -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Tracing a Recursive Function &amp; Iterative Conversion</div>
+        <span class="q-citation">Source: Cambridge 9618 Coursebook Chapter 24 Exam-Style Q2</span>
+      </div>
+      <span class="marks-badge">10 Marks</span>
+    </div>
+
+    <p style="font-size: 14px; margin-bottom: 8px;">The following recursively defined function calculates the result of $\text{Base}^{\text{Exponent}}$ for non-negative integer exponents (for example, $2^3 = 8$):</p>
+    <pre class="code-box"><code>FUNCTION Power(Base : INTEGER, Exponent : INTEGER) RETURNS INTEGER
+    DECLARE Result : INTEGER
+    IF Exponent = 0 THEN
+        Result &larr; 1
+    ELSE
+        Result &larr; Base * Power(Base, Exponent - 1)
+    ENDIF
+    RETURN Result
+ENDFUNCTION</code></pre>
+
+    <!-- 3(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Trace the execution of the function call <code>Power(2, 4)</code> by completing the trace table below. Show each recursive call (winding) and each value returned as the calls unwind. [5]</div>
+      <div style="overflow-x: auto;">
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th style="width: 75px;">Call #</th>
+              <th>Function Call / Action</th>
+              <th style="width: 90px;">Base</th>
+              <th style="width: 100px;">Exponent</th>
+              <th style="width: 120px;">Exponent = 0</th>
+              <th>Value Returned</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><input type="text" class="table-input" id="ans-q3-r1-act" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r1-base" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r1-exp" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r1-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r1-ret" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><input type="text" class="table-input" id="ans-q3-r2-act" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r2-base" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r2-exp" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r2-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r2-ret" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><input type="text" class="table-input" id="ans-q3-r3-act" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r3-base" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r3-exp" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r3-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r3-ret" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><input type="text" class="table-input" id="ans-q3-r4-act" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r4-base" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r4-exp" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r4-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r4-ret" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><input type="text" class="table-input" id="ans-q3-r5-act" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r5-base" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r5-exp" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r5-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r5-ret" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Unwind 4</td>
+              <td><input type="text" class="table-input" id="ans-q3-r6-act" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r6-base" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r6-exp" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r6-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r6-ret" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Unwind 3</td>
+              <td><input type="text" class="table-input" id="ans-q3-r7-act" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r7-base" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r7-exp" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r7-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r7-ret" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Unwind 2</td>
+              <td><input type="text" class="table-input" id="ans-q3-r8-act" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r8-base" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r8-exp" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r8-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r8-ret" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Unwind 1</td>
+              <td><input type="text" class="table-input" id="ans-q3-r9-act" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r9-base" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r9-exp" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r9-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q3-r9-ret" placeholder=""></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write a non-recursive (iterative) Cambridge 9618 pseudocode version of the <code>Power</code> function that handles $\text{Exponent} \ge 0$ (including $\text{Exponent} = 0$). [3]</div>
+      <textarea class="code-editor" id="ans-q3-b" placeholder=""></textarea>
+    </div>
+
+    <!-- 3(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Give one reason why a non-recursive (iterative) <code>Power</code> function may be preferred over a recursive one, and one reason why a recursive <code>Power</code> function may be preferred over an iterative one. [2]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Reason to prefer iterative:</label>
+        <textarea class="input-text" id="ans-q3-c-iter" style="min-height: 50px;" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Reason to prefer recursive:</label>
+        <textarea class="input-text" id="ans-q3-c-rec" style="min-height: 50px;" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q3">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 3</div>
+      <div class="ms-content">
+        <p><strong>3(a) Trace Table for <code>Power(2, 4)</code> (Max 5 marks):</strong></p>
+        <table class="exam-table" style="font-family: ui-monospace, monospace; text-align:center;">
+          <tr><th>Step</th><th>Function Call / Action</th><th>Base</th><th>Exponent</th><th>Exponent = 0</th><th>Value Returned</th></tr>
+          <tr><td>1</td><td>Power(2, 4)</td><td>2</td><td>4</td><td>FALSE</td><td>(awaits Power(2, 3))</td></tr>
+          <tr><td>2</td><td>Power(2, 3)</td><td>2</td><td>3</td><td>FALSE</td><td>(awaits Power(2, 2))</td></tr>
+          <tr><td>3</td><td>Power(2, 2)</td><td>2</td><td>2</td><td>FALSE</td><td>(awaits Power(2, 1))</td></tr>
+          <tr><td>4</td><td>Power(2, 1)</td><td>2</td><td>1</td><td>FALSE</td><td>(awaits Power(2, 0))</td></tr>
+          <tr style="background:#fef3c7;"><td>5</td><td>Power(2, 0) [Base Case]</td><td>2</td><td>0</td><td>TRUE</td><td>1</td></tr>
+          <tr style="background:#d1fae5;"><td>Unwind 4</td><td>Return to Call 4</td><td>2</td><td>1</td><td>—</td><td>2 * 1 = 2</td></tr>
+          <tr style="background:#d1fae5;"><td>Unwind 3</td><td>Return to Call 3</td><td>2</td><td>2</td><td>—</td><td>2 * 2 = 4</td></tr>
+          <tr style="background:#d1fae5;"><td>Unwind 2</td><td>Return to Call 2</td><td>2</td><td>3</td><td>—</td><td>2 * 4 = 8</td></tr>
+          <tr style="background:#d1fae5;"><td>Unwind 1</td><td>Return to Call 1</td><td>2</td><td>4</td><td>—</td><td><strong>2 * 8 = 16</strong></td></tr>
+        </table>
+        <p style="margin-top: 10px;"><strong>3(b) Iterative <code>Power</code> Function Pseudocode (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Correct function header <code>FUNCTION Power(Base : INTEGER, Exponent : INTEGER) RETURNS INTEGER</code> and initialising <code>Result &larr; 1</code> (handles <code>Exponent = 0</code> cleanly).</li>
+          <li><span class="mp-tag">MP2:</span> Loop iterating <code>Exponent</code> times (e.g. <code>FOR i &larr; 1 TO Exponent</code> or <code>WHILE Counter &lt; Exponent</code>).</li>
+          <li><span class="mp-tag">MP3:</span> Correct cumulative multiplication <code>Result &larr; Result * Base</code> and <code>RETURN Result</code> / <code>ENDFUNCTION</code>.</li>
+        </ul>
+        <pre class="code-box"><code>FUNCTION Power(Base : INTEGER, Exponent : INTEGER) RETURNS INTEGER
+    DECLARE Result : INTEGER
+    DECLARE Count : INTEGER
+    Result &larr; 1
+    FOR Count &larr; 1 TO Exponent
+        Result &larr; Result * Base
+    NEXT Count
+    RETURN Result
+ENDFUNCTION</code></pre>
+        <p style="margin-top: 10px;"><strong>3(c) Iterative vs Recursive Trade-off (1 mark each, Max 2):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Prefer Iterative (1 mark):</span> Uses significantly less memory (no stack frame overhead per call) and avoids risk of <strong>stack overflow</strong> for large exponents // faster execution without repeated function call overhead.</li>
+          <li><span class="mp-tag">Prefer Recursive (1 mark):</span> Closer to the mathematical definition ($b^n = b \times b^{n-1}$), resulting in shorter, cleaner, more elegant and readable code.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4: TRACING POST-CALL UNWINDING (PROCEDURE X - BINARY) (7 MARKS) -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Tracing Post-Call Unwinding Statements</div>
+        <span class="q-citation">Source: Cambridge 9618 Coursebook Chapter 24 Task 24.02</span>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <p style="font-size: 14px; margin-bottom: 8px;">Consider the following recursive procedure written in Cambridge 9618 pseudocode:</p>
+    <pre class="code-box"><code>PROCEDURE X(n : INTEGER)
+    IF (n = 0) OR (n = 1) THEN
+        OUTPUT n
+    ELSE
+        CALL X(n DIV 2)
+        OUTPUT (n MOD 2)
+    ENDIF
+ENDPROCEDURE</code></pre>
+
+    <!-- 4(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Dry-run the procedure call <code>CALL X(19)</code> by completing the trace table below. Record each winding call and each unwinding output in exact chronological order. [5]</div>
+      <div style="overflow-x: auto;">
+        <table class="exam-table">
+          <thead>
+            <tr>
+              <th style="width: 90px;">Phase / Call</th>
+              <th style="width: 130px;">Procedure Call</th>
+              <th style="width: 80px;">n</th>
+              <th style="width: 150px;">(n = 0) OR (n = 1)</th>
+              <th style="width: 110px;">n DIV 2</th>
+              <th>OUTPUT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Call 1</td>
+              <td><input type="text" class="table-input" id="ans-q4-r1-call" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r1-n" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r1-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r1-div" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r1-out" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Call 2</td>
+              <td><input type="text" class="table-input" id="ans-q4-r2-call" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r2-n" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r2-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r2-div" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r2-out" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Call 3</td>
+              <td><input type="text" class="table-input" id="ans-q4-r3-call" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r3-n" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r3-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r3-div" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r3-out" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Call 4</td>
+              <td><input type="text" class="table-input" id="ans-q4-r4-call" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r4-n" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r4-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r4-div" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r4-out" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Call 5</td>
+              <td><input type="text" class="table-input" id="ans-q4-r5-call" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r5-n" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r5-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r5-div" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r5-out" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Unwind 4</td>
+              <td><input type="text" class="table-input" id="ans-q4-r6-call" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r6-n" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r6-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r6-div" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r6-out" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Unwind 3</td>
+              <td><input type="text" class="table-input" id="ans-q4-r7-call" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r7-n" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r7-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r7-div" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r7-out" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Unwind 2</td>
+              <td><input type="text" class="table-input" id="ans-q4-r8-call" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r8-n" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r8-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r8-div" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r8-out" placeholder=""></td>
+            </tr>
+            <tr>
+              <td>Unwind 1</td>
+              <td><input type="text" class="table-input" id="ans-q4-r9-call" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r9-n" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r9-cond" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r9-div" placeholder=""></td>
+              <td><input type="text" class="table-input" id="ans-q4-r9-out" placeholder=""></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) State the exact final sequence of digits output by <code>CALL X(19)</code> and explain the purpose of this recursive algorithm. [2]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Final Output Sequence:</label>
+        <input type="text" class="input-line" style="max-width: 300px;" id="ans-q4-b-out" placeholder="">
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Purpose of Algorithm:</label>
+        <textarea class="input-text" id="ans-q4-b-purp" style="min-height: 50px;" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q4">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 4</div>
+      <div class="ms-content">
+        <p><strong>4(a) Trace Table for <code>CALL X(19)</code> (Max 5 marks):</strong></p>
+        <table class="exam-table" style="font-family: ui-monospace, monospace; text-align:center;">
+          <tr><th>Phase / Call</th><th>Procedure Call</th><th>n</th><th>(n=0) OR (n=1)</th><th>n DIV 2</th><th>OUTPUT</th></tr>
+          <tr><td>Call 1</td><td>X(19)</td><td>19</td><td>FALSE</td><td>9</td><td>—</td></tr>
+          <tr><td>Call 2</td><td>X(9)</td><td>9</td><td>FALSE</td><td>4</td><td>—</td></tr>
+          <tr><td>Call 3</td><td>X(4)</td><td>4</td><td>FALSE</td><td>2</td><td>—</td></tr>
+          <tr><td>Call 4</td><td>X(2)</td><td>2</td><td>FALSE</td><td>1</td><td>—</td></tr>
+          <tr style="background:#fef3c7;"><td>Call 5 [Base]</td><td>X(1)</td><td>1</td><td>TRUE</td><td>—</td><td><strong>1</strong></td></tr>
+          <tr style="background:#d1fae5;"><td>Unwind 4</td><td>Resume X(2)</td><td>2</td><td>—</td><td>—</td><td>2 MOD 2 = <strong>0</strong></td></tr>
+          <tr style="background:#d1fae5;"><td>Unwind 3</td><td>Resume X(4)</td><td>4</td><td>—</td><td>—</td><td>4 MOD 2 = <strong>0</strong></td></tr>
+          <tr style="background:#d1fae5;"><td>Unwind 2</td><td>Resume X(9)</td><td>9</td><td>—</td><td>—</td><td>9 MOD 2 = <strong>1</strong></td></tr>
+          <tr style="background:#d1fae5;"><td>Unwind 1</td><td>Resume X(19)</td><td>19</td><td>—</td><td>—</td><td>19 MOD 2 = <strong>1</strong></td></tr>
+        </table>
+        <p style="margin-top: 10px;"><strong>4(b) Output &amp; Purpose (1 mark each, Max 2):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Output (1 mark):</span> <code style="font-weight:bold; color:#0369a1;">10011</code> (output as 1, 0, 0, 1, 1).</li>
+          <li><span class="mp-tag">Purpose (1 mark):</span> Converts a non-negative denary (base-10) integer <code>n</code> into its binary (base-2) representation and outputs the bits in correct order from Most Significant Bit (MSB) to Least Significant Bit (LSB).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5: MULTI-BRANCH RECURSION (FIBONACCI) & ITERATION COMPARISON (6 MARKS) -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Multi-Branch Recursion (Fibonacci) &amp; Recursion vs Iteration</div>
+        <span class="q-citation">Source: Cambridge 9618 Coursebook Chapter 24 Exam-Style Q1 &amp; Q3</span>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <p style="font-size: 14px; margin-bottom: 8px;">The following numbered recursive function calculates the $n^{\text{th}}$ integer in a Fibonacci sequence:</p>
+    <pre class="code-box"><code>01  FUNCTION Fibonacci(n : INTEGER) RETURNS INTEGER
+02      DECLARE Result : INTEGER
+03      IF (n = 0) OR (n = 1) THEN
+04          Result &larr; 1
+05      ELSE
+06          Result &larr; Fibonacci(n - 1) + Fibonacci(n - 2)
+07      ENDIF
+08      RETURN Result
+09  ENDFUNCTION</code></pre>
+
+    <!-- 5(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Identify the line number(s) that define the <em>base case</em> and the line number that defines the <em>general case</em>. [2]</div>
+      <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:6px;">
+        <div style="flex:1; min-width:220px;">
+          <label style="font-weight:600; font-size:13px;">Base Case Line(s):</label>
+          <input type="text" class="input-line" id="ans-q5-a-base" placeholder="">
+        </div>
+        <div style="flex:1; min-width:220px;">
+          <label style="font-weight:600; font-size:13px;">General Case Line:</label>
+          <input type="text" class="input-line" id="ans-q5-a-gen" placeholder="">
+        </div>
+      </div>
+    </div>
+
+    <!-- 5(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Dry-run the function call <code>Fibonacci(4)</code> by showing how the recursive calls expand and state the final integer value returned. [2]</div>
+      <textarea class="input-text" id="ans-q5-b" style="min-height: 80px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 5(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Outline two key differences between <em>iteration</em> and <em>recursion</em>. [2]</div>
+      <textarea class="input-text" id="ans-q5-c" style="min-height: 70px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q5">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 5</div>
+      <div class="ms-content">
+        <p><strong>5(a) Base Case &amp; General Case Lines (1 mark each, Max 2):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Base Case:</span> Lines <code>03</code> and <code>04</code> (accept Line 04 / <code>Result &larr; 1</code> when <code>n = 0 OR n = 1</code>).</li>
+          <li><span class="mp-tag">General Case:</span> Line <code>06</code> (<code>Result &larr; Fibonacci(n - 1) + Fibonacci(n - 2)</code>).</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>5(b) Dry-run of <code>Fibonacci(4)</code> (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Clear expansion showing recursive sub-calls: $\text{Fib}(4) = \text{Fib}(3) + \text{Fib}(2)$, where $\text{Fib}(3) = \text{Fib}(2) + \text{Fib}(1) = (1+1) + 1 = 3$, and $\text{Fib}(2) = \text{Fib}(1) + \text{Fib}(0) = 1 + 1 = 2$.</li>
+          <li><span class="mp-tag">MP2:</span> Final returned value = <strong>5</strong> (9 total calls executed).</li>
+        </ul>
+        <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:10px; margin-top:10px;">
+          <div style="font-size:12px; font-weight:700; color:#1e1b4b; margin-bottom:4px;">Call Tree for Fibonacci(4) &rarr; Returns 5</div>
+          <svg viewBox="0 0 600 185" width="100%" height="auto" style="max-height:190px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+            <line x1="300" y1="26" x2="180" y2="70" stroke="#64748b" stroke-width="2"/>
+            <line x1="300" y1="26" x2="430" y2="70" stroke="#64748b" stroke-width="2"/>
+            <line x1="180" y1="70" x2="110" y2="115" stroke="#64748b" stroke-width="2"/>
+            <line x1="180" y1="70" x2="250" y2="115" stroke="#64748b" stroke-width="2"/>
+            <line x1="110" y1="115" x2="65" y2="160" stroke="#64748b" stroke-width="2"/>
+            <line x1="110" y1="115" x2="155" y2="160" stroke="#64748b" stroke-width="2"/>
+            <line x1="430" y1="70" x2="380" y2="115" stroke="#64748b" stroke-width="2"/>
+            <line x1="430" y1="70" x2="480" y2="115" stroke="#64748b" stroke-width="2"/>
+            <!-- Nodes -->
+            <rect x="255" y="10" width="90" height="28" rx="6" fill="#2563eb"/><text x="300" y="29" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Fib(4) = 5</text>
+            <rect x="135" y="56" width="90" height="28" rx="6" fill="#1e1b4b"/><text x="180" y="75" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Fib(3) = 3</text>
+            <rect x="385" y="56" width="90" height="28" rx="6" fill="#1e1b4b"/><text x="430" y="75" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Fib(2) = 2</text>
+            <rect x="65" y="101" width="90" height="28" rx="6" fill="#1e1b4b"/><text x="110" y="120" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Fib(2) = 2</text>
+            <rect x="208" y="101" width="84" height="28" rx="6" fill="#059669"/><text x="250" y="120" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Fib(1) = 1</text>
+            <rect x="338" y="101" width="84" height="28" rx="6" fill="#059669"/><text x="380" y="120" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Fib(1) = 1</text>
+            <rect x="438" y="101" width="84" height="28" rx="6" fill="#059669"/><text x="480" y="120" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Fib(0) = 1</text>
+            <rect x="23" y="146" width="84" height="28" rx="6" fill="#059669"/><text x="65" y="165" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Fib(1) = 1</text>
+            <rect x="113" y="146" width="84" height="28" rx="6" fill="#059669"/><text x="155" y="165" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">Fib(0) = 1</text>
+          </svg>
+        </div>
+        <p style="margin-top: 10px;"><strong>5(c) Differences between Iteration &amp; Recursion (Any 2, 1 mark each):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Iteration repeats a block of statements using looping constructs (<code>FOR</code>, <code>WHILE</code>, <code>REPEAT</code>), whereas recursion repeats execution by a subroutine calling itself.</li>
+          <li><span class="mp-tag">MP2:</span> Iteration reuses the same memory variables with constant stack space ($O(1)$), whereas recursion pushes a new stack frame per call, consuming more memory and risking stack overflow.</li>
+          <li><span class="mp-tag">MP3:</span> Iteration terminates when a loop condition fails; recursion terminates when a base case is reached and unwinds.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION B: CHAPTER 25 — PROGRAMMING PARADIGMS (37 MARKS)  -->
+  <!-- ========================================================= -->
+  <div class="section-banner">
+    <span>SECTION B: CHAPTER 25 — PROGRAMMING PARADIGMS</span>
+    <span class="badge">Total: 37 Marks</span>
+  </div>
+
+  <!-- QUESTION 6: PROGRAMMING PARADIGMS CLASSIFICATION & COMPARISON (9 MARKS) -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Classification &amp; Characteristics of Programming Paradigms</div>
+        <span class="q-citation">Source: 9618/31/O/N/21 Q2 &amp; Cambridge 9618 Coursebook Chapter 25</span>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <!-- 6(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Match each programming paradigm below to its most appropriate description from the list (A–E). One description is not used. [4]</div>
+      <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; padding:12px 16px; margin-bottom:12px; font-size:13.5px;">
+        <strong>Descriptions:</strong>
+        <ul style="margin-left:20px; margin-top:6px;">
+          <li><strong>A:</strong> Programs using the instruction set of a processor</li>
+          <li><strong>B:</strong> Programs based on events such as user actions or sensor outputs</li>
+          <li><strong>C:</strong> Programs with an explicit sequence of commands that update the program state, with or without procedure calls</li>
+          <li><strong>D:</strong> Programs using the concepts of class, inheritance, encapsulation and polymorphism</li>
+          <li><strong>E:</strong> Programs that specify the desired result rather than how to get to it</li>
+        </ul>
+      </div>
+      <table class="exam-table" style="max-width: 560px;">
+        <thead>
+          <tr><th>Programming Paradigm</th><th style="width: 180px;">Matching Letter (A–E)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Declarative</strong></td>
+            <td><input type="text" class="table-input" id="ans-q6-a-decl" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><strong>Imperative</strong></td>
+            <td><input type="text" class="table-input" id="ans-q6-a-imp" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><strong>Low-level</strong></td>
+            <td><input type="text" class="table-input" id="ans-q6-a-low" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><strong>Object-oriented</strong></td>
+            <td><input type="text" class="table-input" id="ans-q6-a-oop" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 6(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Contrast the <em>Imperative</em> programming paradigm with the <em>Declarative</em> programming paradigm, explaining how the programmer expresses a solution in each, and give one example programming language for each. [3]</div>
+      <textarea class="input-text" id="ans-q6-b" style="min-height: 90px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 6(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Describe one distinctive feature of the <em>Low-level</em> programming paradigm and explain why low-level programs are not directly portable across different processor families. [2]</div>
+      <textarea class="input-text" id="ans-q6-c" style="min-height: 65px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q6">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 6</div>
+      <div class="ms-content">
+        <p><strong>6(a) Matching Paradigms to Descriptions (1 mark each, Max 4):</strong></p>
+        <ul>
+          <li><strong>Declarative</strong> &rarr; <strong>E</strong> (Programs that specify the desired result rather than how to get to it)</li>
+          <li><strong>Imperative</strong> &rarr; <strong>C</strong> (Programs with an explicit sequence of commands that update the program state, with or without procedure calls)</li>
+          <li><strong>Low-level</strong> &rarr; <strong>A</strong> (Programs using the instruction set of a processor)</li>
+          <li><strong>Object-oriented</strong> &rarr; <strong>D</strong> (Programs using the concepts of class, inheritance, encapsulation and polymorphism)</li>
+          <li><em>(Note: B is Event-driven programming — distractor, unused).</em></li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>6(b) Imperative vs Declarative Contrast (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> <strong>Imperative:</strong> Programmer writes an explicit step-by-step sequence of instructions specifying <strong>how</strong> to compute the desired result by updating program state (includes procedural programming).</li>
+          <li><span class="mp-tag">MP2:</span> <strong>Declarative:</strong> Programmer states formal logic facts and rules describing <strong>what</strong> the problem/desired result is, then poses a query/goal; the logic engine deduces how to obtain the answer.</li>
+          <li><span class="mp-tag">MP3:</span> Valid language examples for both: Imperative (e.g. Pascal, C, BASIC, Python/VB used procedurally) and Declarative (e.g. Prolog, SQL).</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>6(c) Low-Level Paradigm &amp; Portability (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Allows direct manipulation of memory addresses, CPU registers (e.g. ACC, IX), and processor-specific hardware features using assembly mnemonics or machine code.</li>
+          <li><span class="mp-tag">MP2:</span> Each processor family has its own unique Instruction Set Architecture (ISA) and register layout (e.g. x86 vs ARM), so low-level code written for one architecture cannot run directly on another without rewriting.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7: OBJECT-ORIENTED PROGRAMMING (OOP) PARADIGM (12 MARKS) -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Object-Oriented Programming (OOP): Class Design &amp; Concepts</div>
+        <span class="q-citation">Source: 9618/32/M/J/26 Q11(a)(b), 9618/31/M/J/25 Q11(b)(i) &amp; 9618/32/M/J/25 Q12(b)(ii)</span>
+      </div>
+      <span class="marks-badge">12 Marks</span>
+    </div>
+
+    <!-- 7(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Object-Oriented Programming (OOP) is used to design a class called <code>Node</code>.
+      <br>A partial design of the <code>Node</code> class includes the private <code>STRING</code> attribute <code>Content</code> and the private <code>INTEGER</code> attribute <code>Pointer</code>, together with a constructor accepting two parameters to initialise these attributes.
+      <br>Write Cambridge 9618 pseudocode statements to declare the <code>Node</code> class, its attributes, and its constructor. [5]</div>
+      <textarea class="code-editor" id="ans-q7-a" placeholder=""></textarea>
+    </div>
+
+    <!-- 7(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Complete the table below by filling in the missing OOP terms and descriptions. [4]</div>
+      <table class="exam-table">
+        <thead>
+          <tr>
+            <th style="width: 220px;">OOP Term</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" class="table-input" id="ans-q7-b-1" placeholder=""></td>
+            <td>A method used to change values in private attributes in a class.</td>
+          </tr>
+          <tr>
+            <td><input type="text" class="table-input" id="ans-q7-b-2" placeholder=""></td>
+            <td>An occurrence of a class during the execution of a program.</td>
+          </tr>
+          <tr>
+            <td><strong>aggregation</strong></td>
+            <td><input type="text" class="table-input" id="ans-q7-b-3" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><strong>inheritance</strong></td>
+            <td><input type="text" class="table-input" id="ans-q7-b-4" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 7(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) (i) Identify the OOP feature whose purpose includes bundling data and methods together while restricting external direct access to private attributes. [1]
+      <br>(ii) Describe what is meant by the OOP feature <em>polymorphism</em>. [2]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">(i) OOP Feature:</label>
+        <input type="text" class="input-line" style="max-width: 300px;" id="ans-q7-c-i" placeholder="">
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">(ii) Polymorphism:</label>
+        <textarea class="input-text" id="ans-q7-c-ii" style="min-height: 60px;" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q7">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 7</div>
+      <div class="ms-content">
+        <p><strong>7(a) <code>CLASS Node</code> Pseudocode (Max 5 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Correct <code>CLASS Node</code> and <code>ENDCLASS</code> statements.</li>
+          <li><span class="mp-tag">MP2:</span> Correct attribute declaration section before the constructor (<code>PRIVATE Content : STRING</code> and <code>PRIVATE Pointer : INTEGER</code>).</li>
+          <li><span class="mp-tag">MP3:</span> Correct constructor header and terminator: <code>PUBLIC PROCEDURE NEW(...)</code> ... <code>ENDPROCEDURE</code>.</li>
+          <li><span class="mp-tag">MP4:</span> Two parameters in the constructor with distinct valid names (not <code>Content</code>/<code>Pointer</code>) and matching data types (<code>STRING</code>, <code>INTEGER</code>).</li>
+          <li><span class="mp-tag">MP5:</span> Parameter values correctly assigned to the class attributes (or via setters).</li>
+        </ul>
+        <pre class="code-box"><code>CLASS Node
+    PRIVATE Content : STRING
+    PRIVATE Pointer : INTEGER
+
+    PUBLIC PROCEDURE NEW(NewContent : STRING, NewPointer : INTEGER)
+        Content &larr; NewContent
+        Pointer &larr; NewPointer
+    ENDPROCEDURE
+ENDCLASS</code></pre>
+        <p style="margin-top: 10px;"><strong>7(b) OOP Terms &amp; Descriptions Table (1 mark each, Max 4):</strong></p>
+        <table class="exam-table">
+          <tr><th>OOP Term</th><th>Accepted Mark Scheme Description</th></tr>
+          <tr><td><strong>setter</strong></td><td>A method used to change values in private attributes in a class.</td></tr>
+          <tr><td><strong>instance / object</strong></td><td>An occurrence of a class during the execution of a program.</td></tr>
+          <tr><td><strong>aggregation</strong></td><td>One class/object contains another // Process by which one class contains other classes // Represents a "has-a" relationship.</td></tr>
+          <tr><td><strong>inheritance</strong></td><td>Deriving new subclasses from an existing superclass/base class so methods and attributes are copied/extended // Represents an "is-a" relationship.</td></tr>
+        </table>
+        <p style="margin-top: 10px;"><strong>7(c) Encapsulation &amp; Polymorphism (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">(i) [1 mark]:</span> <code>Encapsulation</code></li>
+          <li><span class="mp-tag">(ii) [Max 2 marks]:</span> <strong>MP1:</strong> Methods with the same name are redefined / behave differently... <strong>MP2:</strong> ...in derived / inherited subclasses (depending on the object's class at runtime).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 8: DECLARATIVE PROGRAMMING PARADIGM (PROLOG) (8 MARKS) -->
+  <div class="q-card" id="card-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: Declarative Programming Paradigm (Facts, Queries &amp; Rules)</div>
+        <span class="q-citation">Source: 9618/31/M/J/26 Q11(a)(b)(c)</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <p style="font-size: 14px; margin-bottom: 8px;">A declarative programming language is used to represent which home cinema devices customers already own and which devices they want:</p>
+    <pre class="code-box"><code>01  device(projector).            13  customer(susan).
+02  device(large_tv).             14  customer(allan).
+03  device(medium_tv).            15  customer(sammy).
+04  device(bluray_player).        16  owns(projector, petrov).
+05  device(amplifier).            17  owns(media_player, petrov).
+06  device(media_player).         18  owns(projector, susan).
+07  device(main_speakers).        19  owns(projector, sammy).
+08  device(centre_speaker).       20  owns(media_player, allan).
+09  device(surround_speakers).    21  owns(bluray_player, steffan).
+10  customer(petrov).             22  wants(main_speakers, margaret).
+11  customer(margaret).           23  wants(surround_speakers, susan).
+12  customer(steffan).            24  wants(medium_tv, steffan).</code></pre>
+
+    <table class="exam-table" style="max-width: 600px;">
+      <thead>
+        <tr><th>Example Fact (Clause)</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>device(projector).</code></td><td>A projector is a device.</td></tr>
+        <tr><td><code>customer(petrov).</code></td><td>Petrov is a customer.</td></tr>
+        <tr><td><code>owns(projector, petrov).</code></td><td>Petrov owns a projector.</td></tr>
+        <tr><td><code>wants(main_speakers, margaret).</code></td><td>Margaret wants main speakers.</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 8(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Betty is a customer who owns a large TV and wants a Blu-ray player. Write additional facts (clauses 25–27) to represent this information, matching the exact device names above. [3]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Clause 25:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q8-a-25" placeholder="">
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Clause 26:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q8-a-26" placeholder="">
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Clause 27:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q8-a-27" placeholder="">
+      </div>
+    </div>
+
+    <!-- 8(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Using the variable <code>Owner</code>, the goal <code>owns(media_player, Owner)</code> returns <code>Owner = petrov, allan</code>.
+      <br>Write the result returned by the goal: <code>owns(projector, Owner)</code> [1]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Owner =</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace; max-width: 380px;" id="ans-q8-b" placeholder="">
+      </div>
+    </div>
+
+    <!-- 8(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) <code>D</code> may be available for <code>A</code> to buy if <code>D</code> is a device and <code>A</code> is a customer and <code>A</code> does not own that device.
+      <br>Complete this declarative rule: <code>may_buy_device(D, A) IF ...</code> [4]</div>
+      <textarea class="code-editor" style="min-height: 85px;" id="ans-q8-c" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q8">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 8</div>
+      <div class="ms-content">
+        <p><strong>8(a) Additional Facts (1 mark each, Max 3 — any order):</strong></p>
+        <pre class="code-box"><code>25  customer(betty).
+26  owns(large_tv, betty).
+27  wants(bluray_player, betty).</code></pre>
+        <p><em>(Examiner Guidance: Device names MUST match clauses 02 <code>large_tv</code> and 04 <code>bluray_player</code> exactly; lowercase atoms and trailing full stops required.)</em></p>
+        <p style="margin-top: 10px;"><strong>8(b) Goal Result (1 mark):</strong></p>
+        <p><code>Owner = petrov, susan, sammy</code> <em>(any order accepted).</em></p>
+        <p style="margin-top: 10px;"><strong>8(c) Declarative Rule <code>may_buy_device(D, A)</code> (Max 4 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> <code>device(D)</code></li>
+          <li><span class="mp-tag">MP2:</span> <code>customer(A)</code></li>
+          <li><span class="mp-tag">MP3:</span> <code>owns(D, A)</code></li>
+          <li><span class="mp-tag">MP4:</span> All logic operators (<code>AND</code> / <code>,</code> and <code>NOT</code> / <code>\+</code>) and punctuation completely correct.</li>
+        </ul>
+        <pre class="code-box"><code>may_buy_device(D, A)
+    IF device(D) AND customer(A) AND NOT owns(D, A).</code></pre>
+        <p><em>(Alternative accepted: <code>may_buy_device(D, A) IF device(D), customer(A), NOT owns(D, A).</code>)</em></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 9: LOW-LEVEL PROGRAMMING PARADIGM (ASSEMBLY) (8 MARKS) -->
+  <div class="q-card" id="card-q9">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 9: Low-Level Programming Paradigm (Assembly Language Coding &amp; Tracing)</div>
+        <span class="q-citation">Source: 9618/33/M/J/26 Q11(a)(b)</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <p style="font-size: 14px; margin-bottom: 8px;">The table below shows assembly language instructions for a processor with one general-purpose register, the Accumulator (<code>ACC</code>). <code>#</code> denotes a denary number (e.g. <code>#123</code>), and <code>&lt;label&gt;</code> can be used in place of <code>&lt;address&gt;</code>.</p>
+
+    <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start;">
+      <div style="flex:2; min-width:340px; overflow-x:auto;">
+        <table class="exam-table">
+          <thead>
+            <tr><th>Opcode</th><th>Operand</th><th>Explanation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>LDM</code></td><td><code>#n</code></td><td>Load the denary number <em>n</em> to ACC</td></tr>
+            <tr><td><code>LDD</code></td><td><code>&lt;address&gt;</code></td><td>Load the contents of the given address to ACC</td></tr>
+            <tr><td><code>LDI</code></td><td><code>&lt;address&gt;</code></td><td>Indirect addressing: load contents of address pointed to by &lt;address&gt; to ACC</td></tr>
+            <tr><td><code>ADD</code></td><td><code>&lt;address&gt;</code></td><td>Add contents of the given address to ACC</td></tr>
+            <tr><td><code>ADD</code></td><td><code>#n</code></td><td>Add denary number <em>n</em> to ACC</td></tr>
+            <tr><td><code>SUB</code></td><td><code>&lt;address&gt;</code></td><td>Subtract contents of the given address from ACC</td></tr>
+            <tr><td><code>SUB</code></td><td><code>#n</code></td><td>Subtract denary number <em>n</em> from ACC</td></tr>
+            <tr><td><code>STO</code></td><td><code>&lt;address&gt;</code></td><td>Store contents of ACC at the given address</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:1; min-width:190px;">
+        <table class="exam-table">
+          <thead>
+            <tr><th colspan="2" style="text-align:center;">Current Memory Contents</th></tr>
+            <tr><th>Address</th><th>Data</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>232</code></td><td><code>120</code></td></tr>
+            <tr><td><code>580</code></td><td><code>26</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 9(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Use <strong>only</strong> the given instruction set to write assembly language code to perform the following sequence of operations: [5]
+      <ul style="margin: 6px 0 8px 24px; font-weight: 400; font-size: 14px;">
+        <li>store the denary value <code>325</code> in labelled variable <code>A</code></li>
+        <li>store the value from location <code>232</code> in labelled variable <code>B</code></li>
+        <li>subtract the value <code>50</code> from the value stored in variable <code>B</code></li>
+        <li>store the current value in the accumulator in location <code>875</code></li>
+        <li>add the value stored in location <code>580</code> to the value stored in variable <code>A</code></li>
+        <li>subtract the value stored in location <code>875</code> from the current value in the accumulator</li>
+        <li>store the result in variable <code>Final</code>.</li>
+      </ul></div>
+      <textarea class="code-editor" id="ans-q9-a" placeholder=""></textarea>
+    </div>
+
+    <!-- 9(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Show the final denary values of the labelled memory locations <code>A</code>, <code>B</code>, and <code>Final</code> after your assembly code from 9(a) has been executed: [3]</div>
+      <table class="exam-table" style="max-width: 420px;">
+        <thead>
+          <tr><th style="width: 120px;">Label</th><th>Contents (Denary)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>A:</code></td>
+            <td><input type="text" class="table-input" id="ans-q9-b-a" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>B:</code></td>
+            <td><input type="text" class="table-input" id="ans-q9-b-b" placeholder=""></td>
+          </tr>
+          <tr>
+            <td><code>Final:</code></td>
+            <td><input type="text" class="table-input" id="ans-q9-b-final" placeholder=""></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q9">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 9</div>
+      <div class="ms-content">
+        <p><strong>9(a) Assembly Language Code (Max 5 marks — 1 mark per mark point):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> <code>LDM #325</code> and <code>STO A</code></li>
+          <li><span class="mp-tag">MP2:</span> <code>LDD 232</code> and <code>STO B</code></li>
+          <li><span class="mp-tag">MP3:</span> <code>SUB #50</code> and <code>STO 875</code> (ignore optional <code>LDD B</code> before <code>SUB #50</code>)</li>
+          <li><span class="mp-tag">MP4:</span> <code>LDD A</code> and <code>ADD 580</code> (or <code>LDD 580</code> and <code>ADD A</code>)</li>
+          <li><span class="mp-tag">MP5:</span> <code>SUB 875</code></li>
+          <li><span class="mp-tag">MP6:</span> <code>STO Final</code></li>
+        </ul>
+        <pre class="code-box"><code>LDM #325
+STO A
+LDD 232
+STO B
+SUB #50
+STO 875
+LDD A
+ADD 580
+SUB 875
+STO Final</code></pre>
+        <p style="margin-top: 10px;"><strong>9(b) Final Memory Contents (1 mark each, Max 3):</strong></p>
+        <table class="exam-table" style="max-width: 420px; font-family: ui-monospace, monospace;">
+          <tr><th>Label</th><th>Contents</th><th>Working Check</th></tr>
+          <tr><td><code>A:</code></td><td><strong>325</strong></td><td>Loaded immediate #325</td></tr>
+          <tr><td><code>B:</code></td><td><strong>120</strong></td><td>Loaded from address 232</td></tr>
+          <tr><td><code>Final:</code></td><td><strong>281</strong></td><td>[875] = 120 - 50 = 70; Final = 325 + 26 - 70 = 281</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM FOOTER -->
+  <div style="text-align: center; margin: 36px 0 20px 0;">
+    <button class="btn btn-submit" style="padding: 12px 28px; font-size: 15px;" onclick="submitExamAndGenerateReport()">
+      📥 Complete Exam &amp; Export Diagnostic Transcript
+    </button>
+  </div>
+
+</div>
+
+<!-- JAVASCRIPT EXAM CONTROLLER -->
+<script>
+// ==========================================
+// EXAM TIMER (1 HOUR 30 MINS = 5400 SECONDS)
+// ==========================================
+let totalSeconds = 5400;
+let timerRunning = true;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  let formatted =
+    String(hrs).padStart(2, '0') + ':' +
+    String(mins).padStart(2, '0') + ':' +
+    String(secs).padStart(2, '0');
+  let el = document.getElementById('exam-timer');
+  if (el) el.textContent = formatted;
+
+  if (totalSeconds <= 600) {
+    if (el) el.style.color = '#dc2626';
+  }
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (timerRunning) {
+      if (totalSeconds > 0) {
+        totalSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        alert('⏰ Official Exam Time Expired (1 Hour 30 Mins)! Please submit your exam.');
+      }
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  let btn = document.getElementById('timer-toggle-btn');
+  if (btn) btn.textContent = timerRunning ? '⏸️ Pause' : '▶️ Resume';
+}
+
+function resetTimer() {
+  if (confirm('Are you sure you want to reset the exam timer back to 01:30:00?')) {
+    totalSeconds = 5400;
+    timerRunning = true;
+    updateTimerDisplay();
+    let btn = document.getElementById('timer-toggle-btn');
+    if (btn) btn.textContent = '⏸️ Pause';
+  }
+}
+
+startTimer();
+
+// ==========================================
+// TOGGLE MARK SCHEMES
+// ==========================================
+let msVisible = false;
+function toggleMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 9; i++) {
+    let el = document.getElementById('ms-q' + i);
+    if (el) {
+      if (msVisible) el.classList.add('show');
+      else el.classList.remove('show');
+    }
+  }
+  let btn = document.getElementById('ms-toggle-btn');
+  if (btn) btn.textContent = msVisible ? '🙈 Hide Mark Schemes' : '👁️ Toggle Mark Schemes';
+}
+
+// ==========================================
+// SUBMIT EXAM & GENERATE TRANSCRIPT
+// ==========================================
+function submitExamAndGenerateReport() {
+  let timeSpentSecs = 5400 - totalSeconds;
+  let spentHrs = Math.floor(timeSpentSecs / 3600);
+  let spentMins = Math.floor((timeSpentSecs % 3600) / 60);
+  let spentSecs = timeSpentSecs % 60;
+  let timeStr = `${String(spentHrs).padStart(2, '0')}:${String(spentMins).padStart(2, '0')}:${String(spentSecs).padStart(2, '0')}`;
+
+  let inputs = document.querySelectorAll('textarea, input[type="text"]');
+  let filledCount = 0;
+  let responses = {};
+
+  inputs.forEach(inp => {
+    if (inp.value && inp.value.trim() !== '') filledCount++;
+    if (inp.id) responses[inp.id] = inp.value ? inp.value.trim() : '';
+  });
+
+  let totalInputs = inputs.length;
+  let completionPct = Math.round((filledCount / totalInputs) * 100);
+
+  let transcript = `=======================================================================\n` +
+    `CAMBRIDGE INTERNATIONAL AS & A LEVEL COMPUTER SCIENCE (9618)\n` +
+    `PAPER 3 ADVANCED THEORY: MASTER EXAM - CHAPTERS 24 & 25 (75 MARKS)\n` +
+    `CANDIDATE EXAM SUBMISSION & DIAGNOSTIC TRANSCRIPT\n` +
+    `=======================================================================\n` +
+    `Date & Time of Submission: ${new Date().toISOString()}\n` +
+    `Time Elapsed: ${timeStr} (Allocated: 01:30:00)\n` +
+    `Completion Rate: ${filledCount} / ${totalInputs} fields answered (${completionPct}%)\n` +
+    `Exam Total Marks: 75 Marks\n` +
+    `  - Section A (Chapter 24: Recursion): 38 Marks\n` +
+    `  - Section B (Chapter 25: Programming Paradigms): 37 Marks\n` +
+    `=======================================================================\n\n` +
+    `--- CANDIDATE DETAILED RESPONSES ---\n\n`;
+
+  // Section A: Chapter 24
+  transcript += `=== SECTION A: CHAPTER 24 — RECURSION (38 MARKS) ===\n\n`;
+  transcript += `[Q1(a) Meaning of Recursion]\n${responses['ans-q1-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q1(b) Three Essential Features of Recursion]\n` +
+    `  1: ${responses['ans-q1-b-1'] || '[Unanswered]'}\n` +
+    `  2: ${responses['ans-q1-b-2'] || '[Unanswered]'}\n` +
+    `  3: ${responses['ans-q1-b-3'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q1(c) Suitability, Application Example & Other ADT]\n` +
+    `  (i) Feature: ${responses['ans-q1-c-i'] || '[Unanswered]'}\n` +
+    `  (ii) Example: ${responses['ans-q1-c-ii'] || '[Unanswered]'}\n` +
+    `  (iii) Other ADT: ${responses['ans-q1-c-iii'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q2(a) Why a Stack is Suitable for Recursion]\n${responses['ans-q2-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q2(b) Compiler Use of Stack Frames (Winding & Unwinding)]\n${responses['ans-q2-b'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q3(a) Trace Table for Power(2, 4)]\n`;
+  for (let r = 1; r <= 9; r++) {
+    let lbl = r <= 5 ? `Call ${r}` : `Unwind ${10 - r}`;
+    transcript += `  ${lbl}: Action=${responses[`ans-q3-r${r}-act`] || '-'} | Base=${responses[`ans-q3-r${r}-base`] || '-'} | Exp=${responses[`ans-q3-r${r}-exp`] || '-'} | Exp=0=${responses[`ans-q3-r${r}-cond`] || '-'} | Ret=${responses[`ans-q3-r${r}-ret`] || '-'}\n`;
+  }
+  transcript += `\n[Q3(b) Iterative Power Function Pseudocode]\n${responses['ans-q3-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q3(c) Iterative vs Recursive Preferences]\n` +
+    `  Prefer Iterative: ${responses['ans-q3-c-iter'] || '[Unanswered]'}\n` +
+    `  Prefer Recursive: ${responses['ans-q3-c-rec'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q4(a) Trace Table for CALL X(19)]\n`;
+  for (let r = 1; r <= 9; r++) {
+    let lbl = r <= 5 ? `Call ${r}` : `Unwind ${10 - r}`;
+    transcript += `  ${lbl}: Call=${responses[`ans-q4-r${r}-call`] || '-'} | n=${responses[`ans-q4-r${r}-n`] || '-'} | Base?=${responses[`ans-q4-r${r}-cond`] || '-'} | n DIV 2=${responses[`ans-q4-r${r}-div`] || '-'} | OUT=${responses[`ans-q4-r${r}-out`] || '-'}\n`;
+  }
+  transcript += `\n[Q4(b) Final Output Sequence & Purpose of X(19)]\n` +
+    `  Output: ${responses['ans-q4-b-out'] || '[Unanswered]'}\n` +
+    `  Purpose: ${responses['ans-q4-b-purp'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q5(a) Fibonacci Base Case & General Case Lines]\n` +
+    `  Base Case: ${responses['ans-q5-a-base'] || '[Unanswered]'}\n` +
+    `  General Case: ${responses['ans-q5-a-gen'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q5(b) Dry-run of Fibonacci(4)]\n${responses['ans-q5-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q5(c) Differences between Iteration & Recursion]\n${responses['ans-q5-c'] || '[Unanswered]'}\n\n`;
+
+  // Section B: Chapter 25
+  transcript += `=== SECTION B: CHAPTER 25 — PROGRAMMING PARADIGMS (37 MARKS) ===\n\n`;
+  transcript += `[Q6(a) Paradigm Matching (A-E)]\n` +
+    `  Declarative: ${responses['ans-q6-a-decl'] || '[Unanswered]'}\n` +
+    `  Imperative: ${responses['ans-q6-a-imp'] || '[Unanswered]'}\n` +
+    `  Low-level: ${responses['ans-q6-a-low'] || '[Unanswered]'}\n` +
+    `  Object-oriented: ${responses['ans-q6-a-oop'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q6(b) Imperative vs Declarative Contrast & Languages]\n${responses['ans-q6-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q6(c) Low-Level Paradigm Feature & Portability]\n${responses['ans-q6-c'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q7(a) CLASS Node Pseudocode & Constructor]\n${responses['ans-q7-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q7(b) OOP Terminology & Descriptions Table]\n` +
+    `  Row 1 Term: ${responses['ans-q7-b-1'] || '[Unanswered]'}\n` +
+    `  Row 2 Term: ${responses['ans-q7-b-2'] || '[Unanswered]'}\n` +
+    `  aggregation: ${responses['ans-q7-b-3'] || '[Unanswered]'}\n` +
+    `  inheritance: ${responses['ans-q7-b-4'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q7(c) Encapsulation & Polymorphism]\n` +
+    `  (i) Feature: ${responses['ans-q7-c-i'] || '[Unanswered]'}\n` +
+    `  (ii) Polymorphism: ${responses['ans-q7-c-ii'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q8(a) Declarative Facts for Betty]\n` +
+    `  25: ${responses['ans-q8-a-25'] || '[Unanswered]'}\n` +
+    `  26: ${responses['ans-q8-a-26'] || '[Unanswered]'}\n` +
+    `  27: ${responses['ans-q8-a-27'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q8(b) Goal owns(projector, Owner) Result]\nOwner = ${responses['ans-q8-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q8(c) Rule may_buy_device(D, A)]\n${responses['ans-q8-c'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q9(a) Assembly Language Code]\n${responses['ans-q9-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q9(b) Final Labelled Memory Contents]\n` +
+    `  A: ${responses['ans-q9-b-a'] || '[Unanswered]'}\n` +
+    `  B: ${responses['ans-q9-b-b'] || '[Unanswered]'}\n` +
+    `  Final: ${responses['ans-q9-b-final'] || '[Unanswered]'}\n\n`;
+
+  transcript += `=======================================================================\n` +
+    `END OF EXAM TRANSCRIPT\n` +
+    `=======================================================================\n`;
+
+  let blob = new Blob([transcript], { type: 'text/plain;charset=utf-8' });
+  let a = document.createElement('a');
+  let nowStr = new Date().toISOString().slice(0,10);
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Master_Exam_Ch24_25_Submission_${nowStr}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  alert(`✅ Exam successfully submitted!\n\nCompletion: ${completionPct}% (${filledCount}/${totalInputs} fields)\nElapsed Time: ${timeStr}\n\nDiagnostic transcript file downloaded.`);
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    });
+  }
+}
+</script>
+</body>
+</html>

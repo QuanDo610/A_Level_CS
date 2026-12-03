@@ -398,3 +398,28 @@ Trước mỗi buổi thi hoặc làm bài tập về nhà, Thành cần mở m�
   - Nút **📥 Submit & Export Transcript** tự động tính toán tỷ lệ hoàn thành và xuất file chẩn đoán `.txt`.
 * **Trạng thái:** 🟢 Sẵn sàng cho học sinh làm bài thi.
 
+---
+
+### 📝 ĐỀ THI: MASTER EXAM CHAPTERS 24 & 25 (RECURSION & PROGRAMMING PARADIGMS) - 75 MARKS (2024–2026 SERIES)
+* **Tên đề thi & Link:** [`exam/Master_Exam_2024_2026_Chapter24_25.html`](file:///Users/admin/Desktop/ComputerScience/exam/Master_Exam_2024_2026_Chapter24_25.html)
+* **Mã đề:** `MAS-CH24-25-2026`
+* **Ngày biên soạn:** 03/12/2026
+* **Cấu trúc đề:** Chuẩn Cambridge Paper 3 (Advanced Theory), thời gian 90 phút, 75 Marks:
+  - **Section A: Chapter 24 — Recursion (38 Marks):**
+    - Q1: Concept, Essential Features & Suitability of Recursion (`9618/31/M/J/25 Q4(b)(c)`, `9618/31/O/N/25 Q9(b)`, `9618/32/M/J/25 Q11(b)`) [8m]
+    - Q2: Compiler Stack Mechanics, Stack Frames, Winding & Unwinding (`9618/32/O/N/25 Q12(b)`, `9618/32/O/N/23 Q9(c)`) [7m]
+    - Q3: Tracing Recursive Function `Power(2, 4)` & Iterative Pseudocode Conversion (`Coursebook Ch24 Exam-Style Q2`) [10m]
+    - Q4: Tracing Post-Call Unwinding Statements `CALL X(19)` — Binary Conversion (`Coursebook Ch24 Task 24.02`) [7m]
+    - Q5: Multi-Branch Recursion `Fibonacci(4)` & Iteration vs Recursion (`Coursebook Ch24 Exam-Style Q1 & Q3`) [6m]
+  - **Section B: Chapter 25 — Programming Paradigms (37 Marks):**
+    - Q6: Classification & Characteristics of the 4 Programming Paradigms (`9618/31/O/N/21 Q2` & `Coursebook Ch25`) [9m]
+    - Q7: Object-Oriented Programming (OOP): `CLASS Node` Constructor Pseudocode, OOP Table, Encapsulation & Polymorphism (`9618/32/M/J/26 Q11(a)(b)`, `9618/31/M/J/25 Q11(b)(i)`, `9618/32/M/J/25 Q12(b)(ii)`) [12m]
+    - Q8: Declarative Programming Paradigm: Prolog Facts, Goal Query & `may_buy_device(D, A)` Rule (`9618/31/M/J/26 Q11(a)(b)(c)`) [8m]
+    - Q9: Low-Level Programming Paradigm: Assembly Language Coding & Memory Tracing (`9618/33/M/J/26 Q11(a)(b)`) [8m]
+* **Tính năng phòng thi:**
+  - Timer đếm ngược 01:30:00 (có thể tạm dừng / reset).
+  - Nút **👁️ Toggle Mark Schemes** ẩn/hiện đáp án barem chính thức của Cambridge kèm Full Reference Pseudocode chuẩn `.code-box` và 2 sơ đồ SVG (Stack Frame & Call Tree).
+  - 100% các ô nhập liệu (130 ô) không có placeholder gợi ý (`placeholder=""`).
+  - Nút **📥 Submit & Export Transcript** tự động tính toán tỷ lệ hoàn thành và xuất file chẩn đoán `.txt`.
+* **Trạng thái:** 🟢 Sẵn sàng cho học sinh làm bài thi.
+

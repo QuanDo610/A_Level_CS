@@ -172,6 +172,8 @@
 > *(Ghi chú: Đề thi Master Exam cho Chapters 22 & 23 sẽ được thực hiện tại conversation luyện đề chuyên biệt theo yêu cầu của học sinh).*
 > 5. 👉 [`exam/Master_Exam_2024_2026_Chapter22_23.html`](file:///Users/admin/Desktop/ComputerScience/exam/Master_Exam_2024_2026_Chapter22_23.html)
 >    *Đề thi Master Exam toàn diện 75 Marks cho Chapters 22 & 23 (Trí tuệ nhân tạo & Thuật toán / Cấu trúc dữ liệu trừu tượng): Tích hợp 100% câu hỏi thật và mark scheme từ bộ đề 2026 (9618_s26_qp_31/32/33 và ms_31/32/33), tính năng bấm giờ 90 phút, bảng tính Dijkstra / A* tương tác, toggle mark scheme ẩn/hiện và trích xuất file nộp bài chuẩn Cambridge.*
+> 6. 👉 [`exam/Master_Exam_2024_2026_Chapter24_25.html`](file:///Users/admin/Desktop/ComputerScience/exam/Master_Exam_2024_2026_Chapter24_25.html)
+>    *Đề thi Master Exam toàn diện 75 Marks cho Chapters 24 & 25 (Recursion & Programming Paradigms): Tích hợp 100% câu hỏi thật và mark scheme Cambridge 9618 (2021–2026: s26_31/32/33 Q11, s25/w25 Recursion & OOP, w21_31 Q2 + Coursebook Ch24), đồng hồ bấm giờ 90 phút, 2 sơ đồ SVG Stack Frame & Call Tree, toggle mark scheme ẩn/hiện và trích xuất file nộp bài chuẩn Cambridge.*
 
 | Chương SGK | Tên bài học (Hodder Textbook & Syllabus 9618 Paper 3) | Review SGK | Revision MS | Exam Test | Trạng thái |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -186,13 +188,26 @@
 
 ---
 
-## 💻 PHẦN 8: LỘ TRÌNH A LEVEL PAPER 4 (PRACTICAL PROGRAMMING SKILLS - CHAPTERS 24 TO 30)
-> 🎯 **Mục tiêu Paper 4:** Lập trình thực tế trên máy tính (Python) trong 2 giờ 30 phút (75 Marks).
-> * **Chapters 24 & 25:** Computational Thinking & Algorithms (Binary Search, Insertion Sort, Bubble Sort, ADTs in Python).
-> * **Chapter 26:** Data Representation (Arrays, Records, Binary files, Text files handling in Python).
-> * **Chapter 27:** Object-Oriented Programming (OOP) in Python (Classes, Objects, Inheritance, Polymorphism, Encapsulation).
-> * **Chapter 28:** Low-Level Programming & Bit Manipulation in Python.
-> * **Chapters 29 & 30:** Declarative Programming & Software Development in Python.
+## 💻 PHẦN 8: LỘ TRÌNH A LEVEL PART 4 — FURTHER PROBLEM-SOLVING & PROGRAMMING SKILLS (CHAPTERS 24 TO 29)
+> 🎯 **Mục tiêu Part 4 (Paper 3 & Paper 4):** Nắm vững lý thuyết nâng cao và lập trình thực tế trên máy tính (Python) trong 2 giờ 30 phút (75 Marks).
+
+> 🔁 **HỆ THỐNG TÀI LIỆU REVIEW & REVISION CHAPTERS 24 & 25 (MỚI BÀN GIAO):**
+> 1. 👉 [`chapter_reviews/Chapter24_Review_Recursion.html`](file:///Users/admin/Desktop/ComputerScience/chapter_reviews/Chapter24_Review_Recursion.html)
+>    *Review chuyên sâu Chapter 24: Khái niệm đệ quy (Recursion), 3 quy tắc vàng (Base Case, General Case, Hội tụ hữu hạn tránh Stack Overflow), So sánh Iterative vs Recursive (`Factorial`, `CountDownFrom` vs `CountUpTo`, `Power`, `Fibonacci`, chuyển đổi nhị phân `X(19)`), Bảng truy vết Winding & Unwinding chuẩn Cambridge, Cơ chế Call Stack & Stack Frames (Return Address + Local Variables/Parameters), và Ưu/nhược điểm của đệ quy.*
+> 2. 👉 [`chapter_reviews/Chapter25_Review_Programming_Paradigms.html`](file:///Users/admin/Desktop/ComputerScience/chapter_reviews/Chapter25_Review_Programming_Paradigms.html)
+>    *Review chuyên sâu Chapter 25: Khái niệm Programming Paradigms & ngôn ngữ đa mô hình, 4 mô hình cốt lõi của 9618 (Low-Level, Imperative/Procedural, Object-Oriented, Declarative), Đối chiếu trực quan Imperative ("HOW") vs Declarative ("WHAT"), Ví dụ mã nguồn đặc trưng cho từng mô hình (Assembly, Python/Pascal, OOP Class, Prolog & SQL), và Ma trận chọn mô hình theo bài toán thực tế.*
+> 3. 👉 [`revisions/Master_Revision_Chapter24_25.html`](file:///Users/admin/Desktop/ComputerScience/revisions/Master_Revision_Chapter24_25.html)
+>    *Bộ cẩm nang Master Revision tương tác 5 Tab cho Chapters 24 & 25: Blueprint Đệ quy & Mô hình lập trình, Ma trận so sánh Recursion vs Iteration và 4 Paradigms, Top 4 bẫy giám khảo Cambridge (điền ngược bảng truy vết khi unwind, quên Return Address trong Stack Frame, tách nhầm Procedural khỏi Imperative), và 8 thẻ Flashcards ôn tập miệng.*
+> *(Ghi chú: Đề thi Master Exam cho Chapters 24 & 25 sẽ được thực hiện tại conversation luyện đề chuyên biệt theo yêu cầu của học sinh).*
+
+| Chương SGK | Tên bài học (Cambridge Textbook & Syllabus 9618 Part 4) | Review SGK | Revision MS | Exam Test | Trạng thái |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Chapter 24** | Recursion (Base/General cases, Tracing/Unwinding, Call Stack frames, Recursion vs Iteration) | [x] | [x] | *(Exam conv)* | 🟢 **HOÀN THÀNH (REV & MS)** |
+| **Chapter 25** | Programming Paradigms (Low-level, Imperative/Procedural, Object-Oriented, Declarative) | [x] | [x] | *(Exam conv)* | 🟢 **HOÀN THÀNH (REV & MS)** |
+| **Chapter 26** | File Processing and Exception Handling (Text/Binary/Random files, Try/Except in Python) | [ ] | [ ] | [ ] | ⏳ *Kế hoạch kế tiếp* |
+| **Chapter 27** | Object-Oriented Programming (OOP) (Classes, Encapsulation, Inheritance, Polymorphism, Containment) | [ ] | [ ] | [ ] | ⏳ *Kế hoạch kế tiếp* |
+| **Chapter 28** | Low-Level Programming (Assembly language, Addressing modes, Bit manipulation) | [ ] | [ ] | [ ] | ⏳ *Kế hoạch kế tiếp* |
+| **Chapter 29** | Declarative Programming (Prolog facts, rules, goals, backtracking, lists, recursion) | [ ] | [ ] | [ ] | ⏳ *Kế hoạch kế tiếp* |
 
 
 

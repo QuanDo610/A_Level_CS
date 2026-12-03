@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Chapter 25 Review: Programming Paradigms</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #0f172a;
+  --primary-accent: #7c3aed;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #3b0764, #6d28d9, #0f172a); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 6px; }
+
+/* TOC */
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: #5b21b6; margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list a { text-decoration: none; color: #6d28d9; background: #f5f3ff; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #ddd6fe; transition: all 0.2s; }
+.toc-list a:hover { background: #6d28d9; color: white; }
+
+/* SECTIONS */
+.section-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 26px 28px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.section-title { font-size: 20px; font-weight: 700; color: #3b0764; border-bottom: 2px solid #ede9fe; padding-bottom: 8px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #ede9fe; color: #5b21b6; font-weight: 700; text-transform: uppercase; }
+
+/* CALLOUTS */
+.callout { border-left: 4px solid var(--accent-cyan); background: #f0f9ff; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+.callout.exam-tip { border-left-color: var(--accent-red); background: #fef2f2; }
+.callout.concept { border-left-color: var(--accent-purple); background: #faf5ff; }
+.callout.success { border-left-color: var(--accent-green); background: #f0fdf4; }
+.callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+/* TABLES */
+table.data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+table.data-table th { background: #f1f5f9; color: #3b0764; font-weight: 700; }
+table.data-table tr:nth-child(even) { background: #f8fafc; }
+
+/* CARDS GRID */
+.paradigm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin: 16px 0; }
+.p-card { border: 1px solid var(--border); border-radius: 10px; padding: 18px; background: #fcfcfd; }
+.p-card h3 { font-size: 16px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+
+/* DIAGRAM */
+.diagram-container { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; }
+.diagram-caption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+
+/* CODE BOX */
+.code-box {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: "Fira Code", "Courier New", Courier, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 14px 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap !important;
+  tab-size: 4;
+  margin: 10px 0 4px 0;
+  border: 1px solid #334155;
+}
+.kw { color: #f43f5e; font-weight: 700; }
+.type { color: #38bdf8; }
+.str { color: #34d399; }
+.num { color: #fbbf24; }
+.com { color: #94a3b8; font-style: italic; }
+
+/* QUESTION TOGGLE */
+.q-box { border: 1px solid var(--border); border-radius: 8px; margin: 14px 0; overflow: hidden; }
+.q-header { background: #f8fafc; padding: 12px 18px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.q-header:hover { background: #f1f5f9; }
+.q-body { padding: 16px 18px; display: none; background: white; border-top: 1px solid var(--border); font-size: 13.5px; }
+.q-body.active { display: block; }
+.toggle-btn { font-size: 12px; background: #6d28d9; color: white; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; margin-left: 12px; }
+</style>
+<script>
+function toggleAns(id) {
+  var el = document.getElementById(id);
+  if (el.classList.contains("active")) { el.classList.remove("active"); }
+  else { el.classList.add("active"); }
+}
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    });
+  }
+}
+</script>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Chapter 25: Programming Paradigms</h1>
+  <div class="header-meta">
+    <span class="meta-tag">Syllabus: Cambridge International A Level Computer Science (9618)</span>
+    <span class="meta-tag">Paper: Paper 3 &amp; Paper 4 (Programming Styles &amp; Architecture)</span>
+    <span class="meta-tag">Candidate: Mai Đăng Thành (A* Candidate)</span>
+    <span class="meta-tag">Core Topics: Low-Level, Imperative/Procedural, Object-Oriented (OOP) &amp; Declarative Paradigms</span>
+  </div>
+</header>
+
+<div class="toc-box">
+  <div class="toc-title">Quick Navigation Menu:</div>
+  <ul class="toc-list">
+    <li><a href="#sec-overview">1. What is a Programming Paradigm?</a></li>
+    <li><a href="#sec-four">2. The Four Core 9618 Paradigms</a></li>
+    <li><a href="#sec-howwhat">3. Imperative ("HOW") vs Declarative ("WHAT")</a></li>
+    <li><a href="#sec-examples">4. Characteristic Statements &amp; Languages</a></li>
+    <li><a href="#sec-matrix">5. Master Comparison &amp; Selection Guide</a></li>
+    <li><a href="#sec-exam">6. Cambridge Exam Practice &amp; Mark Schemes</a></li>
+  </ul>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section-card" id="sec-overview">
+  <div class="section-title"><span>1. What is a Programming Paradigm?</span> <span class="badge">25.01 &bull; 9618.4.2</span></div>
+  <p>A <strong>Programming Paradigm</strong> is a fundamental style or methodology of computer programming. Each paradigm provides a distinct way of conceptualizing problems, structuring data, and expressing solutions &mdash; supported by specific language features.</p>
+
+  <div class="callout concept">
+    <div class="callout-title">Multi-Paradigm Languages</div>
+    Paradigms are not mutually exclusive. Many modern languages support <strong>multiple paradigms</strong> simultaneously. For example, <strong>Python</strong> supports Imperative/Procedural programming, Object-Oriented Programming (OOP), and functional constructs; <strong>Delphi/Object Pascal</strong> and <strong>VB.NET</strong> evolved from imperative roots to fully support OOP.
+  </div>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 760 250" width="100%" height="250" xmlns="http://www.w3.org/2000/svg">
+      <!-- Root -->
+      <rect x="255" y="10" width="250" height="40" rx="8" fill="#3b0764" />
+      <text x="380" y="35" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">PROGRAMMING PARADIGMS</text>
+
+      <!-- Connectors Level 1 -->
+      <line x1="310" y1="50" x2="140" y2="95" stroke="#64748b" stroke-width="2" />
+      <line x1="380" y1="50" x2="380" y2="95" stroke="#64748b" stroke-width="2" />
+      <line x1="450" y1="50" x2="620" y2="95" stroke="#64748b" stroke-width="2" />
+
+      <!-- Low-Level -->
+      <rect x="35" y="95" width="210" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+      <text x="140" y="117" fill="#991b1b" font-size="13" font-weight="bold" text-anchor="middle">1. Low-Level Paradigm</text>
+      <text x="140" y="135" fill="#7f1d1d" font-size="11" text-anchor="middle">Registers, Memory, Architecture</text>
+
+      <!-- Imperative -->
+      <rect x="275" y="95" width="210" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+      <text x="380" y="117" fill="#1e3a8a" font-size="13" font-weight="bold" text-anchor="middle">2. Imperative Paradigm</text>
+      <text x="380" y="135" fill="#1e40af" font-size="11" text-anchor="middle">Explicit step-by-step ("HOW")</text>
+
+      <!-- Declarative -->
+      <rect x="515" y="95" width="210" height="52" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+      <text x="620" y="117" fill="#065f46" font-size="13" font-weight="bold" text-anchor="middle">4. Declarative Paradigm</text>
+      <text x="620" y="135" fill="#047857" font-size="11" text-anchor="middle">Logic, Facts &amp; Goals ("WHAT")</text>
+
+      <!-- Level 2 Branches -->
+      <line x1="140" y1="147" x2="140" y2="185" stroke="#dc2626" stroke-width="1.5" />
+      <rect x="45" y="185" width="190" height="46" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" />
+      <text x="140" y="205" fill="#7f1d1d" font-size="11" font-weight="bold" text-anchor="middle">Machine Code / Assembly</text>
+      <text x="140" y="221" fill="#64748b" font-size="10" text-anchor="middle">x86, ARM, 9618 Instruction Set</text>
+
+      <line x1="335" y1="147" x2="310" y2="185" stroke="#2563eb" stroke-width="1.5" />
+      <line x1="425" y1="147" x2="455" y2="185" stroke="#7c3aed" stroke-width="1.5" />
+
+      <rect x="245" y="185" width="130" height="46" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" />
+      <text x="310" y="205" fill="#1e3a8a" font-size="11" font-weight="bold" text-anchor="middle">Procedural</text>
+      <text x="310" y="221" fill="#64748b" font-size="10" text-anchor="middle">C, Pascal, BASIC</text>
+
+      <rect x="385" y="185" width="145" height="46" rx="6" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" />
+      <text x="457" y="205" fill="#5b21b6" font-size="11" font-weight="bold" text-anchor="middle">3. Object-Oriented</text>
+      <text x="457" y="221" fill="#6d28d9" font-size="10" text-anchor="middle">Python, Java, VB.NET</text>
+
+      <line x1="620" y1="147" x2="620" y2="185" stroke="#059669" stroke-width="1.5" />
+      <rect x="540" y="185" width="175" height="46" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5" />
+      <text x="627" y="205" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">Logic &amp; Query Languages</text>
+      <text x="627" y="221" fill="#64748b" font-size="10" text-anchor="middle">Prolog (Ch 29), SQL (Ch 11)</text>
+    </svg>
+    <div class="diagram-caption">Figure 25.1: Hierarchical Classification of the Four Cambridge 9618 Programming Paradigms</div>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-card" id="sec-four">
+  <div class="section-title"><span>2. Deep Dive: The Four Core 9618 Paradigms</span> <span class="badge">Syllabus Core</span></div>
+
+  <div class="paradigm-grid">
+    <div class="p-card" style="border-top: 4px solid #dc2626;">
+      <h3 style="color: #991b1b;">1. Low-Level Paradigm <span class="badge" style="background:#fee2e2;color:#991b1b;">Ch 6 &amp; Ch 28</span></h3>
+      <p style="font-size: 13.5px;">Directly manipulates hardware <strong>memory addresses, CPU registers</strong> (ACC, IX), and processor-specific architecture features. Each processor family has its own instruction set (e.g. Intel <strong>x86</strong>, <strong>ARM</strong>). Produces ultra-fast, compact code ideal for embedded systems and device drivers, but is <em>machine-dependent</em> and hard to maintain.</p>
+    </div>
+
+    <div class="p-card" style="border-top: 4px solid #2563eb;">
+      <h3 style="color: #1e3a8a;">2. Imperative / Procedural Paradigm <span class="badge" style="background:#dbeafe;color:#1e3a8a;">Ch 12–15, 23–24, 26</span></h3>
+      <p style="font-size: 13.5px;">Programs are written as an <strong>explicit sequence of step-by-step instructions</strong> executed by the processor to mutate program state (using variables, assignment, sequence, selection, iteration). <strong>Procedural programming</strong> belongs inside the imperative paradigm, decomposing tasks into reusable procedures and functions (e.g. C, Pascal, BASIC, Python).</p>
+    </div>
+
+    <div class="p-card" style="border-top: 4px solid #7c3aed;">
+      <h3 style="color: #5b21b6;">3. Object-Oriented Paradigm (OOP) <span class="badge" style="background:#ede9fe;color:#5b21b6;">Ch 27</span></h3>
+      <p style="font-size: 13.5px;">Models real-world systems as interacting <strong>Objects</strong> instantiated from blueprints called <strong>Classes</strong>. Each object encapsulates both <strong>data (attributes/properties)</strong> and <strong>associated methods (behaviors)</strong>. Enables Encapsulation, Inheritance, and Polymorphism for scalable software engineering (e.g. Python, Java, Delphi/Object Pascal, VB.NET).</p>
+    </div>
+
+    <div class="p-card" style="border-top: 4px solid #059669;">
+      <h3 style="color: #065f46;">4. Declarative Paradigm <span class="badge" style="background:#d1fae5;color:#065f46;">Ch 11 &amp; Ch 29</span></h3>
+      <p style="font-size: 13.5px;">Expresses computation using <strong>formal logic</strong>: the programmer specifies <strong>facts and rules</strong> describing <em>what</em> the problem domain is, then poses a <strong>query (goal)</strong>. The language's built-in inference engine automatically deduces the answer without the programmer coding explicit step-by-step loops (e.g. <strong>Prolog</strong>, <strong>SQL</strong>).</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section-card" id="sec-howwhat">
+  <div class="section-title"><span>3. Core Contrast: Imperative ("HOW") vs Declarative ("WHAT")</span> <span class="badge">Examiner Favorite</span></div>
+  <p>The single most frequently examined concept in Chapter 25 is the philosophical and mechanical divide between <strong>Imperative</strong> and <strong>Declarative</strong> programming.</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 760 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="impArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb" />
+        </marker>
+        <marker id="decArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+        </marker>
+      </defs>
+      <!-- Imperative Box -->
+      <rect x="20" y="15" width="345" height="175" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+      <text x="192" y="38" fill="#1e3a8a" font-size="13" font-weight="bold" text-anchor="middle">IMPERATIVE: Tells Computer "HOW"</text>
+
+      <rect x="45" y="52" width="295" height="32" rx="5" fill="#ffffff" stroke="#3b82f6" />
+      <text x="192" y="72" fill="#0f172a" font-size="11" text-anchor="middle">Step 1: Initialize counter i = 0, list = []</text>
+
+      <path d="M 192 84 L 192 98" stroke="#2563eb" stroke-width="2" marker-end="url(#impArr)" />
+
+      <rect x="45" y="100" width="295" height="32" rx="5" fill="#ffffff" stroke="#3b82f6" />
+      <text x="192" y="120" fill="#0f172a" font-size="11" text-anchor="middle">Step 2: Loop every record; IF Grade = 'A*' append</text>
+
+      <path d="M 192 132 L 192 146" stroke="#2563eb" stroke-width="2" marker-end="url(#impArr)" />
+
+      <rect x="45" y="148" width="295" height="30" rx="5" fill="#dbeafe" stroke="#1d4ed8" />
+      <text x="192" y="167" fill="#1e3a8a" font-size="11" font-weight="bold" text-anchor="middle">Programmer controls every state change &amp; loop</text>
+
+      <!-- Declarative Box -->
+      <rect x="395" y="15" width="345" height="175" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+      <text x="567" y="38" fill="#065f46" font-size="13" font-weight="bold" text-anchor="middle">DECLARATIVE: Describes "WHAT"</text>
+
+      <rect x="420" y="52" width="135" height="48" rx="5" fill="#ffffff" stroke="#10b981" />
+      <text x="487" y="73" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">Facts &amp; Rules</text>
+      <text x="487" y="89" fill="#475569" font-size="10" text-anchor="middle">(Knowledge Base)</text>
+
+      <rect x="580" y="52" width="135" height="48" rx="5" fill="#fef3c7" stroke="#d97706" />
+      <text x="647" y="73" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">Query / Goal</text>
+      <text x="647" y="89" fill="#78350f" font-size="10" text-anchor="middle">SELECT Name ...</text>
+
+      <path d="M 487 100 L 545 124" stroke="#059669" stroke-width="2" marker-end="url(#decArr)" />
+      <path d="M 647 100 L 589 124" stroke="#059669" stroke-width="2" marker-end="url(#decArr)" />
+
+      <rect x="420" y="128" width="295" height="48" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="1.5" />
+      <text x="567" y="148" fill="#064e3b" font-size="11.5" font-weight="bold" text-anchor="middle">System Inference / Query Engine</text>
+      <text x="567" y="165" fill="#065f46" font-size="10.5" text-anchor="middle">Automatically deduces HOW to find the answer</text>
+    </svg>
+    <div class="diagram-caption">Figure 25.2: Control Flow Ownership in Imperative vs Declarative Paradigms</div>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section-card" id="sec-examples">
+  <div class="section-title"><span>4. Characteristic Code Statements Across Paradigms (Task 25.02)</span> <span class="badge">Exam Standard</span></div>
+  <p>Cambridge exam questions frequently ask you to provide a <strong>characteristic statement</strong> and name an appropriate <strong>programming language</strong> for each paradigm:</p>
+
+  <div class="paradigm-grid">
+    <div>
+      <strong style="color:#991b1b; font-size:13px;">A. Low-Level (9618 Assembly / x86)</strong>
+      <div class="code-box"><span class="com">; Direct register &amp; memory manipulation</span>
+<span class="kw">LDD</span> <span class="num">200</span>        <span class="com">; Load contents of address 200 into ACC</span>
+<span class="kw">ADD</span> <span class="num">201</span>        <span class="com">; Add contents of address 201 to ACC</span>
+<span class="kw">STO</span> <span class="num">202</span>        <span class="com">; Store result back in address 202</span></div>
+    </div>
+    <div>
+      <strong style="color:#1e3a8a; font-size:13px;">B. Imperative / Procedural (Python / Pascal / C)</strong>
+      <div class="code-box"><span class="com"># Explicit step-by-step state mutation loop</span>
+Total = <span class="num">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="type">range</span>(<span class="num">1</span>, <span class="num">11</span>):
+    Total = Total + i</div>
+    </div>
+    <div>
+      <strong style="color:#5b21b6; font-size:13px;">C. Object-Oriented (Python / Java)</strong>
+      <div class="code-box"><span class="com"># Class encapsulating attributes &amp; methods</span>
+<span class="kw">class</span> <span class="type">Student</span>:
+    <span class="kw">def</span> <span class="type">__init__</span>(self, name):
+        self.__Name = name
+    <span class="kw">def</span> <span class="type">get_name</span>(self):
+        <span class="kw">return</span> self.__Name</div>
+    </div>
+    <div>
+      <strong style="color:#065f46; font-size:13px;">D. Declarative (Prolog &amp; SQL)</strong>
+      <div class="code-box"><span class="com">% Prolog: Fact, Rule &amp; Logic Query</span>
+<span class="type">parent</span>(alice, bob).
+<span class="type">ancestor</span>(X, Y) :- <span class="type">parent</span>(X, Y).
+?- <span class="type">ancestor</span>(alice, Who).
+
+<span class="com">-- SQL: Declarative Data Query</span>
+<span class="kw">SELECT</span> Name <span class="kw">FROM</span> Students <span class="kw">WHERE</span> Grade = <span class="str">'A*'</span>;</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-card" id="sec-matrix">
+  <div class="section-title"><span>5. Master Paradigm Comparison &amp; Selection Guide</span> <span class="badge">Decision Matrix</span></div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 17%;">Paradigm</th>
+        <th style="width: 28%;">Core Problem-Solving Style</th>
+        <th style="width: 20%;">Key Languages</th>
+        <th style="width: 35%;">Ideal Real-World Use Cases</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Low-Level</strong></td>
+        <td>Manipulates CPU registers, flags, and direct memory addresses.</td>
+        <td>Assembly (x86, ARM), Machine Code</td>
+        <td>Embedded microcontrollers, OS kernel bootloaders, real-time device drivers, hardware-constrained IoT.</td>
+      </tr>
+      <tr>
+        <td><strong>Imperative / Procedural</strong></td>
+        <td>Step-by-step sequence of commands &amp; subroutines mutating variables.</td>
+        <td>C, Pascal, BASIC, Python (procedural)</td>
+        <td>System utilities, linear data-processing scripts, scientific calculations, simple algorithmic tools.</td>
+      </tr>
+      <tr>
+        <td><strong>Object-Oriented (OOP)</strong></td>
+        <td>Interacting objects bundling private data and public methods via classes.</td>
+        <td>Python, Java, C#, VB.NET, Delphi</td>
+        <td>Large enterprise applications, GUI frameworks, video games, simulations requiring high modularity and reuse.</td>
+      </tr>
+      <tr>
+        <td><strong>Declarative</strong></td>
+        <td>Formal logic facts, rules, and queries; engine deduces solutions.</td>
+        <td>Prolog, SQL</td>
+        <td>Expert systems, AI reasoning/knowledge bases, natural language processing, relational database querying.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section-card" id="sec-exam">
+  <div class="section-title"><span>6. Cambridge Exam Practice &amp; Mark Schemes</span> <span class="badge">9618 Exam Workout</span></div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q1')">
+      <span>Q1: Explain the key difference between the Imperative and Declarative programming paradigms. [3 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q1">
+      <p><strong>Examiner Mark Scheme (3 marks):</strong></p>
+      <ul style="margin-left: 20px;">
+        <li>In the <strong>Imperative paradigm</strong>, the programmer writes an explicit sequence of step-by-step instructions telling the computer <strong>how</strong> to solve the problem and mutate program state. [1]</li>
+        <li>In the <strong>Declarative paradigm</strong>, the programmer writes a formal logic specification (facts and rules) describing <strong>what</strong> the problem/desired result is, without specifying the step-by-step control flow. [1]</li>
+        <li>To retrieve results in a declarative language, the programmer poses a <strong>query (goal)</strong> and the system's logic/inference engine automatically determines how to deduce the answer. [1]</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q2')">
+      <span>Q2: Match each statement to its programming paradigm: (a) Directly addresses CPU registers; (b) Defines objects with attributes and methods; (c) Uses facts, rules, and goals; (d) Executes an explicit sequence of steps. [4 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q2">
+      <p><strong>Examiner Mark Scheme (Task 25.01 &mdash; 1 mark each):</strong></p>
+      <ol style="margin-left: 20px;">
+        <li>(a) Directly addresses CPU registers &rarr; <strong>Low-Level paradigm</strong>.</li>
+        <li>(b) Defines objects with attributes and methods &rarr; <strong>Object-Oriented paradigm (OOP)</strong>.</li>
+        <li>(c) Uses facts, rules, and goals &rarr; <strong>Declarative paradigm</strong>.</li>
+        <li>(d) Executes an explicit sequence of steps &rarr; <strong>Imperative (Procedural) paradigm</strong>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q3')">
+      <span>Q3: Why might an engineer choose Low-Level programming for a washing machine controller, but OOP for a flight booking platform? [4 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q3">
+      <p><strong>Examiner Mark Scheme (2 marks per scenario):</strong></p>
+      <ul style="margin-left: 20px;">
+        <li><strong>Washing Machine Controller (Low-Level):</strong> Embedded microcontrollers have strictly limited RAM/ROM and need direct hardware register/port manipulation for real-time sensor/actuator control with minimal execution overhead. [2]</li>
+        <li><strong>Flight Booking Platform (OOP):</strong> Complex software with many distinct real-world entities (<code>Flight</code>, <code>Passenger</code>, <code>Booking</code>, <code>Payment</code>) benefits from encapsulation (protecting sensitive data), inheritance (code reuse), and modularity across large developer teams. [2]</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Chapter 24 Review: Recursion</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e1b4b, #1d4ed8, #0284c7); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 6px; }
+
+/* TOC */
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list a { text-decoration: none; color: var(--primary-light); background: #eff6ff; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #bfdbfe; transition: all 0.2s; }
+.toc-list a:hover { background: var(--primary-light); color: white; }
+
+/* SECTIONS */
+.section-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 26px 28px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.section-title { font-size: 20px; font-weight: 700; color: var(--primary); border-bottom: 2px solid #e0e7ff; padding-bottom: 8px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #e0e7ff; color: var(--primary); font-weight: 700; text-transform: uppercase; }
+
+/* CALLOUTS */
+.callout { border-left: 4px solid var(--accent-cyan); background: #f0f9ff; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+.callout.exam-tip { border-left-color: var(--accent-red); background: #fef2f2; }
+.callout.concept { border-left-color: var(--accent-purple); background: #faf5ff; }
+.callout.success { border-left-color: var(--accent-green); background: #f0fdf4; }
+.callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+/* TABLES */
+table.data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+table.data-table th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
+table.data-table tr:nth-child(even) { background: #f8fafc; }
+
+/* GRID */
+.code-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin: 14px 0; }
+.code-label { font-size: 12.5px; font-weight: 700; color: var(--primary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* DIAGRAM */
+.diagram-container { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; }
+.diagram-caption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+
+/* CODE BOX */
+.code-box {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: "Fira Code", "Courier New", Courier, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 16px 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap !important;
+  tab-size: 4;
+  margin: 8px 0 14px 0;
+  border: 1px solid #334155;
+}
+.kw { color: #f43f5e; font-weight: 700; }
+.type { color: #38bdf8; }
+.str { color: #34d399; }
+.num { color: #fbbf24; }
+.com { color: #94a3b8; font-style: italic; }
+.op { color: #c084fc; font-weight: 700; }
+
+/* QUESTION TOGGLE */
+.q-box { border: 1px solid var(--border); border-radius: 8px; margin: 14px 0; overflow: hidden; }
+.q-header { background: #f8fafc; padding: 12px 18px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.q-header:hover { background: #f1f5f9; }
+.q-body { padding: 16px 18px; display: none; background: white; border-top: 1px solid var(--border); font-size: 13.5px; }
+.q-body.active { display: block; }
+.toggle-btn { font-size: 12px; background: var(--primary-light); color: white; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; margin-left: 12px; }
+</style>
+<script>
+function toggleAns(id) {
+  var el = document.getElementById(id);
+  if (el.classList.contains("active")) { el.classList.remove("active"); }
+  else { el.classList.add("active"); }
+}
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    });
+  }
+}
+</script>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Chapter 24: Recursion</h1>
+  <div class="header-meta">
+    <span class="meta-tag">Syllabus: Cambridge International A Level Computer Science (9618)</span>
+    <span class="meta-tag">Paper: Paper 3 &amp; Paper 4 (Further Problem-Solving &amp; Programming)</span>
+    <span class="meta-tag">Candidate: Mai Đăng Thành (A* Candidate)</span>
+    <span class="meta-tag">Core Topics: Base/General Cases, Recursive Tracing, Winding/Unwinding, Call Stack Frames &amp; Iteration Comparison</span>
+  </div>
+</header>
+
+<div class="toc-box">
+  <div class="toc-title">Quick Navigation Menu:</div>
+  <ul class="toc-list">
+    <li><a href="#sec-concept">1. Concept &amp; 3 Golden Rules</a></li>
+    <li><a href="#sec-coding">2. Programming Recursive Subroutines</a></li>
+    <li><a href="#sec-tracing">3. Tracing &amp; Unwinding Recursion</a></li>
+    <li><a href="#sec-stack">4. Runtime Execution &amp; Call Stack Frames</a></li>
+    <li><a href="#sec-proscons">5. Benefits, Drawbacks &amp; Iteration Comparison</a></li>
+    <li><a href="#sec-exam">6. Cambridge Exam Practice &amp; Mark Schemes</a></li>
+  </ul>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section-card" id="sec-concept">
+  <div class="section-title"><span>1. Concept of Recursion &amp; The Three Golden Rules</span> <span class="badge">24.01 &bull; 9618.4.1</span></div>
+  <p>In mathematical logic and computer science, a subroutine (function or procedure) is said to be <strong>recursively defined</strong> if it is <em>defined in terms of itself</em> &mdash; meaning the subroutine calls itself directly or indirectly to solve smaller instances of the same problem.</p>
+
+  <div class="callout concept">
+    <div class="callout-title">Classic Mathematical Example: Factorial Function ($n!$)</div>
+    For all non-negative integers $n \ge 0$:
+    $$n! = \begin{cases} 1 & \text{if } n = 0 \quad (\text{Base Case}) \\ n \times (n - 1)! & \text{if } n > 0 \quad (\text{General Case}) \end{cases}$$
+    For example, expanding $4!$:
+    $$4! = 4 \times 3! = 4 \times 3 \times 2! = 4 \times 3 \times 2 \times 1! = 4 \times 3 \times 2 \times 1 \times 0! = 4 \times 3 \times 2 \times 1 \times 1 = 24$$
+  </div>
+
+  <div class="callout success">
+    <div class="callout-title">The Three Essential Rules of Every Valid Recursive Subroutine (Cambridge Core)</div>
+    <ol style="margin-left: 20px; margin-top: 6px;">
+      <li><strong>Must have a Base Case (Terminating Condition):</strong> A condition that returns a direct result <em>without</em> making another recursive call.</li>
+      <li><strong>Must have a General Case (Recursive Step):</strong> Calls itself with a modified parameter value representing a simpler sub-problem.</li>
+      <li><strong>Must reach the Base Case after a finite number of calls:</strong> Each recursive call must progress strictly closer to the base case; otherwise, infinite recursion occurs and causes a <strong>Stack Overflow</strong> crash.</li>
+    </ol>
+  </div>
+
+  <div class="callout exam-tip">
+    <div class="callout-title">Textbook Trap (Question 24.01): What happens on <code>Factorial(-2)</code>?</div>
+    If the base case checks <code>IF n = 0</code> and we call <code>Factorial(-2)</code>, successive calls become <code>Factorial(-3)</code>, <code>Factorial(-4)</code>, <code>Factorial(-5)</code>... moving <em>away</em> from $0$. <strong>Rule 3 (reaching the base case in a finite number of calls) is violated</strong>, resulting in infinite recursion until the call stack runs out of memory (<strong>Stack Overflow</strong>).
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-card" id="sec-coding">
+  <div class="section-title"><span>2. Programming a Recursive Subroutine (Iterative vs Recursive)</span> <span class="badge">24.02</span></div>
+  <p>Any recursive algorithm can also be expressed iteratively using loops (<code>FOR</code>, <code>WHILE</code>, <code>REPEAT</code>), and vice versa. Compare how the iterative loop maintains state manually while recursion mirrors the mathematical definition cleanly.</p>
+
+  <div class="code-grid">
+    <div>
+      <div class="code-label">Iterative Factorial (Pseudocode)</div>
+      <div class="code-box"><span class="kw">FUNCTION</span> <span class="type">Factorial</span>(n : <span class="type">INTEGER</span>) <span class="kw">RETURNS</span> <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> Result, i : <span class="type">INTEGER</span>
+    Result &larr; <span class="num">1</span>
+    <span class="kw">FOR</span> i &larr; <span class="num">1</span> <span class="kw">TO</span> n
+        Result &larr; Result * i
+    <span class="kw">NEXT</span> i
+    <span class="kw">RETURN</span> Result
+<span class="kw">ENDFUNCTION</span></div>
+    </div>
+    <div>
+      <div class="code-label">Recursive Factorial (Pseudocode)</div>
+      <div class="code-box"><span class="kw">FUNCTION</span> <span class="type">Factorial</span>(n : <span class="type">INTEGER</span>) <span class="kw">RETURNS</span> <span class="type">INTEGER</span>
+    <span class="kw">IF</span> n = <span class="num">0</span> <span class="kw">THEN</span>
+        Result &larr; <span class="num">1</span>                <span class="com">// Base case</span>
+    <span class="kw">ELSE</span>
+        Result &larr; n * <span class="type">Factorial</span>(n - <span class="num">1</span>) <span class="com">// General case</span>
+    <span class="kw">ENDIF</span>
+    <span class="kw">RETURN</span> Result
+<span class="kw">ENDFUNCTION</span></div>
+    </div>
+  </div>
+
+  <p style="margin-top: 10px;"><strong>Placement of Statements Before vs After the Recursive Call:</strong> Moving a single <code>OUTPUT</code> statement from <em>before</em> the recursive call to <em>after</em> completely reverses the order of execution because statements after the recursive call only execute during <strong>unwinding</strong>!</p>
+
+  <div class="code-grid">
+    <div>
+      <div class="code-label">CountDownFrom(3) &rarr; Outputs: 3, 2, 1, 0 (Winding)</div>
+      <div class="code-box"><span class="kw">PROCEDURE</span> <span class="type">CountDownFrom</span>(n : <span class="type">INTEGER</span>)
+    <span class="kw">OUTPUT</span> n                     <span class="com">// Runs BEFORE recursion</span>
+    <span class="kw">IF</span> n &gt; <span class="num">0</span> <span class="kw">THEN</span>
+        <span class="kw">CALL</span> <span class="type">CountDownFrom</span>(n - <span class="num">1</span>)
+    <span class="kw">ENDIF</span>
+<span class="kw">ENDPROCEDURE</span></div>
+    </div>
+    <div>
+      <div class="code-label">CountUpTo(3) &rarr; Outputs: 0, 1, 2, 3 (Unwinding)</div>
+      <div class="code-box"><span class="kw">PROCEDURE</span> <span class="type">CountUpTo</span>(n : <span class="type">INTEGER</span>)
+    <span class="kw">IF</span> n &gt; <span class="num">0</span> <span class="kw">THEN</span>
+        <span class="kw">CALL</span> <span class="type">CountUpTo</span>(n - <span class="num">1</span>)
+    <span class="kw">ENDIF</span>
+    <span class="kw">OUTPUT</span> n                     <span class="com">// Runs AFTER unwind!</span>
+<span class="kw">ENDPROCEDURE</span></div>
+    </div>
+  </div>
+
+  <div class="code-label" style="margin-top: 14px;">Python Implementation (Paper 4 Practical Standard)</div>
+  <div class="code-box"><span class="kw">def</span> <span class="type">factorial</span>(n: <span class="type">int</span>) -&gt; <span class="type">int</span>:
+    <span class="kw">if</span> n == <span class="num">0</span>:
+        <span class="kw">return</span> <span class="num">1</span>
+    <span class="kw">return</span> n * <span class="type">factorial</span>(n - <span class="num">1</span>)
+
+<span class="kw">def</span> <span class="type">dec_to_binary</span>(n: <span class="type">int</span>) -&gt; <span class="type">None</span>:   <span class="com"># Textbook Task 24.02: Procedure X(n)</span>
+    <span class="kw">if</span> n == <span class="num">0</span> <span class="kw">or</span> n == <span class="num">1</span>:
+        <span class="type">print</span>(n, end=<span class="str">""</span>)
+    <span class="kw">else</span>:
+        <span class="type">dec_to_binary</span>(n // <span class="num">2</span>)        <span class="com"># Recursive call first (DIV 2)</span>
+        <span class="type">print</span>(n % <span class="num">2</span>, end=<span class="str">""</span>)         <span class="com"># Remainder output on unwind (MOD 2)</span>
+<span class="com"># Calling dec_to_binary(19) outputs: 10011</span></div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section-card" id="sec-tracing">
+  <div class="section-title"><span>3. Tracing &amp; Unwinding a Recursive Subroutine</span> <span class="badge">24.03</span></div>
+  <p>Recursive execution has two distinct phases: <strong>Winding</strong> (repeatedly invoking deeper calls until hitting the base case) and <strong>Unwinding</strong> (returning results upward from the innermost base case back to the original caller).</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 760 270" width="100%" height="270" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="downArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb" />
+        </marker>
+        <marker id="upArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+        </marker>
+      </defs>
+      <!-- Headers -->
+      <text x="190" y="22" font-size="13" font-weight="bold" fill="#1d4ed8" text-anchor="middle">PHASE 1: WINDING (Recursive Calls)</text>
+      <text x="570" y="22" font-size="13" font-weight="bold" fill="#059669" text-anchor="middle">PHASE 2: UNWINDING (Returning Results)</text>
+
+      <!-- Call 1 -->
+      <rect x="40" y="38" width="290" height="36" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+      <text x="185" y="61" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Factorial(4) = 4 * Factorial(3)</text>
+
+      <!-- Call 2 -->
+      <rect x="60" y="84" width="270" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+      <text x="195" y="107" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Factorial(3) = 3 * Factorial(2)</text>
+
+      <!-- Call 3 -->
+      <rect x="80" y="130" width="250" height="36" rx="6" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" />
+      <text x="205" y="153" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Factorial(2) = 2 * Factorial(1)</text>
+
+      <!-- Call 4 -->
+      <rect x="100" y="176" width="230" height="36" rx="6" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2" />
+      <text x="215" y="199" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Factorial(1) = 1 * Factorial(0)</text>
+
+      <!-- Base Case -->
+      <rect x="240" y="224" width="280" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+      <text x="380" y="247" font-size="12.5" font-weight="bold" fill="#92400e" text-anchor="middle">BASE CASE: Factorial(0) returns 1</text>
+
+      <!-- Down arrow -->
+      <path d="M 22 45 L 22 238 L 232 238" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#downArr)" />
+
+      <!-- Unwind 4 -->
+      <rect x="430" y="176" width="270" height="36" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+      <text x="565" y="199" font-size="12" font-weight="bold" fill="#065f46" text-anchor="middle">1 * 1 = 1  (returned to Call 3)</text>
+
+      <!-- Unwind 3 -->
+      <rect x="430" y="130" width="270" height="36" rx="6" fill="#a7f3d0" stroke="#059669" stroke-width="2" />
+      <text x="565" y="153" font-size="12" font-weight="bold" fill="#065f46" text-anchor="middle">2 * 1 = 2  (returned to Call 2)</text>
+
+      <!-- Unwind 2 -->
+      <rect x="430" y="84" width="270" height="36" rx="6" fill="#6ee7b7" stroke="#059669" stroke-width="2" />
+      <text x="565" y="107" font-size="12" font-weight="bold" fill="#065f46" text-anchor="middle">3 * 2 = 6  (returned to Call 1)</text>
+
+      <!-- Unwind 1 -->
+      <rect x="430" y="38" width="270" height="36" rx="6" fill="#34d399" stroke="#047857" stroke-width="2.5" />
+      <text x="565" y="61" font-size="12.5" font-weight="bold" fill="#064e3b" text-anchor="middle">4 * 6 = 24 (FINAL RESULT)</text>
+
+      <!-- Up arrow -->
+      <path d="M 520 242 L 730 242 L 730 56 L 708 56" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#upArr)" />
+    </svg>
+    <div class="diagram-caption">Figure 24.1: Winding and Unwinding Execution Flow of <code>Factorial(4)</code></div>
+  </div>
+
+  <p><strong>Cambridge Trace Table Standard for <code>CALL CountUpTo(3)</code>:</strong> Notice how unwinding adds <em>new rows below</em> rather than going back up the table to fill in earlier rows. This preserves the exact chronological sequence of outputs.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Step / Call #</th>
+        <th>Procedure Call</th>
+        <th><code>n &gt; 0</code></th>
+        <th>Action / Phase</th>
+        <th>OUTPUT</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1 (Call 1)</td><td><code>CountUpTo(3)</code></td><td>TRUE</td><td>Pause &rarr; Call <code>CountUpTo(2)</code></td><td></td></tr>
+      <tr><td>2 (Call 2)</td><td><code>CountUpTo(2)</code></td><td>TRUE</td><td>Pause &rarr; Call <code>CountUpTo(1)</code></td><td></td></tr>
+      <tr><td>3 (Call 3)</td><td><code>CountUpTo(1)</code></td><td>TRUE</td><td>Pause &rarr; Call <code>CountUpTo(0)</code></td><td></td></tr>
+      <tr><td>4 (Call 4)</td><td><code>CountUpTo(0)</code></td><td>FALSE</td><td>Base case reached &rarr; Execute OUTPUT &amp; Return</td><td><strong>0</strong></td></tr>
+      <tr><td>5 (Unwind 3)</td><td>Resume <code>CountUpTo(1)</code></td><td>&mdash;</td><td>Unwind &rarr; Execute OUTPUT &amp; Return</td><td><strong>1</strong></td></tr>
+      <tr><td>6 (Unwind 2)</td><td>Resume <code>CountUpTo(2)</code></td><td>&mdash;</td><td>Unwind &rarr; Execute OUTPUT &amp; Return</td><td><strong>2</strong></td></tr>
+      <tr><td>7 (Unwind 1)</td><td>Resume <code>CountUpTo(3)</code></td><td>&mdash;</td><td>Unwind &rarr; Execute OUTPUT &amp; Exit</td><td><strong>3</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section-card" id="sec-stack">
+  <div class="section-title"><span>4. Runtime Execution &amp; The Call Stack (Stack Frames)</span> <span class="badge">24.04 &bull; High-Yield Exam</span></div>
+  <p>Recursive subroutines can <strong>only</strong> execute if the compiler produces object code that utilizes a <strong>Stack (LIFO &mdash; Last-In, First-Out)</strong> in memory to manage active subroutine invocations.</p>
+
+  <div class="callout concept">
+    <div class="callout-title">What is Stored inside a Stack Frame?</div>
+    Every time a subroutine is called, the system pushes a new <strong>Stack Frame</strong> onto the call stack containing:
+    <ul style="margin-left: 20px; margin-top: 4px;">
+      <li><strong>Return Address:</strong> The memory/line address of the instruction immediately following the call site, so the CPU knows where to resume execution.</li>
+      <li><strong>Parameters &amp; Local Variables:</strong> The current values of formal parameters (e.g. <code>n</code>) and local variables (e.g. <code>Result</code>) for <em>that specific invocation</em>, preventing deeper calls from overwriting them.</li>
+      <li><strong>Return Value (on exit):</strong> Computed function result pushed/passed back to the calling frame when the subroutine completes.</li>
+    </ul>
+  </div>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 760 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stage 1: Winding to Peak -->
+      <text x="145" y="20" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Peak Call Stack at Factorial(0)</text>
+      <rect x="40" y="32" width="210" height="210" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+
+      <rect x="52" y="42" width="186" height="44" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+      <text x="145" y="60" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">Frame 4: Factorial(0)</text>
+      <text x="145" y="76" font-size="10" fill="#78350f" text-anchor="middle">Ret: Line 80 | n = 0 (BASE)</text>
+
+      <rect x="52" y="92" width="186" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+      <text x="145" y="110" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Frame 3: Factorial(1)</text>
+      <text x="145" y="126" font-size="10" fill="#1e40af" text-anchor="middle">Ret: Line 80 | n = 1</text>
+
+      <rect x="52" y="142" width="186" height="44" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+      <text x="145" y="160" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Frame 2: Factorial(2)</text>
+      <text x="145" y="176" font-size="10" fill="#1e40af" text-anchor="middle">Ret: Line 80 | n = 2</text>
+
+      <rect x="52" y="192" width="186" height="44" rx="4" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.5" />
+      <text x="145" y="210" font-size="11" font-weight="bold" fill="#312e81" text-anchor="middle">Frame 1: Factorial(3)</text>
+      <text x="145" y="226" font-size="10" fill="#3730a3" text-anchor="middle">Ret: Line 160 (Main) | n = 3</text>
+
+      <!-- Arrow Middle -->
+      <path d="M 265 135 L 325 135" stroke="#059669" stroke-width="3" marker-end="url(#upArr)" />
+      <text x="295" y="124" font-size="10.5" font-weight="bold" fill="#059669" text-anchor="middle">POP &amp;</text>
+      <text x="295" y="152" font-size="10.5" font-weight="bold" fill="#059669" text-anchor="middle">RESTORE</text>
+
+      <!-- Stage 2: Unwinding -->
+      <text x="455" y="20" font-size="12" font-weight="bold" fill="#065f46" text-anchor="middle">2. Popping Frames (LIFO Order)</text>
+      <rect x="345" y="32" width="220" height="210" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+      <text x="455" y="65" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Pop Frame 4 &rarr; returns 1</text>
+      <text x="455" y="100" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Pop Frame 3 &rarr; 1 * 1 = 1</text>
+      <text x="455" y="135" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Pop Frame 2 &rarr; 2 * 1 = 2</text>
+      <text x="455" y="170" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Pop Frame 1 &rarr; 3 * 2 = 6</text>
+      <rect x="365" y="192" width="180" height="36" rx="5" fill="#059669" />
+      <text x="455" y="215" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Return 6 to Line 160</text>
+
+      <!-- Stage 3: Overflow warning -->
+      <rect x="590" y="45" width="155" height="180" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+      <text x="667" y="75" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle">STACK OVERFLOW</text>
+      <text x="667" y="102" font-size="10.5" fill="#7f1d1d" text-anchor="middle">Occurs if:</text>
+      <text x="667" y="122" font-size="10" fill="#7f1d1d" text-anchor="middle">&bull; Base case missing</text>
+      <text x="667" y="142" font-size="10" fill="#7f1d1d" text-anchor="middle">&bull; Never converges</text>
+      <text x="667" y="162" font-size="10" fill="#7f1d1d" text-anchor="middle">&bull; Recursion too deep</text>
+      <text x="667" y="195" font-size="10" font-weight="bold" fill="#dc2626" text-anchor="middle">Stack memory</text>
+      <text x="667" y="210" font-size="10" font-weight="bold" fill="#dc2626" text-anchor="middle">exhausted!</text>
+    </svg>
+    <div class="diagram-caption">Figure 24.2: Call Stack Frame Mechanics during <code>Factorial(3)</code> Execution</div>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-card" id="sec-proscons">
+  <div class="section-title"><span>5. Benefits, Drawbacks &amp; Recursion vs Iteration</span> <span class="badge">24.05</span></div>
+  <p>While recursion produces remarkably concise and natural code for inherently recursive problems (e.g. Binary Tree traversals, Quick Sort, Divide-and-Conquer, Declarative languages like Prolog), it introduces runtime resource costs compared to iteration.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 22%;">Criterion</th>
+        <th style="width: 39%;">Recursion</th>
+        <th style="width: 39%;">Iteration (Loops)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Definition &amp; Control</strong></td>
+        <td>Subroutine calls itself until reaching a <strong>base case</strong>.</td>
+        <td>Executes a block of code repeatedly using loop counters/conditions (<code>FOR</code>, <code>WHILE</code>, <code>REPEAT</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Code Length &amp; Clarity</strong></td>
+        <td><strong>Shorter, cleaner, more elegant</strong>; closely matches mathematical/tree definitions.</td>
+        <td>Often longer and requires manual stack management for hierarchical structures (trees/graphs).</td>
+      </tr>
+      <tr>
+        <td><strong>Memory Usage (RAM)</strong></td>
+        <td><strong>High memory overhead:</strong> Each recursive call allocates a new stack frame (e.g. <code>CountDownFrom(100)</code> pushes 100 frames). Risk of <strong>Stack Overflow</strong>.</td>
+        <td><strong>Low, constant $O(1)$ stack memory:</strong> Reuses the same local loop variables in place.</td>
+      </tr>
+      <tr>
+        <td><strong>Execution Speed</strong></td>
+        <td><strong>Slower:</strong> Processor spends overhead pushing/popping frames and jumping return addresses.</td>
+        <td><strong>Faster:</strong> Simple conditional jump instructions without repeated call overhead.</td>
+      </tr>
+      <tr>
+        <td><strong>Compiler Optimization</strong></td>
+        <td>Some optimizing compilers automatically convert tail-recursive routines into iterative machine code.</td>
+        <td>Directly translates into efficient hardware loop instructions.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section-card" id="sec-exam">
+  <div class="section-title"><span>6. Cambridge Exam Practice &amp; Mark Schemes</span> <span class="badge">9618 Exam Workout</span></div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q1')">
+      <span>Q1: Explain the role of the stack in the execution of a recursive function such as <code>Power(Base, Exponent)</code>. [3 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q1">
+      <p><strong>Examiner Mark Scheme (Any 3, 1 mark each):</strong></p>
+      <ul style="margin-left: 20px;">
+        <li>Each time the function calls itself, a new <strong>stack frame</strong> is pushed onto the call stack. [1]</li>
+        <li>Each stack frame stores the <strong>return address</strong> (where to resume) and the current values of <strong>local variables / parameters</strong> (<code>Base</code>, <code>Exponent</code>, <code>Result</code>). [1]</li>
+        <li>Because the stack operates in <strong>LIFO</strong> order, once the base case is reached, frames are popped off one by one in reverse order, restoring previous variable values and passing return values back to unwind the calls. [1]</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q2')">
+      <span>Q2: Trace the recursive procedure <code>X(19)</code> from Task 24.02 and state its purpose. [4 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q2">
+      <p><strong>Procedure Reminder:</strong> <code>IF (n = 0) OR (n = 1) THEN OUTPUT n ELSE CALL X(n DIV 2); OUTPUT (n MOD 2) ENDIF</code></p>
+      <ol style="margin-left: 20px; margin-top: 6px;">
+        <li><code>X(19)</code> calls <code>X(9)</code>, remembers to output <code>19 MOD 2 = 1</code> on unwind.</li>
+        <li><code>X(9)</code> calls <code>X(4)</code>, remembers to output <code>9 MOD 2 = 1</code> on unwind.</li>
+        <li><code>X(4)</code> calls <code>X(2)</code>, remembers to output <code>4 MOD 2 = 0</code> on unwind.</li>
+        <li><code>X(2)</code> calls <code>X(1)</code>, remembers to output <code>2 MOD 2 = 0</code> on unwind.</li>
+        <li><code>X(1)</code> hits base case &rarr; outputs <strong>1</strong>.</li>
+        <li>Unwinding outputs: <strong>0</strong>, then <strong>0</strong>, then <strong>1</strong>, then <strong>1</strong>.</li>
+      </ol>
+      <p style="margin-top: 8px;"><strong>Final Output:</strong> <code>10011</code> [2 marks]. <strong>Purpose:</strong> Converts a positive denary (base-10) integer into its <strong>binary (base-2)</strong> representation [2 marks].</p>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q3')">
+      <span>Q3: Consider <code>Fibonacci(n)</code>: Line 02 <code>IF (n = 0) OR (n = 1) THEN Result &larr; 1</code>, Line 06 <code>Result &larr; Fibonacci(n - 1) + Fibonacci(n - 2)</code>. Identify base/general cases and evaluate <code>Fibonacci(4)</code>. [5 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q3">
+      <ul style="margin-left: 20px;">
+        <li><strong>Base Case:</strong> Line 02–04 (<code>IF (n = 0) OR (n = 1) THEN Result &larr; 1</code>). [1 mark]</li>
+        <li><strong>General Case:</strong> Line 06 (<code>Result &larr; Fibonacci(n - 1) + Fibonacci(n - 2)</code>). [1 mark]</li>
+        <li><strong>Dry-Run Expansion of <code>Fibonacci(4)</code>:</strong> [3 marks]
+          <ul>
+            <li><code>Fib(4) = Fib(3) + Fib(2)</code></li>
+            <li><code>Fib(3) = Fib(2) + Fib(1) = (Fib(1) + Fib(0)) + 1 = (1 + 1) + 1 = 3</code></li>
+            <li><code>Fib(2) = Fib(1) + Fib(0) = 1 + 1 = 2</code></li>
+            <li>Therefore, <code>Fib(4) = 3 + 2 = <strong>5</strong></code>.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

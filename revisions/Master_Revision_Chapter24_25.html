@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Master Revision: Chapters 24 & 25</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e1b4b;
+  --primary-accent: #2563eb;
+  --sec-color: #7c3aed;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #0b0f19;
+  --surface: #131b2e;
+  --card-bg: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e1b4b, #4c1d95, #0369a1); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 6px; }
+
+/* TABS */
+.tab-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.tab-btn { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.tab-btn:hover { background: #1e293b; color: #ffffff; }
+.tab-btn.active { background: var(--primary-accent); color: white; border-color: var(--primary-accent); box-shadow: 0 2px 8px rgba(37,99,235,0.4); }
+
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+.card-title { font-size: 19px; font-weight: 700; color: #38bdf8; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+
+/* CALLOUTS */
+.callout { border-left: 4px solid var(--accent-cyan); background: rgba(2, 132, 199, 0.1); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; border: 1px solid rgba(2, 132, 199, 0.2); border-left-width: 4px; }
+.callout.exam-tip { border-left-color: var(--accent-red); background: rgba(220, 38, 38, 0.1); border-color: rgba(220, 38, 38, 0.2); border-left-width: 4px; }
+.callout.concept { border-left-color: var(--accent-purple); background: rgba(124, 58, 237, 0.1); border-color: rgba(124, 58, 237, 0.2); border-left-width: 4px; }
+.callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.callout ul, .callout ol { margin-left: 20px; margin-top: 6px; }
+
+/* TABLES */
+table.dark-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+table.dark-table th, table.dark-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+table.dark-table th { background: #1e293b; color: #38bdf8; font-weight: 700; }
+table.dark-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+
+/* FLASHCARDS */
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 20px 0; }
+.flashcard { background: #1e293b; border: 1px solid var(--border); border-radius: 10px; padding: 18px; cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+.flashcard:hover { transform: translateY(-3px); border-color: #38bdf8; }
+.fc-q { font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 10px; }
+.fc-tag { display: inline-block; font-size: 11px; background: rgba(56,189,248,0.2); color: #38bdf8; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
+.fc-ans { font-size: 13px; color: #94a3b8; display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #334155; line-height: 1.5; }
+.fc-ans.visible { display: block; color: #a7f3d0; }
+code { background: rgba(148, 163, 184, 0.15); padding: 1px 5px; border-radius: 4px; font-family: "Fira Code", monospace; font-size: 12.5px; color: #e2e8f0; }
+</style>
+<script>
+function showTab(tabId, btn) {
+  var panes = document.getElementsByClassName("tab-pane");
+  for (var i = 0; i < panes.length; i++) { panes[i].classList.remove("active"); }
+  var btns = document.getElementsByClassName("tab-btn");
+  for (var i = 0; i < btns.length; i++) { btns[i].classList.remove("active"); }
+  document.getElementById(tabId).classList.add("active");
+  btn.classList.add("active");
+}
+function toggleFc(el) {
+  var ans = el.querySelector(".fc-ans");
+  if (ans.classList.contains("visible")) { ans.classList.remove("visible"); }
+  else { ans.classList.add("visible"); }
+}
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    });
+  }
+}
+</script>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Master Revision: Chapters 24 &amp; 25</h1>
+  <div class="header-meta">
+    <span class="meta-tag">Cambridge International A Level Computer Science (9618)</span>
+    <span class="meta-tag">Part 4: Paper 3 &amp; Paper 4 (Further Problem-Solving &amp; Programming)</span>
+    <span class="meta-tag">Candidate: Mai Đăng Thành (A* Master Track)</span>
+    <span class="meta-tag">Core Syllabus: Recursion, Call Stack Mechanics &amp; Programming Paradigms</span>
+  </div>
+</header>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('tab-ch24', this)">1. Ch 24: Recursion Blueprint</button>
+  <button class="tab-btn" onclick="showTab('tab-ch25', this)">2. Ch 25: Programming Paradigms Blueprint</button>
+  <button class="tab-btn" onclick="showTab('tab-compare', this)">3. High-Yield Comparative Matrices</button>
+  <button class="tab-btn" onclick="showTab('tab-traps', this)">4. Cambridge Examiner Traps &amp; Pitfalls</button>
+  <button class="tab-btn" onclick="showTab('tab-flashcards', this)">5. Oral Flashcards &amp; Quick Drill</button>
+</div>
+
+<!-- TAB 1: CHAPTER 24 -->
+<div class="tab-pane active" id="tab-ch24">
+  <div class="card">
+    <div class="card-title">Chapter 24: Recursion Core Framework</div>
+
+    <div class="callout concept">
+      <div class="callout-title">Definition &amp; The 3 Golden Rules of Recursion</div>
+      <ul>
+        <li><strong>Recursively Defined Subroutine:</strong> A function or procedure defined in terms of itself (calls itself).</li>
+        <li><strong>Rule 1 &mdash; Base Case:</strong> Provides a direct result without further recursion (terminates the call chain).</li>
+        <li><strong>Rule 2 &mdash; General Case:</strong> Calls itself with a reduced/modified input parameter.</li>
+        <li><strong>Rule 3 &mdash; Finite Convergence:</strong> Must approach and reach the base case in a finite number of calls; otherwise triggers infinite recursion &rarr; <strong>Stack Overflow</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Call Stack Mechanics (LIFO Stack Frames)</div>
+      <ul>
+        <li>Compiler must generate object code using a <strong>runtime stack</strong>.</li>
+        <li><strong>Winding (Call Phase):</strong> Each recursive call pushes a new <strong>Stack Frame</strong> storing the <em>return address</em> and <em>local variables / parameter values</em>.</li>
+        <li><strong>Unwinding (Return Phase):</strong> Once the base case returns, stack frames are <strong>popped</strong> in reverse (LIFO) order, restoring local variable states and passing return values upward until returning to the main program.</li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Classic Mathematical Recurrences (9618 Must-Know)</div>
+      <ul>
+        <li><strong>Factorial:</strong> $n! = n \times (n - 1)!$ with base case $0! = 1$.</li>
+        <li><strong>Exponentiation:</strong> $b^e = b \times b^{e-1}$ with base case $b^0 = 1$.</li>
+        <li><strong>Fibonacci:</strong> $F(n) = F(n - 1) + F(n - 2)$ with base cases $F(0) = 1, F(1) = 1$ (check exam definition carefully, as some define $F(0) = 0$).</li>
+        <li><strong>Denary to Binary (<code>X(n)</code>):</strong> Recurse on <code>n DIV 2</code> first, then output <code>n MOD 2</code> during unwinding.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: CHAPTER 25 -->
+<div class="tab-pane" id="tab-ch25">
+  <div class="card">
+    <div class="card-title">Chapter 25: Programming Paradigms Blueprint</div>
+
+    <div class="callout concept">
+      <div class="callout-title">Paradigm Overview &amp; Multi-Paradigm Support</div>
+      <p>A <strong>Programming Paradigm</strong> is a fundamental style of programming that dictates how problems are modeled and solved. Modern languages (e.g. Python, Delphi, VB.NET) often support multiple paradigms simultaneously.</p>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">The 4 Syllabus Paradigms at a Glance</div>
+      <ul>
+        <li><strong>1. Low-Level:</strong> Direct access to CPU registers, memory addresses, and processor architecture (x86, ARM, 9618 Assembly: <code>LDD</code>, <code>ADD</code>, <code>STO</code>). Hardware-specific, blazingly fast.</li>
+        <li><strong>2. Imperative (incl. Procedural):</strong> Explicit step-by-step instructions telling the computer <strong>HOW</strong> to reach a result by mutating state (C, Pascal, BASIC, Python). Procedural decomposes imperative code into subroutines.</li>
+        <li><strong>3. Object-Oriented (OOP):</strong> Interacting <strong>Objects</strong> instantiated from <strong>Classes</strong>, encapsulating private attributes and public methods (Java, Python, VB.NET, Object Pascal).</li>
+        <li><strong>4. Declarative:</strong> Formal logic describing <strong>WHAT</strong> the situation/problem is via <em>facts</em> and <em>rules</em>; programmer poses a <em>query (goal)</em> and the inference engine deduces the answer (Prolog, SQL).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: COMPARATIVE MATRICES -->
+<div class="tab-pane" id="tab-compare">
+  <div class="card">
+    <div class="card-title">High-Yield Comparative Matrices</div>
+
+    <h4 style="color: #38bdf8; margin: 12px 0 8px 0;">1. Recursion vs Iteration</h4>
+    <table class="dark-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Recursion</th>
+          <th>Iteration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Termination</strong></td>
+          <td>Terminates when Base Case is met.</td>
+          <td>Terminates when Loop Condition becomes false.</td>
+        </tr>
+        <tr>
+          <td><strong>Memory Overhead</strong></td>
+          <td>High: $O(d)$ stack frames for recursion depth $d$; risk of Stack Overflow.</td>
+          <td>Low: $O(1)$ constant memory (reuses loop variables).</td>
+        </tr>
+        <tr>
+          <td><strong>CPU Overhead</strong></td>
+          <td>Slower due to repeated stack frame push/pop &amp; jumps.</td>
+          <td>Faster direct hardware loop branches.</td>
+        </tr>
+        <tr>
+          <td><strong>Code Readability</strong></td>
+          <td>Concise and natural for mathematical definitions, trees, and backtracking.</td>
+          <td>Can become verbose and complex for tree/graph traversals.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4 style="color: #38bdf8; margin: 24px 0 8px 0;">2. The Four Programming Paradigms Matrix</h4>
+    <table class="dark-table">
+      <thead>
+        <tr>
+          <th>Paradigm</th>
+          <th>Primary Focus</th>
+          <th>Control Flow</th>
+          <th>Languages</th>
+          <th>Best Application</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Low-Level</strong></td>
+          <td>CPU Registers &amp; RAM</td>
+          <td>Hardware jumps (<code>JMP</code>, <code>JPN</code>)</td>
+          <td>Assembly (x86, ARM)</td>
+          <td>Embedded firmware, device drivers</td>
+        </tr>
+        <tr>
+          <td><strong>Imperative / Procedural</strong></td>
+          <td>"HOW" &mdash; Algorithms &amp; State</td>
+          <td>Sequence, Selection, Loops, Subroutines</td>
+          <td>C, Pascal, BASIC, Python</td>
+          <td>General algorithms, utilities</td>
+        </tr>
+        <tr>
+          <td><strong>Object-Oriented</strong></td>
+          <td>Objects (Data + Methods)</td>
+          <td>Method calls between objects</td>
+          <td>Python, Java, C#, VB.NET</td>
+          <td>Large GUI apps, games, enterprise systems</td>
+        </tr>
+        <tr>
+          <td><strong>Declarative</strong></td>
+          <td>"WHAT" &mdash; Facts, Rules &amp; Goals</td>
+          <td>Inference / Query Engine deduction</td>
+          <td>Prolog, SQL</td>
+          <td>Expert systems, AI logic, database queries</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAB 4: EXAMINER TRAPS -->
+<div class="tab-pane" id="tab-traps">
+  <div class="card">
+    <div class="card-title">Top Cambridge Examiner Traps &amp; Common Pitfalls</div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 1: Filling Unwinding Outputs Backwards Up a Trace Table</div>
+      <p><strong>Candidate Error:</strong> Going back up to earlier rows in a trace table to fill in the <code>OUTPUT</code> or <code>Result</code> column as recursive calls unwind.</p>
+      <p><strong>Correct Cambridge Answer:</strong> Always add <strong>new rows at the bottom</strong> of the trace table as calls unwind so the exact chronological order of outputs and returns is unmistakable.</p>
+    </div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 2: Omitting "Return Address" When Explaining the Call Stack</div>
+      <p><strong>Candidate Error:</strong> Only stating that the stack stores "variables" during recursion.</p>
+      <p><strong>Correct Cambridge Answer:</strong> Explicitly state <strong>BOTH</strong> key items in a stack frame: (1) the <strong>return address</strong> and (2) the current values of <strong>local variables / parameters</strong> (plus return values when unwinding).</p>
+    </div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 3: Treating Procedural as Completely Separate from Imperative</div>
+      <p><strong>Candidate Error:</strong> Claiming procedural languages are not imperative.</p>
+      <p><strong>Correct Cambridge Answer:</strong> The textbook explicitly notes that the <strong>procedural programming paradigm belongs to (is a subset of) the imperative paradigm</strong>, as both prescribe explicit step-by-step instructions ("how").</p>
+    </div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 4: Confusing Declarative Queries with Imperative Steps</div>
+      <p><strong>Candidate Error:</strong> Explaining SQL or Prolog as "looping through records line by line".</p>
+      <p><strong>Correct Cambridge Answer:</strong> Declarative code never dictates <em>how</em> to loop; the programmer defines <em>what</em> result or logical relationship is desired via facts, rules, and a query/goal, leaving execution strategy to the logic/database engine.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 5: FLASHCARDS -->
+<div class="tab-pane" id="tab-flashcards">
+  <div class="card">
+    <div class="card-title">Oral Flashcards &amp; Quick Drill (Click any card to reveal Cambridge mark scheme answer)</div>
+
+    <div class="flashcard-grid">
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 24 &bull; Rules</span>
+        <div class="fc-q">What are the 3 rules every recursive subroutine must obey?</div>
+        <div class="fc-ans">1. Must have a <strong>base case</strong> (stopping condition).<br>2. Must have a <strong>general case</strong> (calls itself).<br>3. Must reach the base case after a <strong>finite number of calls</strong>.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 24 &bull; Stack</span>
+        <div class="fc-q">What two essential items are stored inside each Stack Frame?</div>
+        <div class="fc-ans">1. The <strong>return address</strong> (where execution resumes).<br>2. The current values of <strong>local variables and parameters</strong> for that call.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 24 &bull; Winding</span>
+        <div class="fc-q">What happens if <code>OUTPUT n</code> is moved AFTER the recursive call in <code>CountDownFrom(3)</code>?</div>
+        <div class="fc-ans">The output reverses from <code>3, 2, 1, 0</code> to <code>0, 1, 2, 3</code>, because statements after the recursive call only run as the stack frames <strong>unwind</strong> (LIFO).</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 24 &bull; Trade-off</span>
+        <div class="fc-q">Give 1 advantage and 1 disadvantage of recursion over iteration.</div>
+        <div class="fc-ans"><strong>Advantage:</strong> Shorter, more elegant code matching mathematical/tree definitions.<br><strong>Disadvantage:</strong> Higher RAM/CPU overhead from pushing stack frames; risk of Stack Overflow.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 25 &bull; Core Contrast</span>
+        <div class="fc-q">Summarize Imperative vs Declarative programming in one sentence each.</div>
+        <div class="fc-ans"><strong>Imperative:</strong> Explicit step-by-step commands telling the computer <strong>HOW</strong> to compute a result.<br><strong>Declarative:</strong> Formal logic facts, rules, and goals describing <strong>WHAT</strong> result is needed.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 25 &bull; Low-Level</span>
+        <div class="fc-q">Why is the Low-Level paradigm machine-dependent?</div>
+        <div class="fc-ans">It directly manipulates specific CPU registers, memory addresses, and processor instruction sets (e.g. Intel x86 vs ARM), so code written for one processor family will not run directly on another.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 25 &bull; OOP</span>
+        <div class="fc-q">How does the Object-Oriented paradigm model a problem?</div>
+        <div class="fc-ans">As a collection of interacting <strong>Objects</strong> &mdash; self-contained data structures bundling attributes (data) with their associated methods (behaviors) defined by Classes.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 25 &bull; Languages</span>
+        <div class="fc-q">Name 2 Declarative languages required by the Cambridge 9618 syllabus.</div>
+        <div class="fc-ans"><strong>Prolog</strong> (Logic programming &mdash; Chapter 29) and <strong>SQL</strong> (Relational database querying &mdash; Chapter 11).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
