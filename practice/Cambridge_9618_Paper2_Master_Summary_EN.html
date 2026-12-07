@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cambridge 9618 - Paper 2 Comprehensive Master Revision Guide</title>
     <style>
@@ -214,6 +217,69 @@
             .two-col { grid-template-columns: 1fr; }
         }
     </style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 
@@ -311,7 +377,8 @@
             <h2><span>✍️</span> Cambridge Pseudocode Standard & Syntax Guidelines</h2>
             <p>Cambridge 9618 marks strictly on adherence to the official pseudocode syllabus guide. Unlike general programming where indentation or variable naming is flexible, Cambridge has strict rules:</p>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th style="width: 25%;">Rule Category</th>
                     <th style="width: 35%;">Cambridge Required Format</th>
@@ -348,6 +415,7 @@
                     <td>Do not write <code>print()</code>, <code>System.out.println()</code>, or <code>Console.WriteLine()</code>.</td>
                 </tr>
             </table>
+</div>
         </div>
 
         <!-- ==================== CHAPTER 12 ==================== -->
@@ -558,7 +626,8 @@ PassCount <span class="op">←</span> <span class="num">0</span>
             <h3 id="ch12-struct">3. Structure Charts (Modular Decomposition)</h3>
             <p>A Structure Chart illustrates the top-down hierarchical modular organization of software. It portrays how large tasks are broken down into subordinate modules and how data and flags pass between them.</p>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th style="width: 22%;">Symbol Name</th>
                     <th style="width: 25%;">Diagrammatic Appearance</th>
@@ -595,6 +664,7 @@ PassCount <span class="op">←</span> <span class="num">0</span>
                     <td>Indicates that subordinate modules are called <strong>repeatedly in a loop</strong>.</td>
                 </tr>
             </table>
+</div>
 
             <!-- ==================== SUBROUTINES & SCOPE ==================== -->
             <h3 id="ch12-subroutines">4. Procedures, Functions, and Variable Scope</h3>
@@ -632,7 +702,8 @@ PassCount <span class="op">←</span> <span class="num">0</span>
                 <br>Be prepared to compare BYVAL and BYREF on definition, memory mechanism, effect on original variables, and practical suitability.
             </div>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>Comparison Factor</th>
                     <th>BYVAL (Pass By Value)</th>
@@ -659,6 +730,7 @@ PassCount <span class="op">←</span> <span class="num">0</span>
                     <td>When a Procedure needs to return multiple calculated values, or update a large array in-place.</td>
                 </tr>
             </table>
+</div>
 
             <!-- ==================== TRACE TABLES ==================== -->
             <h3 id="ch12-trace">6. Trace Tables & Dry-Running</h3>
@@ -689,7 +761,8 @@ Total <span class="op">←</span> <span class="num">0</span>
 <span class="kw">OUTPUT</span> <span class="str">"Final: "</span>, Total
                 </div>
 
-                <table>
+                <div class="table-scroll">
+<table>
                     <tr>
                         <th>Num</th>
                         <th>Num &gt; 10</th>
@@ -727,6 +800,7 @@ Total <span class="op">←</span> <span class="num">0</span>
                         <td>Final: 32</td>
                     </tr>
                 </table>
+</div>
             </div>
         </div>
 
@@ -786,7 +860,8 @@ Sum <span class="op">←</span> <span class="num">0</span>
 
             <!-- ==================== SEQUENTIAL FILES ==================== -->
             <h3 id="ch13-files">3. Sequential Text File Handling</h3>
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>File Mode</th>
                     <th>Action on Non-Existent File</th>
@@ -812,6 +887,7 @@ Sum <span class="op">←</span> <span class="num">0</span>
                     <td>Adding new log entries or customer records</td>
                 </tr>
             </table>
+</div>
 
             <div class="code-box">
 <span class="com">// MASTER TEMPLATE: Sequential File Reading (WHILE NOT EOF)</span>
@@ -833,7 +909,8 @@ RecordCount <span class="op">←</span> <span class="num">0</span>
             <!-- ==================== ADTs ==================== -->
             <h3 id="ch13-adts">4. Abstract Data Types (Stack, Queue, Linked List)</h3>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>Abstract Data Type</th>
                     <th>Mechanism</th>
@@ -875,6 +952,7 @@ RecordCount <span class="op">←</span> <span class="num">0</span>
                     </td>
                 </tr>
             </table>
+</div>
         </div>
 
         <!-- ==================== CHAPTER 14 ==================== -->
@@ -889,7 +967,8 @@ RecordCount <span class="op">←</span> <span class="num">0</span>
                 <br>• <code>&</code>: String concatenation. Example: <code>"Candidate: " & FullName</code>
             </div>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>Function</th>
                     <th>Description</th>
@@ -957,6 +1036,7 @@ RecordCount <span class="op">←</span> <span class="num">0</span>
                     <td><code>45.5</code> (REAL)</td>
                 </tr>
             </table>
+</div>
 
             <!-- ==================== 8 MASTER CODE TEMPLATES ==================== -->
             <h3 id="ch14-templates">2. The 8 Master Code Templates (Production-Ready Pseudocode)</h3>
@@ -1191,7 +1271,8 @@ RecordCount <span class="op">←</span> <span class="num">0</span>
             <h2><span>🔄</span> Chapter 15: Software Engineering & Quality Assurance</h2>
 
             <h3>1. The 5 Stages of the PDLC</h3>
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>PDLC Stage</th>
                     <th>Core Focus & Fact-Finding Activities</th>
@@ -1223,6 +1304,7 @@ RecordCount <span class="op">←</span> <span class="num">0</span>
                     <td>Software Patches, Maintenance Logs.</td>
                 </tr>
             </table>
+</div>
 
             <button class="accordion">Software Development Models Comparison (Waterfall vs Iterative vs RAD)</button>
             <div class="panel">
@@ -1243,7 +1325,8 @@ RecordCount <span class="op">←</span> <span class="num">0</span>
 
             <!-- ==================== 3 ERROR TYPES ==================== -->
             <h3 id="ch15-errors">2. The 3 Types of Program Errors</h3>
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th style="width: 20%;">Error Category</th>
                     <th style="width: 32%;">Cambridge Mark Scheme Definition</th>
@@ -1269,6 +1352,7 @@ RecordCount <span class="op">←</span> <span class="num">0</span>
                     <td>Detected via <strong>Dry-runs (Trace Tables)</strong>, Walkthroughs, and systematic Test Data.</td>
                 </tr>
             </table>
+</div>
 
             <!-- ==================== TESTING & TEST DATA ==================== -->
             <h3 id="ch15-testing">3. Testing Strategies & Test Data Design</h3>
@@ -1286,7 +1370,8 @@ RecordCount <span class="op">←</span> <span class="num">0</span>
                 <br>Consider an input field accepting candidate Age in the valid range of <strong>11 to 18 inclusive</strong>:
             </div>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>Category</th>
                     <th>Cambridge Definition</th>
@@ -1312,10 +1397,12 @@ RecordCount <span class="op">←</span> <span class="num">0</span>
                     <td>Rejected with an informative error message.</td>
                 </tr>
             </table>
+</div>
 
             <!-- ==================== MAINTENANCE ==================== -->
             <h3 id="ch15-maint">4. Software Maintenance Categories</h3>
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>Maintenance Category</th>
                     <th>Core Objective</th>
@@ -1337,6 +1424,7 @@ RecordCount <span class="op">←</span> <span class="num">0</span>
                     <td>Optimizing the search algorithm to reduce query response from 3 seconds to 0.2 seconds; introducing a Dark Mode theme.</td>
                 </tr>
             </table>
+</div>
         </div>
 
         <!-- ==================== EXAM TRAPS ==================== -->

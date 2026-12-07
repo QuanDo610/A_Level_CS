@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Master Revision: Chapters 26 & 27</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #0f766e;
+  --primary-accent: #2563eb;
+  --sec-color: #7c3aed;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #0b0f19;
+  --surface: #131b2e;
+  --card-bg: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #064e3b, #1e3a8a, #4c1d95); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 6px; }
+
+/* TABS */
+.tab-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.tab-btn { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.tab-btn:hover { background: #1e293b; color: #ffffff; }
+.tab-btn.active { background: var(--primary-accent); color: white; border-color: var(--primary-accent); box-shadow: 0 2px 8px rgba(37,99,235,0.4); }
+
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+.card-title { font-size: 19px; font-weight: 700; color: #38bdf8; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+
+/* CALLOUTS */
+.callout { border-left: 4px solid var(--accent-cyan); background: rgba(2, 132, 199, 0.1); padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; border: 1px solid rgba(2, 132, 199, 0.2); border-left-width: 4px; }
+.callout.exam-tip { border-left-color: var(--accent-red); background: rgba(220, 38, 38, 0.1); border-color: rgba(220, 38, 38, 0.2); border-left-width: 4px; }
+.callout.concept { border-left-color: var(--accent-purple); background: rgba(124, 58, 237, 0.1); border-color: rgba(124, 58, 237, 0.2); border-left-width: 4px; }
+.callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.callout ul, .callout ol { margin-left: 20px; margin-top: 6px; }
+
+/* TABLES */
+table.dark-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+table.dark-table th, table.dark-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+table.dark-table th { background: #1e293b; color: #38bdf8; font-weight: 700; }
+table.dark-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+
+/* FLASHCARDS */
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 20px 0; }
+.flashcard { background: #1e293b; border: 1px solid var(--border); border-radius: 10px; padding: 18px; cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+.flashcard:hover { transform: translateY(-3px); border-color: #38bdf8; }
+.fc-q { font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 10px; }
+.fc-tag { display: inline-block; font-size: 11px; background: rgba(56,189,248,0.2); color: #38bdf8; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; }
+.fc-ans { font-size: 13px; color: #94a3b8; display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #334155; line-height: 1.5; }
+.fc-ans.visible { display: block; color: #a7f3d0; }
+code { background: rgba(148, 163, 184, 0.15); padding: 1px 5px; border-radius: 4px; font-family: "Fira Code", monospace; font-size: 12.5px; color: #e2e8f0; }
+</style>
+<script>
+function showTab(tabId, btn) {
+  var panes = document.getElementsByClassName("tab-pane");
+  for (var i = 0; i < panes.length; i++) { panes[i].classList.remove("active"); }
+  var btns = document.getElementsByClassName("tab-btn");
+  for (var i = 0; i < btns.length; i++) { btns[i].classList.remove("active"); }
+  document.getElementById(tabId).classList.add("active");
+  btn.classList.add("active");
+}
+function toggleFc(el) {
+  var ans = el.querySelector(".fc-ans");
+  if (ans.classList.contains("visible")) { ans.classList.remove("visible"); }
+  else { ans.classList.add("visible"); }
+}
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    });
+  }
+}
+</script>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .flashcard {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+.callout {
+  color: #f1f5f9 !important;
+}
+.callout-title {
+  color: #ffffff !important;
+}
+table.dark-table td {
+  color: #e2e8f0;
+}
+code {
+  background: rgba(148, 163, 184, 0.18);
+  color: #7dd3fc;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.flashcard {
+  color: #f8fafc;
+}
+pre, .code-box, .code-block {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card { padding: 18px 14px !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Master Revision: Chapters 26 &amp; 27</h1>
+  <div class="header-meta">
+    <span class="meta-tag">Cambridge International A Level Computer Science (9618)</span>
+    <span class="meta-tag">Part 4: Paper 3 &amp; Paper 4 (Further Problem-Solving &amp; Programming)</span>
+    <span class="meta-tag">Candidate: Mai Đăng Thành (A* Master Track)</span>
+    <span class="meta-tag">Core Syllabus: Binary File Processing, Exceptions &amp; Object-Oriented Programming</span>
+  </div>
+</header>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('tab-ch26', this)">1. Ch 26: File Processing &amp; Exceptions Blueprint</button>
+  <button class="tab-btn" onclick="showTab('tab-ch27', this)">2. Ch 27: OOP Blueprint</button>
+  <button class="tab-btn" onclick="showTab('tab-compare', this)">3. High-Yield Comparative Matrices</button>
+  <button class="tab-btn" onclick="showTab('tab-traps', this)">4. Cambridge Examiner Traps &amp; Pitfalls</button>
+  <button class="tab-btn" onclick="showTab('tab-flashcards', this)">5. Oral Flashcards &amp; Quick Drill</button>
+</div>
+
+<!-- TAB 1: CHAPTER 26 -->
+<div class="tab-pane active" id="tab-ch26">
+  <div class="card">
+    <div class="card-title">Chapter 26: File Processing &amp; Exception Handling Blueprint</div>
+
+    <div class="callout concept">
+      <div class="callout-title">Records &amp; Binary Files (9618 Pseudocode vs Python)</div>
+      <ul>
+        <li><strong>Records:</strong> Composite data types grouping fields of mixed types (<code class="inline">TYPE ... ENDTYPE</code>). In Python, use a <code class="inline">class</code> containing only <code class="inline">__init__(self)</code>.</li>
+        <li><strong>File Commands:</strong> <code class="inline">OPENFILE ... FOR WRITE / APPEND / READ / RANDOM</code>, <code class="inline">PUTRECORD</code>, <code class="inline">GETRECORD</code>, <code class="inline">SEEK &lt;file&gt;, &lt;address&gt;</code>, <code class="inline">EOF(&lt;file&gt;)</code>, <code class="inline">CLOSEFILE</code>.</li>
+        <li><strong>Python Binary Files:</strong> Use <code class="inline">import pickle</code> with modes <code class="inline">'wb'</code>, <code class="inline">'rb'</code>, or <code class="inline">'rb+'</code>; serialize via <code class="inline">pickle.dump(obj, file)</code> and deserialize via <code class="inline">pickle.load(file)</code>.</li>
+        <li><strong>Byte Offset Formula:</strong> Random-access byte address for 1-based record slot $n$:
+          $$\text{ByteOffset} = (n - 1) \times \text{RecordSize} + 1$$
+        </li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Exception Handling (<code class="inline">TRY ... EXCEPT ... FINALLY</code>)</div>
+      <ul>
+        <li>Prevents run-time errors from crashing the program abruptly.</li>
+        <li><strong><code class="inline">TRY</code>:</strong> Wraps risky code (file I/O, type casting, division).</li>
+        <li><strong><code class="inline">EXCEPT</code>:</strong> Runs when a matching exception is raised (<code class="inline">IOError</code>, <code class="inline">FileNotFoundError</code>, <code class="inline">EOFError</code>, <code class="inline">ValueError</code>, <code class="inline">ZeroDivisionError</code>, <code class="inline">ImportError</code>, <code class="inline">KeyboardInterrupt</code>).</li>
+        <li><strong><code class="inline">FINALLY</code>:</strong> Executes unconditionally whether an exception occurred or not (ideal for closing files/resources).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: CHAPTER 27 -->
+<div class="tab-pane" id="tab-ch27">
+  <div class="card">
+    <div class="card-title">Chapter 27: Object-Oriented Programming Blueprint</div>
+
+    <div class="callout concept">
+      <div class="callout-title">Encapsulation &amp; Class Anatomy</div>
+      <ul>
+        <li><strong>Class vs Object:</strong> A Class is the blueprint; an Object is a live runtime instance created via a Constructor (<code class="inline">__init__</code>).</li>
+        <li><strong>Encapsulation:</strong> Bundling <strong>Private</strong> attributes (<code class="inline">self.__Attr</code>) with <strong>Public</strong> methods (getters &amp; setters / <code class="inline">@property</code>). Immutable attributes intentionally omit setters.</li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Inheritance, Polymorphism &amp; Abstract Classes</div>
+      <ul>
+        <li><strong>Inheritance (<code class="inline">IS-A</code>):</strong> Subclass inherits attributes/methods from Superclass and adds specialized members (e.g. <code class="inline">Book(LibraryItem)</code>).</li>
+        <li><strong>Abstract Class:</strong> A superclass never instantiated directly (only serves as a template for subclasses).</li>
+        <li><strong>Polymorphism:</strong> A subclass redefines (overrides) a method with the same name as the base class (e.g. <code class="inline">PrintDetails()</code>) to produce distinct behavior.</li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Garbage Collection &amp; Containment</div>
+      <ul>
+        <li><strong>Garbage Collection:</strong> Automatic reclamation of memory from unreferenced objects on the heap (Python interpreter, .NET CLR, JVM), preventing <strong>memory leakage</strong>.</li>
+        <li><strong>Containment / Aggregation (<code class="inline">HAS-A</code>):</strong> One class contains objects of another class type (e.g. <code class="inline">Course</code> holds <code class="inline">Lesson[]</code> &amp; <code class="inline">Assessment</code>; <code class="inline">QueueClass</code> holds <code class="inline">NodeClass[]</code>).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: COMPARATIVE MATRICES -->
+<div class="tab-pane" id="tab-compare">
+  <div class="card">
+    <div class="card-title">High-Yield Comparative Matrices</div>
+
+    <h4 style="color: #38bdf8; margin: 12px 0 8px 0;">1. Serial vs Sequential vs Random-Access Binary Files</h4>
+    <div class="table-scroll">
+<table class="dark-table">
+      <thead>
+        <tr>
+          <th>Criterion</th>
+          <th>Serial File</th>
+          <th>Sequential File</th>
+          <th>Random-Access File</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Record Order</strong></td>
+          <td>Chronological (unsorted).</td>
+          <td>Sorted by key field.</td>
+          <td>Placed by Hash(Key) byte address.</td>
+        </tr>
+        <tr>
+          <td><strong>Search Complexity</strong></td>
+          <td>$O(n)$ linear scan.</td>
+          <td>$O(n)$ sequential read.</td>
+          <td>$O(1)$ direct jump via <code class="inline">SEEK</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Best Use Case</strong></td>
+          <td>Logs, receipts, temporary batch input.</td>
+          <td>Payroll runs, dumping/restoring arrays.</td>
+          <td>Real-time record lookup by ID.</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+
+    <h4 style="color: #38bdf8; margin: 24px 0 8px 0;">2. Inheritance (<code class="inline">IS-A</code>) vs Containment (<code class="inline">HAS-A</code>)</h4>
+    <div class="table-scroll">
+<table class="dark-table">
+      <thead>
+        <tr>
+          <th>Attribute</th>
+          <th>Inheritance</th>
+          <th>Containment (Aggregation)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Conceptual Link</strong></td>
+          <td><strong>IS-A</strong> relationship (<code class="inline">Book</code> <em>is a</em> <code class="inline">LibraryItem</code>).</td>
+          <td><strong>HAS-A</strong> relationship (<code class="inline">Course</code> <em>has</em> <code class="inline">Lesson</code>s).</td>
+        </tr>
+        <tr>
+          <td><strong>UML Diagram Arrow</strong></td>
+          <td>Hollow triangle pointing <strong>Subclass &rarr; Superclass</strong>.</td>
+          <td>Diamond attached to the <strong>Container Class</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Code Pattern</strong></td>
+          <td><code class="inline">class Book(LibraryItem):</code> + <code class="inline">super().__init__()</code>.</td>
+          <td>Container attribute stores object(s) of component class.</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+
+    <h4 style="color: #38bdf8; margin: 24px 0 8px 0;">3. Procedural Records vs OOP Classes</h4>
+    <div class="table-scroll">
+<table class="dark-table">
+      <thead>
+        <tr>
+          <th>Aspect</th>
+          <th>Procedural Record (<code class="inline">TYPE</code>)</th>
+          <th>OOP Class (<code class="inline">CLASS</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Contents</strong></td>
+          <td>Data fields only; procedures live separately.</td>
+          <td>Bundles private data attributes AND public methods together.</td>
+        </tr>
+        <tr>
+          <td><strong>Data Protection</strong></td>
+          <td>Fields directly accessible/modifiable anywhere in scope.</td>
+          <td>Encapsulation protects fields via private access + validation setters.</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+  </div>
+</div>
+
+<!-- TAB 4: EXAMINER TRAPS -->
+<div class="tab-pane" id="tab-traps">
+  <div class="card">
+    <div class="card-title">Top Cambridge Examiner Traps &amp; Common Pitfalls</div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 1: Unhandled <code class="inline">EOFError</code> when Reading Python Binary Files</div>
+      <p><strong>Candidate Error:</strong> Writing <code class="inline">while True: Car.append(pickle.load(CarFile))</code> without a <code class="inline">try / except EOFError:</code> block.</p>
+      <p><strong>Correct Cambridge Answer:</strong> Unlike text files or pseudocode <code class="inline">EOF()</code> checks, Python's <code class="inline">pickle.load()</code> raises <code class="inline">EOFError</code> at the end of the file, crashing the program unless caught in <code class="inline">except EOFError:</code>.</p>
+    </div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 2: Drawing UML Inheritance Arrows Backwards</div>
+      <p><strong>Candidate Error:</strong> Drawing the inheritance arrow pointing from the Base Class down to the Subclass.</p>
+      <p><strong>Correct Cambridge Answer:</strong> In UML, the hollow triangle arrow always points <strong>FROM the Subclass TO the Superclass</strong> (<code class="inline">Book &rarr; LibraryItem</code>).</p>
+    </div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 3: Breaking Encapsulation or Giving Immutable Fields Setters</div>
+      <p><strong>Candidate Error:</strong> Leaving attributes public (<code class="inline">self.IBAN</code>) or writing a <code class="inline">SetVehicleID()</code> method for a fixed ID.</p>
+      <p><strong>Correct Cambridge Answer:</strong> Always declare attributes private (<code class="inline">self.__IBAN</code>) and omit setters for fixed/immutable attributes assigned only at instantiation.</p>
+    </div>
+
+    <div class="callout exam-tip">
+      <div class="callout-title">Trap 4: Confusing Containment with Inheritance</div>
+      <p><strong>Candidate Error:</strong> Writing <code class="inline">class QueueClass(NodeClass):</code> for an OOP Queue ADT.</p>
+      <p><strong>Correct Cambridge Answer:</strong> A Queue is <em>not</em> a type of Node! <code class="inline">QueueClass</code> <strong>HAS-A</strong> array of <code class="inline">NodeClass</code> objects, which is <strong>Containment (Aggregation)</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 5: FLASHCARDS -->
+<div class="tab-pane" id="tab-flashcards">
+  <div class="card">
+    <div class="card-title">Oral Flashcards &amp; Quick Drill (Click any card to reveal Cambridge mark scheme answer)</div>
+
+    <div class="flashcard-grid">
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 26 &bull; Records</span>
+        <div class="fc-q">How do you implement a Record data type in Python for 100 items?</div>
+        <div class="fc-ans">Define a <code class="inline">class</code> containing only an <code class="inline">__init__(self)</code> constructor setting default fields, then create a list using comprehension: <code class="inline">[CarRecord() for _ in range(100)]</code>.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 26 &bull; Random File</span>
+        <div class="fc-q">What is the purpose of <code class="inline">SEEK</code> in random-access binary file processing?</div>
+        <div class="fc-ans">Moves the file pointer directly to the specific disk/byte address calculated by the hash function before executing <code class="inline">PUTRECORD</code> or <code class="inline">GETRECORD</code>.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 26 &bull; Exceptions</span>
+        <div class="fc-q">What is the role of the <code class="inline">FINALLY</code> block in exception handling?</div>
+        <div class="fc-ans">Statements inside <code class="inline">FINALLY</code> always execute regardless of whether an exception was raised or not (commonly used to close files or release resources).</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 26 &bull; Python</span>
+        <div class="fc-q">Which Python exceptions handle (a) missing file and (b) reading past end of pickle file?</div>
+        <div class="fc-ans">(a) <code class="inline">IOError</code> / <code class="inline">FileNotFoundError</code><br>(b) <code class="inline">EOFError</code></div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 27 &bull; Encapsulation</span>
+        <div class="fc-q">Why are OOP attributes declared Private while methods are declared Public?</div>
+        <div class="fc-ans"><strong>Private attributes</strong> prevent unauthorized external access/corruption (data hiding); <strong>Public methods</strong> provide a controlled, validated interface from the main program.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 27 &bull; Inheritance</span>
+        <div class="fc-q">What is an Abstract Class?</div>
+        <div class="fc-ans">A base class (superclass) that is never used to instantiate objects directly; it only provides shared attributes and methods for subclasses to inherit.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 27 &bull; Polymorphism</span>
+        <div class="fc-q">Define Polymorphism in Cambridge 9618 terms.</div>
+        <div class="fc-ans">When a method in a subclass has the same name as a method in its base class, but exhibits different (redefined/overridden) behavior.</div>
+      </div>
+
+      <div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 27 &bull; Containment</span>
+        <div class="fc-q">What is the difference between Inheritance and Containment?</div>
+        <div class="fc-ans"><strong>Inheritance</strong> is an <em>IS-A</em> generalization/specialization relationship; <strong>Containment (Aggregation)</strong> is a <em>HAS-A</em> relationship where one class contains objects of another class.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

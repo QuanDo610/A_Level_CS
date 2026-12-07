@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge AS Level 9618 - Chapter 5 Coursebook Review: Processor Fundamentals</title>
@@ -64,6 +67,69 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 .review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
 .review-table tr:nth-child(even) { background: #f8fafc; }
 </style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 
@@ -97,7 +163,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
     <h2>1. The Von Neumann Architecture & CPU Registers</h2>
     <p>The <strong>Von Neumann Architecture</strong> is founded upon the <span class="highlight-term">Stored Program Concept</span>: both program instructions and data are stored together as binary values in a <span class="ms-point">single shared primary memory (RAM)</span> and executed sequentially by a central processor.</p>
 
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Special Purpose Register</th>
         <th>Abbreviation</th>
@@ -139,6 +206,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>Contains individual condition flag bits (Zero flag $Z$, Carry flag $C$, Overflow flag $V$, Negative flag $N$) updated after comparisons/arithmetic.</td>
       </tr>
     </table>
+</div>
   </div>
 
   <!-- ==================== SECTION 2: SYSTEM BUSES ==================== -->
@@ -146,7 +214,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
     <h2>2. System Buses: Address, Data & Control Buses</h2>
     <p>A <strong>System Bus</strong> is a parallel collection of microscopic conductive tracks that transfer electrical signals between the CPU, RAM, and I/O controllers.</p>
 
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Bus Name</th>
         <th>Directionality</th>
@@ -168,6 +237,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>Transmits timing and synchronisation control signals to coordinate components (Memory Read/Write, Bus Request/Grant, Clock pulses, Reset, Interrupts).</td>
       </tr>
     </table>
+</div>
 
     <div class="kc-box">
       <div class="kc-title">
@@ -191,7 +261,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 
     <div class="worked-example">
       <div class="we-title">📐 Standard Cambridge Register Transfer Notation (RTN) for the Fetch Stage</div>
-      <table class="review-table">
+      <div class="table-scroll">
+<table class="review-table">
         <tr>
           <th>Step</th>
           <th>Register Transfer Notation (RTN)</th>
@@ -223,6 +294,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <td>The Control Unit decodes the opcode in the CIR and sends control signals to ALU/registers to execute the instruction.</td>
         </tr>
       </table>
+</div>
     </div>
   </div>
 
@@ -252,7 +324,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
       <p><strong>Question:</strong> Why must CPU register values be saved to a Stack during interrupt handling rather than a single fixed memory variable?</p>
       <div class="kc-answer" id="kc2">
         <strong>Answer & Explanation:</strong><br>
-        Because interrupts can be <span class="highlight-term">nested</span> (a higher-priority interrupt can interrupt an ongoing lower-priority ISR). The Stack operates on a **Last-In, First-Out (LIFO)** basis, allowing multiple interrupted execution states to be preserved and cleanly restored in reverse order.
+        Because interrupts can be <span class="highlight-term">nested</span> (a higher-priority interrupt can interrupt an ongoing lower-priority ISR). The Stack operates on a <strong>Last-In, First-Out (LIFO)</strong> basis, allowing multiple interrupted execution states to be preserved and cleanly restored in reverse order.
       </div>
     </div>
   </div>
@@ -261,7 +333,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
   <div class="card">
     <h2>5. Processor Performance Factors & Universal Serial Bus (USB)</h2>
 
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Performance Factor</th>
         <th>How it Improves Processor Performance</th>
@@ -287,6 +360,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>Allows the Fetch, Decode, and Execute stages of consecutive instructions to occur concurrently in parallel across separate pipeline stages.</td>
       </tr>
     </table>
+</div>
 
     <h3>Universal Serial Bus (USB) Characteristics:</h3>
     <ul>
@@ -300,7 +374,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
   <!-- ==================== VOCABULARY GLOSSARY ==================== -->
   <div class="card">
     <h2>📚 Chapter 5 Vocabulary & Glossary</h2>
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Term</th>
         <th>Official CAIE Definition</th>
@@ -322,6 +397,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>The processor component that fetches, decodes, and manages the execution of instructions by emitting control bus signals.</td>
       </tr>
     </table>
+</div>
   </div>
 </div>
 
@@ -335,12 +411,13 @@ function renderAllMath() {
   if (window.renderMathInElement) {
     renderMathInElement(document.body, {
       delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '\\[', right: '\\]', display: true},
-        {left: '\\(', right: '\\)', display: false},
-        {left: '$', right: '$', display: false}
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
       ],
-      throwOnError: false
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
     });
   }
 }

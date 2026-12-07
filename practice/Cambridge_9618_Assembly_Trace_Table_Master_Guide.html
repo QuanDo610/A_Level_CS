@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge AS Level 9618 - Assembly Language Trace Table & Addressing Modes Master Guide</title>
@@ -215,7 +218,7 @@ h1 { font-size: 27px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5
   padding-bottom: 14px;
 }
 .btn-sim {
-  background: var(--accent-teal);
+  background: #0f766e;
   color: white;
   border: none;
   padding: 8px 16px;
@@ -249,6 +252,7 @@ h1 { font-size: 27px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5
 
 .sim-pane {
   background: #1e293b;
+  color: #f8fafc;
   border: 1px solid #334155;
   border-radius: 8px;
   padding: 14px;
@@ -271,6 +275,7 @@ h1 { font-size: 27px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5
 }
 .reg-card {
   background: #0f172a;
+  color: #f8fafc;
   border: 1px solid #475569;
   border-radius: 6px;
   padding: 8px 10px;
@@ -338,6 +343,69 @@ h1 { font-size: 27px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5
 }
 .drill-ans-box.show { display: block; animation: fadeIn 0.25s ease-in-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
 </style>
 </head>
 <body>
@@ -459,7 +527,8 @@ h1 { font-size: 27px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5
     </div>
 
     <!-- COMPARISON TABLE -->
-    <table class="exam-table" style="margin-top: 16px;">
+    <div class="table-scroll">
+<table class="exam-table" style="margin-top: 16px;">
       <thead>
         <tr>
           <th>Instruction</th>
@@ -500,6 +569,7 @@ h1 { font-size: 27px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5
         </tr>
       </tbody>
     </table>
+</div>
   </div>
 
   <!-- ==================== PART 2: STEP-BY-STEP MECHANICS ==================== -->
@@ -640,12 +710,14 @@ When IX = 2:  LDX 500 &rarr; fetches RAM[500 + 2] = RAM[502]</div>
         <div class="sim-pane">
           <div class="pane-title"><span>RAM Memory Layout</span></div>
           <div style="max-height: 380px; overflow-y: auto;">
-            <table class="ram-table">
+            <div class="table-scroll">
+<table class="ram-table">
               <thead>
                 <tr><th>Address</th><th>Symbol</th><th>Value</th></tr>
               </thead>
               <tbody id="sim-ram-body"></tbody>
             </table>
+</div>
           </div>
         </div>
       </div>
@@ -654,10 +726,12 @@ When IX = 2:  LDX 500 &rarr; fetches RAM[500 + 2] = RAM[502]</div>
       <div style="margin-top: 18px; background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px;">
         <div class="pane-title"><span>Generated Trace Table (Auto-Populating Live)</span></div>
         <div style="max-height: 220px; overflow-y: auto;">
-          <table class="ram-table" id="sim-trace-table" style="text-align: center;">
+          <div class="table-scroll">
+<table class="ram-table" id="sim-trace-table" style="text-align: center;">
             <thead id="sim-trace-head"></thead>
             <tbody id="sim-trace-body"></tbody>
           </table>
+</div>
         </div>
       </div>
     </div>
@@ -701,7 +775,8 @@ When IX = 2:  LDX 500 &rarr; fetches RAM[500 + 2] = RAM[502]</div>
 09:       JPN LOOP         ; If IX &lt;&gt; 3, jump to LOOP
 10:       END</div>
 
-      <table class="exam-table">
+      <div class="table-scroll">
+<table class="exam-table">
         <thead>
           <tr>
             <th>Line</th>
@@ -734,6 +809,7 @@ When IX = 2:  LDX 500 &rarr; fetches RAM[500 + 2] = RAM[502]</div>
           <tr><td>10</td><td>END</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
         </tbody>
       </table>
+</div>
 
       <button class="btn" onclick="checkDrill(1)">Check Trace Table & Reveal Mark Scheme</button>
       <div id="drill-1-ms" class="drill-ans-box"></div>
@@ -763,7 +839,8 @@ When IX = 2:  LDX 500 &rarr; fetches RAM[500 + 2] = RAM[502]</div>
 05: STO 99           ; Store new total into RESULT
 06: END</div>
 
-      <table class="exam-table">
+      <div class="table-scroll">
+<table class="exam-table">
         <thead>
           <tr>
             <th>Line</th>
@@ -781,6 +858,7 @@ When IX = 2:  LDX 500 &rarr; fetches RAM[500 + 2] = RAM[502]</div>
           <tr><td>05</td><td>STO 99</td><td>-</td><td>-</td><td><input class="trace-cell" id="t2-r5-res" placeholder="100"></td></tr>
         </tbody>
       </table>
+</div>
 
       <button class="btn" onclick="checkDrill(2)">Check Trace Table & Reveal Mark Scheme</button>
       <div id="drill-2-ms" class="drill-ans-box"></div>

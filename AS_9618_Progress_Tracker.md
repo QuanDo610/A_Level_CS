@@ -62,6 +62,8 @@
 | **Master Exam Ch 16 & 17** | *Paper 3 Advanced Theory* | 23/11/2026 | 44 / 50 | **44 / 50** | **88.0%** | 🌟 **GRADE A\*** | **Bứt phá xuất sắc cấp độ A Level (≥ 85%):** Tuyệt đối ở User-defined Types (6/6), Floating-point & Normalisation (11/12), Network Protocols CSMA/CD, IMAP & BitTorrent (8/8). File Organisation đạt 8/10, TCP/IP Encapsulation đạt 8/10. |
 | **Master Exam Ch 18 & 19** | *Paper 3 Advanced Theory* | 25/11/2026 | 35 / 50 | **35 / 50** | **70.0%** | 👍 **GRADE B** | **Vượt xa chuẩn mục tiêu cơ sở gia đình (≥ 51%):** Xuất sắc ở Mạch cộng Half/Full Adders (9/10), Phân loại Flynn SIMD/MIMD (4/4 tuyệt đối), Khối điều khiển Control Unit & Load-Store (7/10). Cần bổ sung thuật ngữ Operand Forwarding/Flush ở Pipelining và kết luận tối giản K-map. |
 | **Master Exam Ch 20 & 21** | *Paper 3 Advanced Theory* | 29/11/2026 | 68 / 75 | **68 / 75** | **90.7%** | 🌟 **GRADE A\*** | **Đỉnh cao cấp độ A Level (≥ 90%):** Tuyệt đối 100% tất cả các câu đã làm (68/68đ). Xuất sắc ở Virtual Machines (8/8), OS Paging/Segmentation & PCB (8/8), Trình biên dịch Lexical & Syntax (6/6), Chuyển đổi RPN (9/9) và Bảng trace ngăn xếp 120 (4/4), Mật mã bất đối xứng (8/8), Chữ ký số & PKI (8/8), Mật mã lượng tử QKD (6/6). Mất 7 điểm đáng tiếc do bỏ trắng thuật toán ngăn xếp Q5a (0/3) và quy trình bắt tay TLS Q9b (0/4). |
+| **Master Exam Ch 22 & 23** | *Paper 3 Advanced Theory* | 03/12/2026 | 57 / 75 | **57 / 75** | **76.0%** | 🌟 **GRADE A** | **Vững vàng cấp độ Grade A:** Hiệu suất câu đã làm đạt **57/63 (90.5% - Grade A\*)**. Xuất sắc tuyệt đối ở Dijkstra vs A* Theory (7/7), Binary Search Pseudocode (9/9), BST & Traversals (6/6), Hash Tables & Graphs (6/6), Insertion Sort (8/9). Mất 12 điểm đáng tiếc do bỏ trắng Q3 Dijkstra Graph (0/8) và Q8b Linked List Insertion (0/4). |
+| **Master Exam Ch 24 & 25** | *Paper 3 Advanced Theory* | 07/12/2026 | 57 / 75 | **57 / 75** | **76.0%** | 🌟 **GRADE A** | **Tiếp nối phong độ Grade A (57/68 = 83.8% câu đã làm):** Tuyệt đối ở Recursion Theory (8/8), Programming Paradigms (9/9), và trace `Power(2,4)` (5/5). Cần khắc phục lỗi bỏ trắng trace `CALL X(19)` (0/5) & `Fibonacci(4)` (0/2), bổ sung dấu ngoặc `()` / dấu chấm `.` trong Prolog & Pseudocode, và tránh ghi đè `B` bằng lệnh dư `STO B` trong Assembly. |
 
 ---
 
@@ -174,6 +176,8 @@
 >    *Đề thi Master Exam toàn diện 75 Marks cho Chapters 22 & 23 (Trí tuệ nhân tạo & Thuật toán / Cấu trúc dữ liệu trừu tượng): Tích hợp 100% câu hỏi thật và mark scheme từ bộ đề 2026 (9618_s26_qp_31/32/33 và ms_31/32/33), tính năng bấm giờ 90 phút, bảng tính Dijkstra / A* tương tác, toggle mark scheme ẩn/hiện và trích xuất file nộp bài chuẩn Cambridge.*
 > 6. 👉 [`exam/Master_Exam_2024_2026_Chapter24_25.html`](file:///Users/admin/Desktop/ComputerScience/exam/Master_Exam_2024_2026_Chapter24_25.html)
 >    *Đề thi Master Exam toàn diện 75 Marks cho Chapters 24 & 25 (Recursion & Programming Paradigms): Tích hợp 100% câu hỏi thật và mark scheme Cambridge 9618 (2021–2026: s26_31/32/33 Q11, s25/w25 Recursion & OOP, w21_31 Q2 + Coursebook Ch24), đồng hồ bấm giờ 90 phút, 2 sơ đồ SVG Stack Frame & Call Tree, toggle mark scheme ẩn/hiện và trích xuất file nộp bài chuẩn Cambridge.*
+> 7. 👉 [`exam/Master_Exam_2024_2026_Chapter26_27.html`](file:///Users/admin/Desktop/ComputerScience/exam/Master_Exam_2024_2026_Chapter26_27.html)
+>    *Đề thi Master Exam toàn diện 75 Marks cho Chapters 26 & 27 (File Processing, Exception Handling & Object-Oriented Programming): Tích hợp 100% câu hỏi thật và mark scheme Cambridge 9618 (2023–2026: s26_32 Q10(b), s25_31 Q11(a), s25_32 Q13, w25_31/32/33 Exceptions, w24_32 Q10, s23_32 Q4 & Q6 + Coursebook Ch26–27), 3 sơ đồ SVG UML (Class, Inheritance, Containment), toggle mark scheme ẩn/hiện và trích xuất file nộp bài chuẩn Cambridge.*
 
 | Chương SGK | Tên bài học (Hodder Textbook & Syllabus 9618 Paper 3) | Review SGK | Revision MS | Exam Test | Trạng thái |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -191,7 +195,7 @@
 ## 💻 PHẦN 8: LỘ TRÌNH A LEVEL PART 4 — FURTHER PROBLEM-SOLVING & PROGRAMMING SKILLS (CHAPTERS 24 TO 29)
 > 🎯 **Mục tiêu Part 4 (Paper 3 & Paper 4):** Nắm vững lý thuyết nâng cao và lập trình thực tế trên máy tính (Python) trong 2 giờ 30 phút (75 Marks).
 
-> 🔁 **HỆ THỐNG TÀI LIỆU REVIEW & REVISION CHAPTERS 24 & 25 (MỚI BÀN GIAO):**
+> 🔁 **HỆ THỐNG TÀI LIỆU REVIEW & REVISION CHAPTERS 24 & 25:**
 > 1. 👉 [`chapter_reviews/Chapter24_Review_Recursion.html`](file:///Users/admin/Desktop/ComputerScience/chapter_reviews/Chapter24_Review_Recursion.html)
 >    *Review chuyên sâu Chapter 24: Khái niệm đệ quy (Recursion), 3 quy tắc vàng (Base Case, General Case, Hội tụ hữu hạn tránh Stack Overflow), So sánh Iterative vs Recursive (`Factorial`, `CountDownFrom` vs `CountUpTo`, `Power`, `Fibonacci`, chuyển đổi nhị phân `X(19)`), Bảng truy vết Winding & Unwinding chuẩn Cambridge, Cơ chế Call Stack & Stack Frames (Return Address + Local Variables/Parameters), và Ưu/nhược điểm của đệ quy.*
 > 2. 👉 [`chapter_reviews/Chapter25_Review_Programming_Paradigms.html`](file:///Users/admin/Desktop/ComputerScience/chapter_reviews/Chapter25_Review_Programming_Paradigms.html)
@@ -200,12 +204,21 @@
 >    *Bộ cẩm nang Master Revision tương tác 5 Tab cho Chapters 24 & 25: Blueprint Đệ quy & Mô hình lập trình, Ma trận so sánh Recursion vs Iteration và 4 Paradigms, Top 4 bẫy giám khảo Cambridge (điền ngược bảng truy vết khi unwind, quên Return Address trong Stack Frame, tách nhầm Procedural khỏi Imperative), và 8 thẻ Flashcards ôn tập miệng.*
 > *(Ghi chú: Đề thi Master Exam cho Chapters 24 & 25 sẽ được thực hiện tại conversation luyện đề chuyên biệt theo yêu cầu của học sinh).*
 
+> 📁 **HỆ THỐNG TÀI LIỆU REVIEW & REVISION CHAPTERS 26 & 27 (MỚI BÀN GIAO):**
+> 1. 👉 [`chapter_reviews/Chapter26_Review_File_Processing_and_Exception_Handling.html`](file:///Users/admin/Desktop/ComputerScience/chapter_reviews/Chapter26_Review_File_Processing_and_Exception_Handling.html)
+>    *Review chuyên sâu Chapter 26: Kiểu dữ liệu bản ghi Records (`TYPE ... ENDTYPE` & mô phỏng Class-as-Record trong Python), Các chế độ & câu lệnh xử lý file (`OPENFILE FOR WRITE/APPEND/READ/RANDOM`, `PUTRECORD`, `GETRECORD`, `SEEK`, `EOF`), So sánh file Serial vs Sequential vs Random-Access, Xử lý file nhị phân trong Python với `pickle`, Địa chỉ byte-offset `(n-1)*RecordSize+1`, Cơ chế bắt ngoại lệ `TRY ... EXCEPT ... FINALLY` và các Exception chuẩn Python (`IOError`, `EOFError`, `ValueError`, `ZeroDivisionError`).*
+> 2. 👉 [`chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html`](file:///Users/admin/Desktop/ComputerScience/chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html)
+>    *Review chuyên sâu Chapter 27: Đóng gói dữ liệu Encapsulation (Private attributes + Public methods, Getters/Setters & `@property`), Sơ đồ lớp UML, Kế thừa Inheritance (`IS-A`, mũi tên hướng lên Superclass) & Lớp trừu tượng Abstract Class (`LibraryItem`), Đa hình Polymorphism & ghi đè phương thức (`PrintDetails`, `super()`), Thu gom rác Garbage Collection & chống rò rỉ bộ nhớ (Python/VB.NET/Java), và Quan hệ bao hàm Containment/Aggregation (`HAS-A`, `Course`–`Lesson`–`Assessment`, `QueueClass`–`NodeClass`).*
+> 3. 👉 [`revisions/Master_Revision_Chapter26_27.html`](file:///Users/admin/Desktop/ComputerScience/revisions/Master_Revision_Chapter26_27.html)
+>    *Bộ cẩm nang Master Revision tương tác 5 Tab cho Chapters 26 & 27: Blueprint Xử lý File/Exception & OOP, 3 Ma trận so sánh (Serial/Sequential/Random, Inheritance IS-A vs Containment HAS-A, Record vs Class), Top 4 bẫy giám khảo Cambridge (quên bắt `EOFError` khi đọc `pickle`, vẽ ngược mũi tên kế thừa UML, lộ thuộc tính public hoặc tạo setter cho ID bất biến, nhầm Containment thành Inheritance), và 8 thẻ Flashcards ôn tập miệng.*
+> *(Ghi chú: Đề thi Master Exam cho Chapters 26 & 27 sẽ được thực hiện tại conversation luyện đề chuyên biệt theo yêu cầu của học sinh).*
+
 | Chương SGK | Tên bài học (Cambridge Textbook & Syllabus 9618 Part 4) | Review SGK | Revision MS | Exam Test | Trạng thái |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Chapter 24** | Recursion (Base/General cases, Tracing/Unwinding, Call Stack frames, Recursion vs Iteration) | [x] | [x] | *(Exam conv)* | 🟢 **HOÀN THÀNH (REV & MS)** |
-| **Chapter 25** | Programming Paradigms (Low-level, Imperative/Procedural, Object-Oriented, Declarative) | [x] | [x] | *(Exam conv)* | 🟢 **HOÀN THÀNH (REV & MS)** |
-| **Chapter 26** | File Processing and Exception Handling (Text/Binary/Random files, Try/Except in Python) | [ ] | [ ] | [ ] | ⏳ *Kế hoạch kế tiếp* |
-| **Chapter 27** | Object-Oriented Programming (OOP) (Classes, Encapsulation, Inheritance, Polymorphism, Containment) | [ ] | [ ] | [ ] | ⏳ *Kế hoạch kế tiếp* |
+| **Chapter 24** | Recursion (Base/General cases, Tracing/Unwinding, Call Stack frames, Recursion vs Iteration) | [x] | [x] | [x] | 🟢 **HOÀN THÀNH** |
+| **Chapter 25** | Programming Paradigms (Low-level, Imperative/Procedural, Object-Oriented, Declarative) | [x] | [x] | [x] | 🟢 **HOÀN THÀNH** |
+| **Chapter 26** | File Processing and Exception Handling (Text/Binary/Random files, Try/Except in Python) | [x] | [x] | *(Exam conv)* | 🟢 **HOÀN THÀNH (REV & MS)** |
+| **Chapter 27** | Object-Oriented Programming (OOP) (Classes, Encapsulation, Inheritance, Polymorphism, Containment) | [x] | [x] | *(Exam conv)* | 🟢 **HOÀN THÀNH (REV & MS)** |
 | **Chapter 28** | Low-Level Programming (Assembly language, Addressing modes, Bit manipulation) | [ ] | [ ] | [ ] | ⏳ *Kế hoạch kế tiếp* |
 | **Chapter 29** | Declarative Programming (Prolog facts, rules, goals, backtracking, lists, recursion) | [ ] | [ ] | [ ] | ⏳ *Kế hoạch kế tiếp* |
 

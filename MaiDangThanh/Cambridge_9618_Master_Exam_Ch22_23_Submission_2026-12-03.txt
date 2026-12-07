@@ -1,0 +1,136 @@
+=======================================================================
+CAMBRIDGE INTERNATIONAL AS & A LEVEL COMPUTER SCIENCE (9618)
+PAPER 3 ADVANCED THEORY: MASTER EXAM - CHAPTERS 22 & 23 (75 MARKS)
+CANDIDATE EXAM SUBMISSION & DIAGNOSTIC TRANSCRIPT
+=======================================================================
+Date & Time of Submission: 2026-12-03T07:26:09.233Z
+Time Elapsed: 01:10:48 (Allocated: 01:30:00)
+Completion Rate: 58 / 71 fields answered (82%)
+Exam Total Marks: 75 Marks
+  - Section A (Chapter 22: Artificial Intelligence): 38 Marks
+  - Section B (Chapter 23: Algorithms & Abstract Data Types): 37 Marks
+=======================================================================
+
+--- CANDIDATE DETAILED RESPONSES ---
+
+=== SECTION A: CHAPTER 22 — ARTIFICIAL INTELLIGENCE (38 MARKS) ===
+
+[Q1(a) Supervised vs Unsupervised Learning Training]
+Supervised learning trains on labeled data to predict outputs. 
+Unsupervised learning trains on unlabeled data to find hidden patterns or groups.
+
+[Q1(b) Regression Methods Definition]
+Regression predicts continuous numerical values from input features
+
+[Q1(c) Subset of AI Utilizing Deep ANNs]
+Deep learning
+
+[Q2(a) Dijkstra vs A* Search Algorithm Differences]
+Dijkstra uses cost only while A star uses cost plus heuristic. Dijkstra explores uniformly while A star guides search toward the goal. Dijkstra guarantees shortest path with non negative costs while A star needs an admissible heuristic
+
+[Q2(b) A* Evaluation Function g(n) and h(n)]
+g n is actual cost from start to node n. h n is estimated cost from node n to goal
+
+[Q2(c) Admissible Heuristic Definition & Significance]
+An admissible heuristic never overestimates actual cost to the goal. It ensures A star finds the optimal shortest pat
+
+[Q3(a) Dijkstra Algorithm Graph Working Steps]
+[Unanswered]
+
+[Q3(b) Dijkstra Final Calculated Node Distances]
+  P: - | Q: - | R: -
+  S: - | T: - | U: -
+
+[Q4(a) A* Search Trace Table Rows]
+  Row 3: Path=W, Dest=N2, g=4, h=14, f=18
+  Row 4: Path=W, Dest=N3, g=7, h=13, f=20
+  Row 5: Path=W-N2, Dest=N5, g=11, h=7, f=18
+  Row 6: Path=W - N2 - N5, Dest=N6, g=15, h=3, f=18
+  Row 7: Path=W - N2 - N5, Dest=E, g=22, h=0, f=22
+  Row 8: Path=W - N2 - N5 - N6, Dest=E, g=18, h=0, f=18
+  Row 9: Path=-, Dest=-, g=-, h=-, f=-
+
+[Q4(b) A* Final Discovered Path & Cost]
+  Path: W - N2 - N5 - N6 - E
+  Total Cost: 18
+
+[Q5(a) Structure & Forward Pass of ANN]
+An ANN has input hidden and output layers made of nodes. Connections have weights, nodes have biases, and activation functions decide node output
+
+[Q5(b) Backpropagation of Errors Algorithm Steps]
+Forward pass computes output and error. Backpropagation sends error backward through the network to calculate gradients and update weights to reduce error
+
+=== SECTION B: CHAPTER 23 — ALGORITHMS & ADTS (37 MARKS) ===
+
+[Q6(a) Insertion Sort Pseudocode Implementation]
+FOR Count <- 1 TO 499
+    Temp1 <- MemberID[Count]
+    Temp2 <- Names[Count]
+    Insert <- Count - 1
+    WHILE Insert >= 0 AND MemberID[Insert] > Temp1
+        MemberID[Insert + 1] <- MemberID[Insert]
+        Names[Insert + 1] <- Names[Insert]
+        Insert <- Insert - 1
+    ENDWHILE
+    MemberID[Insert + 1] <- Temp1
+    Names[Insert + 1] <- Temp2
+NEXT Count
+
+[Q6(b) Factors Affecting Insertion Sort Time Efficiency]
+Initial order of data, number of items, and speed of shifting elements in memory
+
+[Q6(c) Insertion Sort Worst-Case Big O Complexity]
+Big O of n squared
+
+[Q7(a) Binary Search Variables Definition Table]
+  Left: INTEGER - lower bound index of search range
+  Right: INTEGER - upper bound index of search range
+  Mid: INTEGER - middle index checked in current range
+  Target: STRING - part name being searched for
+
+[Q7(b) PartSearch Binary Search Pseudocode Function]
+FUNCTION PartSearch(Target : STRING) RETURNS INTEGER
+    DECLARE Left : INTEGER
+    DECLARE Right : INTEGER
+    DECLARE Mid : INTEGER
+    Left <- 1
+    Right <- 1000000
+    WHILE Left <= Right
+        Mid <- (Left + Right) DIV 2
+        IF PartName[Mid] = Target THEN
+            RETURN Mid
+        ELSE
+            IF PartName[Mid] < Target THEN
+                Left <- Mid + 1
+            ELSE
+                Right <- Mid - 1
+            ENDIF
+        ENDIF
+    ENDWHILE
+    RETURN -1
+ENDFUNCTION
+
+[Q7(c) Search Efficiency Comparison & Big O]
+Linear search grows linearly with data size, Big O of n. Binary search grows logarithmically, Big O of log n, so it scales much faster on large data
+
+[Q8(a) Role of StartPointer and FreeListPtr in Linked List]
+StartPointer points to the first used node in the list. FreeListPtr points to the first free slot available for new data
+
+[Q8(b) Ordered Linked List Insertion Procedure]
+[Unanswered]
+
+[Q9(a) Binary Search Tree Search Algorithm]
+Start at root and compare target with current node. If smaller go left, if larger go right, discarding the other half of the tree at each step until found or empty
+
+[Q9(b) In-Order, Pre-Order, and Post-Order Traversals]
+In order visits left, root, right. Pre order visits root, left, right. Post order visits left, right, root
+
+[Q10(a) Open Hashing (Linear Probing) vs Closed Hashing (Chaining)]
+Linear probing places colliding items in the next empty slot in the same array. Chaining stores items in a list or chain at the hashed bucket index
+
+[Q10(b) Adjacency Matrix vs Adjacency List for Graphs]
+Adjacency matrix uses a 2D grid with n squared space, good for dense graphs. Adjacency list stores neighbor lists per node, saving memory on sparse graphs
+
+=======================================================================
+END OF EXAM TRANSCRIPT
+=======================================================================

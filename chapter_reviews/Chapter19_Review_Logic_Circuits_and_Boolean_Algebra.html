@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge A Level 9618 - Chapter 19 Review: Logic Circuits and Boolean Algebra</title>
@@ -73,6 +76,69 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 .btn-toggle:hover { background: var(--primary-light); }
 .ans-box { display: none; background: #f1f5f9; border-left: 4px solid var(--primary); padding: 12px 16px; margin-top: 8px; border-radius: 4px; font-size: 13.5px; }
 </style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 <div class="container">
@@ -106,7 +172,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
     <!-- SVG DIAGRAM: HALF ADDER -->
     <div class="diagram-box">
       <div class="diagram-title">Circuit Architecture: Half Adder</div>
-      <svg width="550" height="180" viewBox="0 0 550 180" style="max-width: 100%;">
+      <svg width="580" height="180" viewBox="0 0 580 180" style="max-width: 100%;">
         <!-- Inputs A and B -->
         <text x="30" y="45" font-size="14" font-weight="bold" fill="#1e3a8a">A</text>
         <line x1="50" y1="40" x2="180" y2="40" stroke="#1e3a8a" stroke-width="2.5"/>
@@ -123,15 +189,15 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <rect width="90" height="50" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
           <text x="45" y="30" font-size="13" font-weight="bold" fill="#1e40af" text-anchor="middle">XOR</text>
           <line x1="90" y1="25" x2="170" y2="25" stroke="#2563eb" stroke-width="2.5"/>
-          <text x="250" y="30" font-size="14" font-weight="bold" fill="#059669">Sum (S) = A ⊕ B</text>
+          <text x="182" y="30" font-size="14" font-weight="bold" fill="#047857">Sum (S) = A ⊕ B</text>
         </g>
 
         <!-- AND Gate for Carry C -->
         <g transform="translate(180, 110)">
-          <rect width="90" height="50" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <rect width="90" height="50" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
           <text x="45" y="30" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">AND</text>
-          <line x1="90" y1="25" x2="170" y2="25" stroke="#d97706" stroke-width="2.5"/>
-          <text x="250" y="30" font-size="14" font-weight="bold" fill="#d97706">Carry (C) = A · B</text>
+          <line x1="90" y1="25" x2="170" y2="25" stroke="#b45309" stroke-width="2.5"/>
+          <text x="182" y="30" font-size="14" font-weight="bold" fill="#b45309">Carry (C) = A · B</text>
         </g>
       </svg>
     </div>
@@ -182,7 +248,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
     </div>
 
     <h3>Truth Table Comparison: Half vs Full Adder</h3>
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th colspan="2">Half Adder Inputs</th>
         <th colspan="2">Outputs</th>
@@ -202,6 +269,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
       <tr><td colspan="4" style="background:#f1f5f9; text-align:center;"><em>Ripple Carry Adder</em></td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
       <tr><td colspan="4" style="background:#f1f5f9; text-align:center;">$$n \text{-bit adder} = 1 \text{ HA} + (n-1) \text{ FA}$$</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
     </table>
+</div>
   </div>
 
   <!-- SECTION 2 -->
@@ -212,32 +280,33 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
     <!-- SVG DIAGRAM: FLIP-FLOPS -->
     <div class="diagram-box">
       <div class="diagram-title">Bistable Multivibrators (Flip-Flops)</div>
-      <svg width="700" height="200" viewBox="0 0 700 200" style="max-width: 100%;">
+      <svg width="740" height="215" viewBox="0 0 740 215" style="max-width: 100%;">
         <!-- SR Latch Symbol -->
-        <g transform="translate(60,20)">
-          <rect width="220" height="150" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-          <text x="110" y="30" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">SR Flip-Flop (Latch)</text>
-          <text x="35" y="70" font-size="13" font-weight="bold">S (Set)</text><line x1="5" y1="65" x2="25" y2="65" stroke="#334155" stroke-width="2"/>
-          <text x="35" y="125" font-size="13" font-weight="bold">R (Reset)</text><line x1="5" y1="120" x2="25" y2="120" stroke="#334155" stroke-width="2"/>
-          <text x="175" y="70" font-size="14" font-weight="bold" fill="#059669">Q</text><line x1="195" y1="65" x2="225" y2="65" stroke="#334155" stroke-width="2"/>
-          <text x="170" y="125" font-size="14" font-weight="bold" fill="#dc2626">Q̄</text><line x1="195" y1="120" x2="225" y2="120" stroke="#334155" stroke-width="2"/>
-          <text x="110" y="160" font-size="11" fill="#dc2626" text-anchor="middle">⚠️ Invalid state when S=1, R=1</text>
+        <g transform="translate(55,20)">
+          <rect width="245" height="142" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+          <text x="122" y="30" font-size="14" font-weight="bold" fill="#1e3a8a" text-anchor="middle">SR Flip-Flop (Latch)</text>
+          <text x="35" y="70" font-size="13" font-weight="bold" fill="#0f172a">S (Set)</text><line x1="5" y1="65" x2="25" y2="65" stroke="#334155" stroke-width="2"/>
+          <text x="35" y="120" font-size="13" font-weight="bold" fill="#0f172a">R (Reset)</text><line x1="5" y1="115" x2="25" y2="115" stroke="#334155" stroke-width="2"/>
+          <text x="195" y="70" font-size="14" font-weight="bold" fill="#047857">Q</text><line x1="215" y1="65" x2="245" y2="65" stroke="#334155" stroke-width="2"/>
+          <text x="190" y="120" font-size="14" font-weight="bold" fill="#b91c1c">Q̄</text><line x1="215" y1="115" x2="245" y2="115" stroke="#334155" stroke-width="2"/>
+          <text x="122" y="166" font-size="11" font-weight="600" fill="#b91c1c" text-anchor="middle">⚠️ Invalid state when S=1, R=1</text>
         </g>
         <!-- JK Flip Flop Symbol -->
-        <g transform="translate(400,20)">
-          <rect width="230" height="150" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-          <text x="115" y="30" font-size="14" font-weight="bold" fill="#065f46" text-anchor="middle">JK Flip-Flop (Clocked)</text>
-          <text x="35" y="58" font-size="13" font-weight="bold">J</text><line x1="5" y1="53" x2="25" y2="53" stroke="#334155" stroke-width="2"/>
-          <text x="35" y="98" font-size="12" font-weight="bold">CLK ⊳</text><line x1="5" y1="93" x2="25" y2="93" stroke="#334155" stroke-width="2"/>
-          <text x="35" y="135" font-size="13" font-weight="bold">K</text><line x1="5" y1="130" x2="25" y2="130" stroke="#334155" stroke-width="2"/>
-          <text x="180" y="65" font-size="14" font-weight="bold" fill="#059669">Q</text><line x1="200" y1="60" x2="235" y2="60" stroke="#334155" stroke-width="2"/>
-          <text x="175" y="125" font-size="14" font-weight="bold" fill="#dc2626">Q̄</text><line x1="200" y1="120" x2="235" y2="120" stroke="#334155" stroke-width="2"/>
-          <text x="115" y="160" font-size="11" fill="#047857" text-anchor="middle">🔄 Toggles when J=1, K=1 (No invalid state!)</text>
+        <g transform="translate(415,20)">
+          <rect width="260" height="142" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+          <text x="130" y="30" font-size="14" font-weight="bold" fill="#065f46" text-anchor="middle">JK Flip-Flop (Clocked)</text>
+          <text x="35" y="58" font-size="13" font-weight="bold" fill="#0f172a">J</text><line x1="5" y1="53" x2="25" y2="53" stroke="#334155" stroke-width="2"/>
+          <text x="35" y="96" font-size="12" font-weight="bold" fill="#0f172a">CLK ⊳</text><line x1="5" y1="91" x2="25" y2="91" stroke="#334155" stroke-width="2"/>
+          <text x="35" y="130" font-size="13" font-weight="bold" fill="#0f172a">K</text><line x1="5" y1="125" x2="25" y2="125" stroke="#334155" stroke-width="2"/>
+          <text x="208" y="65" font-size="14" font-weight="bold" fill="#047857">Q</text><line x1="228" y1="60" x2="260" y2="60" stroke="#334155" stroke-width="2"/>
+          <text x="203" y="120" font-size="14" font-weight="bold" fill="#b91c1c">Q̄</text><line x1="228" y1="115" x2="260" y2="115" stroke="#334155" stroke-width="2"/>
+          <text x="130" y="166" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">🔄 Toggles when J=1, K=1 (No invalid state!)</text>
         </g>
       </svg>
     </div>
 
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th style="width: 25%;">Inputs</th>
         <th style="width: 35%;">SR Flip-Flop Action ($Q_{t+1}$)</th>
@@ -264,6 +333,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td><strong style="color:green;">TOGGLE</strong> (output flips to opposite state: $Q_{t+1} = \overline{Q}_t$).</td>
       </tr>
     </table>
+</div>
 
     <div class="callout-purple">
       <strong>Core Hardware Uses of Flip-Flops:</strong><br>
@@ -279,7 +349,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 
     <p>Simplifying Boolean expressions reduces the number of logic gates needed to construct physical hardware, lowering power consumption and increasing circuit speed.</p>
 
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Law Name</th>
         <th>AND Form ($\cdot$)</th>
@@ -346,6 +417,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>"Break the line, change the sign." Essential for NAND/NOR gate conversions.</td>
       </tr>
     </table>
+</div>
 
     <h3>Worked Simplification Example</h3>
     <div class="code-box">Simplify: X = A·B + A·(B + C) + B·(B + C)
@@ -375,7 +447,8 @@ Final Simplified Expression: X = B + A·C</div>
     <!-- K-MAP VISUAL EXAMPLE -->
     <div class="diagram-box">
       <div class="diagram-title">3-Variable K-Map Example ($A$ on rows, $BC$ on columns)</div>
-      <table class="kmap-grid">
+      <div class="table-scroll">
+<table class="kmap-grid">
         <tr>
           <th>A \ BC</th>
           <th>00</th>
@@ -398,6 +471,7 @@ Final Simplified Expression: X = B + A·C</div>
           <td>0</td>
         </tr>
       </table>
+</div>
       <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 8px;">
         Notice the 4 highlighted 1s form a group of 4: column $01$ and $11 \implies B$ changes ($0 \to 1$), $C$ stays $1$. Row $A$ changes ($0 \to 1$).<br>
         <strong>Simplified Term:</strong> $X = C$.
@@ -465,12 +539,13 @@ function renderAllMath() {
   if (window.renderMathInElement) {
     renderMathInElement(document.body, {
       delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '\\[', right: '\\]', display: true},
-        {left: '\\(', right: '\\)', display: false},
-        {left: '$', right: '$', display: false}
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
       ],
-      throwOnError: false
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
     });
   }
 }

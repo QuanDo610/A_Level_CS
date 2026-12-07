@@ -423,3 +423,30 @@ Trước mỗi buổi thi hoặc làm bài tập về nhà, Thành cần mở m�
   - Nút **📥 Submit & Export Transcript** tự động tính toán tỷ lệ hoàn thành và xuất file chẩn đoán `.txt`.
 * **Trạng thái:** 🟢 Sẵn sàng cho học sinh làm bài thi.
 
+---
+
+### 📝 ĐỀ THI: MASTER EXAM CHAPTERS 26 & 27 (FILE PROCESSING, EXCEPTION HANDLING & OOP) - 75 MARKS (2023–2026 SERIES)
+* **Tên đề thi & Link:** [`exam/Master_Exam_2024_2026_Chapter26_27.html`](file:///Users/admin/Desktop/ComputerScience/exam/Master_Exam_2024_2026_Chapter26_27.html)
+* **Mã đề:** `MAS-CH26-27-2026`
+* **Ngày biên soạn:** 07/12/2026
+* **Cấu trúc đề:** Chuẩn Cambridge Paper 3 (Advanced Theory), thời gian 90 phút, 75 Marks:
+  - **Section A: Chapter 26 — File Processing & Exception Handling (37 Marks):**
+    - Q1: Composite Record Types `TAppointments` & Random File Reading (`9618/32/M/J/23 Q6(a)(b)`) [9m]
+    - Q2: Direct-Access Random File Lookup Function `TempCheck` on `Temperatures.dat` (`9618/32/M/J/26 Q10(b)`) [6m]
+    - Q3: Copying & Updating Random File Records (`CurrentResults.dat` → `StoredResults.dat`) & Hash Addressing (`9618/32/M/J/25 Q13` & `Coursebook Ch26.03`) [8m]
+    - Q4: Runtime Exceptions, Examples & Avoiding Unexpected Crashes (`9618/33/O/N/25 Q12(a)(b)` & `9618/32/O/N/25 Q10(a)`) [7m]
+    - Q5: Categories of Exception Causes & Exception-Safe File Opening (`9618/31/O/N/25 Q10` & `Coursebook Ch26 Exam-Style Q2`) [7m]
+  - **Section B: Chapter 27 — Object-Oriented Programming (38 Marks):**
+    - Q6: Class Structure & Differences Between Objects and Classes (`9618/32/O/N/24 Q10(a)(b)`) [6m]
+    - Q7: Partial UML Class Diagram Completion (`Appointment`) & Encapsulation (`9618/31/M/J/25 Q11(a)` & `Coursebook Ch27`) [8m]
+    - Q8: OOP Core Concepts Matching, Inheritance & Polymorphism (`9618/32/M/J/23 Q4`, `9618/31/M/J/25 Q11(b)(ii)`, `9618/32/M/J/25 Q12(b)(ii)`) [8m]
+    - Q9: Inheritance Hierarchy (`LibraryItem` → `Book`/`CD`), `INHERITS`/`SUPER.NEW` Pseudocode, Method Overriding & Instantiation (`Coursebook Ch27` & `2026 Guide`) [9m]
+    - Q10: Containment/Aggregation (`QueueClass` ◇── `NodeClass`), Constructor & Garbage Collection (`Coursebook Ch27 Exam-Style Q3` & `27.06`) [7m]
+* **Tính năng phòng thi:**
+  - Timer đếm ngược 01:30:00 (có thể tạm dừng / reset).
+  - 3 sơ đồ SVG UML trực quan (`Appointment`, `LibraryItem` Inheritance, `QueueClass` Containment).
+  - Nút **👁️ Toggle Mark Schemes** ẩn/hiện toàn bộ 10 barem chuẩn Cambridge kèm Full Reference Pseudocode.
+  - 100% các ô nhập liệu không có placeholder gợi ý (`placeholder=""`).
+  - Nút **📥 Submit & Export Transcript** xuất file chẩn đoán `.txt`.
+* **Trạng thái:** 🟢 Sẵn sàng cho học sinh làm bài thi.
+

@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge A Level 9618 - Chapter 25 Review: Programming Paradigms</title>
@@ -107,9 +110,9 @@ function renderAllMath() {
     renderMathInElement(document.body, {
       delimiters: [
         {left: "$$", right: "$$", display: true},
-        {left: "$", right: "$", display: false},
         {left: "\\[", right: "\\]", display: true},
-        {left: "\\(", right: "\\)", display: false}
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
       ],
       throwOnError: false,
       ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
@@ -117,6 +120,69 @@ function renderAllMath() {
   }
 }
 </script>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 <div class="container">
@@ -251,18 +317,18 @@ function renderAllMath() {
       <rect x="20" y="15" width="345" height="175" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
       <text x="192" y="38" fill="#1e3a8a" font-size="13" font-weight="bold" text-anchor="middle">IMPERATIVE: Tells Computer "HOW"</text>
 
-      <rect x="45" y="52" width="295" height="32" rx="5" fill="#ffffff" stroke="#3b82f6" />
-      <text x="192" y="72" fill="#0f172a" font-size="11" text-anchor="middle">Step 1: Initialize counter i = 0, list = []</text>
+      <rect x="32" y="52" width="321" height="32" rx="5" fill="#ffffff" stroke="#3b82f6" />
+      <text x="192" y="72" fill="#0f172a" font-size="10.2" text-anchor="middle">Step 1: Initialize counter i = 0, list = []</text>
 
       <path d="M 192 84 L 192 98" stroke="#2563eb" stroke-width="2" marker-end="url(#impArr)" />
 
-      <rect x="45" y="100" width="295" height="32" rx="5" fill="#ffffff" stroke="#3b82f6" />
-      <text x="192" y="120" fill="#0f172a" font-size="11" text-anchor="middle">Step 2: Loop every record; IF Grade = 'A*' append</text>
+      <rect x="32" y="100" width="321" height="32" rx="5" fill="#ffffff" stroke="#3b82f6" />
+      <text x="192" y="120" fill="#0f172a" font-size="10.2" text-anchor="middle">Step 2: Loop every record; IF Grade = 'A*' append</text>
 
       <path d="M 192 132 L 192 146" stroke="#2563eb" stroke-width="2" marker-end="url(#impArr)" />
 
-      <rect x="45" y="148" width="295" height="30" rx="5" fill="#dbeafe" stroke="#1d4ed8" />
-      <text x="192" y="167" fill="#1e3a8a" font-size="11" font-weight="bold" text-anchor="middle">Programmer controls every state change &amp; loop</text>
+      <rect x="32" y="148" width="321" height="30" rx="5" fill="#dbeafe" stroke="#1d4ed8" />
+      <text x="192" y="167" fill="#1e3a8a" font-size="10.2" font-weight="bold" text-anchor="middle">Programmer controls every state change &amp; loop</text>
 
       <!-- Declarative Box -->
       <rect x="395" y="15" width="345" height="175" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
@@ -332,7 +398,8 @@ Total = <span class="num">0</span>
 <!-- SECTION 5 -->
 <div class="section-card" id="sec-matrix">
   <div class="section-title"><span>5. Master Paradigm Comparison &amp; Selection Guide</span> <span class="badge">Decision Matrix</span></div>
-  <table class="data-table">
+  <div class="table-scroll">
+<table class="data-table">
     <thead>
       <tr>
         <th style="width: 17%;">Paradigm</th>
@@ -368,6 +435,7 @@ Total = <span class="num">0</span>
       </tr>
     </tbody>
   </table>
+</div>
 </div>
 
 <!-- SECTION 6 -->

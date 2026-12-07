@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Chapter 27 Review: Object-Oriented Programming (OOP)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #312e81;
+  --primary-accent: #4338ca;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #1e1b4b, #4338ca, #7c3aed); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 6px; }
+
+/* TOC */
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list a { text-decoration: none; color: var(--primary-accent); background: #eef2ff; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #c7d2fe; transition: all 0.2s; }
+.toc-list a:hover { background: var(--primary-accent); color: white; }
+
+/* SECTIONS */
+.section-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 26px 28px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.section-title { font-size: 20px; font-weight: 700; color: var(--primary); border-bottom: 2px solid #e0e7ff; padding-bottom: 8px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #e0e7ff; color: var(--primary); font-weight: 700; text-transform: uppercase; }
+
+/* CALLOUTS */
+.callout { border-left: 4px solid var(--accent-cyan); background: #f0f9ff; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+.callout.exam-tip { border-left-color: var(--accent-red); background: #fef2f2; }
+.callout.concept { border-left-color: var(--accent-purple); background: #faf5ff; }
+.callout.success { border-left-color: var(--accent-green); background: #f0fdf4; }
+.callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+/* TABLES */
+table.data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+table.data-table th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
+table.data-table tr:nth-child(even) { background: #f8fafc; }
+
+/* GRID */
+.code-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin: 14px 0; }
+.code-label { font-size: 12.5px; font-weight: 700; color: var(--primary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* DIAGRAM */
+.diagram-container { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; }
+.diagram-caption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+
+/* CODE BOX */
+.code-box {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: "Fira Code", "Courier New", Courier, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 15px 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap !important;
+  tab-size: 4;
+  margin: 8px 0 14px 0;
+  border: 1px solid #334155;
+}
+.kw { color: #f43f5e; font-weight: 700; }
+.type { color: #38bdf8; }
+.str { color: #34d399; }
+.num { color: #fbbf24; }
+.com { color: #94a3b8; font-style: italic; }
+.op { color: #c084fc; font-weight: 700; }
+code.inline { background: #f1f5f9; color: #0f172a; padding: 1px 6px; border-radius: 4px; font-family: "Fira Code", monospace; font-size: 12.5px; border: 1px solid #e2e8f0; }
+
+/* QUESTION TOGGLE */
+.q-box { border: 1px solid var(--border); border-radius: 8px; margin: 14px 0; overflow: hidden; }
+.q-header { background: #f8fafc; padding: 12px 18px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.q-header:hover { background: #f1f5f9; }
+.q-body { padding: 16px 18px; display: none; background: white; border-top: 1px solid var(--border); font-size: 13.5px; }
+.q-body.active { display: block; }
+.toggle-btn { font-size: 12px; background: var(--primary-accent); color: white; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; margin-left: 12px; }
+</style>
+<script>
+function toggleAns(id) {
+  var el = document.getElementById(id);
+  if (el.classList.contains("active")) { el.classList.remove("active"); }
+  else { el.classList.add("active"); }
+}
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    });
+  }
+}
+</script>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Chapter 27: Object-Oriented Programming (OOP)</h1>
+  <div class="header-meta">
+    <span class="meta-tag">Syllabus: Cambridge International A Level Computer Science (9618)</span>
+    <span class="meta-tag">Paper: Paper 3 &amp; Paper 4 (High-Frequency Practical Topic)</span>
+    <span class="meta-tag">Candidate: Mai Đăng Thành (A* Candidate)</span>
+    <span class="meta-tag">Core Topics: Encapsulation, Classes/Objects, Getters/Setters, Inheritance, Polymorphism, GC &amp; Containment</span>
+  </div>
+</header>
+
+<div class="toc-box">
+  <div class="toc-title">Quick Navigation Menu:</div>
+  <ul class="toc-list">
+    <li><a href="#sec-encap">1. Concept of OOP &amp; Encapsulation</a></li>
+    <li><a href="#sec-code">2. Writing OOP Code (Python &amp; Pseudocode)</a></li>
+    <li><a href="#sec-inherit">3. Inheritance &amp; Abstract Classes</a></li>
+    <li><a href="#sec-poly">4. Polymorphism &amp; Overriding</a></li>
+    <li><a href="#sec-gc">5. Garbage Collection &amp; Memory Leaks</a></li>
+    <li><a href="#sec-contain">6. Containment (Aggregation)</a></li>
+    <li><a href="#sec-exam">7. Cambridge Exam Practice &amp; Mark Schemes</a></li>
+  </ul>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section-card" id="sec-encap">
+  <div class="section-title"><span>1. Concept of OOP, Encapsulation &amp; Class Design</span> <span class="badge">27.01 &bull; 27.02</span></div>
+  <p>In procedural programming, a record stores data openly: any routine can directly modify <code class="inline">ThisCar.EngineSize &larr; 2500</code>. <strong>Object-Oriented Programming (OOP)</strong> bundles data (<strong>attributes</strong>) and the subroutines acting on that data (<strong>methods</strong>) together inside an <strong>object</strong>. Attributes are declared <strong>Private</strong> so they can only be accessed or validated through <strong>Public</strong> methods &mdash; a principle called <strong>Encapsulation (Data Hiding)</strong>.</p>
+
+  <div class="table-scroll">
+<table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">OOP Term</th>
+        <th style="width: 76%;">Cambridge 9618 Precise Definition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Class</strong></td><td>A blueprint or template defining the attributes and methods common to all objects of that type.</td></tr>
+      <tr><td><strong>Object</strong></td><td>A specific runtime <strong>instance</strong> of a class occupying memory and holding actual attribute values.</td></tr>
+      <tr><td><strong>Instantiation</strong></td><td>The process of creating a new object from a class definition using its constructor.</td></tr>
+      <tr><td><strong>Constructor</strong></td><td>A special method (e.g. <code class="inline">__init__</code> in Python, <code class="inline">NEW</code> in pseudocode) executed at instantiation to assign initial values to attributes.</td></tr>
+      <tr><td><strong>Getter (Accessor)</strong></td><td>A public method that reads and returns the value of a private attribute safely.</td></tr>
+      <tr><td><strong>Setter (Mutator)</strong></td><td>A public method that updates (and optionally validates) a private attribute. <em>Omitted for immutable attributes (e.g. <code class="inline">VehicleID</code>, <code class="inline">EngineSize</code>) to make objects robust!</em></td></tr>
+      <tr><td><strong>Property</strong></td><td>A Python (<code class="inline">@property</code>) or VB.NET feature uniting an attribute directly with its getter and/or setter syntax.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 780 280" width="100%" height="280" xmlns="http://www.w3.org/2000/svg">
+      <!-- UML Box -->
+      <rect x="165" y="12" width="430" height="254" rx="8" fill="#ffffff" stroke="#312e81" stroke-width="2.5" />
+      <!-- Compartment 1: Class Name -->
+      <rect x="165" y="12" width="430" height="36" rx="8" fill="#312e81" />
+      <rect x="165" y="32" width="430" height="16" fill="#312e81" />
+      <text x="380" y="36" fill="#ffffff" font-size="15" font-weight="bold" text-anchor="middle">Car</text>
+
+      <!-- Compartment 2: Attributes -->
+      <text x="182" y="68" fill="#b91c1c" font-size="11.5" font-weight="bold">- VehicleID : STRING</text>
+      <text x="182" y="86" fill="#b91c1c" font-size="11.5" font-weight="bold">- Registration : STRING</text>
+      <text x="182" y="104" fill="#b91c1c" font-size="11.5" font-weight="bold">- DateOfRegistration : DATE</text>
+      <text x="182" y="122" fill="#b91c1c" font-size="11.5" font-weight="bold">- EngineSize : INTEGER</text>
+      <text x="182" y="140" fill="#b91c1c" font-size="11.5" font-weight="bold">- PurchasePrice : CURRENCY</text>
+
+      <line x1="165" y1="150" x2="595" y2="150" stroke="#312e81" stroke-width="1.5" />
+
+      <!-- Compartment 3: Methods -->
+      <text x="182" y="170" fill="#047857" font-size="11" font-weight="bold">+ Constructor(n : STRING, e : INTEGER)</text>
+      <text x="182" y="188" fill="#047857" font-size="11" font-weight="bold">+ SetRegistration(r : STRING) / SetPurchasePrice(p)</text>
+      <text x="182" y="206" fill="#047857" font-size="11" font-weight="bold">+ GetVehicleID() : STRING / GetEngineSize() : INTEGER</text>
+      <text x="182" y="224" fill="#047857" font-size="11" font-weight="bold">+ GetRegistration() / GetDateOfRegistration()</text>
+      <text x="182" y="242" fill="#047857" font-size="11" font-weight="bold">+ GetPurchasePrice() : CURRENCY</text>
+
+      <!-- Callout Annotations -->
+      <rect x="12" y="74" width="138" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+      <text x="81" y="96" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle">- PRIVATE (-)</text>
+      <text x="81" y="114" font-size="10" fill="#7f1d1d" text-anchor="middle">Hidden from outside</text>
+
+      <rect x="615" y="176" width="150" height="54" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+      <text x="690" y="198" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">+ PUBLIC (+)</text>
+      <text x="690" y="216" font-size="10" fill="#047857" text-anchor="middle">Controlled interface</text>
+    </svg>
+    <div class="diagram-caption">Figure 27.1: UML Class Diagram for <code>Car</code> (Worked Example 27.01) Showing Private Attributes &amp; Public Methods</div>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-card" id="sec-code">
+  <div class="section-title"><span>2. Writing OOP Code (Python &amp; Cambridge Pseudocode)</span> <span class="badge">27.03 &bull; Paper 4</span></div>
+  <p>In Python, prefixing an attribute with double underscores (<code class="inline">self.__VehicleID</code>) enforces <strong>name mangling</strong> to make it private. Cambridge accepts either explicit <code class="inline">Get...()</code> / <code class="inline">Set...()</code> methods (most common in Paper 4) or Python <code class="inline">@property</code> decorators.</p>
+
+  <div class="code-grid">
+    <div>
+      <div class="code-label">Python: Explicit Methods (9618 Exam Standard)</div>
+      <div class="code-box"><span class="kw">class</span> <span class="type">Car</span>:
+    <span class="kw">def</span> <span class="type">__init__</span>(self, VehicleID, EngineSize):
+        self.__VehicleID = VehicleID      <span class="com"># Private (immutable)</span>
+        self.__EngineSize = EngineSize    <span class="com"># Private (immutable)</span>
+        self.__Registration = <span class="str">""</span>
+        self.__PurchasePrice = <span class="num">0.0</span>
+
+    <span class="kw">def</span> <span class="type">GetVehicleID</span>(self):
+        <span class="kw">return</span> self.__VehicleID
+
+    <span class="kw">def</span> <span class="type">SetRegistration</span>(self, NewReg):
+        self.__Registration = NewReg
+
+    <span class="kw">def</span> <span class="type">GetRegistration</span>(self):
+        <span class="kw">return</span> self.__Registration
+
+<span class="com"># Instantiation &amp; method call</span>
+ThisCar = <span class="type">Car</span>(<span class="str">"ABC123"</span>, <span class="num">2500</span>)
+ThisCar.SetRegistration(<span class="str">"51A-99999"</span>)</div>
+    </div>
+    <div>
+      <div class="code-label">Python Properties vs Cambridge Pseudocode</div>
+      <div class="code-box"><span class="com"># Python @property decorator approach</span>
+<span class="kw">class</span> <span class="type">CarProp</span>:
+    <span class="kw">def</span> <span class="type">__init__</span>(self, n):
+        self.__VehicleID = n
+        self.__PurchasePrice = <span class="num">0.0</span>
+    <span class="op">@property</span>
+    <span class="kw">def</span> <span class="type">PurchasePrice</span>(self):
+        <span class="kw">return</span> self.__PurchasePrice
+    <span class="op">@PurchasePrice.setter</span>
+    <span class="kw">def</span> <span class="type">PurchasePrice</span>(self, p):
+        self.__PurchasePrice = p
+
+<span class="com">// Cambridge 9618 Pseudocode Equivalent</span>
+<span class="kw">CLASS</span> <span class="type">Car</span>
+    <span class="kw">PRIVATE</span> VehicleID : <span class="type">STRING</span>
+    <span class="kw">PUBLIC PROCEDURE NEW</span>(n : <span class="type">STRING</span>)
+        VehicleID &larr; n
+    <span class="kw">ENDPROCEDURE</span>
+    <span class="kw">PUBLIC FUNCTION GetVehicleID</span>() <span class="kw">RETURNS STRING</span>
+        <span class="kw">RETURN</span> VehicleID
+    <span class="kw">ENDFUNCTION</span>
+<span class="kw">ENDCLASS</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section-card" id="sec-inherit">
+  <div class="section-title"><span>3. Inheritance &amp; Abstract Classes</span> <span class="badge">27.04 &bull; IS-A Relationship</span></div>
+  <p><strong>Inheritance</strong> allows a new class (the <strong>subclass / derived class</strong>) to inherit all attributes and methods from an existing class (the <strong>superclass / base class</strong>), while adding specialized attributes and methods of its own. This eliminates code duplication (<em>generalization &rarr; specialization</em>).</p>
+
+  <div class="callout concept">
+    <div class="callout-title">Abstract Class (Worked Example 27.02: LibraryItem)</div>
+    A base class that is <strong>never used to instantiate objects directly</strong> is called an <strong>Abstract Class</strong>. In the college library example, <code class="inline">LibraryItem</code> holds shared properties (<code class="inline">Title</code>, <code class="inline">Author_Artist</code>, <code class="inline">ItemID</code>, <code class="inline">OnLoan</code>, <code class="inline">DueDate</code>) while only concrete subclasses <code class="inline">Book</code> (<code class="inline">IsRequested</code>, <code class="inline">RequestedBy</code>) and <code class="inline">CD</code> (<code class="inline">Genre</code>) are instantiated.
+  </div>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 780 255" width="100%" height="255" xmlns="http://www.w3.org/2000/svg">
+      <!-- Superclass -->
+      <rect x="195" y="14" width="390" height="82" rx="8" fill="#eef2ff" stroke="#312e81" stroke-width="2" />
+      <text x="390" y="34" fill="#312e81" font-size="13.5" font-weight="bold" text-anchor="middle">LibraryItem (Superclass)</text>
+      <line x1="195" y1="42" x2="585" y2="42" stroke="#312e81" />
+      <text x="212" y="59" fill="#334155" font-size="10.5">- Title, Author_Artist, ItemID, OnLoan, DueDate</text>
+      <text x="212" y="77" fill="#047857" font-size="10.5" font-weight="600">+ Borrowing(), Returning(), PrintDetails()</text>
+
+      <!-- Inheritance Hollow Triangles pointing UP -->
+      <line x1="165" y1="146" x2="275" y2="102" stroke="#312e81" stroke-width="2" />
+      <polygon points="275,102 260,101 267,114" fill="#ffffff" stroke="#312e81" stroke-width="2" />
+
+      <line x1="615" y1="146" x2="505" y2="102" stroke="#312e81" stroke-width="2" />
+      <polygon points="505,102 513,114 520,101" fill="#ffffff" stroke="#312e81" stroke-width="2" />
+
+      <rect x="275" y="114" width="230" height="22" rx="4" fill="#fef2f2" stroke="#fecaca" />
+      <text x="390" y="129" font-size="10.5" font-weight="bold" fill="#b91c1c" text-anchor="middle">Arrows point Subclass &rarr; Superclass</text>
+
+      <!-- Subclass Book -->
+      <rect x="25" y="146" width="335" height="86" rx="8" fill="#f0fdf4" stroke="#059669" stroke-width="2" />
+      <text x="192" y="166" fill="#065f46" font-size="13" font-weight="bold" text-anchor="middle">Book (Subclass)</text>
+      <line x1="25" y1="174" x2="360" y2="174" stroke="#059669" />
+      <text x="42" y="192" fill="#334155" font-size="10.5">- IsRequested : BOOLEAN</text>
+      <text x="42" y="210" fill="#047857" font-size="10.5" font-weight="600">+ SetIsRequested(), PrintDetails() (Override)</text>
+
+      <!-- Subclass CD -->
+      <rect x="420" y="146" width="335" height="86" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="2" />
+      <text x="587" y="166" fill="#78350f" font-size="13" font-weight="bold" text-anchor="middle">CD (Subclass)</text>
+      <line x1="420" y1="174" x2="755" y2="174" stroke="#b45309" />
+      <text x="437" y="192" fill="#334155" font-size="10.5">- Genre : STRING</text>
+      <text x="437" y="210" fill="#92400e" font-size="10.5" font-weight="600">+ SetGenre(), PrintDetails() (Override)</text>
+    </svg>
+    <div class="diagram-caption">Figure 27.2: UML Inheritance Diagram for <code>LibraryItem</code>, <code>Book</code>, and <code>CD</code> (Hollow Arrow Points to Base Class)</div>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section-card" id="sec-poly">
+  <div class="section-title"><span>4. Polymorphism &amp; Method Overriding</span> <span class="badge">27.05 &bull; Core Principle</span></div>
+  <p><strong>Polymorphism</strong> describes when a method defined in a subclass shares the <strong>same name</strong> as a method in its base class, yet <strong>behaves differently</strong> when invoked on objects of the subclass. In Python, a subclass overrides a parent method by redefining it, and may optionally invoke the parent's implementation via <code class="inline">super()</code> or <code class="inline">LibraryItem.Method(self)</code>.</p>
+
+  <div class="code-box"><span class="kw">import</span> datetime
+
+<span class="kw">class</span> <span class="type">LibraryItem</span>:
+    <span class="kw">def</span> <span class="type">__init__</span>(self, t, a, i):
+        self.__Title = t
+        self.__Author_Artist = a
+        self.__ItemID = i
+        self.__OnLoan = <span class="type">False</span>
+        self.__DueDate = datetime.date.today()
+
+    <span class="kw">def</span> <span class="type">PrintDetails</span>(self):                  <span class="com"># Base class method</span>
+        <span class="type">print</span>(self.__Title, <span class="str">";"</span>, self.__Author_Artist, <span class="str">";"</span>, self.__ItemID, <span class="str">";"</span>, self.__OnLoan)
+
+<span class="kw">class</span> <span class="type">Book</span>(<span class="type">LibraryItem</span>):
+    <span class="kw">def</span> <span class="type">__init__</span>(self, t, a, i):
+        <span class="type">super</span>().__init__(t, a, i)            <span class="com"># Call superclass constructor</span>
+        self.__IsRequested = <span class="type">False</span>
+
+    <span class="kw">def</span> <span class="type">PrintDetails</span>(self):                  <span class="com"># Polymorphic override</span>
+        <span class="type">print</span>(<span class="str">"Book Details:"</span>)
+        <span class="type">super</span>().PrintDetails()
+        <span class="type">print</span>(<span class="str">"Requested:"</span>, self.__IsRequested)
+
+<span class="kw">class</span> <span class="type">CD</span>(<span class="type">LibraryItem</span>):
+    <span class="kw">def</span> <span class="type">__init__</span>(self, t, a, i, g=<span class="str">""</span>):
+        <span class="type">super</span>().__init__(t, a, i)
+        self.__Genre = g
+
+    <span class="kw">def</span> <span class="type">PrintDetails</span>(self):                  <span class="com"># Polymorphic override</span>
+        <span class="type">super</span>().PrintDetails()
+        <span class="type">print</span>(<span class="str">"Genre:"</span>, self.__Genre)</div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-card" id="sec-gc">
+  <div class="section-title"><span>5. Garbage Collection &amp; Memory Management</span> <span class="badge">27.06</span></div>
+  <p>Objects instantiated at runtime allocate space in dynamic heap memory. If objects that are no longer referenced by a program fail to release their memory, free RAM gradually exhausts &mdash; a bug called <strong>Memory Leakage</strong>.</p>
+
+  <div class="table-scroll">
+<table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 22%;">Language / Runtime</th>
+        <th style="width: 78%;">Automatic Garbage Collection Mechanism</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Python</strong></td><td>Uses a private heap managed automatically by the Python interpreter via reference counting and a cyclic garbage collector; programmers do not manually free objects.</td></tr>
+      <tr><td><strong>VB.NET</strong></td><td>The .NET Common Language Runtime (CLR) runs an automatic garbage collector that reclaims heap memory from unreferenced objects.</td></tr>
+      <tr><td><strong>Java</strong></td><td>The Java Virtual Machine (JVM) automatically tracks object reachability and deletes unused objects in the background.</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section-card" id="sec-contain">
+  <div class="section-title"><span>6. Containment (Aggregation)</span> <span class="badge">27.07 &bull; HAS-A Relationship</span></div>
+  <p>Unlike inheritance (which models an <strong>IS-A</strong> relationship, e.g. a <code class="inline">Book</code> <em>is a</em> <code class="inline">LibraryItem</code>), <strong>Containment (Aggregation)</strong> models a <strong>HAS-A</strong> relationship where one class contains attributes whose data type is <em>another class</em>. For example, a <code class="inline">Course</code> <em>has</em> up to 50 <code class="inline">Lesson</code> objects and an <code class="inline">Assessment</code> object (Worked Example 27.03).</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 740 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg">
+      <!-- Course Box -->
+      <rect x="245" y="12" width="250" height="72" rx="8" fill="#eef2ff" stroke="#312e81" stroke-width="2" />
+      <text x="370" y="34" fill="#312e81" font-size="13.5" font-weight="bold" text-anchor="middle">Course (Container Class)</text>
+      <line x1="245" y1="42" x2="495" y2="42" stroke="#312e81" />
+      <text x="260" y="59" fill="#475569" font-size="11">- CourseLesson : ARRAY OF Lesson</text>
+      <text x="260" y="75" fill="#475569" font-size="11">- CourseAssessment : Assessment</text>
+
+      <!-- Diamonds at Course (Aggregate side) -->
+      <line x1="295" y1="84" x2="180" y2="142" stroke="#0284c7" stroke-width="2" />
+      <polygon points="295,84 282,86 277,94 290,92" fill="#0284c7" stroke="#0284c7" />
+      <text x="195" y="110" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="end">0..50 (HAS-A)</text>
+
+      <line x1="445" y1="84" x2="560" y2="142" stroke="#0284c7" stroke-width="2" />
+      <polygon points="445,84 450,92 463,94 458,86" fill="#0284c7" stroke="#0284c7" />
+      <text x="545" y="110" font-size="11" font-weight="bold" fill="#0369a1" text-anchor="start">0..1 (HAS-A)</text>
+
+      <!-- Lesson Box -->
+      <rect x="40" y="142" width="280" height="54" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+      <text x="180" y="164" fill="#0369a1" font-size="13" font-weight="bold" text-anchor="middle">Lesson</text>
+      <text x="180" y="182" fill="#334155" font-size="10" text-anchor="middle">- LessonTitle, DurationMinutes, RequiresLab</text>
+
+      <!-- Assessment Box -->
+      <rect x="445" y="142" width="230" height="54" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+      <text x="560" y="164" fill="#0369a1" font-size="13" font-weight="bold" text-anchor="middle">Assessment</text>
+      <text x="560" y="182" fill="#475569" font-size="10.5" text-anchor="middle">- AssessmentTitle, MaxMarks</text>
+    </svg>
+    <div class="diagram-caption">Figure 27.3: UML Containment (Aggregation) Diagram &mdash; Diamond Points to the Container Class (<code>Course</code>)</div>
+  </div>
+
+  <div class="code-box"><span class="com"># Worked Example 27.03: Containment in Python</span>
+<span class="kw">class</span> <span class="type">Course</span>:
+    <span class="kw">def</span> <span class="type">__init__</span>(self, t, m):
+        self.__CourseTitle = t
+        self.__MaxStudents = m
+        self.__NumberOfLessons = <span class="num">0</span>
+        self.__CourseLesson = []             <span class="com"># Holds Lesson objects</span>
+        self.__CourseAssessment = <span class="type">None</span>       <span class="com"># Holds an Assessment object</span>
+
+    <span class="kw">def</span> <span class="type">AddLesson</span>(self, t, d, r):
+        self.__NumberOfLessons += <span class="num">1</span>
+        self.__CourseLesson.append(Lesson(t, d, r))
+
+    <span class="kw">def</span> <span class="type">AddAssessment</span>(self, t, m):
+        self.__CourseAssessment = Assessment(t, m)</div>
+</div>
+
+<!-- SECTION 7 -->
+<div class="section-card" id="sec-exam">
+  <div class="section-title"><span>7. Cambridge Exam Practice &amp; Mark Schemes</span> <span class="badge">9618 Exam Workout</span></div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q1')">
+      <span>Q1: Design a <code class="inline">BankAccount</code> superclass (<code class="inline">AccountHolderName</code>, <code class="inline">IBAN</code>) with subclasses <code class="inline">PersonalAccount</code> and <code class="inline">SavingsAccount</code>. Write Python code for <code class="inline">BankAccount</code>, state subclass additions, and name the OOP principle bundling attributes and methods. [8 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q1">
+      <p><strong>Examiner Mark Scheme (8 marks):</strong></p>
+      <div class="code-box"><span class="kw">class</span> <span class="type">BankAccount</span>:                          <span class="com"># [1] Superclass header + private attrs</span>
+    <span class="kw">def</span> <span class="type">__init__</span>(self, Name, IBAN):         <span class="com"># [1] Constructor</span>
+        self.__AccountHolderName = Name
+        self.__IBAN = IBAN
+    <span class="kw">def</span> <span class="type">SetAccountHolderName</span>(self, Name):   <span class="com"># [1] Setter</span>
+        self.__AccountHolderName = Name
+    <span class="kw">def</span> <span class="type">GetAccountHolderName</span>(self):         <span class="com"># [1] Getter</span>
+        <span class="kw">return</span> self.__AccountHolderName
+    <span class="kw">def</span> <span class="type">GetIBAN</span>(self):                      <span class="com"># [1] Getter</span>
+        <span class="kw">return</span> self.__IBAN</div>
+      <ul style="margin-left: 20px; margin-top: 6px;">
+        <li><strong><code class="inline">PersonalAccount</code> subclass (1 mark):</strong> Attributes <code class="inline">MonthlyFee</code>, <code class="inline">OverdraftLimit</code>, <code class="inline">Balance</code> + constructor/getters/setters/withdraw methods.</li>
+        <li><strong><code class="inline">SavingsAccount</code> subclass (1 mark):</strong> Attributes <code class="inline">InterestRate</code>, <code class="inline">Balance</code> + constructor/interest calculation methods.</li>
+        <li><strong>OOP Principle (1 mark):</strong> <strong>Encapsulation</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q2')">
+      <span>Q2: In <code class="inline">SeasonTicketHolder</code>, explain why attributes are declared <code class="inline">PRIVATE</code> and methods <code class="inline">PUBLIC</code>, and instantiate <code class="inline">NewCustomer</code> as a <code class="inline">ContractTicketHolder</code> ("A. Smith", "xyz@abc.xx", $10). [6 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q2">
+      <ul style="margin-left: 20px;">
+        <li><strong>Why attributes are PRIVATE (2 marks):</strong> To enforce encapsulation/data hiding so attributes can only be accessed or modified through the class's own methods, preventing accidental or unauthorized external corruption and allowing validation.</li>
+        <li><strong>Why methods are PUBLIC (2 marks):</strong> So they can be called from outside the class (main program or other objects) to provide a controlled interface to access/update the object's state.</li>
+        <li><strong>Instantiation Statement in Python (2 marks):</strong>
+          <div class="code-box">NewCustomer = <span class="type">ContractTicketHolder</span>(<span class="str">"A. Smith"</span>, <span class="str">"xyz@abc.xx"</span>, <span class="num">10</span>)</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q3')">
+      <span>Q3: <code class="inline">QueueClass</code> contains <code class="inline">Queue : ARRAY[0:50] OF NodeClass</code>, <code class="inline">Head</code>, and <code class="inline">Tail</code>. State the class relationship and implement Python code for <code class="inline">NodeClass</code>, <code class="inline">QueueClass.__init__</code>, and <code class="inline">JoinQueue</code>. [8 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q3">
+      <p><strong>Examiner Mark Scheme (8 marks):</strong></p>
+      <ul style="margin-left: 20px; margin-bottom: 8px;">
+        <li><strong>Relationship (1 mark):</strong> <strong>Containment (Aggregation)</strong> &mdash; <code class="inline">QueueClass</code> contains an array of <code class="inline">NodeClass</code> objects.</li>
+      </ul>
+      <div class="code-box"><span class="kw">class</span> <span class="type">NodeClass</span>:                             <span class="com"># [3] NodeClass + constructor + get/set</span>
+    <span class="kw">def</span> <span class="type">__init__</span>(self):
+        self.__Data = <span class="str">""</span>
+        self.__Pointer = -<span class="num">1</span>
+    <span class="kw">def</span> <span class="type">SetData</span>(self, d): self.__Data = d
+    <span class="kw">def</span> <span class="type">SetPointer</span>(self, x): self.__Pointer = x
+    <span class="kw">def</span> <span class="type">GetData</span>(self): <span class="kw">return</span> self.__Data
+    <span class="kw">def</span> <span class="type">GetPointer</span>(self): <span class="kw">return</span> self.__Pointer
+
+<span class="kw">class</span> <span class="type">QueueClass</span>:                            <span class="com"># [2] Constructor: array of 51 nodes, Head/Tail = -1</span>
+    <span class="kw">def</span> <span class="type">__init__</span>(self):
+        self.__Queue = [<span class="type">NodeClass</span>() <span class="kw">for</span> _ <span class="kw">in</span> <span class="type">range</span>(<span class="num">51</span>)]
+        self.__Head = -<span class="num">1</span>
+        self.__Tail = -<span class="num">1</span>
+
+    <span class="kw">def</span> <span class="type">JoinQueue</span>(self, NewItem):            <span class="com"># [2] Instantiate/update node &amp; Tail pointer</span>
+        <span class="kw">if</span> self.__Tail &lt; <span class="num">50</span>:
+            Node = <span class="type">NodeClass</span>()
+            Node.SetData(NewItem)
+            self.__Tail += <span class="num">1</span>
+            <span class="kw">if</span> self.__Head == -<span class="num">1</span>:
+                self.__Head = <span class="num">0</span>
+            self.__Queue[self.__Tail] = Node</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

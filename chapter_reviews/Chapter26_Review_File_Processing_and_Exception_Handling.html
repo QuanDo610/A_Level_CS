@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Chapter 26 Review: File Processing &amp; Exception Handling</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #0f766e;
+  --primary-dark: #064e3b;
+  --primary-light: #0d9488;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* HEADER */
+header { background: linear-gradient(135deg, #064e3b, #0f766e, #0284c7); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 6px; }
+
+/* TOC */
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list a { text-decoration: none; color: var(--primary); background: #f0fdfa; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #99f6e4; transition: all 0.2s; }
+.toc-list a:hover { background: var(--primary); color: white; }
+
+/* SECTIONS */
+.section-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 26px 28px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.section-title { font-size: 20px; font-weight: 700; color: var(--primary-dark); border-bottom: 2px solid #ccfbf1; padding-bottom: 8px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #ccfbf1; color: var(--primary-dark); font-weight: 700; text-transform: uppercase; }
+
+/* CALLOUTS */
+.callout { border-left: 4px solid var(--accent-cyan); background: #f0f9ff; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+.callout.exam-tip { border-left-color: var(--accent-red); background: #fef2f2; }
+.callout.concept { border-left-color: var(--accent-purple); background: #faf5ff; }
+.callout.success { border-left-color: var(--accent-green); background: #f0fdf4; }
+.callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+/* TABLES */
+table.data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; }
+table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+table.data-table th { background: #f1f5f9; color: var(--primary-dark); font-weight: 700; }
+table.data-table tr:nth-child(even) { background: #f8fafc; }
+
+/* GRID */
+.code-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin: 14px 0; }
+.code-label { font-size: 12.5px; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* DIAGRAM */
+.diagram-container { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; }
+.diagram-caption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+
+/* CODE BOX */
+.code-box {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: "Fira Code", "Courier New", Courier, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 16px 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap !important;
+  tab-size: 4;
+  margin: 8px 0 14px 0;
+  border: 1px solid #334155;
+}
+.kw { color: #f43f5e; font-weight: 700; }
+.type { color: #38bdf8; }
+.str { color: #34d399; }
+.num { color: #fbbf24; }
+.com { color: #94a3b8; font-style: italic; }
+.op { color: #c084fc; font-weight: 700; }
+code.inline { background: #f1f5f9; color: #0f172a; padding: 1px 6px; border-radius: 4px; font-family: "Fira Code", monospace; font-size: 12.5px; border: 1px solid #e2e8f0; }
+
+/* QUESTION TOGGLE */
+.q-box { border: 1px solid var(--border); border-radius: 8px; margin: 14px 0; overflow: hidden; }
+.q-header { background: #f8fafc; padding: 12px 18px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.q-header:hover { background: #f1f5f9; }
+.q-body { padding: 16px 18px; display: none; background: white; border-top: 1px solid var(--border); font-size: 13.5px; }
+.q-body.active { display: block; }
+.toggle-btn { font-size: 12px; background: var(--primary); color: white; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; margin-left: 12px; }
+</style>
+<script>
+function toggleAns(id) {
+  var el = document.getElementById(id);
+  if (el.classList.contains("active")) { el.classList.remove("active"); }
+  else { el.classList.add("active"); }
+}
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    });
+  }
+}
+</script>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Chapter 26: File Processing and Exception Handling</h1>
+  <div class="header-meta">
+    <span class="meta-tag">Syllabus: Cambridge International A Level Computer Science (9618)</span>
+    <span class="meta-tag">Paper: Paper 3 &amp; Paper 4 (Further Problem-Solving &amp; Programming)</span>
+    <span class="meta-tag">Candidate: Mai Đăng Thành (A* Candidate)</span>
+    <span class="meta-tag">Core Topics: User-Defined Records, Sequential &amp; Random Binary Files, Python pickle &amp; Try/Except Handling</span>
+  </div>
+</header>
+
+<div class="toc-box">
+  <div class="toc-title">Quick Navigation Menu:</div>
+  <ul class="toc-list">
+    <li><a href="#sec-records">1. User-Defined Records (26.01)</a></li>
+    <li><a href="#sec-modes">2. File Processing Modes &amp; Operations (26.02)</a></li>
+    <li><a href="#sec-seq-rand">3. Sequential vs Random-Access Binary Files</a></li>
+    <li><a href="#sec-exceptions">4. Exception Handling (26.03)</a></li>
+    <li><a href="#sec-hashing">5. Hashing &amp; Binary File Integration</a></li>
+    <li><a href="#sec-exam">6. Cambridge Exam Practice &amp; Mark Schemes</a></li>
+  </ul>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section-card" id="sec-records">
+  <div class="section-title"><span>1. User-Defined Records</span> <span class="badge">26.01 &bull; 9618.4.3</span></div>
+  <p>A <strong>Record</strong> is a composite user-defined data type that groups multiple related fields of potentially different data types under one identifier. Records are fundamental for storing structured entities (such as vehicles, customers, or products) in memory arrays and binary files.</p>
+
+  <div class="callout concept">
+    <div class="callout-title">Worked Example 26.01: CarRecord Structure &amp; Array Declaration</div>
+    <p>Each car record stores five heterogeneous fields, with <code class="inline">VehicleID</code> acting as the unique <strong>record key</strong>. Note that <strong>Python does not have a built-in record keyword</strong>; instead, Cambridge 9618 defines a Python <code class="inline">class</code> containing only an <code class="inline">__init__</code> constructor to initialize all fields.</p>
+  </div>
+
+  <div class="code-grid">
+    <div>
+      <div class="code-label">Cambridge 9618 Pseudocode</div>
+      <div class="code-box"><span class="kw">TYPE</span> <span class="type">CarRecord</span>
+    <span class="kw">DECLARE</span> VehicleID          : <span class="type">STRING</span>   <span class="com">// Unique record key</span>
+    <span class="kw">DECLARE</span> Registration       : <span class="type">STRING</span>
+    <span class="kw">DECLARE</span> DateOfRegistration : <span class="type">DATE</span>
+    <span class="kw">DECLARE</span> EngineSize         : <span class="type">INTEGER</span>
+    <span class="kw">DECLARE</span> PurchasePrice      : <span class="type">CURRENCY</span>
+<span class="kw">ENDTYPE</span>
+
+<span class="com">// Single record variable</span>
+<span class="kw">DECLARE</span> ThisCar : <span class="type">CarRecord</span>
+ThisCar.EngineSize &larr; <span class="num">2500</span>
+
+<span class="com">// Array of 100 records</span>
+<span class="kw">DECLARE</span> Car : <span class="type">ARRAY</span>[<span class="num">1</span>:<span class="num">100</span>] <span class="kw">OF</span> <span class="type">CarRecord</span>
+Car[<span class="num">2</span>].EngineSize &larr; <span class="num">2500</span></div>
+    </div>
+    <div>
+      <div class="code-label">Python Implementation (Class-as-Record)</div>
+      <div class="code-box"><span class="kw">class</span> <span class="type">CarRecord</span>:
+    <span class="kw">def</span> <span class="type">__init__</span>(self):
+        self.VehicleID = <span class="str">""</span>
+        self.Registration = <span class="str">""</span>
+        self.DateOfRegistration = <span class="type">None</span>
+        self.EngineSize = <span class="num">0</span>
+        self.PurchasePrice = <span class="num">0.00</span>
+
+<span class="com"># Instantiate a single car record</span>
+ThisCar = <span class="type">CarRecord</span>()
+ThisCar.EngineSize = <span class="num">2500</span>
+
+<span class="com"># Create a list (array) of 100 independent CarRecord objects</span>
+Car = [<span class="type">CarRecord</span>() <span class="kw">for</span> i <span class="kw">in</span> <span class="type">range</span>(<span class="num">100</span>)]
+Car[<span class="num">1</span>].EngineSize = <span class="num">2500</span>  <span class="com"># 2nd car (0-based indexing)</span></div>
+    </div>
+  </div>
+
+  <div class="callout exam-tip">
+    <div class="callout-title">Examiner Warning: Python List Multiplication Trap</div>
+    Never write <code class="inline">Car = [CarRecord()] * 100</code>! That creates 100 references pointing to the <em>exact same object</em> in memory, so editing <code class="inline">Car[1].EngineSize</code> would overwrite all 100 elements. Always use a list comprehension: <code class="inline">[CarRecord() for i in range(100)]</code>.
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-card" id="sec-modes">
+  <div class="section-title"><span>2. File Processing Modes &amp; Operations</span> <span class="badge">26.02 &bull; Table 26.01</span></div>
+  <p>Text files (covered in Chapter 13) only permit writing strings serially or sequentially. To store structured <strong>records</strong> cleanly and support direct random access, we use <strong>binary files</strong>.</p>
+
+  <div class="table-scroll">
+<table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 45%;">Structured English Action</th>
+        <th style="width: 55%;">Cambridge 9618 Pseudocode</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Create a file and open it for writing (overwrites existing)</td><td><code class="inline">OPENFILE &lt;filename&gt; FOR WRITE</code></td></tr>
+      <tr><td>Open a file in append mode (writes to end)</td><td><code class="inline">OPENFILE &lt;filename&gt; FOR APPEND</code></td></tr>
+      <tr><td>Open a file for reading sequentially from start</td><td><code class="inline">OPENFILE &lt;filename&gt; FOR READ</code></td></tr>
+      <tr><td>Open a binary file for random (direct) access</td><td><code class="inline">OPENFILE &lt;filename&gt; FOR RANDOM</code></td></tr>
+      <tr><td>Close an open file channel</td><td><code class="inline">CLOSEFILE &lt;filename&gt;</code></td></tr>
+      <tr><td>Write a record to a binary file</td><td><code class="inline">PUTRECORD &lt;filename&gt;, &lt;identifier&gt;</code></td></tr>
+      <tr><td>Read a record from a binary file</td><td><code class="inline">GETRECORD &lt;filename&gt;, &lt;identifier&gt;</code></td></tr>
+      <tr><td>Move file pointer to a specific disk address within the file</td><td><code class="inline">SEEK &lt;filename&gt;, &lt;address&gt;</code></td></tr>
+      <tr><td>Test whether the end of file has been reached</td><td><code class="inline">EOF(&lt;filename&gt;)</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+  <div class="table-scroll">
+<table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 22%;">File Type / Access</th>
+        <th style="width: 43%;">How Records Are Stored &amp; Accessed</th>
+        <th style="width: 35%;">Appropriate Use Cases</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Serial File</strong></td>
+        <td>Records appended chronologically in order of arrival (unsorted). Search requires linear scan.</td>
+        <td>Transaction logs, audit trails, sensor event streams.</td>
+      </tr>
+      <tr>
+        <td><strong>Sequential File</strong></td>
+        <td>Records stored in sorted order based on a <strong>key field</strong> (e.g. <code class="inline">VehicleID</code>). Read/written in order from record 1 to $N$.</td>
+        <td>Batch payroll processing, backing up/restoring full arrays of records to/from disk.</td>
+      </tr>
+      <tr>
+        <td><strong>Random (Direct-Access) File</strong></td>
+        <td>Record disk address computed directly from key via a <strong>hash function</strong>. <code class="inline">SEEK</code> jumps directly to byte position without scanning prior records.</td>
+        <td>Real-time lookup systems: airline reservations, customer POS terminals, instant bank lookups.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section-card" id="sec-seq-rand">
+  <div class="section-title"><span>3. Sequential vs Random-Access Binary Files (Pseudocode &amp; Python)</span> <span class="badge">26.02 &bull; Paper 4</span></div>
+  <p>In Python, binary object serialization uses the <code class="inline">pickle</code> module (<code class="inline">pickle.dump()</code> to write a record object and <code class="inline">pickle.load()</code> to reconstruct it). When using random access, <code class="inline">SEEK</code> positions the file pointer at the exact byte offset calculated by the hash function; after <code class="inline">PUTRECORD</code> or <code class="inline">GETRECORD</code> completes, the pointer automatically advances to the start of the next record.</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 760 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="seqArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0f766e" />
+        </marker>
+        <marker id="randArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed" />
+        </marker>
+      </defs>
+
+      <!-- Top: Sequential Access -->
+      <rect x="20" y="12" width="720" height="92" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" />
+      <text x="35" y="33" font-size="12.5" font-weight="bold" fill="#064e3b">A. SEQUENTIAL ACCESS (FOR READ / FOR WRITE): Linear Scan from Start</text>
+
+      <rect x="40" y="48" width="95" height="40" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" />
+      <text x="87" y="72" font-size="11.5" font-weight="bold" text-anchor="middle">Record 1</text>
+      <path d="M 135 68 L 165 68" stroke="#0f766e" stroke-width="2" marker-end="url(#seqArr)" />
+
+      <rect x="172" y="48" width="95" height="40" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" />
+      <text x="219" y="72" font-size="11.5" font-weight="bold" text-anchor="middle">Record 2</text>
+      <path d="M 267 68 L 297 68" stroke="#0f766e" stroke-width="2" marker-end="url(#seqArr)" />
+
+      <rect x="304" y="48" width="95" height="40" rx="5" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" />
+      <text x="351" y="72" font-size="11.5" font-weight="bold" text-anchor="middle">Record 3</text>
+      <path d="M 399 68 L 429 68" stroke="#0f766e" stroke-width="2" marker-end="url(#seqArr)" />
+
+      <rect x="436" y="48" width="110" height="40" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+      <text x="491" y="66" font-size="11" font-weight="bold" fill="#064e3b" text-anchor="middle">Target Record</text>
+      <text x="491" y="80" font-size="9.5" fill="#0f766e" text-anchor="middle">Reached at O(n)</text>
+
+      <rect x="575" y="48" width="145" height="40" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+      <text x="647" y="66" font-size="10.5" font-weight="bold" fill="#991b1b" text-anchor="middle">EOF() / EOFError</text>
+      <text x="647" y="80" font-size="9.5" fill="#7f1d1d" text-anchor="middle">Stop loop cleanly</text>
+
+      <!-- Bottom: Random Access -->
+      <rect x="20" y="120" width="720" height="112" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5" />
+      <text x="35" y="141" font-size="12.5" font-weight="bold" fill="#5b21b6">B. RANDOM / DIRECT ACCESS (FOR RANDOM): O(1) Direct Jump via Hash + SEEK</text>
+
+      <rect x="40" y="160" width="115" height="48" rx="5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5" />
+      <text x="97" y="180" font-size="11" font-weight="bold" fill="#3b0764" text-anchor="middle">Record Key</text>
+      <text x="97" y="196" font-size="10" fill="#64748b" text-anchor="middle">e.g. VehicleID</text>
+
+      <path d="M 155 184 L 195 184" stroke="#7c3aed" stroke-width="2" marker-end="url(#randArr)" />
+
+      <rect x="202" y="156" width="160" height="56" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="2" />
+      <text x="282" y="176" font-size="11" font-weight="bold" fill="#4c1d95" text-anchor="middle">Hash(Key) Function</text>
+      <text x="282" y="192" font-size="10" fill="#5b21b6" text-anchor="middle">Byte Offset Formula:</text>
+      <text x="282" y="206" font-size="10" font-weight="bold" fill="#4c1d95" text-anchor="middle">(n - 1) * Size + 1</text>
+
+      <path d="M 362 184 L 415 184" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#randArr)" />
+      <text x="388" y="174" font-size="10" font-weight="bold" fill="#7c3aed" text-anchor="middle">SEEK</text>
+
+      <!-- Disk slots -->
+      <rect x="424" y="162" width="56" height="44" rx="4" fill="#f1f5f9" stroke="#94a3b8" />
+      <text x="452" y="188" font-size="10" fill="#64748b" text-anchor="middle">Slot 1</text>
+      <rect x="486" y="162" width="56" height="44" rx="4" fill="#f1f5f9" stroke="#94a3b8" />
+      <text x="514" y="188" font-size="10" fill="#64748b" text-anchor="middle">Slot 2</text>
+      <rect x="548" y="158" width="110" height="52" rx="5" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2.5" />
+      <text x="603" y="179" font-size="11" font-weight="bold" fill="#4c1d95" text-anchor="middle">Target Slot n</text>
+      <text x="603" y="196" font-size="9.5" fill="#5b21b6" text-anchor="middle">PUT / GETRECORD</text>
+      <rect x="664" y="162" width="56" height="44" rx="4" fill="#f1f5f9" stroke="#94a3b8" />
+      <text x="692" y="188" font-size="10" fill="#64748b" text-anchor="middle">Slot 4</text>
+    </svg>
+    <div class="diagram-caption">Figure 26.1: Sequential Record Scan vs Direct Random-Access File Addressing</div>
+  </div>
+
+  <div class="callout concept">
+    <div class="callout-title">Byte-Offset Addressing Formula in Random-Access Files</div>
+    In Python (and VB.NET), <code class="inline">file.seek(Address)</code> jumps by a number of <strong>bytes</strong>, not record counts. Therefore, the hash function must account for the fixed record size in bytes. If each record occupies $58\text{ bytes}$, the $n^{\text{th}}$ record slot starts at byte position:
+    $$\text{Address}(n) = (n - 1) \times 58 + 1$$
+    <em>(Or $(n - 1) \times \text{RecordSize}$ in 0-indexed byte offsets; Cambridge's textbook example uses $(n - 1) \times 58 + 1$ for 1-based record slot $n$, putting slot 2 at byte $59$.)</em>
+  </div>
+
+  <div class="code-grid">
+    <div>
+      <div class="code-label">Sequential Binary File: Pseudocode vs Python</div>
+      <div class="code-box"><span class="com">// --- Pseudocode: Save &amp; Restore Array ---</span>
+<span class="kw">OPENFILE</span> <span class="str">"CarFile.DAT"</span> <span class="kw">FOR WRITE</span>
+<span class="kw">FOR</span> i &larr; <span class="num">1</span> <span class="kw">TO</span> MaxRecords
+    <span class="kw">PUTRECORD</span> <span class="str">"CarFile.DAT"</span>, Car[i]
+<span class="kw">NEXT</span> i
+<span class="kw">CLOSEFILE</span> <span class="str">"CarFile.DAT"</span>
+
+<span class="com"># --- Python using pickle (rb / wb) ---</span>
+<span class="kw">import</span> pickle
+
+<span class="com"># Save array of 100 CarRecord objects</span>
+CarFile = <span class="type">open</span>(<span class="str">"CarFile.DAT"</span>, <span class="str">"wb"</span>)
+<span class="kw">for</span> i <span class="kw">in</span> <span class="type">range</span>(<span class="num">100</span>):
+    pickle.dump(Car[i], CarFile)
+CarFile.close()
+
+<span class="com"># Restore records safely until EOF</span>
+CarFile = <span class="type">open</span>(<span class="str">"CarFile.DAT"</span>, <span class="str">"rb"</span>)
+Car = []
+<span class="kw">try</span>:
+    <span class="kw">while True</span>:
+        Car.append(pickle.load(CarFile))
+<span class="kw">except</span> <span class="type">EOFError</span>:
+    CarFile.close()</div>
+    </div>
+    <div>
+      <div class="code-label">Random-Access Binary File: Pseudocode vs Python</div>
+      <div class="code-box"><span class="com">// --- Pseudocode: Random Save &amp; Retrieve ---</span>
+<span class="kw">OPENFILE</span> <span class="str">"CarFile.DAT"</span> <span class="kw">FOR RANDOM</span>
+Address &larr; Hash(ThisCar.VehicleID)
+<span class="kw">SEEK</span> <span class="str">"CarFile.DAT"</span>, Address
+<span class="kw">PUTRECORD</span> <span class="str">"CarFile.DAT"</span>, ThisCar
+<span class="kw">CLOSEFILE</span> <span class="str">"CarFile.DAT"</span>
+
+<span class="com"># --- Python Random Save &amp; Retrieve ---</span>
+<span class="kw">import</span> pickle
+
+<span class="com"># Save record directly at hashed byte offset</span>
+CarFile = <span class="type">open</span>(<span class="str">"CarFile.DAT"</span>, <span class="str">"rb+"</span>)
+Address = Hash(ThisCar.VehicleID)
+CarFile.seek(Address)
+pickle.dump(ThisCar, CarFile)
+CarFile.close()
+
+<span class="com"># Retrieve record by VehicleID</span>
+CarFile = <span class="type">open</span>(<span class="str">"CarFile.DAT"</span>, <span class="str">"rb"</span>)
+Address = Hash(VehicleID)
+CarFile.seek(Address)
+ThisCar = pickle.load(CarFile)
+CarFile.close()</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section-card" id="sec-exceptions">
+  <div class="section-title"><span>4. Exception Handling</span> <span class="badge">26.03 &bull; Defensive Programming</span></div>
+  <p>A <strong>run-time error</strong> occurs while a program is executing (such as dividing by zero, reading past the end of a file, indexing out of bounds, or opening a non-existent file). Without protection, the program crashes abruptly. An <strong>Exception</strong> is an object/signal representing that run-time error, which can be caught and resolved cleanly using an <strong>Exception Handler</strong> (<code class="inline">TRY ... EXCEPT ... FINALLY</code>).</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 740 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="okArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+        </marker>
+        <marker id="errArr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+        </marker>
+      </defs>
+
+      <!-- TRY block -->
+      <rect x="30" y="65" width="150" height="65" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+      <text x="105" y="92" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">TRY Block</text>
+      <text x="105" y="112" font-size="10.5" fill="#475569" text-anchor="middle">Risky code executes</text>
+
+      <!-- Normal Path -->
+      <path d="M 180 82 L 420 82" stroke="#059669" stroke-width="2" marker-end="url(#okArr)" />
+      <text x="300" y="73" font-size="11" font-weight="bold" fill="#059669" text-anchor="middle">No Error (Normal Flow)</text>
+
+      <!-- Error Path -->
+      <path d="M 180 112 L 225 148 L 245 148" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#errArr)" />
+      <text x="175" y="148" font-size="10.5" font-weight="bold" fill="#dc2626" text-anchor="end">Exception Raised</text>
+
+      <!-- EXCEPT block -->
+      <rect x="242" y="118" width="166" height="60" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+      <text x="325" y="143" font-size="12.5" font-weight="bold" fill="#991b1b" text-anchor="middle">EXCEPT Block</text>
+      <text x="325" y="161" font-size="10" fill="#7f1d1d" text-anchor="middle">Catches &amp; handles error</text>
+
+      <path d="M 408 148 L 450 115" stroke="#dc2626" stroke-width="2" marker-end="url(#okArr)" />
+
+      <!-- FINALLY block -->
+      <rect x="428" y="62" width="160" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+      <text x="508" y="88" font-size="12.5" font-weight="bold" fill="#92400e" text-anchor="middle">FINALLY Block</text>
+      <text x="508" y="106" font-size="10" fill="#78350f" text-anchor="middle">ALWAYS executes</text>
+      <text x="508" y="121" font-size="9.5" fill="#78350f" text-anchor="middle">(e.g. close files/cleanup)</text>
+
+      <path d="M 588 98 L 625 98" stroke="#059669" stroke-width="2" marker-end="url(#okArr)" />
+
+      <!-- Continue -->
+      <rect x="632" y="70" width="90" height="56" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+      <text x="677" y="95" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Graceful</text>
+      <text x="677" y="111" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">Continue</text>
+    </svg>
+    <div class="diagram-caption">Figure 26.2: Exception Handling Execution Flow (TRY &rarr; EXCEPT &rarr; FINALLY)</div>
+  </div>
+
+  <div class="code-grid">
+    <div>
+      <div class="code-label">Pseudocode Exception Syntax</div>
+      <div class="code-box"><span class="kw">TRY</span>
+    &lt;statementsA&gt;         <span class="com">// Code that may raise error</span>
+<span class="kw">EXCEPT</span>
+    &lt;statementsB&gt;         <span class="com">// Handler executed on error</span>
+<span class="kw">FINALLY</span>
+    &lt;cleanupStatements&gt;   <span class="com">// Always runs (optional)</span>
+<span class="kw">ENDTRY</span></div>
+    </div>
+    <div>
+      <div class="code-label">Python Input Validation (Worked Example 26.04)</div>
+      <div class="code-box">NumberString = <span class="type">input</span>(<span class="str">"Enter an integer: "</span>)
+<span class="kw">try</span>:
+    n = <span class="type">int</span>(NumberString)
+    <span class="type">print</span>(n)
+<span class="kw">except</span> <span class="type">ValueError</span>:
+    <span class="type">print</span>(<span class="str">"This was not an integer"</span>)
+<span class="kw">finally</span>:
+    <span class="type">print</span>(<span class="str">"Input attempt completed."</span>)</div>
+    </div>
+  </div>
+
+  <div class="table-scroll">
+<table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 26%;">Python Exception</th>
+        <th style="width: 44%;">Cause / Trigger Condition</th>
+        <th style="width: 30%;">Java Equivalent (Textbook)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code class="inline">IOError</code> / <code class="inline">FileNotFoundError</code></td><td>File cannot be opened, is missing, or disk read/write fails.</td><td><code class="inline">IOException</code></td></tr>
+      <tr><td><code class="inline">EOFError</code></td><td>File-read operation (<code class="inline">pickle.load</code> / <code class="inline">input()</code>) hits End Of File.</td><td><code class="inline">EOFException</code></td></tr>
+      <tr><td><code class="inline">ValueError</code></td><td>Built-in function receives correct type but invalid value (e.g. <code class="inline">int("abc")</code>).</td><td><code class="inline">NumberFormatException</code></td></tr>
+      <tr><td><code class="inline">ZeroDivisionError</code></td><td>Attempted division or modulo by zero.</td><td><code class="inline">ArithmeticException</code></td></tr>
+      <tr><td><code class="inline">ImportError</code></td><td>Python cannot locate an imported module/library.</td><td>&mdash;</td></tr>
+      <tr><td><code class="inline">KeyboardInterrupt</code></td><td>User presses <code class="inline">Ctrl+C</code> / interrupt key during execution.</td><td>&mdash;</td></tr>
+      <tr><td><code class="inline">IndexError</code></td><td>Sequence subscript is out of valid array range.</td><td><code class="inline">ArrayIndexOutOfBoundsException</code></td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-card" id="sec-hashing">
+  <div class="section-title"><span>5. Paper 4 Pattern: Hash Table Array + Binary Persistence</span> <span class="badge">Exam Pattern</span></div>
+  <p>A signature Paper 4 / Textbook Chapter 26 exam problem combines an in-memory <strong>Hash Table of Records</strong> (using linear probing for collisions) with <strong>Sequential Binary File persistence</strong> (<code class="inline">CustomerData.DAT</code>).</p>
+
+  <div class="code-box"><span class="com"># Complete Python Pattern: CustomerRecord Hash Table + Pickle Persistence</span>
+<span class="kw">import</span> pickle
+
+<span class="kw">class</span> <span class="type">CustomerRecord</span>:
+    <span class="kw">def</span> <span class="type">__init__</span>(self):
+        self.CustomerID = <span class="num">0</span>          <span class="com"># 0 indicates empty slot (valid: 100001..999999)</span>
+        self.Name = <span class="str">""</span>               <span class="com"># 30 characters</span>
+        self.Telephone = <span class="str">""</span>          <span class="com"># 14 characters</span>
+        self.OrderValue = <span class="num">0.00</span>
+
+CustomerData = [<span class="type">CustomerRecord</span>() <span class="kw">for</span> _ <span class="kw">in</span> <span class="type">range</span>(<span class="num">1000</span>)]
+
+<span class="kw">def</span> <span class="type">Hash</span>(CustomerID: <span class="type">int</span>) -&gt; <span class="type">int</span>:
+    <span class="kw">return</span> CustomerID % <span class="num">1000</span>
+
+<span class="kw">def</span> <span class="type">AddRecord</span>(Customer: <span class="type">CustomerRecord</span>) -&gt; <span class="type">None</span>:
+    Index = <span class="type">Hash</span>(Customer.CustomerID)
+    StartIndex = Index
+    <span class="kw">while</span> CustomerData[Index].CustomerID != <span class="num">0</span>:
+        Index = (Index + <span class="num">1</span>) % <span class="num">1000</span>   <span class="com"># Linear probing with wrap-around</span>
+        <span class="kw">if</span> Index == StartIndex:
+            <span class="type">print</span>(<span class="str">"Hash table is full!"</span>)
+            <span class="kw">return</span>
+    CustomerData[Index] = Customer
+
+<span class="kw">def</span> <span class="type">SaveTableToFile</span>() -&gt; <span class="type">None</span>:
+    <span class="kw">try</span>:
+        <span class="kw">with</span> <span class="type">open</span>(<span class="str">"CustomerData.DAT"</span>, <span class="str">"wb"</span>) <span class="kw">as</span> FileHandle:
+            <span class="kw">for</span> i <span class="kw">in</span> <span class="type">range</span>(<span class="num">1000</span>):
+                pickle.dump(CustomerData[i], FileHandle)
+    <span class="kw">except</span> <span class="type">IOError</span>:
+        <span class="type">print</span>(<span class="str">"Error writing to CustomerData.DAT"</span>)</div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section-card" id="sec-exam">
+  <div class="section-title"><span>6. Cambridge Exam Practice &amp; Mark Schemes</span> <span class="badge">9618 Exam Workout</span></div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q1')">
+      <span>Q1: Declare <code class="inline">CustomerRecord</code> (ID, 30-char Name, 14-char Telephone, TotalOrders), array <code class="inline">CustomerData[0:999]</code>, and <code class="inline">Hash(CustomerID)</code> in Python. [5 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q1">
+      <p><strong>Examiner Mark Scheme (5 marks):</strong></p>
+      <div class="code-box"><span class="kw">class</span> <span class="type">CustomerRecord</span>:                         <span class="com"># [1] Class header</span>
+    <span class="kw">def</span> <span class="type">__init__</span>(self):                       <span class="com"># [1] Constructor initializing 4 fields</span>
+        self.CustomerID = <span class="num">0</span>
+        self.Name = <span class="str">""</span>
+        self.Telephone = <span class="str">""</span>
+        self.TotalOrders = <span class="num">0.00</span>
+
+CustomerData = [<span class="type">CustomerRecord</span>() <span class="kw">for</span> i <span class="kw">in</span> <span class="type">range</span>(<span class="num">1000</span>)]  <span class="com"># [1] Array/list of 1000 objects</span>
+
+<span class="kw">def</span> <span class="type">Hash</span>(CustomerID):                         <span class="com"># [1] Function header</span>
+    Address = CustomerID % <span class="num">1000</span>               <span class="com"># [1] Correct MOD 1000 &amp; return</span>
+    <span class="kw">return</span> Address</div>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q2')">
+      <span>Q2: Instead of an in-memory hash table, a company decides to store customer records directly in a random-access binary file. Explain four changes required in the program. [4 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q2">
+      <p><strong>Examiner Mark Scheme (1 mark per point, max 4):</strong></p>
+      <ul style="margin-left: 20px;">
+        <li>Open the file in <strong>random access mode</strong> (<code class="inline">OPENFILE ... FOR RANDOM</code> / <code class="inline">"rb+"</code>) instead of loading into a 1000-element array. [1]</li>
+        <li>Modify the <code class="inline">Hash</code> function to multiply by the <strong>fixed record size in bytes</strong> so it returns an accurate byte offset address. [1]</li>
+        <li>Use <code class="inline">SEEK</code> (<code class="inline">file.seek(Address)</code>) to move the file pointer directly to the hashed byte location before reading or writing. [1]</li>
+        <li>Use <code class="inline">PUTRECORD</code> / <code class="inline">GETRECORD</code> (or <code class="inline">pickle.dump</code> / <code class="inline">pickle.load</code> with fixed-length padded strings) directly on disk, and remove the array save/restore subroutines. [1]</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q3')">
+      <span>Q3: Rewrite the following pseudocode in Python with exception handling so entering a non-existent filename does not crash the program: <code class="inline">OUTPUT "Which file do you want to use?"; INPUT FileName; OPENFILE FileName FOR RANDOM</code> [4 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q3">
+      <p><strong>Examiner Mark Scheme (4 marks):</strong></p>
+      <div class="code-box">FileName = <span class="type">input</span>(<span class="str">"Which file do you want to use? "</span>)  <span class="com"># [1] Prompt &amp; input</span>
+<span class="kw">try</span>:                                                <span class="com"># [1] Try block around open</span>
+    FileHandle = <span class="type">open</span>(FileName, <span class="str">"rb+"</span>)              <span class="com"># [1] Random/binary read+write mode</span>
+<span class="kw">except</span> <span class="type">IOError</span>:                                     <span class="com"># [1] Catch FileNotFoundError/IOError</span>
+    <span class="type">print</span>(<span class="str">"Error: File does not exist."</span>)</div>
+      <p style="margin-top:6px;"><em>Note: Catching <code class="inline">FileNotFoundError</code>, <code class="inline">IOError</code>, or <code class="inline">OSError</code> are all awarded full credit in Python. Adding a <code class="inline">while</code> retry loop is also good practice.</em></p>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

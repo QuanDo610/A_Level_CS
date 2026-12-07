@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge A Level 9618 - Chapter 16 Review: Data Representation</title>
@@ -69,6 +72,69 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 /* VISUAL DIAGRAM */
 .diagram-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 18px; margin: 16px 0; text-align: center; }
 </style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 <div class="container">
@@ -118,7 +184,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
   <div class="card" id="sec2">
     <h2>2. Non-Composite vs Composite Data Types</h2>
     
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th style="width: 25%;">Category</th>
         <th style="width: 35%;">Definition & Mechanism</th>
@@ -181,6 +248,7 @@ ENDIF</div>
         </td>
       </tr>
     </table>
+</div>
   </div>
 
   <!-- SECTION 3 -->
@@ -193,7 +261,8 @@ ENDIF</div>
       • <strong>File Access:</strong> The software method used to locate and retrieve specific records from the file.
     </div>
 
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>File Organisation</th>
         <th>Physical Structure on Disk</th>
@@ -242,6 +311,7 @@ ENDIF</div>
         </td>
       </tr>
     </table>
+</div>
 
     <h3>Hashing Algorithms and Collision Handling</h3>
     <div class="callout-purple">
@@ -287,7 +357,8 @@ ENDIF</div>
     </div>
 
     <h3>Trade-Off: Mantissa Bits vs Exponent Bits</h3>
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Design Modification</th>
         <th>Impact on Range</th>
@@ -307,6 +378,7 @@ ENDIF</div>
         <td>Larger powers of 2 allow representing vastly larger or smaller numbers, but fewer fractional bits mean precision/accuracy is sacrificed.</td>
       </tr>
     </table>
+</div>
   </div>
 
   <!-- SECTION 5 -->
@@ -444,12 +516,13 @@ function renderAllMath() {
   if (window.renderMathInElement) {
     renderMathInElement(document.body, {
       delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '\\[', right: '\\]', display: true},
-        {left: '\\(', right: '\\)', display: false},
-        {left: '$', right: '$', display: false}
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
       ],
-      throwOnError: false
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
     });
   }
 }

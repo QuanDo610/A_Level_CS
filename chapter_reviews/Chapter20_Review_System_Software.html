@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge A Level 9618 - Chapter 20 Review: System Software</title>
@@ -86,12 +89,79 @@ function renderAllMath() {
     renderMathInElement(document.body, {
       delimiters: [
         {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
         {left: "$", right: "$", display: false}
-      ]
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
     });
   }
 }
 </script>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 <div class="container">
@@ -126,33 +196,34 @@ function renderAllMath() {
   <p>An <strong>Operating System (OS)</strong> is a suite of programs that manages computer hardware resources and provides common services for application software, acting as an abstraction layer between user applications and the bare physical hardware.</p>
   
   <div class="diagram-container">
-    <svg viewBox="0 0 760 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 820 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="hwGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
-        <linearGradient id="kernGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
-        <linearGradient id="osUtilGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
-        <linearGradient id="appGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#10b981"/></linearGradient>
-        <linearGradient id="userGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+        <linearGradient id="kernGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+        <linearGradient id="osUtilGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0369a1"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+        <linearGradient id="appGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#047857"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+        <linearGradient id="userGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
       </defs>
-      <rect x="30" y="160" width="700" height="36" rx="6" fill="url(#hwGrad)" />
-      <text x="380" y="183" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Layer 0: Physical Hardware (CPU, RAM, Storage, GPU, I/O Controllers)</text>
+      <rect x="20" y="162" width="780" height="36" rx="6" fill="url(#hwGrad)" />
+      <text x="410" y="185" fill="#ffffff" font-size="12.5" font-weight="bold" text-anchor="middle">Layer 0: Physical Hardware (CPU, RAM, Storage, GPU, I/O Controllers)</text>
       
-      <rect x="60" y="120" width="640" height="34" rx="6" fill="url(#kernGrad)" />
-      <text x="380" y="142" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Layer 1: OS Kernel (Process Scheduler, Memory Pager, Interrupt Handler, Hardware Drivers)</text>
+      <rect x="45" y="122" width="730" height="34" rx="6" fill="url(#kernGrad)" />
+      <text x="410" y="144" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Layer 1: OS Kernel (Process Scheduler, Memory Pager, Interrupt Handler, Hardware Drivers)</text>
       
-      <rect x="90" y="80" width="580" height="34" rx="6" fill="url(#osUtilGrad)" />
-      <text x="380" y="102" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Layer 2: OS Services & Shell / System Call API (File System Manager, Device Drivers, GUI / CLI)</text>
+      <rect x="70" y="82" width="680" height="34" rx="6" fill="url(#osUtilGrad)" />
+      <text x="410" y="104" fill="#ffffff" font-size="11.5" font-weight="bold" text-anchor="middle">Layer 2: OS Services &amp; Shell / System Call API (File System Manager, Device Drivers, GUI / CLI)</text>
       
-      <rect x="120" y="42" width="520" height="32" rx="6" fill="url(#appGrad)" />
-      <text x="380" y="63" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Layer 3: User Applications (Web Browser, IDE, Database, Compiler)</text>
+      <rect x="105" y="44" width="610" height="32" rx="6" fill="url(#appGrad)" />
+      <text x="410" y="65" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Layer 3: User Applications (Web Browser, IDE, Database, Compiler)</text>
       
-      <rect x="160" y="6" width="440" height="30" rx="6" fill="url(#userGrad)" />
-      <text x="380" y="26" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">Layer 4: End User (Human Operator / Client Script)</text>
+      <rect x="155" y="8" width="510" height="30" rx="6" fill="url(#userGrad)" />
+      <text x="410" y="28" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Layer 4: End User (Human Operator / Client Script)</text>
     </svg>
     <div class="diagram-caption">Figure 20.1: Layered Architecture of an Operating System</div>
   </div>
 
-  <table class="data-table">
+  <div class="table-scroll">
+<table class="data-table">
     <thead>
       <tr>
         <th style="width: 28%;">Architecture Approach</th>
@@ -173,6 +244,7 @@ function renderAllMath() {
       </tr>
     </tbody>
   </table>
+</div>
 </div>
 
 <!-- SECTION 2 -->
@@ -260,7 +332,8 @@ function renderAllMath() {
     <li><strong>Preemptive:</strong> The OS can forcibly interrupt a running process and move it back to the Ready queue (e.g. higher-priority process arrives or time quantum expires).</li>
   </ul>
 
-  <table class="data-table">
+  <div class="table-scroll">
+<table class="data-table">
     <thead>
       <tr>
         <th>Algorithm</th>
@@ -297,6 +370,7 @@ function renderAllMath() {
     </tbody>
   </table>
 </div>
+</div>
 
 <!-- SECTION 4 -->
 <div class="section-card" id="sec-memory">
@@ -330,10 +404,10 @@ function renderAllMath() {
       <text x="430" y="60" font-size="11" font-weight="bold" fill="#334155">Present</text>
       <line x1="270" y1="68" x2="470" y2="68" stroke="#cbd5e1" />
       
-      <text x="305" y="88" font-size="11">0</text><text x="375" y="88" font-size="11">Frame 4</text><text x="445" y="88" font-size="11" fill="#059669">1</text>
-      <text x="305" y="116" font-size="11">1</text><text x="375" y="116" font-size="11">Frame 1</text><text x="445" y="116" font-size="11" fill="#059669">1</text>
-      <text x="305" y="144" font-size="11">2</text><text x="375" y="144" font-size="11">-- (Disk)</text><text x="445" y="144" font-size="11" fill="#dc2626">0</text>
-      <text x="305" y="172" font-size="11">3</text><text x="375" y="172" font-size="11">Frame 7</text><text x="445" y="172" font-size="11" fill="#059669">1</text>
+      <text x="305" y="88" font-size="11">0</text><text x="375" y="88" font-size="11">Frame 4</text><text x="445" y="88" font-size="11" font-weight="bold" fill="#047857">1</text>
+      <text x="305" y="116" font-size="11">1</text><text x="375" y="116" font-size="11">Frame 1</text><text x="445" y="116" font-size="11" font-weight="bold" fill="#047857">1</text>
+      <text x="305" y="144" font-size="11">2</text><text x="375" y="144" font-size="11">-- (Disk)</text><text x="445" y="144" font-size="11" font-weight="bold" fill="#b91c1c">0</text>
+      <text x="305" y="172" font-size="11">3</text><text x="375" y="172" font-size="11">Frame 7</text><text x="445" y="172" font-size="11" font-weight="bold" fill="#047857">1</text>
 
       <!-- Physical Memory (RAM) -->
       <rect x="550" y="20" width="160" height="200" rx="6" fill="#f8fafc" stroke="#16a34a" stroke-width="1.5" />
@@ -354,7 +428,8 @@ function renderAllMath() {
     <div class="diagram-caption">Figure 20.3: Virtual Memory Paging Translation via Page Table</div>
   </div>
 
-  <table class="data-table">
+  <div class="table-scroll">
+<table class="data-table">
     <thead>
       <tr>
         <th style="width: 25%;">Feature</th>
@@ -385,6 +460,7 @@ function renderAllMath() {
       </tr>
     </tbody>
   </table>
+</div>
 
   <div class="callout concept">
     <div class="callout-title">Key Concepts: Page Fault & Thrashing</div>
@@ -400,7 +476,8 @@ function renderAllMath() {
   <div class="section-title"><span>5. I/O Management, Buffering & Spooling</span> <span class="badge">9618.3.3.5</span></div>
   <p>Processors operate at nanosecond speeds, whereas peripheral devices operate at millisecond speeds. The OS manages this mismatch using specialized mechanisms:</p>
 
-  <table class="data-table">
+  <div class="table-scroll">
+<table class="data-table">
     <thead>
       <tr>
         <th style="width: 25%;">Mechanism</th>
@@ -427,6 +504,7 @@ function renderAllMath() {
     </tbody>
   </table>
 </div>
+</div>
 
 <!-- SECTION 6 -->
 <div class="section-card" id="sec-compiler">
@@ -434,65 +512,66 @@ function renderAllMath() {
   <p>A compiler translates high-level source code into low-level machine code through two primary phases: <strong>Analysis (Front-End)</strong> and <strong>Synthesis (Back-End)</strong>.</p>
 
   <div class="diagram-container">
-    <svg viewBox="0 0 760 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 820 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id="stageArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e3a8a" />
         </marker>
       </defs>
-      <rect x="15" y="10" width="360" height="125" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-dasharray="4,4" />
-      <text x="195" y="28" fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle">PHASE 1: ANALYSIS (Front-End)</text>
+      <rect x="15" y="10" width="388" height="125" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-dasharray="4,4" />
+      <text x="209" y="28" fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle">PHASE 1: ANALYSIS (Front-End)</text>
 
-      <rect x="25" y="45" width="100" height="75" rx="6" fill="#ffffff" stroke="#2563eb" />
-      <text x="75" y="68" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Lexical</text>
-      <text x="75" y="85" font-size="10" fill="#475569" text-anchor="middle">Analysis</text>
-      <text x="75" y="105" font-size="9" fill="#059669" text-anchor="middle">Tokens + Symbol Table</text>
+      <rect x="25" y="45" width="112" height="75" rx="6" fill="#ffffff" stroke="#2563eb" />
+      <text x="81" y="68" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Lexical</text>
+      <text x="81" y="85" font-size="10" fill="#475569" text-anchor="middle">Analysis</text>
+      <text x="81" y="105" font-size="8.5" font-weight="bold" fill="#047857" text-anchor="middle">Tokens + Symbol Table</text>
 
-      <path d="M 125 82 L 142 82" stroke="#1e3a8a" stroke-width="2" marker-end="url(#stageArrow)" />
+      <path d="M 137 82 L 151 82" stroke="#1e3a8a" stroke-width="2" marker-end="url(#stageArrow)" />
 
-      <rect x="145" y="45" width="100" height="75" rx="6" fill="#ffffff" stroke="#2563eb" />
-      <text x="195" y="68" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">2. Syntax</text>
-      <text x="195" y="85" font-size="10" fill="#475569" text-anchor="middle">Analysis</text>
-      <text x="195" y="105" font-size="9" fill="#059669" text-anchor="middle">Parse Tree / Errors</text>
+      <rect x="153" y="45" width="112" height="75" rx="6" fill="#ffffff" stroke="#2563eb" />
+      <text x="209" y="68" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">2. Syntax</text>
+      <text x="209" y="85" font-size="10" fill="#475569" text-anchor="middle">Analysis</text>
+      <text x="209" y="105" font-size="8.5" font-weight="bold" fill="#047857" text-anchor="middle">Parse Tree / Errors</text>
 
-      <path d="M 245 82 L 262 82" stroke="#1e3a8a" stroke-width="2" marker-end="url(#stageArrow)" />
+      <path d="M 265 82 L 279 82" stroke="#1e3a8a" stroke-width="2" marker-end="url(#stageArrow)" />
 
-      <rect x="265" y="45" width="100" height="75" rx="6" fill="#ffffff" stroke="#2563eb" />
-      <text x="315" y="68" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">3. Semantic</text>
-      <text x="315" y="85" font-size="10" fill="#475569" text-anchor="middle">Analysis</text>
-      <text x="315" y="105" font-size="9" fill="#059669" text-anchor="middle">Type Checking</text>
+      <rect x="281" y="45" width="112" height="75" rx="6" fill="#ffffff" stroke="#2563eb" />
+      <text x="337" y="68" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">3. Semantic</text>
+      <text x="337" y="85" font-size="10" fill="#475569" text-anchor="middle">Analysis</text>
+      <text x="337" y="105" font-size="8.5" font-weight="bold" fill="#047857" text-anchor="middle">Type Checking</text>
 
-      <path d="M 365 82 L 392 82" stroke="#1e3a8a" stroke-width="2" marker-end="url(#stageArrow)" />
+      <path d="M 393 82 L 415 82" stroke="#1e3a8a" stroke-width="2" marker-end="url(#stageArrow)" />
 
-      <rect x="395" y="10" width="350" height="125" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-dasharray="4,4" />
-      <text x="570" y="28" fill="#047857" font-size="12" font-weight="bold" text-anchor="middle">PHASE 2: SYNTHESIS (Back-End)</text>
+      <rect x="417" y="10" width="388" height="125" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-dasharray="4,4" />
+      <text x="611" y="28" fill="#047857" font-size="12" font-weight="bold" text-anchor="middle">PHASE 2: SYNTHESIS (Back-End)</text>
 
-      <rect x="405" y="45" width="100" height="75" rx="6" fill="#ffffff" stroke="#059669" />
-      <text x="455" y="68" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">4. Interm.</text>
-      <text x="455" y="85" font-size="10" fill="#475569" text-anchor="middle">Code Gen</text>
-      <text x="455" y="105" font-size="9" fill="#0284c7" text-anchor="middle">RPN / 3AC</text>
+      <rect x="427" y="45" width="112" height="75" rx="6" fill="#ffffff" stroke="#059669" />
+      <text x="483" y="68" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">4. Interm.</text>
+      <text x="483" y="85" font-size="10" fill="#475569" text-anchor="middle">Code Gen</text>
+      <text x="483" y="105" font-size="8.5" font-weight="bold" fill="#0369a1" text-anchor="middle">RPN / 3AC</text>
 
-      <path d="M 505 82 L 522 82" stroke="#059669" stroke-width="2" marker-end="url(#stageArrow)" />
+      <path d="M 539 82 L 553 82" stroke="#059669" stroke-width="2" marker-end="url(#stageArrow)" />
 
-      <rect x="525" y="45" width="100" height="75" rx="6" fill="#ffffff" stroke="#059669" />
-      <text x="575" y="68" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">5. Code</text>
-      <text x="575" y="85" font-size="10" fill="#475569" text-anchor="middle">Optimization</text>
-      <text x="575" y="105" font-size="9" fill="#0284c7" text-anchor="middle">Dead code cut</text>
+      <rect x="555" y="45" width="112" height="75" rx="6" fill="#ffffff" stroke="#059669" />
+      <text x="611" y="68" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">5. Code</text>
+      <text x="611" y="85" font-size="10" fill="#475569" text-anchor="middle">Optimization</text>
+      <text x="611" y="105" font-size="8.5" font-weight="bold" fill="#0369a1" text-anchor="middle">Dead code cut</text>
 
-      <path d="M 625 82 L 642 82" stroke="#059669" stroke-width="2" marker-end="url(#stageArrow)" />
+      <path d="M 667 82 L 681 82" stroke="#059669" stroke-width="2" marker-end="url(#stageArrow)" />
 
-      <rect x="645" y="45" width="90" height="75" rx="6" fill="#ffffff" stroke="#059669" />
-      <text x="690" y="68" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">6. Target</text>
-      <text x="690" y="85" font-size="10" fill="#475569" text-anchor="middle">Code Gen</text>
-      <text x="690" y="105" font-size="9" fill="#d97706" text-anchor="middle">Machine Code</text>
+      <rect x="683" y="45" width="112" height="75" rx="6" fill="#ffffff" stroke="#059669" />
+      <text x="739" y="68" font-size="11" font-weight="bold" fill="#065f46" text-anchor="middle">6. Target</text>
+      <text x="739" y="85" font-size="10" fill="#475569" text-anchor="middle">Code Gen</text>
+      <text x="739" y="105" font-size="8.5" font-weight="bold" fill="#b45309" text-anchor="middle">Machine Code</text>
 
-      <rect x="60" y="145" width="640" height="26" rx="4" fill="#334155" />
-      <text x="380" y="162" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Symbol Table & Error Handler (Referenced & Updated Across All Stages)</text>
+      <rect x="60" y="148" width="700" height="26" rx="4" fill="#334155" />
+      <text x="410" y="165" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Symbol Table &amp; Error Handler (Referenced &amp; Updated Across All Stages)</text>
     </svg>
     <div class="diagram-caption">Figure 20.4: The 6-Stage Compilation Process Pipeline</div>
   </div>
 
-  <table class="data-table">
+  <div class="table-scroll">
+<table class="data-table">
     <thead>
       <tr>
         <th style="width: 22%;">Stage</th>
@@ -567,6 +646,7 @@ function renderAllMath() {
     </tbody>
   </table>
 </div>
+</div>
 
 <!-- SECTION 7 -->
 <div class="section-card" id="sec-rpn">
@@ -615,7 +695,7 @@ function renderAllMath() {
       <!-- Step 5 -->
       <rect x="590" y="50" width="100" height="120" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
       <rect x="600" y="135" width="80" height="28" fill="#fed7aa" stroke="#ea580c" />
-      <text x="640" y="154" font-size="14" font-weight="bold" fill="#c2410c" text-anchor="middle">27</text>
+      <text x="640" y="154" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="middle">27</text>
       <text x="640" y="190" font-size="11" fill="#ea580c" font-weight="bold" text-anchor="middle">5. Read '*' (Result: 27)</text>
     </svg>
     <div class="diagram-caption">Figure 20.5: Evaluating RPN Expression using an Evaluation Stack</div>

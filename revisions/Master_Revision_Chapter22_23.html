@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge A Level 9618 - Master Revision: Chapters 22 & 23</title>
@@ -73,13 +76,14 @@ table.dark-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
 .fc-ans.visible { display: block; color: #a7f3d0; }
 </style>
 <script>
-function showTab(tabId) {
+function showTab(tabId, btn) {
   var panes = document.getElementsByClassName("tab-pane");
   for (var i = 0; i < panes.length; i++) { panes[i].classList.remove("active"); }
   var btns = document.getElementsByClassName("tab-btn");
   for (var i = 0; i < btns.length; i++) { btns[i].classList.remove("active"); }
   document.getElementById(tabId).classList.add("active");
-  event.currentTarget.classList.add("active");
+  var targetBtn = btn || (typeof event !== 'undefined' ? event.currentTarget : null);
+  if (targetBtn) { targetBtn.classList.add("active"); }
 }
 function toggleFc(el) {
   var ans = el.querySelector(".fc-ans");
@@ -91,12 +95,92 @@ function renderAllMath() {
     renderMathInElement(document.body, {
       delimiters: [
         {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
         {left: "$", right: "$", display: false}
-      ]
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
     });
   }
 }
 </script>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .flashcard {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+.callout {
+  color: #f1f5f9 !important;
+}
+.callout-title {
+  color: #ffffff !important;
+}
+table.dark-table td {
+  color: #e2e8f0;
+}
+code {
+  background: rgba(148, 163, 184, 0.18);
+  color: #7dd3fc;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.flashcard {
+  color: #f8fafc;
+}
+pre, .code-box, .code-block {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 <div class="container">
@@ -112,11 +196,11 @@ function renderAllMath() {
 </header>
 
 <div class="tab-nav">
-  <button class="tab-btn active" onclick="showTab('tab-ch22')">1. Ch 22: Artificial Intelligence Blueprint</button>
-  <button class="tab-btn" onclick="showTab('tab-ch23')">2. Ch 23: Algorithms & ADTs Blueprint</button>
-  <button class="tab-btn" onclick="showTab('tab-compare')">3. High-Yield Comparative Matrices</button>
-  <button class="tab-btn" onclick="showTab('tab-traps')">4. Cambridge Examiner Traps & Pitfalls</button>
-  <button class="tab-btn" onclick="showTab('tab-flashcards')">5. Oral Flashcards & Quick Drill</button>
+  <button class="tab-btn active" onclick="showTab('tab-ch22', this)">1. Ch 22: Artificial Intelligence Blueprint</button>
+  <button class="tab-btn" onclick="showTab('tab-ch23', this)">2. Ch 23: Algorithms & ADTs Blueprint</button>
+  <button class="tab-btn" onclick="showTab('tab-compare', this)">3. High-Yield Comparative Matrices</button>
+  <button class="tab-btn" onclick="showTab('tab-traps', this)">4. Cambridge Examiner Traps & Pitfalls</button>
+  <button class="tab-btn" onclick="showTab('tab-flashcards', this)">5. Oral Flashcards & Quick Drill</button>
 </div>
 
 <!-- TAB 1: CHAPTER 22 -->
@@ -195,7 +279,8 @@ function renderAllMath() {
     <div class="card-title">High-Yield Comparative Matrices</div>
 
     <h4 style="color: #38bdf8; margin: 16px 0 8px 0;">1. Dijkstra's Algorithm vs A* Search Algorithm</h4>
-    <table class="dark-table">
+    <div class="table-scroll">
+<table class="dark-table">
       <thead>
         <tr>
           <th>Feature</th>
@@ -226,9 +311,11 @@ function renderAllMath() {
         </tr>
       </tbody>
     </table>
+</div>
 
     <h4 style="color: #38bdf8; margin: 24px 0 8px 0;">2. The 3 Machine Learning Paradigms</h4>
-    <table class="dark-table">
+    <div class="table-scroll">
+<table class="dark-table">
       <thead>
         <tr>
           <th>Attribute</th>
@@ -257,9 +344,11 @@ function renderAllMath() {
         </tr>
       </tbody>
     </table>
+</div>
 
     <h4 style="color: #38bdf8; margin: 24px 0 8px 0;">3. Adjacency Matrix vs Adjacency List for Graphs</h4>
-    <table class="dark-table">
+    <div class="table-scroll">
+<table class="dark-table">
       <thead>
         <tr>
           <th>Aspect</th>
@@ -290,6 +379,7 @@ function renderAllMath() {
         </tr>
       </tbody>
     </table>
+</div>
   </div>
 </div>
 

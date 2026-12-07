@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge AS Level 9618 - Master Revision: Chapters 3 & 4</title>
@@ -73,7 +76,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
 @media (max-width: 550px) {
   .sim-grid { grid-template-columns: 1fr; }
 }
-.gate-card { background: #1e293b; border: 1.5px solid #334155; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.gate-card { background: #1e293b; color: #f8fafc; border: 1.5px solid #334155; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
 .gate-name { font-weight: 800; font-size: 18px; color: #60a5fa; margin-bottom: 8px; border-bottom: 1px solid #334155; padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
 .gate-desc { font-size: 13.5px; color: #cbd5e1; line-height: 1.5; margin-bottom: 10px; }
 .gate-formula { background: #0f172a; padding: 8px; border-radius: 6px; border: 1px solid #334155; text-align: center; color: #38bdf8; font-weight: bold; font-size: 14px; }
@@ -84,6 +87,69 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
 .badge-0 { background: #fee2e2; color: #991b1b; }
 .badge-50 { background: #fef3c7; color: #92400e; }
 .badge-100 { background: #d1fae5; color: #065f46; }
+</style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
 </style>
 </head>
 <body>
@@ -115,7 +181,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
       <h2>1. Embedded Systems</h2>
       <p>An <strong>Embedded System</strong> is a dedicated combination of computer hardware and software built into a larger mechanical or electrical device to perform a <span class="highlight-term">single dedicated task</span>.</p>
       
-      <table class="revision-table">
+      <div class="table-scroll">
+<table class="revision-table">
         <tr>
           <th>Key Characteristics</th>
           <th>Benefits</th>
@@ -141,6 +208,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
           </td>
         </tr>
       </table>
+</div>
     </div>
 
     <!-- 2. Primary Memory: SRAM vs DRAM & ROM Types -->
@@ -148,7 +216,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
       <h2>2. Primary Memory: RAM (SRAM vs DRAM) & ROM (PROM, EPROM, EEPROM)</h2>
 
       <h3>A. Static RAM (SRAM) vs Dynamic RAM (DRAM)</h3>
-      <table class="revision-table">
+      <div class="table-scroll">
+<table class="revision-table">
         <tr>
           <th>Feature</th>
           <th>Dynamic RAM (DRAM)</th>
@@ -180,9 +249,11 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
           <td><span class="highlight-term">CPU Cache Memory (L1, L2, L3 Cache)</span></td>
         </tr>
       </table>
+</div>
 
       <h3>B. ROM Types: PROM vs EPROM vs EEPROM</h3>
-      <table class="revision-table">
+      <div class="table-scroll">
+<table class="revision-table">
         <tr>
           <th>ROM Type</th>
           <th>Full Name</th>
@@ -208,13 +279,15 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
           <td><span class="ms-point">Flash memory drives, modern BIOS/firmware updates, smart cards</span></td>
         </tr>
       </table>
+</div>
     </div>
 
     <!-- 3. Secondary Storage: Magnetic vs Solid State vs Optical -->
     <div class="card">
       <h2>3. Secondary Storage Technologies</h2>
 
-      <table class="revision-table">
+      <div class="table-scroll">
+<table class="revision-table">
         <tr>
           <th>Storage Category</th>
           <th>Principal Operation Mechanism</th>
@@ -258,6 +331,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
           </td>
         </tr>
       </table>
+</div>
     </div>
 
     <!-- 4. Sensors, Actuators & Hardware Buffers -->
@@ -337,7 +411,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
       <h2>2. Standard Truth Table Patterns (3-Input Circuit)</h2>
       <p>When completing a 3-input truth table ($A, B, C$), always follow the standard 8-row binary counting sequence:</p>
 
-      <table class="revision-table" style="text-align: center;">
+      <div class="table-scroll">
+<table class="revision-table" style="text-align: center;">
         <tr>
           <th>Row</th>
           <th>A</th>
@@ -357,6 +432,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
         <tr><td>6</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
         <tr><td>7</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
       </table>
+</div>
 
       <div class="callout-rule">
         📐 <strong>STRATEGY FOR 100% MARKS ON TRUTH TABLES:</strong><br>
@@ -501,7 +577,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
   <div id="tab-summary" class="tab-content">
     <div class="card">
       <h2>Core Keyword Quick-Check Matrix (Chapters 3 & 4)</h2>
-      <table class="revision-table">
+      <div class="table-scroll">
+<table class="revision-table">
         <tr>
           <th>Topic / Component</th>
           <th>Must-Know Technical Keywords</th>
@@ -548,6 +625,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
           <td>Binary half-adders, parity checkers</td>
         </tr>
       </table>
+</div>
     </div>
   </div>
 </div>
@@ -557,12 +635,13 @@ function renderAllMath() {
   if (window.renderMathInElement) {
     renderMathInElement(document.body, {
       delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '\\[', right: '\\]', display: true},
-        {left: '\\(', right: '\\)', display: false},
-        {left: '$', right: '$', display: false}
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
       ],
-      throwOnError: false
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
     });
   }
 }

@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cambridge 9618 - Paper 2 Master Revision Guide (Chapters 12 - 15)</title>
     <style>
@@ -198,6 +201,69 @@
             .main-content { margin-left: 0; width: 100%; padding: 25px 20px; }
         }
     </style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 
@@ -281,7 +347,8 @@
             <h3 id="ch12-struct">2. Structure Charts (Sơ đồ cấu trúc phân rã)</h3>
             <p>Structure Chart mô tả cấu trúc phân cấp (hierarchical) của hệ thống phần mềm sau khi được phân rã thành các module (subroutines).</p>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th style="width: 20%;">Ký hiệu Cambridge</th>
                     <th style="width: 30%;">Tên thành phần</th>
@@ -318,6 +385,7 @@
                     <td>Module con được gọi lặp đi lặp lại nhiều lần trong một vòng lặp (`WHILE` / `FOR`).</td>
                 </tr>
             </table>
+</div>
 
             <h3 id="ch12-params">3. Parameter Passing: BYVAL vs BYREF (Truyền Tham Số)</h3>
             <div class="danger-trap">
@@ -325,7 +393,8 @@
                 <br>So sánh cơ chế truyền tham số theo giá trị (BYVAL) và theo tham chiếu (BYREF):
             </div>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>Tiêu chí</th>
                     <th>BYVAL (By Value)</th>
@@ -347,6 +416,7 @@
                     <td>Khi Procedure cần "trả về" nhiều hơn một giá trị, hoặc cần cập nhật trực tiếp mảng/cấu trúc dữ liệu lớn mà không tốn RAM sao chép.</td>
                 </tr>
             </table>
+</div>
 
             <h3>4. Phân biệt PROCEDURE vs FUNCTION</h3>
             <ul>
@@ -424,7 +494,8 @@ ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span
 
             <h3 id="ch13-adts">4. Abstract Data Types (Cấu Trúc Dữ Liệu Trừu Tượng - ADTs)</h3>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>Cấu trúc ADT</th>
                     <th>Cơ chế hoạt động</th>
@@ -466,6 +537,7 @@ ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span
                     </td>
                 </tr>
             </table>
+</div>
         </div>
 
         <!-- ==================== CHAPTER 14 ==================== -->
@@ -480,7 +552,8 @@ ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span
                 <br>• Dấu nối chuỗi trong Cambridge là <code>&</code> (hoặc toán tử nối chuẩn). Ví dụ: <code>"Hello " & "World"</code>
             </div>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th style="width: 25%;">Hàm chuẩn Cambridge</th>
                     <th style="width: 35%;">Ví dụ & Giải thích</th>
@@ -537,6 +610,7 @@ ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span
                     <td><code>45.6</code> (Chuyển chuỗi thành số)</td>
                 </tr>
             </table>
+</div>
 
             <h3 id="ch14-algorithms">2. The 6 Master Algorithm Templates (6 Bộ Khung Thuật Toán Bắt Buộc Thuộc)</h3>
             
@@ -665,7 +739,8 @@ ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span
                 </div>
             </div>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>Giai đoạn PDLC</th>
                     <th>Nhiệm vụ trọng tâm</th>
@@ -697,6 +772,7 @@ ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span
                     <td>Bản vá (Patches), Phiên bản cập nhật (Updates).</td>
                 </tr>
             </table>
+</div>
 
             <button class="accordion">So sánh các Mô Hình Phát Triển Phần Mềm (Software Models)</button>
             <div class="panel">
@@ -717,7 +793,8 @@ ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span
 
             <h3 id="ch15-errors">2. The 3 Types of Program Errors (3 Loại Lỗi Lập Trình)</h3>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th style="width: 20%;">Loại lỗi</th>
                     <th style="width: 30%;">Định nghĩa Cambridge</th>
@@ -743,6 +820,7 @@ ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span
                     <td>Chỉ phát hiện được qua <strong>Dry-run (Trace Table)</strong>, Walkthrough, và chạy kiểm thử với Test Data.</td>
                 </tr>
             </table>
+</div>
 
             <h3 id="ch15-testing">3. Testing Strategies & Test Data Design (Kiểm Thử & Thiết Kế Dữ Liệu)</h3>
             <div class="keyword-box">
@@ -759,7 +837,8 @@ ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span
                 <br>Giả sử một hệ thống nhập Điểm thi hợp lệ trong khoảng từ <strong>0 đến 100</strong>:
             </div>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>Loại Test Data</th>
                     <th>Định nghĩa chuẩn Cambridge</th>
@@ -785,10 +864,12 @@ ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span
                     <td>Hệ thống từ chối và báo lỗi rõ ràng (Rejected with error message).</td>
                 </tr>
             </table>
+</div>
 
             <h3 id="ch15-maint">4. Software Maintenance (3 Dạng Bảo Trì Phần Mềm)</h3>
 
-            <table>
+            <div class="table-scroll">
+<table>
                 <tr>
                     <th>Loại bảo trì</th>
                     <th>Mục đích cốt lõi</th>
@@ -810,6 +891,7 @@ ClassList[<span class="num">1</span>].FullName <span class="op">←</span> <span
                     <td>Viết lại giải thuật tìm kiếm để tăng tốc độ phản hồi từ 3 giây xuống 0.5 giây; thêm giao diện Dark Mode theo yêu cầu nhân viên.</td>
                 </tr>
             </table>
+</div>
         </div>
 
         <!-- ==================== EXAM TRAPS ==================== -->

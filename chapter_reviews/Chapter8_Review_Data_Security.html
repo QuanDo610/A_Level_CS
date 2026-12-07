@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge AS Level 9618 - Chapter 8 Coursebook Review: Data Security, Privacy & Integrity</title>
@@ -64,6 +67,69 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 .review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
 .review-table tr:nth-child(even) { background: #f8fafc; }
 </style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 
@@ -95,7 +161,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
   <div class="card">
     <h2>1. Data Security vs Data Privacy vs Data Integrity</h2>
 
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Concept</th>
         <th>Official Cambridge Definition</th>
@@ -117,13 +184,15 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>Transmission noise flipping a 0 to a 1 in a bank balance.</td>
       </tr>
     </table>
+</div>
   </div>
 
   <!-- ==================== SECTION 2: SECURITY THREATS ==================== -->
   <div class="card">
     <h2>2. Threats to Computer Systems & Data</h2>
 
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Threat</th>
         <th>Mechanism of Operation</th>
@@ -150,6 +219,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>DNSSEC, checking digital certificates (HTTPS/TLS padlock).</td>
       </tr>
     </table>
+</div>
 
     <div class="kc-box">
       <div class="kc-title">
@@ -180,7 +250,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
     </div>
 
     <h3>A. Validation Methods (Input Controls)</h3>
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Validation Check</th>
         <th>Description</th>
@@ -212,9 +283,11 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>Modulo 11 check digit on 10-digit ISBN; Modulo 10 on EAN-13 barcodes.</td>
       </tr>
     </table>
+</div>
 
     <h3>B. Verification Methods (Transmission & Entry Controls)</h3>
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Verification Category</th>
         <th>Method</th>
@@ -239,12 +312,14 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>The sender calculates a numerical hash sum from the data bytes and transmits it with the packet. The receiver re-calculates the sum; if the sums differ, data corruption has occurred and retransmission is requested.</td>
       </tr>
     </table>
+</div>
   </div>
 
   <!-- ==================== VOCABULARY GLOSSARY ==================== -->
   <div class="card">
     <h2>📚 Chapter 8 Vocabulary & Glossary</h2>
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Term</th>
         <th>Official CAIE Definition</th>
@@ -266,6 +341,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>A 2-dimensional parity checking technique that groups bytes into a grid, calculating parity for both rows and columns to identify and correct single-bit transmission errors.</td>
       </tr>
     </table>
+</div>
   </div>
 </div>
 
@@ -279,12 +355,13 @@ function renderAllMath() {
   if (window.renderMathInElement) {
     renderMathInElement(document.body, {
       delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '\\[', right: '\\]', display: true},
-        {left: '\\(', right: '\\)', display: false},
-        {left: '$', right: '$', display: false}
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
       ],
-      throwOnError: false
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
     });
   }
 }

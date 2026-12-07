@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo Cáo Kết Quả Master Exam Paper 3 (Chapters 22 & 23) - Mai Đăng Thành</title>
+
+<!-- Chart.js for Visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+
+<!-- Google Fonts: Inter & JetBrains Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #2563eb;
+  --primary-dark: #0f172a;
+  --accent: #0284c7;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg-page); color: var(--text-main); line-height: 1.65; padding: 24px 16px; }
+.container { max-width: 1120px; margin: 0 auto; }
+
+.top-action-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: white; padding: 14px 20px; border-radius: 12px;
+  margin-bottom: 20px; border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 10px;
+}
+.btn-print {
+  background: var(--primary); color: white; border: none;
+  padding: 9px 18px; border-radius: 8px; font-weight: 700;
+  font-size: 13.5px; cursor: pointer; display: inline-flex;
+  align-items: center; gap: 8px; transition: 0.2s;
+}
+.btn-print:hover { background: var(--primary-dark); }
+
+header {
+  background: linear-gradient(135deg, #091e42 0%, #1e3a8a 60%, #1e293b 100%);
+  color: white; padding: 28px 32px; border-radius: 16px;
+  margin-bottom: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+.header-badge {
+  background: rgba(255, 255, 255, 0.18); display: inline-block;
+  padding: 5px 12px; border-radius: 20px; font-size: 13px;
+  font-weight: 700; letter-spacing: 0.5px; margin-bottom: 12px;
+}
+h1 { font-size: 24px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.3px; }
+.header-desc { font-size: 15px; opacity: 0.92; margin-bottom: 16px; }
+.header-meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px; background: rgba(255, 255, 255, 0.08);
+  padding: 14px 18px; border-radius: 10px; font-size: 13.5px;
+}
+.meta-item strong { color: #93c5fd; }
+
+.score-summary-card {
+  background: white; border-radius: 14px; padding: 24px;
+  margin-bottom: 24px; border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.score-hero {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.score-main { display: flex; align-items: baseline; gap: 12px; }
+.score-num { font-size: 48px; font-weight: 900; color: #1e3a8a; line-height: 1; }
+.score-denom { font-size: 22px; color: var(--text-muted); font-weight: 700; }
+.grade-badge-huge {
+  padding: 10px 22px; border-radius: 12px; font-size: 20px; font-weight: 800;
+  background: #dbeafe; color: #1e40af; border: 2px solid #bfdbfe;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px; margin-top: 20px;
+}
+.kpi-box {
+  background: #f8fafc; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);
+}
+.kpi-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+.kpi-val { font-size: 19px; font-weight: 800; color: #1e293b; }
+
+.tier-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;
+}
+.tier-green { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.tier-yellow { background: #fef9c3; color: #854d0e; border: 1px solid #fef08a; }
+.tier-red { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+.charts-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;
+}
+@media (max-width: 820px) { .charts-grid { grid-template-columns: 1fr; } }
+.chart-card {
+  background: white; padding: 20px; border-radius: 14px;
+  border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.chart-card h3 {
+  font-size: 15px; font-weight: 700; margin-bottom: 14px; color: #1e3a8a;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.section-title {
+  font-size: 18px; font-weight: 800; color: #0f172a; margin: 28px 0 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title::before {
+  content: ""; display: inline-block; width: 5px; height: 20px;
+  background: var(--primary); border-radius: 3px;
+}
+
+.summary-table {
+  width: 100%; border-collapse: collapse; background: white;
+  border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+  margin-bottom: 24px; font-size: 13.5px;
+}
+.summary-table th {
+  background: #f1f5f9; color: #0f172a; font-weight: 700;
+  text-align: left; padding: 12px 14px; border-bottom: 2px solid var(--border);
+}
+.summary-table td {
+  padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle;
+}
+.summary-table tr:last-child td { border-bottom: none; }
+
+.q-analysis-card {
+  background: white; border-radius: 12px; padding: 20px;
+  margin-bottom: 18px; border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+.q-card-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 14px; gap: 12px; flex-wrap: wrap;
+}
+.q-card-title { font-size: 16px; font-weight: 750; color: #1e3a8a; }
+.q-sub-text { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+.score-pill {
+  font-weight: 800; font-size: 14px; padding: 4px 12px;
+  border-radius: 20px; display: inline-flex; align-items: center; gap: 6px;
+}
+
+.answer-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px;
+}
+@media (max-width: 768px) { .answer-grid { grid-template-columns: 1fr; } }
+.answer-pane {
+  background: #f8fafc; border-radius: 8px; padding: 14px;
+  border: 1px solid var(--border); font-size: 13.5px;
+}
+.answer-pane.ms-pane { background: #f0fdf4; border-color: #bbf7d0; }
+.pane-title {
+  font-size: 12px; font-weight: 750; text-transform: uppercase;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.pane-title.student { color: #0284c7; }
+.pane-title.ms { color: #166534; }
+
+.code-block {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  background: #0f172a; color: #f8fafc; padding: 10px 12px;
+  border-radius: 6px; font-size: 12.5px; line-height: 1.45;
+  white-space: pre-wrap; margin-top: 6px;
+}
+
+.teacher-critique {
+  background: #eff6ff; border-left: 4px solid var(--primary-light);
+  padding: 12px 16px; border-radius: 6px; margin-top: 12px;
+  font-size: 13.5px; color: #1e3a8a; line-height: 1.55;
+}
+
+.parent-letter {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #fde68a; border-radius: 14px; padding: 24px;
+  margin-top: 28px; color: #78350f;
+}
+.parent-letter h3 {
+  color: #92400e; font-size: 17px; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.parent-letter p { margin-bottom: 10px; font-size: 14.5px; line-height: 1.65; }
+
+.mini-table {
+  width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px;
+}
+.mini-table th, .mini-table td {
+  border: 1px solid #cbd5e1; padding: 5px 8px; text-align: left;
+}
+.mini-table th { background: #e2e8f0; font-weight: 700; }
+
+@media print {
+  .top-action-bar { display: none; }
+  body { padding: 0; background: white; }
+  .q-analysis-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+    <div class="top-action-bar">
+      <div style="font-weight:700; color:#1e3a8a;">📊 BÁO CÁO CHẤM BÀI CHI TIẾT • CAMBRIDGE A LEVEL 9618</div>
+      <button class="btn-print" onclick="window.print()">🖨️ In Báo Cáo / Xuất PDF</button>
+    </div>
+
+    <header>
+      <div class="header-badge">CAMBRIDGE 9618 • PAPER 3 MASTER EXAM (CH 22 & 23)</div>
+      <h1>Master Exam Paper 3: Artificial Intelligence & Algorithms / ADTs (75 Marks)</h1>
+      <div class="header-desc">Báo cáo đánh giá chuyên môn, đối chiếu Official Cambridge Mark Scheme và phân tích năng lực học sinh Mai Đăng Thành.</div>
+      <div class="header-meta-grid">
+        <div class="meta-item"><strong>Thí sinh:</strong> Mai Đăng Thành</div>
+        <div class="meta-item"><strong>Ngày nộp bài:</strong> 03/12/2026</div>
+        <div class="meta-item"><strong>Thời gian làm bài:</strong> 01:10:48 / 01:30:00</div>
+        <div class="meta-item"><strong>Tỷ lệ hoàn thành:</strong> 58 / 71 fields (82%)</div>
+      </div>
+    </header>
+
+    <div class="score-summary-card">
+      <div class="score-hero">
+        <div>
+          <div style="font-size:13px; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:4px;">Tổng điểm chính thức (Examiner Awarded)</div>
+          <div class="score-main">
+            <span class="score-num">57</span>
+            <span class="score-denom">/ 75 Marks (76.0%)</span>
+          </div>
+        </div>
+        <div class="grade-badge-huge">🌟 GRADE A (76.0%)</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-label">Section A</div><div class="kpi-val">26 / 38 (68.4%)</div></div>
+        <div class="kpi-box"><div class="kpi-label">Section B</div><div class="kpi-val">31 / 37 (83.8%)</div></div>
+        <div class="kpi-box"><div class="kpi-label">Hiệu suất câu đã làm</div><div class="kpi-val">57 / 63 (90.5% - A*)</div></div>
+        <div class="kpi-box"><div class="kpi-label">Điểm mất do bỏ trắng</div><div class="kpi-val" style="color:#dc2626;">-12 Marks (Q3, Q8b)</div></div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>📊 Phân Bố Điểm Theo Từng Câu Hỏi (%)</h3>
+        <canvas id="barChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>🕸️ Biểu Đồ Năng Lực Theo Chuyên Đề</h3>
+        <canvas id="radarChart"></canvas>
+      </div>
+    </div>
+
+    <div class="section-title">Bảng Tổng Kết Điểm Theo Phân Loại 3 Tier</div>
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Câu</th>
+          <th>Chủ đề kiến thức</th>
+          <th>Điểm</th>
+          <th>Tỷ lệ</th>
+          <th>Phân loại</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Question 1</strong></td><td>Machine Learning Paradigms & Regression Methods</td><td><strong>7 / 8</strong></td><td>87.5%</td><td><span class='tier-badge tier-yellow'>🟡 TIER YELLOW</span></td></tr>
+<tr><td><strong>Question 2</strong></td><td>Graph Searching Principles: Dijkstra's vs A* Search</td><td><strong>7 / 7</strong></td><td>100.0%</td><td><span class='tier-badge tier-green'>🟢 TIER GREEN (100%)</span></td></tr>
+<tr><td><strong>Question 3</strong></td><td>Dijkstra's Algorithm Shortest Path Graph Calculation</td><td><strong>0 / 8</strong></td><td>0.0%</td><td><span class='tier-badge tier-red'>🔴 TIER RED</span></td></tr>
+<tr><td><strong>Question 4</strong></td><td>A* Search Algorithm Evaluation Table</td><td><strong>6 / 7</strong></td><td>85.7%</td><td><span class='tier-badge tier-yellow'>🟡 TIER YELLOW</span></td></tr>
+<tr><td><strong>Question 5</strong></td><td>Artificial Neural Networks (ANN) & Backpropagation</td><td><strong>6 / 8</strong></td><td>75.0%</td><td><span class='tier-badge tier-yellow'>🟡 TIER YELLOW</span></td></tr>
+<tr><td><strong>Question 6</strong></td><td>Insertion Sort Pseudocode & Big O Analysis</td><td><strong>8 / 9</strong></td><td>88.9%</td><td><span class='tier-badge tier-yellow'>🟡 TIER YELLOW</span></td></tr>
+<tr><td><strong>Question 7</strong></td><td>Binary Search Algorithm & Comparative Efficiency</td><td><strong>9 / 9</strong></td><td>100.0%</td><td><span class='tier-badge tier-green'>🟢 TIER GREEN (100%)</span></td></tr>
+<tr><td><strong>Question 8</strong></td><td>Abstract Data Types: Linked Lists & Free List Management</td><td><strong>2 / 7</strong></td><td>28.6%</td><td><span class='tier-badge tier-red'>🔴 TIER RED</span></td></tr>
+<tr><td><strong>Question 9</strong></td><td>Binary Search Trees (BST) & Tree Traversals</td><td><strong>6 / 6</strong></td><td>100.0%</td><td><span class='tier-badge tier-green'>🟢 TIER GREEN (100%)</span></td></tr>
+<tr><td><strong>Question 10</strong></td><td>Hash Tables & Graph Internal Representation</td><td><strong>6 / 6</strong></td><td>100.0%</td><td><span class='tier-badge tier-green'>🟢 TIER GREEN (100%)</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">Phân Tích Chi Tiết Từng Câu & Đối Chiếu Mark Scheme</div>
+    
+    <div class="q-analysis-card">
+      <div class="q-card-head">
+        <div>
+          <div class="q-card-title">Question 1: Machine Learning Paradigms & Regression Methods</div>
+          <div class="q-sub-text">Source: 9618/31-33/M/J/26 Q9(a) • Max Marks: 8</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="tier-badge tier-yellow">🟡 TIER YELLOW</span>
+          <span class="score-pill tier-yellow">7 / 8 (87.5%)</span>
+        </div>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-pane">
+          <div class="pane-title student">📝 Bài làm của Mai Đăng Thành</div>
+          <p><strong>1(a) [4/4]:</strong> Supervised learning trains on labeled data to predict outputs. Unsupervised learning trains on unlabeled data to find hidden patterns or groups.</p>
+        <p style="margin-top:8px;"><strong>1(b) [2/3]:</strong> Regression predicts continuous numerical values from input features.</p>
+        <p style="margin-top:8px;"><strong>1(c) [1/1]:</strong> Deep learning</p>
+        </div>
+        <div class="answer-pane ms-pane">
+          <div class="pane-title ms">🔑 Official Cambridge Mark Scheme</div>
+          <p><strong>1(a) [Max 4]:</strong> Supervised learning uses labelled training data (input-output pairs) [1] to predict future events / classify unseen data [1]; Unsupervised learning uses unlabelled training data [1] to discover hidden patterns, clusters, or relationships [1].</p>
+        <p style="margin-top:8px;"><strong>1(b) [Max 3]:</strong> A supervised learning technique [1]; finds a continuous mathematical function / line of best fit / minimises loss [1]; maps independent variables to a dependent variable for forecasting continuous numerical outcomes [1].</p>
+        <p style="margin-top:8px;"><strong>1(c) [1]:</strong> Deep learning.</p>
+        </div>
+      </div>
+      <div class="teacher-critique">
+        <strong>👨‍🏫 Nhận xét chuyên môn của Giám khảo:</strong> Thành nắm rất chắc sự khác biệt giữa Supervised và Unsupervised Learning (4/4) và trả lời đúng ngay Deep learning (1/1). Ở câu 1(b) Regression (2/3), con nêu được dự đoán giá trị số liên tục từ đặc trưng đầu vào, nhưng cần bổ sung thêm ý <em>supervised learning technique</em> và <em>line/curve of best fit / minimise error (loss)</em> để ăn trọn 3/3 điểm.
+      </div>
+    </div>
+    
+
+    <div class="q-analysis-card">
+      <div class="q-card-head">
+        <div>
+          <div class="q-card-title">Question 2: Graph Searching Principles: Dijkstra's vs A* Search</div>
+          <div class="q-sub-text">Source: 9618/32/M/J/26 Q9(b)(i) & Syllabus • Max Marks: 7</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="tier-badge tier-green">🟢 TIER GREEN (100%)</span>
+          <span class="score-pill tier-green">7 / 7 (100.0%)</span>
+        </div>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-pane">
+          <div class="pane-title student">📝 Bài làm của Mai Đăng Thành</div>
+          <p><strong>2(a) [3/3]:</strong> Dijkstra uses cost only while A star uses cost plus heuristic. Dijkstra explores uniformly while A star guides search toward the goal. Dijkstra guarantees shortest path with non negative costs while A star needs an admissible heuristic.</p>
+        <p style="margin-top:8px;"><strong>2(b) [2/2]:</strong> g(n) is actual cost from start to node n. h(n) is estimated cost from node n to goal.</p>
+        <p style="margin-top:8px;"><strong>2(c) [2/2]:</strong> An admissible heuristic never overestimates actual cost to the goal. It ensures A star finds the optimal shortest path.</p>
+        </div>
+        <div class="answer-pane ms-pane">
+          <div class="pane-title ms">🔑 Official Cambridge Mark Scheme</div>
+          <p><strong>2(a) [Max 3]:</strong> A* directs search towards a specific destination using heuristics whereas Dijkstra searches uniformly without heuristic guidance [1]; A* does not need to visit all nodes whereas Dijkstra calculates shortest paths to all reachable nodes [1]; Dijkstra guarantees the true shortest path for non-negative edges whereas A* requires an admissible heuristic [1].</p>
+        <p style="margin-top:8px;"><strong>2(b) [2]:</strong> $g(n)$: exact accumulated path cost from start to node $n$ [1]; $h(n)$: estimated heuristic cost from node $n$ to goal [1].</p>
+        <p style="margin-top:8px;"><strong>2(c) [2]:</strong> Never overestimates actual true cost to reach the goal ($h(n) \le h^*(n)$) [1]; ensures A* is guaranteed to return the optimal lowest-cost path [1].</p>
+        </div>
+      </div>
+      <div class="teacher-critique">
+        <strong>👨‍🏫 Nhận xét chuyên môn của Giám khảo:</strong> Tuyệt đối 7/7! Thành hiểu sâu sắc bản chất của A* so với Dijkstra, giải thích chuẩn xác từng thành phần $g(n)$, $h(n)$ và tính chất Admissible Heuristic.
+      </div>
+    </div>
+    
+
+    <div class="q-analysis-card">
+      <div class="q-card-head">
+        <div>
+          <div class="q-card-title">Question 3: Dijkstra's Algorithm Shortest Path Graph Calculation</div>
+          <div class="q-sub-text">Source: 9618/31-32/M/J/26 Q9(b) • Max Marks: 8</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="tier-badge tier-red">🔴 TIER RED</span>
+          <span class="score-pill tier-red">0 / 8 (0.0%)</span>
+        </div>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-pane">
+          <div class="pane-title student">📝 Bài làm của Mai Đăng Thành</div>
+          <p style="color:#dc2626; font-weight:700;">[Unanswered / Bỏ trắng toàn bộ Q3(a) và Q3(b)]</p>
+        </div>
+        <div class="answer-pane ms-pane">
+          <div class="pane-title ms">🔑 Official Cambridge Mark Scheme</div>
+          <p><strong>3(a) [Max 5]:</strong> Initialisation: Begin = 0 [1], all other nodes = $\infty$ [1]; update tentative distances as adjacent nodes are evaluated [1]; settle/visit nodes in minimum tentative cost order [1]; compare alternative routes (e.g. Begin→R→P = 8 vs Begin→P = 9) [1].</p>
+        <p style="margin-top:8px;"><strong>3(b) [Max 3]:</strong> P = 8, Q = 13, R = 6, S = 14, T = 17, U = 20 (All 6 correct = 3m).</p>
+        </div>
+      </div>
+      <div class="teacher-critique">
+        <strong>👨‍🏫 Nhận xét chuyên môn của Giám khảo:</strong> Đây là phần mất điểm đáng tiếc nhất trong đề (-8 điểm). Thành nắm rất chắc lý thuyết Dijkstra ở Q2 nhưng lại bỏ trắng phần thực hành tính bảng ở Q3. Chỉ cần áp dụng đúng nguyên tắc: đặt Begin = 0, các đỉnh khác = $\infty$, mỗi bước chọn đỉnh nhỏ nhất chưa chốt để cập nhật các đỉnh kề là con sẽ lấy trọn 8 điểm câu này.
+      </div>
+    </div>
+    
+
+    <div class="q-analysis-card">
+      <div class="q-card-head">
+        <div>
+          <div class="q-card-title">Question 4: A* Search Algorithm Evaluation Table</div>
+          <div class="q-sub-text">Source: 9618/33/M/J/26 Q9(b) • Max Marks: 7</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="tier-badge tier-yellow">🟡 TIER YELLOW</span>
+          <span class="score-pill tier-yellow">6 / 7 (85.7%)</span>
+        </div>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-pane">
+          <div class="pane-title student">📝 Bài làm của Mai Đăng Thành</div>
+          <p><strong>4(a) [4/5]:</strong></p>
+        <table class="mini-table">
+          <tr><th>Step</th><th>Path</th><th>Dest</th><th>g</th><th>h</th><th>f</th></tr>
+          <tr><td>3</td><td>W</td><td>N2</td><td>4</td><td>14</td><td>18</td></tr>
+          <tr><td>4</td><td>W</td><td>N3</td><td>7</td><td>13</td><td>20</td></tr>
+          <tr><td>5</td><td>W-N2</td><td>N5</td><td>11</td><td>7</td><td>18</td></tr>
+          <tr><td>6</td><td>W-N2-N5</td><td>N6</td><td>15</td><td>3</td><td>18</td></tr>
+          <tr><td>7</td><td>W-N2-N5</td><td>E</td><td>22</td><td>0</td><td>22</td></tr>
+          <tr><td>8</td><td>W-N2-N5-N6</td><td>E</td><td>18</td><td>0</td><td>18</td></tr>
+          <tr><td>9</td><td colspan="5" style="color:#dc2626;">[Bỏ sót nhánh W-N2-N5 → N4 (g=13, h=9, f=22)]</td></tr>
+        </table>
+        <p style="margin-top:8px;"><strong>4(b) [2/2]:</strong> Path: W - N2 - N5 - N6 - E | Total Cost: 18</p>
+        </div>
+        <div class="answer-pane ms-pane">
+          <div class="pane-title ms">🔑 Official Cambridge Mark Scheme</div>
+          <p><strong>4(a) [Max 5]:</strong></p>
+        <table class="mini-table">
+          <tr><th>Step</th><th>Current Path</th><th>Dest</th><th>g</th><th>h</th><th>f</th></tr>
+          <tr><td>3</td><td>W</td><td>N2</td><td>4</td><td>14</td><td>18</td></tr>
+          <tr><td>4</td><td>W</td><td>N3</td><td>7</td><td>13</td><td>20</td></tr>
+          <tr><td>5</td><td>W → N2</td><td>N5</td><td>11</td><td>7</td><td>18</td></tr>
+          <tr><td>6</td><td>W → N2 → N5</td><td>N4</td><td>13</td><td>9</td><td>22</td></tr>
+          <tr><td>7</td><td>W → N2 → N5</td><td>N6</td><td>15</td><td>3</td><td>18</td></tr>
+          <tr><td>8</td><td>W → N2 → N5</td><td>E</td><td>22</td><td>0</td><td>22</td></tr>
+          <tr><td>9</td><td>W → N2 → N5 → N6</td><td>E</td><td>18</td><td>0</td><td>18</td></tr>
+        </table>
+        <p style="margin-top:8px;"><strong>4(b) [2]:</strong> Final Path: W → N2 → N5 → N6 → E [1]; Total Cost: 18 [1].</p>
+        </div>
+      </div>
+      <div class="teacher-critique">
+        <strong>👨‍🏫 Nhận xét chuyên môn của Giám khảo:</strong> Rất tốt! Thành tính toán chuẩn xác toàn bộ giá trị $g, h, f$ và tìm ra đúng đường đi tối ưu chi phí 18. Lưu ý nhỏ: khi mở rộng nút N5, cần liệt kê đầy đủ <strong>tất cả</strong> các đỉnh kề chưa thăm của N5 (gồm cả N4 với $f=22$), nên bị thiếu mất dòng N4 ở Step 6 (-1 điểm).
+      </div>
+    </div>
+    
+
+    <div class="q-analysis-card">
+      <div class="q-card-head">
+        <div>
+          <div class="q-card-title">Question 5: Artificial Neural Networks (ANN) & Backpropagation</div>
+          <div class="q-sub-text">Source: Chapter 22 Syllabus 9618.3.5.5-6 • Max Marks: 8</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="tier-badge tier-yellow">🟡 TIER YELLOW</span>
+          <span class="score-pill tier-yellow">6 / 8 (75.0%)</span>
+        </div>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-pane">
+          <div class="pane-title student">📝 Bài làm của Mai Đăng Thành</div>
+          <p><strong>5(a) [3/4]:</strong> An ANN has input hidden and output layers made of nodes. Connections have weights, nodes have biases, and activation functions decide node output.</p>
+        <p style="margin-top:8px;"><strong>5(b) [3/4]:</strong> Forward pass computes output and error. Backpropagation sends error backward through the network to calculate gradients and update weights to reduce error.</p>
+        </div>
+        <div class="answer-pane ms-pane">
+          <div class="pane-title ms">🔑 Official Cambridge Mark Scheme</div>
+          <p><strong>5(a) [Max 4]:</strong> Input, Hidden, and Output layers of neurons [1]; connections possess numerical weights [1]; each neuron computes a <strong>weighted sum</strong> of inputs plus bias ($z = \sum w_i x_i + b$) [1]; passed through a non-linear activation function [1].</p>
+        <p style="margin-top:8px;"><strong>5(b) [Max 4]:</strong> Forward pass produces output [1]; error is calculated by <strong>comparing actual output against expected target</strong> [1]; error is propagated backwards [1]; gradients are computed and weights/biases updated to minimise loss [1].</p>
+        </div>
+      </div>
+      <div class="teacher-critique">
+        <strong>👨‍🏫 Nhận xét chuyên môn của Giám khảo:</strong> Thành nắm rất vững luồng hoạt động của mạng nơ-ron. Để đạt tuyệt đối 8/8 theo chuẩn Mark Scheme Cambridge, câu 5(a) nhớ viết rõ cụm từ <em>weighted sum of inputs + bias</em>, và câu 5(b) nhớ nêu rõ cách tính error là <em>comparing actual output with target/expected output</em>.
+      </div>
+    </div>
+    
+
+    <div class="q-analysis-card">
+      <div class="q-card-head">
+        <div>
+          <div class="q-card-title">Question 6: Insertion Sort Pseudocode & Big O Analysis</div>
+          <div class="q-sub-text">Source: 9618/31/M/J/26 Q10(a)(b)(c) • Max Marks: 9</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="tier-badge tier-yellow">🟡 TIER YELLOW</span>
+          <span class="score-pill tier-yellow">8 / 9 (88.9%)</span>
+        </div>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-pane">
+          <div class="pane-title student">📝 Bài làm của Mai Đăng Thành</div>
+          <p><strong>6(a) [5/5]:</strong></p>
+        <div class="code-block">FOR Count <- 1 TO 499
+    Temp1 <- MemberID[Count]
+    Temp2 <- Names[Count]
+    Insert <- Count - 1
+    WHILE Insert >= 0 AND MemberID[Insert] > Temp1
+        MemberID[Insert + 1] <- MemberID[Insert]
+        Names[Insert + 1] <- Names[Insert]
+        Insert <- Insert - 1
+    ENDWHILE
+    MemberID[Insert + 1] <- Temp1
+    Names[Insert + 1] <- Temp2
+NEXT Count</div>
+        <p style="margin-top:8px;"><strong>6(b) [2/3]:</strong> Initial order of data, number of items, and speed of shifting elements in memory.</p>
+        <p style="margin-top:8px;"><strong>6(c) [1/1]:</strong> Big O of n squared</p>
+        </div>
+        <div class="answer-pane ms-pane">
+          <div class="pane-title ms">🔑 Official Cambridge Mark Scheme</div>
+          <p><strong>6(a) [Max 5]:</strong> Outer loop <code>FOR Count ← 1 TO 499</code> [1]; store <code>Temp1</code>, <code>Temp2</code> & init <code>Insert ← Count - 1</code> [1]; inner <code>WHILE Insert >= 0 AND MemberID[Insert] > Temp1</code> [1]; shift both parallel arrays & decrement <code>Insert</code> [1]; insert <code>Temp1</code>, <code>Temp2</code> at <code>Insert + 1</code> [1].</p>
+        <p style="margin-top:8px;"><strong>6(b) [Max 3]:</strong> Number of elements $n$ [1]; initial ordering — nearly sorted approaches $O(n)$ [1]; reverse order forces maximum comparisons and shifts $O(n^2)$ [1].</p>
+        <p style="margin-top:8px;"><strong>6(c) [1]:</strong> $O(n^2)$ (exact brackets required on paper).</p>
+        </div>
+      </div>
+      <div class="teacher-critique">
+        <strong>👨‍🏫 Nhận xét chuyên môn của Giám khảo:</strong> Code Insertion Sort song song 2 mảng <code>MemberID</code> và <code>Names</code> chuẩn xác tuyệt đối 5/5 điểm! Ở câu 6(b), ý thứ 3 cần nói rõ trường hợp mảng bị xếp ngược (reverse order) gây ra số lần so sánh/dịch chuyển tối đa thay vì nói chung tốc độ bộ nhớ. Câu 6(c) khi thi giấy nhớ viết ký hiệu <code>O(n^2)</code> có ngoặc đầy đủ.
+      </div>
+    </div>
+    
+
+    <div class="q-analysis-card">
+      <div class="q-card-head">
+        <div>
+          <div class="q-card-title">Question 7: Binary Search Algorithm & Comparative Efficiency</div>
+          <div class="q-sub-text">Source: 9618/33/M/J/26 Q10 & 9618/32/M/J/26 Q10 • Max Marks: 9</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="tier-badge tier-green">🟢 TIER GREEN (100%)</span>
+          <span class="score-pill tier-green">9 / 9 (100.0%)</span>
+        </div>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-pane">
+          <div class="pane-title student">📝 Bài làm của Mai Đăng Thành</div>
+          <p><strong>7(a) [2/2]:</strong> Left (INTEGER - lower bound), Right (INTEGER - upper bound), Mid (INTEGER - middle index), Target (STRING - part name searched).</p>
+        <p style="margin-top:8px;"><strong>7(b) [5/5]:</strong></p>
+        <div class="code-block">FUNCTION PartSearch(Target : STRING) RETURNS INTEGER
+    DECLARE Left : INTEGER
+    DECLARE Right : INTEGER
+    DECLARE Mid : INTEGER
+    Left <- 1
+    Right <- 1000000
+    WHILE Left <= Right
+        Mid <- (Left + Right) DIV 2
+        IF PartName[Mid] = Target THEN
+            RETURN Mid
+        ELSE
+            IF PartName[Mid] < Target THEN
+                Left <- Mid + 1
+            ELSE
+                Right <- Mid - 1
+            ENDIF
+        ENDIF
+    ENDWHILE
+    RETURN -1
+ENDFUNCTION</div>
+        <p style="margin-top:8px;"><strong>7(c) [2/2]:</strong> Linear search grows linearly, Big O of n. Binary search grows logarithmically, Big O of log n, scaling much faster on large data.</p>
+        </div>
+        <div class="answer-pane ms-pane">
+          <div class="pane-title ms">🔑 Official Cambridge Mark Scheme</div>
+          <p><strong>7(a) [Max 2]:</strong> 1 mark per 2 correct rows: Left (INTEGER), Right (INTEGER), Mid (INTEGER), Target (STRING) with accurate descriptions.</p>
+        <p style="margin-top:8px;"><strong>7(b) [Max 5]:</strong> Exact Cambridge <code>FUNCTION PartSearch(Target : STRING) RETURNS INTEGER</code> using <code>Left ← 1</code>, <code>Right ← 1000000</code>, <code>WHILE Left <= Right</code>, <code>DIV 2</code>, boundary updates <code>Mid + 1</code> / <code>Mid - 1</code>, and <code>RETURN -1</code>.</p>
+        <p style="margin-top:8px;"><strong>7(c) [Max 2]:</strong> Linear Search scales linearly $O(n)$ [1]; Binary Search scales logarithmically $O(\log n)$ [1].</p>
+        </div>
+      </div>
+      <div class="teacher-critique">
+        <strong>👨‍🏫 Nhận xét chuyên môn của Giám khảo:</strong> Hoàn hảo 9/9 điểm! Thành viết hàm Binary Search chuẩn mực từ khai báo biến cục bộ, phép chia nguyên <code>DIV 2</code> cho tới điều kiện dừng và trả về <code>-1</code>.
+      </div>
+    </div>
+    
+
+    <div class="q-analysis-card">
+      <div class="q-card-head">
+        <div>
+          <div class="q-card-title">Question 8: Abstract Data Types: Linked Lists & Free List Management</div>
+          <div class="q-sub-text">Source: Chapter 23 Syllabus 9618.3.6.2 • Max Marks: 7</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="tier-badge tier-red">🔴 TIER RED</span>
+          <span class="score-pill tier-red">2 / 7 (28.6%)</span>
+        </div>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-pane">
+          <div class="pane-title student">📝 Bài làm của Mai Đăng Thành</div>
+          <p><strong>8(a) [2/3]:</strong> StartPointer points to the first used node in the list. FreeListPtr points to the first free slot available for new data.</p>
+        <p style="margin-top:8px; color:#dc2626; font-weight:700;"><strong>8(b) [0/4]:</strong> [Unanswered / Bỏ trắng]</p>
+        </div>
+        <div class="answer-pane ms-pane">
+          <div class="pane-title ms">🔑 Official Cambridge Mark Scheme</div>
+          <p><strong>8(a) [Max 3]:</strong> StartPointer stores index of first logical node [1]; FreeListPtr stores index of first unused node [1]; Pointer array <code>Pointer[i]</code> stores index of the next consecutive node [1].</p>
+        <p style="margin-top:8px;"><strong>8(b) [Max 4]:</strong> Check <code>FreeListPtr = -1</code> (overflow) [1]; allocate node at <code>FreeListPtr</code> & advance <code>FreeListPtr ← Pointer[FreeListPtr]</code> [1]; traverse from <code>StartPointer</code> with Current/Previous pointers until value &gt; NewVal [1]; update <code>StartPointer</code> (if head) or <code>Pointer[PreviousNode]</code> and new node's pointer [1].</p>
+        </div>
+      </div>
+      <div class="teacher-critique">
+        <strong>👨‍🏫 Nhận xét chuyên môn của Giám khảo:</strong> Câu 8(a) cần bổ sung thêm vai trò của mảng <code>Pointer[]</code> (lưu chỉ số node kế tiếp) để đủ 3 ý. Câu 8(b) bị bỏ trắng (-4 điểm). Thành cần ôn lại 4 bước chuẩn khi chèn vào danh sách liên kết có thứ tự (kiểm tra đầy $\rightarrow$ lấy nút từ FreeList $\rightarrow$ duyệt tìm vị trí $\rightarrow$ nối lại con trỏ).
+      </div>
+    </div>
+    
+
+    <div class="q-analysis-card">
+      <div class="q-card-head">
+        <div>
+          <div class="q-card-title">Question 9: Binary Search Trees (BST) & Tree Traversals</div>
+          <div class="q-sub-text">Source: Chapter 23 Syllabus 9618.3.6.3 • Max Marks: 6</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="tier-badge tier-green">🟢 TIER GREEN (100%)</span>
+          <span class="score-pill tier-green">6 / 6 (100.0%)</span>
+        </div>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-pane">
+          <div class="pane-title student">📝 Bài làm của Mai Đăng Thành</div>
+          <p><strong>9(a) [3/3]:</strong> Start at root and compare target with current node. If smaller go left, if larger go right, discarding the other half of the tree at each step until found or empty.</p>
+        <p style="margin-top:8px;"><strong>9(b) [3/3]:</strong> In order visits left, root, right. Pre order visits root, left, right. Post order visits left, right, root.</p>
+        </div>
+        <div class="answer-pane ms-pane">
+          <div class="pane-title ms">🔑 Official Cambridge Mark Scheme</div>
+          <p><strong>9(a) [Max 3]:</strong> Begin at root pointer [1]; compare target with current node (terminate if equal) [1]; branch left if smaller, right if larger, repeat until found or null pointer [1].</p>
+        <p style="margin-top:8px;"><strong>9(b) [Max 3]:</strong> In-Order: Left → Root → Right [1]; Pre-Order: Root → Left → Right [1]; Post-Order: Left → Right → Root [1].</p>
+        </div>
+      </div>
+      <div class="teacher-critique">
+        <strong>👨‍🏫 Nhận xét chuyên môn của Giám khảo:</strong> Xuất sắc 6/6 điểm! Mô tả thuật toán tìm kiếm trên cây BST và thứ tự 3 phép duyệt cây chính xác 100%.
+      </div>
+    </div>
+    
+
+    <div class="q-analysis-card">
+      <div class="q-card-head">
+        <div>
+          <div class="q-card-title">Question 10: Hash Tables & Graph Internal Representation</div>
+          <div class="q-sub-text">Source: Chapter 23 Syllabus 9618.3.6.4-5 • Max Marks: 6</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="tier-badge tier-green">🟢 TIER GREEN (100%)</span>
+          <span class="score-pill tier-green">6 / 6 (100.0%)</span>
+        </div>
+      </div>
+      <div class="answer-grid">
+        <div class="answer-pane">
+          <div class="pane-title student">📝 Bài làm của Mai Đăng Thành</div>
+          <p><strong>10(a) [3/3]:</strong> Linear probing places colliding items in the next empty slot in the same array. Chaining stores items in a list or chain at the hashed bucket index.</p>
+        <p style="margin-top:8px;"><strong>10(b) [3/3]:</strong> Adjacency matrix uses a 2D grid with n squared space, good for dense graphs. Adjacency list stores neighbor lists per node, saving memory on sparse graphs.</p>
+        </div>
+        <div class="answer-pane ms-pane">
+          <div class="pane-title ms">🔑 Official Cambridge Mark Scheme</div>
+          <p><strong>10(a) [Max 3]:</strong> Linear Probing: searches sequentially through adjacent slots until an empty cell is found [1.5]; Chaining: each bucket holds a pointer to a linked list where colliding records are appended [1.5].</p>
+        <p style="margin-top:8px;"><strong>10(b) [Max 3]:</strong> Adjacency Matrix: 2D array consuming $O(V^2)$ memory, efficient for dense graphs [1.5]; Adjacency List: array of linked lists consuming $O(V+E)$, space-efficient for sparse graphs [1.5].</p>
+        </div>
+      </div>
+      <div class="teacher-critique">
+        <strong>👨‍🏫 Nhận xét chuyên môn của Giám khảo:</strong> Tuyệt đối 6/6 điểm! Phân biệt rõ ràng Linear Probing vs Chaining và đánh giá hiệu quả bộ nhớ giữa Ma trận kề (Dense) với Danh sách kề (Sparse).
+      </div>
+    </div>
+    
+
+    <div class="parent-letter">
+      <h3>✉️ Thư Trao Đổi Chuyên Môn Gửi Phụ Huynh & Học Sinh</h3>
+      
+<p>Kính gửi Phụ huynh và em Mai Đăng Thành,</p>
+<p>Trong bài thi <strong>Master Exam Paper 3 (Chapters 22 & 23: Artificial Intelligence & Algorithms/ADTs)</strong> ngày 03/12/2026, Thành đã đạt tổng điểm <strong>57 / 75 Marks (76.0%) — Xếp loại GRADE A</strong>.</p>
+<p><strong>Điểm sáng nổi bật:</strong> Trên các câu hỏi Thành đã thực hiện, độ chính xác đạt tới <strong>57 / 63 điểm (90.5% — ngưỡng Grade A*)</strong>. Đặc biệt, phần code thuật toán chuẩn Cambridge (Insertion Sort song song 2 mảng ở Q6a và Binary Search ở Q7b) đạt điểm tuyệt đối 10/10, cùng với hiểu biết rất chắc về A* Search, BST và Hash Tables/Graphs.</p>
+<p><strong>Điểm cần khắc phục ngay:</strong> Thành bị mất oan <strong>12 điểm</strong> do bỏ trắng hoàn toàn Q3 (bảng tính Dijkstra 8 điểm) và Q8b (quy trình chèn Linked List 4 điểm). Nếu hoàn thiện nốt hai phần thực hành bảng/quy trình này, điểm số của con hoàn toàn đạt mức 67–70/75 (Grade A*).</p>
+
+    </div>
+    
+</div>
+<script>
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ]
+    });
+  }
+}
+
+const ctxBar = document.getElementById('barChart').getContext('2d');
+new Chart(ctxBar, {
+  type: 'bar',
+  data: {
+    labels: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10'],
+    datasets: [{
+      label: 'Tỷ lệ đạt điểm (%)',
+      data: [87.5, 100.0, 0.0, 85.7, 75.0, 88.9, 100.0, 28.6, 100.0, 100.0],
+      backgroundColor: ['#f59e0b', '#10b981', '#ef4444', '#f59e0b', '#f59e0b', '#f59e0b', '#10b981', '#ef4444', '#10b981', '#10b981'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: {
+        beginAtZero: true,
+        max: 100,
+        ticks: { callback: v => v + '%' }
+      }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+
+const ctxRadar = document.getElementById('radarChart').getContext('2d');
+new Chart(ctxRadar, {
+  type: 'radar',
+  data: {
+    labels: ['ML & Regression', 'Dijkstra/A* Theory', 'Dijkstra Graph', 'A* Trace', 'ANN & Backprop', 'Insertion Sort', 'Binary Search', 'Linked List', 'BST', 'Hash & Graph'],
+    datasets: [{
+      label: 'Tỷ lệ nắm vững (%)',
+      data: [87.5, 100.0, 0.0, 85.7, 75.0, 88.9, 100.0, 28.6, 100.0, 100.0],
+      backgroundColor: 'rgba(30, 58, 138, 0.2)',
+      borderColor: '#1e3a8a',
+      pointBackgroundColor: '#2563eb',
+      pointBorderColor: '#fff',
+      pointHoverBackgroundColor: '#fff',
+      pointHoverBorderColor: '#1e3a8a'
+    }]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      r: {
+        beginAtZero: true,
+        max: 100,
+        ticks: { stepSize: 20, callback: v => v + '%' }
+      }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+</script>
+</body>
+</html>

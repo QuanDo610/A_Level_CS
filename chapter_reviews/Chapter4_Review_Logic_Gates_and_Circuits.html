@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge AS Level 9618 - Chapter 4 Coursebook Review: Logic Gates & Circuits</title>
@@ -71,6 +74,69 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 .gate-card { background: #1e293b; color: white; border-radius: 10px; padding: 16px; border: 1.5px solid #334155; }
 .gate-name { font-weight: 800; font-size: 17px; color: #60a5fa; margin-bottom: 6px; }
 .gate-formula { background: #0f172a; padding: 6px; border-radius: 4px; text-align: center; color: #38bdf8; font-weight: bold; margin-top: 8px; }
+</style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
 </style>
 </head>
 <body>
@@ -159,7 +225,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 
     <div class="worked-example">
       <div class="we-title">📐 Worked Example 1: Complete Truth Table for $$X = \text{NOT } (A \text{ AND } (B \text{ XOR } C))$$</div>
-      <table class="review-table" style="text-align: center;">
+      <div class="table-scroll">
+<table class="review-table" style="text-align: center;">
         <tr>
           <th>A</th><th>B</th><th>C</th><th>B XOR C (Step 1)</th><th>A AND (B XOR C) (Step 2)</th><th>Output X = NOT(...) (Final)</th>
         </tr>
@@ -172,6 +239,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td><strong>0</strong></td></tr>
         <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td><strong>1</strong></td></tr>
       </table>
+</div>
       <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;"><strong>Examiner Tip:</strong> Notice that when $A=0$, the AND condition $A \text{ AND } \dots$ is always 0, so the inverted output $X$ is automatically 1 for the entire top half of the table!</p>
     </div>
   </div>
@@ -248,7 +316,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
   <!-- ==================== VOCABULARY GLOSSARY ==================== -->
   <div class="card">
     <h2>📚 Chapter 4 Vocabulary & Glossary</h2>
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Term</th>
         <th>Official CAIE Definition</th>
@@ -266,6 +335,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>A logic gate (NAND or NOR) from which any other basic Boolean logic function (AND, OR, NOT) can be fully constructed without other components.</td>
       </tr>
     </table>
+</div>
   </div>
 </div>
 
@@ -279,12 +349,13 @@ function renderAllMath() {
   if (window.renderMathInElement) {
     renderMathInElement(document.body, {
       delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '\\[', right: '\\]', display: true},
-        {left: '\\(', right: '\\)', display: false},
-        {left: '$', right: '$', display: false}
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
       ],
-      throwOnError: false
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
     });
   }
 }

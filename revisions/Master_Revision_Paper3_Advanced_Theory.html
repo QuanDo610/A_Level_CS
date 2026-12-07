@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge International A Level 9618 - Paper 3 Advanced Theory: Master Revision Guide</title>
@@ -184,6 +187,69 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 }
 .btn:hover { background: #312e81; }
 </style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 
@@ -210,14 +276,14 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 
   <!-- NAVIGATION TABS -->
   <div class="nav-tabs">
-    <button class="tab-btn active" onclick="showTab('ch16')">🔢 Ch16: Data Rep & Floating-Point</button>
-    <button class="tab-btn" onclick="showTab('ch17')">🌐 Ch17: Communication & TCP/IP</button>
-    <button class="tab-btn" onclick="showTab('ch18')">⚡ Ch18: Processors, RISC & Pipelining</button>
-    <button class="tab-btn" onclick="showTab('ch19')">💻 Ch19: OS, Paging & Translation</button>
-    <button class="tab-btn" onclick="showTab('ch20')">🔒 Ch20: Security & Cryptography</button>
-    <button class="tab-btn" onclick="showTab('ch21')">🤖 Ch21: Artificial Intelligence & A*</button>
-    <button class="tab-btn" onclick="showTab('cases')">⚖️ Examiner Case Studies</button>
-    <button class="tab-btn" onclick="showTab('quiz')">📋 Flashcards & Self-Test</button>
+    <button class="tab-btn active" onclick="showTab('ch16', this)">🔢 Ch16: Data Rep & Floating-Point</button>
+    <button class="tab-btn" onclick="showTab('ch17', this)">🌐 Ch17: Communication & TCP/IP</button>
+    <button class="tab-btn" onclick="showTab('ch18', this)">⚡ Ch18: Processors, RISC & Pipelining</button>
+    <button class="tab-btn" onclick="showTab('ch19', this)">💻 Ch19: OS, Paging & Translation</button>
+    <button class="tab-btn" onclick="showTab('ch20', this)">🔒 Ch20: Security & Cryptography</button>
+    <button class="tab-btn" onclick="showTab('ch21', this)">🤖 Ch21: Artificial Intelligence & A*</button>
+    <button class="tab-btn" onclick="showTab('cases', this)">⚖️ Examiner Case Studies</button>
+    <button class="tab-btn" onclick="showTab('quiz', this)">📋 Flashcards & Self-Test</button>
   </div>
 
   <!-- ============================================================== -->
@@ -249,7 +315,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
       </div>
 
       <h3>Worked Example: Converting $-25.3125$ to Normalised Floating-Point [9618/31/M/J/25]</h3>
-      <table class="rev-table">
+      <div class="table-scroll">
+<table class="rev-table">
         <tr>
           <th>Step</th>
           <th>Mathematical Working</th>
@@ -271,9 +338,11 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <td><span class="ms-point">2 marks</span> (1 mark Mantissa, 1 mark Exponent)</td>
         </tr>
       </table>
+</div>
 
       <h3>Underflow, Overflow & Rounding Errors</h3>
-      <table class="rev-table">
+      <div class="table-scroll">
+<table class="rev-table">
         <tr>
           <th>Phenomenon</th>
           <th>Official Definition (Exact Cambridge Keywords)</th>
@@ -295,6 +364,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <td>Accumulation of arithmetic inaccuracies in iterative loops.</td>
         </tr>
       </table>
+</div>
 
       <h3>User-Defined Data Types: Composite vs Non-Composite</h3>
       <div class="callout-ms">
@@ -319,7 +389,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         📋 <strong>CAMBRIDGE MARK SCHEME 4-LAYER MODEL:</strong>
       </div>
 
-      <table class="rev-table">
+      <div class="table-scroll">
+<table class="rev-table">
         <tr>
           <th style="width: 20%;">TCP/IP Layer</th>
           <th style="width: 25%;">Primary Protocols</th>
@@ -346,9 +417,11 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <td>• Encapsulates packets into <span class="ms-point">frames</span>.<br>• Adds physical hardware addresses (<span class="ms-point">MAC addresses</span>).<br>• Transmits raw electrical, optical, or radio pulses over the physical transmission medium.</td>
         </tr>
       </table>
+</div>
 
       <h3>Circuit Switching vs Packet Switching</h3>
-      <table class="rev-table">
+      <div class="table-scroll">
+<table class="rev-table">
         <tr>
           <th>Feature</th>
           <th>Circuit Switching</th>
@@ -375,6 +448,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <td>Packets may take different paths and arrive out of order; reassembled by <span class="ms-point">sequence numbers</span>.</td>
         </tr>
       </table>
+</div>
 
       <h3>CSMA/CD (Carrier Sense Multiple Access with Collision Detection)</h3>
       <div class="callout-ms">
@@ -395,7 +469,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
     <div class="card">
       <h2>1. RISC vs CISC Architectures <span class="topic-badge">Frequent Exam Matrix</span></h2>
 
-      <table class="rev-table">
+      <div class="table-scroll">
+<table class="rev-table">
         <tr>
           <th>Comparison Factor</th>
           <th>RISC (Reduced Instruction Set Computer)</th>
@@ -437,13 +512,15 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <td>Lighter compiler burden; machine code is compact.</td>
         </tr>
       </table>
+</div>
 
       <h3>Instruction Pipelining & Pipeline Hazards</h3>
       <div class="callout-formula">
         ⚙️ <strong>Pipelining Principle:</strong> Overlapping the stages of instruction execution (Fetch $\to$ Decode $\to$ Execute $\to$ Write-Back). While instruction $N$ is being executed, instruction $N+1$ is decoded, and instruction $N+2$ is fetched.
       </div>
 
-      <table class="rev-table">
+      <div class="table-scroll">
+<table class="rev-table">
         <tr>
           <th>Hazard Type</th>
           <th>Underlying Cause</th>
@@ -465,9 +542,11 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <td>• Separate instruction and data caches (Harvard Architecture).<br>• Stalling the instruction fetch stage.</td>
         </tr>
       </table>
+</div>
 
       <h3>Parallel Processing: Flynn's Taxonomy</h3>
-      <table class="rev-table">
+      <div class="table-scroll">
+<table class="rev-table">
         <tr>
           <th>Classification</th>
           <th>Description & Cambridge Real-World Example</th>
@@ -485,6 +564,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <td>Modern multi-core processors and clusters where independent cores execute <span class="ms-point">different instructions on different data streams</span> simultaneously.</td>
         </tr>
       </table>
+</div>
     </div>
   </div>
 
@@ -504,7 +584,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
       </div>
 
       <h3>Virtual Memory, Paging & Thrashing</h3>
-      <table class="rev-table">
+      <div class="table-scroll">
+<table class="rev-table">
         <tr>
           <th>Concept</th>
           <th>Official Cambridge Mark Scheme Definition</th>
@@ -526,9 +607,11 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <td>A critical state where the operating system spends <span class="ms-point">more time swapping pages between secondary storage and RAM than executing instructions</span>. Caused by insufficient RAM for the active working set.</td>
         </tr>
       </table>
+</div>
 
       <h3>Compiler Pipeline: Stages of Translation</h3>
-      <table class="rev-table">
+      <div class="table-scroll">
+<table class="rev-table">
         <tr>
           <th>Stage</th>
           <th>What Happens in this Stage</th>
@@ -555,6 +638,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <td>Optimised Machine Code</td>
         </tr>
       </table>
+</div>
     </div>
   </div>
 
@@ -573,7 +657,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
       </div>
 
       <h3>Step-by-Step Lifecycle: Creating & Verifying a Digital Signature</h3>
-      <table class="rev-table">
+      <div class="table-scroll">
+<table class="rev-table">
         <tr>
           <th style="width: 50%;">Sender Side (Creating Digital Signature)</th>
           <th style="width: 50%;">Receiver Side (Verifying Digital Signature)</th>
@@ -591,6 +676,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           </td>
         </tr>
       </table>
+</div>
 
       <h3>Digital Certificates & Certificate Authority (CA)</h3>
       <div class="callout-ms">
@@ -620,7 +706,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
     <div class="card">
       <h2>1. Machine Learning, Neural Networks & A* Search <span class="topic-badge">Modern Syllabus Core</span></h2>
 
-      <table class="rev-table">
+      <div class="table-scroll">
+<table class="rev-table">
         <tr>
           <th>Paradigm</th>
           <th>Training Data Characteristics</th>
@@ -642,6 +729,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
           <td>Agent takes actions in an environment to maximize cumulative <span class="ms-point">reward signals</span> (punishment for poor moves, reward for goal achievement e.g. chess/robotics).</td>
         </tr>
       </table>
+</div>
 
       <h3>Artificial Neural Networks (ANN) & Backpropagation</h3>
       <div class="callout-formula">
@@ -807,7 +895,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 </div>
 
 <script>
-function showTab(tabId) {
+function showTab(tabId, btn) {
   const contents = document.querySelectorAll('.tab-content');
   contents.forEach(c => c.classList.remove('active'));
   
@@ -819,7 +907,8 @@ function showTab(tabId) {
     target.classList.add('active');
   }
   
-  event.currentTarget.classList.add('active');
+  const targetBtn = btn || (typeof event !== 'undefined' ? event.currentTarget : null);
+  if (targetBtn) targetBtn.classList.add('active');
   window.scrollTo({ top: 160, behavior: 'smooth' });
 }
 
@@ -841,12 +930,13 @@ function renderAllMath() {
   if (window.renderMathInElement) {
     renderMathInElement(document.body, {
       delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '\\[', right: '\\]', display: true},
-        {left: '\\(', right: '\\)', display: false},
-        {left: '$', right: '$', display: false}
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
       ],
-      throwOnError: false
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
     });
   }
 }

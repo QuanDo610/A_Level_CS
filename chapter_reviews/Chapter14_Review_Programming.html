@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge AS Level 9618 - Chapter 14 Review: Programming and Data Representation</title>
@@ -65,6 +68,69 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 .toggle-btn { background: var(--primary-light); color: white; border: none; padding: 6px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-top: 6px; }
 .quiz-ans { display: none; margin-top: 10px; padding: 12px; background: #ecfdf5; border-left: 4px solid var(--accent-green); border-radius: 4px; font-size: 13.5px; }
 </style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 
@@ -95,7 +161,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
     <h2>14.01 Arithmetic Operators: Division, DIV, and MOD</h2>
     <p>In Cambridge 9618 pseudocode and programming, arithmetic division is separated into three distinct operations:</p>
 
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th style="width: 20%;">Operator</th>
         <th style="width: 35%;">Mathematical Meaning</th>
@@ -121,6 +188,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td>Checking even/odd (<code>Num MOD 2 = 0</code>), cyclic indices</td>
       </tr>
     </table>
+</div>
 
     <div class="quiz-box">
       <div class="quiz-q">❓ Mini Knowledge-Check: A variable <code>Seconds &larr; 3725</code>. Write pseudocode expressions to extract whole hours, remaining whole minutes, and final seconds.</div>
@@ -138,7 +206,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
     <h2>14.02 Standard Cambridge Built-in String Functions</h2>
     <p>Cambridge 9618 Paper 2 frequently tests candidates on extracting, measuring, and transforming character strings:</p>
 
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Function Signature</th>
         <th>Description</th>
@@ -194,6 +263,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td><code>'B'</code> (CHAR)</td>
       </tr>
     </table>
+</div>
 
     <div class="callout-warn">
       ⚠️ <strong>CRITICAL CAMBRIDGE INDEXING RULE:</strong><br>
@@ -205,7 +275,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
   <div class="card" id="sec-conversions">
     <h2>14.03 Type Conversion & Numeric Functions</h2>
 
-    <table class="review-table">
+    <div class="table-scroll">
+<table class="review-table">
       <tr>
         <th>Function</th>
         <th>Description</th>
@@ -237,6 +308,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
         <td><code>8.76</code></td>
       </tr>
     </table>
+</div>
   </div>
 
   <!-- SECTION 4 -->
@@ -282,12 +354,13 @@ function renderAllMath() {
   if (window.renderMathInElement) {
     renderMathInElement(document.body, {
       delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '\\[', right: '\\]', display: true},
-        {left: '\\(', right: '\\)', display: false},
-        {left: '$', right: '$', display: false}
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
       ],
-      throwOnError: false
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
     });
   }
 }

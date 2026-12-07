@@ -1,0 +1,154 @@
+=======================================================================
+CAMBRIDGE INTERNATIONAL AS & A LEVEL COMPUTER SCIENCE (9618)
+PAPER 3 ADVANCED THEORY: MASTER EXAM - CHAPTERS 24 & 25 (75 MARKS)
+CANDIDATE EXAM SUBMISSION & DIAGNOSTIC TRANSCRIPT
+=======================================================================
+Date & Time of Submission: 2026-12-07T02:28:41.655Z
+Time Elapsed: 01:17:19 (Allocated: 01:30:00)
+Completion Rate: 68 / 130 fields answered (52%)
+Exam Total Marks: 75 Marks
+  - Section A (Chapter 24: Recursion): 38 Marks
+  - Section B (Chapter 25: Programming Paradigms): 37 Marks
+=======================================================================
+
+--- CANDIDATE DETAILED RESPONSES ---
+
+=== SECTION A: CHAPTER 24 — RECURSION (38 MARKS) ===
+
+[Q1(a) Meaning of Recursion]
+A subroutine that calls itself directly or indirectly until a stopping condition is met
+
+[Q1(b) Three Essential Features of Recursion]
+  1: A base case that stops recursion
+  2: A general case that calls the subroutine again
+  3: Progress toward the base case on each call
+
+[Q1(c) Suitability, Application Example & Other ADT]
+  (i) Feature: Problem can be split into smaller identical subproblems
+  (ii) Example: Tree traversal or factorial calculation
+  (iii) Other ADT: Linked list or graph
+
+[Q2(a) Why a Stack is Suitable for Recursion]
+A stack is Last In First Out, matching how the last called subproblem finishes first
+
+[Q2(b) Compiler Use of Stack Frames (Winding & Unwinding)]
+Each recursive call pushes a stack frame storing parameters, local variables, and return address onto the call stack during winding. When the base case finishes, frames pop off in reverse order during unwinding to pass results back
+
+[Q3(a) Trace Table for Power(2, 4)]
+  Call 1: Action=2,4 | Base=2 | Exp=4 | Exp=0=false | Ret=-
+  Call 2: Action=2,3 | Base=2 | Exp=3 | Exp=0=false | Ret=-
+  Call 3: Action=2,2 | Base=2 | Exp=2 | Exp=0=false | Ret=-
+  Call 4: Action=2,1 | Base=2 | Exp=1 | Exp=0=false | Ret=-
+  Call 5: Action=2,0 | Base=2 | Exp=0 | Exp=0=true | Ret=1
+  Unwind 4: Action=- | Base=- | Exp=1 | Exp=0=- | Ret=2
+  Unwind 3: Action=- | Base=- | Exp=2 | Exp=0=- | Ret=4
+  Unwind 2: Action=- | Base=- | Exp=3 | Exp=0=- | Ret=8
+  Unwind 1: Action=- | Base=- | Exp=4 | Exp=0=- | Ret=16
+
+[Q3(b) Iterative Power Function Pseudocode]
+FUNCTION Power Base : INTEGER, Exponent : INTEGER RETURNS INTEGER
+DECLARE Result : INTEGER
+DECLARE Count : INTEGER
+Result ← 1
+FOR Count ← 1 TO Exponent
+  Result ← Result * Base
+ENDFOR
+RETURN Result
+ENDFUNCTION
+
+[Q3(c) Iterative vs Recursive Preferences]
+  Prefer Iterative: Uses less memory because no call stack frames are needed
+  Prefer Recursive: Code can be shorter and clearer for naturally recursive math definitions
+
+[Q4(a) Trace Table for CALL X(19)]
+  Call 1: Call=- | n=- | Base?=- | n DIV 2=- | OUT=-
+  Call 2: Call=- | n=- | Base?=- | n DIV 2=- | OUT=-
+  Call 3: Call=- | n=- | Base?=- | n DIV 2=- | OUT=-
+  Call 4: Call=- | n=- | Base?=- | n DIV 2=- | OUT=-
+  Call 5: Call=- | n=- | Base?=- | n DIV 2=- | OUT=-
+  Unwind 4: Call=- | n=- | Base?=- | n DIV 2=- | OUT=-
+  Unwind 3: Call=- | n=- | Base?=- | n DIV 2=- | OUT=-
+  Unwind 2: Call=- | n=- | Base?=- | n DIV 2=- | OUT=-
+  Unwind 1: Call=- | n=- | Base?=- | n DIV 2=- | OUT=-
+
+[Q4(b) Final Output Sequence & Purpose of X(19)]
+  Output: 10011
+  Purpose: Converts a non-negative denary integer into binary digits and outputs them
+
+[Q5(a) Fibonacci Base Case & General Case Lines]
+  Base Case: Lines 03 and 04
+  General Case: Line 06
+
+[Q5(b) Dry-run of Fibonacci(4)]
+[Unanswered]
+
+[Q5(c) Differences between Iteration & Recursion]
+Iteration uses loops while recursion uses self-calling subroutines
+Recursion uses the call stack for each call while iteration usually uses constant memory
+
+=== SECTION B: CHAPTER 25 — PROGRAMMING PARADIGMS (37 MARKS) ===
+
+[Q6(a) Paradigm Matching (A-E)]
+  Declarative: e
+  Imperative: c
+  Low-level: a
+  Object-oriented: d
+
+[Q6(b) Imperative vs Declarative Contrast & Languages]
+Imperative code gives step-by-step commands that change state, such as Python or Pascal. Declarative code states facts and rules or desired results without step-by-step control flow, such as Prolog or SQL
+
+[Q6(c) Low-Level Paradigm Feature & Portability]
+One feature is direct use of processor instructions and registers. Programs are not portable because each processor family has its own machine instruction set
+
+[Q7(a) CLASS Node Pseudocode & Constructor]
+CLASS Node
+PRIVATE Content : STRING
+PRIVATE Pointer : INTEGER
+PUBLIC PROCEDURE NEW PContent : STRING, PPointer : INTEGER
+Content ← PContent
+Pointer ← PPointer
+ENDPROCEDURE
+ENDCLASS
+
+[Q7(b) OOP Terminology & Descriptions Table]
+  Row 1 Term: Setter
+  Row 2 Term: Object or instance
+  aggregation: One class contains another class as a part while both can exist independently
+  inheritance: A subclass acquires attributes and methods from a superclass
+
+[Q7(c) Encapsulation & Polymorphism]
+  (i) Feature: Encapsulation
+  (ii) Polymorphism: Different classes or methods respond to the same interface or method name in their own way
+
+[Q8(a) Declarative Facts for Betty]
+  25: customer betty
+  26: owns large_tv, betty
+  27: wants bluray_player, betty
+
+[Q8(b) Goal owns(projector, Owner) Result]
+Owner = petrov, susan, sammy
+
+[Q8(c) Rule may_buy_device(D, A)]
+may_buy_device D, A IF device D AND customer A AND NOT owns D, A
+
+[Q9(a) Assembly Language Code]
+LDM #325
+STO A
+LDD 232
+STO B
+SUB #50
+STO B
+STO 875
+LDD A
+ADD 580
+SUB 875
+STO Final
+
+[Q9(b) Final Labelled Memory Contents]
+  A: 325
+  B: 70
+  Final: 281
+
+=======================================================================
+END OF EXAM TRANSCRIPT
+=======================================================================

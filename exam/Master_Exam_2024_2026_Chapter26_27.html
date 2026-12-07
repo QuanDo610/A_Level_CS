@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Paper 3 Advanced Theory • MASTER EXAM: Chapters 26 & 27 (75 Marks)</title>
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #0f172a;
+  --primary-indigo: #1e1b4b;
+  --accent-blue: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-purple: #7c3aed;
+  --accent-amber: #d97706;
+  --accent-green: #059669;
+  --accent-red: #dc2626;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.55; }
+.container { max-width: 1040px; margin: 0 auto; }
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #090d16 0%, #1e1b4b 50%, #0369a1 100%);
+  color: white;
+  padding: 30px 32px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+  border-bottom: 4px solid #38bdf8;
+}
+h1 { font-size: 22px; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.3px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 6px; }
+
+/* CONTROL BAR */
+.control-bar {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.timer-display {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary-indigo);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+.btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* BUTTONS */
+.btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:hover { background: #1d4ed8; }
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }
+.btn-secondary:hover { background: #e2e8f0; }
+.btn-toggle-ms { background: #0284c7; }
+.btn-toggle-ms:hover { background: #0369a1; }
+.btn-submit { background: #059669; }
+.btn-submit:hover { background: #047857; }
+
+/* NOTICE BOX */
+.notice-box {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: #1e3a8a;
+  line-height: 1.5;
+}
+
+/* SECTION DIVIDERS */
+.section-banner {
+  background: linear-gradient(90deg, #1e1b4b, #2563eb);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 10px;
+  margin: 32px 0 20px 0;
+  font-weight: 800;
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-banner span.badge {
+  background: rgba(255,255,255,0.22);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+}
+
+/* QUESTION CARD */
+.q-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 10px; }
+.q-title { font-weight: 750; font-size: 16.5px; color: #1e1b4b; }
+.q-citation {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1e40af;
+  background: #dbeafe;
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 4px;
+}
+.marks-badge {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 750;
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.sub-q { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.sub-q-title { font-weight: 650; font-size: 14.5px; margin-bottom: 8px; color: #1e293b; }
+
+/* INPUTS - MANDATORY EMPTY PLACEHOLDER */
+textarea.input-text {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 6px;
+  font-family: inherit;
+  resize: vertical;
+  line-height: 1.45;
+}
+textarea.input-text:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea.code-editor {
+  width: 100%;
+  min-height: 170px;
+  padding: 12px;
+  border: 1px solid #475569;
+  background: #090d16;
+  color: #f8fafc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  border-radius: 6px;
+  margin-top: 6px;
+  resize: vertical;
+  tab-size: 4;
+}
+textarea.code-editor:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+input.input-line {
+  width: 100%;
+  max-width: 580px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 6px;
+}
+input.input-line:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+}
+
+input.table-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 13.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+input.table-input:focus {
+  border-color: var(--accent-blue);
+  outline: none;
+}
+
+/* CODE BOX FORMAT - STRICT PRE-WRAP PRESERVATION */
+pre.code-box, .code-box {
+  background: #090d16;
+  color: #f8fafc;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin: 10px 0;
+  overflow-x: auto;
+  border: 1px solid #1e293b;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+pre.code-box code {
+  font-family: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+/* DIAGRAM CONTAINER */
+.diagram-box {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 16px 14px;
+  margin: 14px 0 18px 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.diagram-title {
+  font-weight: 750;
+  color: #1e1b4b;
+  font-size: 13.5px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* EXAM TABLE */
+.exam-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+.exam-table th { background: #1e1b4b; color: white; padding: 9px 10px; border: 1px solid #312e81; text-align: left; }
+.exam-table td { padding: 8px 10px; border: 1px solid var(--border); vertical-align: middle; }
+.exam-table tr:nth-child(even) { background: #f8fafc; }
+
+/* FEEDBACK & MARK SCHEMES (HIDDEN BY DEFAULT) */
+.feedback-box {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  display: none;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #0284c7;
+}
+.feedback-box.show { display: block; }
+.ms-header { font-weight: 750; color: #0369a1; margin-bottom: 8px; font-size: 14.5px; }
+.ms-content { font-size: 13.5px; line-height: 1.55; color: #1e293b; }
+.ms-content ul, .ms-content ol { margin-left: 20px; margin-top: 6px; }
+.ms-content li { margin-bottom: 4px; }
+.mp-tag { font-weight: 700; color: #0284c7; }
+
+@media (max-width: 768px) {
+  body { padding: 12px 8px; }
+  .control-bar { flex-direction: column; align-items: stretch; }
+  .timer-display { text-align: center; }
+  .btn-group { justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <h1>Cambridge International AS &amp; A Level Computer Science 9618</h1>
+    <div style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #38bdf8;">
+      PAPER 3 ADVANCED THEORY &bull; MASTER EXAM: CHAPTERS 26 &amp; 27
+    </div>
+    <div class="header-meta">
+      <span class="meta-tag">Syllabus: Cambridge 9618 A-Level</span>
+      <span class="meta-tag">Components: Paper 3 (2023–2026 Series) &amp; Coursebook</span>
+      <span class="meta-tag">Total: 75 Marks</span>
+      <span class="meta-tag">Duration: 1 Hour 30 Minutes</span>
+      <span class="meta-tag">Target Topics: File Processing, Exceptions &amp; OOP</span>
+    </div>
+  </header>
+
+  <!-- CONTROL BAR -->
+  <div class="control-bar">
+    <div>
+      <span style="font-size: 12.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Exam Timer</span>
+      <div class="timer-display" id="exam-timer">01:30:00</div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" id="timer-toggle-btn" onclick="toggleTimer()">⏸️ Pause</button>
+      <button class="btn btn-secondary" onclick="resetTimer()">🔄 Reset</button>
+      <button class="btn btn-toggle-ms" id="ms-toggle-btn" onclick="toggleMarkSchemes()">👁️ Toggle Mark Schemes</button>
+      <button class="btn btn-submit" onclick="submitExamAndGenerateReport()">📥 Submit &amp; Export Transcript</button>
+    </div>
+  </div>
+
+  <!-- NOTICE BOX -->
+  <div class="notice-box">
+    <strong>Instructions &amp; Syllabus Directives:</strong>
+    <ul style="margin-left: 20px; margin-top: 6px;">
+      <li>Answer <strong>ALL</strong> questions across Section A (Chapter 26: File Processing &amp; Exception Handling) and Section B (Chapter 27: Object-Oriented Programming).</li>
+      <li>Write your answers clearly in the spaces provided. No hints or pre-filled code templates are provided.</li>
+      <li>Adhere strictly to 2026 Cambridge 9618 pseudocode syntax: UPPERCASE keywords (<code>TYPE...ENDTYPE</code>, <code>OPENFILE...FOR RANDOM</code>, <code>SEEK</code>, <code>GETRECORD</code>, <code>PUTRECORD</code>, <code>CLASS...INHERITS...ENDCLASS</code>, <code>SUPER.NEW(...)</code>, <code>&larr; NEW ClassName(...)</code>).</li>
+      <li>You can toggle the official Cambridge mark schemes at any time using the <strong>👁️ Toggle Mark Schemes</strong> button.</li>
+    </ul>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION A: CHAPTER 26 — FILE PROCESSING & EXCEPTIONS (37M)-->
+  <!-- ========================================================= -->
+  <div class="section-banner">
+    <span>SECTION A: CHAPTER 26 — FILE PROCESSING &amp; EXCEPTION HANDLING</span>
+    <span class="badge">Total: 37 Marks</span>
+  </div>
+
+  <!-- QUESTION 1: RECORDS & RANDOM FILE READING (9 MARKS) -->
+  <div class="q-card" id="card-q1">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 1: Composite Record Types &amp; Random File Access</div>
+        <span class="q-citation">Source: 9618/32/M/J/23 Q6(a)(b)</span>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <!-- 1(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Write Cambridge 9618 pseudocode statements to declare the composite record data type <code>TAppointments</code> to hold data about patients for a dental clinic. It must include for each patient:
+      <ul style="margin: 6px 0 8px 24px; font-weight: 400; font-size: 14px;">
+        <li>name (first name and last name stored together)</li>
+        <li>date of birth</li>
+        <li>telephone number</li>
+        <li>date of last appointment</li>
+        <li>date of next appointment</li>
+        <li>whether all treatments are complete (yes or no).</li>
+      </ul>
+      [4]</div>
+      <textarea class="code-editor" style="min-height: 145px;" id="ans-q1-a" placeholder=""></textarea>
+    </div>
+
+    <!-- 1(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) The pseudocode algorithm below reads dental records stored in a random file using the user-defined type <code>TAppointments</code> and outputs the contents of the file one record at a time. Five lines have been omitted (labelled <code>[Line 1]</code> to <code>[Line 5]</code>): [5]</div>
+      <pre class="code-box"><code>DECLARE DentalRecord : ARRAY[1:250] OF TAppointments
+DECLARE DentalFile : STRING
+DECLARE Count : INTEGER
+DentalFile &larr; "DentalFile.dat"
+OUTPUT "The file ", DentalFile, " contains these records:"
+[Line 1]
+[Line 2]
+REPEAT
+    SEEK DentalFile, Count
+    [Line 3]
+    OUTPUT DentalRecord[Count]
+    Count &larr; Count + 1
+[Line 4]
+[Line 5]</code></pre>
+      <p style="font-size: 13.5px; margin-bottom: 6px;">Write the exact missing pseudocode statement for each omitted line:</p>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">[Line 1]:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q1-b-1" placeholder="">
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">[Line 2]:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q1-b-2" placeholder="">
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">[Line 3]:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q1-b-3" placeholder="">
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">[Line 4]:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q1-b-4" placeholder="">
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">[Line 5]:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q1-b-5" placeholder="">
+      </div>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q1">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 1</div>
+      <div class="ms-content">
+        <p><strong>1(a) Composite Record Type <code>TAppointments</code> (Max 4 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Correct <code>TYPE TAppointments</code> and <code>ENDTYPE</code> block.</li>
+          <li><span class="mp-tag">MP2–MP4:</span> 1 mark for every two correctly declared fields with valid data types (Max 3).</li>
+        </ul>
+        <pre class="code-box"><code>TYPE TAppointments
+    DECLARE Name : STRING
+    DECLARE DateOfBirth : DATE
+    DECLARE Telephone : STRING
+    DECLARE LastAppointment : DATE
+    DECLARE NextAppointment : DATE
+    DECLARE TreatmentsComplete : BOOLEAN
+ENDTYPE</code></pre>
+        <p style="margin-top: 10px;"><strong>1(b) Completed Random File Reading Algorithm (1 mark per line, Max 5):</strong></p>
+        <pre class="code-box"><code>[Line 1]  OPENFILE DentalFile FOR RANDOM
+[Line 2]  Count &larr; 1
+[Line 3]  GETRECORD DentalFile, DentalRecord[Count]
+[Line 4]  UNTIL EOF(DentalFile)
+[Line 5]  CLOSEFILE DentalFile</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 2: DIRECT-ACCESS RANDOM FILE LOOKUP FUNCTION (6 MARKS) -->
+  <div class="q-card" id="card-q2">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 2: Direct-Access Random File Lookup Function</div>
+        <span class="q-citation">Source: 9618/32/M/J/26 Q10(b)</span>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <div class="sub-q" style="border-top: none; margin-top: 0; padding-top: 0;">
+      <div class="sub-q-title">A temperature in degrees Celsius ($^\circ\text{C}$) is recorded every minute for one day in a random file named <code>"Temperatures.dat"</code>.
+      <br>A function <code>TempCheck</code> is required to find the temperature for a specific time in the day to check whether it was freezing ($\le 0^\circ\text{C}$). The position of each temperature in the file corresponds to the number of minutes after midnight (for example, the temperature at 10:00 am is stored at position $10 \times 60 = 600$).
+      <br><br>Write the complete Cambridge 9618 pseudocode for the function <code>TempCheck</code> that accepts the file position as an integer parameter, uses random file handling commands to retrieve the temperature into a <code>REAL</code> variable <code>Temperature</code>, checks whether it is above freezing or freezing, closes the file, and returns an appropriate message via a <code>STRING</code> variable <code>Response</code>. [6]</div>
+      <textarea class="code-editor" style="min-height: 195px;" id="ans-q2" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q2">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 2</div>
+      <div class="ms-content">
+        <p><strong><code>TempCheck</code> Function Rubric (Max 6 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Correct function header <code>FUNCTION TempCheck(Position : INTEGER) RETURNS STRING</code> and <code>ENDFUNCTION</code>.</li>
+          <li><span class="mp-tag">MP2:</span> <code>OPENFILE "Temperatures.dat" FOR RANDOM</code>.</li>
+          <li><span class="mp-tag">MP3:</span> <code>SEEK "Temperatures.dat", Position</code> (parameter identifier matches header).</li>
+          <li><span class="mp-tag">MP4:</span> <code>GETRECORD "Temperatures.dat", Temperature</code>.</li>
+          <li><span class="mp-tag">MP5:</span> Selection checking <code>Temperature &gt; 0</code> (or <code>&lt;= 0</code>) assigning clear freezing / not freezing messages to <code>Response</code>.</li>
+          <li><span class="mp-tag">MP6:</span> <code>CLOSEFILE "Temperatures.dat"</code> and <code>RETURN Response</code>.</li>
+        </ul>
+        <pre class="code-box"><code>FUNCTION TempCheck(Position : INTEGER) RETURNS STRING
+    DECLARE Temperature : REAL
+    DECLARE Response : STRING
+    OPENFILE "Temperatures.dat" FOR RANDOM
+    SEEK "Temperatures.dat", Position
+    GETRECORD "Temperatures.dat", Temperature
+    IF Temperature > 0 THEN
+        Response &larr; "Not freezing"
+    ELSE
+        Response &larr; "Freezing"
+    ENDIF
+    CLOSEFILE "Temperatures.dat"
+    RETURN Response
+ENDFUNCTION</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 3: COPYING & UPDATING RANDOM FILES + HASHING (8 MARKS) -->
+  <div class="q-card" id="card-q3">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 3: Copying Random File Records &amp; Hash Addressing</div>
+        <span class="q-citation">Source: 9618/32/M/J/25 Q13 &amp; Coursebook Chapter 26.03</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <!-- 3(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) The pseudocode algorithm below uses random file access to copy 50 records from a live file <code>"CurrentResults.dat"</code> to a stored file <code>"StoredResults.dat"</code> one record at a time using the record type <code>StudentResult</code> (containing fields <code>LastName</code>, <code>FirstName</code>, and <code>ExamGrade</code>). If any <code>ExamGrade</code> is empty (<code>""</code>), the text <code>"Missing grade"</code> is written into <code>ExamGrade</code> before storing the record. Five lines are omitted (<code>[Line 1]</code> to <code>[Line 5]</code>): [5]</div>
+      <pre class="code-box"><code>DECLARE Grade : StudentResult
+DECLARE Position : INTEGER
+[Line 1]
+OPENFILE "StoredResults.dat" FOR RANDOM
+[Line 2]
+    SEEK "CurrentResults.dat", Position
+    GETRECORD "CurrentResults.dat", Grade
+    IF Grade.ExamGrade = "" THEN
+        [Line 3]
+    ENDIF
+    [Line 4]
+    [Line 5]
+NEXT Position
+CLOSEFILE "CurrentResults.dat"
+CLOSEFILE "StoredResults.dat"</code></pre>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">[Line 1]:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q3-a-1" placeholder="">
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">[Line 2]:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q3-a-2" placeholder="">
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">[Line 3]:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q3-a-3" placeholder="">
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">[Line 4]:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q3-a-4" placeholder="">
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">[Line 5]:</label>
+        <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q3-a-5" placeholder="">
+      </div>
+    </div>
+
+    <!-- 3(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain how a hashing algorithm is used with <code>SEEK</code> and <code>GETRECORD</code> to directly retrieve a specific record from a random-access binary file, and explain what happens if a <em>hash collision</em> occurs during storage. [3]</div>
+      <textarea class="input-text" id="ans-q3-b" style="min-height: 85px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q3">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 3</div>
+      <div class="ms-content">
+        <p><strong>3(a) Completed Random File Copy Algorithm (1 mark each, Max 5):</strong></p>
+        <pre class="code-box"><code>[Line 1]  OPENFILE "CurrentResults.dat" FOR RANDOM
+[Line 2]  FOR Position &larr; 1 TO 50
+[Line 3]  Grade.ExamGrade &larr; "Missing grade"
+[Line 4]  SEEK "StoredResults.dat", Position
+[Line 5]  PUTRECORD "StoredResults.dat", Grade</code></pre>
+        <p style="margin-top: 10px;"><strong>3(b) Hashing &amp; Collision Handling in Random Files (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> The record's unique key field (e.g. <code>VehicleID</code> / <code>CustomerID</code>) is passed into a hashing algorithm (e.g. $\text{Key} \bmod N$) to compute a numeric file address.</li>
+          <li><span class="mp-tag">MP2:</span> <code>SEEK</code> moves the file pointer directly to that computed address, and <code>GETRECORD</code> reads the record in $O(1)$ time without searching preceding records.</li>
+          <li><span class="mp-tag">MP3:</span> If two distinct keys hash to the same already-occupied address (a <strong>collision</strong>), the file must probe sequentially for the next available free slot (open addressing / linear probing) or link to an overflow area so the existing record is not overwritten.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 4: EXCEPTION HANDLING CONCEPTS (7 MARKS) -->
+  <div class="q-card" id="card-q4">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 4: Runtime Exceptions &amp; Avoiding Program Crashes</div>
+        <span class="q-citation">Source: 9618/33/O/N/25 Q12(a)(b) &amp; 9618/32/O/N/25 Q10(a)</span>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <!-- 4(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Explain what is meant by an <em>exception</em> in computer programming. [3]</div>
+      <textarea class="input-text" id="ans-q4-a" style="min-height: 75px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 4(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Identify one specific example of a runtime exception and give one reason why this exception causes a problem during execution. [2]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Example:</label>
+        <input type="text" class="input-line" id="ans-q4-b-ex" placeholder="">
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Reason:</label>
+        <textarea class="input-text" id="ans-q4-b-rsn" style="min-height: 55px;" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- 4(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Describe how unexpected program termination caused by an exception can be avoided. [2]</div>
+      <textarea class="input-text" id="ans-q4-c" style="min-height: 65px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q4">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 4</div>
+      <div class="ms-content">
+        <p><strong>4(a) Meaning of an Exception (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> An unplanned / unexpected event or error that occurs <strong>while a program is running</strong> (runtime).</li>
+          <li><span class="mp-tag">MP2:</span> ...due to a programming/logic error, invalid user input, or hardware fault that was not detected during compilation/translation.</li>
+          <li><span class="mp-tag">MP3:</span> Disrupts the normal flow of instruction execution and can cause the program to halt / crash unexpectedly.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>4(b) Example &amp; Reason (1 mark each, Max 2):</strong></p>
+        <ul>
+          <li><span class="mp-tag">Example:</span> Division by zero (or array index out of bounds / attempting to open a non-existent file / invalid data type conversion).</li>
+          <li><span class="mp-tag">Reason:</span> E.g. the processor cannot evaluate division by zero (undefined / infinity), causing an arithmetic fault that crashes the program.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>4(c) Avoiding Unexpected Termination (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Implement an <strong>exception-handling routine</strong> to catch and respond gracefully to unexpected runtime events.</li>
+          <li><span class="mp-tag">MP2:</span> Enclose risky statements inside a <code>TRY ... EXCEPT / CATCH</code> block to display a clear error message, recover safely, or exit cleanly without crashing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 5: EXCEPTION CATEGORIES & SAFE FILE OPENING (7 MARKS) -->
+  <div class="q-card" id="card-q5">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 5: Causes of Exceptions &amp; Exception-Safe File Handling</div>
+        <span class="q-citation">Source: 9618/31/O/N/25 Q10 &amp; Coursebook Chapter 26 Exam-Style Q2</span>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <!-- 5(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) State three distinct categories of causes of exceptions and provide one concrete example for each category. [3]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Cause 1 &amp; Example:</label>
+        <input type="text" class="input-line" id="ans-q5-a-1" placeholder="">
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Cause 2 &amp; Example:</label>
+        <input type="text" class="input-line" id="ans-q5-a-2" placeholder="">
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Cause 3 &amp; Example:</label>
+        <input type="text" class="input-line" id="ans-q5-a-3" placeholder="">
+      </div>
+    </div>
+
+    <!-- 5(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) A program allows a user to enter a filename for accessing a binary data file. If the user types a filename that does not exist, the program crashes: [4]</div>
+      <pre class="code-box"><code>OUTPUT "Which file do you want to use? "
+INPUT FileName
+OPENFILE FileName FOR RANDOM</code></pre>
+      <p style="font-size: 13.5px; margin-bottom: 6px;">Write exception-handling code (in Python or structured pseudocode using <code>TRY ... EXCEPT</code>) to replace the lines above so that a missing file is trapped gracefully, outputs a helpful error message, and prevents a crash. State one operational benefit of trapping this exception explicitly.</p>
+      <textarea class="code-editor" style="min-height: 135px;" id="ans-q5-b" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q5">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 5</div>
+      <div class="ms-content">
+        <p><strong>5(a) Three Categories of Exception Causes (1 mark each, Max 3):</strong></p>
+        <ol>
+          <li><span class="mp-tag">Programming / Coding errors:</span> e.g. division by zero, array index out of bounds, null pointer dereference, stack overflow.</li>
+          <li><span class="mp-tag">User errors:</span> e.g. typing a non-existent filename, entering text characters when an integer is expected.</li>
+          <li><span class="mp-tag">Hardware / System failures:</span> e.g. hard disk crash, disk full during write, losing connection to a network drive or printer.</li>
+        </ol>
+        <p style="margin-top: 10px;"><strong>5(b) Exception-Safe File Opening &amp; Benefit (Max 4 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Prompting and reading <code>FileName</code> from the user.</li>
+          <li><span class="mp-tag">MP2:</span> Enclosing the file open statement inside a <code>try</code> / <code>TRY</code> block.</li>
+          <li><span class="mp-tag">MP3:</span> Matching <code>except</code> / <code>EXCEPT</code> handler catching the file-not-found / I/O exception and outputting an informative error message.</li>
+          <li><span class="mp-tag">MP4:</span> Benefit: Prevents loss of unsaved data / allows the user to re-enter a valid filename or ensures open resources are closed cleanly without terminating the entire application.</li>
+        </ul>
+        <pre class="code-box"><code># Python Reference Solution
+FileName = input("Which file do you want to use? ")
+try:
+    DataFile = open(FileName, "rb+")
+except FileNotFoundError:
+    print("Error: The file", FileName, "does not exist.")</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION B: CHAPTER 27 — OBJECT-ORIENTED PROGRAMMING (38M) -->
+  <!-- ========================================================= -->
+  <div class="section-banner">
+    <span>SECTION B: CHAPTER 27 — OBJECT-ORIENTED PROGRAMMING (OOP)</span>
+    <span class="badge">Total: 38 Marks</span>
+  </div>
+
+  <!-- QUESTION 6: CLASS STRUCTURE VS OBJECTS (6 MARKS) -->
+  <div class="q-card" id="card-q6">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 6: Class Structure &amp; Classes vs Objects</div>
+        <span class="q-citation">Source: 9618/32/O/N/24 Q10(a)(b)</span>
+      </div>
+      <span class="marks-badge">6 Marks</span>
+    </div>
+
+    <!-- 6(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Outline the structural components that make up a <em>class</em> in Object-Oriented Programming. [3]</div>
+      <textarea class="input-text" id="ans-q6-a" style="min-height: 80px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 6(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Give three distinct differences between an <em>object</em> and a <em>class</em>. [3]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Difference 1:</label>
+        <textarea class="input-text" id="ans-q6-b-1" style="min-height: 48px;" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Difference 2:</label>
+        <textarea class="input-text" id="ans-q6-b-2" style="min-height: 48px;" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Difference 3:</label>
+        <textarea class="input-text" id="ans-q6-b-3" style="min-height: 48px;" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q6">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 6</div>
+      <div class="ms-content">
+        <p><strong>6(a) Structure of a Class (Any 3 distinct components, Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> <strong>Attributes / properties</strong> (variables with data types bound to the class, usually private).</li>
+          <li><span class="mp-tag">MP2:</span> <strong>Methods</strong> (subroutines — procedures and functions — that operate on the class's attributes).</li>
+          <li><span class="mp-tag">MP3:</span> <strong>Getters and setters</strong> (methods specifically used to fetch/return or safely update private attributes).</li>
+          <li><span class="mp-tag">MP4:</span> A <strong>constructor</strong> (special method invoked to instantiate and initialise new objects of the class).</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>6(b) Three Differences Between an Object and a Class (Any 3, 1 mark each):</strong></p>
+        <ol>
+          <li><span class="mp-tag">MP1:</span> A class is a template / blueprint defined once, whereas an object is an <strong>instance</strong> of a class (many objects can be created from one class).</li>
+          <li><span class="mp-tag">MP2:</span> No memory is allocated when a class is defined, whereas memory space is dynamically allocated whenever an object is created/instantiated.</li>
+          <li><span class="mp-tag">MP3:</span> A class cannot be manipulated directly at runtime as it does not hold live instance data, whereas objects hold state and can be manipulated via method calls.</li>
+          <li><span class="mp-tag">MP4:</span> A class can participate in inheritance (derive subclasses); an individual object cannot.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 7: CLASS DIAGRAM DESIGN & ENCAPSULATION (8 MARKS) -->
+  <div class="q-card" id="card-q7">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 7: Class Diagram Completion &amp; Encapsulation</div>
+        <span class="q-citation">Source: 9618/31/M/J/25 Q11(a) &amp; Coursebook Chapter 27 Exam-Style Q2(b)</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <p style="font-size: 14px; margin-bottom: 10px;">A medical centre uses objects of the class <code>Appointment</code> to record treatments given and medication prescribed during each doctor's appointment. Patients are identified by a unique <strong>8-digit integer</strong> (e.g. <code>20108989</code>), and doctors are identified by their <strong>name</strong> (e.g. <code>"A N Other"</code>).</p>
+
+    <!-- DIAGRAM 7.1: PARTIAL UML CLASS DIAGRAM -->
+    <div class="diagram-box">
+      <div class="diagram-title">
+        <span>Diagram 7.1: Partial UML Class Diagram for <code>Appointment</code></span>
+        <span style="font-size:12px; background:#e0e7ff; color:#3730a3; padding:3px 10px; border-radius:12px;">Complete Missing Attributes &amp; Methods</span>
+      </div>
+      <svg viewBox="0 0 640 250" width="100%" height="auto" style="max-height:260px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">
+        <rect x="120" y="10" width="400" height="230" rx="6" fill="#f8fafc" stroke="#1e1b4b" stroke-width="2.2"/>
+        <!-- Header -->
+        <rect x="120" y="10" width="400" height="36" rx="6" fill="#1e1b4b"/>
+        <text x="320" y="33" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle">Appointment</text>
+        <!-- Attributes section -->
+        <text x="140" y="66" fill="#0f172a" font-size="13">DateSeen    : DATE</text>
+        <text x="140" y="84" fill="#dc2626" font-size="13" font-weight="700">[Attr 1]    : [Type 1]   &larr; (patient ID)</text>
+        <text x="140" y="102" fill="#dc2626" font-size="13" font-weight="700">[Attr 2]    : [Type 2]   &larr; (doctor name)</text>
+        <text x="140" y="120" fill="#0f172a" font-size="13">Treatments  : STRING</text>
+        <text x="140" y="138" fill="#0f172a" font-size="13">Medications : STRING</text>
+        <line x1="120" y1="148" x2="520" y2="148" stroke="#1e1b4b" stroke-width="1.8"/>
+        <!-- Methods section -->
+        <text x="140" y="168" fill="#0f172a" font-size="12.5">SetPatientID(PatientNumber : INTEGER)</text>
+        <text x="140" y="185" fill="#0f172a" font-size="12.5">SetDoctor(DoctorID : STRING)</text>
+        <text x="140" y="202" fill="#0f172a" font-size="12.5">GetTreatments() / GetMedications()</text>
+        <text x="140" y="222" fill="#dc2626" font-size="12.5" font-weight="700">[Missing Setters &amp; Getters: see 7(a)]</text>
+      </svg>
+    </div>
+
+    <!-- 7(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Complete the missing attributes and methods required for the <code>Appointment</code> class diagram (including parameter names and data types for all setters): [5]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">Missing Attributes (patient ID &amp; doctor name with data types):</label>
+        <textarea class="input-text" style="min-height: 55px; font-family: ui-monospace, monospace;" id="ans-q7-a-attr" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Missing Setters (to assign date seen, treatments given, and medications prescribed):</label>
+        <textarea class="input-text" style="min-height: 75px; font-family: ui-monospace, monospace;" id="ans-q7-a-set" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">Missing Getters (to return date seen, patient ID, and doctor):</label>
+        <textarea class="input-text" style="min-height: 75px; font-family: ui-monospace, monospace;" id="ans-q7-a-get" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- 7(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Explain why the attributes of <code>Appointment</code> should be declared as <code>PRIVATE</code> while its getters and setters are declared as <code>PUBLIC</code>, naming the OOP principle this enforces. [3]</div>
+      <textarea class="input-text" id="ans-q7-b" style="min-height: 80px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q7">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 7</div>
+      <div class="ms-content">
+        <p><strong>7(a) Completed <code>Appointment</code> Class Specification (Max 5 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Both attributes with exact types: <code>PatientID : INTEGER</code> and <code>Doctor : STRING</code>.</li>
+          <li><span class="mp-tag">MP2:</span> <code>SetTreatments(...)</code> and <code>SetMedications(...)</code> declared.</li>
+          <li><span class="mp-tag">MP3:</span> Appropriate parameters with <code>STRING</code> data types for both setters.</li>
+          <li><span class="mp-tag">MP4:</span> <code>GetPatientID()</code> and <code>GetDoctor()</code> declared.</li>
+          <li><span class="mp-tag">MP5:</span> <code>SetDateSeen(NewDate : DATE)</code> and <code>GetDateSeen()</code> fully correct with <code>DATE</code> parameter type.</li>
+        </ul>
+        <pre class="code-box"><code>Attributes:
+    PatientID : INTEGER
+    Doctor    : STRING
+
+Missing Setters:
+    SetDateSeen(NewDate : DATE)
+    SetTreatments(NewTreatments : STRING)
+    SetMedications(NewMedications : STRING)
+
+Missing Getters:
+    GetDateSeen()
+    GetPatientID()
+    GetDoctor()</code></pre>
+        <p style="margin-top: 10px;"><strong>7(b) <code>PRIVATE</code> Attributes vs <code>PUBLIC</code> Methods &amp; Principle (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1 (Principle):</span> Enforces <strong>Encapsulation</strong> (data hiding).</li>
+          <li><span class="mp-tag">MP2 (PRIVATE attributes):</span> Prevents external code from directly accessing or corrupting/accidentally modifying sensitive attribute values.</li>
+          <li><span class="mp-tag">MP3 (PUBLIC methods):</span> Provides a controlled interface allowing external code to read or update attributes safely (e.g. applying validation checks inside setters).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 8: OOP TERMS MATCHING, INHERITANCE & POLYMORPHISM (8 MARKS) -->
+  <div class="q-card" id="card-q8">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 8: OOP Core Concepts — Encapsulation, Inheritance &amp; Polymorphism</div>
+        <span class="q-citation">Source: 9618/32/M/J/23 Q4, 9618/31/M/J/25 Q11(b)(ii) &amp; 9618/32/M/J/25 Q12(b)(ii)</span>
+      </div>
+      <span class="marks-badge">8 Marks</span>
+    </div>
+
+    <!-- 8(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Match each OOP term below to its most appropriate description from the list (A–E). One description is not used. [4]</div>
+      <div style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; padding:12px 16px; margin-bottom:12px; font-size:13.5px;">
+        <strong>Descriptions:</strong>
+        <ul style="margin-left:20px; margin-top:6px;">
+          <li><strong>A:</strong> methods used to update the value of a property</li>
+          <li><strong>B:</strong> enables the defining of a new class that inherits from a parent class</li>
+          <li><strong>C:</strong> allows methods to be redefined for derived classes</li>
+          <li><strong>D:</strong> methods used to return the value of a property</li>
+          <li><strong>E:</strong> the process of putting data and methods together as a single unit</li>
+        </ul>
+      </div>
+      <table class="exam-table" style="max-width: 540px;">
+        <thead>
+          <tr><th>OOP Term</th><th style="width: 180px;">Matching Letter (A–E)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Setters</strong></td><td><input type="text" class="table-input" id="ans-q8-a-set" placeholder=""></td></tr>
+          <tr><td><strong>Polymorphism</strong></td><td><input type="text" class="table-input" id="ans-q8-a-poly" placeholder=""></td></tr>
+          <tr><td><strong>Getters</strong></td><td><input type="text" class="table-input" id="ans-q8-a-get" placeholder=""></td></tr>
+          <tr><td><strong>Encapsulation</strong></td><td><input type="text" class="table-input" id="ans-q8-a-enc" placeholder=""></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 8(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) (i) Describe what is meant by <em>inheritance</em> in OOP. [2]
+      <br>(ii) Explain how <em>polymorphism</em> operates through method overriding across subclasses. [2]</div>
+      <div style="margin-top: 6px;">
+        <label style="font-weight: 600; font-size: 13px;">(i) Inheritance:</label>
+        <textarea class="input-text" id="ans-q8-b-i" style="min-height: 60px;" placeholder=""></textarea>
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-weight: 600; font-size: 13px;">(ii) Polymorphism &amp; Overriding:</label>
+        <textarea class="input-text" id="ans-q8-b-ii" style="min-height: 60px;" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q8">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 8</div>
+      <div class="ms-content">
+        <p><strong>8(a) OOP Term Matching (1 mark each, Max 4):</strong></p>
+        <ul>
+          <li><strong>Setters</strong> &rarr; <strong>A</strong> (methods used to update the value of a property)</li>
+          <li><strong>Polymorphism</strong> &rarr; <strong>C</strong> (allows methods to be redefined for derived classes)</li>
+          <li><strong>Getters</strong> &rarr; <strong>D</strong> (methods used to return the value of a property)</li>
+          <li><strong>Encapsulation</strong> &rarr; <strong>E</strong> (the process of putting data and methods together as a single unit)</li>
+          <li><em>(Note: B describes Inheritance — unused distractor).</em></li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>8(b)(i) Inheritance (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> A derived class / subclass automatically acquires (inherits) the attributes/properties and methods of a parent / superclass / base class.</li>
+          <li><span class="mp-tag">MP2:</span> The inherited attributes and methods can be reused directly, extended with new members, or overridden in the subclass (promoting code reuse).</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>8(b)(ii) Polymorphism &amp; Overriding (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Different subclasses redefine (override) an inherited method using the <strong>exact same method name/signature</strong> to implement class-specific behaviour.</li>
+          <li><span class="mp-tag">MP2:</span> When that method is invoked on an object at runtime, the appropriate subclass implementation executes automatically depending on the object's actual class type.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 9: INHERITANCE PSEUDOCODE, OVERRIDING & INSTANTIATION (9 MARKS) -->
+  <div class="q-card" id="card-q9">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 9: Inheritance Pseudocode, Method Overriding &amp; Instantiation</div>
+        <span class="q-citation">Source: Coursebook Chapter 27 Worked Example 27.02 &amp; 2026 Pseudocode Guide</span>
+      </div>
+      <span class="marks-badge">9 Marks</span>
+    </div>
+
+    <p style="font-size: 14px; margin-bottom: 10px;">A college library system models loan items using the superclass <code>LibraryItem</code> and subclasses <code>Book</code> and <code>CD</code> shown in <strong>Diagram 9.1</strong>:</p>
+
+    <!-- DIAGRAM 9.1: UML INHERITANCE DIAGRAM -->
+    <div class="diagram-box">
+      <div class="diagram-title">
+        <span>Diagram 9.1: UML Class Inheritance Hierarchy for Library System</span>
+        <span style="font-size:12px; background:#e0e7ff; color:#3730a3; padding:3px 10px; border-radius:12px;">Hollow Arrow = Inheritance ("is-a")</span>
+      </div>
+      <svg viewBox="0 0 700 280" width="100%" height="auto" style="max-height:290px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">
+        <!-- Superclass LibraryItem -->
+        <rect x="200" y="10" width="300" height="105" rx="6" fill="#eff6ff" stroke="#1e1b4b" stroke-width="2"/>
+        <rect x="200" y="10" width="300" height="28" rx="6" fill="#1e1b4b"/>
+        <text x="350" y="29" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">LibraryItem</text>
+        <text x="214" y="54" fill="#0f172a" font-size="11.5">Title : STRING | Author_Artist : STRING</text>
+        <text x="214" y="70" fill="#0f172a" font-size="11.5">ItemID : INTEGER | OnLoan : BOOLEAN</text>
+        <line x1="200" y1="78" x2="500" y2="78" stroke="#1e1b4b" stroke-width="1.4"/>
+        <text x="214" y="94" fill="#1e40af" font-size="11.5">NEW(t:STRING, a:STRING, i:INTEGER)</text>
+        <text x="214" y="109" fill="#1e40af" font-size="11.5">PrintDetails()</text>
+
+        <!-- Inheritance arrows (hollow triangle pointing up to LibraryItem) -->
+        <polygon points="350,115 341,130 359,130" fill="#ffffff" stroke="#1e1b4b" stroke-width="2"/>
+        <line x1="350" y1="130" x2="350" y2="148" stroke="#1e1b4b" stroke-width="2"/>
+        <line x1="175" y1="148" x2="525" y2="148" stroke="#1e1b4b" stroke-width="2"/>
+        <line x1="175" y1="148" x2="175" y2="170" stroke="#1e1b4b" stroke-width="2"/>
+        <line x1="525" y1="148" x2="525" y2="170" stroke="#1e1b4b" stroke-width="2"/>
+
+        <!-- Subclass Book -->
+        <rect x="35" y="170" width="280" height="98" rx="6" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>
+        <rect x="35" y="170" width="280" height="28" rx="6" fill="#059669"/>
+        <text x="175" y="189" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">Book</text>
+        <text x="48" y="213" fill="#0f172a" font-size="11.5">IsRequested : BOOLEAN</text>
+        <text x="48" y="229" fill="#0f172a" font-size="11.5">RequestedBy : INTEGER</text>
+        <line x1="35" y1="237" x2="315" y2="237" stroke="#059669" stroke-width="1.4"/>
+        <text x="48" y="253" fill="#065f46" font-size="11.5">NEW(t, a, i) | PrintDetails()</text>
+
+        <!-- Subclass CD -->
+        <rect x="385" y="170" width="280" height="98" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+        <rect x="385" y="170" width="280" height="28" rx="6" fill="#475569"/>
+        <text x="525" y="189" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">CD</text>
+        <text x="398" y="213" fill="#0f172a" font-size="11.5">Genre : STRING</text>
+        <line x1="385" y1="237" x2="665" y2="237" stroke="#475569" stroke-width="1.4"/>
+        <text x="398" y="253" fill="#334155" font-size="11.5">NEW(t, a, i, g) | PrintDetails()</text>
+      </svg>
+    </div>
+
+    <!-- 9(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) Write Cambridge 9618 pseudocode to declare the subclass <code>Book</code> inheriting from <code>LibraryItem</code>. Declare its two private attributes (<code>IsRequested</code> and <code>RequestedBy</code>) and write its constructor accepting <code>t : STRING</code>, <code>a : STRING</code>, and <code>i : INTEGER</code>, calling the superclass constructor and initialising <code>IsRequested</code> to <code>FALSE</code> and <code>RequestedBy</code> to <code>0</code>. [5]</div>
+      <textarea class="code-editor" style="min-height: 165px;" id="ans-q9-a" placeholder=""></textarea>
+    </div>
+
+    <!-- 9(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write the Cambridge 9618 pseudocode method <code>PrintDetails()</code> inside <code>Book</code> so that it overrides <code>LibraryItem.PrintDetails()</code> by first calling the superclass method and then outputting <code>IsRequested</code>. [2]</div>
+      <textarea class="code-editor" style="min-height: 95px;" id="ans-q9-b" placeholder=""></textarea>
+    </div>
+
+    <!-- 9(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Write a single Cambridge 9618 pseudocode statement to instantiate a new <code>Book</code> object named <code>MyBook</code> with title <code>"Algorithms"</code>, author <code>"A. Turing"</code>, and item ID <code>1042</code>. [2]</div>
+      <input type="text" class="input-line" style="font-family: ui-monospace, monospace;" id="ans-q9-c" placeholder="">
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q9">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 9</div>
+      <div class="ms-content">
+        <p><strong>9(a) Subclass <code>Book</code> Declaration &amp; Constructor (Max 5 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Correct header <code>CLASS Book INHERITS LibraryItem</code> and closing <code>ENDCLASS</code>.</li>
+          <li><span class="mp-tag">MP2:</span> Private attributes <code>PRIVATE IsRequested : BOOLEAN</code> and <code>PRIVATE RequestedBy : INTEGER</code>.</li>
+          <li><span class="mp-tag">MP3:</span> Constructor header <code>PUBLIC PROCEDURE NEW(t : STRING, a : STRING, i : INTEGER)</code> and <code>ENDPROCEDURE</code>.</li>
+          <li><span class="mp-tag">MP4:</span> Superclass constructor call <code>SUPER.NEW(t, a, i)</code>.</li>
+          <li><span class="mp-tag">MP5:</span> Initialising <code>IsRequested &larr; FALSE</code> and <code>RequestedBy &larr; 0</code>.</li>
+        </ul>
+        <pre class="code-box"><code>CLASS Book INHERITS LibraryItem
+    PRIVATE IsRequested : BOOLEAN
+    PRIVATE RequestedBy : INTEGER
+
+    PUBLIC PROCEDURE NEW(t : STRING, a : STRING, i : INTEGER)
+        SUPER.NEW(t, a, i)
+        IsRequested &larr; FALSE
+        RequestedBy &larr; 0
+    ENDPROCEDURE
+ENDCLASS</code></pre>
+        <p style="margin-top: 10px;"><strong>9(b) Overridden <code>PrintDetails()</code> Method (Max 2 marks):</strong></p>
+        <pre class="code-box"><code>PUBLIC PROCEDURE PrintDetails()
+    SUPER.PrintDetails()
+    OUTPUT "Requested: ", IsRequested
+ENDPROCEDURE</code></pre>
+        <p style="margin-top: 10px;"><strong>9(c) Object Instantiation (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Correct use of <code>MyBook &larr; NEW Book(...)</code> syntax.</li>
+          <li><span class="mp-tag">MP2:</span> Exact arguments in correct order and types: <code>"Algorithms", "A. Turing", 1042</code>.</li>
+        </ul>
+        <pre class="code-box"><code>MyBook &larr; NEW Book("Algorithms", "A. Turing", 1042)</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION 10: CONTAINMENT (AGGREGATION) & GARBAGE COLLECTION (7 MARKS) -->
+  <div class="q-card" id="card-q10">
+    <div class="q-header">
+      <div>
+        <div class="q-title">Question 10: Containment (Aggregation) &amp; Garbage Collection</div>
+        <span class="q-citation">Source: Coursebook Chapter 27 Exam-Style Q3(a)(c) &amp; Section 27.06</span>
+      </div>
+      <span class="marks-badge">7 Marks</span>
+    </div>
+
+    <p style="font-size: 14px; margin-bottom: 10px;">A Queue Abstract Data Type is designed using Object-Oriented Programming with two classes, <code>QueueClass</code> and <code>NodeClass</code>, as shown in <strong>Diagram 10.1</strong>:</p>
+
+    <!-- DIAGRAM 10.1: UML CONTAINMENT / AGGREGATION DIAGRAM -->
+    <div class="diagram-box">
+      <div class="diagram-title">
+        <span>Diagram 10.1: Class Relationship Between <code>QueueClass</code> and <code>NodeClass</code></span>
+        <span style="font-size:12px; background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:12px;">Identify Relationship in 10(a)</span>
+      </div>
+      <svg viewBox="0 0 700 175" width="100%" height="auto" style="max-height:185px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">
+        <!-- QueueClass -->
+        <rect x="20" y="15" width="295" height="145" rx="6" fill="#eff6ff" stroke="#1e1b4b" stroke-width="2"/>
+        <rect x="20" y="15" width="295" height="28" rx="6" fill="#1e1b4b"/>
+        <text x="167" y="34" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">QueueClass</text>
+        <text x="32" y="60" fill="#0f172a" font-size="11.5">Queue : ARRAY[0:50] OF NodeClass</text>
+        <text x="32" y="77" fill="#0f172a" font-size="11.5">Head  : INTEGER</text>
+        <text x="32" y="94" fill="#0f172a" font-size="11.5">Tail  : INTEGER</text>
+        <line x1="20" y1="104" x2="315" y2="104" stroke="#1e1b4b" stroke-width="1.4"/>
+        <text x="32" y="121" fill="#1e40af" font-size="11.5">NEW()</text>
+        <text x="32" y="137" fill="#1e40af" font-size="11.5">JoinQueue(NewItem : NodeClass)</text>
+        <text x="32" y="153" fill="#1e40af" font-size="11.5">LeaveQueue() : STRING</text>
+
+        <!-- Diamond connector (Containment / Aggregation) -->
+        <polygon points="315,87 331,79 347,87 331,95" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="1.8"/>
+        <line x1="347" y1="87" x2="415" y2="87" stroke="#1e1b4b" stroke-width="2.2"/>
+        <text x="380" y="76" fill="#475569" font-size="11" font-weight="700" text-anchor="middle">0..51</text>
+
+        <!-- NodeClass -->
+        <rect x="415" y="15" width="265" height="145" rx="6" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+        <rect x="415" y="15" width="265" height="28" rx="6" fill="#0284c7"/>
+        <text x="547" y="34" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">NodeClass</text>
+        <text x="428" y="60" fill="#0f172a" font-size="11.5">Data    : STRING</text>
+        <text x="428" y="77" fill="#0f172a" font-size="11.5">Pointer : INTEGER</text>
+        <line x1="415" y1="88" x2="680" y2="88" stroke="#0284c7" stroke-width="1.4"/>
+        <text x="428" y="106" fill="#0369a1" font-size="11.5">NEW()</text>
+        <text x="428" y="122" fill="#0369a1" font-size="11.5">SetData(d:STRING) / GetData()</text>
+        <text x="428" y="138" fill="#0369a1" font-size="11.5">SetPointer(x:INT) / GetPointer()</text>
+      </svg>
+    </div>
+
+    <!-- 10(a) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(a) State the OOP relationship between <code>QueueClass</code> and <code>NodeClass</code>, and explain how this relationship differs from <em>inheritance</em>. [3]</div>
+      <textarea class="input-text" id="ans-q10-a" style="min-height: 80px;" placeholder=""></textarea>
+    </div>
+
+    <!-- 10(b) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(b) Write the Cambridge 9618 pseudocode for the constructor of <code>QueueClass</code> that initialises both <code>Head</code> and <code>Tail</code> to <code>-1</code>. [2]</div>
+      <textarea class="code-editor" style="min-height: 95px;" id="ans-q10-b" placeholder=""></textarea>
+    </div>
+
+    <!-- 10(c) -->
+    <div class="sub-q">
+      <div class="sub-q-title">(c) Explain the purpose of <em>garbage collection</em> in an Object-Oriented runtime environment. [2]</div>
+      <textarea class="input-text" id="ans-q10-c" style="min-height: 60px;" placeholder=""></textarea>
+    </div>
+
+    <!-- FEEDBACK / MARK SCHEME -->
+    <div class="feedback-box" id="ms-q10">
+      <div class="ms-header">Official Cambridge Mark Scheme — Question 10</div>
+      <div class="ms-content">
+        <p><strong>10(a) Containment / Aggregation vs Inheritance (Max 3 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Relationship is <strong>Containment</strong> (or <strong>Aggregation</strong> / <strong>Composition</strong>) — <code>QueueClass</code> contains instances of <code>NodeClass</code>.</li>
+          <li><span class="mp-tag">MP2:</span> Containment represents a <strong>"has-a"</strong> relationship (a Queue <em>has</em> Nodes as attributes), whereas inheritance represents an <strong>"is-a"</strong> relationship (a subclass <em>is a</em> specialised version of its superclass).</li>
+          <li><span class="mp-tag">MP3:</span> In containment, <code>QueueClass</code> accesses <code>NodeClass</code> via its public methods/objects rather than inheriting all of <code>NodeClass</code>'s private structure directly.</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>10(b) <code>QueueClass</code> Constructor Pseudocode (Max 2 marks):</strong></p>
+        <pre class="code-box"><code>PUBLIC PROCEDURE NEW()
+    Head &larr; -1
+    Tail &larr; -1
+ENDPROCEDURE</code></pre>
+        <p style="margin-top: 10px;"><strong>10(c) Purpose of Garbage Collection (Max 2 marks):</strong></p>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> Automatically identifies objects in heap memory that are no longer referenced / reachable by the running program.</li>
+          <li><span class="mp-tag">MP2:</span> Deallocates / frees that unused memory so it can be reused by new objects, preventing memory leaks and out-of-memory crashes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM FOOTER -->
+  <div style="text-align: center; margin: 36px 0 20px 0;">
+    <button class="btn btn-submit" style="padding: 12px 28px; font-size: 15px;" onclick="submitExamAndGenerateReport()">
+      📥 Complete Exam &amp; Export Diagnostic Transcript
+    </button>
+  </div>
+
+</div>
+
+<!-- JAVASCRIPT EXAM CONTROLLER -->
+<script>
+// ==========================================
+// EXAM TIMER (1 HOUR 30 MINS = 5400 SECONDS)
+// ==========================================
+let totalSeconds = 5400;
+let timerRunning = true;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  let hrs = Math.floor(totalSeconds / 3600);
+  let mins = Math.floor((totalSeconds % 3600) / 60);
+  let secs = totalSeconds % 60;
+  let formatted =
+    String(hrs).padStart(2, '0') + ':' +
+    String(mins).padStart(2, '0') + ':' +
+    String(secs).padStart(2, '0');
+  let el = document.getElementById('exam-timer');
+  if (el) el.textContent = formatted;
+
+  if (totalSeconds <= 600) {
+    if (el) el.style.color = '#dc2626';
+  }
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (timerRunning) {
+      if (totalSeconds > 0) {
+        totalSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+        alert('⏰ Official Exam Time Expired (1 Hour 30 Mins)! Please submit your exam.');
+      }
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  let btn = document.getElementById('timer-toggle-btn');
+  if (btn) btn.textContent = timerRunning ? '⏸️ Pause' : '▶️ Resume';
+}
+
+function resetTimer() {
+  if (confirm('Are you sure you want to reset the exam timer back to 01:30:00?')) {
+    totalSeconds = 5400;
+    timerRunning = true;
+    updateTimerDisplay();
+    let btn = document.getElementById('timer-toggle-btn');
+    if (btn) btn.textContent = '⏸️ Pause';
+  }
+}
+
+startTimer();
+
+// ==========================================
+// TOGGLE MARK SCHEMES
+// ==========================================
+let msVisible = false;
+function toggleMarkSchemes() {
+  msVisible = !msVisible;
+  for (let i = 1; i <= 10; i++) {
+    let el = document.getElementById('ms-q' + i);
+    if (el) {
+      if (msVisible) el.classList.add('show');
+      else el.classList.remove('show');
+    }
+  }
+  let btn = document.getElementById('ms-toggle-btn');
+  if (btn) btn.textContent = msVisible ? '🙈 Hide Mark Schemes' : '👁️ Toggle Mark Schemes';
+}
+
+// ==========================================
+// SUBMIT EXAM & GENERATE TRANSCRIPT
+// ==========================================
+function submitExamAndGenerateReport() {
+  let timeSpentSecs = 5400 - totalSeconds;
+  let spentHrs = Math.floor(timeSpentSecs / 3600);
+  let spentMins = Math.floor((timeSpentSecs % 3600) / 60);
+  let spentSecs = timeSpentSecs % 60;
+  let timeStr = `${String(spentHrs).padStart(2, '0')}:${String(spentMins).padStart(2, '0')}:${String(spentSecs).padStart(2, '0')}`;
+
+  let inputs = document.querySelectorAll('textarea, input[type="text"]');
+  let filledCount = 0;
+  let responses = {};
+
+  inputs.forEach(inp => {
+    if (inp.value && inp.value.trim() !== '') filledCount++;
+    if (inp.id) responses[inp.id] = inp.value ? inp.value.trim() : '';
+  });
+
+  let totalInputs = inputs.length;
+  let completionPct = Math.round((filledCount / totalInputs) * 100);
+
+  let transcript = `=======================================================================\n` +
+    `CAMBRIDGE INTERNATIONAL AS & A LEVEL COMPUTER SCIENCE (9618)\n` +
+    `PAPER 3 ADVANCED THEORY: MASTER EXAM - CHAPTERS 26 & 27 (75 MARKS)\n` +
+    `CANDIDATE EXAM SUBMISSION & DIAGNOSTIC TRANSCRIPT\n` +
+    `=======================================================================\n` +
+    `Date & Time of Submission: ${new Date().toISOString()}\n` +
+    `Time Elapsed: ${timeStr} (Allocated: 01:30:00)\n` +
+    `Completion Rate: ${filledCount} / ${totalInputs} fields answered (${completionPct}%)\n` +
+    `Exam Total Marks: 75 Marks\n` +
+    `  - Section A (Chapter 26: File Processing & Exception Handling): 37 Marks\n` +
+    `  - Section B (Chapter 27: Object-Oriented Programming): 38 Marks\n` +
+    `=======================================================================\n\n` +
+    `--- CANDIDATE DETAILED RESPONSES ---\n\n`;
+
+  // Section A: Chapter 26
+  transcript += `=== SECTION A: CHAPTER 26 — FILE PROCESSING & EXCEPTION HANDLING (37 MARKS) ===\n\n`;
+  transcript += `[Q1(a) Composite Record TAppointments Pseudocode]\n${responses['ans-q1-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q1(b) Missing Random File Lines (DentalFile.dat)]\n` +
+    `  Line 1: ${responses['ans-q1-b-1'] || '[Unanswered]'}\n` +
+    `  Line 2: ${responses['ans-q1-b-2'] || '[Unanswered]'}\n` +
+    `  Line 3: ${responses['ans-q1-b-3'] || '[Unanswered]'}\n` +
+    `  Line 4: ${responses['ans-q1-b-4'] || '[Unanswered]'}\n` +
+    `  Line 5: ${responses['ans-q1-b-5'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q2 Function TempCheck (Temperatures.dat)]\n${responses['ans-q2'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q3(a) Missing Lines Copying CurrentResults.dat -> StoredResults.dat]\n` +
+    `  Line 1: ${responses['ans-q3-a-1'] || '[Unanswered]'}\n` +
+    `  Line 2: ${responses['ans-q3-a-2'] || '[Unanswered]'}\n` +
+    `  Line 3: ${responses['ans-q3-a-3'] || '[Unanswered]'}\n` +
+    `  Line 4: ${responses['ans-q3-a-4'] || '[Unanswered]'}\n` +
+    `  Line 5: ${responses['ans-q3-a-5'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q3(b) Hashing, SEEK/GETRECORD & Collisions]\n${responses['ans-q3-b'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q4(a) Meaning of an Exception]\n${responses['ans-q4-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q4(b) Exception Example & Reason]\n` +
+    `  Example: ${responses['ans-q4-b-ex'] || '[Unanswered]'}\n` +
+    `  Reason: ${responses['ans-q4-b-rsn'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q4(c) Avoiding Unexpected Termination]\n${responses['ans-q4-c'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q5(a) Three Categories of Exception Causes]\n` +
+    `  1: ${responses['ans-q5-a-1'] || '[Unanswered]'}\n` +
+    `  2: ${responses['ans-q5-a-2'] || '[Unanswered]'}\n` +
+    `  3: ${responses['ans-q5-a-3'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q5(b) Exception-Safe File Opening Code & Benefit]\n${responses['ans-q5-b'] || '[Unanswered]'}\n\n`;
+
+  // Section B: Chapter 27
+  transcript += `=== SECTION B: CHAPTER 27 — OBJECT-ORIENTED PROGRAMMING (38 MARKS) ===\n\n`;
+  transcript += `[Q6(a) Structure of a Class]\n${responses['ans-q6-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q6(b) Three Differences Between an Object and a Class]\n` +
+    `  1: ${responses['ans-q6-b-1'] || '[Unanswered]'}\n` +
+    `  2: ${responses['ans-q6-b-2'] || '[Unanswered]'}\n` +
+    `  3: ${responses['ans-q6-b-3'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q7(a) Appointment Class Diagram Additions]\n` +
+    `  Attributes: ${responses['ans-q7-a-attr'] || '[Unanswered]'}\n` +
+    `  Setters: ${responses['ans-q7-a-set'] || '[Unanswered]'}\n` +
+    `  Getters: ${responses['ans-q7-a-get'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q7(b) PRIVATE Attributes vs PUBLIC Methods & Encapsulation]\n${responses['ans-q7-b'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q8(a) OOP Terms Matching (A-E)]\n` +
+    `  Setters: ${responses['ans-q8-a-set'] || '[Unanswered]'}\n` +
+    `  Polymorphism: ${responses['ans-q8-a-poly'] || '[Unanswered]'}\n` +
+    `  Getters: ${responses['ans-q8-a-get'] || '[Unanswered]'}\n` +
+    `  Encapsulation: ${responses['ans-q8-a-enc'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q8(b) Inheritance & Polymorphism]\n` +
+    `  (i) Inheritance: ${responses['ans-q8-b-i'] || '[Unanswered]'}\n` +
+    `  (ii) Polymorphism: ${responses['ans-q8-b-ii'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q9(a) Subclass Book Declaration & Constructor]\n${responses['ans-q9-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q9(b) Overridden PrintDetails() Method]\n${responses['ans-q9-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q9(c) Instantiate MyBook Statement]\n${responses['ans-q9-c'] || '[Unanswered]'}\n\n`;
+
+  transcript += `[Q10(a) Containment/Aggregation vs Inheritance]\n${responses['ans-q10-a'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q10(b) QueueClass Constructor Pseudocode]\n${responses['ans-q10-b'] || '[Unanswered]'}\n\n`;
+  transcript += `[Q10(c) Purpose of Garbage Collection]\n${responses['ans-q10-c'] || '[Unanswered]'}\n\n`;
+
+  transcript += `=======================================================================\n` +
+    `END OF EXAM TRANSCRIPT\n` +
+    `=======================================================================\n`;
+
+  let blob = new Blob([transcript], { type: 'text/plain;charset=utf-8' });
+  let a = document.createElement('a');
+  let nowStr = new Date().toISOString().slice(0,10);
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Master_Exam_Ch26_27_Submission_${nowStr}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  alert(`✅ Exam successfully submitted!\n\nCompletion: ${completionPct}% (${filledCount}/${totalInputs} fields)\nElapsed Time: ${timeStr}\n\nDiagnostic transcript file downloaded.`);
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    });
+  }
+}
+</script>
+</body>
+</html>

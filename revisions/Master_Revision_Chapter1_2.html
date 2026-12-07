@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cambridge AS Level 9618 - Master Revision: Chapters 1 & 2</title>
@@ -71,6 +74,69 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
 .badge-50 { background: #fef3c7; color: #92400e; }
 .badge-100 { background: #d1fae5; color: #065f46; }
 </style>
+<style data-cs9618-polish="v1">
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after {
+  font-family: inherit;
+}
+code, pre, .code-box, .code-block, .code-content, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+ul:not(.toc-list):not(.nav-list), ol {
+  padding-left: 22px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+li {
+  margin-bottom: 4px;
+}
+.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
+.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
+.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+pre, .code-box, .code-block, .code-content {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+.table-scroll > table {
+  margin: 0 !important;
+  min-width: 520px;
+}
+.toc-list a {
+  color: #0369a1 !important;
+}
+@media (max-width: 720px) {
+  body { padding: 14px 10px !important; }
+  .card, .section-card { padding: 18px 14px !important; }
+}
+</style>
 </head>
 <body>
 
@@ -116,7 +182,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
       </ul>
 
       <div class="callout-trap">
-        ⚠️ <strong>CAMBRIDGE EXAM TRAP - Overflow:</strong> If the question asks *"Explain what causes an overflow error"*, you must write:
+        ⚠️ <strong>CAMBRIDGE EXAM TRAP - Overflow:</strong> If the question asks <em>"Explain what causes an overflow error"</em>, you must write:
         <br>1. The arithmetic sum <span class="ms-point">exceeds the maximum positive or negative limit</span> of the allocated bit storage [1].
         <br>2. A carry bit is produced into the <span class="ms-point">Most Significant Bit (sign bit)</span>, causing the sign to become incorrect [1].
       </div>
@@ -132,7 +198,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
     <!-- 2. Text Representation -->
     <div class="card">
       <h2>2. Character Sets: ASCII vs UNICODE</h2>
-      <table class="revision-table">
+      <div class="table-scroll">
+<table class="revision-table">
         <tr>
           <th>Feature</th>
           <th>ASCII (Standard & Extended)</th>
@@ -154,13 +221,15 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
           <td>Larger file size / consumes more bandwidth</td>
         </tr>
       </table>
+</div>
     </div>
 
     <!-- 3. Images: Bitmap vs Vector -->
     <div class="card">
       <h2>3. Image Representation: Bitmap vs Vector Graphics</h2>
       
-      <table class="revision-table">
+      <div class="table-scroll">
+<table class="revision-table">
         <tr>
           <th>Dimension</th>
           <th>Bitmap Graphics</th>
@@ -187,6 +256,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
           <td>Generally much smaller file size for logos/drawings</td>
         </tr>
       </table>
+</div>
 
       <h3>File Header in Bitmap Files</h3>
       <p>Stores essential <span class="kw-blue">metadata</span> that informs image software how to interpret raw pixel bytes:</p>
@@ -213,7 +283,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
       </div>
 
       <h3>B. Lossless vs Lossy Compression</h3>
-      <table class="revision-table">
+      <div class="table-scroll">
+<table class="revision-table">
         <tr>
           <th>Feature</th>
           <th>Lossless Compression (RLE, Huffman)</th>
@@ -234,6 +305,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
           <td colspan="2"><span class="kw-red">In text or code, losing any character or altering binary bits causes syntax errors, corrupted words, or fatal execution crashes!</span></td>
         </tr>
       </table>
+</div>
     </div>
   </div>
 
@@ -245,7 +317,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
       <h2>1. Network Models & Architecture</h2>
 
       <h3>A. Client-Server vs Peer-to-Peer (P2P)</h3>
-      <table class="revision-table">
+      <div class="table-scroll">
+<table class="revision-table">
         <tr>
           <th>Feature</th>
           <th>Client-Server Architecture</th>
@@ -267,6 +340,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
           <td><span class="ms-point">Files download in parallel chunks from multiple peers</span>, eliminating bottlenecks</td>
         </tr>
       </table>
+</div>
 
       <h3>B. Thin-Client vs Thick-Client</h3>
       <ul>
@@ -304,7 +378,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
     <div class="card">
       <h2>3. Transmission Media & Satellite Latency</h2>
 
-      <table class="revision-table">
+      <div class="table-scroll">
+<table class="revision-table">
         <tr>
           <th>Transmission Medium</th>
           <th>Bandwidth Capacity</th>
@@ -324,6 +399,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
           <td><span class="kw-red">Susceptible to EMI & Cross-talk</span></td>
         </tr>
       </table>
+</div>
 
       <h3>GEO vs LEO Satellites</h3>
       <ul>
@@ -412,7 +488,8 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
       <h2>Calculation Formulas & Binary Storage Units</h2>
 
       <h3>A. Storage Units (IEC Binary vs SI Decimal)</h3>
-      <table class="revision-table">
+      <div class="table-scroll">
+<table class="revision-table">
         <tr>
           <th>Binary Unit (Base 2 - Used in CS 9618)</th>
           <th>Denary / SI Unit (Base 10)</th>
@@ -430,6 +507,7 @@ h3 { font-size: 16px; color: #1e293b; margin: 16px 0 8px 0; }
           <td>1 Gigabyte (GB) = 1,000,000,000 Bytes (\(10^9\))</td>
         </tr>
       </table>
+</div>
 
       <h3>B. File Size Formulas</h3>
       <div class="callout-rule">
@@ -452,12 +530,13 @@ function renderAllMath() {
   if (window.renderMathInElement) {
     renderMathInElement(document.body, {
       delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '\\[', right: '\\]', display: true},
-        {left: '\\(', right: '\\)', display: false},
-        {left: '$', right: '$', display: false}
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
       ],
-      throwOnError: false
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
     });
   }
 }
