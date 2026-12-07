@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 14 Question Bank Exam: Programming &amp; Built-in String Functions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.exam-hero {
+  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+}
+header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+/* CONTROL TOOLBAR */
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+/* QUESTION CARDS */
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
+}
+
+.q-work { margin-top: 12px; }
+.q-textarea {
+  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
+  resize: vertical;
+}
+.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
+table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
+table.ms-table tr:nth-child(even) { background: #f8fafc; }
+.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
+.ms-mk { text-align: center; font-weight: 800; color: #047857; }
+.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.exam-hero { padding: 18px; }
+  header.exam-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter14_Review_Programming.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html">🧠 Chapter 14 Revision</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter13_Exam_Data_Types_and_Structures.html">‹ Ch 13 Exam</a>
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter15_Exam_Software_Development_and_Testing.html">Ch 15 Exam ›</a>
+    </div>
+  </div>
+
+  <header class="exam-hero" style="background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);">
+    <h1>📝 Chapter 14 Question-Bank Exam: Programming &amp; Built-in String Functions</h1>
+    <div class="hero-sub">Toán tử DIV/MOD, Hàm chuỗi chuẩn Cambridge (LEFT, RIGHT, MID, LCASE, ASC, CHR) &amp; Vòng lặp</div>
+    <div class="hero-stats">
+      <span class="stat-tag">Cambridge 9618 (2021–2026)</span>
+      <span class="stat-tag">32 Câu Hỏi Chính Thức</span>
+      <span class="stat-tag">Tổng 360 Marks</span>
+      <span class="stat-tag">AS Level • P2</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="yearFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả năm (2021–2026)</option><option value="2026">Năm 2026</option><option value="2025">Năm 2025</option><option value="2024">Năm 2024</option><option value="2023">Năm 2023</option><option value="2022">Năm 2022</option><option value="2021">Năm 2021</option></select>
+      <select id="paperFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả Papers</option><option value="P2">Paper 2</option></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc từ khóa trong chương..." oninput="filterQuestions()">
+    </div>
+    <div class="tb-group">
+      <span id="examTimer" class="timer-pill">00:00:00</span>
+      <button id="timerToggleBtn" class="tb-btn" onclick="toggleTimer(this)">▶ Bấm giờ</button>
+      <button class="tb-btn" onclick="resetTimer()">↺</button>
+      <button class="tb-btn" onclick="toggleAllMs(this)">👁️ Hiện toàn bộ Mark Scheme</button>
+      <button class="tb-btn export" onclick="exportSubmission(14, 'Programming &amp; Built-in String Functions')">📥 Xuất bài làm (.txt)</button>
+    </div>
+  </div>
+
+  <div class="filter-info" id="visibleStats">Đang hiển thị 32 / 32 câu hỏi (360 marks)</div>
+
+  <article class="q-card" data-year="2026" data-paper="P2" data-marks="12">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 1</span>
+      <span class="q-src">9618_s26_21 • Q6 (May/June 2026 • P21)</span>
+      <span class="q-marks">[12 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_21.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Fence parts are manufactured by a number of similar machines. The length of the part must fall</p>
+<p>within a certain range. Parts not within the length range are rejected.</p>
+<p>The data for each rejected part forms a data packet made up of three data items, each separated</p>
+<p>by the ‘/’ character delimiter. The format of a data packet is:</p>
+<pre class="q-code">
+    &lt;length&gt;/&lt;machine ID&gt;/&lt;description of the fault&gt;
+</pre>
+<p>•   The length is 3 digits (in millimetres).</p>
+<p>•   The machine ID is a single character (‘A’, ‘B’, or ‘C’).</p>
+<p>•   The description of the fault is a variable length string.</p>
+<p>A pseudocode program will process the data for several data packets.</p>
+<p>The program contains the statement:</p>
+<p>DataPacket   &quot;563/B/the fence length is too long&quot;</p>
+<p><strong class="q-part">(a)</strong> Complete the two pseudocode expressions which extract the appropriate data item.</p>
+<p>PartLength</p>
+<p>MachineID</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> The program will create a module RejectDescription() to return the fault description.</p>
+<p>Write the pseudocode for the module RejectDescription()</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(c)</strong> The data packets for all rejected parts are saved in this format in a text file Rejects.txt.</p>
+<p>The file stores one data packet per line.</p>
+<p>Write pseudocode to:</p>
+<p>•   find all the rejected parts with a length greater than 560 millimetres and that were</p>
+<pre class="q-code">
+    produced on machine ‘B’ or machine ‘C’
+</pre>
+<p>•   output the description for each matching rejected part.</p>
+<p>Your pseudocode will include a module call to RejectDescription() and the answers</p>
+<p>given for 6(a).</p>
+<p>______  <span class="q-marks-inline">[6]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_21_Q6" placeholder="Nhập bài làm của bạn cho 9618_s26_21_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 12 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">MP1 LEFT(DataPacket, 3) // MID(DataPacket, 1, 3)<br>MP2 MID(DataPacket, 5, 1)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Example solution:<br>FUNCTION RejectDescription(ThisReject : STRING)<br>RETURNS STRING<br>DECLARE Description : STRING<br>Description  MID(ThisReject, 7,<br>Part 1<br>LENGTH(ThisReject) - 6)<br>Part 2<br>OR:<br>Description  RIGHT(ThisReject, LENGTH(ThisReject) - 6)<br>Part 1                                      Part 2<br>RETURN Description<br>ENDFUNCTION<br>Mark as follows:<br>MP1<br>Function header and end function (and string parameter)<br>MP2<br>Calculation for description expression (part 1)<br>using MID/RIGHT<br>MP3<br>Calculation for description expression (part 2)<br>using the LENGTH function<br>MP4<br>Return of a calculated value and RETURN STRING in the header</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">Example solution:<br>DECLARE ThisPacket : STRING<br>DECLARE ThisLength : STRING<br>DECLARE ThisMachine : CHAR<br>DECLARE ThisDescription : STRING<br>OPENFILE &quot;Rejects.txt&quot; FOR READ<br>WHILE NOT EOF(&quot;Rejects.txt&quot;)<br>READFILE &quot;Rejects.txt&quot;, ThisPacket<br>ThisLength  LEFT(ThisPacket, 3)<br>ThisMachine  MID(ThisPacket, 5, 1)<br>ThisDescription  RejectDescription(ThisPacket)<br>IF STR_TO_NUM(ThisLength) &gt; 560 AND<br>(ThisMachine = &#x27;B&#x27; OR ThisMachine = &#x27;C&#x27;) THEN<br>OUTPUT ThisDescription<br>ENDIF<br>ENDWHILE<br>CLOSEFILE &quot;Rejects.txt&quot;<br>Mark as follows:<br>MP1<br>OPENFILE in READ mode and CLOSEFILE<br>MP2<br>Conditional loop -  terminates when EOF(&quot;Rejects.txt&quot;)<br>MP3<br>READFILE –  with correct syntax<br>MP4<br>‘Attempted’ isolation of length and machine data<br>MP5<br>IF STR_TO_NUM(ThisLength) &gt; 560 AND<br>(ThisMachine = ‘B‘ OR ThisMachine = ‘C‘)<br>MP6<br>OUTPUT of return value from RejectDescription() inside the<br>loop</td><td class="ms-mk">6</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P2" data-marks="27">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 2</span>
+      <span class="q-src">9618_s26_22 • Q1 (May/June 2026 • P22)</span>
+      <span class="q-marks">[27 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.2)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_22.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program is being developed to control a simple alarm system to be used in a house. The alarm</p>
+<p>has a control panel with a keypad and a screen to display text.</p>
+<p>The keypad consists of 36 character keys:</p>
+<p>•   26 upper‑case letter keys, allowing A to Z to be entered</p>
+<p>•   10 digit keys, allowing 0 to 9 to be entered.</p>
+<p><strong class="q-part">(a)</strong> When the alarm system is initially installed, a password must be created. When the</p>
+<p>password is initially entered, it is checked to ensure that it follows a set of validation rules. It</p>
+<p>is then permanently stored in the alarm system.</p>
+<p>For a password to be valid it must follow these validation rules:</p>
+<p>Rule 1: contain between six and eight characters inclusive.</p>
+<p>Rule 2: contain at least one letter and one digit.</p>
+<p>Rule 3: each character can only occur once.</p>
+<p>The global variable Pass is used to store the password entered.</p>
+<p><strong class="q-part">(i)</strong> Complete the pseudocode to declare the variable to be used to hold the password.</p>
+<pre class="q-code">
+  DECLARE Pass :  ______ 
+            [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Complete the pseudocode to check that a password contains between six and eight</p>
+<pre class="q-code">
+    characters inclusive (rule 1).
+  IF  ______  (Pass) &lt; 6 OR  ______  (Pass) &gt;  ______  THEN
+    OUTPUT &quot;Error&quot;
+    OUTPUT &quot;The password has to contain between 6 and 8 characters.&quot;
+    ENDIF
+            [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Complete the pseudocode to check that a password entered contains at least one letter</p>
+<pre class="q-code">
+    and one digit character (rule 2).
+    DECLARE Index : INTEGER
+    DECLARE Character : CHAR
+    DECLARE LetterFlag, DigitFlag :  ______ 
+    DigitFlag   FALSE
+    LetterFlag
+    FOR Index   1 TO  ______  (Pass)
+    Character   ______  (Pass,  ______  ,  ______ )
+    IF  ______  (Character) = TRUE THEN
+    DigitFlag
+    ELSE
+    LetterFlag
+    ENDIF
+    NEXT Index
+    IF  ______  (LetterFlag AND DigitFlag) THEN
+    OUTPUT &quot;Error&quot;
+    OUTPUT &quot;Password needs at least one letter and one digit.&quot;
+    ENDIF
+            [7]
+</pre>
+<p><strong class="q-part">(b)</strong> A state‑transition diagram is being created as part of the design process for the module,</p>
+<p>which will control the alarm system once it has been successfully installed. Two of the states</p>
+<p>already identified are that the alarm is in:</p>
+<p>•   standby mode</p>
+<p>•   on mode (alarm system is active).</p>
+<p><strong class="q-part">(i)</strong> Identify two other states that should be part of the state‑transition diagram.</p>
+<pre class="q-code">
+    1   ______ 
+    2   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Two events that will cause a change of state are:</p>
+<pre class="q-code">
+    •   entering the password when the alarm system is in standby mode
+    •   entering the password when the alarm system is in on mode.
+</pre>
+<p>Identify three other events that would cause a change of state in the state‑transition</p>
+<pre class="q-code">
+    diagram for the alarm system.
+    1   ______ 
+    2   ______ 
+    3   ______ 
+            [3]
+</pre>
+<p><strong class="q-part">(c)</strong> The validation rules from 1(a) are given again:</p>
+<p>For a password to be valid it must follow these validation rules:</p>
+<p>Rule 1: contain between six and eight characters inclusive.</p>
+<p>Rule 2: contain at least one letter and one digit.</p>
+<p>Rule 3: each character can only occur once.</p>
+<p>Complete the table with test data that could be used to test the validation rules.</p>
+<p>Each example of test data given must:</p>
+<p>•   be invalid for the specific rule being tested</p>
+<p>•   be valid for the other two rules not being tested</p>
+<p>•   test a different aspect of the rule being tested.</p>
+<p>Two of the tests have been completed for you.</p>
+<p>rule being tested   example of test data   reason for invalid test data</p>
+<p>rule 1   1A   password is too short</p>
+<p>rule 1</p>
+<p>rule 2</p>
+<p>rule 2</p>
+<p>rule 3   PASSWRD2   letters are repeated</p>
+<p>rule 3</p>
+<p>rule 3</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(d)</strong> Five outcomes that could be produced at the design stage in the program development</p>
+<p>lifecycle include:</p>
+<p>•   state‑transition diagrams</p>
+<p>•   pseudocode</p>
+<p>•   test strategy</p>
+<p>•   test plan</p>
+<p>•   structured English.</p>
+<p>Identify three other outcomes that could be produced at the design stage.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<p>3   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(e)</strong> The design and testing stages are two of the stages in the program development lifecycle</p>
+<p>used when developing the program to control the alarm system.</p>
+<p>Identify two other stages in the program development lifecycle.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(f)</strong> All the individual modules for the alarm system have now been written, tested and debugged</p>
+<p>as necessary. All these modules are combined to form the program, and further testing is</p>
+<p>now needed.</p>
+<p><strong class="q-part">(i)</strong> Identify this method of testing.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> One of the modules does not work as expected when added to the program.</p>
+<p>Identify and describe a testing method that can be used to address this problem, so that</p>
+<pre class="q-code">
+    the program can continue to be tested.
+    method   ______ 
+    description   ______ 
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_22_Q1" placeholder="Nhập bài làm của bạn cho 9618_s26_22_Q1 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 27 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">IF LENGTH(Pass) &lt; 6 OR LENGTH(Pass) &gt; 8 / &gt;= 9</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">THEN<br>Mark as follows:<br>1 Mark: Use of LENGTH function twice<br>1 Mark: Number 8 used in second condition</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(a)(iii)</td><td class="ms-ans">Mark as follows:<br>1<br>DECLARE LetterFlag, DigitFlag: BOOLEAN<br>1 mark for BOOLEAN<br>LetterFlag  FALSE<br>2<br>1 mark for FALSE<br>FOR Index  1 TO LENGTH(Pass)<br>3<br>1 mark for LENGTH<br>Character  MID(Pass, Index, 1)<br>4<br>1 mark for MID, Index and 1<br>5<br>IF IS_NUM(Character) = TRUE THEN<br>1 mark for IS_NUM<br>DigitFlag  TRUE<br>6<br>ELSE<br>LetterFlag  TRUE<br>1 mark for both variables being set to TRUE<br>7<br>IF NOT(LetterFlag AND DigitFlag) THEN<br>1 mark for NOT</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">One mark per state<br>Example answers:<br>1<br>Sensor activated (mode) / / Intruder/movement detected<br>(mode) // Alert Mode<br>2<br>Alarm sounding // Light flashing (mode) // Alarm activated<br>3<br>Error mode // Power loss detected (mode)  // Battery too<br>low mode<br>4<br>Tamper detected (mode)  // Lockdown (mode)<br>5<br>Disarm Mode // Maintenance Mode // Password Change<br>Mode // Service Mode<br>Max 2</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">One mark per event<br>3 Do not accept<br>repeating<br>Example answers:<br>examples in stem.<br>1<br>Movement / pressure (detected)<br>Reject Turning<br>2<br>Window opened / broken (detected)<br>system on. Reject<br>3<br>Door open (detected)<br>reference to<br>4<br>Entering wrong password (repeatedly)<br>creating password.<br>5<br>Entering password  to enter / exit maintenance mode /<br>silence alarm<br>6<br>Tampering / damaging alarm (system)<br>7<br>Time delay // Time passed after alarm triggered / before<br>alarm activated<br>8<br>Battery charge too low<br>9<br>Pressing panic button</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">Example Solution<br>3 Do not accept<br>once if lower-case<br>letters or<br>rule being<br>example of test<br>reason for invalid test<br>characters that are<br>tested<br>data<br>data<br>not letters or digits<br>used.<br>rule 1<br>1A<br>password is too short<br>rule 1<br>PHRASE345678<br>Password too long<br>rule 2<br>ABCDEF<br>Does not contain a digit<br>rule 2<br>1234567<br>Does not contain a letter<br>rule 3<br>PASSWRD2<br>letters are repeated<br>rule 3<br>ABCDEF11<br>Digits / Numbers are<br>repeated<br>rule 3<br>AAA111<br>Both digits and letters are<br>repeated<br>Accept Characters<br>repeated<br>Mark as follows:<br>Rule 1 test:<br>1 mark for one example of test data for rule 1 and appropriate<br>reason<br>Test data<br>A string of more than 8 characters that<br>contains both letters and digits.<br>Reject if test data<br>breaks Rule 2<br>The letters must be upper case<br>or/and Rule 3<br>Each character only occurs once<br>Reason<br>Password is too long</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">Rule 2 test (1 mark):<br>1 mark for two examples of test data that only breaks rule 2<br>and appropriate reasons.<br>Test data<br>A string between 6 and 8 characters long<br>Reject if letters<br>that contains no digits<br>repeated<br>Reason<br>Does not contain a digit<br>Test data<br>A string between 6 and 8 characters long<br>that contains no letters<br>Reject if digits<br>Reason<br>Does not contain a letter<br>repeated<br>Rule 3:<br>1 mark for two examples of test data for rule 3 and appropriate<br>Reject characters<br>reasons<br>repeated<br>Test data<br>A string between 6 and 8 characters long<br>where only digits are repeated<br>Reason<br>Digits are repeated<br>Test data<br>A string between 6 and 8 characters long<br>Reject if letters<br>where both characters and digits are<br>repeated<br>repeated<br>Reject if no letters<br>Reason<br>Both digits and letters are repeated</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(d)</td><td class="ms-ans">One mark per example<br>Example answers:<br>1<br>Structure chart // Problem / Program broken into modules //<br>Reject<br>Modular Diagram<br>‘Decomposition’ by<br>itself<br>2<br>Flowchart<br>Reject Module<br>3<br>Data Flow Diagram<br>Overview by itself<br>4<br>Identifier / Variable table // Data structure / Record structure<br>(designs)<br>5<br>File structure // Database Design<br>6<br>E-R Diagram<br>7<br>HCI Design // Report Design<br>8<br>Class Diagram // UML Diagram<br>9<br>Programming language to use<br>Max 3</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(e)</td><td class="ms-ans">One mark per stage<br>1<br>Analysis<br>2<br>Coding // Implementation<br>NE Development /<br>Programming<br>3<br>Maintenance<br>Max 2 marks</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(f)(i)</td><td class="ms-ans">Integration</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(f)(ii)</td><td class="ms-ans">One mark for the name, one for the description<br>Method:<br>Stub (testing)<br>Description:<br>1<br>A simple / dummy module is written to replace the module<br>Do not mark<br>(that is not working)<br>description if<br>2<br>The simple / dummy module will return an expected value /<br>method incorrect<br>will output a message (to show the module has been<br>called)<br>Guidance</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P2" data-marks="18">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 3</span>
+      <span class="q-src">9618_s26_22 • Q6 (May/June 2026 • P22)</span>
+      <span class="q-marks">[18 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.14)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_22.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program is being developed to encrypt a message.</p>
+<p>The following terms are used in the encryption technique to be used:</p>
+<pre class="q-code">
+    term   definition
+</pre>
+<p>plain text   The original message before it is encrypted.</p>
+<p>cipher text   The encrypted version of the plain text.</p>
+<p>The encryption method to be used is based on the algorithm for the Caesar Box Cipher. All plain</p>
+<p>text messages to be encrypted must be 25 characters in length or less. If a message is less than</p>
+<p>25 characters in length, then spaces are added to the end to make the padded plain text the</p>
+<p>required length.</p>
+<p>A square grid of five columns and five rows is used. The padded plain text message is put into</p>
+<p>the grid row by row. The cipher text is obtained by reading the grid column by column.</p>
+<p>For example:</p>
+<p>plain text: This is a message</p>
+<p>The number of characters in the original plain text, including spaces, is 17.</p>
+<p>plain text with added spaces at the end: This∆is∆a∆message∆∆∆∆∆∆∆∆</p>
+<p>The character ∆ is used to indicate a space in the padded plain text.</p>
+<p>The grid filled, row by row, with the padded plain text.</p>
+<p>T   h   i   s   ∆</p>
+<p>i   s   ∆   a   ∆</p>
+<p>m   e   s   s   a</p>
+<p>g   e   ∆   ∆   ∆</p>
+<p>∆   ∆   ∆   ∆   ∆</p>
+<p>The cipher text is obtained by reading the grid column by column.</p>
+<p>cipher text: Timg∆hsee∆i∆s∆∆sas∆∆∆∆a∆∆</p>
+<p>The programmer has defined the first program module as:</p>
+<p>module   description</p>
+<pre class="q-code">
+            •   user prompt for and input of plain text
+            •   check plain text contains between 1 and 25 characters inclusive
+            •   re‑input of plain text until it contains between 1 and 25 characters
+</pre>
+<p>AddPadding()</p>
+<pre class="q-code">
+            •   if required, additional space characters are added to the end of
+            the plain text to ensure it contains exactly 25 characters
+            •   return of amended plain text
+</pre>
+<p><strong class="q-part">(a)</strong> Write pseudocode for module AddPadding()</p>
+<p>______  <span class="q-marks-inline">[8]</span></p>
+<p><strong class="q-part">(b)</strong> The programmer has defined a global 2D array Grid to be used to create the cipher text.</p>
+<p><strong class="q-part">(i)</strong> Complete the pseudocode statement used to declare the global 2D array Grid</p>
+<pre class="q-code">
+    DECLARE   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> The programmer has defined an additional program module as follows:</p>
+<pre class="q-code">
+          module   description
+            •   called with one parameter of type string representing the
+            correctly padded plain text
+            •   populate the array Grid using the plain text so that it can
+            be used at a later point to create the cipher text
+            •   output the contents of the array Grid so it is
+            displayed row‑by‑row
+            using the original example for the padded plain text:
+      PopulateGrid()
+            This∆is∆a∆message∆∆∆∆∆∆∆∆
+            the output would be:
+            This
+            is a
+            messa
+            ge
+</pre>
+<p>Write pseudocode for module PopulateGrid()</p>
+<pre class="q-code">
+     ______  [8]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_22_Q6" placeholder="Nhập bài làm của bạn cho 9618_s26_22_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–20 • 18 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">Mark Schme One – loop used to form return string<br>(See MS Two for solutions using LEFT()/MID() to form<br>return string)<br>Example solution<br>FUNCTION AddPadding() RETURNS STRING<br>CONSTANT Space = &#x27; &#x27;<br>DECLARE Plaintext : STRING<br>DECLARE LenOfPlaintext : INTEGER<br>DECLARE Index : INTEGER<br>REPEAT<br>OUTPUT &quot;Enter plaintext&quot;<br>INPUT Plaintext<br>LenOfPlaintext  LENGTH(Plaintext)<br>UNTIL LenOfPlaintext &gt;= 1 AND LenOfPlaintext<br>&lt;= 25<br>FOR Index  LenOfPlaintext + 1 TO 25<br>Plaintext  Plaintext &amp; Space<br>NEXT Index<br>// Alternative way to append spaces using<br>while loop<br>WHILE LENGTH(Plaintext) &lt;&gt; 25<br>Plaintext  Plaintext &amp; Space<br>ENDWHILE<br>//Alternative way to append spaces<br>DECLARE SpaceString : STRING<br>SpaceString  &quot;&quot;<br>FOR Index  LenOfPlaintext + 1 TO 25<br>SpaceString  SpaceString &amp; Space<br>NEXT Index<br>Plaintext  Plaintext &amp; SpaceString<br>RETURN Plaintext<br>ENDFUNCTION<br>Mark points<br>1<br>Function heading, return type and ending<br>MP 4 Must be a<br>2<br>Prompt for and input of plaintext<br>conditional loop<br>3<br>Conditional loop that checks one of the boundary values<br>If no loop used<br>4<br>Conditional loop that correctly checks both boundaries of<br>then MP3, MP4<br>plaintext<br>and MP5 can not<br>5<br>…Re-input of plaintext in a loop<br>be given<br>6<br>Loop that iterates for number of spaces to add to end of<br>plaintext<br>7<br>…Spaces appended to plaintext // Spaces appended to an<br>empty string<br>8<br>Correctly padded plaintext returned following a reasonable<br>attempt at MP7</td><td class="ms-mk">8</td></tr><tr><td class="ms-part">6(a)</td><td class="ms-ans">Mark Scheme Two - No Loop used to form return string –<br>use of LEFT()/MID() Function<br>Example Solution:<br>FUNCTION AddPadding() RETURNS STRING<br>CONSTANT Fill = &quot;                    &quot; //24<br>Spaces<br>DECLARE Plaintext : STRING<br>DECLARE LenOfPlaintext : INTEGER<br>DECLARE Index : INTEGER<br>REPEAT<br>OUTPUT &quot;Enter plaintext&quot;<br>INPUT Plaintext<br>LenOfPlaintext  LENGTH(Plaintext)<br>UNTIL LenOfPlaintext &gt;= 1 AND LenOfPlaintext<br>&lt;= 25<br>Plaintext  LEFT(Plaintext &amp; Fill, 25)<br>RETURN Plaintext<br>ENDFUNCTION<br>Mark points<br>1<br>Function heading, return type and ending<br>2<br>Prompt for and input of plaintext<br>3<br>Conditional loop that checks one of the boundary values<br>Conditional loop that correctly checks for length of plaintext<br>4<br>…Re-input of plaintext in a loop<br>5<br>Use of  string of at least 24 spaces<br>Correct use of LEFT() /  MID() function and &amp; to append<br>padding characters<br>Do not accept use<br>of language<br>6<br>Correctly padded plaintext returned following a reasonable<br>specific string<br>attempt at<br>manipulation<br>MP 6 and MP 7<br>which is not the<br>compatible with<br>the  pseudocode<br>used for the<br>syllabus</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">Solutions:<br>•<br>Grid : ARRAY[1 : 5, 1 : 5] OF CHAR<br>•<br>Grid : ARRAY[0 : 4, 0 : 4] OF CHAR<br>1 mark for boundaries of both array dimensions:<br>•<br>[1 : 5, 1 : 5]<br>Reject use of<br>•<br>[0 : 4, 0 : 4]<br>different brackets<br>eg ( )<br>1 mark for all other parts of declaration<br>Reject<br>CHARACTER<br>instead of CHAR<br>Reject STRING<br>instead of CHAR<br>Must be as exactly<br>as above but<br>accept use of<br>lowercase</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">Solution One : Using nested loop and output of each row in a<br>loop following nested loop<br>Example Solution<br>PROCEDURE PopulateGrid(Plaintext : STRING)<br>DECLARE Row, Column, Index : INTEGER<br>Index  1<br>FOR Row  1 TO 5<br>FOR Column  1 TO 5<br>Grid[Row, Column]  MID(Plaintext,<br>Index, 1)<br>Index  Index + 1<br>NEXT Column<br>Next Row<br>FOR Row  1 TO 5<br>OUTPUT Grid[Row, 1], Grid[Row, 2],<br>Grid[Row, 3],_<br>Grid[Row, 4],<br>Grid[Row, 5]<br>NEXT Row<br>ENDPROCEDURE<br>Mark Points<br>1<br>Generate Index, 1 to 25, used to extract all characters<br>from Plaintext<br>2<br>Generate both Row and Col in a loop<br>3<br>Extract an individual character from Plaintext in a loop<br>Syntax for MID()<br>4<br>Attempt to assign the extracted character to Grid in a<br>function must use<br>loop<br>parameters of<br>correct type –<br>5<br>Extraction and assignment of all 25 characters in<br>allow other string<br>Plaintext to Grid in a loop<br>handling function<br>combinations if<br>they work.<br>6<br>Attempt to identify / isolate 5 characters comprising at least<br>one row<br>Max 7 if Procedure<br>heading/parameter<br>7<br>Identify / isolate all 5 characters for all 5 rows<br>type incorrect<br>Penalise incorrect<br>8<br>Output all five rows of GRID, each on a separate line<br>syntax for indexes<br>i.e. [Row][Col]<br>instead once.</td><td class="ms-mk">8</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">Solution Two: Using nested loop and output of each string in a<br>loop following nested loop -<br>Example Solution<br>PROCEDURE PopulateGrid(Plaintext : STRING)<br>DECLARE Row, Column, Index : INTEGER<br>DECLARE RowString : STRING<br>FOR Row  1 TO 5<br>FOR Column  1 TO 5<br>Index  (Row – 1) * 5 + Column<br>Grid[Row, Column]  MID(Plaintext,<br>Index, 1)<br>NEXT Column<br>NEXT Row<br>FOR Row  1 TO 5<br>RowString &quot;&quot;<br>For Col  1 TO 5<br>RowString  RowString &amp; Grid[Row,<br>Column]<br>Next Col<br>OUTPUT RowString<br>NEXT Row<br>ENDPROCEDURE<br>Solution Three: Using nested loop where output string is<br>formed in the inner loop and output in string in the outer loop –<br>complex use of Index. No additional loop after nested loop<br>Example Solution<br>PROCEDURE PopulateGrid(Plaintext : STRING)<br>DECLARE Row, Column, Index : INTEGER<br>DECLARE RowString : STRING<br>FOR Row  1 TO 5<br>RowString  &quot;&quot;<br>FOR Column  1 TO 5<br>Index  (Row – 1) * 5 + Column<br>Grid[Row, Column]  MID(Plaintext,<br>Index, 1)<br>RowString  RowString &amp;<br>MID(Plaintext, Index, 1)<br>NEXT Column<br>OUTPUT RowString<br>NEXT Row<br>ENDPROCEDURE</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">Solution Four: No nested loop<br>Example Soution<br>PROCEDURE PopulateGrid(Plaintext : STRING)<br>DECLARE Row, Column, Index : INTEGER<br>Row  1<br>Col  0<br>FOR Index  1 TO 25<br>IF Index MOD 5 = 0 THEN<br>Row  Row + 1<br>Col  0<br>ENDIF<br>Col  Col + 1<br>Grid[Row, Column]  MID(Plaintext,<br>Index, 1)<br>NEXT Index<br>FOR Row  1 TO 5<br>OUTPUT Grid[Row, 1], Grid[Row, 2],_<br>Grid[Row, 3], Grid[Row, 4],<br>Grid[Row, 5]<br>NEXT Row<br>ENDPROCEDURE</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P2" data-marks="11">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 4</span>
+      <span class="q-src">9618_s26_23 • Q5 (May/June 2026 • P23)</span>
+      <span class="q-marks">[11 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_23.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Data is stored about people who have attended a job interview. Each interview is held at one of</p>
+<p>three office locations.</p>
+<p>Each person’s data is stored as a data packet made up of four data items:</p>
+<p>&lt;initial&gt;&lt;shortened surname&gt;&lt;office code&gt;&lt;summary of the interview&gt;</p>
+<p>•   The initial is a single character.</p>
+<p>•   The shortened surname is the first five characters of the surname.</p>
+<p>○   You can assume all surnames are at least five characters.</p>
+<p>•   The office code is a single character ‘A’, ‘B’ or ‘C’.</p>
+<p>•   The interview summary text is of variable length.</p>
+<p>Example:</p>
+<p>Peter Watkins was interviewed at office ‘B’. After the interview it was decided to invite him for a</p>
+<p>second interview.</p>
+<p>His data packet is stored by variable Applicant:</p>
+<p>Applicant   &quot;PWatkiBSecond interview&quot;</p>
+<p><strong class="q-part">(a)</strong> A pseudocode function InterviewSummary() will:</p>
+<p>•   take the data packet as a single parameter</p>
+<p>•   return the interview summary text.</p>
+<p>Write the pseudocode for the function InterviewSummary()</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(b)</strong> The data for all interviews is saved in this format in a text file JobApps.txt</p>
+<p>Each line of the file stores one data packet.</p>
+<p>A procedure Search() is written to search for a particular applicant.</p>
+<p>If the applicant is found, the program will output ‘Name found’, otherwise it will output ‘Name</p>
+<p>not found’.</p>
+<p>Complete the pseudocode for procedure Search()</p>
+<pre class="q-code">
+PROCEDURE Search(Initial : CHAR, ShortSurname : STRING)
+DECLARE ThisApplicant, ThisSurname : STRING
+DECLARE ThisInitial : CHAR
+DECLARE Found : BOOLEAN
+OPENFILE &quot;JobApps.txt&quot;  ______ 
+            FALSE
+</pre>
+<p>Found</p>
+<pre class="q-code">
+REPEAT
+</pre>
+<p>______  &quot;JobApps.txt&quot;, ThisApplicant</p>
+<p>ThisInitial   LEFT(ThisApplicant, 1)</p>
+<p>ThisSurname</p>
+<pre class="q-code">
+  IF ThisSurname = ShortSurname  ______  THEN
+  OUTPUT &quot;Name found&quot;
+  ENDIF
+  UNTIL Found = TRUE  ______ 
+  IF Found = FALSE THEN
+  OUTPUT &quot;Name not found&quot;
+  ENDIF
+ENDPROCEDURE
+            [7]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_23_Q5" placeholder="Nhập bài làm của bạn cho 9618_s26_23_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 11 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">RETURNS STRING<br>DECLARE Summary : STRING<br>Summary  MID(ThisApplicant, 8,<br>MP2<br>LENGTH(ThisApplicant)- 7)<br>MP3<br>Or:<br>Summary RIGHT(ThisApplicant, LENGTH(ThisApplicant) – 7)<br>MP2                                           MP3<br>RETURN Summary<br>ENDFUNCTION<br>Mark as follows:<br>MP1<br>Function identifier and function ending and parameter<br>Do not<br>MP2<br>Calculation for summary expression (part 1) – using MID or RIGHT<br>accept a<br>MP3<br>Calculation for summary expression (part 2) – using LENGTH<br>final<br>MP4<br>Return of the calculated STRING value (earlier declaration optional)<br>missing<br>and RETURNS STRING in the header  –<br>close<br>bracket (for<br>the MID or<br>RIGHT<br>function).<br>PROCEDURE Search(Initial : CHAR, ShortSurname : STRING)</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">DECLARE ThisApplicant, ThisSurname : STRING<br>DECLARE ThisInitial : CHAR<br>DECLARE Found : BOOLEAN<br>OPENFILE &quot;JobApps.txt&quot; (FOR) READ<br>Found  FALSE<br>REPEAT<br>READFILE &quot;JobApps.txt&quot;, ThisApplicant<br>ThisInitial  LEFT(ThisApplicant, 1)<br>ThisSurname  MID(ThisApplicant, 2, 5)<br>IF ThisSurname = ShortSurname<br>AND ThisInitial = Initial THEN<br>Found  TRUE<br>OUTPUT &quot;Name found&quot;<br>ENDIF<br>UNTIL Found = TRUE OR EOF(&quot;JobApps.txt&quot;)<br>IF Found = FALSE THEN<br>OUTPUT &quot;Name not Found&quot;<br>ENDIF<br>CLOSE(FILE) &quot;JobApps.txt&quot;<br>ENDPROCEDURE<br>Mark as follows:<br>1 mark per gap</td><td class="ms-mk">7</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P2" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 5</span>
+      <span class="q-src">9618_s25_23 • Q5 (May/June 2025 • P23)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_23.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A module Parity() takes a string as a parameter. The parameter has the identifier BitString</p>
+<p>and it represents a binary value.</p>
+<p>The module will concatenate a single character to the end of BitString by applying one of the</p>
+<p>two rules:</p>
+<p>•   &#x27;0&#x27; if Bitstring contains an even number of 1s</p>
+<p>•   &#x27;1&#x27; if Bitstring contains an odd number of 1s.</p>
+<p>The modified value of BitString is then returned.</p>
+<p>For example:</p>
+<p>Parameter   String returned   Explanation</p>
+<p>&quot;0010010110&quot;   &quot;00100101100&quot;   there are an even number of 1s in the string</p>
+<pre class="q-code">
+            passed to Parity() so a &#x27;0&#x27; is concatenated
+            to the end of BitString
+</pre>
+<p>&quot;101010&quot;   &quot;1010101&quot;   there are an odd number of 1s in the string</p>
+<pre class="q-code">
+            passed to Parity() so a &#x27;1&#x27; is concatenated
+            to the end of BitString
+</pre>
+<p>Write pseudocode for the module Parity()</p>
+<p>Assume the parameter BitString can only contain the characters &#x27;0&#x27; and &#x27;1&#x27;</p>
+<p>______  <span class="q-marks-inline">[8]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_23_Q5" placeholder="Nhập bài làm của bạn cho 9618_s25_23_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5</td><td class="ms-ans">Example solution:<br>FUNCTION Parity(BitString : STRING) RETURNS STRING<br>DECLARE Index, Count: INTEGER<br>Count  0<br>FOR Index  1 TO LENGTH(BitString)<br>IF MID(BitString, Index, 1) = &#x27;1&#x27; THEN<br>Count  Count + 1<br>ENDIF<br>NEXT Index<br>IF Count MOD 2 = 1 THEN<br>BitString  BitString &amp; &#x27;1&#x27;<br>ELSE<br>BitString  BitString &amp; &#x27;0&#x27;<br>ENDIF<br>RETURN BitString<br>ENDFUNCTION<br>MP1<br>Function heading and ending and parameter (STRING) and return<br>type STRING<br>MP2<br>Loop for length of BitString<br>MP3<br>Extract current character<br>in a loop<br>MP4<br>Compare current character to &#x27;1&#x27; or &#x27;0&#x27; in a loop<br>MP5<br>Increment count and was Initialised earlier in a loop<br>MP6<br>Check if even/odd number of 1s<br>MP7<br>Append &#x27;1&#x27; or &#x27;0&#x27; as appropriate<br>MP8<br>Return amended BitString</td><td class="ms-mk">8</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P2" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 6</span>
+      <span class="q-src">9618_w25_21 • Q6 (October/November 2025 • P21)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_21.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Students are learning about a simple check digit method for data validation. In this method, a</p>
+<p>single check digit is appended to the end of an original number to give a new number.</p>
+<p>The students are studying a method which:</p>
+<p>•   calculates the sum of all the digits in the original number</p>
+<p>•   uses integer division to calculate the remainder when the sum is divided by 10</p>
+<p>•   uses the remainder as the check digit</p>
+<p>•   appends the check digit to the original number, creating the new number.</p>
+<p>For example:</p>
+<p>original number   4162</p>
+<p>sum of all digits   4 + 1 + 6 + 2 = 13</p>
+<p>remainder when the sum is divided by 10 using integer division   3</p>
+<p>new number   41623</p>
+<p>The method described can be used to detect single-digit errors.  For example, if the new number</p>
+<p>is incorrectly input as 41633, then the check digit does not match and the input will be rejected.</p>
+<p><strong class="q-part">(a)</strong> An incorrect attempt was made to enter 41623. The first two digits were entered incorrectly;</p>
+<p>the last three digits were entered correctly.</p>
+<p>When this number was tested, the check digit was found to be correct and the input was</p>
+<p>accepted.</p>
+<p>Identify an example of the incorrect attempt to enter 41623 and explain why this number</p>
+<p>would not be rejected.</p>
+<p>Number   ______</p>
+<p>Explanation   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> A module Generate() will take an integer value representing an original number and return</p>
+<p>an integer value representing a new number which includes the check digit.</p>
+<p>The original number is always at least three digits in length.</p>
+<p>Write pseudocode for the module Generate()</p>
+<p>Assume that the parameter is valid.</p>
+<p>______  <span class="q-marks-inline">[7]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_21_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_21_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">Number:          Any number where the first two digits sum to 5 / 15 and the<br>last three digits are 623<br>Explanation:<br>The remainder is the same / 3 //<br>The sum of the (first four) digits is the same / 13</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Example solution – conversion of Number to a string<br>FUNCTION Generate(Number : INTEGER) RETURNS INTEGER<br>DECLARE Total, Index, CheckDigit : INTEGER<br>DECLARE NumString : STRING<br>Total  0<br>NumString  NUM_TO_STR(Number)<br>FOR Index  1 TO LENGTH(NumString)<br>Total  Total + STR_TO_NUM(MID(NumString, Index,<br>1))<br>NEXT Index<br>CheckDigit  Total MOD 10<br>Number  Number * 10 + CheckDigit<br>// NumString  Numstring &amp; NUM_TO_STR(CheckDigit)<br>RETURN Number // STR_TO_NUM(NumString)<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Function heading, parameters return type and ending<br>2<br>Initialise Total<br>3<br>Convert Number to a string and loop for length of converted Number<br>4<br>attempt to form sum of digits in a loop<br>5<br>completely correct sum of digits in a loop<br>6<br>Calculate CheckDigit<br>7<br>Add CheckDigit to original number multiplied by 10 and return number<br>//<br>Convert CheckDigit to a character and appended to NumString and<br>then convert to a number and return</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Example Solution – no conversion to string<br>FUNCTION Generate(Number : INTEGER) RETURNS INTEGER<br>DECLARE Total, CheckDigit, Remainder, Num: INTEGER<br>Num  Number<br>Total  0<br>WHILE Num &gt; 0<br>Remainder  Num MOD 10<br>Num  Num DIV 10<br>Total  Total + Remainder<br>ENDWHILE<br>CheckDigit  Total MOD 10<br>Number  Number * 10 + CheckDigit<br>RETURN Number<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Function heading, parameters return type and ending<br>2<br>Initialise Total<br>3<br>Loop while Num &gt; 0<br>4<br>attempt to use MOD and DIV to sum successive digits in Number<br>5<br>completely correct sum of digits<br>6<br>Calculate CheckDigit<br>7<br>Add CheckDigit to original number and return number</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P2" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 7</span>
+      <span class="q-src">9618_w25_22 • Q3 (October/November 2025 • P22)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_22.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A text file OldFile.txt contains IDs, names and email addresses for members of a club. Three</p>
+<p>information items are stored for each member and each item is stored on a separate line.</p>
+<p>The example shows the information for the first two members in the first six lines of the file:</p>
+<p>Line in file   Information item   Example data</p>
+<pre class="q-code">
+            &quot;AB1234&quot;
+</pre>
+<p>1   member 1 ID</p>
+<pre class="q-code">
+            &quot;Freddie Jones&quot;
+</pre>
+<p>2   member 1 name</p>
+<pre class="q-code">
+            &quot;FreddieJ909@Cambridge.org&quot;
+</pre>
+<p>3   member 1 email address</p>
+<pre class="q-code">
+            &quot;BC2345&quot;
+</pre>
+<p>4   member 2 ID</p>
+<pre class="q-code">
+            &quot;Sue Smith&quot;
+</pre>
+<p>5   member 2 name</p>
+<pre class="q-code">
+            &quot;Sue1024@Cambridge.org&quot;
+</pre>
+<p>6   member 2 email address</p>
+<p>The member ID string is always two letters followed by four digits.</p>
+<p>The file design is to be changed so that information for each user is stored as a single line of the</p>
+<p>file, with the character &#x27;\&#x27; used as a separator between data items.</p>
+<p>For example, the single line for member 1 will be:</p>
+<p>&quot;AB1234\Freddie Jones\FreddieJ909@Cambridge.org&quot;</p>
+<p>An algorithm will produce a new file NewFile.txt from the contents of OldFile.txt</p>
+<p>Assume:</p>
+<p>•   LineX, LineY and LineZ are of type STRING and are used to store the three items of</p>
+<p>information for each member</p>
+<p>•   NewString is a temporary variable of type STRING</p>
+<p>•   OldFile.txt exists and contains valid data.</p>
+<p><strong class="q-part">(a)</strong> The algorithm to create the new file is expressed in steps.</p>
+<p>Complete the following numbered steps:</p>
+<p>Step 1 :   open the file  ______  in  ______</p>
+<p>Step 2 :   open the file  ______  in  ______</p>
+<p>Step 3 :   read a line from  ______  and store in  ______</p>
+<p>Step 4 :   read a line from  ______  and store in  ______</p>
+<p>Step 5 :   read a line from  ______  and store in  ______</p>
+<p>Step 6 :   set NewString to  ______</p>
+<p>Step 7 :   write NewString to  ______</p>
+<p>Step 8 :   repeat from step  ______  until  ______</p>
+<p>Step 9 :   close both files.</p>
+<pre class="q-code">
+            [6]
+</pre>
+<p><strong class="q-part">(b)</strong> The character &#x27;\&#x27; has been chosen as a separator.</p>
+<p>Explain why this is a suitable character.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Two new information items are to be stored for each member. Both new items are encrypted;</p>
+<p>they can each contain any character (including &#x27;\&#x27;) and can be of any length up to a</p>
+<p>maximum of 99 characters.</p>
+<p>For example:</p>
+<pre class="q-code">
+          Information item   Example data
+            &quot;AB1234&quot;
+</pre>
+<p>member 1 ID</p>
+<pre class="q-code">
+            &quot;Freddie Jones&quot;
+</pre>
+<p>member 1 name</p>
+<pre class="q-code">
+            &quot;FreddieJ909@Cambridge.org&quot;
+</pre>
+<p>member 1 email address</p>
+<pre class="q-code">
+            &quot;En/98&amp;*(|?\/D7iP&quot;
+</pre>
+<p>member 1 new information 1</p>
+<pre class="q-code">
+            &quot;23\CoboL&quot;
+</pre>
+<p>member 1 new information 2</p>
+<p>Explain the additional file design changes needed so that:</p>
+<p>•   all the information items for each member are stored on a single line of NewFile.txt</p>
+<p>•   it is possible to extract each information item after the line is read.</p>
+<p>Assume the &#x27;\&#x27; character is not used in any email address.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_22_Q3" placeholder="Nhập bài làm của bạn cho 9618_w25_22_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">Mark as follows:<br>MP1<br>1<br>open the file OldFile.txt in read (mode)<br>MP2<br>2<br>open the file NewFile.txt in write (mode)<br>3<br>read a line from OldFile.txt and store in LineX<br>MP3<br>4<br>read a line from OldFile.txt and store in LineY<br>read a line from OldFile.txt and store in LineZ<br>5<br>MP4<br>6<br>set NewString to<br>LineX &amp; &#x27;\&#x27; &amp; LineY &amp; &#x27;\&#x27; &amp; LineZ<br>MP5<br>7<br>write NewString to NewFile.txt<br>MP6<br>8<br>repeat from step 3 until end of OldFile.txt<br>9<br>close both files</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">It does not appear in (any of) the data items<br>// it does not appear in the ID and Name</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">MP1<br>Add a (single) new separator at the end of the third (original) item<br>MP2<br>Calculate the length of both new data items<br>MP3<br>Store / append the length (of the new each items)<br>MP4<br>as a fixed length / separated digit string // by example<br>Max 3</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P2" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 8</span>
+      <span class="q-src">9618_w25_22 • Q6 (October/November 2025 • P22)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_22.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A string function Compare() will compare two strings.</p>
+<p>The function will:</p>
+<p>•   take four parameters:</p>
+<p>○   two strings, String1 and String2</p>
+<p>○   a character, Position, to indicate whether String1 will be compared with the start</p>
+<pre class="q-code">
+    (&#x27;s&#x27;), or the end (&#x27;e&#x27;) of String2
+</pre>
+<p>○   a Boolean, CaseMatters, to indicate whether an upper case character and lower case</p>
+<pre class="q-code">
+    character (for example, &#x27;A&#x27; and &#x27;a&#x27;) are regarded as different (TRUE), or as the same
+    (FALSE)
+</pre>
+<p>•   return FALSE if String2 has fewer characters than String1</p>
+<p>•   return TRUE if the comparison is true, otherwise return FALSE</p>
+<p>For example:</p>
+<pre class="q-code">
+            Parameter
+            Return
+            value
+</pre>
+<p>String1   String2   CaseMatters   Position</p>
+<pre class="q-code">
+            TRUE
+</pre>
+<p>&quot;Cat&quot;   &quot;Catalogue&quot;   TRUE   &#x27;s&#x27;</p>
+<pre class="q-code">
+            FALSE
+</pre>
+<p>&quot;CAT&quot;   &quot;Catalogue&quot;   TRUE   &#x27;s&#x27;</p>
+<pre class="q-code">
+            TRUE
+</pre>
+<p>&quot;CAT&quot;   &quot;Catalogue&quot;   FALSE   &#x27;s&#x27;</p>
+<pre class="q-code">
+            FALSE
+</pre>
+<p>&quot;Cat&quot;   &quot;Catalogue&quot;   TRUE   &#x27;e&#x27;</p>
+<pre class="q-code">
+            TRUE
+</pre>
+<p>&quot;GUE&quot;   &quot;Catalogue&quot;   FALSE   &#x27;e&#x27;</p>
+<pre class="q-code">
+            FALSE
+</pre>
+<p>&quot;Catalogue&quot;   &quot;Cat&quot;   TRUE   &#x27;s&#x27;</p>
+<p>Write pseudocode for the function Compare()</p>
+<p>______  <span class="q-marks-inline">[7]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_22_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_22_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6</td><td class="ms-ans">Example solution:<br>FUNCTION Compare(String1, String2 : STRING, __<br>CaseMatters : BOOLEAN, Position : CHAR) RETURNS<br>BOOLEAN<br>DECLARE S1Length : INTEGER<br>S1Length  LENGTH(String1)<br>IF LENGTH(String2) &lt; S1Length THEN<br>RETURN FALSE // String2 is shorter than String1<br>ENDIF<br>IF CaseMatters = FALSE THEN<br>String1  TO_UPPER(String1)<br>String2  TO_UPPER(String2)<br>ENDIF<br>CASE Position<br>&#x27;e&#x27;  : String2  RIGHT(String2, S1Length)<br>&#x27;s&#x27;  : String2  LEFT(String2, S1Length)<br>ENDCASE<br>IF String1 = String2 THEN<br>RETURN TRUE<br>ELSE<br>RETURN FALSE<br>ENDIF<br>ENDFUNCTION<br>Mark as follows:<br>MP1<br>Function heading and parameters and ending and return type<br>MP2<br>Calculate length of String1<br>MP3<br>if String2 is shorter than String1, return FALSE<br>MP4<br>Compare (modified) strings<br>MP5<br>Test CaseMatters - if FALSE and convert two string(s) to same<br>case<br>MP6<br>Test for the value of ‘s’/’e’ and form modified string(s) in one or both<br>cases<br>MP7<br>Return appropriate BOOLEAN value in all cases</td><td class="ms-mk">7</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P2" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 9</span>
+      <span class="q-src">9618_w25_23 • Q4 (October/November 2025 • P23)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_23.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program contains a global 1D array Data containing 20 elements of type INTEGER</p>
+<p>A global string NumString represents a sequence of three-digit numbers, separated by commas.</p>
+<p>For example:</p>
+<p>&quot;101,456,219,754,328&quot;</p>
+<p>The string contains at least four three-digit numbers. The total number of three-digit numbers in</p>
+<p>the string is unknown.</p>
+<p>A procedure Store() will:</p>
+<p>•   extract one three-digit number at a time from NumString</p>
+<p>•   convert each of the three-digit numbers extracted to an integer and assign this to the next</p>
+<p>array element, starting from index 1</p>
+<p>•   end when all three-digit numbers have been stored, or when the array is full.</p>
+<p>Complete the pseudocode for Store()</p>
+<p>All local variables used must be declared.</p>
+<pre class="q-code">
+PROCEDURE Store()
+ENDPROCEDURE
+            [6]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_23_Q4" placeholder="Nhập bài làm của bạn cho 9618_w25_23_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">Example solution:<br>PROCEDURE Store()<br>DECLARE Index, StartPos, ThisNum : INTEGER<br>DECLARE ThisString : STRING<br>Index  1<br>StartPos  1<br>WHILE StartPos &lt; LENGTH(NumString) AND Index &lt; 21<br>ThisString  MID(NumString, StartPos, 3)<br>ThisNum  STR_TO_NUM(ThisString)<br>Data[Index]  ThisNum<br>Index  Index + 1<br>StartPos  StartPos + 4<br>ENDWHILE<br>ENDPROCEDURE<br>Mark as follows:<br>1<br>Declare all local variables used<br>2<br>Conditional loop while end of string not reached<br>3<br>... and array not full<br>4 Attempted use of MID() // Attempted use of Right() and Left()<br>5<br>Correct extraction and use next three letter substring from NumString in<br>a loop<br>6<br>Convert to integer and assign value to array element in a loop<br>7<br>Correct increment of array index by 1 and start position of substring by 4<br>Max 6<br>Alternative FOR loop solution:<br>PROCEDURE Store()<br>DECLARE Index, StartPos, ThisNum : INTEGER<br>DECLARE ThisString : STRING<br>StartPos  1<br>FOR Index  1 TO 20<br>ThisString  MID(NumString, StartPos, 3)<br>ThisNum  STR_TO_NUM(ThisString)<br>Data[Index]  ThisNum<br>StartPos  StartPos + 4<br>IF StartPos &gt; LENGTH(NumString) THEN<br>Break<br>ENDIF<br>NEXT Index<br>ENDPROCEDURE</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">4</td><td class="ms-ans">Alternative where number of 3-digit substrings calculated<br>StartPos  1<br>NumOfSubStrings  ((LENGTH(NumString) + 1)DIV 4))<br>FOR Index  1 TO NumOfSubString<br>ThisString  MID(NumString, StartPos, 3)<br>ThisNum  STR_TO_NUM(ThisString)<br>Data[Index]  ThisNum<br>StartPos  StartPos + 4<br>IF Index = 20 THEN<br>Break<br>ENDIF<br>NEXT Index<br>Mark as follows:<br>1<br>Declare all variables used<br>2<br>Loop for 20 iterations // number of 3-digit numbers in the NumString<br>3<br>Attempted use of MID()// Attempted use of Right() and Left()<br>4<br>Correct extraction and use next three letter substring from NumString in<br>a loop<br>5<br>Convert to integer and assign value to array element in a loop<br>6<br>Increment StartPos by 4 in a loop<br>7<br>Test for end of NumString and Break // Test for end of array and<br>Break<br>Max 6</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">4</td><td class="ms-ans">Alternative Solution extracting one character at a time and testing for comma<br>PROCEDURE Store()<br>DECLARE Index, Position : INTEGER<br>DECLARE SubString : STRING<br>Decalre ThisCharacter : CHAR<br>Index  1<br>Position  0<br>SubString  &quot;&quot;<br>WHILE Index &lt;= 20 AND Position &lt;= LENGTH(NumString)<br>Charcter  MID(NumString, Position, 1)<br>IF Character = &#x27;,&#x27;<br>Data[Index]  STR_TO_NUM(SubString)<br>Index  Index + 1<br>SubString  &quot;&quot;<br>ELSE<br>SubString  SubString &amp; Character<br>ENDIF<br>Position  Position + 1<br>ENDWHILE<br>Data[Index]  STR_TO_NUM(SubString) //last 3 digit<br>string<br>ENDPROCEDURE<br>Mark as follows:<br>1<br>Declare all variables used<br>2<br>Conditional loop while end of string not reached<br>3<br>... and array not full<br>4<br>Correct extraction and use of a character from NumString in a loop<br>5<br>Test for comma in a loop<br>6<br>If true convert substring to number<br>… and store in Data array and set SubString to &quot;&quot; and increment<br>Index<br>7<br>Otherwise concatenate next character from NumString to end of<br>Substring<br>Max 6</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P2" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 10</span>
+      <span class="q-src">9618_w25_23 • Q6 (October/November 2025 • P23)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.14)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_23.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Students are learning about a simple check digit method for data validation. In this method, a</p>
+<p>single check digit is appended to the end of an original number to give a new number.</p>
+<p>The students are studying a method which:</p>
+<p>•   calculates the sum of all the digits in the original number</p>
+<p>•   uses integer division to calculate the remainder when the sum is divided by 10</p>
+<p>•   uses the remainder as the check digit</p>
+<p>•   appends the check digit to the original number, creating the new number.</p>
+<p>For example:</p>
+<p>original number   4162</p>
+<p>sum of all digits   4 + 1 + 6 + 2 = 13</p>
+<p>remainder when the sum is divided by 10 using integer division   3</p>
+<p>new number   41623</p>
+<p>The original number is always at least three digits in length.</p>
+<p>When the new number is input, the check digit is used to validate the new number.</p>
+<p><strong class="q-part">(a)</strong> A function Generate() is written to take an original number as a parameter and to return the</p>
+<p>check digit.</p>
+<p>Outline a test plan that could be used to fully test function Generate()</p>
+<p>Assume that the parameter is valid.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> A function CheckNumber() will take an integer value and return the Boolean value TRUE if</p>
+<p>the check digit is correct, otherwise return FALSE</p>
+<p>Write pseudocode for the function CheckNumber()</p>
+<p>Assume that the parameter is valid.</p>
+<p>______  <span class="q-marks-inline">[7]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_23_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_23_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark per point:<br>1<br>Create a list of numbers that should generate all of the possible check<br>digit values<br>2<br>and check that each / the / a generated value is as expected</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Note 2 different solutions with different mark scheme<br>Example solution – conversion to string and using a loop<br>FUNCTION CheckNumber(Number : INTEGER) RETURNS BOOLEAN<br>DECLARE Total, Index, CheckDigit : INTEGER<br>DECLARE NumString : STRING<br>Total  0<br>NumString  NUM_TO_STR(Number)<br>CheckDigit  STR_TO_NUM(RIGHT(NumString, 1))<br>// CheckDigit  Number MOD 10<br>FOR Index  1 TO LENGTH(NumString) – 1<br>// 1 TO LENGTH(NUM_TO_STR(Number DIV 10))<br>Total  Total + STR_TO_NUM(MID(NumString, Index,<br>1))<br>ENDFOR<br>IF Total MOD 10 &lt;&gt; CheckDigit THEN<br>RETURN FALSE<br>ENDIF<br>RETURN TRUE<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Function Header including Identifier, parameters and return type<br>2 Use of Num_TO_STR to convert parameter<br>// Use of Num_TO_STR to convert parameter excluding least significant<br>digit to a string<br>3<br>Extract CheckDigit from NumString<br>// Extract least significant digit from parameter<br>4<br>Loop for length of NumString – 1 following correct convesrion to string<br>5<br>attempt to form sum of digits in a loop<br>6<br>completely correct sum of digits in a loop and of sum initialised before<br>loop<br>7<br>Calculate check digit from sum<br>8<br>Compare sum with final digit of parameter and return appropriate<br>Boolean value<br>Max 7</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Example solution – numeric version<br>FUNCTION CheckNumber(Number : INTEGER) RETURNS BOOLEAN<br>DECLARE Sum, CheckDigit, Remainder: INTEGER<br>Remainder  Number MOD 10<br>Number  Number DIV 10<br>CheckDigit  Remainder<br>Sum  0<br>WHILE Nummer &gt; 0<br>Remainder  Number MOD 10<br>Number  Number DIV 10<br>Total  Total + Remainder<br>ENDWHILE<br>IF Total MOD 10 &lt;&gt; CheckDigit THEN<br>RETURN FALSE<br>ENDIF<br>RETURN TRUE<br>ENDFUNCTION<br>1<br>Function Header including Identifier, parameters and return type<br>2<br>Initialise Sum<br>3<br>Set CheckDigit to least significant digit in Number<br>4<br>Loop while Number &gt; 0<br>5<br>attempt to use MOD and DIV to sum successive digits in Number in loop<br>6<br>completely correct sum of all digits in Number apart from least significant<br>digit in loop<br>7<br>Calculate check digit from sum<br>8<br>Compare with CheckDigit and return appropriate Boolean value<br>Max 7</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P2" data-marks="11">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 11</span>
+      <span class="q-src">9618_s24_21 • Q1 (May/June 2024 • P21)</span>
+      <span class="q-marks">[11 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.2)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_21.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>An algorithm is developed in pseudocode before being coded in a programming language.</p>
+<p><strong class="q-part">(a)</strong> The following table shows four valid pseudocode assignment statements.</p>
+<p>Complete the table by giving an appropriate data type to declare each of the variables A, B, C</p>
+<p>and D.</p>
+<pre class="q-code">
+    Assignment statement   Data type
+</pre>
+<p>A   LEFT(MyName, 1)</p>
+<p>B   Total * 2</p>
+<p>C   INT(ItemCost) / 3</p>
+<p>D   &quot;Odd OR Even&quot;</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Other variables in the program have example values as shown:</p>
+<pre class="q-code">
+        Variable   Value
+</pre>
+<p>Sorted   False</p>
+<p>Tries   9</p>
+<p>ID   &quot;ZGAC001&quot;</p>
+<p>Complete the table by evaluating each expression, using the example values.</p>
+<pre class="q-code">
+            Expression   Evaluates to
+</pre>
+<p>Tries &lt; 10 AND NOT Sorted</p>
+<p>Tries MOD 4</p>
+<p>TO_LOWER(MID(ID, 3, 1))</p>
+<p>LENGTH(ID &amp; &quot;xx&quot;) &gt;= Tries</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(c)</strong> The variable names A, B, C and D in part (a) are not good programming practice.</p>
+<p><strong class="q-part">(i)</strong> State why these variable names are not suitable.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Identify one problem that these variable names might cause.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(iii)</strong> The choice of suitable variable names is one example of good programming practice.</p>
+<p>Give one other example.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_21_Q1" placeholder="Nhập bài làm của bạn cho 9618_s24_21_Q1 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 11 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">Assignment statement<br>Data type<br>A  LEFT(MyName, 1)<br>CHAR / STRING<br>B  Total * 2<br>INTEGER / REAL<br>C  INT(ItemCost) / 3<br>REAL<br>D  &quot;Odd OR Even&quot;<br>STRING<br>One mark per row</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">Expression<br>Evaluates to<br>Tries &lt; 10 AND NOT Sorted<br>TRUE<br>Tries MOD 4<br>1<br>TO_LOWER(MID(ID, 3, 1))<br>&#x27;a&#x27; // &quot;a&quot;<br>LENGTH(ID &amp; &quot;xx&quot;) &gt;= Tries<br>TRUE<br>One mark per row</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">The names do not reflect / indicate the purpose of the variable // the names<br>are not meaningful</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans">They make the program more difficult to understand / debug / maintain</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)(iii)</td><td class="ms-ans">One mark from:<br>•<br>Indentation / use of white space<br>•<br>Capitalisation of keywords<br>•<br>Use of comments<br>•<br>Use of modular programming<br>•<br>Use of local variables<br>Note: max 1 mark</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P2" data-marks="20">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 12</span>
+      <span class="q-src">9618_s24_21 • Q5 (May/June 2024 • P21)</span>
+      <span class="q-marks">[20 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_21.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A global 1D array of strings contains three elements which are assigned values as shown:</p>
+<p>Data<span class="q-marks-inline">[1]</span>   &quot;aaaaaa&quot;</p>
+<p>Data<span class="q-marks-inline">[2]</span>   &quot;bbbbbb&quot;</p>
+<p>Data<span class="q-marks-inline">[3]</span>   &quot;cccccc&quot;</p>
+<p>Procedure Process() manipulates the values in the array.</p>
+<p>The procedure is written in pseudocode as follows:</p>
+<pre class="q-code">
+PROCEDURE Process(Format : STRING)
+DECLARE Count, Index, L : INTEGER
+DECLARE Result : STRING
+DECLARE C : CHAR
+</pre>
+<p>Result   &quot;****&quot;</p>
+<pre class="q-code">
+FOR Count   1 TO LENGTH(Format) STEP 2
+</pre>
+<p>C   MID(Format, Count, 1)</p>
+<p>L   STR_TO_NUM(MID(Format, Count + 1, 1))</p>
+<p>Index   (Count + 1) DIV 2</p>
+<pre class="q-code">
+CASE OF C
+</pre>
+<p>&#x27;X&#x27; : Result   TO_UPPER(Data[Index])</p>
+<p>&#x27;Y&#x27; : Result   TO_LOWER(Data[Index])</p>
+<p>&#x27;Z&#x27; : Result   &quot;**&quot; &amp; Data[Index]</p>
+<pre class="q-code">
+ENDCASE
+</pre>
+<p>Data[Index]   LEFT(Result, L)</p>
+<pre class="q-code">
+NEXT Count
+ENDPROCEDURE
+</pre>
+<p><strong class="q-part">(a)</strong> Complete the trace table by dry running the procedure when it is called as follows:</p>
+<pre class="q-code">
+CALL Process(&quot;X3Y2W4&quot;)
+</pre>
+<p>Count   C   L   Index   Result   Data<span class="q-marks-inline">[1]</span>   Data<span class="q-marks-inline">[2]</span>   Data<span class="q-marks-inline">[3]</span></p>
+<pre class="q-code">
+            [6]
+</pre>
+<p><strong class="q-part">(b)</strong> The procedure is to be modified. If variable C is assigned a value other than &#x27;X&#x27;, &#x27;Y&#x27; or &#x27;Z&#x27;,</p>
+<p>then procedure Error() is called and passed the value of variable C as a parameter.</p>
+<p>This modification can be implemented by adding a single line of pseudocode.</p>
+<p><strong class="q-part">(i)</strong> Write the single line of pseudocode.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> State where this new line should be placed.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_21_Q5" placeholder="Nhập bài làm của bạn cho 9618_s24_21_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 20 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per zone.<br>OTHERWISE : CALL Error(C)</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans">After the &#x27;Z&#x27; clause in the CASE construct // before the ENDCASE<br>FUNCTION IsRA(x1, y1, x2, y2, x3, y3 : INTEGER) RETURNS</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P2" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 13</span>
+      <span class="q-src">9618_s24_22 • Q5 (May/June 2024 • P22)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_22.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program is being designed in pseudocode.</p>
+<p>The program contains a global 1D array Data of type string containing 200 elements.</p>
+<p>The first element has the index value 1.</p>
+<p>A procedure Process() is written to initialise the values in the array:</p>
+<pre class="q-code">
+PROCEDURE Process(Label : STRING)
+DECLARE Index : INTEGER
+</pre>
+<p>Index   0</p>
+<pre class="q-code">
+INPUT Data[Index]
+WHILE Index &lt; 200
+</pre>
+<p>Index   Index + 1</p>
+<pre class="q-code">
+CASE OF (Index MOD 2)
+</pre>
+<p>0 : Data[Index]   TO_UPPER(Label)</p>
+<p>1 : Data[Index]   TO_LOWER(Label)</p>
+<p>OTHERWISE : OUTPUT &quot;Alarm 1201&quot;</p>
+<pre class="q-code">
+ENDCASE
+NEXT Index
+OUTPUT &quot;Completed &quot; &amp; Index &amp; &quot; times&quot;
+ENDPROCEDURE
+</pre>
+<p><strong class="q-part">(a)</strong> (i) The pseudocode contains two syntax errors and one other error.</p>
+<p>Identify the errors.</p>
+<pre class="q-code">
+    Syntax error 1   ______ 
+    Syntax error 2   ______ 
+    Other error   ______ 
+            [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> The procedure contains a statement that is not needed.</p>
+<p>Identify the pseudocode statement and explain why it is not needed.</p>
+<pre class="q-code">
+    Statement   ______ 
+    Explanation   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> After correcting all syntax errors, the pseudocode is translated into program code which</p>
+<p>compiles without generating any errors.</p>
+<p>When the program is executed it unexpectedly stops responding.</p>
+<p>Identify the type of error that has occurred.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_22_Q5" placeholder="Nhập bài làm của bạn cho 9618_s24_22_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)(i)</td><td class="ms-ans">One mark per error:<br>Syntax:<br>1. NEXT Index (should be ENDWHILE)<br>2. &#x27;&amp;&#x27; used to concatenate an integer (in OUTPUT statement)<br>Other:<br>3.<br>Accesses element outside range // Accesses element 0</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(a)(ii)</td><td class="ms-ans">One mark per point:<br>Statement:<br>•<br>The OTHERWISE statement<br>Explanation:<br>•<br>The result of MOD 2 can only be 0 or 1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">Run-time</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P2" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 14</span>
+      <span class="q-src">9618_s24_22 • Q6 (May/June 2024 • P22)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.12)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_22.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A music player stores music in a digital form and has a display which shows the track being</p>
+<p>played.</p>
+<p><strong class="q-part">(a)</strong> Up to 16 characters can be displayed. Track titles longer than 16 characters will need to be</p>
+<p>trimmed as follows:</p>
+<p>•   Words must be removed from the end of the track title until the resulting title is less than</p>
+<pre class="q-code">
+    14 characters.
+</pre>
+<p>•   When a word is removed, the space in front of that word is also removed.</p>
+<p>•   Three dots are added to the end of the last word displayed when one or more words</p>
+<pre class="q-code">
+    have been removed.
+</pre>
+<p>The table below shows some examples:</p>
+<p>Original title   Display string</p>
+<pre class="q-code">
+            1   2   3   4   5   6   7   8   9
+            10   11   12   13   14   15   16
+            B   a   t   o   u   t   o   f   H   u   l   l
+</pre>
+<p>Bat out of Hull</p>
+<p>Bohemian Symphony   B   o   h   e   m   i   a   n</p>
+<p>Paperbook Writer   P   a   p   e   r   b   o   o   k   W   r   i   t   e   r</p>
+<p>Chris Sings the Blues   C   h   r   i   s   S   i   n   g   s</p>
+<pre class="q-code">
+            G   r   e   e   n   H   o   m   e
+</pre>
+<p>Green Home Alabama</p>
+<p>A function Trim() will:</p>
+<p>•   take a string representing the original title</p>
+<p>•   return the string to be displayed.</p>
+<p>Assume:</p>
+<p>•   Words in the original title are separated by a single space character.</p>
+<p>•   There are no spaces before the first word or after the last word of the original title.</p>
+<p>•   The first word of the original title is less than 14 characters.</p>
+<p>Write pseudocode for the function Trim().</p>
+<p>______  <span class="q-marks-inline">[7]</span></p>
+<p><strong class="q-part">(b)</strong> Music is stored as a sequence of digital samples.</p>
+<p>Each digital sample is a denary value in the range 0 to 99999999 (8 digits).</p>
+<p>The samples are to be stored in a text file. Each sample is converted to a numeric string and</p>
+<p>32 samples are concatenated (joined) to form a single line of the text file.</p>
+<p>Each numeric string is 8 characters in length; leading ‘0’ characters are added as required.</p>
+<p>Example:</p>
+<pre class="q-code">
+      Sample   Denary value   String
+            456   &quot;00000456&quot;
+        1
+            &quot;00000048&quot;
+            48
+        2
+            37652   &quot;00037652&quot;
+        3
+            673   &quot;00000673&quot;
+        32
+</pre>
+<p>The example samples will be stored in the text file as a single line:</p>
+<p>&quot;000004560000004800037652...00000673&quot;</p>
+<p><strong class="q-part">(i)</strong> Identify one drawback of adding leading ‘0’ characters to each numeric string.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Suggest an alternative method of storing the samples which does not involve adding</p>
+<pre class="q-code">
+    leading ‘0’ characters but which would still allow each individual sample to be extracted.
+     ______  [1]
+</pre>
+<p><strong class="q-part">(iii)</strong> State one drawback of the alternative method given in part (b)(ii).</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_22_Q6" placeholder="Nhập bài làm của bạn cho 9618_s24_22_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">Example solution:<br>Function Trim(Name : STRING) RETURNS STRING<br>CONSTANT Dots = &quot;...&quot;<br>CONSTANT Space = &quot; &quot;<br>IF LENGTH(Name) &lt;= 16 THEN<br>RETURN Name<br>ENDIF<br>// Otherwise it has to be trimmed<br>WHILE LENGTH(Name) &gt; 13<br>REPEAT<br>Name  LEFT(Name, LENGTH(Name) - 1) // strip<br>last char<br>UNTIL RIGHT(Name, 1) = Space // back to SPACE<br>ENDWHILE<br>Name  LEFT(Name, LENGTH(Name) - 1) // remove the<br>space<br>Name  Name &amp; Dots<br>RETURN Name<br>ENDFUNCTION<br>Mark as follows:<br>1. Function heading, ending, parameter and return type<br>2. If length of original string &lt;= 16 then return original string<br>3. Any Conditional loop...<br>4.     until string is short enough<br>5.     Inner conditional loop / second condition to identify word(s) to<br>remove from the end of string // Check to identify word(s) to remove<br>from the end of string<br>6. Attempt to strip characters back to space<br>7. Correct removal of word/words from end of string and remove final<br>space<br>8. Concatenate Dots and return result<br>Max 7 marks</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">A (very) large file is created // redundant zeroes are stored in the file</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">One mark for:<br>•<br>Values are delimited by a special character / a separator character<br>•<br>First character indicates sample length<br>Max 1 mark</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(iii)</td><td class="ms-ans">The algorithm to store / extract / separate the individual values is more<br>complex / takes longer to execute / run / process<br>NE Algorithm is more complicated</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P2" data-marks="16">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 15</span>
+      <span class="q-src">9618_s24_22 • Q8 (May/June 2024 • P22)</span>
+      <span class="q-marks">[16 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.18)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_22.pdf#page=18" target="_blank">📄 QP PDF (p.18)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A teacher is designing a program to process pseudocode projects written by her students.</p>
+<p>Each student project is stored in a text file.</p>
+<p>The process is split into a number of stages. Each stage performs a different task and creates a</p>
+<p>new file.</p>
+<p>For example:</p>
+<pre class="q-code">
+    File name   Comment
+</pre>
+<p>MichaelAday_src.txt   Student project file produced by student Michael Aday</p>
+<p>MichaelAday_S1.txt   File produced by stage 1</p>
+<p>MichaelAday_S2.txt   File produced by stage 2</p>
+<p><strong class="q-part">(a)</strong> Suggest a reason why the teacher’s program has been split into a number of stages and give</p>
+<p>the benefit of producing a different file from each stage.</p>
+<p>Reason   ______</p>
+<p>Benefit   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> The teacher has defined the first program module as follows:</p>
+<pre class="q-code">
+      Module   Description
+</pre>
+<p>DeleteSpaces()   •  called with a parameter of type string representing a line of</p>
+<pre class="q-code">
+            pseudocode from a student’s project file
+            •  returns the line after removing any leading space characters
+            The following example shows a string before and after the leading
+            spaces have been removed:
+            Before: &quot;      IF X2 &gt; 13 THEN&quot;
+            After:     &quot;IF X2 &gt; 13 THEN&quot;
+</pre>
+<p>Complete the pseudocode for module DeleteSpaces().</p>
+<pre class="q-code">
+FUNCTION DeleteSpaces(Line : STRING) RETURNS STRING
+ENDFUNCTION   [6]
+</pre>
+<p><strong class="q-part">(c)</strong> Two modules are defined:</p>
+<pre class="q-code">
+      Module   Description
+</pre>
+<p>DeleteComment()   •  called with a parameter of type string representing a line of</p>
+<p>(already written)   pseudocode from a student’s project file</p>
+<pre class="q-code">
+            •  returns the line after removing any comment
+</pre>
+<p>Stage_2()   •  called with two parameters:</p>
+<pre class="q-code">
+            ○ a string representing an input file name
+            ○ a string representing an output file name
+            •  copies each line from the input file to the existing output file having
+            first removed all leading spaces and comments from that line
+            • does not write blank lines to the output file
+            • outputs a final message giving the number of blank lines removed
+</pre>
+<p>Write pseudocode for module Stage_2().</p>
+<p>Modules DeleteComment() and DeleteSpaces() must be used in your solution.</p>
+<p>______  <span class="q-marks-inline">[8]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_22_Q8" placeholder="Nhập bài làm của bạn cho 9618_s24_22_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 18–24 • 16 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for reason, one for benefit<br>Reason: (Program is) easier to design / implement / test / debug / modify<br>Benefit: Easier to check that each stage works as expected</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">Example algorithm based on finding position of first non-space character and<br>then using substring function:<br>FUNCTION DeleteSpaces(Line : STRING) RETURNS STRING<br>DECLARE NewLine : STRING<br>DECLARE EndOfLeading : BOOLEAN<br>DECLARE Count, NumSpaces : INTEGER<br>DECLARE NextChar : CHAR<br>CONSTANT Space = &quot; &quot;<br>NumSpaces  0<br>EndOfLeading  FALSE<br>FOR Count  1 TO LENGTH(Line)<br>NextChar  MID(Line, Count, 1)<br>IF NextChar &lt;&gt; Space AND EndOfLeading = FALSE<br>THEN<br>NumSpaces  Count - 1 // the number to trim<br>EndOfLeading = TRUE<br>ENDIF<br>NEXT Count<br>NewLine  RIGHT(Line, LENGTH(Line) - NumSpaces)<br>RETURN NewLine<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Loop to length of parameter // Loop until first non-space<br>character in Line<br>2<br>Extract a character in a loop<br>3<br>Identify first non-space character in a loop<br>4<br>Attempt at removing leading spaces in Line<br>5<br>Leading spaces removed from Line / / Create new string without leading<br>space<br>6<br>Return a string following a reasonable attempt at removing leading spaces<br>in Line</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">Example:<br>PROCEDURE Stage_2(F1, F2 : STRING)<br>DECLARE Line : STRING<br>DECLARE Count : INTEGER<br>Count  0<br>OPEN F1 FOR READ<br>OPEN F2 FOR APPEND<br>WHILE NOT EOF(F1)<br>READFILE F1, Line<br>Line  DeleteSpaces(Line)<br>Line  DeleteComment(Line)<br>IF Line &lt;&gt; &quot;&quot; THEN<br>WRITEFILE F2, Line  // skip blank lines<br>ELSE<br>Count  Count + 1<br>ENDIF<br>ENDWHILE<br>CLOSEFILE F1<br>CLOSEFILE F2<br>OUTPUT Count, &quot; blank lines were removed&quot;<br>ENDPROCEDURE<br>Mark as follows:<br>1<br>Procedure heading, parameters, ending<br>2<br>Open both files in correct modes and subsequently close<br>3<br>Loop to EOF(F1)<br>4<br>Read a line from F1 in a loop<br>5<br>Assign return values from DeleteComment() and DeleteSpaces()<br>in a loop<br>6<br>Check return value following both MP5 function calls is not an empty<br>string and if so write to F2 in a loop<br>7<br>Count the blank lines in a loop<br>8<br>Output number of blank lines removed following a reasonable attempt<br>after the loop</td><td class="ms-mk">8</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P2" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 16</span>
+      <span class="q-src">9618_w24_22 • Q2 (October/November 2024 • P22)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_22.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program is being developed to process bank card information.</p>
+<p>When a card number is displayed, all the characters except the last four are replaced with the</p>
+<p>asterisk character &#x27;*&#x27;.</p>
+<p>Card numbers are stored as strings. The strings are between 10 and 20 characters in length.</p>
+<p>The function Conceal() will take a string representing a card number and return a modified</p>
+<p>string.</p>
+<p>Example strings:</p>
+<p>Original string   Modified string</p>
+<p>&quot;1234567890&quot;   &quot;******7890&quot;</p>
+<p>&quot;1234567897652&quot;   &quot;*********7652&quot;</p>
+<p>&quot;1234567890123456&quot; &quot;************3456&quot;</p>
+<p><strong class="q-part">(a)</strong> The function Conceal() will:</p>
+<p>•   take a numeric string as a parameter representing the card number</p>
+<p>•   return a string in which the asterisk character replaces all except the last four characters</p>
+<pre class="q-code">
+    of the card number parameter.
+</pre>
+<p>Write pseudocode for the function Conceal().</p>
+<p>______  <span class="q-marks-inline">[6]</span></p>
+<p><strong class="q-part">(b)</strong> The requirements have been changed. Conceal() will now be written as a procedure which</p>
+<p>will process 100 card numbers each time it is called.</p>
+<p>The card numbers will be stored in a 2D array CardNumber. The original string will be stored</p>
+<p>in column one and the modified string in column two.</p>
+<p><strong class="q-part">(i)</strong> Write pseudocode to declare the array.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> The new procedure Conceal() will write the modified string to the corresponding</p>
+<pre class="q-code">
+    element in column two.
+</pre>
+<p>The array CardNumber is passed as a parameter to the new procedure Conceal().</p>
+<p>Identify how this parameter should be specified in the new procedure header.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_22_Q2" placeholder="Nhập bài làm của bạn cho 9618_w24_22_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">Example ‘loop solution’:<br>FUNCTION Conceal(CardNumber : STRING) RETURNS STRING<br>DECLARE MaskedString : STRING<br>DECLARE Count : INTEGER<br>CONSTANT Asterisk = &#x27;*&#x27;<br>MaskedString  RIGHT(CardNumber, 4)<br>FOR Count  1 TO LENGTH(CardNumber) - 4<br>MaskedString  Asterisk &amp; MaskedString<br>NEXT Count<br>RETURN MaskedString<br>ENDFUNCTION<br>Mark as follows:<br>MP1 Function heading and parameter and ending and return type<br>MP2 Declaration of all local variables used - including the loop counter<br>MP3 Calculate number of digits to mask / number of asterisks required<br>MP4 use of a ‘relevant’ Loop<br>MP5 Correct number of iterations<br>MP6 Concatenate asterisk to start/end of MaskedString in a loop<br>MP7 Assign last four characters to MaskedString // Concatenate the<br>retained original last four digits<br>MP8 Return masked string<br>Max 6 marks<br>ALTERNATIVE ‘non loop’ solution:<br>FUNCTION Conceal(CardNumber : STRING) RETURNS STRING<br>DECLARE MaskedString : STRING<br>DECLARE Count : INTEGER<br>CONSTANT Asterisks = &quot;********************&quot; //20<br>asterisks<br>Count  LENGTH(CardNumber) - 4<br>MaskedString  LEFT(Asterisks, Count) &amp;<br>RIGHT(CardNumber, 4)<br>RETURN MaskedString<br>ENDFUNCTION<br>Mark as follows:<br>MP1 Function heading and parameter and ending and return type<br>MP2 Declaration of all local variables used<br>MP3 Calculate number of digits to mask / number of asterisks required</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">2(a)</td><td class="ms-ans">MP4 Trim asterisk string to number calculated in MP3<br>MP5 Extract the last four characters<br>MP6 Concatenate trimmed asterisk string with last four characters of<br>CardNumber<br>MP7 Return masked string<br>Max 6 marks<br>DECLARE CardNumber : ARRAY [1:100, 1:2] OF STRING</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">MP1<br>Correct dimensions<br>MP2<br>All other parts of the statement correct</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">Any reference to BYREF // ‘by reference’</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P2" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 17</span>
+      <span class="q-src">9618_w24_22 • Q5 (October/November 2024 • P22)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_22.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program contains a global 1D array Data with 100 elements of type INTEGER.</p>
+<p>The program contains a function Process() expressed in pseudocode as follows:</p>
+<pre class="q-code">
+FUNCTION Process(Number : INTEGER, Label : STRING) RETURNS STRING
+DECLARE Index, Count : INTEGER
+DECLARE ReturnValue : STRING
+</pre>
+<p>Count   INT(100 / Number)</p>
+<p>Index   Data[Number]</p>
+<pre class="q-code">
+CASE OF (Index MOD 2)
+</pre>
+<p>0 : ReturnValue   TO_UPPER(RIGHT(Label, Count))</p>
+<p>1 : ReturnValue   &quot;****&quot;</p>
+<pre class="q-code">
+ENDCASE
+RETURN RetVal
+  ENDFUNCTION
+</pre>
+<p><strong class="q-part">(a)</strong> Run-time errors can be generated in different ways. For example, a run-time error will be</p>
+<p>generated if a function is called with invalid parameters.</p>
+<p>The pseudocode contains three statements that could generate a run-time error.</p>
+<p>Write the three statements and explain how each could generate a run-time error.</p>
+<p>Statement 1   ______</p>
+<p>Explanation   ______</p>
+<p>Statement 2   ______</p>
+<p>Explanation   ______</p>
+<p>Statement 3   ______</p>
+<p>Explanation   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> One type of run-time error can cause a program to stop responding (‘freezing’).</p>
+<p>Identify a particular type of programming construct that can generate this type of error and</p>
+<p>explain why it occurs.</p>
+<p>Construct   ______</p>
+<p>Explanation   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> The function Process() contains a selection construct using a CASE structure.</p>
+<p>Write pseudocode using a single selection construct with the same functionality without</p>
+<p>using a CASE structure.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_22_Q5" placeholder="Nhập bài làm của bạn cho 9618_w24_22_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">MP1<br>Number could be zero (giving a divide by zero)<br>Index  Data[Number]<br>MP2<br>Potential error: Value Number could be outside the range of array indices<br>ReturnValue  TO_UPPER(RIGHT(Label, Count))<br>MP3<br>Potential Error: Number to extract may be too big / negative / out of range for<br>use in the RIGHT function // Label has insufficient characters<br>MP4<br>RETURN RetVal<br>Potential Error: There is no value to be returned // there is no variable named<br>RetVal<br>Mark as follows:<br>1 mark for each statement and description<br>Max 3 marks</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">MP1<br>Construct: A (pre/post) conditional loop<br>MP2<br>Explanation: The terminating condition is never satisfied</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">Example solution:<br>IF Index Mod 2 = 0 THEN<br>ReturnValue  TO_UPPER(RIGHT(Label, Count))<br>ELSE<br>ReturnValue  &quot;****&quot;<br>ENDIF<br>Mark as follows:<br>MP1<br>IF...THEN...ELSE...ENDIF<br>MP2<br>Both correct assignments and the correct test/logic</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P2" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 18</span>
+      <span class="q-src">9618_s23_21 • Q1 (May/June 2023 • P21)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.2)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_21.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A programmer has written a program which includes the function Calculate().</p>
+<p>When the program is run, the function returns an unexpected value.</p>
+<p><strong class="q-part">(a)</strong> Describe how a typical Integrated Development Environment (IDE) could be used to help</p>
+<p>debug the program to find the errors in the function Calculate().</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(b)</strong> The algorithm for function Calculate() contains the three pseudocode statements shown.</p>
+<p>Describe the error in each statement or write ‘no error’ if the statement contains no error.</p>
+<p>Assume any variables used are of the correct type for the given function.</p>
+<p>Statement 1: Index   STR_TO_NUM((&quot;27&quot;) + 2)</p>
+<p>Error   ______</p>
+<p>Statement 2: Index   STR_TO_NUM(MID(&quot;CPE1704TKS&quot;, 4, 2))</p>
+<p>Error   ______</p>
+<p>Statement 3: IF MONTH(ThisDate) &gt; &#x27;6&#x27; THEN</p>
+<p>Error   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(c)</strong> The program contains variables with values as follows:</p>
+<pre class="q-code">
+    Variable   Value
+</pre>
+<p>Active   TRUE</p>
+<p>Points   75</p>
+<p>Exempt   FALSE</p>
+<p><strong class="q-part">(i)</strong> Complete the table by evaluating each expression.</p>
+<pre class="q-code">
+            Expression   Evaluation
+          (Points &gt; 99) OR Active
+      1
+          (Points MOD 2 = 0) OR Exempt
+      2
+          (Points &lt;= 75) AND (Active OR Exempt)
+      3
+          (Active OR NOT Active) AND NOT Exempt
+      4
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Write expression 4 from the table in part (c)(i) in its simplest form.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_21_Q1" placeholder="Nhập bài làm của bạn cho 9618_s23_21_Q1 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">For example:<br>Could set a breakpoint to stop the program at a particular point / instruction<br>then the value of variables could be checked using a report/watch window<br>while single stepping can be used to execute one statement/line at a time.<br>Marks available as follows:<br>•<br>One mark for each underlined term<br>•<br>One mark for an explanation of each term<br>Note: max 4 marks</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for correct description of:<br>Error 1: Brackets mismatch // 2/value should be added after<br>brackets/function  // Addition between a string and a number is not valid //<br>STR_TO_NUM / the function needs to be passed a string / not an integer<br>Error 2: No Error<br>Error 3: MONTH() returns an integer and this is being compared with a<br>character/string // Integer cannot be compared to a string // 6 should not be<br>in quotes</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">Expression<br>Evaluation<br>(Points &gt; 99) OR Active<br>1<br>TRUE<br>(Points MOD 2 = 0) OR Exempt<br>2<br>FALSE<br>(Points &lt;= 75) AND (Active OR Exempt)<br>3<br>TRUE<br>(Active OR NOT Active) AND NOT Exempt<br>4<br>TRUE<br>One mark for any two rows correct<br>Two marks for all rows correct<br>NOT Exempt</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P2" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 19</span>
+      <span class="q-src">9618_s23_21 • Q4 (May/June 2023 • P21)</span>
+      <span class="q-marks">[6 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_21.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Function Replace() will:</p>
+<p>1.   take three parameters:</p>
+<p>•   a string (the original string)</p>
+<p>•   a char (the original character)</p>
+<p>•   a char (the new character)</p>
+<p>2.   form a new string from the original string where all instances of the original character are</p>
+<p>replaced by the new character</p>
+<p>3.   return the new string.</p>
+<p>Write pseudocode for function Replace().</p>
+<p>______  <span class="q-marks-inline">[6]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_21_Q4" placeholder="Nhập bài làm của bạn cho 9618_s23_21_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">CHAR) __ RETURNS : STRING<br>DECLARE NewString : STRING<br>DECLARE ThisChar : CHAR<br>DECLARE Index : INTEGER<br>NewString  &quot;&quot;<br>FOR Index  1 TO LENGTH(OldString)<br>ThisChar  MID(OldString, Index, 1)<br>IF ThisChar = Char1 THEN<br>ThisChar  Char2<br>ENDIF<br>NewString  NewString &amp; ThisChar<br>NEXT Index<br>RETURN NewString<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Function heading and ending, including parameters and return type<br>2<br>Declaration of local variables used including loop counter<br>3<br>Loop for length of OldString<br>4<br>Extract char and test in a loop<br>5<br>Use of concatenate to build NewString replace char if necessary,<br>in a loop<br>6<br>Return NewString after reasonable attempt</td><td class="ms-mk">6</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P2" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 20</span>
+      <span class="q-src">9618_s23_22 • Q4 (May/June 2023 • P22)</span>
+      <span class="q-marks">[6 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_22.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A function GetNum() will:</p>
+<p>1.   take two parameters: a string and a character</p>
+<p>2.   count the number of times that the character occurs in the string</p>
+<p>3.   return the count.</p>
+<p>Any comparison between characters needs to be case sensitive. For example, character &#x27;a&#x27; and</p>
+<p>character &#x27;A&#x27; are not identical.</p>
+<p>Write pseudocode for function GetNum().</p>
+<p>______  <span class="q-marks-inline">[6]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_22_Q4" placeholder="Nhập bài làm của bạn cho 9618_s23_22_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">RETURNS INTEGER<br>DECLARE Index, Count : INTEGER<br>Count  0<br>FOR Index  1 TO LENGTH(ThisString)<br>IF MID(ThisString, Index, 1) = ThisChar THEN<br>Count  Count + 1<br>ENDIF<br>NEXT Index<br>RETURN Count<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Function heading and end, including parameters and return type<br>2<br>Declare local Integers for Index and Count<br>3<br>Loop for length of ThisString<br>4<br>Extract a character and compare with parameter in a loop<br>5<br>Increment Count if match in a loop<br>6<br>Return Count after loop</td><td class="ms-mk">6</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P2" data-marks="11">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 21</span>
+      <span class="q-src">9618_s23_23 • Q6 (May/June 2023 • P23)</span>
+      <span class="q-marks">[11 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_23.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A procedure Select() will:</p>
+<p>1.   take two integer values as parameters representing start and end values where both values</p>
+<p>are greater than 9 and the end value is greater than the start value</p>
+<p>2.   output each integer value between the start and the end value (not including the start and</p>
+<p>end values), where the sum of the last two digits is 6, for example, 142.</p>
+<p><strong class="q-part">(a)</strong> Write pseudocode for procedure Select().</p>
+<p>Parameter validation is not required.</p>
+<p>______  <span class="q-marks-inline">[7]</span></p>
+<p><strong class="q-part">(b)</strong> The check performed by procedure Select() on the last two digits is needed at several</p>
+<p>places in the program and will be implemented using a new function.</p>
+<p>The new function CheckNum() will:</p>
+<p>•   allow the required sum to be specified (not just 6)</p>
+<p>•   check one number</p>
+<p>•   return an appropriate value.</p>
+<p>Describe the function interface and two advantages of this modular approach.</p>
+<p>Interface   ______</p>
+<p>Advantage 1   ______</p>
+<p>Advantage 2   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_23_Q6" placeholder="Nhập bài làm của bạn cho 9618_s23_23_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 11 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">Max 7 marks<br>PROCEDURE Select(Start, End : INTEGER)<br>DECLARE ThisNum, Total: INTEGER<br>DECLARE ThisString : STRING<br>DECLARE Char1, Char2 : CHAR<br>FOR ThisNum  Start+1 TO End-1<br>ThisString  NUM_TO_STR(ThisNum)<br>Char1  RIGHT(ThisString, 1)<br>Char2  LEFT(RIGHT(ThisString, 2), 1)<br>Total  STR_TO_NUM(Char1) + STR_TO_NUM(Char2)<br>IF Total = 6 THEN<br>OUTPUT ThisString<br>ENDIF<br>NEXT ThisNum<br>ENDPROCEDURE<br>MP1<br>Procedure heading and ending<br>MP2<br>(Count-controlled) Loop<br>MP3<br>…. with correct range from Start+1 to End-1<br>MP4<br>Convert ThisNum (loop counter) to a string<br>MP5<br>Extract the last two/first/second ’character digit(s)’ required in a<br>loop<br>MP6<br>Extract the second individual ‘character digit’ required in a loop<br>MP7<br>Calculate the sum of the last two digits<br>MP8<br>If sum = 6 then OUTPUT the number (either string or integer) in a<br>loop</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Max 4 marks<br>MP1<br>The function will take two integer parameters - the number and the<br>(required) total<br>MP2<br>… and return a Boolean<br>OR:<br>CheckNum(Number,Total : INTEGER)       RETURNS BOOLEAN<br>MP1                                                             MP2<br>Two marks for the advantages:<br>MP3<br>CheckNum()can be called repeatedly as and when required<br>MP4<br>CheckNum()is designed and tested once (then used repeatedly)<br>MP5<br>Any subsequent change to CheckNum() needs to be made once<br>only // is easier to maintain/modify<br>•</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P2" data-marks="11">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 22</span>
+      <span class="q-src">9618_w23_21 • Q1 (October/November 2023 • P21)</span>
+      <span class="q-marks">[11 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.2)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_21.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The following pseudocode represents part of the algorithm for a program:</p>
+<pre class="q-code">
+CASE OF ThisValue
+&lt; 30      : Level ← &quot;Low&quot;           // less than 30
+Check ← 1
+&lt; 20      : Level ← &quot;Very Low&quot;      // less than 20
+Check ← ThisValue / 2
+30 TO 40  : Level ← &quot;Medium&quot;        // between 30 and 40
+Check ← ThisValue / 3
+Data[ThisValue] ← Data[ThisValue] + 1
+&gt; 40      : Level ← &quot;High&quot;
+ENDCASE
+</pre>
+<p><strong class="q-part">(a)</strong> Complete the table by writing the answer for each row:</p>
+<pre class="q-code">
+            Answer
+</pre>
+<p>The value assigned to Level when ThisValue is 40</p>
+<p>The value assigned to Check when ThisValue is 36</p>
+<p>The value assigned to Level when ThisValue is 18</p>
+<p>The number of elements in array Data that may be incremented</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> The pseudocode contains four assignments to variable Level. One of these assignments</p>
+<p>will never be performed.</p>
+<p>Identify this assignment and explain why this is the case.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(c)</strong> The following line is added immediately before the ENDCASE statement:</p>
+<pre class="q-code">
+    OTHERWISE : Level ← &quot;Undefined&quot;
+</pre>
+<p>State why this assignment is never performed.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(d)</strong> Give the appropriate data types for the variables ThisValue, Check and Level.</p>
+<p>ThisValue   ______</p>
+<p>Check   ______</p>
+<p>Level   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_21_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_21_Q1 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 11 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per row:<br>The value assigned to Level when ThisValue is 40<br>&quot;Medium&quot;<br>The value assigned to Check when ThisValue is 36<br>12<br>The value assigned to Level when ThisValue is 18<br>&quot;Low&quot;<br>The number of elements in array Data that may be<br>11<br>incremented</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for identifying assignment:<br>MP1 Level   &quot;Very Low&quot; // the level is assigned value “very low”<br>Explanation points:<br>MP2 because CASE clauses are checked in sequence // because of the order<br>of the clauses<br>MP3 a value &lt; 30 satisfies the first clause // Clause &#x27;&lt; 20&#x27; will never be tested</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">MP1 all of the possible values are addressed via all / four / three / the other<br>clauses // there are no other possible values to map to OTHERWISE</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(d)</td><td class="ms-ans">One mark per point:<br>•<br>ThisValue:  INTEGER<br>•<br>Check:<br>REAL<br>•<br>Level:<br>STRING</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P2" data-marks="19">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 23</span>
+      <span class="q-src">9618_w23_21 • Q8 (October/November 2023 • P21)</span>
+      <span class="q-marks">[19 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.14)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_21.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A class of students are developing a program to send data between computers.  Many computers</p>
+<p>are connected together to form a wired network. Serial ports are used to connect one computer to</p>
+<p>another.</p>
+<p>Each computer:</p>
+<p>•   is assigned a unique three-digit ID</p>
+<p>•   has three ports, each identified by an integer value</p>
+<p>•   is connected to between one and three other computers.</p>
+<p>Messages are sent between computers as a string of characters organised into fields as shown:</p>
+<p>&lt;STX&gt;&lt;DestinationID&gt;&lt;SourceID&gt;&lt;Data&gt;&lt;ETX&gt;</p>
+<p>Field</p>
+<pre class="q-code">
+        Field name   Description
+</pre>
+<p>number</p>
+<pre class="q-code">
+            a single character marking the start of the message
+      STX
+</pre>
+<p>n/a</p>
+<pre class="q-code">
+            (ASCII value 02)
+      DestinationID
+</pre>
+<p>1   three numeric characters that identify the destination computer</p>
+<pre class="q-code">
+      SourceID
+</pre>
+<p>2   three numeric characters that identify the source computer</p>
+<pre class="q-code">
+            a variable length string containing the data being sent
+      Data
+</pre>
+<p>3</p>
+<pre class="q-code">
+            (Minimum length is 1 character)
+            a single character marking the end of the message
+      ETX
+</pre>
+<p>n/a</p>
+<pre class="q-code">
+            (ASCII value 03)
+</pre>
+<p>For example, the following message contains the data &quot;Hello Kevin&quot; being sent from computer</p>
+<p>&quot;101&quot; to computer &quot;232&quot;:</p>
+<p>&lt;STX&gt;&quot;232101Hello Kevin&quot;&lt;ETX&gt;</p>
+<p>Each computer will run a copy of the same program.  Each program will contain a global variable,</p>
+<p>MyID of type string, that contains the unique ID of the computer in which the program is running.</p>
+<p>The programmer has defined the first two program modules as follows:</p>
+<pre class="q-code">
+    Module   Description
+            • takes two parameters:
+            o a string containing a message
+</pre>
+<p>Transmit()</p>
+<p>(already written)   o an integer containing a port number</p>
+<pre class="q-code">
+            • transmits the message using the given port
+            • takes three parameters:
+            o a string containing a text file name
+            o a string containing a Destination ID
+</pre>
+<p>SendFile()</p>
+<pre class="q-code">
+            o an integer containing a Port number
+            • transmits the file one line at a time
+            • transmits a final message with data string &quot;****&quot;
+</pre>
+<p><strong class="q-part">(a)</strong> Write pseudocode for module SendFile().</p>
+<p>Assume:</p>
+<p>•   module Transmit() has already been written and is used to transmit a message</p>
+<p>•   the value of MyID may be used as SourceID</p>
+<p>•   the file specified contains no blank lines</p>
+<p>•   the file specified does not contain the line &quot;****&quot;</p>
+<p>______  <span class="q-marks-inline">[7]</span></p>
+<p><strong class="q-part">(b)</strong> Module SendFile() is used to copy a file from one computer to another.</p>
+<p>A module within the program running on the destination computer will receive the data and</p>
+<p>write it to a new file.</p>
+<p>Explain why module SendFile() transmits the message with data string &quot;****&quot; after the</p>
+<p>last line of the file.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> One of the text files to be sent contains several blank lines (lines that do not contain any text).</p>
+<p><strong class="q-part">(i)</strong> Explain why this is a problem.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Explain how the message format could be changed to allow a blank line to be sent.</p>
+<pre class="q-code">
+     ______  [2]
+            Question 8(d) starts on page 18.
+</pre>
+<p><strong class="q-part">(d)</strong> A new module has been defined:</p>
+<pre class="q-code">
+    Module   Description
+            • takes two parameters:
+            o a string containing a message
+            o an integer containing a field number
+</pre>
+<p>GetField()</p>
+<pre class="q-code">
+            • If the field number is valid (in the range 1 to 3, inclusive), it
+            returns a string containing the required field, otherwise it returns
+            an empty string.
+</pre>
+<p>As a reminder, a message is defined as follows:</p>
+<pre class="q-code">
+    &lt;STX&gt;&lt;DestinationID&gt;&lt;SourceID&gt;&lt;Data&gt;&lt;ETX&gt;
+</pre>
+<p>Field</p>
+<pre class="q-code">
+        Field name   Description
+</pre>
+<p>number</p>
+<pre class="q-code">
+            a single character marking the start of the message
+      STX
+</pre>
+<p>Not applicable</p>
+<pre class="q-code">
+            (ASCII value 02)
+      DestinationID
+</pre>
+<p>1   three numeric characters that identify the destination computer</p>
+<pre class="q-code">
+      SourceID
+</pre>
+<p>2   three numeric characters that identify the source computer</p>
+<pre class="q-code">
+            a variable length string containing the data being sent
+      Data
+</pre>
+<p>3</p>
+<pre class="q-code">
+            (Minimum length is 1 character)
+            a single character marking the end of the message
+      ETX
+</pre>
+<p>Not applicable</p>
+<pre class="q-code">
+            (ASCII value 03)
+</pre>
+<p>Write pseudocode for module GetField().</p>
+<p>______  <span class="q-marks-inline">[6]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_21_Q8" placeholder="Nhập bài làm của bạn cho 9618_w23_21_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–20 • 19 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">INTEGER)<br>DECLARE FileData : STRING<br>CONSTANT STX = CHR(02)<br>CONSTANT ETX = CHR(03)<br>OPENFILE FileName FOR READ<br>WHILE NOT EOF(FileName)<br>READFILE FileName, FileData<br>FileData  STX &amp; DestID &amp; MyID &amp; FileData &amp; ETX<br>CALL Transmit(FileData, Port)<br>ENDWHILE<br>CLOSEFILE FileName<br>CALL Transmit(STX &amp; DestID &amp; MyID &amp; &quot;****&quot; &amp; ETX,<br>Port)<br>ENDPROCEDURE<br>Mark as follows:<br>MP1 OPEN file in READ mode – using parameter - and subsequently CLOSE<br>MP2 Conditional loop to EOF()<br>MP3 Use of READFILE to get a line from the file<br>MP4 ‘Attempt’ to form a message (minimum is DestID, MyID, FileData)<br>MP5 Message formed is completely correct<br>MP6 Call Transmit() with correct MP4 string in a loop<br>MP7 Transmit the &quot;****&quot; message (all parts present) after the loop</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">Max 2 marks<br>MP1 Indicates that all the lines of the file have been sent // it is the end of the<br>transmission / file transfer<br>MP2 So that the receiving program can stop waiting for further data<br>MP3 The file can be closed / saved</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(c)(i)</td><td class="ms-ans">MP1 A message cannot contain a zero-length data field<br>MP2 … so a blank line cannot be sent // there is no way to send a blank line</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(c)(ii)</td><td class="ms-ans">MP1 Append a (special) character to the start of the message text<br>MP2 interpret the new field data as a blank line<br>ALTERNATIVE<br>MP1 Change the message protocol and use an additional field to act as an<br>indicator<br>MP2 Interpret the new field data<br>FUNCTION GetField(Msg : STRING, FieldNo : INTEGER)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(d)</td><td class="ms-ans">RETURNS STRING<br>DECLARE RetString : STRING<br>CASE OF FieldNo<br>1 : RetString  MID(Msg, 2, 3)<br>2 : RetString  MID(Msg, 5, 3)<br>3 : RetString  MID(Msg, 8, LENGTH(Msg) - 8)<br>OTHERWISE : RetString  &quot;&quot;<br>ENDCASE<br>RETURN RetString<br>ENDFUNCTION<br>MP1 Use of CASE ... ENDCASE or IF ... THEN ... ENDIF<br>MP2 Field 1 and Field 2 extracted correctly<br>MP3 Calculate a length of field 3<br>MP4 Field 3 extracted correctly<br>MP5 Return empty string in case of invalid parameter (via OTHERWISE or<br>initialisation)<br>MP6 Final RETURN, after a reasonable attempt</td><td class="ms-mk">6</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P2" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 24</span>
+      <span class="q-src">9618_w22_21 • Q6 (October/November 2022 • P21)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_21.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The following pseudocode algorithm attempts to check whether a string is a valid email address.</p>
+<pre class="q-code">
+FUNCTION IsValid(InString : STRING) RETURNS BOOLEAN
+DECLARE Index, Dots, Ats, Others : INTEGER
+DECLARE NextChar : CHAR
+DECLARE Valid : BOOLEAN
+Index ← 1
+Dots ← 0
+Ats ← 0
+Others ← 0
+Valid ← TRUE
+REPEAT
+NextChar ← MID(InString, Index, 1)
+CASE OF NextChar
+&#x27;.&#x27; : Dots ← Dots + 1
+&#x27;@&#x27; : Ats ← Ats + 1
+IF Ats &gt; 1 THEN
+Valid ← FALSE
+ENDIF
+OTHERWISE : Others ← Others + 1
+ENDCASE
+IF Dots &gt; 1 AND Ats = 0 THEN
+Valid ← FALSE
+ELSE
+Index ← Index + 1
+ENDIF
+UNTIL Index &gt; LENGTH(InString) OR Valid = FALSE
+IF NOT (Dots &gt;= 1 AND Ats = 1 AND Others &gt; 8) THEN
+Valid ← FALSE
+ENDIF
+RETURN Valid
+ENDFUNCTION
+</pre>
+<p><strong class="q-part">(a)</strong> Part of the validation is implemented by the line:</p>
+<pre class="q-code">
+IF NOT (Dots &gt;= 1 AND Ats = 1 AND Others &gt; 8) THEN
+</pre>
+<p>State the values that would result in the condition evaluating to TRUE.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> (i) Complete the trace table by dry running the function when it is called as follows:</p>
+<pre class="q-code">
+  Result ← IsValid(&quot;Liz.123@big@net&quot;)
+        Index   NextChar   Dots   Ats   Others   Valid
+            [5]
+</pre>
+<p><strong class="q-part">(ii)</strong> State the value returned when IsValid() is called using the expression shown in</p>
+<pre class="q-code">
+    part (b)(i).
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_21_Q6" placeholder="Nhập bài làm của bạn cho 9618_w22_21_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for any part correct (accept equivalent wording) (Max 1):<br>•<br>Condition evaluates to TRUE if bracket contents evaluate to FALSE:<br>•<br>Bracket contents evaluate to FALSE if:<br>•<br>Dots:<br>zero / less than one<br>or<br>•<br>Ats: not equal to one<br>or<br>•<br>Others: less than nine</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">One mark for each area as outlined:<br>Ats<br>Index NextChar Dots<br>Others Valid<br>0<br>0<br>0<br>TRUE<br>1<br>&#x27;L&#x27;<br>1<br>2<br>&#x27;i&#x27;<br>2<br>3<br>&#x27;z&#x27;<br>3<br>4<br>&#x27;.&#x27;<br>1<br>5<br>&#x27;1&#x27;<br>4<br>6<br>&#x27;2&#x27;<br>5<br>7<br>&#x27;3&#x27;<br>6<br>8<br>&#x27;@&#x27;<br>1<br>9<br>&#x27;b&#x27;<br>7<br>10<br>&#x27;i&#x27;<br>8<br>11<br>&#x27;g&#x27;<br>9<br>12<br>&#x27;@&#x27;<br>2<br>FALSE</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">FALSE</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P2" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 25</span>
+      <span class="q-src">9618_w22_21 • Q7 (October/November 2022 • P21)</span>
+      <span class="q-marks">[10 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_21.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A simple arithmetic expression is stored as a string in the format:</p>
+<p>&lt;Value1&gt;&lt;Operator&gt;&lt;Value2&gt;</p>
+<p>An operator character is one of the following: &#x27; + &#x27;  &#x27; − &#x27;  &#x27; * &#x27;  &#x27; / &#x27;</p>
+<p>Example arithmetic expression strings:</p>
+<p>&quot;803+1904&quot;</p>
+<p>&quot;34/7&quot;</p>
+<p><strong class="q-part">(a)</strong> A procedure Calculate() will:</p>
+<p>•   take an arithmetic expression string as a parameter</p>
+<p>•   evaluate the expression</p>
+<p>•   output the result.</p>
+<p>Assume:</p>
+<p>•   the string contains only numeric digits and a single operator character</p>
+<p>•   Value1 and Value2 represent integer values</p>
+<p>•   Value1 and Value2 are unsigned (they will not be preceded by &#x27; + &#x27; or &#x27; − &#x27;).</p>
+<p><strong class="q-part">(i)</strong> Write pseudocode for the procedure Calculate().</p>
+<pre class="q-code">
+     ______  [7]
+</pre>
+<p><strong class="q-part">(ii)</strong> Calculate() is changed to a function that returns the value of the evaluated</p>
+<pre class="q-code">
+    expression.
+</pre>
+<p>Write the header for the function in pseudocode.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(b)</strong> A string representing an arithmetic expression could be in the correct format but be impossible</p>
+<p>to evaluate.</p>
+<p>Give an example of a correctly formatted string and explain why evaluation would be</p>
+<p>impossible.</p>
+<p>Example string   ______</p>
+<p>Explanation   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_21_Q7" placeholder="Nhập bài làm của bạn cho 9618_w22_21_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–14 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)(i)</td><td class="ms-ans">One mark per point (Max 7) as follows:<br>1<br>Declaration of local variables for Par1 Par2 and Par3<br>2<br>Loop to end of (parameter) string // until operator is found<br>3<br>Extract a character in a loop...<br>4<br>Attempt at extraction of three parts of expression using substring<br>functions<br>5<br>Completely correct extraction of all three parts of expression<br>6.<br>Convert string to Integer using STR_TO_NUM(&lt;something<br>sensible&gt;)<br>7<br>Attempt to interpret at least two operators (Par2): + - * /<br>8<br>Corresponding correct calculation (all operators) and final Output of<br>result<br>PROCEDURE Calculate(Expression : STRING)<br>DECLARE Val1, Val2, Index : INTEGER<br>DECLARE Result : REAL<br>DECLARE Par1, Par2, Par3 : STRING<br>CONSTANT PLUS = &#x27;+&#x27;<br>CONSTANT MINUS = &#x27;-&#x27;<br>CONSTANT MULTIPLY = &#x27;*&#x27;<br>CONSTANT DIVIDE = &#x27;/&#x27;<br>FOR Index  1 TO LENGTH(Expression) //search for<br>operator<br>ThisChar  MID(Expression, Index, 1)<br>IF IS_NUM(ThisChar) = FALSE THEN<br>Par1  LEFT(Expression, Index – 1)<br>Par2  ThisChar<br>Par3  RIGHT(Expression, LENGTH(Expression) –<br>Index)<br>ENDIF<br>NEXT Index<br>Val1  STR_TO_NUM(Par1)<br>Val2  STR_TO_NUM(Par3)<br>CASE OF Par2<br>PLUS     : Result  Val1 + Val2<br>MINUS    : Result  Val1 - Val2<br>MULTIPLY : Result  Val1 * Val2<br>DIVIDE   : Result  Val1 / Val2<br>ENDCASE<br>OUTPUT Result<br>ENDPROCEDURE<br>FUNCTION Calculate(Expression : STRING) RETURNS REAL</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">7(a)(ii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Example string: &quot;23/0&quot; (Any divide by zero example)<br>Reason: The result is infinity / cannot be represented / is undefined // will<br>cause the program to crash</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P2" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 26</span>
+      <span class="q-src">9618_s21_21 • Q4 (May/June 2021 • P21)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_21.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Study the following pseudocode. Line numbers are for reference only.</p>
+<p>10 FUNCTION Convert(Name : STRING) RETURNS STRING</p>
+<p>11</p>
+<p>12   DECLARE Flag: BOOLEAN</p>
+<p>13   DECLARE Index : INTEGER</p>
+<p>14   DECLARE ThisChar : CHAR</p>
+<p>15   DECLARE NewName : STRING</p>
+<p>16</p>
+<p>17   CONSTANT SPACECHAR = &#x27; &#x27;</p>
+<p>18</p>
+<p>19   Flag   TRUE</p>
+<p>20   Index   1</p>
+<p>21   NewName   &quot;&quot;      // formatted name string</p>
+<p>22</p>
+<p>23   WHILE Index &lt;= LENGTH(Name)</p>
+<p>24      ThisChar   MID(Name, Index, 1)</p>
+<p>25      IF Flag = TRUE THEN</p>
+<p>26         NewName   NewName &amp; UCASE(ThisChar)</p>
+<p>27         IF ThisChar &lt;&gt; SPACECHAR THEN</p>
+<p>28            Flag   FALSE</p>
+<p>29         ENDIF</p>
+<p>30      ELSE</p>
+<p>31         NewName   NewName &amp; ThisChar</p>
+<p>32      ENDIF</p>
+<p>33      IF ThisChar = SPACECHAR THEN</p>
+<p>34         Flag   TRUE</p>
+<p>35      ENDIF</p>
+<p>36      Index   Index + 1</p>
+<p>37   ENDWHILE</p>
+<p>38</p>
+<p>39   RETURN NewName</p>
+<p>40</p>
+<p>41 ENDFUNCTION</p>
+<p><strong class="q-part">(a)</strong> Complete the trace table below by dry running the function when it is called as follows:</p>
+<p>Result   Convert(&quot;∇in∇a∇∇Cup&quot;)</p>
+<p>Note: The symbol &#x27;∇&#x27; has been used to represent a space character.</p>
+<p>Use this symbol for any space characters in the trace table.</p>
+<p>The first row has been completed for you.</p>
+<pre class="q-code">
+        Name   Flag   Index   NewName   ThisChar
+</pre>
+<p>&quot;∇in∇a∇∇Cup&quot;</p>
+<pre class="q-code">
+            [5]
+</pre>
+<p><strong class="q-part">(b)</strong> The pseudocode for Convert() contains a conditional loop.</p>
+<p>State a more appropriate loop structure.</p>
+<p>Justify your answer.</p>
+<p>Loop structure   ______</p>
+<p>Justification   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Two changes need to be made to the algorithm.</p>
+<p>Change 1: Convert to lower case any character that is not the first character after a space.</p>
+<p>Change 2: Replace multiple spaces with a single space.</p>
+<p><strong class="q-part">(i)</strong> Change 1 may be implemented by modifying one line of the pseudocode.</p>
+<p>Write the modified line.</p>
+<pre class="q-code">
+     ______ [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Change 2 may be implemented by moving one line of the pseudocode.</p>
+<p>Write the number of the line to be moved and state its new position.</p>
+<pre class="q-code">
+    Line number   ______ 
+    New position   ______ 
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_21_Q4" placeholder="Nhập bài làm của bạn cho 9618_s21_21_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–14 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">Name<br>Flag<br>Index<br>NewName<br>ThisChar<br>&quot;∇in∇a∇∇Cup&quot;<br>TRUE<br>1<br>&quot;&quot;<br>&#x27;∇&#x27;<br>&quot;∇&quot;<br>2<br>&#x27;i&#x27;<br>FALSE<br>&quot;∇I&quot;<br>3<br>&#x27;n&#x27;<br>&quot;∇In&quot;<br>4<br>&#x27;∇&#x27;<br>TRUE<br>&quot;∇In∇&quot;<br>5<br>&#x27;a&#x27;<br>FALSE<br>&quot;∇In∇A&quot;<br>6<br>&#x27;∇&#x27;<br>TRUE<br>&quot;∇In∇A∇&quot;<br>7<br>&#x27;∇&#x27;<br>&quot;∇In∇A∇∇&quot;<br>8<br>&#x27;C&#x27;<br>FALSE<br>&quot;∇In∇A∇∇C&quot;<br>9<br>&#x27;u&#x27;<br>&quot;∇In∇A∇∇Cu&quot;<br>10<br>&#x27;p&#x27;<br>&quot;∇In∇A∇∇Cup&quot;<br>FALSE<br>11<br>&#x27;p&#x27;<br>&quot;∇In∇A∇∇Cup&quot;<br>Mark as follows:<br>•<br>One mark for each of columns 2 to 5 (condone missing final 11)<br>•<br>One mark for final row all correct (including final 11)</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">Loop structure: A count-controlled loop<br>Justification: The number of iterations is known<br>One mark per point</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">A couple of solutions:<br>24   ThisChar ← LCASE(MID(Name, Index, 1)<br>ALTERNATIVE:<br>31    NewName ← NewName &amp; LCASE(ThisChar)<br>Ignore line number</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">One mark for each:<br>Line number:  26<br>New position: Move to after line 27 / line 28</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P2" data-marks="16">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 27</span>
+      <span class="q-src">9618_s21_21 • Q7 (May/June 2021 • P21)</span>
+      <span class="q-marks">[16 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.18)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_21.pdf#page=18" target="_blank">📄 QP PDF (p.18)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program is needed to take a string containing a full name and produce a new string of initials.</p>
+<p>Some words in the full name will be ignored. For example, &quot;the&quot;, &quot;and&quot;, &quot;of&quot;, &quot;for&quot; and &quot;to&quot; may all</p>
+<p>be ignored.</p>
+<p>Each letter of the abbreviated string must be upper case.</p>
+<p>For example:</p>
+<pre class="q-code">
+            Full name   Initials
+</pre>
+<p>Integrated Development Environment   IDE</p>
+<p>The American Standard Code for Information Interchange   ASCII</p>
+<p>The programmer has decided to use a global variable FNString of type STRING to store the full</p>
+<p>name.</p>
+<p>It is assumed that:</p>
+<p>•   words in the full name string are separated by a single space character</p>
+<p>•   space characters will not occur at the beginning or the end of the full name string</p>
+<p>•   the full name string contains at least one word.</p>
+<p>The programmer has started to define program modules as follows:</p>
+<p>Module   Description</p>
+<pre class="q-code">
+            •   Called with an INTEGER as a parameter, representing the number of a
+            word in FNString.
+            •   Returns the character start position of that word in FNString or
+</pre>
+<p>GetStart()</p>
+<pre class="q-code">
+            returns –1 if that word does not exist
+            •   For example: if FNString contains the string &quot;hot and cold&quot;,
+            GetStart(3) returns 9
+            •   Called with a parameter representing the position of the first character
+            of a word in FNString
+            •
+</pre>
+<p>GetWord()   Returns the word from FNString</p>
+<pre class="q-code">
+            •   For example: if FNString contains the string &quot;hot and cold&quot;,
+            GetWord(9) returns &quot;cold&quot;
+</pre>
+<p><strong class="q-part">(a)</strong> Write pseudocode for the module GetStart().</p>
+<p>______  <span class="q-marks-inline">[7]</span></p>
+<p><strong class="q-part">(b)</strong> The programmer has decided to use a global ten-element 1D array IgnoreList of type</p>
+<p>STRING to store the ignored words. Unused elements contain the empty string (&quot;&quot;) and may</p>
+<p>occur anywhere in the array.</p>
+<p>A new module AddWord() is needed as follows:</p>
+<pre class="q-code">
+      Module   Description
+            •   Called with a parameter representing a word
+            •   Stores the word in an unused element of the IgnoreList array
+</pre>
+<p>AddWord()   and returns TRUE</p>
+<pre class="q-code">
+            •   Returns FALSE if the array was already full or if the word was
+            already in the array
+</pre>
+<p>Write a detailed description of the algorithm for AddWord(). Do not include pseudocode</p>
+<p>statements in your answer.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(c)</strong> As a reminder, the module description of GetWord() is repeated:</p>
+<pre class="q-code">
+      Module   Description
+            •   Called with a parameter representing the position of the first
+            character of a word in FNString
+            •
+</pre>
+<p>GetWord()   Returns the word from FNString</p>
+<pre class="q-code">
+            •   For example: if FNString contains the string &quot;hot and cold&quot;,
+            GetWord(9) returns &quot;cold&quot;
+</pre>
+<p>Write pseudocode for the module GetWord().</p>
+<p>______  <span class="q-marks-inline">[5]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_21_Q7" placeholder="Nhập bài làm của bạn cho 9618_s21_21_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 18–24 • 16 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">FUNCTION GetStart (WordNum : INTEGER) RETURNS INTEGER<br>DECLARE Index, ThisPos, NumFound : INTEGER<br>DECLARE ThisChar : Char<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>Index ← -1<br>Numfound ← 0<br>ThisPos ← 1<br>IF WordNum = 1 THEN  // if looking for word 1...<br>Index ← 1        // Word 1 always starts at index<br>// position 1<br>ELSE<br>// Otherwise start counting spaces...<br>WHILE ThisPos &lt;= LENGTH(FNString) AND Index = -1<br>ThisChar ← MID(FNString, ThisPos, 1)<br>IF ThisChar = SPACECHAR THEN<br>NumFound ← NumFound + 1<br>IF NumFound = WordNum - 1 THEN<br>Index ← ThisPos + 1 // the start of the<br>// required word<br>ENDIF<br>ENDIF<br>ThisPos ← ThisPos + 1<br>ENDWHILE<br>ENDIF<br>RETURN Index<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Function heading, including return type and function end<br>2<br>Loop counting spaces until word found or end of FNString<br>3<br>extract a character from FNString in a loop<br>4<br>compare with SPACECHAR and increment count if equal in a loop<br>5<br>compare count with WordNum - 1 (depending on initialisation<br>value) in a loop<br>6<br>if equal then set flag or Index to ThisPos + 1 in a loop<br>7<br>Return Index (correctly in all cases / following a reasonable attempt)<br>8<br>Works for special case when looking for word 1<br>Note: Max 7 marks</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Marks awarded for any reference to each of the following steps of the algorithm:<br>1<br>Mention of variable for use as array index<br>2<br>Use of a loop (to check through the array)<br>3<br>If word is the same as the current array element then return FALSE /<br>set flag<br>4<br>If word not already in array, loop to find unused element (second loop)<br>5<br>Store word in unused element and return TRUE, otherwise return<br>FALSE<br>VARIATION:<br>1<br>Mention of variable for use as array index<br>2<br>Use of a loop (to check through the array)<br>3<br>Save index of (first) unused element found<br>4<br>If word is the same as the current array element then return FALSE /<br>set flag<br>5 If word not already in array and unused element available, store word in<br>unused element and return TRUE otherwise return FALSE<br>Note: Max 4 marks</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">FUNCTION GetWord (Index : INTEGER) RETURNS STRING<br>DECLARE NextWord : STRING<br>DECLARE Done : BOOLEAN<br>DECLARE ThisChar : CHAR<br>DECLARE Index : INTEGER<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>NextWord ← &quot;&quot;<br>Done ← FALSE<br>REPEAT<br>ThisChar ← MID(FNString, Index, 1)<br>IF ThisChar &lt;&gt; SPACECHAR THEN<br>NextWord ← NextWord &amp; ThisChar // build up NextWord<br>ENDIF<br>IF ThisChar = SPACECHAR OR Index = LENGTH(FNString) THEN<br>Done ← TRUE<br>ENDIF<br>Index ← Index + 1<br>UNTIL Done = TRUE<br>RETURN NextWord<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Conditional loop<br>2<br>Extract char from FNString and compare with SPACECHAR in a<br>loop<br>3<br>Concatenate with NextWord if not SPACECHAR in a loop<br>4<br>Exit loop when SPACECHAR encountered or when end of FNString<br>reached<br>5 Return NextWord (after reasonable attempt at forming, and must have<br>been initialised)</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">The ‘length and substring’ solution:<br>FUNCTION GetWord (Index : INTEGER) RETURNS STRING<br>DECLARE Done : BOOLEAN<br>DECLARE ThisChar : CHAR<br>DECLARE Index, NextPos : INTEGER<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>Done ← FALSE<br>NextPos ← Index // must be at least one character in<br>// the required word<br>REPEAT<br>ThisChar ← MID(FNString, NextPos, 1)<br>IF ThisChar = SPACECHAR OR NextPos =<br>LENGTH(FNString) THEN<br>Done ← TRUE<br>ELSE<br>NextPos ← NextPos + 1<br>ENDIF<br>UNTIL Done = TRUE<br>IF NextPos = LENGTH(FNString) THEN<br>NextPos ← NextPos - 1  // special case when last word<br>ENDIF<br>RETURN MID(FNString, Index, NextPos - Index)<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Conditional loop<br>2<br>...extract char from FNString and compare with SPACECHAR in a<br>loop<br>3<br>.. increment count if word continues<br>4<br>Exit loop when SPACECHAR encountered or when end of FNString<br>reached<br>5 Apply substring function and Return</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P2" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 28</span>
+      <span class="q-src">9618_s21_22 • Q6 (May/June 2021 • P22)</span>
+      <span class="q-marks">[8 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_22.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A procedure CountVowels() will:</p>
+<p>•   be called with a string containing alphanumeric characters as its parameter</p>
+<p>•   count and output the number of occurrences of each vowel (a, e, i, o, u) in the string</p>
+<p>•   count and output the number of occurrences of the other alphabetic characters (as a single</p>
+<p>total).</p>
+<p>The string may contain both upper and lower case characters.</p>
+<p>Each count value will be stored in a unique element of a global 1D array CharCount of type</p>
+<p>INTEGER. The array will contain six elements.</p>
+<p>Write pseudocode for the procedure CountVowels().</p>
+<p>______  <span class="q-marks-inline">[8]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_22_Q6" placeholder="Nhập bài làm của bạn cho 9618_s21_22_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6</td><td class="ms-ans">PROCEDURE CountVowels(ThisString : STRING)<br>DECLARE Index : INTEGER<br>DECLARE ThisChar : CHAR<br>FOR Index ← 1 to 6<br>CharCount[Index] ← 0 //initialise elements<br>NEXT Index<br>Index ← 1<br>FOR Index ← 1 TO LENGTH(ThisString)<br>ThisChar ← LCASE(MID(ThisString, Index, 1))<br>CASE OF ThisChar<br>&#x27;a&#x27;     : CharCount[1] ← CharCount[1] + 1<br>&#x27;e&#x27;     : CharCount[2] ← CharCount[2] + 1<br>&#x27;i&#x27;     : CharCount[3] ← CharCount[3] + 1<br>&#x27;o&#x27;     : CharCount[4] ← CharCount[4] + 1<br>&#x27;u&#x27;     : CharCount[5] ← CharCount[5] + 1<br>&#x27;a&#x27; TO &#x27;z&#x27;: CharCount[6] ← CharCount[6] + 1<br>ENDCASE<br>NEXT Index<br>FOR Index ← 1 to 6<br>OUTPUT CharCount[Index] //output results<br>NEXT Index<br>ENDPROCEDURE<br>1 mark for each of the following:<br>1<br>Procedure heading (with parameter) and ending<br>2<br>Declare local variable for Index as loop counter but not CharCount<br>array<br>3<br>Initialise elements of CharCount array to zero<br>4<br>Loop through all characters in ThisString<br>5<br>Use of MID() to extract single character<br>6<br>Test for each vowel and increment associated count<br>7<br>Test for consonants and increment associated count<br>8<br>Output the results (supporting text not necessary) after the loop<br>Note: Max 7 if CharCount not used to store count</td><td class="ms-mk">8</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P2" data-marks="13">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 29</span>
+      <span class="q-src">9618_s21_22 • Q8 (May/June 2021 • P22)</span>
+      <span class="q-marks">[13 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.12)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_22.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program is needed to take a string containing a full name and to produce a new string of initials.</p>
+<p>Some words in the full name will be ignored. For example, “the”, “and”, “of”, “for” and “to” may all</p>
+<p>be ignored.</p>
+<p>Each letter of the new string must be upper case.</p>
+<p>For example:</p>
+<pre class="q-code">
+            Full name   Initials
+</pre>
+<p>Integrated Development Environment   IDE</p>
+<p>The American Standard Code for Information Interchange   ASCII</p>
+<p>The programmer has decided to use the following global variables:</p>
+<p>•   a ten element 1D array IgnoreList of type STRING to store the ignored words</p>
+<p>•   a string FNString to store the full name string.</p>
+<p>Assume that:</p>
+<p>•   each alphabetic character in the full name string may be either upper or lower case</p>
+<p>•   the full name string contains at least one word.</p>
+<p>The programmer has started to define program modules as follows:</p>
+<p>Module   Description</p>
+<pre class="q-code">
+            •  Called with an INTEGER as its parameter, representing the number of
+            a word in FNString
+            •  Returns the character start position of that word in FNString or
+</pre>
+<p>GetStart()</p>
+<pre class="q-code">
+            returns -1 if that word does not exist
+            • For example: GetStart(3) applied to &quot;hot and cold&quot; returns 9
+            •  Called with the position of the first character of a word in FNString
+            as its parameter
+            • Returns the word from FNString
+</pre>
+<p>GetWord()</p>
+<pre class="q-code">
+            •  For example: if FNString contains the string &quot;hot and cold&quot;,
+            GetWord(9) returns &quot;cold&quot;
+            • Called with a STRING parameter representing a word
+            • Searches for the word in the IgnoreList array
+</pre>
+<p>IgnoreWord()</p>
+<pre class="q-code">
+            • Returns TRUE if the word is found, otherwise returns FALSE
+            • Processes the sequence of words in the full name one word at a time
+            •  Calls GetStart(), GetWord() and IgnoreWord() to process
+</pre>
+<p>GetInitials()</p>
+<pre class="q-code">
+            each word to form the new string
+            • Outputs the new string
+</pre>
+<p><strong class="q-part">(a)</strong> Write pseudocode for the module IgnoreWord().</p>
+<p>______  <span class="q-marks-inline">[5]</span></p>
+<p><strong class="q-part">(b)</strong> Write pseudocode for the module GetInitials().</p>
+<p>______  <span class="q-marks-inline">[8]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_22_Q8" placeholder="Nhập bài làm của bạn cho 9618_s21_22_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 13 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">FUNCTION IgnoreWord (ThisWord : STRING) RETURNS BOOLEAN<br>DECLARE Found : BOOLEAN<br>DECLARE Index : INTEGER<br>Found ← False<br>Index ← 1<br>ThisWord ← TO_LOWER(ThisWord)<br>REPEAT<br>IF TO_LOWER(IgnoreList[Index]) = ThisWord THEN<br>Found ← TRUE<br>ENDIF<br>Index ← Index + 1<br>UNTIL Found = TRUE OR Index &gt; 10<br>RETURN Found<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Loop through array elements<br>2<br>Convert both strings to same case<br>3<br>Compare array element with parameter in a loop<br>4<br>Set a flag (or similar) if match found (after reasonable attempt at<br>MP3) in a loop<br>5<br>Return TRUE or FALSE in all cases<br>Note: Max 4 if function declaration incorrect</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">Procedure GetInitials()<br>DECLARE NewString, NextWord : STRING<br>DECLARE ThisWordNum, Index : INTEGER<br>ThisWordNum ← 0<br>NewString ← &quot;&quot;<br>REPEAT<br>ThisWordNum ← ThisWordNum + 1<br>Index ← GetStart(ThisWordNum)<br>IF Index &lt;&gt; -1 THEN //if there is ThisWordNum<br>NextWord  ← GetWord(Index)<br>IF IgnoreWord(NextWord) = FALSE THEN<br>NewString ← NewString &amp; UCASE(LEFT(NextWord, 1))<br>ENDIF<br>ENDIF<br>UNTIL Index = -1<br>OUTPUT NewString<br>ENDPROCEDURE<br>1 mark for each of the following:<br>1<br>Declare NewString and initialise to empty string<br>2<br>Conditional loop to pick out all words from FNString<br>3<br>Evaluate result of GetStart() in a loop<br>4<br>Test result &lt;&gt; -1 and if not:<br>5<br>Assign result of GetWord()to a variable in a loop<br>6<br>Test result of IgnoreWord()in a loop<br>7<br>If not ignored, add the next initial letter to NewString in a<br>loop<br>8<br>Increment ThisWordNum (must have been initialised) in a loop<br>9<br>Output NewString (must be all upper case) outside loop<br>Note: Max 8 marks</td><td class="ms-mk">8</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P2" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 30</span>
+      <span class="q-src">9618_s21_23 • Q4 (May/June 2021 • P23)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_23.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Study the following pseudocode. Line numbers are for reference only.</p>
+<p>10 FUNCTION Convert(Name : STRING) RETURNS STRING</p>
+<p>11</p>
+<p>12   DECLARE Flag: BOOLEAN</p>
+<p>13   DECLARE Index : INTEGER</p>
+<p>14   DECLARE ThisChar : CHAR</p>
+<p>15   DECLARE NewName : STRING</p>
+<p>16</p>
+<p>17   CONSTANT SPACECHAR = &#x27; &#x27;</p>
+<p>18</p>
+<p>19   Flag   TRUE</p>
+<p>20   Index   1</p>
+<p>21   NewName   &quot;&quot;      // formatted name string</p>
+<p>22</p>
+<p>23   WHILE Index &lt;= LENGTH(Name)</p>
+<p>24      ThisChar   MID(Name, Index, 1)</p>
+<p>25      IF Flag = TRUE THEN</p>
+<p>26         NewName   NewName &amp; UCASE(ThisChar)</p>
+<p>27         IF ThisChar &lt;&gt; SPACECHAR THEN</p>
+<p>28            Flag   FALSE</p>
+<p>29         ENDIF</p>
+<p>30      ELSE</p>
+<p>31         NewName   NewName &amp; ThisChar</p>
+<p>32      ENDIF</p>
+<p>33      IF ThisChar = SPACECHAR THEN</p>
+<p>34         Flag   TRUE</p>
+<p>35      ENDIF</p>
+<p>36      Index   Index + 1</p>
+<p>37   ENDWHILE</p>
+<p>38</p>
+<p>39   RETURN NewName</p>
+<p>40</p>
+<p>41 ENDFUNCTION</p>
+<p><strong class="q-part">(a)</strong> Complete the trace table below by dry running the function when it is called as follows:</p>
+<p>Result   Convert(&quot;∇in∇a∇∇Cup&quot;)</p>
+<p>Note: The symbol &#x27;∇&#x27; has been used to represent a space character.</p>
+<p>Use this symbol for any space characters in the trace table.</p>
+<p>The first row has been completed for you.</p>
+<pre class="q-code">
+        Name   Flag   Index   NewName   ThisChar
+</pre>
+<p>&quot;∇in∇a∇∇Cup&quot;</p>
+<pre class="q-code">
+            [5]
+</pre>
+<p><strong class="q-part">(b)</strong> The pseudocode for Convert() contains a conditional loop.</p>
+<p>State a more appropriate loop structure.</p>
+<p>Justify your answer.</p>
+<p>Loop structure   ______</p>
+<p>Justification   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Two changes need to be made to the algorithm.</p>
+<p>Change 1: Convert to lower case any character that is not the first character after a space.</p>
+<p>Change 2: Replace multiple spaces with a single space.</p>
+<p><strong class="q-part">(i)</strong> Change 1 may be implemented by modifying one line of the pseudocode.</p>
+<p>Write the modified line.</p>
+<pre class="q-code">
+     ______ [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Change 2 may be implemented by moving one line of the pseudocode.</p>
+<p>Write the number of the line to be moved and state its new position.</p>
+<pre class="q-code">
+    Line number   ______ 
+    New position   ______ 
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_23_Q4" placeholder="Nhập bài làm của bạn cho 9618_s21_23_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–14 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">Name<br>Flag<br>Index<br>NewName<br>ThisChar<br>&quot;∇in∇a∇∇Cup&quot;<br>TRUE<br>1<br>&quot;&quot;<br>&#x27;∇&#x27;<br>&quot;∇&quot;<br>2<br>&#x27;i&#x27;<br>FALSE<br>&quot;∇I&quot;<br>3<br>&#x27;n&#x27;<br>&quot;∇In&quot;<br>4<br>&#x27;∇&#x27;<br>TRUE<br>&quot;∇In∇&quot;<br>5<br>&#x27;a&#x27;<br>FALSE<br>&quot;∇In∇A&quot;<br>6<br>&#x27;∇&#x27;<br>TRUE<br>&quot;∇In∇A∇&quot;<br>7<br>&#x27;∇&#x27;<br>&quot;∇In∇A∇∇&quot;<br>8<br>&#x27;C&#x27;<br>FALSE<br>&quot;∇In∇A∇∇C&quot;<br>9<br>&#x27;u&#x27;<br>&quot;∇In∇A∇∇Cu&quot;<br>10<br>&#x27;p&#x27;<br>&quot;∇In∇A∇∇Cup&quot;<br>FALSE<br>11<br>&#x27;p&#x27;<br>&quot;∇In∇A∇∇Cup&quot;<br>Mark as follows:<br>•<br>One mark for each of columns 2 to 5 (condone missing final 11)<br>•<br>One mark for final row all correct (including final 11)</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">Loop structure: A count-controlled loop<br>Justification: The number of iterations is known<br>One mark per point</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">A couple of solutions:<br>24   ThisChar ← LCASE(MID(Name, Index, 1)<br>ALTERNATIVE:<br>31    NewName ← NewName &amp; LCASE(ThisChar)<br>Ignore line number</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">One mark for each:<br>Line number:  26<br>New position: Move to after line 27 / line 28</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P2" data-marks="16">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 31</span>
+      <span class="q-src">9618_s21_23 • Q7 (May/June 2021 • P23)</span>
+      <span class="q-marks">[16 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.18)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_23.pdf#page=18" target="_blank">📄 QP PDF (p.18)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program is needed to take a string containing a full name and produce a new string of initials.</p>
+<p>Some words in the full name will be ignored. For example, &quot;the&quot;, &quot;and&quot;, &quot;of&quot;, &quot;for&quot; and &quot;to&quot; may all</p>
+<p>be ignored.</p>
+<p>Each letter of the abbreviated string must be upper case.</p>
+<p>For example:</p>
+<pre class="q-code">
+            Full name   Initials
+</pre>
+<p>Integrated Development Environment   IDE</p>
+<p>The American Standard Code for Information Interchange   ASCII</p>
+<p>The programmer has decided to use a global variable FNString of type STRING to store the full</p>
+<p>name.</p>
+<p>It is assumed that:</p>
+<p>•   words in the full name string are separated by a single space character</p>
+<p>•   space characters will not occur at the beginning or the end of the full name string</p>
+<p>•   the full name string contains at least one word.</p>
+<p>The programmer has started to define program modules as follows:</p>
+<p>Module   Description</p>
+<pre class="q-code">
+            •   Called with an INTEGER as a parameter, representing the number of a
+            word in FNString.
+            •   Returns the character start position of that word in FNString or
+</pre>
+<p>GetStart()</p>
+<pre class="q-code">
+            returns –1 if that word does not exist
+            •   For example: if FNString contains the string &quot;hot and cold&quot;,
+            GetStart(3) returns 9
+            •   Called with a parameter representing the position of the first character
+            of a word in FNString
+            •
+</pre>
+<p>GetWord()   Returns the word from FNString</p>
+<pre class="q-code">
+            •   For example: if FNString contains the string &quot;hot and cold&quot;,
+            GetWord(9) returns &quot;cold&quot;
+</pre>
+<p><strong class="q-part">(a)</strong> Write pseudocode for the module GetStart().</p>
+<p>______  <span class="q-marks-inline">[7]</span></p>
+<p><strong class="q-part">(b)</strong> The programmer has decided to use a global ten-element 1D array IgnoreList of type</p>
+<p>STRING to store the ignored words. Unused elements contain the empty string (&quot;&quot;) and may</p>
+<p>occur anywhere in the array.</p>
+<p>A new module AddWord() is needed as follows:</p>
+<pre class="q-code">
+      Module   Description
+            •   Called with a parameter representing a word
+            •   Stores the word in an unused element of the IgnoreList array
+</pre>
+<p>AddWord()   and returns TRUE</p>
+<pre class="q-code">
+            •   Returns FALSE if the array was already full or if the word was
+            already in the array
+</pre>
+<p>Write a detailed description of the algorithm for AddWord(). Do not include pseudocode</p>
+<p>statements in your answer.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(c)</strong> As a reminder, the module description of GetWord() is repeated:</p>
+<pre class="q-code">
+      Module   Description
+            •   Called with a parameter representing the position of the first
+            character of a word in FNString
+            •
+</pre>
+<p>GetWord()   Returns the word from FNString</p>
+<pre class="q-code">
+            •   For example: if FNString contains the string &quot;hot and cold&quot;,
+            GetWord(9) returns &quot;cold&quot;
+</pre>
+<p>Write pseudocode for the module GetWord().</p>
+<p>______  <span class="q-marks-inline">[5]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_23_Q7" placeholder="Nhập bài làm của bạn cho 9618_s21_23_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 18–24 • 16 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">FUNCTION GetStart (WordNum : INTEGER) RETURNS INTEGER<br>DECLARE Index, ThisPos, NumFound : INTEGER<br>DECLARE ThisChar : Char<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>Index ← -1<br>Numfound ← 0<br>ThisPos ← 1<br>IF WordNum = 1 THEN  // if looking for word 1...<br>Index ← 1        // Word 1 always starts at index<br>// position 1<br>ELSE<br>// Otherwise start counting spaces...<br>WHILE ThisPos &lt;= LENGTH(FNString) AND Index = -1<br>ThisChar ← MID(FNString, ThisPos, 1)<br>IF ThisChar = SPACECHAR THEN<br>NumFound ← NumFound + 1<br>IF NumFound = WordNum - 1 THEN<br>Index ← ThisPos + 1 // the start of the<br>// required word<br>ENDIF<br>ENDIF<br>ThisPos ← ThisPos + 1<br>ENDWHILE<br>ENDIF<br>RETURN Index<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Function heading, including return type and function end<br>2<br>Loop counting spaces until word found or end of FNString<br>3<br>extract a character from FNString in a loop<br>4<br>compare with SPACECHAR and increment count if equal in a loop<br>5<br>compare count with WordNum - 1 (depending on initialisation<br>value) in a loop<br>6<br>if equal then set flag or Index to ThisPos + 1 in a loop<br>7<br>Return Index (correctly in all cases / following a reasonable attempt)<br>8<br>Works for special case when looking for word 1<br>Note: Max 7 marks</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Marks awarded for any reference to each of the following steps of the algorithm:<br>1<br>Mention of variable for use as array index<br>2<br>Use of a loop (to check through the array)<br>3<br>If word is the same as the current array element then return FALSE /<br>set flag<br>4<br>If word not already in array, loop to find unused element (second loop)<br>5<br>Store word in unused element and return TRUE, otherwise return<br>FALSE<br>VARIATION:<br>1<br>Mention of variable for use as array index<br>2<br>Use of a loop (to check through the array)<br>3<br>Save index of (first) unused element found<br>4<br>If word is the same as the current array element then return FALSE /<br>set flag<br>5 If word not already in array and unused element available, store word in<br>unused element and return TRUE otherwise return FALSE<br>Note: Max 4 marks</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">FUNCTION GetWord (Index : INTEGER) RETURNS STRING<br>DECLARE NextWord : STRING<br>DECLARE Done : BOOLEAN<br>DECLARE ThisChar : CHAR<br>DECLARE Index : INTEGER<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>NextWord ← &quot;&quot;<br>Done ← FALSE<br>REPEAT<br>ThisChar ← MID(FNString, Index, 1)<br>IF ThisChar &lt;&gt; SPACECHAR THEN<br>NextWord ← NextWord &amp; ThisChar // build up NextWord<br>ENDIF<br>IF ThisChar = SPACECHAR OR Index = LENGTH(FNString) THEN<br>Done ← TRUE<br>ENDIF<br>Index ← Index + 1<br>UNTIL Done = TRUE<br>RETURN NextWord<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Conditional loop<br>2<br>Extract char from FNString and compare with SPACECHAR in a<br>loop<br>3<br>Concatenate with NextWord if not SPACECHAR in a loop<br>4<br>Exit loop when SPACECHAR encountered or when end of FNString<br>reached<br>5 Return NextWord (after reasonable attempt at forming, and must have<br>been initialised)</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">The ‘length and substring’ solution:<br>FUNCTION GetWord (Index : INTEGER) RETURNS STRING<br>DECLARE Done : BOOLEAN<br>DECLARE ThisChar : CHAR<br>DECLARE Index, NextPos : INTEGER<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>Done ← FALSE<br>NextPos ← Index // must be at least one character in<br>// the required word<br>REPEAT<br>ThisChar ← MID(FNString, NextPos, 1)<br>IF ThisChar = SPACECHAR OR NextPos =<br>LENGTH(FNString) THEN<br>Done ← TRUE<br>ELSE<br>NextPos ← NextPos + 1<br>ENDIF<br>UNTIL Done = TRUE<br>IF NextPos = LENGTH(FNString) THEN<br>NextPos ← NextPos - 1  // special case when last word<br>ENDIF<br>RETURN MID(FNString, Index, NextPos - Index)<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Conditional loop<br>2<br>...extract char from FNString and compare with SPACECHAR in a<br>loop<br>3<br>.. increment count if word continues<br>4<br>Exit loop when SPACECHAR encountered or when end of FNString<br>reached<br>5 Apply substring function and Return</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P2" data-marks="11">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 32</span>
+      <span class="q-src">9618_w21_22 • Q4 (October/November 2021 • P22)</span>
+      <span class="q-marks">[11 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_22.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The following is a procedure design in pseudocode.</p>
+<p>Line numbers are given for reference only.</p>
+<p>10  PROCEDURE Check(InString : STRING)</p>
+<p>11     DECLARE Odds, Evens, Index : INTEGER</p>
+<p>12</p>
+<pre class="q-code">
+13     Odds ← 0
+14     Evens ← 0
+15     Index ← 1
+</pre>
+<p>16</p>
+<p>17     WHILE Index &lt;= LENGTH(InString)</p>
+<p>18        IF STR_TO_NUM(MID(InString, Index, 1)) MOD 2 &lt;&gt; 0 THEN</p>
+<pre class="q-code">
+19           Odds ← Odds + 1
+</pre>
+<p>20        ELSE</p>
+<pre class="q-code">
+21           Evens ← Evens + 1
+</pre>
+<p>22        ENDIF</p>
+<pre class="q-code">
+23        Index ← Index + 1
+</pre>
+<p>24     ENDWHILE</p>
+<p>25</p>
+<p>26     CALL Result(Odds, Evens)</p>
+<p>27  ENDPROCEDURE</p>
+<p><strong class="q-part">(a)</strong> Complete the following table by giving the answers, using the given pseudocode.</p>
+<pre class="q-code">
+            Answer
+</pre>
+<p>A line number containing a variable being incremented</p>
+<p>The type of loop structure</p>
+<p>The number of functions used</p>
+<p>The number of parameters passed to STR_TO_NUM()</p>
+<p>The name of a procedure other than Check()</p>
+<pre class="q-code">
+            [5]
+</pre>
+<p><strong class="q-part">(b)</strong> The pseudocode includes several features that make it easier to read and understand.</p>
+<p>Identify three of these features.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<p>3   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(c)</strong> (i) The loop structure used in the pseudocode is not the most appropriate.</p>
+<pre class="q-code">
+    State a more appropriate loop structure and justify your choice.
+    Loop structure   ______ 
+    Justification   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> The appropriate loop structure is now used. Two lines of pseudocode are changed and</p>
+<pre class="q-code">
+    two lines are removed.
+</pre>
+<p>Write the line numbers of the two lines that are removed.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_22_Q4" placeholder="Nhập bài làm của bạn cho 9618_w21_22_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 11 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">A line number containing a variable being incremented<br>19 / 21 / 23<br>The type of loop structure<br>pre-condition<br>The number of functions used<br>3<br>The number of parameters passed to function<br>1<br>STR_TO_NUM()<br>The name of a procedure other than Check()<br>Result</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark per point:<br>•<br>Meaningful variable names<br>•<br>Indentation / white space / blank lines<br>•<br>Capitalisation of keywords</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">One mark per point:<br>Structure: A count-controlled loop<br>Justification: The number of iterations is known // repeats for the length of<br>InString</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">15, 23<br>One mark for both line numbers</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    btn.textContent = '▶ Tiếp tục';
+  } else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('examTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('examTimer').textContent = '00:00:00';
+  const btn = document.getElementById('timerToggleBtn');
+  if (btn) btn.textContent = '▶ Bấm giờ';
+}
+
+function toggleMs(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.q-drawer-wrap').forEach(() => {});
+  document.querySelectorAll('.ms-drawer').forEach(d => {
+    if (allMsVisible) d.classList.add('open');
+    else d.classList.remove('open');
+  });
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    b.textContent = allMsVisible ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Mark Scheme' : '👁️ Hiện toàn bộ Mark Scheme';
+}
+
+function filterQuestions() {
+  const yr = document.getElementById('yearFilter').value;
+  const pp = document.getElementById('paperFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  let shown = 0, totalShownMarks = 0;
+  const cards = document.querySelectorAll('.q-card');
+  cards.forEach(c => {
+    const cy = c.getAttribute('data-year');
+    const cp = c.getAttribute('data-paper');
+    const txt = c.textContent.toLowerCase();
+    const okY = (yr === 'ALL' || cy === yr);
+    const okP = (pp === 'ALL' || cp === pp);
+    const okK = (!kw || txt.includes(kw));
+    if (okY && okP && okK) {
+      c.style.display = '';
+      shown++;
+      totalShownMarks += parseInt(c.getAttribute('data-marks') || '0', 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} câu hỏi (${totalShownMarks} marks)`;
+}
+
+function setupAutosave(chNum) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = `cs9618_ch${chNum}_` + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => {
+      localStorage.setItem(key, ta.value);
+    });
+  });
+}
+
+function exportSubmission(chNum, chTitle) {
+  const lines = [
+    `CAMBRIDGE 9618 — CHAPTER ${String(chNum).padStart(2, '0')} EXAM SUBMISSION`,
+    `Topic: ${chTitle}`,
+    `Elapsed Time: ${document.getElementById('examTimer').textContent}`,
+    `Exported: ${new Date().toLocaleString()}`,
+    '='.repeat(68),
+    ''
+  ];
+  let answered = 0;
+  document.querySelectorAll('.q-card').forEach(c => {
+    const qid = c.querySelector('.q-textarea').getAttribute('data-qid');
+    const val = c.querySelector('.q-textarea').value.trim();
+    const mk = c.getAttribute('data-marks');
+    if (val) {
+      answered++;
+      lines.push(`[${qid}] (${mk} marks)`);
+      lines.push(val);
+      lines.push('-'.repeat(40));
+    }
+  });
+  if (answered === 0) {
+    alert('Bạn chưa nhập câu trả lời nào trong trang này.');
+    return;
+  }
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Chapter${String(chNum).padStart(2, '0')}_Submission.txt`;
+  a.click();
+}
+
+setupAutosave(14);
+</script>
+</body>
+</html>

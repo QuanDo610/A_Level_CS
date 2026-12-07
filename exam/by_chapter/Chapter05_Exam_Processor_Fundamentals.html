@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 05 Question Bank Exam: Processor Fundamentals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.exam-hero {
+  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+}
+header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+/* CONTROL TOOLBAR */
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+/* QUESTION CARDS */
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
+}
+
+.q-work { margin-top: 12px; }
+.q-textarea {
+  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
+  resize: vertical;
+}
+.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
+table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
+table.ms-table tr:nth-child(even) { background: #f8fafc; }
+.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
+.ms-mk { text-align: center; font-weight: 800; color: #047857; }
+.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.exam-hero { padding: 18px; }
+  header.exam-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter5_Review_Processor_Fundamentals.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../revisions/by_chapter/Chapter05_Revision_Processor_Fundamentals.html">🧠 Chapter 05 Revision</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter04_Exam_Logic_Gates_and_Circuits.html">‹ Ch 04 Exam</a>
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter06_Exam_Assembly_Language.html">Ch 06 Exam ›</a>
+    </div>
+  </div>
+
+  <header class="exam-hero" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);">
+    <h1>📝 Chapter 05 Question-Bank Exam: Processor Fundamentals</h1>
+    <div class="hero-sub">Kiến trúc Von Neumann, Thanh ghi (PC, MAR, MDR, CIR, ACC, IX, SR), RTN &amp; Ngắt ISR</div>
+    <div class="hero-stats">
+      <span class="stat-tag">Cambridge 9618 (2021–2026)</span>
+      <span class="stat-tag">12 Câu Hỏi Chính Thức</span>
+      <span class="stat-tag">Tổng 114 Marks</span>
+      <span class="stat-tag">AS Level • P1</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="yearFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả năm (2021–2026)</option><option value="2025">Năm 2025</option><option value="2024">Năm 2024</option><option value="2023">Năm 2023</option><option value="2022">Năm 2022</option></select>
+      <select id="paperFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả Papers</option><option value="P1">Paper 1</option></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc từ khóa trong chương..." oninput="filterQuestions()">
+    </div>
+    <div class="tb-group">
+      <span id="examTimer" class="timer-pill">00:00:00</span>
+      <button id="timerToggleBtn" class="tb-btn" onclick="toggleTimer(this)">▶ Bấm giờ</button>
+      <button class="tb-btn" onclick="resetTimer()">↺</button>
+      <button class="tb-btn" onclick="toggleAllMs(this)">👁️ Hiện toàn bộ Mark Scheme</button>
+      <button class="tb-btn export" onclick="exportSubmission(5, 'Processor Fundamentals')">📥 Xuất bài làm (.txt)</button>
+    </div>
+  </div>
+
+  <div class="filter-info" id="visibleStats">Đang hiển thị 12 / 12 câu hỏi (114 marks)</div>
+
+  <article class="q-card" data-year="2025" data-paper="P1" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 1</span>
+      <span class="q-src">9618_s25_12 • Q1 (May/June 2025 • P12)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.2)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_12.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> The table has six statements about the Von Neumann model for a computer system.</p>
+<p>Three of the statements are incorrect.</p>
+<p>Statement number   Statement</p>
+<pre class="q-code">
+          The Program Counter (PC) stores the next instruction to be fetched from
+</pre>
+<p>1</p>
+<pre class="q-code">
+          memory.
+          The Arithmetic and Logic Unit (ALU) performs mathematical and logical
+</pre>
+<p>2</p>
+<pre class="q-code">
+          operations.
+</pre>
+<p>3   The Control Unit (CU) sends signals to other components on the data bus.</p>
+<pre class="q-code">
+          The Memory Data Register (MDR) transfers data to the memory address
+</pre>
+<p>4</p>
+<pre class="q-code">
+          stored in the Memory Address Register (MAR).
+</pre>
+<p>5   The MAR stores an address from memory.</p>
+<p>6   The Accumulator (ACC) stores the result of calculations.</p>
+<p>Complete the table by writing the three incorrect statement numbers and the corrected</p>
+<p>statements.</p>
+<p>Incorrect</p>
+<pre class="q-code">
+            Corrected statement
+</pre>
+<p>statement number</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Registers that are used in the Fetch-Execute (F-E) cycle include the PC, MAR, MDR and the</p>
+<p>ACC.</p>
+<p>Identify one other register and describe its role in the Fetch-Execute (F-E) cycle.</p>
+<p>Register   ______</p>
+<p>Role   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Explain how an interrupt from an input device will be detected and handled in the F-E cycle.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_12_Q1" placeholder="Nhập bài làm của bạn cho 9618_s25_12_Q1 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for each correct row<br>Incorrect<br>Corrected statement<br>statement<br>number<br>1<br>The Program Counter (PC) stores the address of the<br>next instruction to be fetched from memory.<br>3<br>The Control Unit (CU) sends signals to other components<br>on the control bus.<br>4<br>The Memory Data Register (MDR) holds data to be<br>stored in the memory address in the MAR. // The<br>Memory Data Register (MDR) holds data read from the<br>memory address in the MAR</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for name, 1 mark for corresponding role<br>e.g.<br>•<br>Current Instruction Register // CIR<br>•<br>To store the instruction to be decoded / executed next<br>•<br>Status register // SR<br>•<br>To contain bits that can be referenced individually to indicate a state or<br>event<br>•<br>Interrupt register<br>•<br>To store details of any interrupts that have occurred</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark each to max 4<br>•<br>At the start / end of FE cycle the interrupt register is checked<br>•<br>The priority of any interrupts waiting is checked<br>•<br>if the priority of the interrupt is higher than the current process<br>•<br>the contents of the registers are stored on the stack<br>•<br>The relevant Interrupt Service Routine (ISR) / interrupt handler is called to<br>process the interrupt<br>•<br>When the ISR has finished, a further check is made for higher priority<br>interrupts<br>•<br>if no more interrupts of higher priority, the register contents are restored<br>and the next FE cycle continues</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 2</span>
+      <span class="q-src">9618_s25_13 • Q2 (May/June 2025 • P13)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_13.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A computer has a processor.</p>
+<p><strong class="q-part">(a)</strong> The processor has a Control Unit (CU) and system clock.</p>
+<p><strong class="q-part">(i)</strong> Explain how the CU and the system clock work together.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> The processor runs the Fetch-Execute (F-E) cycle.</p>
+<p>Write the stages of the F-E cycle using register transfer notation.</p>
+<pre class="q-code">
+     ______  [4]
+</pre>
+<p><strong class="q-part">(b)</strong> The computer has cache memory.</p>
+<p>Describe one benefit of the computer using cache memory.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> The computer connects to a monitor using a High Definition Multimedia Interface (HDMI)</p>
+<p>cable that connects into an HDMI port.</p>
+<p>Explain how HDMI provides connection to peripheral devices.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_13_Q2" placeholder="Nhập bài làm của bạn cho 9618_s25_13_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)(i)</td><td class="ms-ans">1 mark each to max 2 - max 1 for each set of marks<br>•<br>The control unit synchronises the actions of the processor<br>•<br>by sending a command / signal on each timing signal produced by the<br>system clock<br>•<br>using / along the control bus</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(a)(ii)</td><td class="ms-ans">1 mark each<br>•<br>MAR  [PC] and  PC  [PC] + 1<br>•<br>MDR  [[MAR]]<br>•<br>CIR  [MDR]<br>•<br>Correct order<br>•<br>For example:<br>•<br>MAR  [PC]<br>•<br>PC  [PC] + 1<br>•<br>MDR  [[MAR]]<br>•<br>CIR  [MDR]</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark each<br>•<br>Using cache memory improves system performance<br>•<br>because cache is fast access memory close to the CPU<br>•<br>which stores frequently used instructions / data<br>•<br>so that they can be accessed faster than from RAM</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark each to max 2<br>e.g.<br>•<br>HDMI transfers both audio and video using a single cable<br>•<br>HDMI has a high bandwidth<br>•<br>Data is transmitted in a stream<br>•<br>of uncompressed digital signals<br>•<br>HDMI uses a technology called Transition-Minimized Differential<br>Signalling (TMDS)</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 3</span>
+      <span class="q-src">9618_w25_11 • Q6 (October/November 2025 • P11)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.11)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_11.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> The processor uses several registers, including the Accumulator (ACC) and the Current</p>
+<p>Instruction Register (CIR).</p>
+<p>Complete the table by describing the role of each register.</p>
+<p>Register   Role</p>
+<p>ACC</p>
+<p>CIR</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Increasing the number of cores in a processor can affect the performance of a computer.</p>
+<p>Describe the drawbacks of increasing the number of cores in a processor.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> State three differences between Dynamic RAM (DRAM) and Static RAM (SRAM).</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<p>3   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_11_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_11_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for each correct description, max 2 marks<br>Register<br>Role<br>stores the intermediate results of arithmetic and logical<br>ACC<br>operations<br>// holds the result of a calculation<br>CIR<br>holds the instruction currently being decoded and/or executed</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>e.g.<br>•<br>Latency may be increased<br>•<br>… because the cores must communicate with one another<br>•<br>There is a potential for dead-lock situations<br>•<br>… where one core may wait for information from other cores which in turn<br>are waiting for the first one<br>•<br>Not all software is designed to use multi-cores<br>•<br>... so some of the additional cores would be idle<br>•<br>Increased heat generation<br>•<br>... which could cause damage to other components</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">1 mark per bullet point, max 3 marks<br>•<br>DRAM requires to be refreshed/charged SRAM does not request a<br>refresh<br>•<br>DRAM stores each bit as charge SRAM uses flip-flop to store each bit<br>•<br>DRAM is less expensive to manufacture SRAM is more expensive to<br>manufacture<br>•<br>DRAM has slower access speeds SRAM has faster access times<br>•<br>DRAM has higher storage/bit/data density SRAM has lower<br>storage/bit/data density<br>•<br>DRAM is used in main memory SRAM is used in cache</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 4</span>
+      <span class="q-src">9618_w24_11 • Q8 (October/November 2024 • P11)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_11.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A computer designed using the Von Neumann model for a computer system contains general</p>
+<p>purpose registers and special purpose registers.</p>
+<p><strong class="q-part">(a)</strong> Describe the purpose of the Status Register (SR).</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Identify two differences between general purpose registers and special purpose registers.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_11_Q8" placeholder="Nhập bài làm của bạn cho 9618_w24_11_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>To store the value of flags/bits<br>•<br>… that can be changed/set/cleared after arithmetic / logical operations<br>•<br>To allow flags to be checked<br>•<br>… to change instruction sequence</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>Special purpose registers have a specified role in the machine whereas<br>general purpose registers can be used for all purposes defined by the<br>programmer<br>•<br>Special purpose registers hold the state of the program’s execution while<br>general purpose registers hold the program’s data during operations</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="12">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 5</span>
+      <span class="q-src">9618_w24_12 • Q3 (October/November 2024 • P12)</span>
+      <span class="q-marks">[12 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_12.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A student has a computer.</p>
+<p><strong class="q-part">(a)</strong> The computer is designed using the Von Neumann model for a computer system.</p>
+<p>Complete the table by describing the purpose of each of the given registers.</p>
+<pre class="q-code">
+      Register   Purpose
+</pre>
+<p>Program Counter</p>
+<pre class="q-code">
+        (PC)
+</pre>
+<p>Memory Address</p>
+<pre class="q-code">
+    Register (MAR)
+    Memory Data
+    Register (MDR)
+</pre>
+<p>Index Register (IX)</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> The student needs to connect the computer to a monitor that has a screen resolution of</p>
+<p>2560 × 1600 pixels. The monitor also has built-in speakers.</p>
+<p>The computer has a Video Graphics Array (VGA) port and a High Definition Multimedia</p>
+<p>Interface (HDMI) port.</p>
+<p>Explain the benefits of connecting the monitor to the computer using the HDMI port instead of</p>
+<p>the VGA port.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(c)</strong> The computer has an Operating System (OS). One of the key management tasks of the OS is</p>
+<p>process management.</p>
+<p>Describe the process management tasks performed by an OS.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_12_Q3" placeholder="Nhập bài làm của bạn cho 9618_w24_12_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 12 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each correct purpose<br>Register<br>Purpose<br>Program Counter<br>Stores the address of the next instruction to be<br>(PC)<br>fetched/executed<br>Memory Address<br>Stores the address of the memory location<br>Register (MAR)<br>where data will be read from/written to<br>Stores the data read from the address in the<br>Memory Data<br>MAR // stores the data to be written to the<br>Register (MDR)<br>address in the MAR<br>Stores a number that will be added to the<br>Index Register (IX)<br>operand, to form the address of the data</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for each bullet point (max 4)<br>e.g.<br>•<br>HDMI has faster transfer rates than VGA<br>•<br>… needed due to high resolution / large number of pixels of monitor //<br>HDMI supports the high resolution of the monitor<br>•<br>HDMI supports video and audio transfer between computer and<br>monitor speakers<br>•<br>… so no separate sound cable is needed unlike VGA<br>•<br>HDMI is digital interface therefore no data is lost in transfer to analogue<br>and back<br>•<br>HDMI is less prone to error/crosstalk/external interference</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark for each bullet point (max 4)<br>e.g.<br>•<br>It manages the scheduling of processes // Decides which process is to be<br>run next<br>•<br>Allows multi-tasking/multi-processing<br>•<br>Ensures fair access<br>•<br>Handles interrupts<br>•<br>Manages / allocates which resources the processes require<br>•<br>Facilitates the sharing and exchange of data between processes<br>•<br>Prevents interference between processes // conflict resolution</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 6</span>
+      <span class="q-src">9618_s23_11 • Q6 (May/June 2023 • P11)</span>
+      <span class="q-marks">[5 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_11.pdf#page=13" target="_blank">📄 QP PDF (p.13)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>An interrupt is generated when a key is pressed on a computer keyboard.</p>
+<p>Explain how the computer handles this interrupt.</p>
+<p>______  <span class="q-marks-inline">[5]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_11_Q6" placeholder="Nhập bài làm của bạn cho 9618_s23_11_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 13–16 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6</td><td class="ms-ans">1 mark each to max 5<br>•<br>An interrupt flag is raised in the (interrupt) register<br>•<br>At the end of the current FE cycle // at the start of the  next FE cycle<br>•<br>The system checks the interrupt register for higher priority interrupts<br>than current process<br>•<br>If true, it stores the current contents of the registers on the stack<br>•<br>The appropriate interrupt service routine (ISR) for the key press is<br>called<br>•<br>The input data from the keyboard is processed<br>•<br>The contents of the registers are restored from the stack<br>•<br>... and control is passed back to previous process</td><td class="ms-mk">5</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="15">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 7</span>
+      <span class="q-src">9618_s23_12 • Q5 (May/June 2023 • P12)</span>
+      <span class="q-marks">[15 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_12.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A student has purchased a new laptop.</p>
+<p><strong class="q-part">(a)</strong> The laptop is designed using the Von Neumann model for a computer system.</p>
+<p>Identify two types of signal that a control bus can transfer.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Describe two ways the hardware of a laptop can be upgraded to improve the performance</p>
+<p>and explain how each upgrade improves the performance.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(c)</strong> Peripherals are connected to the laptop using ports.</p>
+<p><strong class="q-part">(i)</strong> A printer is connected to a Universal Serial Bus (USB) port.</p>
+<p>Describe how data is transmitted through a USB port.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> A monitor is connected to the laptop using a different type of port.</p>
+<p>Identify one other type of port that can be used to connect the monitor.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(d)</strong> The laptop has systems software.</p>
+<p><strong class="q-part">(i)</strong> Describe how the Operating System (OS) manages processes in the computer.</p>
+<pre class="q-code">
+     ______  [5]
+</pre>
+<p><strong class="q-part">(ii)</strong> Describe the purpose of utility software in a computer.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_12_Q5" placeholder="Nhập bài làm của bạn cho 9618_s23_12_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 15 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark each to max 2<br>Examples:<br>•<br>Interrupt<br>•<br>Timing<br>•<br>Read<br>•<br>Write</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for description; 1 mark for corresponding explanation<br>Examples<br>•<br>Increase number of cores<br>•<br>Each core can independently carry out a process at the same time // so<br>that more instructions are performed in parallel<br>•<br>Increase RAM capacity<br>•<br>... allowing more applications to reside in memory at the same time,<br>saving disk access times<br>•<br>Increase cache memory<br>•<br>More data can be stored in fast access so less time is spent accessing<br>from RAM<br>•<br>Increase clock speed<br>•<br>More Fetch-Decode-Execute (FDE) cycles can run each second / per unit<br>time</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(c)(i)</td><td class="ms-ans">1 mark for a correct answer<br>•<br>1 bit is transferred at a time<br>•<br>Can be synchronous or asynchronous<br>•<br>USB-3 is full duplex and earlier versions are half-duplex</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(c)(ii)</td><td class="ms-ans">1 mark for identification of a suitable port<br>Examples<br>•<br>HDMI<br>•<br>DisplayPort</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(d)(i)</td><td class="ms-ans">1 mark each to max 5<br>•<br>Manages the scheduling of processes // decides which order to run<br>processes<br>•<br>Manages which resources the processes require<br>•<br>… such as allocating memory<br>•<br>Enables processes to share data<br>•<br>Prevents interference between processes // resolution of conflicts<br>•<br>Handles the process queue<br>•<br>It allows multi-tasking / multi-processing<br>•<br>... by ensuring fair access, handling priorities and handling interrupts</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">5(d)(ii)</td><td class="ms-ans">1 mark each to max 2<br>•<br>To help users to set-up / configure / analyse / optimise / maintain the<br>computer ...<br>•<br>... by for example, making memory allocation more efficient<br>•<br>... by for example, checking the system for faults</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 8</span>
+      <span class="q-src">9618_s23_13 • Q7 (May/June 2023 • P13)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.12)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_13.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A computer stores data in binary form.</p>
+<p><strong class="q-part">(a)</strong> Draw one line from each description to its matching denary value.</p>
+<pre class="q-code">
+            Description   Denary value
+            −127
+            127
+</pre>
+<p>The smallest integer that can be</p>
+<p>represented in 8-bit two’s complement.</p>
+<pre class="q-code">
+            −255
+            −128
+</pre>
+<p>The largest integer that can be</p>
+<p>represented in 8-bit two’s complement.</p>
+<pre class="q-code">
+            −256
+            256
+</pre>
+<p>The largest unsigned integer that can be</p>
+<p>represented in 8 bits.</p>
+<pre class="q-code">
+            128
+            255
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> The computer has a Control Unit (CU), system clock and control bus.</p>
+<p>Explain how the CU, system clock and control bus operate to transfer data between the</p>
+<p>components of the computer system.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(c)</strong> Complete the table by writing the register transfer notation for each stage of the</p>
+<p>Fetch-Execute (F-E) cycle given in the table.</p>
+<pre class="q-code">
+          Stage description   Register transfer notation
+</pre>
+<p>The Program Counter (PC) is incremented</p>
+<p>The data in the address stored in the</p>
+<p>Memory Address Register (MAR) is copied</p>
+<p>to the Memory Data Register (MDR)</p>
+<pre class="q-code">
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_13_Q7" placeholder="Nhập bài làm của bạn cho 9618_s23_13_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for each correct line<br>Description<br>Denary value<br>-127<br>The smallest integer that can<br>be represented in 8-bit two&#x27;s<br>complement.<br>127<br>-255<br>-128<br>The largest integer that can be<br>represented in 8-bit two&#x27;s<br>-256<br>complement.<br>256<br>128<br>The largest unsigned integer<br>that can be represented in 8<br>255<br>bits.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark each to max 4<br>•<br>The system clock gives out timing signals<br>•<br>… which are sent on the control bus<br>•<br>…to synchronise the other system components<br>•<br>The Control Unit initiates data transfer<br>•<br>…by generating signals that are sent on the control bus to other<br>components</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark for each Register transfer notation<br>Stage description<br>Register transfer<br>notation<br>PC  [PC] + 1<br>The Program Counter (PC) is<br>incremented<br>MDR  [[MAR]]<br>The data in the address stored in the<br>Memory Address Register (MAR) is<br>copied to the Memory Data Register<br>(MDR)</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="12">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 9</span>
+      <span class="q-src">9618_w23_11 • Q5 (October/November 2023 • P11)</span>
+      <span class="q-marks">[12 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_11.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The Central Processing Unit (CPU) of the basic Von Neumann model for a computer system</p>
+<p>contains several special purpose registers.</p>
+<p><strong class="q-part">(a)</strong> The Memory Data Register (MDR), Index Register (IX) and the Accumulator (ACC) are</p>
+<p>examples of special purpose registers.</p>
+<p>Identify two other special purpose registers and state their role in the CPU.</p>
+<p>Special purpose register 1   ______</p>
+<p>Role   ______</p>
+<p>Special purpose register 2   ______</p>
+<p>Role   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Describe what is meant by the Immediate Access Store (IAS) in a computer system.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> A computer has a single 2.1 GHz CPU.</p>
+<p><strong class="q-part">(i)</strong> Describe how increasing the clock speed to 4 GHz can increase the performance of the</p>
+<pre class="q-code">
+    computer.
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> A second computer has a CPU with two 2.1 GHz cores.</p>
+<p>Explain why the second computer does not always run twice as fast as the computer</p>
+<pre class="q-code">
+    with one 2.1 GHz CPU.
+     ______  [5]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_11_Q5" placeholder="Nhập bài làm của bạn cho 9618_w23_11_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–11 • 12 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for identification of the register and 1 mark for role (max 2 for each<br>register)<br>•<br>Program Counter (PC)<br>•<br>stores the address where the next instruction is to be read from<br>•<br>Memory Address Register (MAR)<br>•<br>stores the address of the memory location (or an I/O component)<br>currently being read from or written to<br>•<br>Current Instruction Register (CIR)<br>•<br>holds the instruction currently being decoded and/or executed<br>•<br>Status Register<br>•<br>Contains bits which can be referenced individually and set or cleared<br>depending on the operation e.g. overflow, underflow</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>Immediate Access Store holds all the data / instructions / programs<br>currently in use<br>•<br>Immediate Access Store is volatile memory<br>•<br>Immediate Access Store has fast access times</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)(i)</td><td class="ms-ans">1 mark for each bullet point (max 1)<br>•<br>The CPU can now perform nearly twice as many F-E cycles per second<br>•<br>Instead of 2.1 billion F-E cycles per second, the CPU can now perform 4<br>billion FE cycles per second</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(c)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 5)<br>•<br>Multiple cores introduce additional overheads<br>•<br>…because of the need for communication between cores<br>•<br>Software may not be designed for multiple cores…<br>•<br>…so one of the cores will be left idle<br>•<br>Memory access speed may not match speed of cores…<br>•<br>…so causing delay<br>•<br>The two computers may have more differences than just the cores<br>•<br>…one may have more RAM which allows faster multitasking<br>•<br>...one may have a GPU<br>•<br>...etc.</td><td class="ms-mk">5</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="13">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 10</span>
+      <span class="q-src">9618_w23_13 • Q9 (October/November 2023 • P13)</span>
+      <span class="q-marks">[13 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.13)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_13.pdf#page=13" target="_blank">📄 QP PDF (p.13)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A computer system is designed using the basic Von Neumann model.</p>
+<p>Registers and buses are components in the Von Neumann model.</p>
+<p><strong class="q-part">(a)</strong> (i) Identify three other components in the Von Neumann model of a computer system.</p>
+<p>Do not include registers or buses in your answers.</p>
+<pre class="q-code">
+    1   ______ 
+    2   ______ 
+    3   ______ 
+            [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> Identify two differences between special purpose registers and general purpose</p>
+<pre class="q-code">
+    registers.
+    1   ______ 
+    2   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> The following incomplete table contains steps of the Fetch‑Execute (F‑E) cycle and their</p>
+<p>descriptions.</p>
+<p>Complete the table by writing the missing steps using register transfer notation and the</p>
+<p>missing descriptions.</p>
+<pre class="q-code">
+          Step   Description
+            The address in PC is incremented.
+      MDR   [[MAR]]
+        MAR   [PC]
+            The contents of MDR are copied into CIR.
+            [4]
+</pre>
+<p><strong class="q-part">(c)</strong> Interrupts can be caused by software programs or hardware devices.</p>
+<p>State one cause of a software interrupt.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(d)</strong> The following statements describe the stages that the CPU performs when an interrupt is</p>
+<p>detected.</p>
+<p>There are three missing statements.</p>
+<p>Write the letter of the missing statements from the table in the correct place to complete the</p>
+<p>description.</p>
+<p>1  At the end of each Fetch‑Execute (F‑E) cycle, the processor checks if an interrupt flag is</p>
+<pre class="q-code">
+    set.
+</pre>
+<p>2  ______</p>
+<p>3  If the interrupt priority is high enough, the processor saves the current contents of the</p>
+<pre class="q-code">
+    registers.
+</pre>
+<p>4  ______</p>
+<p>5  When servicing of the interrupt is complete, the processor restores the registers.</p>
+<p>6  ______</p>
+<pre class="q-code">
+    Letter   Stage
+          The address of the Interrupt Service (ISR) handling routine is loaded into the
+    A
+          Program Counter (PC).
+    B   Lower priority interrupts are re‑enabled.
+    C   The device causing the interrupt transfers data to the CPU.
+          The processor identifies the source of the interrupt and checks the priority of
+    D
+          the interrupt.
+    E   The ISR is incremented.
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_13_Q9" placeholder="Nhập bài làm của bạn cho 9618_w23_13_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 13–16 • 13 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)(i)</td><td class="ms-ans">1 mark for each bullet point (max 3).<br>•<br>Control unit (CU)<br>•<br>Arithmetic and Logic Unit (ALU)<br>•<br>Immediate Access Store (IAS)<br>•<br>(System clock)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">9(a)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 2).<br>•<br>Special purpose registers hold the status of a program whereas general<br>purpose registers hold the temporary data while performing operations.<br>•<br>Special purpose registers are specialised for a specific use, whereas<br>general purpose registers are used for any purpose.<br>•<br>General purpose registers can be used by most instructions, whereas<br>special purpose can only be used by certain instruction</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">1 mark for each correct answer (shaded cells)<br>Step<br>Description<br>PC  [PC] + 1<br>The address in PC is incremented.<br>MDR  [[MAR]]<br>The data in the location pointed to by the MAR<br>is copied to the MDR.<br>MAR  [PC]<br>The contents of PC are copied to the MAR.<br>CIR  [MDR]<br>The contents of MDR are copied into CIR.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">9(c)</td><td class="ms-ans">1 mark for an appropriate example.<br>Examples:<br>•<br>Division by zero<br>•<br>Runtime error<br>•<br>Out of memory bounds<br>•<br>Program requesting an external device / input<br>•<br>Buffer overflow</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(d)</td><td class="ms-ans">1 mark for each letter in the correct position (2, 4 and 6)<br>D<br>A<br>B</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P1" data-marks="11">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 11</span>
+      <span class="q-src">9618_w22_11 • Q5 (October/November 2022 • P11)</span>
+      <span class="q-marks">[11 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_11.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> State what is meant by the stored program concept in the Von Neumann model of a</p>
+<p>computer system.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> A Central Processing Unit (CPU) contains several special purpose registers and other</p>
+<p>components.</p>
+<p><strong class="q-part">(i)</strong> State the role of the following registers.</p>
+<pre class="q-code">
+    Program Counter (PC)   ______ 
+    Index Register (IX)   ______ 
+    Status Register (SR)   ______ 
+            [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> Tick () one box in each row to identify the system bus used by each CPU component.</p>
+<pre class="q-code">
+          CPU component   Data bus   Address bus   Control bus
+      System clock
+      Memory Address Register (MAR)
+            [1]
+</pre>
+<p><strong class="q-part">(iii)</strong> Describe the purpose of the Control Unit (CU) in a CPU.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(c)</strong>  Describe the purpose of an interrupt in a computer system.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(d)</strong> Identify two causes of a software interrupt.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_11_Q5" placeholder="Nhập bài làm của bạn cho 9618_w22_11_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 11 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">Instructions and data are stored in the same memory space / in main<br>memory.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans">1 mark for each special purpose register:<br>Program Counter (PC):<br>•<br>to store the address / location / memory location of the next instruction to<br>be fetched<br>Index Register (IX):<br>•<br>to store a value that is added to an address to give another address<br>Status Register (SR):<br>•<br>to store flags which are set by events // from the results of arithmetic and<br>logic operations and interrupt flags</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans">1 mark for both rows:<br>CPU component<br>Data bus Address bus Control bus<br>✓<br>System clock<br>✓<br>Memory Address Register (MAR)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)(iii)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>to coordinate / synchronise the actions of other components in the CPU<br>•<br>to send / receive control signals along the control bus<br>•<br>to manage the execution of instructions (in sequence)<br>•<br>to control the communication between the components of the CPU</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>to send a signal from a device or process<br>•<br>... seeking the attention of the processor</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(d)</td><td class="ms-ans">1 mark for each bullet point (max 2).<br>For example:<br>•<br>division by zero // runtime error in a program<br>•<br>attempt to access an invalid memory location<br>•<br>array index out of bounds<br>•<br>stack overflow</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P1" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 12</span>
+      <span class="q-src">9618_w22_13 • Q4 (October/November 2022 • P13)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_13.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> A Central Processing Unit (CPU) contains several special purpose registers and other</p>
+<p>components.</p>
+<p><strong class="q-part">(i)</strong> State the roles of the following registers.</p>
+<pre class="q-code">
+    Memory Address Register (MAR)   ______ 
+    Memory Data Register (MDR)   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> State when interrupts are detected during the Fetch-Execute (F-E) cycle.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(b)</strong> A computer system contains a system clock.</p>
+<p>Describe the purpose of the system clock.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> Upgrading secondary storage to solid state typically improves the performance of computer</p>
+<p>systems.</p>
+<p>Identify one other upgrade to the hardware and explain why it improves the performance of</p>
+<p>a computer system.</p>
+<p>Upgrade   ______</p>
+<p>Explanation   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_13_Q4" placeholder="Nhập bài làm của bạn cho 9618_w22_13_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)(i)</td><td class="ms-ans">1 mark for each register:<br>MAR:<br>•<br>holds address in memory from which data will be read / to which data will<br>be written<br>MDR:<br>•<br>holds the data/instructions which has been read from or is to be written<br>to the address in the MAR</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(a)(ii)</td><td class="ms-ans">after completion of the execute stage // before the cycle begins</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>synchronise operations<br>•<br>... by creating timing signals<br>•<br>to keep track of the date and time / timestamp files<br>•<br>to process operations in the correct order / sequence</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">1 mark for identification of a correct upgrade:<br>1 mark for a corresponding explanation:<br>Examples:<br>•<br>increase quantity of RAM<br>•<br>... so allowing more applications to reside in memory at the same time,<br>saving disk access times<br>•<br>increase the size of cache memory<br>•<br>... so that the CPU can continue working without waiting for data<br>•<br>increase clock speed<br>•<br>... so that more instructions are performed in a time period<br>•<br>increase the number of processors / cores<br>•<br>... so that more instructions are performed in parallel</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    btn.textContent = '▶ Tiếp tục';
+  } else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('examTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('examTimer').textContent = '00:00:00';
+  const btn = document.getElementById('timerToggleBtn');
+  if (btn) btn.textContent = '▶ Bấm giờ';
+}
+
+function toggleMs(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.q-drawer-wrap').forEach(() => {});
+  document.querySelectorAll('.ms-drawer').forEach(d => {
+    if (allMsVisible) d.classList.add('open');
+    else d.classList.remove('open');
+  });
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    b.textContent = allMsVisible ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Mark Scheme' : '👁️ Hiện toàn bộ Mark Scheme';
+}
+
+function filterQuestions() {
+  const yr = document.getElementById('yearFilter').value;
+  const pp = document.getElementById('paperFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  let shown = 0, totalShownMarks = 0;
+  const cards = document.querySelectorAll('.q-card');
+  cards.forEach(c => {
+    const cy = c.getAttribute('data-year');
+    const cp = c.getAttribute('data-paper');
+    const txt = c.textContent.toLowerCase();
+    const okY = (yr === 'ALL' || cy === yr);
+    const okP = (pp === 'ALL' || cp === pp);
+    const okK = (!kw || txt.includes(kw));
+    if (okY && okP && okK) {
+      c.style.display = '';
+      shown++;
+      totalShownMarks += parseInt(c.getAttribute('data-marks') || '0', 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} câu hỏi (${totalShownMarks} marks)`;
+}
+
+function setupAutosave(chNum) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = `cs9618_ch${chNum}_` + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => {
+      localStorage.setItem(key, ta.value);
+    });
+  });
+}
+
+function exportSubmission(chNum, chTitle) {
+  const lines = [
+    `CAMBRIDGE 9618 — CHAPTER ${String(chNum).padStart(2, '0')} EXAM SUBMISSION`,
+    `Topic: ${chTitle}`,
+    `Elapsed Time: ${document.getElementById('examTimer').textContent}`,
+    `Exported: ${new Date().toLocaleString()}`,
+    '='.repeat(68),
+    ''
+  ];
+  let answered = 0;
+  document.querySelectorAll('.q-card').forEach(c => {
+    const qid = c.querySelector('.q-textarea').getAttribute('data-qid');
+    const val = c.querySelector('.q-textarea').value.trim();
+    const mk = c.getAttribute('data-marks');
+    if (val) {
+      answered++;
+      lines.push(`[${qid}] (${mk} marks)`);
+      lines.push(val);
+      lines.push('-'.repeat(40));
+    }
+  });
+  if (answered === 0) {
+    alert('Bạn chưa nhập câu trả lời nào trong trang này.');
+    return;
+  }
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Chapter${String(chNum).padStart(2, '0')}_Submission.txt`;
+  a.click();
+}
+
+setupAutosave(5);
+</script>
+</body>
+</html>

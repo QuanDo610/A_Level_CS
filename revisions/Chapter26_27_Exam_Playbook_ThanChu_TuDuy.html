@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thần Chú &amp; Dàn Ý Tư Duy Giải Đề — Chapters 26 &amp; 27 (Cambridge 9618)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- KaTeX LaTeX Formula Rendering Library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e1b4b;
+  --accent-blue: #2563eb;
+  --accent-cyan: #0284c7;
+  --accent-purple: #7c3aed;
+  --accent-amber: #d97706;
+  --accent-green: #059669;
+  --accent-red: #dc2626;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 60px 16px;
+}
+
+/* HERO HEADER */
+header.hero {
+  background: linear-gradient(135deg, #090d16 0%, #1e1b4b 52%, #0369a1 100%);
+  color: #ffffff;
+  padding: 32px 32px 28px 32px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+  border-bottom: 4px solid #38bdf8;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+header.hero h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
+.hero-philosophy {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hero-philosophy strong {
+  color: #fde68a;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meta-pill {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 4px 11px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+/* STICKY TOOLBAR */
+.toolbar {
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  background: #f1f5f9;
+  color: #334155;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filter-btn:hover {
+  background: #e2e8f0;
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+
+.progress-track {
+  width: 110px;
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981, #059669);
+  transition: width 0.25s ease;
+}
+
+.progress-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #065f46;
+  white-space: nowrap;
+}
+
+.action-btn {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.18s ease;
+}
+
+.btn-quiz {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.btn-quiz:hover {
+  background: #6d28d9;
+}
+
+.btn-quiz.active-quiz {
+  background: #dc2626;
+}
+
+.btn-print {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.btn-print:hover {
+  background: #0369a1;
+}
+
+/* SECTION BANNERS */
+.section-banner {
+  background: linear-gradient(90deg, #1e1b4b, #2563eb);
+  color: #ffffff;
+  padding: 15px 22px;
+  border-radius: 12px;
+  margin: 30px 0 18px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 3px 12px rgba(37, 99, 235, 0.18);
+}
+
+.section-banner.oop {
+  background: linear-gradient(90deg, #064e3b, #059669);
+  box-shadow: 0 3px 12px rgba(5, 150, 105, 0.18);
+}
+
+.section-banner.matrix {
+  background: linear-gradient(90deg, #0f172a, #334155);
+  margin-top: 8px;
+}
+
+.section-banner h2 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.section-badge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* RAPID SCAN MATRIX TABLE */
+.matrix-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  overflow-x: auto;
+}
+
+table.rapid-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.rapid-table th {
+  background: #1e1b4b;
+  color: #ffffff;
+  padding: 10px 10px;
+  text-align: left;
+  border: 1px solid #312e81;
+  font-weight: 700;
+}
+
+table.rapid-table td {
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+
+table.rapid-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.q-pill {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.q-pill.oop {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.jump-link {
+  color: #1e1b4b;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.jump-link:hover {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}
+
+.mini-mantra {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: #7c2d12;
+  background: #fffbeb;
+  padding: 3px 6px;
+  border-radius: 4px;
+  border: 1px solid #fde68a;
+  display: inline-block;
+}
+
+/* SVG DIAGRAMS */
+.diagram-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.diagram-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--primary);
+}
+
+.diagram-tag {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ARCHETYPE CARDS */
+.archetype-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  page-break-inside: avoid;
+}
+
+.archetype-card.hidden-filter {
+  display: none;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.card-title-wrap h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.badge-q {
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 12px;
+  font-weight: 750;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.badge-marks {
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 750;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.badge-ch {
+  background: #f3e8ff;
+  color: #6b21a8;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.mastery-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mastery-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: #059669;
+  cursor: pointer;
+}
+
+/* TRIGGER & MANTRA BOXES (ALWAYS VISIBLE) */
+.trigger-box {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.trigger-box .box-label {
+  font-weight: 800;
+  color: #1e40af;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 4px;
+}
+
+.mantra-box {
+  background: linear-gradient(90deg, #fffbeb, #fef3c7);
+  border: 1px solid #f59e0b;
+  border-left: 5px solid #d97706;
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.mantra-box .box-label {
+  font-weight: 800;
+  color: #92400e;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.mantra-text {
+  font-size: 15px;
+  font-weight: 800;
+  color: #78350f;
+  line-height: 1.5;
+}
+
+/* SELF-TEST REVEAL BAR */
+.reveal-toggle-btn {
+  display: none;
+  width: 100%;
+  background: #f3e8ff;
+  color: #6b21a8;
+  border: 1px dashed #9333ea;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+body.quiz-mode .reveal-toggle-btn {
+  display: block;
+}
+
+body.quiz-mode .blueprint-body {
+  display: none;
+}
+
+body.quiz-mode .blueprint-body.revealed {
+  display: block;
+}
+
+/* THINKING STEPS, SKELETON, MARK SCHEME, TRAPS */
+.step-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.step-box h4 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.step-box ol, .step-box ul {
+  margin-left: 20px;
+}
+
+.step-box li {
+  margin-bottom: 6px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* CODE BOX STANDARD */
+pre.code-box, .code-box {
+  background: #090d16;
+  color: #f8fafc;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 8px 0 12px 0;
+  overflow-x: auto;
+  border: 1px solid #1e293b;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+
+pre.code-box code {
+  font-family: inherit !important;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+}
+
+code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+/* MARK SCHEME GREEN BOX */
+.ms-box {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-left: 5px solid #059669;
+  border-radius: 8px;
+  padding: 13px 16px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+}
+
+.ms-box h4 {
+  color: #065f46;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.ms-box ul, .ms-box ol {
+  margin-left: 20px;
+}
+
+.ms-box li {
+  margin-bottom: 4px;
+}
+
+.mp-tag {
+  font-weight: 800;
+  color: #047857;
+}
+
+/* TRAP RED BOX */
+.trap-box {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 5px solid #dc2626;
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 13.5px;
+}
+
+.trap-box h4 {
+  color: #991b1b;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.trap-box ul {
+  margin-left: 20px;
+}
+
+.trap-box li {
+  margin-bottom: 4px;
+}
+
+/* INLINE COMPARISON TABLE */
+table.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 8px 0 12px 0;
+}
+
+table.mini-table th {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 8px 10px;
+  border: 1px solid #334155;
+  text-align: left;
+}
+
+table.mini-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  vertical-align: top;
+}
+
+/* 60-SECOND CHECKLIST */
+.checklist-card {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border: 2px solid #1e1b4b;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-top: 28px;
+  page-break-inside: avoid;
+}
+
+.checklist-card h2 {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.check-item input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  header.hero { padding: 22px 18px; }
+  header.hero h1 { font-size: 21px; }
+  .toolbar { position: static; }
+  .archetype-card { padding: 16px; }
+}
+
+@media print {
+  body { background: #ffffff; }
+  .toolbar, .reveal-toggle-btn, .mastery-check { display: none !important; }
+  .archetype-card.hidden-filter { display: block !important; }
+  body.quiz-mode .blueprint-body { display: block !important; }
+  .container { max-width: 100%; padding: 0; }
+  .archetype-card { box-shadow: none; break-inside: avoid; }
+  pre.code-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-badge">Cambridge A Level 9618 &bull; Paper 3 &amp; 4 Exam Playbook</div>
+    <h1>Thần Chú &amp; Dàn Ý Tư Duy Giải Đề — Chapters 26 &amp; 27</h1>
+    <div class="hero-sub">Cẩm nang nhận diện dạng đề, phản xạ tư duy từng bước và chốt từ khóa barem cho toàn bộ đề Master Exam Chapters 26 &amp; 27 (75 Marks)</div>
+    <div class="hero-philosophy">
+      <span><strong>Triết lý phòng thi 4 nhịp:</strong></span>
+      <span>1. Đọc dấu hiệu đề</span> &rarr;
+      <span>2. Bật Thần Chú</span> &rarr;
+      <span>3. Ráp Dàn Ý / Khung Xương</span> &rarr;
+      <span>4. Chốt Từ Khóa Barem + Tránh Bẫy</span>
+    </div>
+    <div class="hero-meta">
+      <span class="meta-pill">Phạm vi: Q1 &rarr; Q10 (11 Dạng Đề)</span>
+      <span class="meta-pill">Ch 26: Files &amp; Exceptions (37 Marks)</span>
+      <span class="meta-pill">Ch 27: OOP (38 Marks)</span>
+      <span class="meta-pill">Chuẩn Pseudocode 2026</span>
+    </div>
+  </header>
+
+  <!-- STICKY TOOLBAR -->
+  <div class="toolbar">
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="filterCards('all', this)">Tất cả (11 Dạng)</button>
+      <button class="filter-btn" onclick="filterCards('ch26', this)">Ch 26: Files &amp; Exceptions (Q1–Q5)</button>
+      <button class="filter-btn" onclick="filterCards('ch27', this)">Ch 27: OOP (Q6–Q10)</button>
+    </div>
+    <div class="toolbar-actions">
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-label" id="progress-label">Đã thuộc 0/11 dạng</span>
+      </div>
+      <button class="action-btn btn-quiz" id="quiz-btn" onclick="toggleQuizMode()">🧠 Chế độ Tự Kiểm Tra (Ẩn Dàn Ý)</button>
+      <button class="action-btn btn-print" onclick="window.print()">🖨️ In / Xuất PDF</button>
+    </div>
+  </div>
+
+  <!-- SECTION 0: BẢNG PHẢN XẠ 3 GIÂY -->
+  <div class="section-banner matrix">
+    <h2>⚡ BẢNG PHẢN XẠ 3 GIÂY: NHÌN CÂU HỎI &rarr; BẬT THẦN CHÚ NGAY</h2>
+    <span class="section-badge">Bao phủ 100% Đề Ch 26 &amp; 27 (75/75 Marks)</span>
+  </div>
+
+  <div class="matrix-card">
+    <table class="rapid-table">
+      <thead>
+        <tr>
+          <th style="width: 110px;">Dạng &amp; Câu</th>
+          <th style="width: 75px;">Điểm</th>
+          <th>Thấy gì trong đề (Trigger)</th>
+          <th>Thần chú bật ra ngay (Mantra)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a class="jump-link" href="#dang-1">Dạng 1</a><br><span class="q-pill">Q1(a)</span></td>
+          <td><strong>4m</strong></td>
+          <td>"declare composite record data type", liệt kê danh sách field</td>
+          <td><span class="mini-mantra">TYPE mở – DECLARE ruột – ENDTYPE đóng | Phone STRING, Yes/No BOOLEAN, Ngày DATE</span></td>
+        </tr>
+        <tr>
+          <td><a class="jump-link" href="#dang-2">Dạng 2</a><br><span class="q-pill">Q1(b), Q3(a)</span></td>
+          <td><strong>5m + 5m</strong></td>
+          <td>Code khuyết <code>[Line 1]..[Line 5]</code> có <code>.dat</code>, <code>SEEK</code>, <code>GET/PUTRECORD</code></td>
+          <td><span class="mini-mantra">Mở RANDOM &rarr; Khởi tạo/FOR &rarr; SEEK trước GET/PUT sau &rarr; Sửa bằng dấu chấm (.) &rarr; Đóng đủ file</span></td>
+        </tr>
+        <tr>
+          <td><a class="jump-link" href="#dang-3">Dạng 3</a><br><span class="q-pill">Q2</span></td>
+          <td><strong>6m</strong></td>
+          <td>Viết trọn vẹn <code>FUNCTION</code> tra cứu 1 vị trí trong file random</td>
+          <td><span class="mini-mantra">Header-Khai báo &rarr; Mở-SEEK-GET &rarr; IF-Gán &rarr; Đóng trước-RETURN sau-END</span></td>
+        </tr>
+        <tr>
+          <td><a class="jump-link" href="#dang-4">Dạng 4</a><br><span class="q-pill">Q3(b)</span></td>
+          <td><strong>3m</strong></td>
+          <td>Giải thích Hashing + <code>SEEK</code>/<code>GETRECORD</code> + Hash Collision</td>
+          <td><span class="mini-mantra">Key &rarr; Hash ra Address &rarr; SEEK nhảy $O(1)$ + GET đọc | Đụng hàng &rarr; Linear Probing / Overflow Area</span></td>
+        </tr>
+        <tr>
+          <td><a class="jump-link" href="#dang-5">Dạng 5</a><br><span class="q-pill">Q4(a–c), Q5(a)</span></td>
+          <td><strong>7m + 3m</strong></td>
+          <td>Định nghĩa Exception, Ví dụ + Lý do, Tránh crash, 3 nhóm nguyên nhân</td>
+          <td><span class="mini-mantra">Định nghĩa = R-C-H | 3 Nguyên nhân = P-U-H (Code – User – Hardware) | Tránh crash = Handler + TRY/EXCEPT</span></td>
+        </tr>
+        <tr>
+          <td><a class="jump-link" href="#dang-6">Dạng 6</a><br><span class="q-pill">Q5(b)</span></td>
+          <td><strong>4m</strong></td>
+          <td>Đoạn mở file dễ crash &rarr; viết <code>TRY...EXCEPT</code> + nêu 1 lợi ích</td>
+          <td><span class="mini-mantra">Nhập tên &rarr; Bọc OPEN trong TRY &rarr; Bắt FileNotFound trong EXCEPT &rarr; Chốt 1 câu Benefit</span></td>
+        </tr>
+        <tr>
+          <td><a class="jump-link" href="#dang-7">Dạng 7</a><br><span class="q-pill oop">Q6(a)(b)</span></td>
+          <td><strong>6m</strong></td>
+          <td>Cấu trúc của <code>Class</code> + 3 điểm khác nhau giữa <code>Object</code> và <code>Class</code></td>
+          <td><span class="mini-mantra">Cấu trúc = A–M–G/S–C | Khác nhau = Bản vẽ – Bộ nhớ – Trạng thái – Kế thừa (dùng WHEREAS)</span></td>
+        </tr>
+        <tr>
+          <td><a class="jump-link" href="#dang-8">Dạng 8</a><br><span class="q-pill oop">Q7(a)(b)</span></td>
+          <td><strong>8m</strong></td>
+          <td>Điền khuyết sơ đồ UML Class + Giải thích <code>PRIVATE</code> vs <code>PUBLIC</code></td>
+          <td><span class="mini-mantra">Soi đề bắt kiểu – Quét chéo 1-1 – Setter(tham số), Getter() | Tên (Encapsulation) – Khóa – Cổng</span></td>
+        </tr>
+        <tr>
+          <td><a class="jump-link" href="#dang-9">Dạng 9</a><br><span class="q-pill oop">Q8(a)(b)</span></td>
+          <td><strong>8m</strong></td>
+          <td>Nối thuật ngữ OOP (A–E) + Giải thích Inheritance &amp; Polymorphism</td>
+          <td><span class="mini-mantra">Update=Setter | Return=Getter | Single unit=Encap | Redefined+Runtime=Poly | Inherit=IS-A/Reuse</span></td>
+        </tr>
+        <tr>
+          <td><a class="jump-link" href="#dang-10">Dạng 10</a><br><span class="q-pill oop">Q9(a–c), Q10(b)</span></td>
+          <td><strong>9m + 2m</strong></td>
+          <td>Viết Pseudocode Subclass <code>INHERITS</code>, Constructor, Override, <code>NEW</code></td>
+          <td><span class="mini-mantra">CLASS Con INHERITS Cha &rarr; PRIVATE (ko DECLARE) &rarr; NEW gọi SUPER.NEW &rarr; ENDCLASS | Obj &larr; NEW Class(...)</span></td>
+        </tr>
+        <tr>
+          <td><a class="jump-link" href="#dang-11">Dạng 11</a><br><span class="q-pill oop">Q10(a)(c)</span></td>
+          <td><strong>5m</strong></td>
+          <td>Quan hệ hình thoi (<code>QueueClass</code>–<code>NodeClass</code>) + Garbage Collection</td>
+          <td><span class="mini-mantra">Thoi = Containment (HAS-A) &ne; Tam giác (IS-A) | GC = Tìm rác (unreachable heap) &rarr; Dọn RAM (no leak)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION A: CHAPTER 26 -->
+  <!-- =================================================================== -->
+  <div class="section-banner">
+    <h2>📁 SECTION A: CHAPTER 26 — FILE PROCESSING &amp; EXCEPTION HANDLING</h2>
+    <span class="section-badge">Dạng 1 &rarr; Dạng 6 (Q1–Q5 &bull; 37 Marks)</span>
+  </div>
+
+  <!-- VISUAL 1: RANDOM FILE PIPELINE SVG -->
+  <div class="diagram-card">
+    <div class="diagram-header">
+      <span>Sơ đồ tư duy 1: Quy trình Truy cập Trực tiếp File Ngẫu nhiên (Random-Access File Pipeline)</span>
+      <span class="diagram-tag">Dùng chung cho Q1(b), Q2, Q3(a), Q3(b)</span>
+    </div>
+    <svg viewBox="0 0 920 118" width="100%">
+      <rect x="6" y="18" width="136" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="74" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">1. OPENFILE</text>
+      <text x="74" y="60" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#0f172a">... FOR RANDOM</text>
+      <text x="74" y="76" text-anchor="middle" font-size="10.5" fill="#475569">Mở quyền đọc + ghi</text>
+
+      <line x1="142" y1="52" x2="174" y2="52" stroke="#1e1b4b" stroke-width="2"/>
+      <polygon points="174,52 166,47 166,57" fill="#1e1b4b"/>
+
+      <rect x="176" y="18" width="152" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+      <text x="252" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">2. TÍNH ĐỊA CHỈ</text>
+      <text x="252" y="60" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#0f172a">Pos / Hash(Key)</text>
+      <text x="252" y="76" text-anchor="middle" font-size="10.5" fill="#78350f">Vị trí bản ghi (1, 2...)</text>
+
+      <line x1="328" y1="52" x2="360" y2="52" stroke="#1e1b4b" stroke-width="2"/>
+      <polygon points="360,52 352,47 352,57" fill="#1e1b4b"/>
+
+      <rect x="362" y="18" width="152" height="68" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+      <text x="438" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">3. SEEK (Bắt buộc)</text>
+      <text x="438" y="60" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#0f172a">SEEK File, Pos</text>
+      <text x="438" y="76" text-anchor="middle" font-size="10.5" fill="#7f1d1d">Dời con trỏ tới O(1)</text>
+
+      <line x1="514" y1="52" x2="546" y2="52" stroke="#1e1b4b" stroke-width="2"/>
+      <polygon points="546,52 538,47 538,57" fill="#1e1b4b"/>
+
+      <rect x="548" y="18" width="184" height="68" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+      <text x="640" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">4. ĐỌC hoặc GHI</text>
+      <text x="640" y="58" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#0f172a">GETRECORD File, Rec</text>
+      <text x="640" y="75" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#0f172a">PUTRECORD File, Rec</text>
+
+      <line x1="732" y1="52" x2="764" y2="52" stroke="#1e1b4b" stroke-width="2"/>
+      <polygon points="764,52 756,47 756,57" fill="#1e1b4b"/>
+
+      <rect x="766" y="18" width="146" height="68" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+      <text x="839" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">5. CLOSEFILE</text>
+      <text x="839" y="60" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#0f172a">CLOSEFILE File</text>
+      <text x="839" y="76" text-anchor="middle" font-size="10.5" fill="#475569">Trước khi RETURN</text>
+
+      <text x="460" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">Luật vàng: Không bao giờ có GETRECORD hoặc PUTRECORD mà thiếu SEEK đứng ngay trước nó!</text>
+    </svg>
+  </div>
+
+  <!-- DẠNG 1 -->
+  <div class="archetype-card" id="dang-1" data-chapter="ch26">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <h3>Dạng 1: Khai báo kiểu bản ghi phức hợp (Composite Record Type)</h3>
+        <div class="card-badges">
+          <span class="badge-q">Áp dụng cho: Q1(a)</span>
+          <span class="badge-marks">4 Marks</span>
+          <span class="badge-ch">Chapter 26 &bull; Records</span>
+        </div>
+      </div>
+      <label class="mastery-check"><input type="checkbox" data-id="dang-1" onchange="saveMastery()"> Đã thuộc dạng này</label>
+    </div>
+
+    <div class="trigger-box">
+      <div class="box-label">🔍 Thấy gì trong đề (Trigger)</div>
+      Đề yêu cầu: <em>"Write Cambridge 9618 pseudocode statements to declare the composite record data type <code>&lt;TênKiểu&gt;</code>..."</em> kèm theo danh sách gạch đầu dòng mô tả từng thông tin cần lưu.
+    </div>
+
+    <div class="mantra-box">
+      <div class="box-label">✨ Thần chú phản xạ</div>
+      <div class="mantra-text">"TYPE mở – DECLARE ruột – ENDTYPE đóng | Phone là STRING, Yes/No là BOOLEAN, Ngày là DATE!"</div>
+    </div>
+
+    <button class="reveal-toggle-btn" onclick="toggleReveal(this)">👁️ Hiện Dàn Ý Tư Duy &amp; Khung Xương</button>
+    <div class="blueprint-body">
+      <div class="step-box">
+        <h4>🧭 Dàn ý tư duy 4 bước</h4>
+        <ol>
+          <li><strong>Bước 1 (Vỏ bọc):</strong> Mở bằng <code>TYPE &lt;TênKiểu&gt;</code>, kết thúc bằng <code>ENDTYPE</code> (đọc kỹ tên kiểu đề cho, ví dụ <code>TAppointments</code> — sai 1 chữ là mất MP1).</li>
+          <li><strong>Bước 2 (Đếm gạch đầu dòng):</strong> Có bao nhiêu ý trong đề &rarr; tạo đúng bấy nhiêu dòng <code>DECLARE &lt;TênField&gt; : &lt;KIỂU&gt;</code> thụt lề 4 khoảng trắng.</li>
+          <li><strong>Bước 3 (Ánh xạ kiểu dữ liệu chuẩn Cambridge):</strong>
+            <ul>
+              <li>Tên / địa chỉ / số điện thoại (có số 0 đầu hoặc dấu cách) &rarr; <code>STRING</code></li>
+              <li>Ngày sinh, ngày hẹn &rarr; <code>DATE</code></li>
+              <li>Trạng thái Yes/No, True/False, hoàn thành hay chưa &rarr; <code>BOOLEAN</code></li>
+              <li>Số lượng đếm, ID thuần số &rarr; <code>INTEGER</code>; Tiền bạc, nhiệt độ &rarr; <code>REAL</code></li>
+            </ul>
+          </li>
+          <li><strong>Bước 4 (Kiểm tra gộp hay tách):</strong> Nếu đề ghi <em>"first name and last name stored together"</em> &rarr; chỉ <strong>1 field</strong> <code>Name : STRING</code>, không tự ý tách làm 2 field.</li>
+        </ol>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <strong>🧱 Khung Pseudocode chuẩn Q1(a):</strong>
+          <pre class="code-box"><code>TYPE TAppointments
+    DECLARE Name : STRING
+    DECLARE DateOfBirth : DATE
+    DECLARE Telephone : STRING
+    DECLARE LastAppointment : DATE
+    DECLARE NextAppointment : DATE
+    DECLARE TreatmentsComplete : BOOLEAN
+ENDTYPE</code></pre>
+        </div>
+        <div>
+          <div class="ms-box">
+            <h4>✅ Điểm ăn tiền Barem (4/4 Marks)</h4>
+            <ul>
+              <li><span class="mp-tag">MP1 [1m]:</span> Đúng cặp vỏ <code>TYPE TAppointments ... ENDTYPE</code>.</li>
+              <li><span class="mp-tag">MP2–MP4 [3m]:</span> Cứ mỗi <strong>2 field</strong> khai báo đúng <code>DECLARE</code> và hợp lý kiểu dữ liệu được 1 điểm (tối đa 3 điểm cho 6 fields).</li>
+            </ul>
+          </div>
+          <div class="trap-box">
+            <h4>🚨 Bẫy mất điểm hay gặp</h4>
+            <ul>
+              <li>Khai báo <code>Telephone : INTEGER</code> (sai vì số điện thoại có số <code>0</code> ở đầu, dấu <code>+</code> hoặc khoảng trắng &rarr; bắt buộc <code>STRING</code>).</li>
+              <li>Dùng <code>STRING</code> cho <code>DateOfBirth</code> hay <code>NextAppointment</code> khi Cambridge có sẵn kiểu <code>DATE</code>.</li>
+              <li>Quên từ khóa <code>DECLARE</code> trước mỗi field bên trong <code>TYPE</code> (khác với <code>CLASS</code>!).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DẠNG 2 -->
+  <div class="archetype-card" id="dang-2" data-chapter="ch26">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <h3>Dạng 2: Điền khuyết thuật toán Random File (Đọc hết file &amp; Copy/Cập nhật file)</h3>
+        <div class="card-badges">
+          <span class="badge-q">Áp dụng cho: Q1(b), Q3(a)</span>
+          <span class="badge-marks">5 + 5 = 10 Marks</span>
+          <span class="badge-ch">Chapter 26 &bull; Random File Gaps</span>
+        </div>
+      </div>
+      <label class="mastery-check"><input type="checkbox" data-id="dang-2" onchange="saveMastery()"> Đã thuộc dạng này</label>
+    </div>
+
+    <div class="trigger-box">
+      <div class="box-label">🔍 Thấy gì trong đề (Trigger)</div>
+      Đề cho sẵn một đoạn pseudocode thao tác với file <code>.dat</code> bị đục 5 lỗ trống <code>[Line 1]</code> &rarr; <code>[Line 5]</code>, trong đó đã lộ một vài từ khóa như <code>REPEAT</code>, <code>SEEK</code>, <code>GETRECORD</code>, <code>NEXT Position</code>, hoặc <code>CLOSEFILE</code>.
+    </div>
+
+    <div class="mantra-box">
+      <div class="box-label">✨ Thần chú phản xạ</div>
+      <div class="mantra-text">"Mở RANDOM &rarr; Khởi tạo / Vòng lặp &rarr; SEEK trước, GET/PUT sau &rarr; Sửa field bằng dấu chấm (.) &rarr; Đóng đủ file!"</div>
+    </div>
+
+    <button class="reveal-toggle-btn" onclick="toggleReveal(this)">👁️ Hiện Dàn Ý Tư Duy &amp; Khung Xương</button>
+    <div class="blueprint-body">
+      <div class="step-box">
+        <h4>🕵️ Phương pháp "Thám tử soi dòng trên – dòng dưới" (5 bước)</h4>
+        <ol>
+          <li><strong>Soi phần Mở file:</strong> Có biến tên file (<code>DentalFile</code>) hoặc chuỗi tên file (<code>"CurrentResults.dat"</code>) mà chưa thấy <code>OPENFILE</code> trước khi dùng? &rarr; Điền ngay <code>OPENFILE &lt;TênFile&gt; FOR RANDOM</code>.</li>
+          <li><strong>Soi cặp Vòng lặp (đầu – cuối):</strong>
+            <ul>
+              <li>Nếu thấy <code>REPEAT</code> ở trên và <code>Count &larr; Count + 1</code> ở trong, chưa thấy khởi tạo &rarr; dòng trước <code>REPEAT</code> là <code>Count &larr; 1</code> (1-indexed!), dòng kết vòng là <code>UNTIL EOF(&lt;File&gt;)</code>.</li>
+              <li>Nếu thấy <code>NEXT Position</code> ở dưới &rarr; dòng đầu vòng lặp chắc chắn là <code>FOR Position &larr; 1 TO 50</code> (lấy đúng con số đề cho!).</li>
+            </ul>
+          </li>
+          <li><strong>Soi cặp vàng <code>SEEK</code> + <code>GETRECORD / PUTRECORD</code>:</strong>
+            <ul>
+              <li>Thấy <code>SEEK File, X</code> đứng một mình ở trên &rarr; dòng ngay dưới thiếu lệnh đọc <code>GETRECORD File, BiếnNhận</code> (như <code>DentalRecord[Count]</code>).</li>
+              <li>Muốn ghi dữ liệu <code>Grade</code> sang file đích <code>"StoredResults.dat"</code> &rarr; bắt buộc <strong>2 dòng</strong>: <code>SEEK "StoredResults.dat", Position</code> rồi mới đến <code>PUTRECORD "StoredResults.dat", Grade</code>.</li>
+            </ul>
+          </li>
+          <li><strong>Soi lệnh gán bên trong <code>IF</code>:</strong> Khi sửa một trường của biến Record <code>Grade</code> &rarr; dùng dấu chấm: <code>Grade.ExamGrade &larr; "Missing grade"</code>.</li>
+          <li><strong>Soi phần Đóng file:</strong> Mở bao nhiêu file thì cuối bài phải có đủ bấy nhiêu <code>CLOSEFILE</code>.</li>
+        </ol>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <strong>🧱 Mẫu A — Đọc toàn bộ Random File (Q1b):</strong>
+          <pre class="code-box"><code>[Line 1] OPENFILE DentalFile FOR RANDOM
+[Line 2] Count &larr; 1
+         REPEAT
+             SEEK DentalFile, Count
+[Line 3]     GETRECORD DentalFile, DentalRecord[Count]
+             OUTPUT DentalRecord[Count]
+             Count &larr; Count + 1
+[Line 4] UNTIL EOF(DentalFile)
+[Line 5] CLOSEFILE DentalFile</code></pre>
+        </div>
+        <div>
+          <strong>🧱 Mẫu B — Copy &amp; Cập nhật Random File (Q3a):</strong>
+          <pre class="code-box"><code>[Line 1] OPENFILE "CurrentResults.dat" FOR RANDOM
+         OPENFILE "StoredResults.dat" FOR RANDOM
+[Line 2] FOR Position &larr; 1 TO 50
+             SEEK "CurrentResults.dat", Position
+             GETRECORD "CurrentResults.dat", Grade
+             IF Grade.ExamGrade = "" THEN
+[Line 3]         Grade.ExamGrade &larr; "Missing grade"
+             ENDIF
+[Line 4]     SEEK "StoredResults.dat", Position
+[Line 5]     PUTRECORD "StoredResults.dat", Grade
+         NEXT Position</code></pre>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <h4>🚨 Bẫy mất điểm hay gặp</h4>
+        <ul>
+          <li>Viết <code>OPENFILE DentalFile FOR READ</code> (sai — vì đề dùng <code>SEEK</code> và <code>GETRECORD</code> nên chế độ bắt buộc phải là <code>FOR RANDOM</code>).</li>
+          <li>Quên <code>SEEK</code> trước <code>PUTRECORD</code> ở <code>[Line 4]</code> của Q3(a), hoặc quên dấu ngoặc kép <code>"..."</code> quanh tên file chữ đen <code>"StoredResults.dat"</code>.</li>
+          <li>Khởi tạo <code>Count &larr; 0</code> thay vì <code>1</code> khi mảng khai báo <code>ARRAY[1:250]</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DẠNG 3 -->
+  <div class="archetype-card" id="dang-3" data-chapter="ch26">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <h3>Dạng 3: Viết trọn vẹn Function tra cứu trực tiếp Random File</h3>
+        <div class="card-badges">
+          <span class="badge-q">Áp dụng cho: Q2 (<code>TempCheck</code>)</span>
+          <span class="badge-marks">6 Marks</span>
+          <span class="badge-ch">Chapter 26 &bull; Direct Lookup</span>
+        </div>
+      </div>
+      <label class="mastery-check"><input type="checkbox" data-id="dang-3" onchange="saveMastery()"> Đã thuộc dạng này</label>
+    </div>
+
+    <div class="trigger-box">
+      <div class="box-label">🔍 Thấy gì trong đề (Trigger)</div>
+      Đề yêu cầu tự viết từ đầu một <code>FUNCTION</code> (ví dụ <code>TempCheck</code>) nhận vị trí file (<code>INTEGER</code>), mở file <code>.dat</code> dạng random, lấy giá trị vào biến kiểu <code>REAL</code>, kiểm tra điều kiện, đóng file và <code>RETURN</code> chuỗi thông báo.
+    </div>
+
+    <div class="mantra-box">
+      <div class="box-label">✨ Thần chú 7 nhịp ăn trọn 6/6 điểm</div>
+      <div class="mantra-text">"Header-Khai báo &rarr; Mở-SEEK-GET &rarr; IF-Gán &rarr; Đóng trước-RETURN sau-END"</div>
+    </div>
+
+    <button class="reveal-toggle-btn" onclick="toggleReveal(this)">👁️ Hiện Dàn Ý Tư Duy &amp; Khung Xương</button>
+    <div class="blueprint-body">
+      <div class="step-box">
+        <h4>🧭 Dàn ý tư duy 6 mốc điểm (1 mốc = 1 điểm)</h4>
+        <ol>
+          <li><strong>Mốc 1 (Header &amp; Local Variables):</strong> Viết đúng <code>FUNCTION TempCheck(Position : INTEGER) RETURNS STRING</code> (chữ <code>RETURNS</code> có <code>S</code>!). Khai báo biến cục bộ đề chỉ định: <code>Temperature : REAL</code> và <code>Response : STRING</code>.</li>
+          <li><strong>Mốc 2 (Mở file):</strong> <code>OPENFILE "Temperatures.dat" FOR RANDOM</code>.</li>
+          <li><strong>Mốc 3 (Định vị):</strong> <code>SEEK "Temperatures.dat", Position</code> (tên biến phải khớp 100% với tên tham số ở Header!).</li>
+          <li><strong>Mốc 4 (Đọc bản ghi):</strong> <code>GETRECORD "Temperatures.dat", Temperature</code>.</li>
+          <li><strong>Mốc 5 (Kiểm tra biên điều kiện):</strong> Đề nói <em>"freezing ($\le 0^\circ\text{C}$)"</em> &rarr; dùng <code>IF Temperature &gt; 0 THEN</code> (nhánh <code>ELSE</code> sẽ gom cả <code>= 0</code> là Freezing). Gán chuỗi kết quả vào <code>Response</code>.</li>
+          <li><strong>Mốc 6 (Đóng rồi mới Trả):</strong> <code>CLOSEFILE "Temperatures.dat"</code> rồi mới tới <code>RETURN Response</code>, cuối cùng là <code>ENDFUNCTION</code>.</li>
+        </ol>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <strong>🧱 Khung Pseudocode chuẩn Q2:</strong>
+          <pre class="code-box"><code>FUNCTION TempCheck(Position : INTEGER) RETURNS STRING
+    DECLARE Temperature : REAL
+    DECLARE Response : STRING
+    OPENFILE "Temperatures.dat" FOR RANDOM
+    SEEK "Temperatures.dat", Position
+    GETRECORD "Temperatures.dat", Temperature
+    IF Temperature &gt; 0 THEN
+        Response &larr; "Not freezing"
+    ELSE
+        Response &larr; "Freezing"
+    ENDIF
+    CLOSEFILE "Temperatures.dat"
+    RETURN Response
+ENDFUNCTION</code></pre>
+        </div>
+        <div>
+          <div class="ms-box">
+            <h4>✅ Barem chi tiết 6 Marks</h4>
+            <ul>
+              <li><span class="mp-tag">MP1:</span> Header <code>FUNCTION ... RETURNS STRING</code> và <code>ENDFUNCTION</code>.</li>
+              <li><span class="mp-tag">MP2:</span> <code>OPENFILE "Temperatures.dat" FOR RANDOM</code>.</li>
+              <li><span class="mp-tag">MP3:</span> <code>SEEK "Temperatures.dat", Position</code> (trùng tham số).</li>
+              <li><span class="mp-tag">MP4:</span> <code>GETRECORD "Temperatures.dat", Temperature</code>.</li>
+              <li><span class="mp-tag">MP5:</span> <code>IF Temperature &gt; 0</code> (hoặc <code>&lt;= 0</code>) gán vào <code>Response</code>.</li>
+              <li><span class="mp-tag">MP6:</span> <code>CLOSEFILE "Temperatures.dat"</code> và <code>RETURN Response</code>.</li>
+            </ul>
+          </div>
+          <div class="trap-box">
+            <h4>🚨 Bẫy mất điểm hay gặp</h4>
+            <ul>
+              <li>Đặt <code>RETURN Response</code> trước <code>CLOSEFILE</code> &rarr; hàm thoát luôn, file không bao giờ được đóng!</li>
+              <li>Viết <code>IF Temperature &lt; 0</code> cho trường hợp Freezing (sai biên tại $0^\circ\text{C}$ vì đề ghi $\le 0^\circ\text{C}$).</li>
+              <li>Quên dấu ngoặc kép quanh <code>"Temperatures.dat"</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DẠNG 4 -->
+  <div class="archetype-card" id="dang-4" data-chapter="ch26">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <h3>Dạng 4: Lý thuyết Hashing + <code>SEEK</code>/<code>GETRECORD</code> &amp; Xử lý Collision</h3>
+        <div class="card-badges">
+          <span class="badge-q">Áp dụng cho: Q3(b)</span>
+          <span class="badge-marks">3 Marks</span>
+          <span class="badge-ch">Chapter 26 &bull; Hashing</span>
+        </div>
+      </div>
+      <label class="mastery-check"><input type="checkbox" data-id="dang-4" onchange="saveMastery()"> Đã thuộc dạng này</label>
+    </div>
+
+    <div class="trigger-box">
+      <div class="box-label">🔍 Thấy gì trong đề (Trigger)</div>
+      Đề hỏi 3 điểm: <em>"Explain how a hashing algorithm is used with <code>SEEK</code> and <code>GETRECORD</code> to directly retrieve a record... and explain what happens if a hash collision occurs."</em>
+    </div>
+
+    <div class="mantra-box">
+      <div class="box-label">✨ Thần chú 3 mắt xích (3 câu = 3 điểm)</div>
+      <div class="mantra-text">"Key &rarr; Hash ra Address &rarr; SEEK nhảy thẳng $O(1)$ + GETRECORD đọc | Đụng hàng (Collision) &rarr; Linear Probing hoặc Overflow Area!"</div>
+    </div>
+
+    <button class="reveal-toggle-btn" onclick="toggleReveal(this)">👁️ Hiện Dàn Ý Tư Duy &amp; Từ Khóa Barem</button>
+    <div class="blueprint-body">
+      <div class="step-box">
+        <h4>🧭 Dàn ý trả lời 3 ý độc lập (viết thành 3 gạch đầu dòng rõ ràng)</h4>
+        <ol>
+          <li><strong>Ý 1 (Key &rarr; Địa chỉ):</strong> Lấy <strong>unique key field</strong> cho qua <strong>hashing algorithm</strong> (ví dụ $\text{Key} \bmod N$) để tính ra <strong>numeric file address</strong>.</li>
+          <li><strong>Ý 2 (SEEK &amp; GETRECORD):</strong> Dùng <code>SEEK</code> di chuyển con trỏ file <strong>trực tiếp</strong> đến địa chỉ vừa tính, sau đó dùng <code>GETRECORD</code> để đọc bản ghi trong thời gian $O(1)$ mà không cần duyệt tuần tự các bản ghi trước đó.</li>
+          <li><strong>Ý 3 (Hash Collision):</strong> Nếu hai key khác nhau ra cùng một địa chỉ đã có dữ liệu (<strong>collision</strong>), hệ thống phải dò tuần tự ô trống kế tiếp (<strong>linear probing / open addressing</strong>) hoặc chuyển sang vùng tràn (<strong>overflow area</strong>) để không ghi đè mất dữ liệu cũ.</li>
+        </ol>
+      </div>
+
+      <div class="ms-box">
+        <h4>✅ Từ khóa tiếng Anh bắt buộc có trong bài làm (3/3 Marks)</h4>
+        <ul>
+          <li><span class="mp-tag">MP1:</span> <em>"The record's <strong>unique key field</strong> is passed into a <strong>hashing algorithm</strong> (e.g. Key mod N) to compute a <strong>numeric file address</strong>."</em></li>
+          <li><span class="mp-tag">MP2:</span> <em>"<code>SEEK</code> <strong>moves the file pointer directly</strong> to that computed address, and <code>GETRECORD</code> reads the record in <strong>O(1) time</strong> without searching preceding records."</em></li>
+          <li><span class="mp-tag">MP3:</span> <em>"If a <strong>collision</strong> occurs (address already occupied), probe sequentially for the next free slot (<strong>open addressing / linear probing</strong>) or use an <strong>overflow area</strong> so the existing record is <strong>not overwritten</strong>."</em></li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <h4>🚨 Bẫy mất điểm hay gặp</h4>
+        <ul>
+          <li>Chỉ giải thích Hashing là gì mà quên nhắc vai trò của <code>SEEK</code> (di chuyển con trỏ) và <code>GETRECORD</code> (đọc bản ghi) &rarr; mất MP2.</li>
+          <li>Nói chung chung "collision là 2 dữ liệu trùng nhau" (sai — hai <strong>key khác nhau</strong> nhưng hash ra <strong>cùng địa chỉ</strong>) và quên nêu cách xử lý (Linear Probing / Overflow Area).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DẠNG 5 -->
+  <div class="archetype-card" id="dang-5" data-chapter="ch26">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <h3>Dạng 5: Lý thuyết Exception (Định nghĩa, Ví dụ + Lý do, Tránh Crash, 3 Nguyên nhân)</h3>
+        <div class="card-badges">
+          <span class="badge-q">Áp dụng cho: Q4(a)(b)(c), Q5(a)</span>
+          <span class="badge-marks">7 + 3 = 10 Marks</span>
+          <span class="badge-ch">Chapter 26 &bull; Exception Theory</span>
+        </div>
+      </div>
+      <label class="mastery-check"><input type="checkbox" data-id="dang-5" onchange="saveMastery()"> Đã thuộc dạng này</label>
+    </div>
+
+    <div class="trigger-box">
+      <div class="box-label">🔍 Thấy gì trong đề (Trigger)</div>
+      Chuỗi câu hỏi lý thuyết thuần: (1) <em>"Explain what is meant by an exception"</em> [3m]; (2) <em>"Identify one example and give one reason why it causes a problem"</em> [2m]; (3) <em>"Describe how unexpected termination can be avoided"</em> [2m]; (4) <em>"State three categories of causes of exceptions + example"</em> [3m].
+    </div>
+
+    <div class="mantra-box">
+      <div class="box-label">✨ Bộ 3 Thần Chú Tốc Chiến</div>
+      <div class="mantra-text">
+        1. Định nghĩa = <strong>R – C – H</strong>: <strong>R</strong>untime (không bắt lúc compile) + <strong>C</strong>ause (lỗi code/user/phần cứng) + <strong>H</strong>alt (ngắt luồng chạy bình thường, gây crash).<br>
+        2. Ba nhóm nguyên nhân = <strong>P – U – H</strong>: <strong>P</strong>rogramming error &bull; <strong>U</strong>ser error &bull; <strong>H</strong>ardware/System failure.<br>
+        3. Tránh crash = <strong>Handler + TRY/EXCEPT</strong>: Dùng <em>exception-handling routine</em> bọc khối lệnh rủi ro trong <code>TRY ... EXCEPT</code>.
+      </div>
+    </div>
+
+    <button class="reveal-toggle-btn" onclick="toggleReveal(this)">👁️ Hiện Dàn Ý Tư Duy &amp; Từ Khóa Barem</button>
+    <div class="blueprint-body">
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th style="width: 140px;">Câu hỏi</th>
+            <th>Dàn ý từng điểm (1 ý = 1 mark)</th>
+            <th>Từ khóa English chuẩn Barem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Q4(a) [3m]</strong><br>Định nghĩa Exception</td>
+            <td>
+              1. Sự kiện bất thường xảy ra <strong>lúc đang chạy (runtime)</strong>.<br>
+              2. Do lỗi logic/nhập liệu/phần cứng mà <strong>trình biên dịch không phát hiện</strong>.<br>
+              3. Làm <strong>gián đoạn luồng lệnh</strong> bình thường và có thể gây treo/văng chương trình.
+            </td>
+            <td><strong>unexpected event at runtime</strong>; <strong>not detected during compilation</strong>; <strong>disrupts normal flow of execution</strong> &amp; causes program to <strong>halt / crash</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Q4(b) [2m]</strong><br>1 Ví dụ + 1 Lý do</td>
+            <td>
+              1. <strong>Example:</strong> Chọn ví dụ kinh điển nhất: <em>Division by zero</em> (hoặc <em>Array index out of bounds</em> / <em>Non-existent file</em>).<br>
+              2. <strong>Reason:</strong> Giải thích cơ chế CPU/OS không thực thi được (chia cho 0 là vô định/vô cực &rarr; lỗi số học khiến CPU dừng chương trình).
+            </td>
+            <td>Ex: <strong>Division by zero</strong>.<br>Reason: <strong>processor cannot evaluate division by zero (undefined)</strong>, causing an arithmetic fault that crashes execution.</td>
+          </tr>
+          <tr>
+            <td><strong>Q4(c) [2m]</strong><br>Tránh dừng đột ngột</td>
+            <td>
+              1. Cài đặt cơ chế <strong>exception-handling routine</strong>.<br>
+              2. Bọc câu lệnh rủi ro trong khối <code>TRY ... EXCEPT / CATCH</code> để hiện thông báo rõ ràng, phục hồi hoặc thoát êm đẹp.
+            </td>
+            <td>Implement an <strong>exception-handling routine</strong>; enclose risky statements in a <strong><code>TRY ... EXCEPT / CATCH</code></strong> block to <strong>recover safely / exit cleanly</strong> without crashing.</td>
+          </tr>
+          <tr>
+            <td><strong>Q5(a) [3m]</strong><br>3 Nhóm nguyên nhân</td>
+            <td>
+              Nhớ chữ <strong>P – U – H</strong>, mỗi nhóm phải kèm <strong>1 ví dụ cụ thể</strong>:<br>
+              1. <strong>P</strong>rogramming / Coding error<br>
+              2. <strong>U</strong>ser error<br>
+              3. <strong>H</strong>ardware / System failure
+            </td>
+            <td>
+              1. <strong>Programming error:</strong> division by zero / array index out of bounds.<br>
+              2. <strong>User error:</strong> typing non-existent filename / text when integer expected.<br>
+              3. <strong>Hardware failure:</strong> hard disk crash / disk full / lost network drive.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="trap-box">
+        <h4>🚨 Bẫy mất điểm hay gặp</h4>
+        <ul>
+          <li>Ở Q4(a), chỉ viết <em>"An exception is an error in a program"</em> &rarr; <strong>0/3 điểm</strong> vì không phân biệt được với Syntax Error (phải nhấn mạnh <strong>runtime</strong> + <strong>disrupts flow</strong>).</li>
+          <li>Ở Q5(a), viết 3 ví dụ đều thuộc 1 nhóm (ví dụ: chia 0, tràn mảng, lặp vô tận đều là lỗi code) &rarr; chỉ ăn 1/3 điểm. Nhớ tách đúng 3 nhóm <strong>Code – User – Hardware</strong>!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DẠNG 6 -->
+  <div class="archetype-card" id="dang-6" data-chapter="ch26">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <h3>Dạng 6: Code xử lý ngoại lệ khi mở File (<code>TRY ... EXCEPT</code>) + Lợi ích</h3>
+        <div class="card-badges">
+          <span class="badge-q">Áp dụng cho: Q5(b)</span>
+          <span class="badge-marks">4 Marks</span>
+          <span class="badge-ch">Chapter 26 &bull; Exception Code</span>
+        </div>
+      </div>
+      <label class="mastery-check"><input type="checkbox" data-id="dang-6" onchange="saveMastery()"> Đã thuộc dạng này</label>
+    </div>
+
+    <div class="trigger-box">
+      <div class="box-label">🔍 Thấy gì trong đề (Trigger)</div>
+      Đề đưa đoạn code mở file chưa an toàn (<code>INPUT FileName</code> &rarr; <code>OPENFILE...</code>) và yêu cầu viết lại dùng <code>TRY...EXCEPT</code> (bằng Python hoặc Pseudocode) <strong>VÀ</strong> <em>"State one operational benefit..."</em>.
+    </div>
+
+    <div class="mantra-box">
+      <div class="box-label">✨ Thần chú phản xạ</div>
+      <div class="mantra-text">"Nhập tên &rarr; Bọc OPEN trong TRY &rarr; Bắt FileNotFound trong EXCEPT (in báo lỗi) &rarr; Chốt thêm 1 câu Benefit ở dưới!"</div>
+    </div>
+
+    <button class="reveal-toggle-btn" onclick="toggleReveal(this)">👁️ Hiện Dàn Ý Tư Duy &amp; Khung Xương</button>
+    <div class="blueprint-body">
+      <div class="grid-2">
+        <div>
+          <strong>🧱 Khung Code chuẩn Python (hoặc Pseudocode):</strong>
+          <pre class="code-box"><code># Python Reference Solution
+FileName = input("Which file do you want to use? ")
+try:
+    DataFile = open(FileName, "rb+")
+except FileNotFoundError:
+    print("Error: The file", FileName, "does not exist.")</code></pre>
+          <pre class="code-box"><code>// Cấu trúc Pseudocode tương đương
+OUTPUT "Which file do you want to use? "
+INPUT FileName
+TRY
+    OPENFILE FileName FOR RANDOM
+EXCEPT
+    OUTPUT "Error: File does not exist."
+ENDTRY</code></pre>
+        </div>
+        <div>
+          <div class="ms-box">
+            <h4>✅ Barem 4 Marks (3m Code + 1m Benefit)</h4>
+            <ul>
+              <li><span class="mp-tag">MP1 [1m]:</span> Prompt và đọc biến <code>FileName</code> từ người dùng.</li>
+              <li><span class="mp-tag">MP2 [1m]:</span> Đặt lệnh mở file vào bên trong khối <code>try:</code> / <code>TRY</code>.</li>
+              <li><span class="mp-tag">MP3 [1m]:</span> Khối <code>except FileNotFoundError:</code> / <code>EXCEPT</code> xuất thông báo lỗi rõ ràng.</li>
+              <li><span class="mp-tag">MP4 [1m]:</span> Nêu đúng 1 lợi ích vận hành: <em>"<strong>Prevents loss of unsaved data</strong>, allows the user to <strong>re-enter a valid filename</strong>, or closes open resources cleanly without crashing the whole program."</em></li>
+            </ul>
+          </div>
+          <div class="trap-box">
+            <h4>🚨 Bẫy mất điểm cực đau</h4>
+            <ul>
+              <li>Đề có <strong>2 câu hỏi trong 1 đoạn văn</strong> (viết code + state one benefit). Rất nhiều bạn viết code xong là chuyển câu luôn, mất oan 1 điểm MP4!</li>
+              <li>Đưa luôn lệnh <code>input(...)</code> vào trong <code>try</code> không sai, nhưng nhớ phải bắt đúng ngoại lệ mở file (trong Python là <code>FileNotFoundError</code> hoặc <code>IOError</code>/<code>OSError</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION B: CHAPTER 27 -->
+  <!-- =================================================================== -->
+  <div class="section-banner oop">
+    <h2>🧩 SECTION B: CHAPTER 27 — OBJECT-ORIENTED PROGRAMMING (OOP)</h2>
+    <span class="section-badge">Dạng 7 &rarr; Dạng 11 (Q6–Q10 &bull; 38 Marks)</span>
+  </div>
+
+  <!-- VISUAL 2: UML INHERITANCE VS CONTAINMENT SVG -->
+  <div class="diagram-card">
+    <div class="diagram-header">
+      <span>Sơ đồ tư duy 2: Phân biệt 2 mũi tên UML kinh điển (Inheritance vs Containment)</span>
+      <span class="diagram-tag">Dùng chung cho Q7, Q9, Q10</span>
+    </div>
+    <svg viewBox="0 0 920 155" width="100%">
+      <!-- Left: Inheritance -->
+      <rect x="10" y="10" width="435" height="135" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+      <text x="227" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#065f46">1. INHERITANCE ("IS-A" / Kế thừa)</text>
+      <rect x="45" y="52" width="130" height="44" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+      <text x="110" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">LibraryItem (Cha)</text>
+      <polygon points="175,74 195,64 195,84" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+      <line x1="195" y1="74" x2="265" y2="74" stroke="#059669" stroke-width="2"/>
+      <rect x="265" y="52" width="145" height="44" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+      <text x="337" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Book (Con)</text>
+      <text x="227" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Mũi tên TAM GIÁC RỖNG (&triangle;) chỉ vào CHA</text>
+      <text x="227" y="135" text-anchor="middle" font-size="11" fill="#334155">Code: CLASS Book INHERITS LibraryItem &bull; SUPER.NEW(...)</text>
+
+      <!-- Right: Containment -->
+      <rect x="475" y="10" width="435" height="135" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="692" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">2. CONTAINMENT / AGGREGATION ("HAS-A")</text>
+      <rect x="505" y="52" width="135" height="44" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="572" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">QueueClass (Chứa)</text>
+      <polygon points="640,74 656,65 672,74 656,83" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="1.8"/>
+      <line x1="672" y1="74" x2="735" y2="74" stroke="#2563eb" stroke-width="2"/>
+      <text x="703" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">0..51</text>
+      <rect x="735" y="52" width="145" height="44" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="807" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">NodeClass (Bị chứa)</text>
+      <text x="692" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Hình THOI ĐẶC/RỖNG (&diamondf;) gắn vào LỚP CHỨA</text>
+      <text x="692" y="135" text-anchor="middle" font-size="11" fill="#334155">Queue CÓ (HAS-A) mảng các Node; truy cập qua public methods</text>
+    </svg>
+  </div>
+
+  <!-- DẠNG 7 -->
+  <div class="archetype-card" id="dang-7" data-chapter="ch27">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <h3>Dạng 7: Cấu trúc của Class &amp; Phân biệt Class vs Object</h3>
+        <div class="card-badges">
+          <span class="badge-q">Áp dụng cho: Q6(a)(b)</span>
+          <span class="badge-marks">6 Marks</span>
+          <span class="badge-ch">Chapter 27 &bull; Class vs Object</span>
+        </div>
+      </div>
+      <label class="mastery-check"><input type="checkbox" data-id="dang-7" onchange="saveMastery()"> Đã thuộc dạng này</label>
+    </div>
+
+    <div class="trigger-box">
+      <div class="box-label">🔍 Thấy gì trong đề (Trigger)</div>
+      (a) <em>"Outline the structural components that make up a class"</em> [3m].<br>
+      (b) <em>"Give three distinct differences between an object and a class"</em> [3m].
+    </div>
+
+    <div class="mantra-box">
+      <div class="box-label">✨ Thần chú phản xạ</div>
+      <div class="mantra-text">
+        Cấu trúc Class = <strong>A – M – G/S – C</strong> (Attributes &bull; Methods &bull; Getters/Setters &bull; Constructor).<br>
+        3 Điểm khác nhau = <strong>"Bản vẽ – Bộ nhớ – Trạng thái – Kế thừa"</strong> (luôn nối 2 vế bằng <code>WHEREAS</code>!).
+      </div>
+    </div>
+
+    <button class="reveal-toggle-btn" onclick="toggleReveal(this)">👁️ Hiện Dàn Ý Tư Duy &amp; Từ Khóa Barem</button>
+    <div class="blueprint-body">
+      <div class="grid-2">
+        <div class="step-box">
+          <h4>🧱 Q6(a) — 4 thành phần cấu tạo Class (chọn 3 trong 4 = 3m)</h4>
+          <ol>
+            <li><strong>Attributes / properties:</strong> Variables with data types bound to the class (usually declared <code>PRIVATE</code>).</li>
+            <li><strong>Methods:</strong> Subroutines (procedures and functions) that operate on the class's attributes.</li>
+            <li><strong>Getters and setters:</strong> Methods specifically used to return or safely update private attributes.</li>
+            <li><strong>Constructor:</strong> Special method (<code>NEW</code>) invoked to instantiate and initialise new objects.</li>
+          </ol>
+        </div>
+        <div class="step-box">
+          <h4>⚖️ Q6(b) — 4 trục so sánh Class vs Object (lấy 3 trục = 3m)</h4>
+          <ol>
+            <li><strong>Bản vẽ vs Thực thể:</strong> A class is a <strong>template / blueprint</strong> defined once, <em>whereas</em> an object is an <strong>instance</strong> of a class.</li>
+            <li><strong>Bộ nhớ (Memory):</strong> <strong>No memory</strong> is allocated when a class is defined, <em>whereas</em> <strong>memory is allocated</strong> when an object is instantiated.</li>
+            <li><strong>Dữ liệu &amp; Thao tác:</strong> A class holds <strong>no live instance data</strong> and cannot be manipulated directly at runtime, <em>whereas</em> an object <strong>holds state</strong> and is manipulated via method calls.</li>
+            <li><strong>Kế thừa:</strong> A class can participate in <strong>inheritance</strong> (derive subclasses), <em>whereas</em> an individual object cannot.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <h4>🚨 Bẫy mất điểm hay gặp</h4>
+        <ul>
+          <li>Ở Q6(b), chỉ viết 1 vế (ví dụ <em>"A class is a blueprint"</em> mà không nói object là gì) &rarr; dễ bị trừ điểm so sánh! Hãy dùng mẫu câu <strong>"A class is ..., whereas an object is ..."</strong>.</li>
+          <li>Viết 3 dòng nhưng thực chất chỉ lặp lại 1 ý (như "Class là khuôn mẫu", "Class là bản thiết kế", "Object tạo ra từ Class") &rarr; chỉ được <strong>1/3 điểm</strong> theo luật Cambridge "1 mark = 1 independent point".</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DẠNG 8 -->
+  <div class="archetype-card" id="dang-8" data-chapter="ch27">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <h3>Dạng 8: Điền khuyết sơ đồ Class Diagram &amp; Giải thích Encapsulation</h3>
+        <div class="card-badges">
+          <span class="badge-q">Áp dụng cho: Q7(a)(b)</span>
+          <span class="badge-marks">8 Marks</span>
+          <span class="badge-ch">Chapter 27 &bull; UML &amp; Encapsulation</span>
+        </div>
+      </div>
+      <label class="mastery-check"><input type="checkbox" data-id="dang-8" onchange="saveMastery()"> Đã thuộc dạng này</label>
+    </div>
+
+    <div class="trigger-box">
+      <div class="box-label">🔍 Thấy gì trong đề (Trigger)</div>
+      (a) Đề cho hình hộp chữ nhật UML 3 ngăn (Tên Class / Attributes / Methods) có vài chỗ đánh dấu đỏ <code>[Attr 1]</code>, <code>[Missing Setters &amp; Getters]</code> kèm đoạn mô tả kiểu dữ liệu ở phía trên.<br>
+      (b) <em>"Explain why attributes should be <code>PRIVATE</code> while getters and setters are <code>PUBLIC</code>, naming the OOP principle."</em> [3m]
+    </div>
+
+    <div class="mantra-box">
+      <div class="box-label">✨ Thần chú phản xạ</div>
+      <div class="mantra-text">
+        Điền UML = <strong>"Soi đề bắt kiểu – Quét chéo 1-1 – Setter có tham số, Getter ngoặc rỗng!"</strong><br>
+        Encapsulation [3m] = <strong>"Tên (Encapsulation / data hiding) – Khóa (PRIVATE chống sửa bậy) – Cổng (PUBLIC kiểm soát &amp; validate)"</strong>
+      </div>
+    </div>
+
+    <button class="reveal-toggle-btn" onclick="toggleReveal(this)">👁️ Hiện Dàn Ý Tư Duy &amp; Khung Xương</button>
+    <div class="blueprint-body">
+      <div class="step-box">
+        <h4>🧭 Dàn ý "Quét chéo 1–1" cho Q7(a) (không bao giờ sót method)</h4>
+        <ol>
+          <li><strong>Bước 1 — Soi đề bắt kiểu cho Attributes khuyết:</strong>
+            <ul>
+              <li>Đề nói: <em>"unique 8-digit integer (e.g. 20108989)"</em> + trong hộp Methods có <code>SetPatientID(PatientNumber : INTEGER)</code> &rarr; Điền ngay <code>PatientID : INTEGER</code>.</li>
+              <li>Đề nói: <em>"doctors are identified by their name (e.g. "A N Other")"</em> + có <code>SetDoctor(DoctorID : STRING)</code> &rarr; Điền ngay <code>Doctor : STRING</code>.</li>
+            </ul>
+          </li>
+          <li><strong>Bước 2 — Kẻ bảng đối chiếu 5 Attributes với Setters &amp; Getters hiện có:</strong>
+            <ul>
+              <li><code>DateSeen : DATE</code> &rarr; Đã có Setter/Getter chưa? <strong>Chưa có cả hai!</strong> &rarr; Thiếu <code>SetDateSeen(NewDate : DATE)</code> và <code>GetDateSeen()</code>.</li>
+              <li><code>PatientID : INTEGER</code> &rarr; Đã có <code>SetPatientID(...)</code>, thiếu <code>GetPatientID()</code>.</li>
+              <li><code>Doctor : STRING</code> &rarr; Đã có <code>SetDoctor(...)</code>, thiếu <code>GetDoctor()</code>.</li>
+              <li><code>Treatments : STRING</code> &rarr; Đã có <code>GetTreatments()</code>, thiếu <code>SetTreatments(NewTreatments : STRING)</code>.</li>
+              <li><code>Medications : STRING</code> &rarr; Đã có <code>GetMedications()</code>, thiếu <code>SetMedications(NewMedications : STRING)</code>.</li>
+            </ul>
+          </li>
+          <li><strong>Bước 3 — Kiểm tra quy tắc tham số:</strong> Tất cả <strong>Setter</strong> bắt buộc phải ghi rõ <code>(TênThamSố : KIỂU_DỮ_LIỆU)</code> khớp kiểu của thuộc tính (<code>DATE</code> / <code>STRING</code>). Tất cả <strong>Getter</strong> để ngoặc rỗng <code>()</code>.</li>
+        </ol>
+      </div>
+
+      <div class="ms-box">
+        <h4>✅ Q7(b) — Barem chuẩn 3 Marks cho PRIVATE vs PUBLIC</h4>
+        <ul>
+          <li><span class="mp-tag">MP1 (Tên nguyên lý):</span> Enforces <strong>Encapsulation</strong> (data hiding).</li>
+          <li><span class="mp-tag">MP2 (Vai trò PRIVATE):</span> Prevents external code from <strong>directly accessing or corrupting / accidentally modifying</strong> attribute values.</li>
+          <li><span class="mp-tag">MP3 (Vai trò PUBLIC):</span> Provides a <strong>controlled interface</strong> allowing external code to read or update attributes safely (e.g. applying <strong>validation checks</strong> inside setters).</li>
+        </ul>
+      </div>
+
+      <div class="trap-box">
+        <h4>🚨 Bẫy mất điểm hay gặp</h4>
+        <ul>
+          <li>Viết Setter chỉ ghi tên hàm <code>SetTreatments()</code> mà <strong>quên tham số + kiểu dữ liệu</strong> <code>(NewTreatments : STRING)</code> &rarr; mất thẳng MP3 của Q7(a)!</li>
+          <li>Quên không điền Setter/Getter cho <code>DateSeen : DATE</code> (vì <code>DateSeen</code> nằm ngay dòng đầu tiên của hộp UML rất dễ bị bỏ qua khi đọc nhanh) &rarr; mất MP5!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DẠNG 9 -->
+  <div class="archetype-card" id="dang-9" data-chapter="ch27">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <h3>Dạng 9: Nối thuật ngữ OOP &amp; Giải thích Inheritance / Polymorphism</h3>
+        <div class="card-badges">
+          <span class="badge-q">Áp dụng cho: Q8(a)(b)</span>
+          <span class="badge-marks">8 Marks</span>
+          <span class="badge-ch">Chapter 27 &bull; Core Concepts</span>
+        </div>
+      </div>
+      <label class="mastery-check"><input type="checkbox" data-id="dang-9" onchange="saveMastery()"> Đã thuộc dạng này</label>
+    </div>
+
+    <div class="trigger-box">
+      <div class="box-label">🔍 Thấy gì trong đề (Trigger)</div>
+      (a) Bảng nối 4 thuật ngữ (<code>Setters</code>, <code>Polymorphism</code>, <code>Getters</code>, <code>Encapsulation</code>) với 5 mô tả A–E (dư 1 câu nhiễu).<br>
+      (b) Viết đoạn ngắn giải thích (i) <em>Inheritance</em> [2m] và (ii) <em>Polymorphism through method overriding</em> [2m].
+    </div>
+
+    <div class="mantra-box">
+      <div class="box-label">✨ Thần chú bắt từ khóa 1 giây</div>
+      <div class="mantra-text">
+        Nối bảng: <code>update</code> = Setter &bull; <code>return</code> = Getter &bull; <code>single unit</code> = Encapsulation &bull; <code>redefined</code> = Polymorphism &bull; <code>parent class</code> = Inheritance (câu nhiễu!).<br>
+        Polymorphism [2m] = <strong>"Same name/signature (Override) + Runtime tự chọn theo actual class"</strong>.
+      </div>
+    </div>
+
+    <button class="reveal-toggle-btn" onclick="toggleReveal(this)">👁️ Hiện Dàn Ý Tư Duy &amp; Từ Khóa Barem</button>
+    <div class="blueprint-body">
+      <div class="grid-2">
+        <div class="step-box">
+          <h4>🎯 Đáp án nối nhanh Q8(a) [4/4 Marks]</h4>
+          <ul>
+            <li><strong>Setters &rarr; A:</strong> methods used to <strong>update</strong> the value of a property</li>
+            <li><strong>Polymorphism &rarr; C:</strong> allows methods to be <strong>redefined</strong> for derived classes</li>
+            <li><strong>Getters &rarr; D:</strong> methods used to <strong>return</strong> the value of a property</li>
+            <li><strong>Encapsulation &rarr; E:</strong> putting data and methods together as a <strong>single unit</strong></li>
+            <li><em>(B = "inherits from a parent class" là Inheritance — không dùng)</em></li>
+          </ul>
+        </div>
+        <div class="ms-box">
+          <h4>✅ Q8(b) — Công thức 2 ý cho mỗi khái niệm</h4>
+          <p><strong>(i) Inheritance [2m]:</strong></p>
+          <ul>
+            <li><span class="mp-tag">MP1:</span> A <strong>subclass / derived class</strong> automatically acquires the <strong>attributes and methods</strong> of a <strong>superclass / parent class</strong>.</li>
+            <li><span class="mp-tag">MP2:</span> Inherited members can be <strong>reused directly</strong>, extended with new members, or overridden (promoting <strong>code reuse</strong>).</li>
+          </ul>
+          <p style="margin-top: 8px;"><strong>(ii) Polymorphism &amp; Overriding [2m]:</strong></p>
+          <ul>
+            <li><span class="mp-tag">MP1:</span> Different subclasses redefine (override) an inherited method using the <strong>exact same method name / signature</strong> for class-specific behaviour.</li>
+            <li><span class="mp-tag">MP2:</span> At <strong>runtime</strong>, the appropriate subclass implementation executes automatically depending on the <strong>object's actual class type</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <h4>🚨 Bẫy mất điểm hay gặp</h4>
+        <ul>
+          <li>Giải thích Polymorphism mà chỉ viết <em>"1 hàm có nhiều dạng"</em> (quá mơ hồ) &rarr; thiếu từ khóa <strong>override / redefine</strong>, <strong>same method name/signature</strong>, và <strong>at runtime based on object type</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DẠNG 10 -->
+  <div class="archetype-card" id="dang-10" data-chapter="ch27">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <h3>Dạng 10: Viết Pseudocode OOP chuẩn Cambridge 2026 (Subclass, Constructor, Override, Instantiation)</h3>
+        <div class="card-badges">
+          <span class="badge-q">Áp dụng cho: Q9(a)(b)(c), Q10(b)</span>
+          <span class="badge-marks">9 + 2 = 11 Marks</span>
+          <span class="badge-ch">Chapter 27 &bull; OOP Pseudocode</span>
+        </div>
+      </div>
+      <label class="mastery-check"><input type="checkbox" data-id="dang-10" onchange="saveMastery()"> Đã thuộc dạng này</label>
+    </div>
+
+    <div class="trigger-box">
+      <div class="box-label">🔍 Thấy gì trong đề (Trigger)</div>
+      Đề cho sơ đồ kế thừa UML (ví dụ <code>LibraryItem</code> &rarr; <code>Book</code>, <code>CD</code>) hoặc một class <code>QueueClass</code>, yêu cầu viết Cambridge 9618 pseudocode để: khai báo Subclass + Constructor, Override method, viết Constructor đứng độc lập, hoặc tạo một đối tượng mới (<code>MyBook</code>).
+    </div>
+
+    <div class="mantra-box">
+      <div class="box-label">✨ Thần chú cú pháp Cambridge 2026</div>
+      <div class="mantra-text">
+        "<code>CLASS Con INHERITS Cha</code> &rarr; <code>PRIVATE ThuộcTính : KIỂU</code> (Cấm <code>DECLARE</code>!) &rarr; <code>PUBLIC PROCEDURE NEW(...)</code> &rarr; <code>SUPER.NEW(...)</code> &rarr; Gán biến con &rarr; <code>ENDCLASS</code> | Tạo object: <code>Obj &larr; NEW Class(...)</code>"
+      </div>
+    </div>
+
+    <button class="reveal-toggle-btn" onclick="toggleReveal(this)">👁️ Hiện Dàn Ý Tư Duy &amp; Khung Xương</button>
+    <div class="blueprint-body">
+      <div class="grid-2">
+        <div>
+          <strong>🧱 Q9(a) — Subclass + Constructor [5m]:</strong>
+          <pre class="code-box"><code>CLASS Book INHERITS LibraryItem
+    PRIVATE IsRequested : BOOLEAN
+    PRIVATE RequestedBy : INTEGER
+
+    PUBLIC PROCEDURE NEW(t : STRING, a : STRING, i : INTEGER)
+        SUPER.NEW(t, a, i)
+        IsRequested &larr; FALSE
+        RequestedBy &larr; 0
+    ENDPROCEDURE
+ENDCLASS</code></pre>
+          <strong>🧱 Q10(b) — Constructor độc lập (<code>QueueClass</code>) [2m]:</strong>
+          <pre class="code-box"><code>PUBLIC PROCEDURE NEW()
+    Head &larr; -1
+    Tail &larr; -1
+ENDPROCEDURE</code></pre>
+        </div>
+        <div>
+          <strong>🧱 Q9(b) — Method Overriding [2m]:</strong>
+          <pre class="code-box"><code>PUBLIC PROCEDURE PrintDetails()
+    SUPER.PrintDetails()
+    OUTPUT "Requested: ", IsRequested
+ENDPROCEDURE</code></pre>
+          <strong>🧱 Q9(c) — Instantiation (Khởi tạo Object) [2m]:</strong>
+          <pre class="code-box"><code>MyBook &larr; NEW Book("Algorithms", "A. Turing", 1042)</code></pre>
+
+          <div class="ms-box" style="margin-top: 10px;">
+            <h4>✅ Quy tắc vàng 5 dấu ấn Pseudocode OOP</h4>
+            <ul>
+              <li><span class="mp-tag">1.</span> Kế thừa dùng <code>INHERITS</code> (không viết ngoặc tròn như Python <code>class Book(LibraryItem):</code>).</li>
+              <li><span class="mp-tag">2.</span> Trong <code>CLASS</code> dùng <code>PRIVATE</code> / <code>PUBLIC</code>, <strong>không</strong> viết <code>DECLARE</code>.</li>
+              <li><span class="mp-tag">3.</span> Constructor luôn tên là <code>PUBLIC PROCEDURE NEW(...)</code>.</li>
+              <li><span class="mp-tag">4.</span> Gọi hàm lớp cha luôn dùng tiền tố <code>SUPER.NEW(...)</code> hoặc <code>SUPER.PrintDetails()</code>.</li>
+              <li><span class="mp-tag">5.</span> Khởi tạo object bắt buộc có <code>&larr; NEW ClassName(...)</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <h4>🚨 Bẫy mất điểm hay gặp</h4>
+        <ul>
+          <li>Quên gọi <code>SUPER.NEW(t, a, i)</code> hoặc viết sai thứ tự tham số truyền lên <code>LibraryItem</code>.</li>
+          <li>Lẫn lộn Python vào Pseudocode: viết <code>def __init__(self, t, a, i):</code>, <code>self.IsRequested = False</code>, hoặc <code>super().__init__(...)</code>.</li>
+          <li>Ở Q9(c), bọc dấu ngoặc kép quanh số nguyên <code>"1042"</code> (sai kiểu! Trong UML <code>ItemID : INTEGER</code> nên phải viết <code>1042</code> không ngoặc kép).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DẠNG 11 -->
+  <div class="archetype-card" id="dang-11" data-chapter="ch27">
+    <div class="card-top">
+      <div class="card-title-wrap">
+        <h3>Dạng 11: Quan hệ Containment (Aggregation) vs Inheritance &amp; Garbage Collection</h3>
+        <div class="card-badges">
+          <span class="badge-q">Áp dụng cho: Q10(a)(c)</span>
+          <span class="badge-marks">5 Marks</span>
+          <span class="badge-ch">Chapter 27 &bull; Containment &amp; GC</span>
+        </div>
+      </div>
+      <label class="mastery-check"><input type="checkbox" data-id="dang-11" onchange="saveMastery()"> Đã thuộc dạng này</label>
+    </div>
+
+    <div class="trigger-box">
+      <div class="box-label">🔍 Thấy gì trong đề (Trigger)</div>
+      (a) Sơ đồ 2 hộp Class nối nhau bằng <strong>hình thoi</strong> (như <code>QueueClass</code> chứa <code>ARRAY[0:50] OF NodeClass</code>) &rarr; hỏi tên quan hệ và khác biệt với Inheritance [3m].<br>
+      (c) <em>"Explain the purpose of garbage collection in an OOP runtime environment."</em> [2m]
+    </div>
+
+    <div class="mantra-box">
+      <div class="box-label">✨ Thần chú phản xạ</div>
+      <div class="mantra-text">
+        Hình Thoi = <strong>Containment / Aggregation ("HAS-A")</strong> &ne; Hình Tam Giác = <strong>Inheritance ("IS-A")</strong>.<br>
+        Garbage Collection [2m] = <strong>"Tìm rác (unreferenced objects in heap) &rarr; Dọn RAM (deallocate/free memory &rarr; prevent memory leaks)"</strong>.
+      </div>
+    </div>
+
+    <button class="reveal-toggle-btn" onclick="toggleReveal(this)">👁️ Hiện Dàn Ý Tư Duy &amp; Từ Khóa Barem</button>
+    <div class="blueprint-body">
+      <div class="grid-2">
+        <div class="ms-box">
+          <h4>✅ Q10(a) — Containment vs Inheritance (3/3 Marks)</h4>
+          <ul>
+            <li><span class="mp-tag">MP1 (Gọi tên):</span> Relationship is <strong>Containment</strong> (or <strong>Aggregation / Composition</strong>) — <code>QueueClass</code> contains instances of <code>NodeClass</code>.</li>
+            <li><span class="mp-tag">MP2 (Bản chất HAS-A vs IS-A):</span> Containment is a <strong>"has-a"</strong> relationship (a Queue <em>has</em> Nodes as attributes), whereas inheritance is an <strong>"is-a"</strong> relationship.</li>
+            <li><span class="mp-tag">MP3 (Cách truy cập):</span> In containment, <code>QueueClass</code> accesses <code>NodeClass</code> via its <strong>public methods / objects</strong> rather than inheriting all of <code>NodeClass</code>'s private structure directly.</li>
+          </ul>
+        </div>
+        <div class="ms-box">
+          <h4>✅ Q10(c) — Garbage Collection (2/2 Marks)</h4>
+          <ul>
+            <li><span class="mp-tag">MP1 (Nhận diện rác):</span> Automatically identifies objects in <strong>heap memory</strong> that are <strong>no longer referenced / reachable</strong> by the running program.</li>
+            <li><span class="mp-tag">MP2 (Giải phóng bộ nhớ):</span> <strong>Deallocates / frees</strong> that unused memory so it can be reused by new objects, preventing <strong>memory leaks</strong> and out-of-memory crashes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="trap-box">
+        <h4>🚨 Bẫy mất điểm hay gặp</h4>
+        <ul>
+          <li>Nhìn thấy mũi tên nối 2 class là viết ngay "Inheritance" mà không nhìn đầu nối là <strong>hình thoi</strong> hay <strong>tam giác rỗng</strong>! Hãy kiểm tra cả bên trong hộp <code>QueueClass</code>: thấy dòng <code>Queue : ARRAY[0:50] OF NodeClass</code> là bằng chứng chắc chắn 100% là <strong>Containment / Aggregation</strong>.</li>
+          <li>Ở Q10(c), chỉ nói "xóa dữ liệu thừa" mà quên 2 cụm từ ăn điểm là <strong>no longer referenced / unreachable</strong> và <strong>deallocates memory / prevents memory leaks</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION C: 60-SECOND FINAL CHECKLIST -->
+  <!-- =================================================================== -->
+  <div class="checklist-card">
+    <h2>⏱️ Checklist Soát Lỗi 60 Giây Cuối Giờ (Trước Khi Bấm Nộp Bài)</h2>
+    <p style="font-size: 13.5px; color: var(--text-muted);">Quét nhanh 8 điểm chốt hạ này giúp giữ trọn những điểm rất dễ rơi rụng do sơ suất cú pháp:</p>
+    <div class="checklist-grid">
+      <label class="check-item"><input type="checkbox"> <span><strong>1. Phép gán <code>&larr;</code> vs So sánh <code>=</code>:</strong> Mọi lệnh gán đều dùng <code>&larr;</code> (hoặc <code>&lt;-</code>); tuyệt đối không dùng <code>=</code> để gán giá trị.</span></label>
+      <label class="check-item"><input type="checkbox"> <span><strong>2. Từ khóa IN HOA:</strong> <code>TYPE</code>, <code>DECLARE</code>, <code>OPENFILE ... FOR RANDOM</code>, <code>SEEK</code>, <code>GETRECORD</code>, <code>PUTRECORD</code>, <code>CLASS ... INHERITS</code>, <code>SUPER</code>, <code>NEW</code>.</span></label>
+      <label class="check-item"><input type="checkbox"> <span><strong>3. Cặp bài trùng Random File:</strong> Có <code>GETRECORD</code> hoặc <code>PUTRECORD</code> là phải có <code>SEEK</code> ngay phía trên.</span></label>
+      <label class="check-item"><input type="checkbox"> <span><strong>4. Đóng file trước khi Return:</strong> Trong <code>FUNCTION</code> (Q2), <code>CLOSEFILE</code> phải đứng TRƯỚC <code>RETURN</code>.</span></label>
+      <label class="check-item"><input type="checkbox"> <span><strong>5. Trong <code>TYPE</code> vs trong <code>CLASS</code>:</strong> Trong <code>TYPE</code> viết <code>DECLARE field : TYPE</code>; trong <code>CLASS</code> viết <code>PRIVATE attr : TYPE</code> (KHÔNG có <code>DECLARE</code>).</span></label>
+      <label class="check-item"><input type="checkbox"> <span><strong>6. Gọi <code>SUPER</code> ở Subclass:</strong> Constructor subclass gọi <code>SUPER.NEW(...)</code>; Method override gọi <code>SUPER.MethodName()</code>.</span></label>
+      <label class="check-item"><input type="checkbox"> <span><strong>7. Setter vs Getter trong UML:</strong> Mọi Setter đều phải ghi rõ <code>(Param : TYPE)</code>; Getter để ngoặc rỗng <code>()</code>.</span></label>
+      <label class="check-item"><input type="checkbox"> <span><strong>8. Soi câu hỏi 2 vế:</strong> Kiểm tra lại Q3(b) đã có Collision chưa? Q5(b) đã viết dòng Benefit ở cuối chưa? Q6(b) đã đủ 3 trục khác biệt chưa?</span></label>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'cs9618_ch26_27_playbook_mastery_v1';
+
+function loadMastery() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    document.querySelectorAll('.mastery-check input[type="checkbox"]').forEach(cb => {
+      const id = cb.dataset.id;
+      if (saved[id]) cb.checked = true;
+    });
+  } catch (e) {}
+  updateProgress();
+}
+
+function saveMastery() {
+  const data = {};
+  document.querySelectorAll('.mastery-check input[type="checkbox"]').forEach(cb => {
+    data[cb.dataset.id] = cb.checked;
+  });
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (e) {}
+  updateProgress();
+}
+
+function updateProgress() {
+  const boxes = document.querySelectorAll('.mastery-check input[type="checkbox"]');
+  const total = boxes.length;
+  let checked = 0;
+  boxes.forEach(b => { if (b.checked) checked++; });
+  const pct = total ? Math.round((checked / total) * 100) : 0;
+  const fill = document.getElementById('progress-fill');
+  const label = document.getElementById('progress-label');
+  if (fill) fill.style.width = pct + '%';
+  if (label) label.textContent = `Đã thuộc ${checked}/${total} dạng`;
+}
+
+function filterCards(chapter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('.archetype-card').forEach(card => {
+    if (chapter === 'all' || card.dataset.chapter === chapter) {
+      card.classList.remove('hidden-filter');
+    } else {
+      card.classList.add('hidden-filter');
+    }
+  });
+}
+
+function toggleQuizMode() {
+  const isQuiz = document.body.classList.toggle('quiz-mode');
+  const btn = document.getElementById('quiz-btn');
+  if (btn) {
+    btn.classList.toggle('active-quiz', isQuiz);
+    btn.textContent = isQuiz ? '🔓 Thoát Tự Kiểm Tra (Hiện Hết)' : '🧠 Chế độ Tự Kiểm Tra (Ẩn Dàn Ý)';
+  }
+  if (!isQuiz) {
+    document.querySelectorAll('.blueprint-body').forEach(el => el.classList.remove('revealed'));
+    document.querySelectorAll('.reveal-toggle-btn').forEach(b => {
+      b.textContent = '👁️ Hiện Dàn Ý Tư Duy & Khung Xương';
+    });
+  }
+}
+
+function toggleReveal(btn) {
+  const body = btn.nextElementSibling;
+  if (!body) return;
+  const shown = body.classList.toggle('revealed');
+  btn.textContent = shown ? '🙈 Ẩn Dàn Ý Tư Duy' : '👁️ Hiện Dàn Ý Tư Duy & Khung Xương';
+}
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadMastery);
+</script>
+</body>
+</html>

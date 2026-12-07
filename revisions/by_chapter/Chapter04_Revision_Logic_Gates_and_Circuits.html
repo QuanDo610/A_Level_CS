@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 04 Revision: Logic Gates & Logic Circuits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --primary-accent: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-cyan: #0284c7;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+body { padding: 20px 16px 48px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* CROSS-NAV BAR */
+.top-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 14px; font-size: 13px;
+}
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.nav-pill.primary { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+/* HEADER */
+header.rev-hero {
+  color: #ffffff; padding: 28px; border-radius: 14px; margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+header.rev-hero h1 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
+.meta-tag { background: rgba(255,255,255,0.18); padding: 4px 11px; border-radius: 6px; font-weight: 600; color: #ffffff; }
+
+/* 4-TAB NAVIGATION */
+.nav-tabs {
+  display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  position: sticky; top: 8px; z-index: 100;
+  background: rgba(248, 250, 252, 0.96); backdrop-filter: blur(8px);
+  padding: 8px 0; border-bottom: 1px solid #e2e8f0;
+}
+.tab-btn {
+  background: #ffffff; border: 1.5px solid #cbd5e1; padding: 10px 16px; border-radius: 9px;
+  font-weight: 700; cursor: pointer; transition: all 0.18s; color: #475569; font-size: 13.5px;
+}
+.tab-btn:hover { background: #f1f5f9; color: #0f172a; border-color: #94a3b8; }
+.tab-btn.active {
+  background: #2563eb; color: #ffffff; border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.2s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & TYPOGRAPHY */
+.card {
+  background: var(--card-bg); border-radius: 12px; padding: 22px 24px;
+  margin-bottom: 18px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title, .card h2 {
+  font-size: 18.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 14px;
+  border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px;
+}
+h3 { font-size: 15.5px; font-weight: 700; color: #0f172a; margin: 16px 0 8px; }
+h4 { font-size: 14.5px; font-weight: 700; color: #0369a1; margin: 14px 0 6px; }
+p { margin: 8px 0; color: #1e293b; }
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin-bottom: 5px; color: #1e293b; }
+
+/* HIGHLIGHTS & CALLOUTS */
+.kw-red { color: #dc2626; font-weight: 800; }
+.kw-green { color: #047857; font-weight: 800; }
+.kw-blue { color: #1d4ed8; font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+
+.callout, .callout-rule, .callout-trap, .callout-warn, .callout-ms, .warn-box, .tip-box, .key-box, .case-card, .kc-box {
+  border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 14px; color: #0f172a;
+}
+.callout { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 5px solid #0284c7; }
+.callout.concept { background: #faf5ff; border: 1px solid #ddd6fe; border-left: 5px solid #7c3aed; }
+.callout.exam-tip, .callout-trap, .callout-warn, .warn-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626; }
+.callout-rule, .key-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; }
+.callout-ms, .tip-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669; }
+.callout-title { font-weight: 800; margin-bottom: 6px; color: #0f172a; display: flex; align-items: center; gap: 6px; }
+.case-card, .kc-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; }
+
+.score-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+
+/* TABLES */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; border-radius: 8px; }
+table.revision-table, table.dark-table, table.data-table, table.review-table {
+  width: 100%; border-collapse: collapse; font-size: 13.5px; background: #ffffff;
+}
+table.revision-table th, table.dark-table th, table.data-table th, table.review-table th {
+  background: #1e293b; color: #ffffff; text-align: left; padding: 11px 13px; border: 1px solid #334155; font-weight: 700;
+}
+table.revision-table td, table.dark-table td, table.data-table td, table.review-table td {
+  padding: 10px 13px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a;
+}
+table.revision-table tr:nth-child(even), table.dark-table tr:nth-child(even), table.data-table tr:nth-child(even), table.review-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* CODE & INLINE */
+pre, .code-box, .code-block {
+  background: #0f172a !important; color: #f8fafc !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.8px; line-height: 1.55; padding: 14px 16px; border-radius: 8px;
+  overflow-x: auto; white-space: pre-wrap; margin: 10px 0; border: 1px solid #334155;
+}
+code, .inline {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: #f1f5f9; color: #0f172a; padding: 1px 6px; border-radius: 4px;
+  font-size: 12.5px; border: 1px solid #e2e8f0;
+}
+pre code, .code-box code { background: transparent; border: none; color: inherit; padding: 0; }
+
+/* SVGS & DIAGRAMS */
+.diagram-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center; }
+svg { max-width: 100%; height: auto; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.gate-card, .sim-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; color: #0f172a; }
+.gate-name { font-weight: 800; color: #1e3a8a; font-size: 15px; margin-bottom: 4px; }
+.gate-formula { font-family: 'JetBrains Mono', monospace; background: #eff6ff; color: #1d4ed8; padding: 3px 8px; border-radius: 5px; display: inline-block; font-size: 12.5px; margin: 4px 0; }
+.gate-desc { font-size: 13px; color: #334155; }
+
+/* INTERACTIVE FLASHCARDS (TAB 4) */
+.fc-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.fc-btn { background: #ffffff; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.fc-btn:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin: 10px 0; }
+.flashcard {
+  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 18px;
+  cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.flashcard:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(37,99,235,0.1); }
+.fc-tag { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #2563eb; }
+.fc-q { font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.45; }
+.fc-ans {
+  display: none; margin-top: 6px; padding: 12px 14px; border-radius: 8px;
+  background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; font-size: 13.5px; line-height: 1.55;
+}
+.flashcard.revealed { border-color: #059669; background: #f8fafc; }
+.flashcard.revealed .fc-ans { display: block; }
+.flashcard::after { content: "👆 Bấm để xem đáp án Mark Scheme"; font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: auto; }
+.flashcard.revealed::after { content: "✅ Đã mở đáp án (bấm lại để ẩn)"; color: #059669; }
+
+@media print {
+  .top-nav, .nav-tabs, .fc-toolbar { display: none !important; }
+  .tab-content { display: block !important; page-break-after: always; }
+  .fc-ans { display: block !important; }
+}
+@media (max-width: 640px) {
+  body { padding: 12px 10px 32px; }
+  header.rev-hero { padding: 20px; }
+  header.rev-hero h1 { font-size: 20px; }
+  .card { padding: 16px; }
+  .flashcard-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter4_Review_Logic_Gates_and_Circuits.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../exam/by_chapter/Chapter04_Exam_Logic_Gates_and_Circuits.html">📝 Chapter 04 Exam Bank</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter03_Revision_Hardware_and_Storage.html">‹ Ch 03</a>
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter05_Revision_Processor_Fundamentals.html">Ch 05 ›</a>
+    </div>
+  </div>
+
+  <header class="rev-hero" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);">
+    <h1>🧠 Chapter 04 Revision: Logic Gates & Logic Circuits</h1>
+    <div class="hero-sub">6 cổng Logic (AND, OR, NOT, NAND, NOR, XOR), Bảng chân trị & Biểu thức Boolean</div>
+    <div class="header-meta">
+      <span class="meta-tag">Cambridge 9618 (AS Level)</span>
+      <span class="meta-tag">Paper 1 • Theory Fundamentals</span>
+      <span class="meta-tag">4-Tab Unified Light Revision</span>
+      <span class="meta-tag">7 Flashcards</span>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab('tab-blueprint', this)">📘 1. Core Blueprint &amp; Keywords</button>
+    <button class="tab-btn" onclick="showTab('tab-matrices', this)">📊 2. Matrices, Formulas &amp; Visuals</button>
+    <button class="tab-btn" onclick="showTab('tab-traps', this)">🚨 3. Examiner Traps &amp; Case Studies</button>
+    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">⚡ 4. Oral Flashcards (7)</button>
+  </nav>
+
+  <section id="tab-blueprint" class="tab-content active">
+    
+    
+    <!-- 1. Logic Gates & Symbols -->
+    <div class="card">
+      <h2>1. The 6 Standard Logic Gates</h2>
+
+      <div class="sim-box">
+        <h3 style="color: #1d4ed8; margin-top: 0;">⚡ Standard Gate Operations & Cambridge Mark Scheme Phrasing</h3>
+        <div class="sim-grid">
+          <div class="gate-card">
+            <div class="gate-name"><span>NOT Gate</span> <span>¬A</span></div>
+            <div class="gate-desc">Inverts the single input. Output is 1 if input is 0; Output is 0 if input is 1.</div>
+            <div class="gate-formula">$$X = \text{NOT } A = \overline{A}$$</div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-name"><span>AND Gate</span> <span>A · B</span></div>
+            <div class="gate-desc">Output is 1 <span class="kw-green">if and only if ALL inputs are 1</span>; otherwise output is 0.</div>
+            <div class="gate-formula">$$X = A \text{ AND } B = A \cdot B$$</div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-name"><span>OR Gate</span> <span>A + B</span></div>
+            <div class="gate-desc">Output is 1 <span class="kw-green">if AT LEAST ONE input is 1</span>; output is 0 if both are 0.</div>
+            <div class="gate-formula">$$X = A \text{ OR } B = A + B$$</div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-name"><span>NAND Gate</span> <span>¬(A · B)</span></div>
+            <div class="gate-desc">Universal Gate. Output is 0 only when all inputs are 1 (Inverted AND).</div>
+            <div class="gate-formula">$$X = \text{NOT } (A \text{ AND } B) = \overline{A \cdot B}$$</div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-name"><span>NOR Gate</span> <span>¬(A + B)</span></div>
+            <div class="gate-desc">Universal Gate. Output is 1 only when all inputs are 0 (Inverted OR).</div>
+            <div class="gate-formula">$$X = \text{NOT } (A \text{ OR } B) = \overline{A + B}$$</div>
+          </div>
+
+          <div class="gate-card">
+            <div class="gate-name"><span>XOR Gate</span> <span>A ⊕ B</span></div>
+            <div class="gate-desc">Output is 1 <span class="kw-red">if inputs are DIFFERENT / exactly one input is 1</span>.</div>
+            <div class="gate-formula">$$X = A \text{ XOR } B = A \oplus B$$</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Truth Tables & Construction -->
+    <div class="card">
+      <h2>2. Standard Truth Table Patterns (3-Input Circuit)</h2>
+      <p>When completing a 3-input truth table ($A, B, C$), always follow the standard 8-row binary counting sequence:</p>
+
+      <div class="table-scroll">
+<table class="revision-table" style="text-align: center;">
+        <tr>
+          <th>Row</th>
+          <th>A</th>
+          <th>B</th>
+          <th>C</th>
+          <th>A AND B</th>
+          <th>B XOR C</th>
+          <th>NOT (B XOR C)</th>
+          <th>Final Output X</th>
+        </tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>3</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>4</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>5</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>6</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>7</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+      </table>
+</div>
+
+      <div class="callout-rule">
+        📐 <strong>STRATEGY FOR 100% MARKS ON TRUTH TABLES:</strong><br>
+        1. Always draw intermediate columns for inner expressions (e.g. $(B \text{ XOR } C)$) on your scrap working space.<br>
+        2. Evaluate systematically row by row.<br>
+        3. Double check rows where $A=1$ vs $A=0$.
+      </div>
+    </div>
+
+    <!-- 3. Universal Gates -->
+    <div class="card">
+      <h2>3. Universal Logic Gates (NAND & NOR)</h2>
+      <p>A gate is termed <strong>Universal</strong> because <span class="ms-point">any basic logic function (AND, OR, NOT) can be constructed using only that single gate type</span>.</p>
+      <ul>
+        <li><strong>NOT using NAND:</strong> Tie both inputs together: $$A \text{ NAND } A = \text{NOT } A$$</li>
+        <li><strong>AND using NAND:</strong> Follow a NAND gate with an inverter (NAND): $$\text{NOT } (A \text{ NAND } B) = A \text{ AND } B$$</li>
+        <li><strong>OR using NAND:</strong> Invert both inputs first with NAND, then NAND the results: $$\overline{A} \text{ NAND } \overline{B} = A \text{ OR } B$$</li>
+      </ul>
+    </div>
+
+    <!-- 4. Logic Circuit Drawing Guide & Symbols -->
+    <div class="card">
+      <h2>4. How to Draw Logic Circuits (Step-by-Step Guide & CAIE Standard Symbols)</h2>
+      <p>Drawing logic circuits accurately is worth <strong>3 to 4 marks</strong> on Paper 1. Follow this systematic 4-step drawing protocol:</p>
+
+      <div class="callout-rule">
+        <strong>📋 THE 4-STEP LOGIC CIRCUIT DRAWING PROTOCOL:</strong><br>
+        1. <strong>Identify Inputs:</strong> Draw straight horizontal input lines on the left for all variables ($A, B, C$ or $P, Q, R$).<br>
+        2. <strong>Draw Inverters First:</strong> Place NOT gates immediately next to any inverted inputs (e.g. $\text{NOT } A, \text{NOT } B$).<br>
+        3. <strong>Build Inner Sub-Expressions:</strong> Work inside-out following parenthesis hierarchy (e.g. $(\text{NOT } B \text{ XOR } C)$).<br>
+        4. <strong>Combine into Final Output:</strong> Feed outputs of sub-circuits into the outer gate (e.g. AND, NAND) and label the final output wire ($X$).
+      </div>
+
+      <h3>Example CAIE Past Paper Circuit: $$X = \text{NOT } (\text{NOT } A \text{ AND } (\text{NOT } B \text{ XOR } C))$$</h3>
+      
+      <!-- Crisp SVG Logic Diagram -->
+      <div style="background: #0f172a; padding: 20px; border-radius: 10px; margin: 16px 0; text-align: center;">
+        <svg viewBox="0 0 650 240" style="width: 100%; max-width: 620px; height: auto; font-family: monospace; font-size: 13px;">
+          <!-- Wires -->
+          <!-- A wire -->
+          <text x="20" y="55" fill="#60a5fa" font-weight="bold">A</text>
+          <line x1="40" y1="50" x2="90" y2="50" stroke="#94a3b8" stroke-width="2"/>
+          <!-- NOT A gate -->
+          <polygon points="90,35 125,50 90,65" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="130" cy="50" r="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="135" y1="50" x2="380" y2="50" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- B wire -->
+          <text x="20" y="125" fill="#60a5fa" font-weight="bold">B</text>
+          <line x1="40" y1="120" x2="90" y2="120" stroke="#94a3b8" stroke-width="2"/>
+          <!-- NOT B gate -->
+          <polygon points="90,105 125,120 90,135" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="130" cy="120" r="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="135" y1="120" x2="220" y2="120" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- C wire -->
+          <text x="20" y="185" fill="#60a5fa" font-weight="bold">C</text>
+          <line x1="40" y1="180" x2="220" y2="180" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- XOR Gate (NOT B XOR C) -->
+          <!-- XOR curved line -->
+          <path d="M 215,105 Q 225,150 215,195" fill="none" stroke="#a855f7" stroke-width="2"/>
+          <path d="M 225,105 Q 235,150 225,195 Q 255,195 275,150 Q 255,105 225,105 Z" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+          <text x="238" y="154" fill="#e2e8f0" font-size="11">XOR</text>
+          
+          <!-- Wire from XOR to AND gate -->
+          <line x1="275" y1="150" x2="340" y2="150" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="340" y1="150" x2="340" y2="90" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="340" y1="90" x2="380" y2="90" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- AND Gate -->
+          <path d="M 380,40 L 415,40 A 30,30 0 0,1 415,100 L 380,100 Z" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+          <text x="395" y="74" fill="#e2e8f0" font-size="11">AND</text>
+          
+          <!-- Wire from AND to NOT gate -->
+          <line x1="445" y1="70" x2="490" y2="70" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- Final NOT Gate -->
+          <polygon points="490,55 525,70 490,85" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+          <circle cx="530" cy="70" r="4" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+          
+          <!-- Output wire X -->
+          <line x1="535" y1="70" x2="600" y2="70" stroke="#94a3b8" stroke-width="2"/>
+          <text x="610" y="75" fill="#22c55e" font-weight="bold" font-size="16">X</text>
+        </svg>
+      </div>
+
+      <div class="callout-trap">
+        ⚠️ <strong>CAMBRIDGE EXAM DRAWING RULES:</strong><br>
+        • Always use standard logic symbols (do not use block diagrams with text labels unless asked).<br>
+        • All lines must connect neatly to gates without gaps.<br>
+        • Inverting bubbles (circles) must be drawn clearly on NOT, NAND, and NOR gates.
+      </div>
+    </div>
+  
+  </section>
+
+  <section id="tab-matrices" class="tab-content">
+    <div class="card"><h2>📊 Key Matrices, Formulas &amp; Visuals — Chapter 04</h2>
+<div class="table-scroll"><table class="revision-table">
+<tr>
+          <th>Topic / Component</th>
+          <th>Must-Know Technical Keywords</th>
+          <th>Exam Application</th>
+        </tr>
+<tr>
+          <td><strong>XOR Gate</strong></td>
+          <td>Output is 1 <span class="kw-red">if inputs are DIFFERENT / exactly one 1</span></td>
+          <td>Binary half-adders, parity checkers</td>
+        </tr>
+</table></div>
+</div>
+  </section>
+
+  <section id="tab-traps" class="tab-content">
+    <div class="card"><h2>🚨 Examiner Traps &amp; Marking Case Studies — Chapter 04</h2>
+<div class="case-card">
+        <h3>Question: "Describe the operation of a 2-input XOR gate." [2 Marks]</h3>
+        <div>
+          <span class="score-badge badge-100">2 / 2 Marks (Full Credit):</span>
+          <p><em>"1. The output is 1 (high) if the inputs are different / exactly one input is 1 [1].<br>2. The output is 0 (low) if both inputs are the same / both are 0 or both are 1 [1]."</em></p>
+        </div>
+      </div>
+</div>
+  </section>
+
+  <section id="tab-flashcards" class="tab-content">
+    <div class="card">
+  <div class="fc-toolbar">
+    <div>
+      <h2 style="border:none;margin:0;padding:0;">⚡ Oral Flashcards &amp; Quick Drill (7 thẻ)</h2>
+      <div style="font-size:13px;color:#475569;">Bấm trực tiếp vào từng thẻ để tự kiểm tra phản xạ từ khóa Cambridge Mark Scheme.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="fc-btn" onclick="toggleAllFc(true)">👁️ Mở tất cả</button>
+      <button class="fc-btn" onclick="toggleAllFc(false)">🙈 Ẩn tất cả</button>
+    </div>
+  </div>
+  <div class="flashcard-grid">
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 04 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: XOR Gate</div>
+  <div class="fc-ans">Output is 1 <span class="kw-red">if inputs are DIFFERENT / exactly one 1</span> — Binary half-adders, parity checkers</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 04 • Exam Case Study</div>
+  <div class="fc-q">Question: "Describe the operation of a 2-input XOR gate." [2 Marks]</div>
+  <div class="fc-ans"><p><em>"1. The output is 1 (high) if the inputs are different / exactly one input is 1 [1].<br>2. The output is 0 (low) if both inputs are the same / both are 0 or both are 1 [1]."</em></p></div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 04 • Knowledge Check</div>
+  <div class="fc-q">💡 Review Question 1: XOR Standard Cambridge Phrasing <button class="kc-toggle-btn" onclick="toggle</div>
+  <div class="fc-ans"></strong> How must you describe the operation of a 2-input XOR gate to achieve full 2/2 marks in the exam?</p>
+      
+        <strong>Answer & Explanation:</strong><br>
+        1. State that the output is 1 <span class="ms-point">if and only if the inputs are different / exactly one input is 1</span> [1].<br>
+        2. State that the output is 0 <span class="ms-point">if both inputs are identical (both 0 or both 1)</span> [1].</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 04 • Knowledge Check</div>
+  <div class="fc-q">💡 Review Question 2: Universal NAND Gate Implementation <button class="kc-toggle-btn" onclick="toggle</div>
+  <div class="fc-ans"></strong> How is a 2-input AND gate constructed using only NAND gates?</p>
+      
+        <strong>Answer & Explanation:</strong><br>
+        1. Pass inputs $A$ and $B$ into a first NAND gate to produce $\overline{A \cdot B}$.<br>
+        2. Feed the output into a second NAND gate with both its inputs connected together (functioning as a NOT gate inverter).<br>
+        3. Double inversion gives: $$\text{NOT } (\overline{A \cdot B}) = A \cdot B = \mathbf{A \text{ AND } B}$$</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 04 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Logic Circuit</div>
+  <div class="fc-ans">An electronic circuit made of interconnected logic gates that implements a specific Boolean logic function.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 04 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Truth Table</div>
+  <div class="fc-ans">A complete mathematical table listing every possible binary input combination and its corresponding output state for a logic circuit.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 04 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Universal Gate</div>
+  <div class="fc-ans">A logic gate (NAND or NOR) from which any other basic Boolean logic function (AND, OR, NOT) can be fully constructed without other components.</div>
+</div>
+</div>
+</div>
+  </section>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById(tabId);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+function toggleFc(card) {
+  card.classList.toggle('revealed');
+}
+function toggleAllFc(reveal) {
+  document.querySelectorAll('.flashcard').forEach(el => {
+    if (reveal) el.classList.add('revealed');
+    else el.classList.remove('revealed');
+  });
+}
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+</script>
+</body>
+</html>

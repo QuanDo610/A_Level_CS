@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 03 Revision: Hardware & Storage Devices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --primary-accent: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-cyan: #0284c7;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+body { padding: 20px 16px 48px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* CROSS-NAV BAR */
+.top-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 14px; font-size: 13px;
+}
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.nav-pill.primary { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+/* HEADER */
+header.rev-hero {
+  color: #ffffff; padding: 28px; border-radius: 14px; margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+header.rev-hero h1 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
+.meta-tag { background: rgba(255,255,255,0.18); padding: 4px 11px; border-radius: 6px; font-weight: 600; color: #ffffff; }
+
+/* 4-TAB NAVIGATION */
+.nav-tabs {
+  display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  position: sticky; top: 8px; z-index: 100;
+  background: rgba(248, 250, 252, 0.96); backdrop-filter: blur(8px);
+  padding: 8px 0; border-bottom: 1px solid #e2e8f0;
+}
+.tab-btn {
+  background: #ffffff; border: 1.5px solid #cbd5e1; padding: 10px 16px; border-radius: 9px;
+  font-weight: 700; cursor: pointer; transition: all 0.18s; color: #475569; font-size: 13.5px;
+}
+.tab-btn:hover { background: #f1f5f9; color: #0f172a; border-color: #94a3b8; }
+.tab-btn.active {
+  background: #2563eb; color: #ffffff; border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.2s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & TYPOGRAPHY */
+.card {
+  background: var(--card-bg); border-radius: 12px; padding: 22px 24px;
+  margin-bottom: 18px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title, .card h2 {
+  font-size: 18.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 14px;
+  border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px;
+}
+h3 { font-size: 15.5px; font-weight: 700; color: #0f172a; margin: 16px 0 8px; }
+h4 { font-size: 14.5px; font-weight: 700; color: #0369a1; margin: 14px 0 6px; }
+p { margin: 8px 0; color: #1e293b; }
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin-bottom: 5px; color: #1e293b; }
+
+/* HIGHLIGHTS & CALLOUTS */
+.kw-red { color: #dc2626; font-weight: 800; }
+.kw-green { color: #047857; font-weight: 800; }
+.kw-blue { color: #1d4ed8; font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+
+.callout, .callout-rule, .callout-trap, .callout-warn, .callout-ms, .warn-box, .tip-box, .key-box, .case-card, .kc-box {
+  border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 14px; color: #0f172a;
+}
+.callout { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 5px solid #0284c7; }
+.callout.concept { background: #faf5ff; border: 1px solid #ddd6fe; border-left: 5px solid #7c3aed; }
+.callout.exam-tip, .callout-trap, .callout-warn, .warn-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626; }
+.callout-rule, .key-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; }
+.callout-ms, .tip-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669; }
+.callout-title { font-weight: 800; margin-bottom: 6px; color: #0f172a; display: flex; align-items: center; gap: 6px; }
+.case-card, .kc-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; }
+
+.score-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+
+/* TABLES */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; border-radius: 8px; }
+table.revision-table, table.dark-table, table.data-table, table.review-table {
+  width: 100%; border-collapse: collapse; font-size: 13.5px; background: #ffffff;
+}
+table.revision-table th, table.dark-table th, table.data-table th, table.review-table th {
+  background: #1e293b; color: #ffffff; text-align: left; padding: 11px 13px; border: 1px solid #334155; font-weight: 700;
+}
+table.revision-table td, table.dark-table td, table.data-table td, table.review-table td {
+  padding: 10px 13px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a;
+}
+table.revision-table tr:nth-child(even), table.dark-table tr:nth-child(even), table.data-table tr:nth-child(even), table.review-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* CODE & INLINE */
+pre, .code-box, .code-block {
+  background: #0f172a !important; color: #f8fafc !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.8px; line-height: 1.55; padding: 14px 16px; border-radius: 8px;
+  overflow-x: auto; white-space: pre-wrap; margin: 10px 0; border: 1px solid #334155;
+}
+code, .inline {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: #f1f5f9; color: #0f172a; padding: 1px 6px; border-radius: 4px;
+  font-size: 12.5px; border: 1px solid #e2e8f0;
+}
+pre code, .code-box code { background: transparent; border: none; color: inherit; padding: 0; }
+
+/* SVGS & DIAGRAMS */
+.diagram-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center; }
+svg { max-width: 100%; height: auto; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.gate-card, .sim-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; color: #0f172a; }
+.gate-name { font-weight: 800; color: #1e3a8a; font-size: 15px; margin-bottom: 4px; }
+.gate-formula { font-family: 'JetBrains Mono', monospace; background: #eff6ff; color: #1d4ed8; padding: 3px 8px; border-radius: 5px; display: inline-block; font-size: 12.5px; margin: 4px 0; }
+.gate-desc { font-size: 13px; color: #334155; }
+
+/* INTERACTIVE FLASHCARDS (TAB 4) */
+.fc-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.fc-btn { background: #ffffff; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.fc-btn:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin: 10px 0; }
+.flashcard {
+  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 18px;
+  cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.flashcard:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(37,99,235,0.1); }
+.fc-tag { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #2563eb; }
+.fc-q { font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.45; }
+.fc-ans {
+  display: none; margin-top: 6px; padding: 12px 14px; border-radius: 8px;
+  background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; font-size: 13.5px; line-height: 1.55;
+}
+.flashcard.revealed { border-color: #059669; background: #f8fafc; }
+.flashcard.revealed .fc-ans { display: block; }
+.flashcard::after { content: "👆 Bấm để xem đáp án Mark Scheme"; font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: auto; }
+.flashcard.revealed::after { content: "✅ Đã mở đáp án (bấm lại để ẩn)"; color: #059669; }
+
+@media print {
+  .top-nav, .nav-tabs, .fc-toolbar { display: none !important; }
+  .tab-content { display: block !important; page-break-after: always; }
+  .fc-ans { display: block !important; }
+}
+@media (max-width: 640px) {
+  body { padding: 12px 10px 32px; }
+  header.rev-hero { padding: 20px; }
+  header.rev-hero h1 { font-size: 20px; }
+  .card { padding: 16px; }
+  .flashcard-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter3_Review_Hardware_and_Storage.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../exam/by_chapter/Chapter03_Exam_Hardware_and_Storage.html">📝 Chapter 03 Exam Bank</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter02_Revision_Communication_and_Internet.html">‹ Ch 02</a>
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter04_Revision_Logic_Gates_and_Circuits.html">Ch 04 ›</a>
+    </div>
+  </div>
+
+  <header class="rev-hero" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);">
+    <h1>🧠 Chapter 03 Revision: Hardware & Storage Devices</h1>
+    <div class="hero-sub">Hệ thống nhúng, SRAM vs DRAM, ROM/EPROM/EEPROM, HDD, SSD NAND Flash & Cảm biến</div>
+    <div class="header-meta">
+      <span class="meta-tag">Cambridge 9618 (AS Level)</span>
+      <span class="meta-tag">Paper 1 • Theory Fundamentals</span>
+      <span class="meta-tag">4-Tab Unified Light Revision</span>
+      <span class="meta-tag">12 Flashcards</span>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab('tab-blueprint', this)">📘 1. Core Blueprint &amp; Keywords</button>
+    <button class="tab-btn" onclick="showTab('tab-matrices', this)">📊 2. Matrices, Formulas &amp; Visuals</button>
+    <button class="tab-btn" onclick="showTab('tab-traps', this)">🚨 3. Examiner Traps &amp; Case Studies</button>
+    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">⚡ 4. Oral Flashcards (12)</button>
+  </nav>
+
+  <section id="tab-blueprint" class="tab-content active">
+    
+    
+    <!-- 1. Embedded Systems -->
+    <div class="card">
+      <h2>1. Embedded Systems</h2>
+      <p>An <strong>Embedded System</strong> is a dedicated combination of computer hardware and software built into a larger mechanical or electrical device to perform a <span class="highlight-term">single dedicated task</span>.</p>
+      
+      <div class="table-scroll">
+<table class="revision-table">
+        <tr>
+          <th>Key Characteristics</th>
+          <th>Benefits</th>
+          <th>Drawbacks</th>
+        </tr>
+        <tr>
+          <td>
+            • <span class="ms-point">Dedicated single purpose</span><br>
+            • Microcontroller / Microprocessor on a single chip<br>
+            • Software/Firmware stored permanently in <span class="kw-blue">ROM / EEPROM</span><br>
+            • Operates in <span class="ms-point">real-time</span> with sensor inputs
+          </td>
+          <td>
+            • <span class="kw-green">Low manufacturing cost</span><br>
+            • Compact physical size<br>
+            • <span class="kw-green">Low power consumption</span><br>
+            • High reliability & rapid startup
+          </td>
+          <td>
+            • <span class="kw-red">Difficult to upgrade/modify hardware</span><br>
+            • Highly specialised (cannot run general apps)<br>
+            • Troubleshooting/debugging faults requires specialist equipment
+          </td>
+        </tr>
+      </table>
+</div>
+    </div>
+
+    <!-- 2. Primary Memory: SRAM vs DRAM & ROM Types -->
+    <div class="card">
+      <h2>2. Primary Memory: RAM (SRAM vs DRAM) & ROM (PROM, EPROM, EEPROM)</h2>
+
+      <h3>A. Static RAM (SRAM) vs Dynamic RAM (DRAM)</h3>
+      <div class="table-scroll">
+<table class="revision-table">
+        <tr>
+          <th>Feature</th>
+          <th>Dynamic RAM (DRAM)</th>
+          <th>Static RAM (SRAM)</th>
+        </tr>
+        <tr>
+          <td><strong>Storage Mechanism</strong></td>
+          <td>Stores data as electric charges in a <span class="kw-blue">single capacitor + transistor</span></td>
+          <td>Stores data using <span class="kw-blue">flip-flops (4 to 6 transistors per bit)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Charge Refreshing</strong></td>
+          <td><span class="kw-red">Requires periodic charge refresh</span> (capacitors leak charge)</td>
+          <td><span class="kw-green">Does NOT require refreshing</span> (retains state while powered)</td>
+        </tr>
+        <tr>
+          <td><strong>Access Speed</strong></td>
+          <td>Slower access time</td>
+          <td><span class="kw-green">Significantly faster access time</span></td>
+        </tr>
+        <tr>
+          <td><strong>Cost & Density</strong></td>
+          <td><span class="ms-point">Much higher storage density per chip</span> & significantly cheaper</td>
+          <td>Lower storage density & more expensive per bit</td>
+        </tr>
+        <tr>
+          <td><strong>Primary Use Case</strong></td>
+          <td><span class="highlight-term">Main Computer Memory (RAM)</span></td>
+          <td><span class="highlight-term">CPU Cache Memory (L1, L2, L3 Cache)</span></td>
+        </tr>
+      </table>
+</div>
+
+      <h3>B. ROM Types: PROM vs EPROM vs EEPROM</h3>
+      <div class="table-scroll">
+<table class="revision-table">
+        <tr>
+          <th>ROM Type</th>
+          <th>Full Name</th>
+          <th>How Data is Programmed / Erased</th>
+          <th>Typical Use Case</th>
+        </tr>
+        <tr>
+          <td><strong>PROM</strong></td>
+          <td>Programmable ROM</td>
+          <td>Programmed <span class="kw-blue">once</span> by blowing internal microscopic fuses; <span class="kw-red">cannot be erased or reprogrammed</span></td>
+          <td>Custom electronic products, game cartridges</td>
+        </tr>
+        <tr>
+          <td><strong>EPROM</strong></td>
+          <td>Erasable Programmable ROM</td>
+          <td>Erased by exposing the chip to <span class="kw-red">Ultraviolet (UV) light</span> through a quartz window; must be removed from circuit and <span class="highlight-term">erased entirely</span></td>
+          <td>Older BIOS chips, prototype development</td>
+        </tr>
+        <tr>
+          <td><strong>EEPROM</strong></td>
+          <td>Electrically Erasable Programmable ROM</td>
+          <td>Erased and rewritten <span class="kw-green">electrically</span> in-circuit <span class="ms-point">byte-by-byte or block-by-block</span> without removing from board</td>
+          <td><span class="ms-point">Flash memory drives, modern BIOS/firmware updates, smart cards</span></td>
+        </tr>
+      </table>
+</div>
+    </div>
+
+    <!-- 3. Secondary Storage: Magnetic vs Solid State vs Optical -->
+    <div class="card">
+      <h2>3. Secondary Storage Technologies</h2>
+
+      <div class="table-scroll">
+<table class="revision-table">
+        <tr>
+          <th>Storage Category</th>
+          <th>Principal Operation Mechanism</th>
+          <th>Advantages & Disadvantages</th>
+        </tr>
+        <tr>
+          <td><strong>Magnetic Storage (HDD, Tape)</strong></td>
+          <td>
+            • Data stored on <span class="kw-blue">rotating circular platters with magnetic coating</span>.<br>
+            • Read/write heads fly on a cushion of air over concentric <span class="ms-point">tracks and sectors</span>.<br>
+            • Electromagnets change the magnetic orientation (polarity) of iron particles to represent 1s and 0s.
+          </td>
+          <td>
+            • <span class="kw-green">Very cheap per gigabyte</span>, huge storage capacities (terabytes).<br>
+            • <span class="kw-red">Moving parts prone to mechanical wear/shock failure</span>, slower access times (latency).
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Solid State Storage (SSD, Flash)</strong></td>
+          <td>
+            • Uses <span class="kw-blue">NAND flash memory</span>.<br>
+            • Stores data by <span class="ms-point">trapping electrons in floating-gate transistors</span> (oxide layers retain charge without power).<br>
+            • Organized in pages (typically 4KB) and blocks (typically 128 pages).
+          </td>
+          <td>
+            • <span class="kw-green">No moving parts</span> (silent, shock-resistant, highly durable).<br>
+            • <span class="kw-green">Extremely fast random read/write speeds</span>.<br>
+            • <span class="kw-red">Higher cost per gigabyte</span>, finite write/erase cycle endurance.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Optical Storage (CD, DVD, Blu-ray)</strong></td>
+          <td>
+            • Laser beam shines on reflective disc surface.<br>
+            • Data stored as microscopic <span class="ms-point">pits and lands</span> along a single continuous spiral track.<br>
+            • Photodiode detects the change in light reflection as the laser moves over a pit/land boundary.
+          </td>
+          <td>
+            • <span class="kw-green">Highly portable</span>, cheap distribution medium.<br>
+            • <span class="kw-red">Low data capacity</span>, easily scratched, slow read/write speeds.
+          </td>
+        </tr>
+      </table>
+</div>
+    </div>
+
+    <!-- 4. Sensors, Actuators & Hardware Buffers -->
+    <div class="card">
+      <h2>4. Sensors, Actuators & Hardware Memory Buffers</h2>
+
+      <h3>A. Common Sensors in Cambridge Exams</h3>
+      <ul>
+        <li><strong>Temperature Sensor:</strong> Measures thermal variations (e.g. climate control, engine monitoring, greenhouse).</li>
+        <li><strong>Infra-red / Motion Sensor:</strong> Detects body heat / motion (e.g. burglar alarms, video doorbells, automated lighting).</li>
+        <li><strong>Pressure Sensor:</strong> Measures physical force / weight (e.g. car occupancy sensor, bridge weighing system).</li>
+        <li><strong>Light Sensor (LDR):</strong> Measures ambient light levels (e.g. street lamps, smartphone brightness adjustment).</li>
+        <li><strong>Ultrasonic / Acoustic Sensor:</strong> Measures sound reflection distance (e.g. car parking sensors, robot obstacle avoidance).</li>
+      </ul>
+
+      <h3>B. The Crucial Role of Hardware Buffers</h3>
+      <div class="callout-ms">
+        📋 <strong>CAMBRIDGE MARK SCHEME POINT - Hardware Buffers:</strong><br>
+        A <strong>buffer</strong> is a temporary memory area (often in RAM) used when transferring data between components because:<br>
+        1. It <span class="ms-point">compensates for speed mismatches</span> between a fast device (e.g. CPU/RAM) and a slow peripheral device (e.g. Printer, Optical Drive, HDD) [1].<br>
+        2. It allows the fast processor to transfer a data block and immediately <span class="ms-point">continue executing other tasks without entering an idle wait state</span> [1].
+      </div>
+    </div>
+  
+  </section>
+
+  <section id="tab-matrices" class="tab-content">
+    <div class="card"><h2>📊 Key Matrices, Formulas &amp; Visuals — Chapter 03</h2>
+<div class="table-scroll"><table class="revision-table">
+<tr>
+          <th>Topic / Component</th>
+          <th>Must-Know Technical Keywords</th>
+          <th>Exam Application</th>
+        </tr>
+<tr>
+          <td><strong>Embedded System</strong></td>
+          <td><span class="kw-red">Dedicated single purpose</span>, microcontroller, firmware in ROM, real-time</td>
+          <td>Video doorbells, washing machines, car ECUs</td>
+        </tr>
+<tr>
+          <td><strong>DRAM</strong></td>
+          <td><span class="kw-red">Capacitor + transistor</span>, leaks charge, <span class="kw-green">periodic refresh required</span>, cheaper, dense</td>
+          <td>Main RAM memory</td>
+        </tr>
+<tr>
+          <td><strong>SRAM</strong></td>
+          <td><span class="kw-blue">Flip-flops</span>, <span class="kw-green">NO refresh required</span>, ultra-fast access time, expensive</td>
+          <td>CPU Cache (L1, L2, L3)</td>
+        </tr>
+<tr>
+          <td><strong>EEPROM</strong></td>
+          <td><span class="kw-green">Erased electrically in-circuit</span>, byte-by-byte, non-volatile</td>
+          <td>Flash drives, SSDs, BIOS firmware</td>
+        </tr>
+<tr>
+          <td><strong>Magnetic HDD</strong></td>
+          <td>Rotating platters, magnetic polarity, tracks and sectors, read/write heads</td>
+          <td>High-capacity bulk storage</td>
+        </tr>
+<tr>
+          <td><strong>Solid State (SSD)</strong></td>
+          <td>NAND flash, <span class="kw-blue">floating-gate transistors</span>, electron trapping, no moving parts</td>
+          <td>High-speed boot drives</td>
+        </tr>
+<tr>
+          <td><strong>Hardware Buffer</strong></td>
+          <td><span class="ms-point">Compensates for speed mismatch</span>, prevents CPU idle wait</td>
+          <td>Printer buffers, HDD write buffers</td>
+        </tr>
+</table></div>
+</div>
+  </section>
+
+  <section id="tab-traps" class="tab-content">
+    <div class="card"><h2>🚨 Examiner Traps &amp; Marking Case Studies — Chapter 03</h2>
+<div class="case-card">
+        <h3>Question: "Identify two disadvantages of using Dynamic RAM (DRAM) instead of Static RAM (SRAM)." [2 Marks]</h3>
+        <div>
+          <span class="score-badge badge-0">0 / 2 Marks:</span>
+          <p><em>"DRAM is dynamic so it changes all the time and is worse."</em></p>
+          <small style="color: #64748b;">(Examiner: Colloquial, meaningless repetition of the word dynamic. 0 marks).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-50">1 / 2 Marks:</span>
+          <p><em>"DRAM is slower than SRAM."</em></p>
+          <small style="color: #64748b;">(Examiner: Earns 1 mark for slower access time, but misses second point about charge refreshing/capacitors).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-100">2 / 2 Marks (Full Credit):</span>
+          <p><em>"1. DRAM requires continuous periodic charge refreshing because its capacitors leak charge [1].<br>2. DRAM has a significantly slower data access time compared to SRAM [1]."</em></p>
+        </div>
+      </div>
+<div class="case-card">
+        <h3>Question: "Give two differences between EPROM and EEPROM." [2 Marks]</h3>
+        <div>
+          <span class="score-badge badge-100">2 / 2 Marks (Full Credit):</span>
+          <p><em>"1. EPROM must be erased using Ultraviolet (UV) light through a quartz window, whereas EEPROM is erased electrically using voltage pulses [1].<br>2. EPROM must be removed from the circuit board and erased completely as a whole chip, whereas EEPROM can be erased in-circuit byte-by-byte or block-by-block [1]."</em></p>
+        </div>
+      </div>
+</div>
+  </section>
+
+  <section id="tab-flashcards" class="tab-content">
+    <div class="card">
+  <div class="fc-toolbar">
+    <div>
+      <h2 style="border:none;margin:0;padding:0;">⚡ Oral Flashcards &amp; Quick Drill (12 thẻ)</h2>
+      <div style="font-size:13px;color:#475569;">Bấm trực tiếp vào từng thẻ để tự kiểm tra phản xạ từ khóa Cambridge Mark Scheme.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="fc-btn" onclick="toggleAllFc(true)">👁️ Mở tất cả</button>
+      <button class="fc-btn" onclick="toggleAllFc(false)">🙈 Ẩn tất cả</button>
+    </div>
+  </div>
+  <div class="flashcard-grid">
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Embedded System</div>
+  <div class="fc-ans"><span class="kw-red">Dedicated single purpose</span>, microcontroller, firmware in ROM, real-time — Video doorbells, washing machines, car ECUs</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: DRAM</div>
+  <div class="fc-ans"><span class="kw-red">Capacitor + transistor</span>, leaks charge, <span class="kw-green">periodic refresh required</span>, cheaper, dense — Main RAM memory</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: SRAM</div>
+  <div class="fc-ans"><span class="kw-blue">Flip-flops</span>, <span class="kw-green">NO refresh required</span>, ultra-fast access time, expensive — CPU Cache (L1, L2, L3)</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: EEPROM</div>
+  <div class="fc-ans"><span class="kw-green">Erased electrically in-circuit</span>, byte-by-byte, non-volatile — Flash drives, SSDs, BIOS firmware</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Magnetic HDD</div>
+  <div class="fc-ans">Rotating platters, magnetic polarity, tracks and sectors, read/write heads — High-capacity bulk storage</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Solid State (SSD)</div>
+  <div class="fc-ans">NAND flash, <span class="kw-blue">floating-gate transistors</span>, electron trapping, no moving parts — High-speed boot drives</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Hardware Buffer</div>
+  <div class="fc-ans"><span class="ms-point">Compensates for speed mismatch</span>, prevents CPU idle wait — Printer buffers, HDD write buffers</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Storage Mechanism</div>
+  <div class="fc-ans">Stores data as electric charges in a <span class="kw-blue">single capacitor + transistor</span> — Stores data using flip-flops (4 to 6 transistors per bit)</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Charge Refreshing</div>
+  <div class="fc-ans"><span class="kw-red">Requires periodic charge refresh</span> (capacitors leak charge) — Does NOT require refreshing (retains state while powered)</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Access Speed</div>
+  <div class="fc-ans">Slower access time — Significantly faster access time</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Cost & Density</div>
+  <div class="fc-ans"><span class="ms-point">Much higher storage density per chip</span> & significantly cheaper — Lower storage density & more expensive per bit</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 03 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Primary Use Case</div>
+  <div class="fc-ans"><span class="highlight-term">Main Computer Memory (RAM)</span> — CPU Cache Memory (L1, L2, L3 Cache)</div>
+</div>
+</div>
+</div>
+  </section>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById(tabId);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+function toggleFc(card) {
+  card.classList.toggle('revealed');
+}
+function toggleAllFc(reveal) {
+  document.querySelectorAll('.flashcard').forEach(el => {
+    if (reveal) el.classList.add('revealed');
+    else el.classList.remove('revealed');
+  });
+}
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+</script>
+</body>
+</html>

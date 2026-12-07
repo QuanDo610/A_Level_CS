@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 24 Revision: Recursion (Đệ Quy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --primary-accent: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-cyan: #0284c7;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+body { padding: 20px 16px 48px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* CROSS-NAV BAR */
+.top-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 14px; font-size: 13px;
+}
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.nav-pill.primary { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+/* HEADER */
+header.rev-hero {
+  color: #ffffff; padding: 28px; border-radius: 14px; margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+header.rev-hero h1 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
+.meta-tag { background: rgba(255,255,255,0.18); padding: 4px 11px; border-radius: 6px; font-weight: 600; color: #ffffff; }
+
+/* 4-TAB NAVIGATION */
+.nav-tabs {
+  display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  position: sticky; top: 8px; z-index: 100;
+  background: rgba(248, 250, 252, 0.96); backdrop-filter: blur(8px);
+  padding: 8px 0; border-bottom: 1px solid #e2e8f0;
+}
+.tab-btn {
+  background: #ffffff; border: 1.5px solid #cbd5e1; padding: 10px 16px; border-radius: 9px;
+  font-weight: 700; cursor: pointer; transition: all 0.18s; color: #475569; font-size: 13.5px;
+}
+.tab-btn:hover { background: #f1f5f9; color: #0f172a; border-color: #94a3b8; }
+.tab-btn.active {
+  background: #2563eb; color: #ffffff; border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.2s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & TYPOGRAPHY */
+.card {
+  background: var(--card-bg); border-radius: 12px; padding: 22px 24px;
+  margin-bottom: 18px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title, .card h2 {
+  font-size: 18.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 14px;
+  border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px;
+}
+h3 { font-size: 15.5px; font-weight: 700; color: #0f172a; margin: 16px 0 8px; }
+h4 { font-size: 14.5px; font-weight: 700; color: #0369a1; margin: 14px 0 6px; }
+p { margin: 8px 0; color: #1e293b; }
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin-bottom: 5px; color: #1e293b; }
+
+/* HIGHLIGHTS & CALLOUTS */
+.kw-red { color: #dc2626; font-weight: 800; }
+.kw-green { color: #047857; font-weight: 800; }
+.kw-blue { color: #1d4ed8; font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+
+.callout, .callout-rule, .callout-trap, .callout-warn, .callout-ms, .warn-box, .tip-box, .key-box, .case-card, .kc-box {
+  border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 14px; color: #0f172a;
+}
+.callout { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 5px solid #0284c7; }
+.callout.concept { background: #faf5ff; border: 1px solid #ddd6fe; border-left: 5px solid #7c3aed; }
+.callout.exam-tip, .callout-trap, .callout-warn, .warn-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626; }
+.callout-rule, .key-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; }
+.callout-ms, .tip-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669; }
+.callout-title { font-weight: 800; margin-bottom: 6px; color: #0f172a; display: flex; align-items: center; gap: 6px; }
+.case-card, .kc-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; }
+
+.score-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+
+/* TABLES */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; border-radius: 8px; }
+table.revision-table, table.dark-table, table.data-table, table.review-table {
+  width: 100%; border-collapse: collapse; font-size: 13.5px; background: #ffffff;
+}
+table.revision-table th, table.dark-table th, table.data-table th, table.review-table th {
+  background: #1e293b; color: #ffffff; text-align: left; padding: 11px 13px; border: 1px solid #334155; font-weight: 700;
+}
+table.revision-table td, table.dark-table td, table.data-table td, table.review-table td {
+  padding: 10px 13px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a;
+}
+table.revision-table tr:nth-child(even), table.dark-table tr:nth-child(even), table.data-table tr:nth-child(even), table.review-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* CODE & INLINE */
+pre, .code-box, .code-block {
+  background: #0f172a !important; color: #f8fafc !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.8px; line-height: 1.55; padding: 14px 16px; border-radius: 8px;
+  overflow-x: auto; white-space: pre-wrap; margin: 10px 0; border: 1px solid #334155;
+}
+code, .inline {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: #f1f5f9; color: #0f172a; padding: 1px 6px; border-radius: 4px;
+  font-size: 12.5px; border: 1px solid #e2e8f0;
+}
+pre code, .code-box code { background: transparent; border: none; color: inherit; padding: 0; }
+
+/* SVGS & DIAGRAMS */
+.diagram-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center; }
+svg { max-width: 100%; height: auto; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.gate-card, .sim-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; color: #0f172a; }
+.gate-name { font-weight: 800; color: #1e3a8a; font-size: 15px; margin-bottom: 4px; }
+.gate-formula { font-family: 'JetBrains Mono', monospace; background: #eff6ff; color: #1d4ed8; padding: 3px 8px; border-radius: 5px; display: inline-block; font-size: 12.5px; margin: 4px 0; }
+.gate-desc { font-size: 13px; color: #334155; }
+
+/* INTERACTIVE FLASHCARDS (TAB 4) */
+.fc-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.fc-btn { background: #ffffff; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.fc-btn:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin: 10px 0; }
+.flashcard {
+  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 18px;
+  cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.flashcard:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(37,99,235,0.1); }
+.fc-tag { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #2563eb; }
+.fc-q { font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.45; }
+.fc-ans {
+  display: none; margin-top: 6px; padding: 12px 14px; border-radius: 8px;
+  background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; font-size: 13.5px; line-height: 1.55;
+}
+.flashcard.revealed { border-color: #059669; background: #f8fafc; }
+.flashcard.revealed .fc-ans { display: block; }
+.flashcard::after { content: "👆 Bấm để xem đáp án Mark Scheme"; font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: auto; }
+.flashcard.revealed::after { content: "✅ Đã mở đáp án (bấm lại để ẩn)"; color: #059669; }
+
+@media print {
+  .top-nav, .nav-tabs, .fc-toolbar { display: none !important; }
+  .tab-content { display: block !important; page-break-after: always; }
+  .fc-ans { display: block !important; }
+}
+@media (max-width: 640px) {
+  body { padding: 12px 10px 32px; }
+  header.rev-hero { padding: 20px; }
+  header.rev-hero h1 { font-size: 20px; }
+  .card { padding: 16px; }
+  .flashcard-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter24_Review_Recursion.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../exam/by_chapter/Chapter24_Exam_Recursion.html">📝 Chapter 24 Exam Bank</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html">‹ Ch 23</a>
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter25_Revision_Programming_Paradigms.html">Ch 25 ›</a>
+    </div>
+  </div>
+
+  <header class="rev-hero" style="background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);">
+    <h1>🧠 Chapter 24 Revision: Recursion (Đệ Quy)</h1>
+    <div class="hero-sub">Base Case, General Case, Winding/Unwinding trên Call Stack, Tail Recursion & Recursion vs Iteration</div>
+    <div class="header-meta">
+      <span class="meta-tag">Cambridge 9618 (A Level)</span>
+      <span class="meta-tag">Part 4 • Further Problem-Solving &amp; OOP</span>
+      <span class="meta-tag">4-Tab Unified Light Revision</span>
+      <span class="meta-tag">14 Flashcards</span>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab('tab-blueprint', this)">📘 1. Core Blueprint &amp; Keywords</button>
+    <button class="tab-btn" onclick="showTab('tab-matrices', this)">📊 2. Matrices, Formulas &amp; Visuals</button>
+    <button class="tab-btn" onclick="showTab('tab-traps', this)">🚨 3. Examiner Traps &amp; Case Studies</button>
+    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">⚡ 4. Oral Flashcards (14)</button>
+  </nav>
+
+  <section id="tab-blueprint" class="tab-content active">
+    
+  <div class="card">
+    <div class="card-title">Chapter 24: Recursion Core Framework</div>
+
+    <div class="callout concept">
+      <div class="callout-title">Definition &amp; The 3 Golden Rules of Recursion</div>
+      <ul>
+        <li><strong>Recursively Defined Subroutine:</strong> A function or procedure defined in terms of itself (calls itself).</li>
+        <li><strong>Rule 1 &mdash; Base Case:</strong> Provides a direct result without further recursion (terminates the call chain).</li>
+        <li><strong>Rule 2 &mdash; General Case:</strong> Calls itself with a reduced/modified input parameter.</li>
+        <li><strong>Rule 3 &mdash; Finite Convergence:</strong> Must approach and reach the base case in a finite number of calls; otherwise triggers infinite recursion &rarr; <strong>Stack Overflow</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Call Stack Mechanics (LIFO Stack Frames)</div>
+      <ul>
+        <li>Compiler must generate object code using a <strong>runtime stack</strong>.</li>
+        <li><strong>Winding (Call Phase):</strong> Each recursive call pushes a new <strong>Stack Frame</strong> storing the <em>return address</em> and <em>local variables / parameter values</em>.</li>
+        <li><strong>Unwinding (Return Phase):</strong> Once the base case returns, stack frames are <strong>popped</strong> in reverse (LIFO) order, restoring local variable states and passing return values upward until returning to the main program.</li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Classic Mathematical Recurrences (9618 Must-Know)</div>
+      <ul>
+        <li><strong>Factorial:</strong> $n! = n \times (n - 1)!$ with base case $0! = 1$.</li>
+        <li><strong>Exponentiation:</strong> $b^e = b \times b^{e-1}$ with base case $b^0 = 1$.</li>
+        <li><strong>Fibonacci:</strong> $F(n) = F(n - 1) + F(n - 2)$ with base cases $F(0) = 1, F(1) = 1$ (check exam definition carefully, as some define $F(0) = 0$).</li>
+        <li><strong>Denary to Binary (<code>X(n)</code>):</strong> Recurse on <code>n DIV 2</code> first, then output <code>n MOD 2</code> during unwinding.</li>
+      </ul>
+    </div>
+  </div>
+
+  </section>
+
+  <section id="tab-matrices" class="tab-content">
+    <div class="card"><h2>📊 Key Matrices, Formulas &amp; Visuals — Chapter 24</h2>
+<div class="card-title">High-Yield Comparative Matrices</div>
+<h4 style="color: #0369a1; margin: 12px 0 8px 0;">1. Recursion vs Iteration</h4>
+<div class="table-scroll">
+<table class="dark-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Recursion</th>
+          <th>Iteration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Termination</strong></td>
+          <td>Terminates when Base Case is met.</td>
+          <td>Terminates when Loop Condition becomes false.</td>
+        </tr>
+        <tr>
+          <td><strong>Memory Overhead</strong></td>
+          <td>High: $O(d)$ stack frames for recursion depth $d$; risk of Stack Overflow.</td>
+          <td>Low: $O(1)$ constant memory (reuses loop variables).</td>
+        </tr>
+        <tr>
+          <td><strong>CPU Overhead</strong></td>
+          <td>Slower due to repeated stack frame push/pop &amp; jumps.</td>
+          <td>Faster direct hardware loop branches.</td>
+        </tr>
+        <tr>
+          <td><strong>Code Readability</strong></td>
+          <td>Concise and natural for mathematical definitions, trees, and backtracking.</td>
+          <td>Can become verbose and complex for tree/graph traversals.</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+</div>
+  </section>
+
+  <section id="tab-traps" class="tab-content">
+    <div class="card"><h2>🚨 Examiner Traps &amp; Marking Case Studies — Chapter 24</h2>
+<div class="card-title">Top Cambridge Examiner Traps &amp; Common Pitfalls</div>
+<div class="callout exam-tip">
+      <div class="callout-title">Trap 1: Filling Unwinding Outputs Backwards Up a Trace Table</div>
+      <p><strong>Candidate Error:</strong> Going back up to earlier rows in a trace table to fill in the <code>OUTPUT</code> or <code>Result</code> column as recursive calls unwind.</p>
+      <p><strong>Correct Cambridge Answer:</strong> Always add <strong>new rows at the bottom</strong> of the trace table as calls unwind so the exact chronological order of outputs and returns is unmistakable.</p>
+    </div>
+<div class="callout exam-tip">
+      <div class="callout-title">Trap 2: Omitting "Return Address" When Explaining the Call Stack</div>
+      <p><strong>Candidate Error:</strong> Only stating that the stack stores "variables" during recursion.</p>
+      <p><strong>Correct Cambridge Answer:</strong> Explicitly state <strong>BOTH</strong> key items in a stack frame: (1) the <strong>return address</strong> and (2) the current values of <strong>local variables / parameters</strong> (plus return values when unwinding).</p>
+    </div>
+</div>
+  </section>
+
+  <section id="tab-flashcards" class="tab-content">
+    <div class="card">
+  <div class="fc-toolbar">
+    <div>
+      <h2 style="border:none;margin:0;padding:0;">⚡ Oral Flashcards &amp; Quick Drill (14 thẻ)</h2>
+      <div style="font-size:13px;color:#475569;">Bấm trực tiếp vào từng thẻ để tự kiểm tra phản xạ từ khóa Cambridge Mark Scheme.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="fc-btn" onclick="toggleAllFc(true)">👁️ Mở tất cả</button>
+      <button class="fc-btn" onclick="toggleAllFc(false)">🙈 Ẩn tất cả</button>
+    </div>
+  </div>
+  <div class="flashcard-grid">
+<div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 24 &bull; Rules</span>
+        <div class="fc-q">What are the 3 rules every recursive subroutine must obey?</div>
+        <div class="fc-ans">1. Must have a <strong>base case</strong> (stopping condition).<br>2. Must have a <strong>general case</strong> (calls itself).<br>3. Must reach the base case after a <strong>finite number of calls</strong>.</div>
+      </div>
+<div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 24 &bull; Stack</span>
+        <div class="fc-q">What two essential items are stored inside each Stack Frame?</div>
+        <div class="fc-ans">1. The <strong>return address</strong> (where execution resumes).<br>2. The current values of <strong>local variables and parameters</strong> for that call.</div>
+      </div>
+<div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 24 &bull; Winding</span>
+        <div class="fc-q">What happens if <code>OUTPUT n</code> is moved AFTER the recursive call in <code>CountDownFrom(3)</code>?</div>
+        <div class="fc-ans">The output reverses from <code>3, 2, 1, 0</code> to <code>0, 1, 2, 3</code>, because statements after the recursive call only run as the stack frames <strong>unwind</strong> (LIFO).</div>
+      </div>
+<div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 24 &bull; Trade-off</span>
+        <div class="fc-q">Give 1 advantage and 1 disadvantage of recursion over iteration.</div>
+        <div class="fc-ans"><strong>Advantage:</strong> Shorter, more elegant code matching mathematical/tree definitions.<br><strong>Disadvantage:</strong> Higher RAM/CPU overhead from pushing stack frames; risk of Stack Overflow.</div>
+      </div>
+</div>
+<h3>Supplemental Quick-Check Cards</h3>
+<div class="flashcard-grid">
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 24 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Termination</div>
+  <div class="fc-ans">Terminates when Base Case is met. — Terminates when Loop Condition becomes false.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 24 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Memory Overhead</div>
+  <div class="fc-ans">High: $O(d)$ stack frames for recursion depth $d$; risk of Stack Overflow. — Low: $O(1)$ constant memory (reuses loop variables).</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 24 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: CPU Overhead</div>
+  <div class="fc-ans">Slower due to repeated stack frame push/pop &amp; jumps. — Faster direct hardware loop branches.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 24 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Code Readability</div>
+  <div class="fc-ans">Concise and natural for mathematical definitions, trees, and backtracking. — Can become verbose and complex for tree/graph traversals.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 24 • Past Paper Drill</div>
+  <div class="fc-q">Q1: Explain the role of the stack in the execution of a recursive function such as Power(Base, Exponent) . [3 marks]</div>
+  <div class="fc-ans"><p><strong>Examiner Mark Scheme (Any 3, 1 mark each):</strong></p>
+      <ul style="margin-left: 20px;">
+        <li>Each time the function calls itself, a new <strong>stack frame</strong> is pushed onto the call stack. [1]</li>
+        <li>Each stack frame stores the <strong>return address</strong> (where to resume) and the current values of <strong>local variables / parameters</strong> (<code>Base</code>, <code>Exponent</code>, <code>Result</code>). [1]</li>
+        <li>Because the stack operates in <strong>LIFO</strong> order, once the base case is reached, frames are popped off one by one in reverse order, restoring previous variable values and passing return values back to unwind the calls. [1]</li>
+      </ul></div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 24 • Past Paper Drill</div>
+  <div class="fc-q">Q2: Trace the recursive procedure X(19) from Task 24.02 and state its purpose. [4 marks]</div>
+  <div class="fc-ans"><p><strong>Procedure Reminder:</strong> <code>IF (n = 0) OR (n = 1) THEN OUTPUT n ELSE CALL X(n DIV 2); OUTPUT (n MOD 2) ENDIF</code></p>
+      <ol style="margin-left: 20px; margin-top: 6px;">
+        <li><code>X(19)</code> calls <code>X(9)</code>, remembers to output <code>19 MOD 2 = 1</code> on unwind.</li>
+        <li><code>X(9)</code> calls <code>X(4)</code>, remembers to output <code>9 MOD 2 = 1</code> on unwind.</li>
+        <li><code>X(4)</code> calls <code>X(2)</code>, remembers to output <code>4 MOD 2 = 0</code> on unwind.</li>
+        <li><code>X(2)</code> calls <code>X(1)</code>, remembers to output <code>2 MOD 2 = 0</code> on unwind.</li>
+        <li><code>X(1)</code> hits base case &rarr; outputs <strong>1</strong>.</li>
+        <li>Unwinding outputs: <strong>0</strong>, then <strong>0</strong>, then <strong>1</strong>, then <strong>1</strong>.</li>
+      </ol>
+      <p style="margin-top: 8px;"><strong>Final Output:</strong> <code>10011</code> [2 marks]. <strong>Purpose:</strong> Converts a positive denary (base-10) integer into its <strong>binary (base-2)</strong> representation [2 marks].</p></div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 24 • Past Paper Drill</div>
+  <div class="fc-q">Q3: Consider Fibonacci(n) : Line 02 IF (n = 0) OR (n = 1) THEN Result &larr; 1 , Line 06 Result &larr; Fibonacci(n - 1) + Fibonacci(n - 2) . Identify base/general cases and evaluate Fibonacci(4) . [5 marks]</div>
+  <div class="fc-ans"><ul style="margin-left: 20px;">
+        <li><strong>Base Case:</strong> Line 02–04 (<code>IF (n = 0) OR (n = 1) THEN Result &larr; 1</code>). [1 mark]</li>
+        <li><strong>General Case:</strong> Line 06 (<code>Result &larr; Fibonacci(n - 1) + Fibonacci(n - 2)</code>). [1 mark]</li>
+        <li><strong>Dry-Run Expansion of <code>Fibonacci(4)</code>:</strong> [3 marks]
+          <ul>
+            <li><code>Fib(4) = Fib(3) + Fib(2)</code></li>
+            <li><code>Fib(3) = Fib(2) + Fib(1) = (Fib(1) + Fib(0)) + 1 = (1 + 1) + 1 = 3</code></li>
+            <li><code>Fib(2) = Fib(1) + Fib(0) = 1 + 1 = 2</code></li>
+            <li>Therefore, <code>Fib(4) = 3 + 2 = <strong>5</strong></code>.</li>
+          </ul>
+        </li>
+      </ul></div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 24 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: 1 (Call 1)</div>
+  <div class="fc-ans"><code>CountUpTo(3)</code> — TRUE — Pause &rarr; Call <code>CountUpTo(2)</code> —</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 24 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: 2 (Call 2)</div>
+  <div class="fc-ans"><code>CountUpTo(2)</code> — TRUE — Pause &rarr; Call <code>CountUpTo(1)</code> —</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 24 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: 3 (Call 3)</div>
+  <div class="fc-ans"><code>CountUpTo(1)</code> — TRUE — Pause &rarr; Call <code>CountUpTo(0)</code> —</div>
+</div>
+</div>
+</div>
+  </section>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById(tabId);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+function toggleFc(card) {
+  card.classList.toggle('revealed');
+}
+function toggleAllFc(reveal) {
+  document.querySelectorAll('.flashcard').forEach(el => {
+    if (reveal) el.classList.add('revealed');
+    else el.classList.remove('revealed');
+  });
+}
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+</script>
+</body>
+</html>

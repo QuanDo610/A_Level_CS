@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 16 Revision: Advanced Data Representation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --primary-accent: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-cyan: #0284c7;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+body { padding: 20px 16px 48px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* CROSS-NAV BAR */
+.top-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 14px; font-size: 13px;
+}
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.nav-pill.primary { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+/* HEADER */
+header.rev-hero {
+  color: #ffffff; padding: 28px; border-radius: 14px; margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+header.rev-hero h1 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
+.meta-tag { background: rgba(255,255,255,0.18); padding: 4px 11px; border-radius: 6px; font-weight: 600; color: #ffffff; }
+
+/* 4-TAB NAVIGATION */
+.nav-tabs {
+  display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  position: sticky; top: 8px; z-index: 100;
+  background: rgba(248, 250, 252, 0.96); backdrop-filter: blur(8px);
+  padding: 8px 0; border-bottom: 1px solid #e2e8f0;
+}
+.tab-btn {
+  background: #ffffff; border: 1.5px solid #cbd5e1; padding: 10px 16px; border-radius: 9px;
+  font-weight: 700; cursor: pointer; transition: all 0.18s; color: #475569; font-size: 13.5px;
+}
+.tab-btn:hover { background: #f1f5f9; color: #0f172a; border-color: #94a3b8; }
+.tab-btn.active {
+  background: #2563eb; color: #ffffff; border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.2s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & TYPOGRAPHY */
+.card {
+  background: var(--card-bg); border-radius: 12px; padding: 22px 24px;
+  margin-bottom: 18px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title, .card h2 {
+  font-size: 18.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 14px;
+  border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px;
+}
+h3 { font-size: 15.5px; font-weight: 700; color: #0f172a; margin: 16px 0 8px; }
+h4 { font-size: 14.5px; font-weight: 700; color: #0369a1; margin: 14px 0 6px; }
+p { margin: 8px 0; color: #1e293b; }
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin-bottom: 5px; color: #1e293b; }
+
+/* HIGHLIGHTS & CALLOUTS */
+.kw-red { color: #dc2626; font-weight: 800; }
+.kw-green { color: #047857; font-weight: 800; }
+.kw-blue { color: #1d4ed8; font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+
+.callout, .callout-rule, .callout-trap, .callout-warn, .callout-ms, .warn-box, .tip-box, .key-box, .case-card, .kc-box {
+  border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 14px; color: #0f172a;
+}
+.callout { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 5px solid #0284c7; }
+.callout.concept { background: #faf5ff; border: 1px solid #ddd6fe; border-left: 5px solid #7c3aed; }
+.callout.exam-tip, .callout-trap, .callout-warn, .warn-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626; }
+.callout-rule, .key-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; }
+.callout-ms, .tip-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669; }
+.callout-title { font-weight: 800; margin-bottom: 6px; color: #0f172a; display: flex; align-items: center; gap: 6px; }
+.case-card, .kc-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; }
+
+.score-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+
+/* TABLES */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; border-radius: 8px; }
+table.revision-table, table.dark-table, table.data-table, table.review-table {
+  width: 100%; border-collapse: collapse; font-size: 13.5px; background: #ffffff;
+}
+table.revision-table th, table.dark-table th, table.data-table th, table.review-table th {
+  background: #1e293b; color: #ffffff; text-align: left; padding: 11px 13px; border: 1px solid #334155; font-weight: 700;
+}
+table.revision-table td, table.dark-table td, table.data-table td, table.review-table td {
+  padding: 10px 13px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a;
+}
+table.revision-table tr:nth-child(even), table.dark-table tr:nth-child(even), table.data-table tr:nth-child(even), table.review-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* CODE & INLINE */
+pre, .code-box, .code-block {
+  background: #0f172a !important; color: #f8fafc !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.8px; line-height: 1.55; padding: 14px 16px; border-radius: 8px;
+  overflow-x: auto; white-space: pre-wrap; margin: 10px 0; border: 1px solid #334155;
+}
+code, .inline {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: #f1f5f9; color: #0f172a; padding: 1px 6px; border-radius: 4px;
+  font-size: 12.5px; border: 1px solid #e2e8f0;
+}
+pre code, .code-box code { background: transparent; border: none; color: inherit; padding: 0; }
+
+/* SVGS & DIAGRAMS */
+.diagram-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center; }
+svg { max-width: 100%; height: auto; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.gate-card, .sim-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; color: #0f172a; }
+.gate-name { font-weight: 800; color: #1e3a8a; font-size: 15px; margin-bottom: 4px; }
+.gate-formula { font-family: 'JetBrains Mono', monospace; background: #eff6ff; color: #1d4ed8; padding: 3px 8px; border-radius: 5px; display: inline-block; font-size: 12.5px; margin: 4px 0; }
+.gate-desc { font-size: 13px; color: #334155; }
+
+/* INTERACTIVE FLASHCARDS (TAB 4) */
+.fc-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.fc-btn { background: #ffffff; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.fc-btn:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin: 10px 0; }
+.flashcard {
+  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 18px;
+  cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.flashcard:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(37,99,235,0.1); }
+.fc-tag { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #2563eb; }
+.fc-q { font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.45; }
+.fc-ans {
+  display: none; margin-top: 6px; padding: 12px 14px; border-radius: 8px;
+  background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; font-size: 13.5px; line-height: 1.55;
+}
+.flashcard.revealed { border-color: #059669; background: #f8fafc; }
+.flashcard.revealed .fc-ans { display: block; }
+.flashcard::after { content: "👆 Bấm để xem đáp án Mark Scheme"; font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: auto; }
+.flashcard.revealed::after { content: "✅ Đã mở đáp án (bấm lại để ẩn)"; color: #059669; }
+
+@media print {
+  .top-nav, .nav-tabs, .fc-toolbar { display: none !important; }
+  .tab-content { display: block !important; page-break-after: always; }
+  .fc-ans { display: block !important; }
+}
+@media (max-width: 640px) {
+  body { padding: 12px 10px 32px; }
+  header.rev-hero { padding: 20px; }
+  header.rev-hero h1 { font-size: 20px; }
+  .card { padding: 16px; }
+  .flashcard-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter16_Review_Data_Representation.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../exam/by_chapter/Chapter16_Exam_Advanced_Data_Representation.html">📝 Chapter 16 Exam Bank</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter15_Revision_Software_Development_and_Testing.html">‹ Ch 15</a>
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter17_Revision_Advanced_Communication_and_Protocols.html">Ch 17 ›</a>
+    </div>
+  </div>
+
+  <header class="rev-hero" style="background: linear-gradient(135deg, #312e81 0%, #6d28d9 100%);">
+    <h1>🧠 Chapter 16 Revision: Advanced Data Representation</h1>
+    <div class="hero-sub">User-defined Types (Enum, Pointer, Set), Tổ chức File & Số thực dấu phẩy động 2's Comp</div>
+    <div class="header-meta">
+      <span class="meta-tag">Cambridge 9618 (A Level)</span>
+      <span class="meta-tag">Paper 3 • Advanced Theory</span>
+      <span class="meta-tag">4-Tab Unified Light Revision</span>
+      <span class="meta-tag">14 Flashcards</span>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab('tab-blueprint', this)">📘 1. Core Blueprint &amp; Keywords</button>
+    <button class="tab-btn" onclick="showTab('tab-matrices', this)">📊 2. Matrices, Formulas &amp; Visuals</button>
+    <button class="tab-btn" onclick="showTab('tab-traps', this)">🚨 3. Examiner Traps &amp; Case Studies</button>
+    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">⚡ 4. Oral Flashcards (14)</button>
+  </nav>
+
+  <section id="tab-blueprint" class="tab-content active">
+    
+    <div class="card">
+      <h2>Chapter 16: Advanced Data Representation & Floating-Point</h2>
+      
+      <div class="key-box">
+        <strong>1. User-Defined Data Types:</strong>
+        <br>• <strong>Non-Composite Types:</strong> Do not reference other data types.
+        <br>&nbsp;&nbsp;- <em>Enumerated Type:</em> Explicit list of ordered ordinal values (e.g. <code>TYPE TSeason = (Spring, Summer, Autumn, Winter)</code>). Restricts assignment to allowed states, preventing logic errors.
+        <br>&nbsp;&nbsp;- <em>Pointer Type:</em> Variable holding a memory address (e.g. <code>TYPE TNodePtr = ^TNode</code>). Essential for dynamic linked structures.
+        <br>• <strong>Composite Types:</strong> Constructed from other data types.
+        <br>&nbsp;&nbsp;- <em>Record:</em> Multi-field structure with differing types (e.g. <code>TYPE TStudent ... ENDTYPE</code>).
+        <br>&nbsp;&nbsp;- <em>Set:</em> Collection of distinct values with set operations (Union, Intersection, Difference, Membership <code>IN</code>).
+      </div>
+
+      <div class="key-box">
+        <strong>2. File Organisation vs Access Methods:</strong>
+        <div class="table-scroll">
+<table class="revision-table" style="margin-top: 10px;">
+          <tr>
+            <th>Organisation</th>
+            <th>Storage Layout</th>
+            <th>Access Method</th>
+            <th>Key Advantage</th>
+          </tr>
+          <tr>
+            <td><strong>Serial</strong></td>
+            <td>Chronological arrival order (no sorting)</td>
+            <td>Serial only (start to finish)</td>
+            <td>Fast appending for audit logs and batch transaction queues.</td>
+          </tr>
+          <tr>
+            <td><strong>Sequential</strong></td>
+            <td>Sorted logically by Primary Key</td>
+            <td>Sequential (start to finish)</td>
+            <td>Optimal for periodic 100% batch processing (e.g. monthly payroll).</td>
+          </tr>
+          <tr>
+            <td><strong>Indexed Sequential</strong></td>
+            <td>Sorted by Key with separate Index table</td>
+            <td>Sequential OR Direct via Index</td>
+            <td>Fast individual record search via index while retaining batch sequential efficiency.</td>
+          </tr>
+          <tr>
+            <td><strong>Direct / Random</strong></td>
+            <td>Calculated physical address via Hashing</td>
+            <td>Direct access via Key hashing</td>
+            <td>Instant $O(1)$ real-time lookup (airline/hotel reservation systems).</td>
+          </tr>
+        </table>
+</div>
+        <p style="margin-top: 8px;"><em>Hashing Collisions:</em> Handled via <strong>Open Addressing (Linear Probing)</strong>, <strong>Chaining</strong>, or a <strong>Separate Overflow Area</strong>.</p>
+      </div>
+
+      <div class="key-box">
+        <strong>3. Floating-Point Numbers & Normalisation:</strong>
+        <br>• Value $= \text{Mantissa} \times 2^{\text{Exponent}}$, where both are in Two's Complement.
+        <br>• <strong>Normalisation Rule:</strong>
+        <br>&nbsp;&nbsp;- Positive Number: Mantissa starts with <strong><code>01</code></strong> ($0.1\dots_2$).
+        <br>&nbsp;&nbsp;- Negative Number: Mantissa starts with <strong><code>10</code></strong> ($1.0\dots_2$).
+        <br>• <strong>Benefits:</strong>
+        <br>&nbsp;&nbsp;1. Maximises precision (accuracy) by removing redundant leading sign bits.
+        <br>&nbsp;&nbsp;2. Ensures a unique 1-to-1 binary representation for every non-zero real number.
+        <br>• <strong>Trade-Off:</strong>
+        <br>&nbsp;&nbsp;- More Mantissa bits $\to$ Higher precision, smaller range.
+        <br>&nbsp;&nbsp;- More Exponent bits $\to$ Larger range, lower precision.
+      </div>
+    </div>
+  
+  </section>
+
+  <section id="tab-matrices" class="tab-content">
+    <div class="card"><h2>📊 Key Matrices, Formulas &amp; Visuals — Chapter 16</h2>
+<h3>2. Normalisation Quick Reference</h3>
+<div class="table-scroll">
+<table class="revision-table">
+        <tr>
+          <th>Number Type</th>
+          <th>Sign Bit</th>
+          <th>Next Bit</th>
+          <th>Starting Bits</th>
+          <th>Why this specific pattern?</th>
+        </tr>
+        <tr>
+          <td><strong>Positive Normalised</strong></td>
+          <td><code>0</code> (Positive)</td>
+          <td><code>1</code></td>
+          <td><strong><code>01</code></strong></td>
+          <td>$0.1_2$ represents the largest possible positive fraction between $0.5$ and $1.0$.</td>
+        </tr>
+        <tr>
+          <td><strong>Negative Normalised</strong></td>
+          <td><code>1</code> (Negative)</td>
+          <td><code>0</code></td>
+          <td><strong><code>10</code></strong></td>
+          <td>$1.0_2$ has weight $-1$, representing values between $-1.0$ and $-0.5$.</td>
+        </tr>
+      </table>
+</div>
+</div>
+  </section>
+
+  <section id="tab-traps" class="tab-content">
+    <div class="card"><h2>🚨 Examiner Traps &amp; Marking Case Studies — Chapter 16</h2>
+<div class="warn-box">
+        <strong>Trap 1: Confusing File Organisation with File Access</strong><br>
+        • <em>Mistake:</em> Writing "Direct file access" when asked to name the "File organisation".<br>
+        • <em>Correction:</em> Organisation is <strong>Direct (or Random) File Organisation</strong>. Access is <strong>Direct Access</strong>.
+      </div>
+<div class="warn-box">
+        <strong>Trap 2: Normalising Negative Numbers Incorrectly</strong><br>
+        • <em>Mistake:</em> Forgetting that a normalised negative number must start with <code>10</code> and accidentally leaving it as <code>11</code>.<br>
+        • <em>Correction:</em> A mantissa starting with <code>11</code> has redundant sign bits (unnormalised)! Shift left and decrement exponent until it starts with <code>10</code>.
+      </div>
+<div class="warn-box">
+        <strong>Trap 5: Confusing Underflow with Overflow</strong><br>
+        • <em>Mistake:</em> Calling a very tiny number like $0.000000000001$ an overflow.<br>
+        • <em>Correction:</em> A number too large in magnitude to fit is <strong>Overflow</strong>. A number too tiny (too close to zero) to be represented with negative exponents is <strong>Underflow</strong>.
+      </div>
+</div>
+  </section>
+
+  <section id="tab-flashcards" class="tab-content">
+    <div class="card">
+  <div class="fc-toolbar">
+    <div>
+      <h2 style="border:none;margin:0;padding:0;">⚡ Oral Flashcards &amp; Quick Drill (14 thẻ)</h2>
+      <div style="font-size:13px;color:#475569;">Bấm trực tiếp vào từng thẻ để tự kiểm tra phản xạ từ khóa Cambridge Mark Scheme.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="fc-btn" onclick="toggleAllFc(true)">👁️ Mở tất cả</button>
+      <button class="fc-btn" onclick="toggleAllFc(false)">🙈 Ẩn tất cả</button>
+    </div>
+  </div>
+  <div class="flashcard-grid">
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Oral Q&amp;A Drill (Bấm để lật đáp án)</div>
+  <div class="fc-q">What is an enumerated data type and why use it?</div>
+  <div class="fc-ans"><strong>Mark Scheme Answer:</strong> An enumerated data type is a non-composite user-defined type formed by an ordered list of named discrete values.<br>
+        <strong>Benefit:</strong> Enhances program clarity and self-documentation, while strict compiler type checking prevents accidental assignment of invalid out-of-range values.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Oral Q&amp;A Drill (Bấm để lật đáp án)</div>
+  <div class="fc-q">How does direct access locate a record in a file?</div>
+  <div class="fc-ans"><strong>Mark Scheme Answer:</strong> The record's primary key is passed to a mathematical <strong>hashing function</strong>, which calculates the exact physical record address directly, allowing instant retrieval without searching previous records.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Oral Q&amp;A Drill (Bấm để lật đáp án)</div>
+  <div class="fc-q">Why must a floating-point number be normalised? (2 Marks)</div>
+  <div class="fc-ans"><strong>Mark Scheme Answer:</strong><br>
+        1. It maximizes the precision / accuracy of the represented number by using the maximum number of significant fractional bits.<br>
+        2. It ensures that every non-zero real number has a unique single binary representation.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Oral Q&amp;A Drill (Bấm để lật đáp án)</div>
+  <div class="fc-q">What is the purpose of CSMA/CD in an Ethernet network?</div>
+  <div class="fc-ans"><strong>Mark Scheme Answer:</strong> It regulates access to a shared transmission medium, detecting simultaneous transmissions (collisions), broadcasting a jam signal to abort transmission, and scheduling retransmissions after random delays.</div>
+</div>
+</div>
+<h3>Supplemental Quick-Check Cards</h3>
+<div class="flashcard-grid">
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Positive Normalised</div>
+  <div class="fc-ans"><code>0</code> (Positive) — 1 — 01 — $0.1_2$ represents the largest possible positive fraction between $0.5$ and $1.0$.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Negative Normalised</div>
+  <div class="fc-ans"><code>1</code> (Negative) — 0 — 10 — $1.0_2$ has weight $-1$, representing values between $-1.0$ and $-0.5$.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Serial</div>
+  <div class="fc-ans">Chronological arrival order (no sorting) — Serial only (start to finish) — Fast appending for audit logs and batch transaction queues.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Sequential</div>
+  <div class="fc-ans">Sorted logically by Primary Key — Sequential (start to finish) — Optimal for periodic 100% batch processing (e.g. monthly payroll).</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Indexed Sequential</div>
+  <div class="fc-ans">Sorted by Key with separate Index table — Sequential OR Direct via Index — Fast individual record search via index while retaining batch sequential efficiency.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Direct / Random</div>
+  <div class="fc-ans">Calculated physical address via Hashing — Direct access via Key hashing — Instant $O(1)$ real-time lookup (airline/hotel reservation systems).</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Non-Composite: Enumerated Type</div>
+  <div class="fc-ans">A discrete, ordered list of identifiers (values). Variables of this type can only hold one of the values explicitly declared in the definition. — <div class="code-box">TYPE TSeason = (Spring, Summer, Autumn, Winter)
+TYPE TDay = (Mon, Tue, Wed, Thu, Fri, Sat, Sun)
+
+DECLARE CurrentSeason : TSeason
+CurrentSeason ← Summer</div>
+          <em>Note:</em> Values are ordinal (have an implied sequence order), but cannot be manipulated with direct arithmetic (e.g. cannot do <code>Summer + 1</code> in standard pseudocode).</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Non-Composite: Pointer Type</div>
+  <div class="fc-ans">A variable that stores the <strong>memory address</strong> of an object or data item rather than the value itself. — <div class="code-box">TYPE TItemPointer = ^INTEGER
+DECLARE Ptr : TItemPointer</div>
+          Used to construct dynamic data structures such as linked lists, binary trees, and dynamic graphs.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Composite: Record Type</div>
+  <div class="fc-ans">A collection of related fields (elements) which can be of <strong>different data types</strong> grouped under a single identifier. — <div class="code-box">TYPE TStudent
+  DECLARE StudentID : STRING
+  DECLARE FullName  : STRING
+  DECLARE Mark      : REAL
+  DECLARE IsActive  : BOOLEAN
+ENDTYPE
+
+DECLARE NewStudent : TStudent
+NewStudent.StudentID ← "ST1024"</div></div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 16 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Composite: Set Type</div>
+  <div class="fc-ans">A collection of distinct elements of the same base type with no duplicates, supporting mathematical set operations (union $\cup$, intersection $\cap$, difference $-$, membership test <code>IN</code>). — <div class="code-box">TYPE TLetterSet = SET OF CHAR
+DECLARE Vowels : TLetterSet
+Vowels ← ['A', 'E', 'I', 'O', 'U']
+
+IF 'E' IN Vowels THEN
+  OUTPUT "Vowel detected"
+ENDIF</div></div>
+</div>
+</div>
+</div>
+  </section>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById(tabId);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+function toggleFc(card) {
+  card.classList.toggle('revealed');
+}
+function toggleAllFc(reveal) {
+  document.querySelectorAll('.flashcard').forEach(el => {
+    if (reveal) el.classList.add('revealed');
+    else el.classList.remove('revealed');
+  });
+}
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+</script>
+</body>
+</html>

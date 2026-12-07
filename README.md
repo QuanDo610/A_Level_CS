@@ -20,20 +20,20 @@
 ## 🗂️ Cấu Trúc Dự Án & Giao Diện Left Slidebar (`index.html`)
 
 1. **`index.html` — Dashboard với Left Slidebar Menu & Embedded Reader:**
-   - **Slidebar Menu bên trái** đóng/mở linh hoạt (hỗ trợ cả Desktop full-screen giảng dạy & Mobile drawer), phân cấp rõ các mục: **Chapter Reviews**, **Revisions & Labs**, **Bài Thi Exam**, **Báo Cáo Chấm Bài**, **Kho Đề & Python**, kèm danh sách **Mở Nhanh Bài Giảng (Ch 1–27)**.
+   - **Slidebar Menu bên trái** đóng/mở linh hoạt (hỗ trợ cả Desktop full-screen giảng dạy & Mobile drawer), phân cấp 6 khu vực rõ ràng: **Chapter Reviews (28)**, **Chapter Revisions (27 — P1–P4)**, **Bài Thi Exam (27 đề theo chương + 30 Mocks/Legacy)**, **Labs, Simulators & Bài Tập (15)**, **Báo Cáo Chấm Bài (20)**, **Kho Đề & Python**, kèm danh sách **Mở Nhanh Chương 1–27** (chuyển đổi tức thì 3 chế độ Review / Revision / Đề chương).
    - **Embedded Reader:** Mở bài giảng, Revision, Đề thi hoặc Báo cáo ngay cạnh thanh Slidebar với nút chuyển **Bài trước / Bài kế tiếp**.
    - Biểu đồ phong độ qua **20 đợt kiểm tra**, tìm kiếm tức thì (`/`), chế độ Sáng/Tối (Light/Dark Mode) và trình đọc Markdown/TXT tích hợp.
 2. **[`chapter_reviews/`](./chapter_reviews/) — Bài Giảng Chuyên Sâu Từng Chương (28 bài HTML):**
-   - Bao phủ toàn bộ từ **Chapter 1** đến **Chapter 27** theo sát SGK Cambridge 9618, đã chuẩn hóa font `Inter`/`JetBrains Mono`, độ tương phản WCAG, bảng cuộn ngang responsive và sơ đồ SVG rõ nét.
-3. **[`revisions/`](./revisions/) & [`practice/`](./practice/) — Master Revisions & Phòng Lab Tương Tác (27 tài liệu):**
-   - 14 bộ Master Revision theo cặp chương (Ch 1–2 đến Ch 26–27) + Đại cẩm nang Paper 3.
-   - Trình mô phỏng **SQL Sandbox**, **CPU/RAM Assembly Trace Simulator**, **Structure Charts Visualizer**, **Pseudocode vs Python Guide** và **Flashcards vấn đáp Mark Scheme**.
-4. **[`exam/`](./exam/) — Phòng Luyện Đề Thi Bấm Giờ (30 đề HTML):**
-   - 14 đề Master Exam theo chương (Ch 1–2 đến Ch 26–27).
-   - 9 đề Daily & Homework Full Mock chuẩn 75 Marks.
-   - 7 đề đặc biệt: Grand Mock P1/P2, Grand Master Hardest Questions P1/P2, Special Trace Workout & Paper 3 Master Revision (2026 Series).
-5. **[`MaiDangThanh/reports/`](./MaiDangThanh/reports/) & Trackers — Báo Cáo Chấm Bài Chi Tiết (20 đợt):**
+   - Bao phủ toàn bộ từ **Chapter 1** đến **Chapter 27** theo sát SGK Cambridge 9618, chia đều theo **Paper 1–4**, chuẩn hóa font `Inter`/`JetBrains Mono`, độ tương phản WCAG, bảng cuộn ngang responsive và sơ đồ SVG rõ nét.
+3. **[`revisions/by_chapter/`](./revisions/by_chapter/) — Chapter Revisions Riêng Từng Chương (27 bộ 4-Tab Light Theme):**
+   - Tách toàn bộ từ **Chapter 01** đến **Chapter 27** (chia theo **Paper 1–4** y hệt Chapter Reviews), thống nhất 100% giao diện Sáng học thuật với 4 tab chuẩn: **Core Blueprint & Keywords**, **Matrices/Formulas/Visuals**, **Examiner Traps & Case Studies**, và **Oral Flashcards** tương tác. Các file gốc theo cặp chương cũ vẫn được giữ nguyên tại [`revisions/`](./revisions/).
+4. **[`exam/by_chapter/`](./exam/by_chapter/) & [`exam/`](./exam/) — Kho Đề Theo Từng Chương (27 đề) & Full Mocks (30 đề):**
+   - **27 Đề Kho Câu Hỏi Theo Chương (Ch 01–Ch 27):** Gom toàn bộ **886 câu hỏi Past Papers (2021–2026)** khớp **100% Mark Scheme chính thức**, tích hợp bộ lọc Năm/Paper, tìm kiếm từ khóa, bấm giờ, tự lưu bài làm, xuất `.txt` và mở trang QP/MS PDF gốc.
+   - **30 Đề Thi Tổng Hợp & Cặp Chương Cũ (`exam/`):** 9 Daily & Homework Full Mocks (75 Marks), 7 Grand Master / Paper 3 2026 Series / Trace Workout, và 14 đề cặp chương đã chấm điểm.
+5. **[`practice/`](./practice/) — Labs, Simulators, Bài Tập & Playbooks (15 tài liệu):**
+   - Tách riêng khỏi Revision: trình mô phỏng **SQL Sandbox**, **CPU/RAM Assembly Trace Simulator**, **Structure Charts Visualizer**, **Pseudocode vs Python Lab**, **10 SQL Drills**, **Thần Chú & Dàn Ý Ch 26–27** và **Flashcards Barem 9618**.
+6. **[`MaiDangThanh/reports/`](./MaiDangThanh/reports/) & Trackers — Báo Cáo Chấm Bài Chi Tiết (20 đợt):**
    - Báo cáo đồ họa HTML & bản chấm giám khảo `.txt` cho từng lần nộp bài (tới 07/12/2026).
    - [`AS_9618_Progress_Tracker.md`](./AS_9618_Progress_Tracker.md) & [`AS_9618_Exam_Practice_and_Error_Tracker.md`](./AS_9618_Exam_Practice_and_Error_Tracker.md).
-6. **[`python/`](./python/), [`book/`](./book/), [`question paper & mark scheme/`](./question%20paper%20%26%20mark%20scheme/) & [`question_bank/`](./question_bank/):**
-   - Python Learning Hub (Paper 4), trọn bộ SGK tách lẻ 29 chương PDF, 248 đề thi & đáp án chính thức Cambridge (2021–2026) và ngân hàng câu hỏi JSON/Markdown.
+7. **[`python/`](./python/), [`book/`](./book/), [`question paper & mark scheme/`](./question%20paper%20%26%20mark%20scheme/) & [`question_bank/`](./question_bank/):**
+   - Python Learning Hub (Paper 4), SGK 29 chương PDF, 248 đề thi & đáp án chính thức (2021–2026), chỉ mục [`questions_by_chapter.json`](./question_bank/json/questions_by_chapter.json) và các script sinh tự động tại [`scripts/`](./scripts/).

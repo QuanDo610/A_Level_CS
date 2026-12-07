@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 03 Question Bank Exam: Hardware &amp; Storage Devices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.exam-hero {
+  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+}
+header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+/* CONTROL TOOLBAR */
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+/* QUESTION CARDS */
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
+}
+
+.q-work { margin-top: 12px; }
+.q-textarea {
+  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
+  resize: vertical;
+}
+.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
+table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
+table.ms-table tr:nth-child(even) { background: #f8fafc; }
+.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
+.ms-mk { text-align: center; font-weight: 800; color: #047857; }
+.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.exam-hero { padding: 18px; }
+  header.exam-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter3_Review_Hardware_and_Storage.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../revisions/by_chapter/Chapter03_Revision_Hardware_and_Storage.html">🧠 Chapter 03 Revision</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter02_Exam_Communication_and_Internet.html">‹ Ch 02 Exam</a>
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter04_Exam_Logic_Gates_and_Circuits.html">Ch 04 Exam ›</a>
+    </div>
+  </div>
+
+  <header class="exam-hero" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);">
+    <h1>📝 Chapter 03 Question-Bank Exam: Hardware &amp; Storage Devices</h1>
+    <div class="hero-sub">Hệ thống nhúng, SRAM vs DRAM, ROM/EPROM/EEPROM, HDD, SSD NAND Flash &amp; Cảm biến</div>
+    <div class="hero-stats">
+      <span class="stat-tag">Cambridge 9618 (2021–2026)</span>
+      <span class="stat-tag">25 Câu Hỏi Chính Thức</span>
+      <span class="stat-tag">Tổng 226 Marks</span>
+      <span class="stat-tag">AS Level • P1</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="yearFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả năm (2021–2026)</option><option value="2026">Năm 2026</option><option value="2025">Năm 2025</option><option value="2024">Năm 2024</option><option value="2023">Năm 2023</option><option value="2022">Năm 2022</option><option value="2021">Năm 2021</option></select>
+      <select id="paperFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả Papers</option><option value="P1">Paper 1</option></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc từ khóa trong chương..." oninput="filterQuestions()">
+    </div>
+    <div class="tb-group">
+      <span id="examTimer" class="timer-pill">00:00:00</span>
+      <button id="timerToggleBtn" class="tb-btn" onclick="toggleTimer(this)">▶ Bấm giờ</button>
+      <button class="tb-btn" onclick="resetTimer()">↺</button>
+      <button class="tb-btn" onclick="toggleAllMs(this)">👁️ Hiện toàn bộ Mark Scheme</button>
+      <button class="tb-btn export" onclick="exportSubmission(3, 'Hardware &amp; Storage Devices')">📥 Xuất bài làm (.txt)</button>
+    </div>
+  </div>
+
+  <div class="filter-info" id="visibleStats">Đang hiển thị 25 / 25 câu hỏi (226 marks)</div>
+
+  <article class="q-card" data-year="2026" data-paper="P1" data-marks="11">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 1</span>
+      <span class="q-src">9618_s26_12 • Q6 (May/June 2026 • P12)</span>
+      <span class="q-marks">[11 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.11)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_12.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A health monitor attaches to a person’s arm and measures key health information, for example</p>
+<p>heart rate. The monitor transmits data to the user’s smartphone. The results are analysed by the</p>
+<p>phone, which displays information to the user about their health.</p>
+<p><strong class="q-part">(a)</strong> Explain the reasons why the health monitor is an example of an embedded system.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> Tick (3) one box to identify if the health monitor is an example of a monitoring system or a</p>
+<p>control system.</p>
+<pre class="q-code">
+    system   tick (3)
+</pre>
+<p>monitoring</p>
+<p>control</p>
+<p>Justify your choice.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> The health monitor contains Random Access Memory (RAM) and Read Only Memory (ROM).</p>
+<p>Describe two differences between RAM and ROM.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(d)</strong> The data from the health monitor is transmitted to the smartphone and stored in the cloud.</p>
+<p>Discuss the benefits and drawbacks of storing the data from the health monitor in the cloud.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_12_Q6" placeholder="Nhập bài làm của bạn cho 9618_s26_12_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 11 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for each correct point to max 3<br>•<br>It only has one function, to monitor health<br>•<br>All the hardware such as sensors and a microprocessor is dedicated to<br>the task of monitoring health<br>•<br>The firmware cannot be easily amended or updated because its function is<br>preset</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">No mark for the choice.<br>2 Not performing an action is NE for the no<br>1 mark for each correct point to max 2<br>actuator mark<br>Monitoring:<br>•<br>The system only records/transmits the data<br>•<br>It does not make use of feedback // it does not change the environment<br>•<br>The output does not affect the next input<br>•<br>It does not contain an actuator</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">1 mark for each correct point to max 2<br>2 The question asks for differences, so<br>answers must refer to both RAM and<br>•<br>ROM<br>RAM can be changed; ROM cannot be changed // RAM can be read from<br>and written to, ROM can only be read<br>Do not accept the expansion of the<br>•<br>RAM is volatile, ROM is non-volatile // RAM is temporary, ROM is<br>acronyms, it is given in the question<br>permanent<br>•<br>RAM stores currently running data/instructions, ROM stores boot-<br>up/firmware</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(d)</td><td class="ms-ans">1 mark for each correct point to max 4, max 3 if only either benefits or<br>4 Note: The mark points are examples only.<br>drawbacks discussed, not both<br>Accept any sensible benefit or drawback<br>For example:<br>Any answer about cost must be suitably<br>•<br>qualified.<br>The data can be accessed anywhere with internet access // without<br>internet access the data cannot be accessed<br>Answers about no control need to be<br>•<br>The health monitor and smart phone can be mobile and still upload data<br>qualified<br>•<br>The data is shareable with medical professionals<br>•<br>Storing data in the cloud reduces the need for large amounts of internal<br>Do not award two marks for a benefit and<br>storage on the phone<br>it’s reverse as a drawback<br>•<br>The user can upgrade/change their device and retain old data // the data<br>can be accessed from different appropriate devices<br>Just easier for hackers is NE<br>•<br>The user has no control over security // There could be security issues with<br>storing the data on the cloud<br>•<br>The data could be sold or misused by the cloud owner</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P1" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 2</span>
+      <span class="q-src">9618_s26_13 • Q8 (May/June 2026 • P13)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.14)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_13.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A computer is used to record sound.</p>
+<p><strong class="q-part">(a)</strong> The computer has Programmable Read Only Memory (PROM).</p>
+<p>Complete the table by naming and describing two other types of ROM.</p>
+<pre class="q-code">
+      type of ROM   description
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> The sound is recorded using a microphone.</p>
+<p>Describe the principal operation of a microphone.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(c)</strong> The computer outputs the sound through external speakers. The computer transfers the</p>
+<p>data to a buffer before the speakers output the sound.</p>
+<p>Describe the purpose of the buffer.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_13_Q8" placeholder="Nhập bài làm của bạn cho 9618_s26_13_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark for name, 1 mark for a matching description<br>No mark for expanding acronym<br>•<br>for description.<br>EPROM<br>•<br>Erase using UV rays // needs removing to erase // have to erase whole device //<br>supports many read/write cycles<br>•<br>EEPROM<br>•<br>Erase using electric signals // erase in situ // can update parts of memory // uses<br>floating gate technology // supports many read/write cycles</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark each.<br>•<br>For MP1 accept diaphragm<br>The microphone has a diaphragm / ribbon<br>equivalent e.g. cone.<br>•<br>The incoming sound waves cause vibrations of the diaphragm<br>•<br>… causing a coil to move past a magnet // causing a magnet to move past a coil<br>(dynamic microphone).<br>•<br>// changing the capacitance (condenser microphone) // deforms the crystal (crystal<br>microphone)<br>•<br>An electrical signal is produced</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">1 mark each<br>•<br>Temporary storage of data<br>•<br>…until the device is ready to receive it // until a sound player takes the data<br>•<br>Data may be sent faster than it can be received // Allows for different speed of<br>transmission between devices<br>•<br>Allows processor to carry out other tasks</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="14">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 3</span>
+      <span class="q-src">9618_s25_11 • Q6 (May/June 2025 • P11)</span>
+      <span class="q-marks">[14 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_11.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A programmer is buying a new computer.</p>
+<p><strong class="q-part">(a)</strong> The programmer is considering the following two computers:</p>
+<pre class="q-code">
+            Quad‑core 2.2 GHz processor
+            16‑bit architecture
+          Computer 1
+            1 GB Random Access Memory (RAM)
+            500 GB magnetic hard disk
+            Dual‑core 3.8 GHz processor
+            32‑bit architecture
+          Computer 2
+            2 GB RAM
+            500 GB solid state drive (SSD)
+</pre>
+<p><strong class="q-part">(i)</strong> Computer 1 has a magnetic hard disk.</p>
+<p>Complete the description of the principal operation of a magnetic hard disk by writing</p>
+<pre class="q-code">
+    the missing words.
+</pre>
+<p>The magnetic hard disk has one or more  ______  that can be</p>
+<p>magnetised. These are mounted on a  ______  and rotate at</p>
+<pre class="q-code">
+    high speed.
+    A  ______  is moved across the surface on an arm.
+    When data is read, the changes in the  ______  produce
+    a change in the electric current.
+            [4]
+</pre>
+<p><strong class="q-part">(ii)</strong> The two computers have different amounts of RAM.</p>
+<p>Explain how different amounts of RAM affect the performance of a computer.</p>
+<pre class="q-code">
+     ______  [3]
+</pre>
+<p><strong class="q-part">(iii)</strong> The two computers have different bus widths.</p>
+<p>Explain how different bus widths affect the performance of a computer.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Both computers have an Operating System (OS).</p>
+<p>Describe the purpose of an OS in a computer.</p>
+<p>______  <span class="q-marks-inline">[5]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_11_Q6" placeholder="Nhập bài làm của bạn cho 9618_s25_11_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 14 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)(i)</td><td class="ms-ans">1 mark for each correctly completed space<br>•<br>platters<br>•<br>spindle<br>•<br>read/write head<br>•<br>magnetic field<br>The magnetic hard disk has one or more platters that can be magnetised.<br>These are mounted on a spindle and rotate at high speed.<br>A read/write head is moved across the surface on an arm.<br>When data is read the changes in the magnetic field produce a change in the<br>electric current.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(a)(ii)</td><td class="ms-ans">1 mark each to max 3<br>•<br>More RAM means more currently running data and instructions can be<br>stored<br>•<br>without needing to use virtual memory<br>•<br>without having to fetch the data from secondary storage first<br>•<br>which has a slower access time<br>•<br>Less latency / delay waiting for instructions / data</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(a)(iii)</td><td class="ms-ans">1 mark each to max 2<br>e.g.<br>•<br>Wider data bus means more data can be transferred between<br>components at a time<br>•<br>there is less delay / latency when fetching data for a running process<br>•<br>Wider address bus means larger memory addresses can be used<br>•<br>allowing more memory locations to be accessed directly<br>•<br>so less likely to run out of memory</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark each to max 5<br>e.g.<br>•<br>To provide a user interface<br>•<br>so that the user is able to communicate with the hardware<br>•<br>To manage memory<br>•<br>so that data can be stored and accessed<br>•<br>and multitasking is possible<br>•<br>To manage files<br>•<br>allowing the user to create, edit, update and delete files and folders<br>•<br>To manage inputs and outputs from hardware/peripherals<br>•<br>To handle processes<br>•<br>to make sure each process has fair access</td><td class="ms-mk">5</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 4</span>
+      <span class="q-src">9618_w25_11 • Q9 (October/November 2025 • P11)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_11.pdf#page=15" target="_blank">📄 QP PDF (p.15)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Describe the differences between a monitoring system and a control system.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_11_Q9" placeholder="Nhập bài làm của bạn cho 9618_w25_11_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 15–15 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9</td><td class="ms-ans">1 mark per bullet point, max 3 marks<br>•<br>Monitoring systems do not take any action whereas control systems act<br>autonomously to change the environment if the values are out of a<br>prescribed range<br>•<br>Control systems use actuators monitoring systems do not have any<br>actuators<br>•<br>Control systems make use of feedback monitoring systems do not make<br>use of feedback<br>•<br>The output from a monitoring system does not affect the subsequent<br>input whereas output from a control system affects the next input.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 5</span>
+      <span class="q-src">9618_w25_11 • Q10 (October/November 2025 • P11)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_11.pdf#page=15" target="_blank">📄 QP PDF (p.15)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>An architect needs a model of a building.</p>
+<p><strong class="q-part">(a)</strong> Explain how the model will be printed using a 3D printer.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> State why a 3D printer needs a buffer.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_11_Q10" placeholder="Nhập bài làm của bạn cho 9618_w25_11_Q10 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 15–16 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">1 mark per bullet point, max 3 marks<br>Generic mark points: (max 3)<br>•<br>Additive manufacturing<br>•<br>Uses a digital file created from 3D modelling software or Computer Aided<br>Design (CAD) software<br>•<br>The printer builds up the model one layer at a time<br>•<br>The process is repeated for each layer<br>•<br>Some materials may need time to cool and set or UV curing using LEDs<br>for photopolymer resins<br>Specific mark points: (max 1)<br>e.g.<br>•<br>Fused Deposition Modelling (FDM) // Material is heated and pushed<br>through nozzle / extruder<br>•<br>Stereolithography (SLA) // Photosensitive liquid resin is exposed to a UV-<br>laser beam<br>•<br>Digital Light Processing (DLP) // Photosensitive liquid resin is exposed to<br>a UV projected image of the layer to cure the resin<br>•<br>Selective Laser Sintering (SLS) // Uses a laser to form objects from<br>powdered material, the material can be plastics or metals</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">10(b)</td><td class="ms-ans">1 mark<br>•<br>To free up the processor to carry out other tasks as the rate data is<br>received by the printer is different from the rate at which it can be<br>processed<br>•<br>To manage the mismatch in speed between the processor and the<br>peripheral / 3D printer</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 6</span>
+      <span class="q-src">9618_w25_12 • Q8 (October/November 2025 • P12)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.13)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_12.pdf#page=13" target="_blank">📄 QP PDF (p.13)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A restaurant accesses software and stores data using cloud computing.</p>
+<p><strong class="q-part">(a)</strong> (i) Give two benefits of storing data using cloud computing.</p>
+<pre class="q-code">
+    1   ______ 
+    2   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Give two drawbacks of using cloud computing.</p>
+<pre class="q-code">
+    1   ______ 
+    2   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> The restaurant uses touchscreens as input devices to allow staff to select items from a menu.</p>
+<p><strong class="q-part">(i)</strong> Explain how a touchscreen converts the point of touch to a selection from the menu.</p>
+<pre class="q-code">
+     ______  [4]
+</pre>
+<p><strong class="q-part">(ii)</strong> The image files that are displayed on the touchscreen have been corrupted.</p>
+<p>Identify two examples of utility software that could be used to recover the images.</p>
+<pre class="q-code">
+    1   ______ 
+    2   ______ 
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_12_Q8" placeholder="Nhập bài làm của bạn cho 9618_w25_12_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 13–14 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)(i)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>Cloud storage can be free of charge for a limited amount<br>•<br>There is no need for personal storage devices<br>•<br>The data can be accessed from any computer with an internet<br>connection<br>•<br>Cloud data services usually include data backup and recovery services<br>•<br>It is easier to share data / collaborate with colleagues<br>•<br>Cloud storage capacity can be quickly and easily increased if needed</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(a)(ii)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>The storage/cloud can only be accessed with an internet connection<br>•<br>There may be no backups // possibly no control over backups // reliance<br>on third party for backups<br>•<br>Uploading / downloading data could take a long time<br>•<br>Potential issues with the cloud storage company impacting access e.g.<br>downtime or technical problems<br>•<br>Potential compatibility issues if wanting to move the data<br>•<br>Limited storage availability without paying extra<br>•<br>… meaning (possibly) more expensive in the long term<br>•<br>Possibly security issues</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)(i)</td><td class="ms-ans">1 mark per bullet point, max 4 marks<br>Methods to determine point of touch (Max 2)<br>•<br>Resistive // two layers of material make contact and complete a circuit<br>•<br>Capacitive // contact with the screen creates a change in charge<br>•<br>Infrared // the beams are broken by the pointing device<br>•<br>Optical imaging // a shadow is created when the surface is touched<br>•<br>Acoustic pulse // the acoustic wave is absorbed by the pointing device<br>•<br>Selection from the menu (Max 2)<br>•<br>The point of touch is used to determine the x and y coordinates<br>•<br>The menu item corresponding to the coordinate position is recognised<br>and the menu item is added to the order</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">8(b)(ii)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>Disk repair / disk contents analysis<br>•<br>Back-up software</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 7</span>
+      <span class="q-src">9618_w25_12 • Q11 (October/November 2025 • P12)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_12.pdf#page=16" target="_blank">📄 QP PDF (p.16)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>An automated system opens doors when a person is detected within 2 metres. The system closes</p>
+<p>the doors when there is no longer a person within 2 metres.</p>
+<p>Identify whether the automated system is an example of a monitoring system or a control system.</p>
+<p>Justify your choice.</p>
+<p>Monitoring or Control  ______</p>
+<p>Justification  ______</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_12_Q11" placeholder="Nhập bài làm của bạn cho 9618_w25_12_Q11 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 16–16 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11</td><td class="ms-ans">1 mark per bullet point, max 3 marks<br>Identification: Control system (no mark)<br>Justification:<br>•<br>The system uses an actuator to open or close the doors<br>•<br>The output / opening the doors allows people to move, which changes the<br>input to the sensor<br>•<br>The system acts autonomously on the feedback from a sensor</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="18">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 8</span>
+      <span class="q-src">9618_s24_11 • Q2 (May/June 2024 • P11)</span>
+      <span class="q-marks">[18 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.3)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_11.pdf#page=3" target="_blank">📄 QP PDF (p.3)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A video doorbell is attached to the front door of a house. The doorbell uses a motion sensor to</p>
+<p>detect when a visitor walks in front of the door. When the motion sensor is activated:</p>
+<p>•   The digital camera in the doorbell starts recording a video.</p>
+<p>•   A message is transmitted to a smartphone so that the person who lives in the house can</p>
+<p>watch the video.</p>
+<p>The doorbell also has a button that can be pressed. When the button is pressed, a message is</p>
+<p>transmitted to a smartphone to play the doorbell sound.</p>
+<p>The videos are stored on the doorbell’s internal secondary storage device and overwritten when</p>
+<p>the secondary storage device is full.</p>
+<p><strong class="q-part">(a)</strong> The video doorbell can be considered an example of an embedded system.</p>
+<p>Identify two characteristics of the doorbell that suggest it is an embedded system.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> State whether the video doorbell is a monitoring system or a control system.</p>
+<p>Justify your choice.</p>
+<p>Monitoring or control system   ______</p>
+<p>Justification   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> The video doorbell has both primary memory and secondary storage.</p>
+<p><strong class="q-part">(i)</strong> Identify two items of data that the video doorbell will store in primary memory.</p>
+<pre class="q-code">
+    1   ______ 
+    2   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> The video doorbell has a solid state (flash) secondary storage device.</p>
+<p>Complete the table by writing the answer or answers to each statement about the</p>
+<pre class="q-code">
+    principal operation of solid state (flash) memory.
+          Statement   Answer
+</pre>
+<p>the two types of logic gate that   1  ______</p>
+<p>can be used to create solid state</p>
+<p>devices   2  ______</p>
+<p>the number of transistors contained</p>
+<p>in each cell</p>
+<p>the type of gate that can retain</p>
+<p>electrons without power</p>
+<p>the type of gate that allows or stops</p>
+<p>current from passing through</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(iii)</strong> The video doorbell uses a buffer.</p>
+<p>Describe how the video doorbell will use the buffer.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(d)</strong> The digital camera has a microphone which is used to record the sound for the video.</p>
+<p>The user changes the sampling rate that the microphone uses from 44.1 kHz to 88.2 kHz.</p>
+<p>Describe how this change in sampling rate will affect the performance of the video doorbell.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(e)</strong> The video doorbell allows both real-time and on-demand bit streaming.</p>
+<p><strong class="q-part">(i)</strong> State what is meant by bit streaming.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Give two differences between real-time and on-demand bit streaming.</p>
+<pre class="q-code">
+    1   ______ 
+    2   ______ 
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_11_Q2" placeholder="Nhập bài làm của bạn cho 9618_s24_11_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 3–6 • 18 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>The doorbell only performs the specific tasks of motion detection/video<br>recording/doorbell ringing<br>•<br>The motion sensor and digital camera are built into the doorbell<br>•<br>The CPU/memory/storage/software are all dedicated to this task only<br>•<br>Only a dedicated microprocessor is required due to the limited processing<br>requirements</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">No mark for identification of monitoring or control<br>1 mark each to max 2 for justification:<br>Monitoring:<br>•<br>The turning on of the digital camera does not affect the input to the<br>sensor/button<br>•<br>The transmission of the data/video does not affect the input to the<br>sensor/button<br>•<br>The ringing of the doorbell does not affect the input to the button<br>Control:<br>•<br>Video doorbell does not only store the values from the motion sensor<br>•<br>The data is processed, generating a signal to start the digital camera<br>recording<br>•<br>Button pressed/motion detected causes a signal to be sent over a<br>network to the smartphone</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)(i)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Current reading/data from motion sensor<br>•<br>Current/recent video<br>•<br>Instructions being executed<br>•<br>Start-up/BIOS/boot-up instructions</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)(ii)</td><td class="ms-ans">1 mark for each row:<br>Statement<br>The two types of logic gate that can be used to create solid<br>NAND<br>state devices<br>NOR<br>The number of transistors contained in each cell<br>2<br>The type of gate that can retain electrons without power<br>floating<br>The type of gate that allows or stops current from passing<br>control<br>through</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(c)(iii)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Captured video is transmitted to buffer<br>•<br>… video is transmitted from buffer to smartphone<br>•<br>Store recent data in a buffer for the user to rewind<br>•<br>… instead of storing everything in secondary storage<br>•<br>Store readings from motion sensor<br>•<br>… until the microprocessor can process them<br>•<br>Store video from digital camera<br>•<br>… before moving it to secondary storage</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(d)</td><td class="ms-ans">1 mark each to max 3:<br>•<br>Data transmission to user’s smartphone will take longer<br>•<br>… because there is more data to transmit<br>•<br>The secondary storage device will fill faster<br>•<br>… fewer videos will be able to be stored long-term // videos are<br>overwritten more often</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(e)(i)</td><td class="ms-ans">1 mark for:<br>Continuous ordered flow of bits over a communication path</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(e)(ii)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Real-time is direct from source whereas on-demand is pre-<br>recorded/downloaded to view later<br>•<br>Real-time cannot be re-watched, on-demand can be paused, re-watched<br>etc.<br>•<br>Real-time plays continually, on-demand downloads sections/blocks and<br>cannot play until next section is downloaded</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="17">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 9</span>
+      <span class="q-src">9618_s24_12 • Q2 (May/June 2024 • P12)</span>
+      <span class="q-marks">[17 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_12.pdf#page=3" target="_blank">📄 QP PDF (p.3)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A computer game is being designed that users will be able to play using a virtual reality (VR)</p>
+<p>headset.</p>
+<p><strong class="q-part">(a)</strong> Complete the description of the principal operation of a VR headset.</p>
+<p>A headset can have one or two  ______  that output the image to</p>
+<p>the user. The headset has speakers that output surround sound to give a realistic experience.</p>
+<p>The user’s head movements are detected using a sensor.</p>
+<p>This sensor is a  ______  . The data is transmitted to a</p>
+<p>microprocessor that analyses the data to identify the  ______  of</p>
+<p>movement. Some headsets use  ______  that record the user’s</p>
+<p>eye movements for analysis.</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> The computer uses a buffer when transmitting data to the VR headset.</p>
+<p>Explain how a buffer is used when data is transmitted between the computer and the VR</p>
+<p>headset.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(c)</strong> The VR headset has Electrically Erasable Programmable Read Only Memory (EEPROM).</p>
+<p>Explain the benefits of using EEPROM instead of other types of Read Only Memory (ROM) in</p>
+<p>the VR headset.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(d)</strong> The computer can transmit a video made from bitmap images and vector graphic animations</p>
+<p>to the VR headset.</p>
+<p><strong class="q-part">(i)</strong> Describe how the data for a bitmapped image is encoded.</p>
+<pre class="q-code">
+     ______  [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> Describe the contents of a vector graphic drawing list.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> The bitmap video is not compressed before transmission to the VR headset.</p>
+<pre class="q-code">
+    Give two reasons why the video does not need to be compressed.
+    1   ______ 
+    2   ______ 
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_12_Q2" placeholder="Nhập bài làm của bạn cho 9618_s24_12_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 3–5 • 17 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each correctly completed statement:<br>•<br>(LCD) displays/screens/lenses<br>•<br>gyroscope/accelerometer<br>•<br>direction/speed<br>•<br>digital cameras<br>A headset can have one or two (LCD) displays/screens/lenses that output<br>the image to the user. The headset has speakers that output surround sound<br>to give a realistic experience.<br>The user&#x27;s head movements are detected using a sensor.<br>This sensor is a gyroscope/accelerometer. The data is transmitted to a<br>microprocessor that analyses the data to identify the direction/speed of<br>movement. Some headsets use digital cameras that record the user&#x27;s eye<br>movements for analysis.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark each to max 3:<br>•<br>The buffer is used as a temporary store for data going to the headset<br>•<br>Data is transferred into the buffer by the computer<br>•<br>Data is retrieved from the buffer by the headset<br>•<br>When the buffer is empty/full an interrupt is sent to the computer<br>requesting more data/stopping further data being sent<br>•<br>When the headset has enough data/needs more data, an interrupt is sent<br>by the headset to the computer to stop sending data from buffer</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark each to max 3:<br>•<br>EEPROM allows frequent/multiple read/write/erase operations<br>•<br>… so the headset can take advantage of new features<br>•<br>… without fully erasing the contents of the firmware in the headset first //<br>can erase a particular byte or the whole EEPROM<br>•<br>… without removing the chip(s)/firmware from the headset<br>•<br>... the contents of the firmware in the headset can be changed by the user<br>without technical expertise<br>•<br>Cheaper to manufacture so headset will be cheaper to purchase</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(d)(i)</td><td class="ms-ans">1 mark each:<br>•<br>Image is made of pixels and each pixel has one colour<br>•<br>Each colour has a unique binary code<br>•<br>Code for the colour of each pixel is stored in sequence</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(d)(ii)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>List of objects in the drawing<br>•<br>A list that stores the command/description/equation required to draw each<br>object<br>•<br>Properties of each object e.g. the fill colour, line weight/colour</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(d)(iii)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Dedicated connection to the headset // not sharing bandwidth<br>•<br>Already fast connection that can transmit the data without slowing<br>•<br>Video may already be a small file size and does not need further<br>reduction<br>•<br>Video is not saved so storage is not an issue in the headset</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="22">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 10</span>
+      <span class="q-src">9618_s24_13 • Q7 (May/June 2024 • P13)</span>
+      <span class="q-marks">[22 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.13)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_13.pdf#page=13" target="_blank">📄 QP PDF (p.13)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Robots are used to serve food and drink to customers at a restaurant.</p>
+<p><strong class="q-part">(a)</strong> A robot navigates through the restaurant to the table it is serving.</p>
+<p>Complete the table by identifying two sensors that can be included in the robot and the</p>
+<p>purpose of each sensor in the navigation system.</p>
+<pre class="q-code">
+          Sensor   Purpose of sensor in navigation system
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> The robot uses Artificial Intelligence (AI) to communicate with the customers. The customers</p>
+<p>speak to the robot to order their food and drinks.</p>
+<p>Explain how AI will be used in this part of the robot.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(c)</strong> The navigation system can be considered an example of a control system.</p>
+<p>Describe how feedback is used in a control system.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(d)</strong> The robot includes a touchscreen for the customer to make their payment.</p>
+<p>Describe the principal operation of a touchscreen.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(e)</strong> Program libraries were used when writing the robot’s software.</p>
+<p><strong class="q-part">(i)</strong> State what is meant by a program library.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Some program libraries include Dynamic Link Library (DLL) files.</p>
+<p>Describe the benefits of a programmer using a library with DLL files instead of using a</p>
+<pre class="q-code">
+    library that does not include DLL files.
+     ______  [4]
+</pre>
+<p><strong class="q-part">(f)</strong> The data from the robots is transmitted to a central computer using a wireless connection.</p>
+<p><strong class="q-part">(i)</strong> Complete the table by identifying and describing two methods of data verification that</p>
+<pre class="q-code">
+    can be used during data transfer.
+            Method   Description
+</pre>
+<p>1</p>
+<p>2</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(ii)</strong> Explain how encryption can protect the security of data during transmission.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_13_Q7" placeholder="Nhập bài làm của bạn cho 9618_s24_13_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 13–16 • 22 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for sensor and matching purpose to max 2:<br>Sensor<br>Purpose of sensor in navigation system<br>Pressure<br>To detect if a table or other obstacle has been hit // to detect<br>when food is put on/taken off the tray so it can move on<br>Infra-red<br>To detect if there is an obstacle in the way // to indicate that it<br>has reached the desired table<br>Sound<br>To detect if someone is speaking so that it can use AI to<br>decipher the speech and whether the robot is required to stop</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark each to max 3:<br>e.g.<br>•<br>Voice/speech recognition is used<br>•<br>... to identify if someone speaking<br>•<br>The sound is recorded and analysed<br>•<br>The audio recordings are compared to a database of words/sound waves<br>•<br>... to identify the word that has the highest probability of being said<br>•<br>Natural language recognition is used<br>•<br>Words are combined and compared to known sentences<br>•<br>… programmed action(s) for matching sentence(s) are performed</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Feedback ensures that a system operates within set criteria / constraints<br>•<br>... by enabling system output to affect subsequent system input<br>•<br>... thus allowing conditions to be automatically adjusted</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(d)</td><td class="ms-ans">1 mark each to max 4:<br>•<br>Resistive: The space between the conductive layers is removed/the<br>layers touch and a circuit is completed<br>•<br>Capacitive: The electrical charge changes where the user pressed<br>•<br>The point of contact is identified<br>•<br>... from the change in electrical field<br>•<br>The software/microprocessor calculates the coordinates</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(e)(i)</td><td class="ms-ans">1 mark for:<br>Pre-written code/functions/routines that can be imported/called in another<br>program</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(e)(ii)</td><td class="ms-ans">1 mark each to max 4:<br>•<br>Maintenance not needed to be done by the programmer<br>•<br>... because the DLL is separate from program<br>•<br>The calling program does not need recompilation by the programmer when<br>a DLL file changes<br>•<br>... because the DLL file can be updated independently of the calling<br>program<br>•<br>… updates will apply to all programs that use the DLL file</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(f)(i)</td><td class="ms-ans">1 mark for each correct method and<br>1 mark for corresponding description to max 4:<br>Method<br>Description<br>Parity byte<br>An additional bit is added to make the number of 1s in the<br>byte odd or even to match the parity.  If a byte with an odd<br>number of 1 bits is received when even parity is used, there is<br>an error.<br>Parity block Parity is calculated horizontally and vertically.  A parity byte is<br>created from the bits produced by the vertical parity check.<br>This is sent with the data. The parity is re-checked when<br>received and the position of an incorrect bit can be<br>determined.<br>Checksum<br>A calculation is made from the data and the result transmitted<br>with the data.  The receiver repeats the calculation and<br>compares the result with the value received.  If the two are<br>different, there is an error.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(f)(ii)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Encodes/scrambles data<br>•<br>... so if it is intercepted it cannot be understood<br>•<br>Algorithm/key is required to decode the data</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="16">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 11</span>
+      <span class="q-src">9618_w24_11 • Q3 (October/November 2024 • P11)</span>
+      <span class="q-marks">[16 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_11.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A computer system has a dual-core Central Processing Unit (CPU).</p>
+<p><strong class="q-part">(a)</strong> State the purpose of the system clock and the Control Unit (CU) in a CPU.</p>
+<p>System clock  ______</p>
+<p>CU  ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> (i) The number of cores in the processor affects the performance of the computer system.</p>
+<p>Identify one other feature of a processor that can affect the performance of a computer</p>
+<pre class="q-code">
+    system and state why it affects the performance.
+    Feature   ______ 
+    Reason   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> A solid state (flash) memory drive is automatically recognised by the computer when it is</p>
+<pre class="q-code">
+    plugged into a port in the computer.
+</pre>
+<p>Identify an appropriate type of port to connect the solid state memory drive to the</p>
+<pre class="q-code">
+    computer.
+</pre>
+<p>Explain how this port provides an automatic connection.</p>
+<pre class="q-code">
+    Port   ______ 
+    Explanation  ______ 
+            [3]
+</pre>
+<p><strong class="q-part">(c)</strong> Identify two disadvantages of using Dynamic RAM (DRAM) instead of Static RAM (SRAM) in</p>
+<p>a computer system.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(d)</strong> The computer system is used to store data received from a temperature sensor every five</p>
+<p>seconds. The data is stored on an optical disc using an optical disc reader/writer.</p>
+<p><strong class="q-part">(i)</strong> Describe the principal operation of an optical disc reader/writer.</p>
+<pre class="q-code">
+     ______  [4]
+</pre>
+<p><strong class="q-part">(ii)</strong> The computer uses a buffer when writing data to the optical disc.</p>
+<p>Explain the use of a buffer when writing data to the optical disc.</p>
+<pre class="q-code">
+     ______  [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_11_Q3" placeholder="Nhập bài làm của bạn cho 9618_w24_11_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–9 • 16 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for system clock and 1 mark for Control Unit<br>System clock<br>•<br>To synchronise operations<br>•<br>... by creating and transmitting timing signals on the control bus<br>Control Unit<br>•<br>Sends/receives control signals along control bus<br>•<br>Reads an instruction from the contents of the memory location whose<br>address is stored in PC<br>•<br>Coordinates/synchronises the activity of other components in the CPU<br>•<br>Manages the execution of instructions<br>•<br>Controls communication between the components in the CPU</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">1 mark for the feature, 1 mark max for the matching reason<br>e.g.<br>Feature: clock speed<br>•<br>Higher clock speed means that more F-E cycles are executed per second<br>// Higher clock speed results in more throughput<br>Feature: bus width<br>•<br>Larger bus width means that more data transferred at the same time</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">1 mark for correct port. 2 marks for explanation<br>Port: USB / Universal Serial Bus<br>Explanation:<br>•<br>A voltage change occurs when the drive is plugged in<br>•<br>The computer detects this voltage change<br>•<br>The code of the device is transferred to computer<br>•<br>… the OS finds the code of the device in the list of devices<br>•<br>… and loads the appropriate device driver</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>e.g.<br>•<br>DRAM requires constant refresh cycles unlike SRAM<br>•<br>DRAM has lower access speed than SRAM</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(d)(i)</td><td class="ms-ans">1 mark for each bullet point (max 4)<br>•<br>The disc is spun at high speed<br>•<br>A laser is shone onto the disc to read / write<br>•<br>… using optical head to move it into position<br>•<br>… it follows the spiral track from the centre outwards<br>•<br>When writing the laser burns pits to represent the data<br>•<br>When reading the laser reflects from pits and lands<br>•<br>The reflection from a pit and a land is different<br>•<br>... the differences are interpreted as 1 or 0</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(d)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>The computer and optical disc reader/writer send and receive at different<br>•<br>speeds<br>•<br>A buffer allows temporary storage of the data<br>•<br>… so that the computer can transfer data to the buffer at the higher speed<br>•<br>... and is not held up waiting for data to transfer // so the computer can<br>carry on with other tasks<br>•<br>... so the optical disc reader/writer is not overloaded<br>•<br>… and so that data is transferred to optical disc reader/writer from the<br>buffer at the slower rate</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 12</span>
+      <span class="q-src">9618_w24_11 • Q5 (October/November 2024 • P11)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.11)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_11.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A security system has both a floodlight (very bright light) and an audio alarm.</p>
+<p>The data from multiple sensors is analysed and used to:</p>
+<p>•   turn on the floodlight</p>
+<p>•   sound the audio alarm.</p>
+<p>Sensors can be used to detect:</p>
+<p>•   if doors are open</p>
+<p>•   the external daylight level</p>
+<p>•   if people are detected within a set distance.</p>
+<p><strong class="q-part">(a)</strong> Complete the table to identify the most appropriate type of sensor for each scenario.</p>
+<pre class="q-code">
+          Scenario   Type of sensor
+</pre>
+<p>A door is open.</p>
+<p>The external daylight level is below a set amount.</p>
+<p>A person is detected within 2 metres.</p>
+<pre class="q-code">
+            [1]
+</pre>
+<p><strong class="q-part">(b)</strong> The floodlight (X) and audio alarm (Y) operate according to the following criteria:</p>
+<p>Parameter   Description of parameter   Binary value   Condition</p>
+<pre class="q-code">
+            1   Low
+      A   external daylight level
+            0   High
+            1   Open
+      B   front door
+            0   Closed
+            1   Detected
+      C   person is within 2 m
+            0   Not detected
+            1   Open
+      D   back door
+            0   Closed
+            1   Switched on
+      E   security system
+            0   Switched off
+</pre>
+<p>The floodlight turns on (X = 1) if:</p>
+<p>•   the security system is switched on</p>
+<p>and</p>
+<p>•   the external daylight level is low</p>
+<p>and</p>
+<p>•   a person is detected within 2 m.</p>
+<p>The audio alarm turns on (Y = 1) if:</p>
+<p>•   the security system is switched on</p>
+<p>and</p>
+<p>•   one or more doors are open, or a person is detected within 2 m.</p>
+<p>Write logic expressions for the security system.</p>
+<p>X =   ______</p>
+<p>Y =   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Explain whether the security system is an example of a monitoring system or a control</p>
+<p>system.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_11_Q5" placeholder="Nhập bài làm của bạn cho 9618_w24_11_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–13 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for all 3 appropriate sensors<br>Scenario<br>Type of sensor<br>A door is open.<br>Pressure sensor // Infra-red<br>The external daylight-level is below a set<br>Light sensor<br>amount.<br>A person is detected within 2 metres.<br>Infra-red</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for each correct expression<br>X = E AND A AND C<br>Y = E AND (B OR C OR D)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">1 mark for each bullet point (max 3) for a correct justification<br>No marks for the identification of the system<br>Monitoring system<br>•<br>There is no use of feedback // The light and the alarm are just warnings<br>•<br>The output of the floodlight or the audio alarm does not affect the input of<br>data from the sensors<br>•<br>The system does not have any actuators</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 13</span>
+      <span class="q-src">9618_w24_12 • Q2 (October/November 2024 • P12)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.3)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_12.pdf#page=3" target="_blank">📄 QP PDF (p.3)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Embedded systems are used in many electronic devices.</p>
+<p><strong class="q-part">(a)</strong> Describe the drawbacks of embedded systems.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> An embedded system has Dynamic RAM (DRAM).</p>
+<p>Identify one benefit of using DRAM instead of Static RAM (SRAM) in an embedded system.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Give two differences between Erasable Programmable ROM (EPROM) and Electrically</p>
+<p>Erasable Programmable ROM (EEPROM).</p>
+<p>Difference 1   ______</p>
+<p>Difference 2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_12_Q2" placeholder="Nhập bài làm của bạn cho 9618_w24_12_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>e.g.<br>•<br>It is difficult to change / update the firmware by the user<br>•<br>Errors cannot be fixed easily // Troubleshooting / fault-finding / repairing is<br>a specialist task / expensive<br>•<br>Functionality cannot be changed/extended easily // Cannot be easily<br>adapted for another task<br>•<br>Faulty / outdated devices are often thrown away rather than repaired<br>•<br>… leading to e-waste</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark from:<br>•<br>DRAM is less expensive to manufacture/purchase than SRAM in the<br>embedded system<br>•<br>DRAM has a higher bit density per chip // more data can be stored<br>per chip</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>EPROM uses ultraviolet light to erase data whilst EEPROM uses an<br>electrical signal to do this<br>•<br>EPROM has to be removed from the circuit board when changing the<br>data whilst EEPROM remains in the circuit when the data is changed<br>•<br>EPROM erases all the data, EEPROM can erase parts of the data</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 14</span>
+      <span class="q-src">9618_w24_12 • Q9 (October/November 2024 • P12)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.16)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_12.pdf#page=16" target="_blank">📄 QP PDF (p.16)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A road bridge has a weight limit and a height limit for vehicles. For example, a vehicle must weigh</p>
+<p>less than 10 000 kg and must have a height of less than 3 m.</p>
+<p>The bridge has a warning system. If a vehicle is approaching the bridge and it exceeds one or</p>
+<p>both limits, a sign displays a warning telling the driver of the vehicle to stop.</p>
+<p><strong class="q-part">(a)</strong> The bridge warning system uses sensors to detect if a vehicle exceeds the limits.</p>
+<p>Complete the table by identifying two different sensors that could be used by the system and</p>
+<p>describe how each sensor is used by the system.</p>
+<pre class="q-code">
+        Sensor   Use in bridge warning system
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Explain whether the bridge warning system is an example of a monitoring system or of a</p>
+<p>control system.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_12_Q9" placeholder="Nhập bài làm của bạn cho 9618_w24_12_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 16–16 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">1 mark for sensor and its use in this system<br>•<br>Infra-red sensor<br>•<br>Measure / check the height of the vehicle<br>•<br>Pressure sensor<br>•<br>Measure / check the weight of the vehicle</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">1 mark for each bullet point (max 2) for a correct justification<br>No marks for the identification of the system<br>Monitoring system<br>•<br>Because there is no use of feedback // the warning sign is only<br>an indicator<br>•<br>... the output of the turning on of the sign does not affect the input of data<br>from the sensors<br>•<br>The system does not have any actuators</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 15</span>
+      <span class="q-src">9618_w24_13 • Q2 (October/November 2024 • P13)</span>
+      <span class="q-marks">[6 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_13.pdf#page=3" target="_blank">📄 QP PDF (p.3)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A memory buffer uses Dynamic RAM (DRAM).</p>
+<p><strong class="q-part">(a)</strong> Identify two differences between DRAM and Static RAM (SRAM).</p>
+<p>Difference 1   ______</p>
+<p>Difference 2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Explain how a memory buffer is used when a computer is transferring data to its magnetic</p>
+<p>hard disk drive.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_13_Q2" placeholder="Nhập bài làm của bạn cho 9618_w24_13_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each difference<br>e.g.<br>•<br>DRAM requires constant refreshing, but SRAM does not need to be<br>constantly refreshed<br>•<br>DRAM generally has greater capacities per chip, but SRAM generally has<br>lower capacities per chip<br>•<br>DRAM has slower access times than SRAM</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark for each bullet point (max 4)<br>•<br>The computer and the hard disk drive transmit and receive at different<br>speeds // The computer transfers data faster than the HDD can receive<br>•<br>The buffer is used for temporary storage<br>•<br>… so that the computer can transfer data to the buffer at the higher speed<br>•<br>... and is not held up waiting for data to transfer<br>•<br>… and so that data is transferred to hard disk drive from the buffer at the<br>slower rate</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 16</span>
+      <span class="q-src">9618_w24_13 • Q3 (October/November 2024 • P13)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_13.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A car has an automatic braking system.</p>
+<p>A sensor is used to measure the distance to objects that are in front of the car.</p>
+<p>The car automatically brakes if an object is too close to the front of the car or the distance between</p>
+<p>the car and the object is decreasing too quickly. The closer the object is to the front of the car, the</p>
+<p>harder the car brakes so that the car slows down more quickly.</p>
+<p>Explain the reasons why the automatic braking system of the car is a control system.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_13_Q3" placeholder="Nhập bài làm của bạn cho 9618_w24_13_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>•<br>The system uses feedback<br>•<br>The system acts independently<br>•<br>Input data causes the car to brake<br>•<br>… braking decreases the/changes the distance to the object<br>•<br>… this new distance is used to determine whether/how hard the car<br>needs to brake</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="20">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 17</span>
+      <span class="q-src">9618_s23_11 • Q4 (May/June 2023 • P11)</span>
+      <span class="q-marks">[20 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_11.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A networked closed‑circuit television (CCTV) system in a house uses sensors and cameras to</p>
+<p>detect the presence of a person. It then tracks the person and records a video of their movements.</p>
+<p>Data from the CCTV cameras is transmitted to a central computer.</p>
+<p><strong class="q-part">(a)</strong> This computer has both Read Only Memory (ROM) and Random Access Memory (RAM).</p>
+<p><strong class="q-part">(i)</strong> Describe the contents of the ROM in the central computer.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> The central computer has Dynamic RAM (DRAM).</p>
+<p>Identify two advantages of using DRAM instead of Static RAM (SRAM).</p>
+<pre class="q-code">
+    1   ______ 
+    2   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> The central computer stores the video files on secondary storage.</p>
+<p>Describe two reasons why magnetic storage is more appropriate than solid state storage for</p>
+<p>this computer.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(c)</strong> The CCTV system uses Artificial Intelligence (AI) to identify the presence of a person in the</p>
+<p>house and to track their movements.</p>
+<p>Describe how AI is used in this system.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(d)</strong> The CCTV cameras are connected to a network and transfer their data wirelessly to the</p>
+<p>central computer.</p>
+<p><strong class="q-part">(i)</strong> Each device on the network has an IP address.</p>
+<p>Complete the description of IP addresses.</p>
+<p>An IPv4 address contains  ______  groups of digits. Each group is</p>
+<pre class="q-code">
+    represented in  ______  bits and the groups are separated by full stops.
+</pre>
+<p>An IPv6 address contains  ______  groups of digits. Each group is</p>
+<pre class="q-code">
+    represented in  ______  bits. Multiple groups that only contain zeros
+    can be replaced with a  ______  .
+            [5]
+</pre>
+<p><strong class="q-part">(ii)</strong> The network makes use of subnetting.</p>
+<p>Describe two benefits of subnetting a network.</p>
+<pre class="q-code">
+    1   ______ 
+    2   ______ 
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_11_Q4" placeholder="Nhập bài làm của bạn cho 9618_s23_11_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 20 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)(i)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Stores the bootstrap program // start-up instructions for the central<br>computer // BIOS<br>•<br>Stores the start-up instructions for the CCTV system/cameras //<br>firmware for CCTV<br>•<br>Stores the kernel of the Operating System // stores parts of the<br>Operating System</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(a)(ii)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Costs less per unit<br>•<br>Higher storage density<br>•<br>Simple design – uses fewer transistors</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for reason, 1mark for application/justification<br>•<br>The computer will have a large number of read/write operations<br>because it is working all the time<br>•<br>.. magnetic storage has more longevity<br>•<br>Magnetic storage costs less per storage unit<br>•<br>… videos are large files and therefore very large storage capacity is<br>required</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">1 mark each to max 3<br>Examples:<br>•<br>Uses image recognition<br>•<br>Monitors every image taken to identify matching<br>images/shapes/features to a &#x27;person&#x27; …<br>•<br>… starts recording to secondary storage/permanently when a person is<br>identified<br>•<br>System identifies direction of movement of person and uses this to<br>decide where/how to move the camera/record<br>•<br>System identifies other cameras to start recording based on direction of<br>movement</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(d)(i)</td><td class="ms-ans">1 mark for each term<br>An IPv4 address contains 4 groups of digits. Each group is represented in 8<br>bits and the groups are separated by full stops.<br>An IPv6 address contains 8 groups of digits. Each group is represented in<br>16 bits. Multiple groups that only contain zeros can be replaced with a :: //<br>double colon.</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">4(d)(ii)</td><td class="ms-ans">1 mark for identification, 1mark for expansion<br>e.g.<br>•<br>Reduce amount of traffic in a network // improve network speed<br>•<br>Data stays in its subnet so it does not travel as far<br>•<br>Improves network security<br>•<br>.. so that not all devices can access all areas of the network<br>•<br>Allows for easier maintenance<br>•<br>… because only one subnetwork may need taking down/changing while<br>the rest of the network can continue</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 18</span>
+      <span class="q-src">9618_w23_11 • Q7 (October/November 2023 • P11)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.12)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_11.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Describe the principal operations of a 3D printer.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> Describe the purpose of a temperature sensor within the 3D printer.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> A 3D printer contains 1 GB of Dynamic RAM (DRAM) to store print data.</p>
+<p>State two advantages of the printer having Dynamic RAM instead of Static RAM (SRAM).</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_11_Q7" placeholder="Nhập bài làm của bạn cho 9618_w23_11_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–13 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>Generic mark points:<br>•<br>Additive manufacturing<br>•<br>Uses a digital 3D model or a Computer Aided Design (CAD) (file)<br>•<br>Builds up the model one layer at a time<br>•<br>...starting from the bottom<br>•<br>...using x, y and z co-ordinates<br>•<br>The material is fused / cured together layer by layer<br>Specific mark points:<br>Fused Deposition Modelling (FDM)<br>•<br>Material is heated and pushed through nozzle / extruder<br>Stereolithography (SLA)<br>•<br>Photosensitive liquid resin is exposed to a UV-laser beam<br>Digital Light Processing (DLP)<br>•<br>Uses liquid plastic resin melted with arc lamps<br>Selective Laser Sintering (SLS)<br>•<br>Uses a laser to form objects from powdered material</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>To prevent overheating // ensure material is hot enough<br>•<br>...by identifying the temperature of the object (being printed)<br>•<br>...by identifying the temperature of the material being used</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>Dynamic RAM has lower cost per unit<br>•<br>A fast access speed is not needed<br>•<br>Higher bit density // more data can be stored per chip</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 19</span>
+      <span class="q-src">9618_w23_11 • Q9 (October/November 2023 • P11)</span>
+      <span class="q-marks">[5 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_11.pdf#page=16" target="_blank">📄 QP PDF (p.16)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Explain the importance of feedback in a control system.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Give one example of an embedded system and explain why it is an example of an embedded</p>
+<p>system.</p>
+<p>Example   ______</p>
+<p>Explanation   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_11_Q9" placeholder="Nhập bài làm của bạn cho 9618_w23_11_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 16–16 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark for each bullet point (max 2)<br>•<br>Feedback ensures that a system operates within set criteria / constraints<br>•<br>...by enabling system output to affect (subsequent) system input<br>•<br>...thus allowing conditions to be automatically adjusted</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark for each reason to max 3 to match the example given<br>•<br>Dedicated to one task applied to example<br>•<br>Does not require much processing power applied to example<br>•<br>Built into a larger system applied to example<br>•<br>Contains firmware that cannot be easily updated applied to example<br>•<br>The system does not have its own operating system<br>•<br>An embedded system must contain a processor, memory and an I/O<br>capability // Dedicated hardware</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 20</span>
+      <span class="q-src">9618_w23_12 • Q1 (October/November 2023 • P12)</span>
+      <span class="q-marks">[6 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_12.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A factory makes chocolate bars.</p>
+<p>The factory uses a conveyor belt that moves the products from one stage of production to the next</p>
+<p>stage.</p>
+<p><strong class="q-part">(a)</strong> An automated system counts the number of chocolate bars made at the end of production.</p>
+<p>The system includes a sensor positioned above the conveyor belt.</p>
+<p>Identify one appropriate type of sensor that can be used.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> A second automated system removes chocolate bars with an incorrect weight from the</p>
+<p>production line.</p>
+<p>Describe the role of an actuator in this second system.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> The factory has many different machines with embedded systems.</p>
+<p><strong class="q-part">(i)</strong> Identify two features of embedded systems.</p>
+<pre class="q-code">
+    1   ______ 
+    2   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Identify one drawback of embedded systems.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_12_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_12_Q1 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for:<br>•<br>infra-red / proximity (sensor)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>Actuator generates a signal / causes an action / converts electrical<br>energy into a mechanical force<br>•<br>... to push an arm // to open a trap door // to pick up the chocolate bar<br>with the incorrect weight</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">1 mark for each feature (max 2)<br>•<br>Dedicated to a single task // limited number of functions<br>•<br>Built into a larger system // integrated into a larger system<br>•<br>An embedded system must contain a processor, memory and an I/O<br>capability // Dedicated hardware</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 1)<br>•<br>Difficult to change / update the firmware by the user // Difficult to upgrade<br>devices to take advantage of new technology<br>•<br>Cannot be easily adapted for another task<br>•<br>Troubleshooting faults/upgrading is a specialist task<br>•<br>Devices are often thrown away rather than repaired as difficult to upgrade<br>or repair</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="11">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 21</span>
+      <span class="q-src">9618_w23_13 • Q7 (October/November 2023 • P13)</span>
+      <span class="q-marks">[11 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_13.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A laptop computer has Static RAM (SRAM).</p>
+<p>A virtual reality headset and a laser printer are connected to the laptop.</p>
+<p><strong class="q-part">(a)</strong> Explain why Static RAM is used in the laptop instead of Dynamic RAM.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Identify two reasons for using Electrically Erasable Programmable ROM (EEPROM) in a</p>
+<p>virtual reality headset.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Describe how the laser printer makes use of a buffer.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(d)</strong> Identify one port that could be used to connect the virtual reality headset to the laptop.</p>
+<p>Justify your choice.</p>
+<p>Port   ______</p>
+<p>Justification   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_13_Q7" placeholder="Nhập bài làm của bạn cho 9618_w23_13_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 11 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for each bullet point (max 2).<br>•<br>Static RAM has faster access time<br>•<br>…because it does not need to be refreshed<br>•<br>…used on the CPU for improvement of CPU cache speed<br>•<br>Static RAM has lower</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>EEPROM allows frequent / multiple read / write / erase operations<br>•<br>…which means that the contents of the firmware in the headset can be<br>changed easily<br>•<br>…without fully erasing the contents of the firmware in the headset first</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark for each bullet point (max 4)<br>•<br>The print instructions and data are sent by the laptop to a buffer (at laptop<br>speed)<br>•<br>The data is transferred from the buffer to the printer (at printer speed)<br>•<br>…allowing user to continue using the laptop // and allowing processor to<br>continue processing<br>•<br>…instead of waiting for relatively slower printer<br>•<br>When the buffer is empty an interrupt is sent to the laptop<br>•<br>…requesting more data</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(d)</td><td class="ms-ans">1 mark for naming a correct port 2 marks for matching justification<br>•<br>USB<br>•<br>…has fast data transfer speeds for data (to the headset)<br>•<br>…is a universal/popular cable // universal standard<br>•<br>HDMI<br>•<br>…allows video and audio to be transferred (on the same cable)<br>•<br>…convenience of HDMI as no need for two cables</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P1" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 22</span>
+      <span class="q-src">9618_w22_11 • Q9 (October/November 2022 • P11)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_11.pdf#page=19" target="_blank">📄 QP PDF (p.19)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Many modern televisions are examples of embedded systems.</p>
+<p><strong class="q-part">(a)</strong> Explain why these televisions are embedded systems.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Embedded systems use Electrically Erasable Programmable ROM (EEPROM).</p>
+<p>Describe one benefit of using EEPROMs in an embedded system.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_11_Q9" placeholder="Nhập bài làm của bạn cho 9618_w22_11_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 19–20 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>the embedded system is built into / integrated into the TV<br>•<br>combination of hardware and software designed for a specific function<br>•<br>The system is not easily changed/updated by the TV owner</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">1 mark for each benefit and 1 mark for corresponding expansion (max 2).<br>For example:<br>•<br>no additional equipment is needed to change<br>•<br>... enables firmware updates by non-technical users<br>•<br>can be erased and reprogrammed several times<br>•<br>... so firmware can be updated<br>•<br>... can erase a particular byte or the whole EEPROM<br>•<br>possible to reprogram / update<br>•<br>... without removing it from the device</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P1" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 23</span>
+      <span class="q-src">9618_w22_13 • Q10 (October/November 2022 • P13)</span>
+      <span class="q-marks">[8 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_13.pdf#page=18" target="_blank">📄 QP PDF (p.18)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Explain the importance of feedback in a control system.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> (i) Identify one sensor that could be used in a car alarm system.</p>
+<p>Justify your choice.</p>
+<pre class="q-code">
+    Sensor   ______ 
+    Justification   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> The car alarm is an example of an embedded system.</p>
+<p>Describe the characteristics of an embedded system.</p>
+<pre class="q-code">
+     ______  [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_13_Q10" placeholder="Nhập bài làm của bạn cho 9618_w22_13_Q10 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 18–20 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>to ensure the system operates with the given criteria<br>•<br>... by enabling system output to affect subsequent system input<br>•<br>... thus allowing conditions to be automatically adjusted</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">10(b)(i)</td><td class="ms-ans">1 mark for identification of a suitable sensor<br>1 mark for corresponding justification<br>Example:<br>•<br>sound sensor<br>•<br>if a sound occurs inside the car the alarm is activated<br>•<br>infra-red sensor<br>•<br>senses the heat of person in the car / infra-red beams are broken<br>•<br>pressure sensor<br>•<br>an intruder sits in the driver’s seat</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">10(b)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 3):<br>•<br>the embedded system is built into / integrated (into the car alarm)<br>•<br>combination of hardware and software designed for a specific function<br>•<br>must have a processor, memory and input / output<br>•<br>The system is not easily changed/updated by the car owner</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P1" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 24</span>
+      <span class="q-src">9618_s21_11 • Q5 (May/June 2021 • P11)</span>
+      <span class="q-marks">[6 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_11.pdf#page=13" target="_blank">📄 QP PDF (p.13)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Kiara has a washing machine and a refrigerator.</p>
+<p><strong class="q-part">(a)</strong> She has an embedded system in her washing machine.</p>
+<p>Describe what is meant by an embedded system, using the washing machine as an example.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> The washing machine’s embedded system makes use of both Random Access Memory</p>
+<p>(RAM) and Read Only Memory (ROM).</p>
+<p>State the purpose of RAM and ROM within the washing machine’s embedded system.</p>
+<p>RAM   ______</p>
+<p>ROM   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> The temperature in her refrigerator must be kept between 4 and 6 degrees Celsius.</p>
+<p>The microprocessor in the refrigerator turns on the cooling if the temperature is too high, and</p>
+<p>turns off the cooling if the temperature is too low.</p>
+<p>Explain why the system in the refrigerator is a control and not a monitoring system.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_11_Q5" placeholder="Nhập bài làm của bạn cho 9618_s21_11_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 13–14 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark per bullet point to max 2<br>•<br>Definition: Microprocessor/microcontroller within a larger system //<br>microprocessor/microcontroller that performs one specific task<br>•<br>Example: e.g. Embedded system in washing machine only controls the<br>programs for the washing cycle // it is part of the washing machine but<br>does not perform any other function within it</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for RAM, 1 mark for ROM<br>RAM:<br>•<br>Store the choices/wash program the user has entered // stores the data<br>read from the sensors // stores the time left in the program // by example<br>ROM:<br>•<br>Store the start-up instructions (for the washing cycles)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">1 mark per bullet point<br>•<br>The system uses feedback<br>•<br>The system causes the temperature to change // produces an action</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P1" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 25</span>
+      <span class="q-src">9618_s21_13 • Q5 (May/June 2021 • P13)</span>
+      <span class="q-marks">[6 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_13.pdf#page=13" target="_blank">📄 QP PDF (p.13)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Kiara has a washing machine and a refrigerator.</p>
+<p><strong class="q-part">(a)</strong> She has an embedded system in her washing machine.</p>
+<p>Describe what is meant by an embedded system, using the washing machine as an example.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> The washing machine’s embedded system makes use of both Random Access Memory</p>
+<p>(RAM) and Read Only Memory (ROM).</p>
+<p>State the purpose of RAM and ROM within the washing machine’s embedded system.</p>
+<p>RAM   ______</p>
+<p>ROM   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> The temperature in her refrigerator must be kept between 4 and 6 degrees Celsius.</p>
+<p>The microprocessor in the refrigerator turns on the cooling if the temperature is too high, and</p>
+<p>turns off the cooling if the temperature is too low.</p>
+<p>Explain why the system in the refrigerator is a control and not a monitoring system.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_13_Q5" placeholder="Nhập bài làm của bạn cho 9618_s21_13_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 13–14 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark per bullet point to max 2<br>•<br>Definition: Microprocessor/microcontroller within a larger system //<br>microprocessor/microcontroller that performs one specific task<br>•<br>Example: e.g. Embedded system in washing machine only controls the<br>programs for the washing cycle // it is part of the washing machine but<br>does not perform any other function within it</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for RAM, 1 mark for ROM<br>RAM:<br>•<br>Store the choices/wash program the user has entered // stores the data<br>read from the sensors // stores the time left in the program // by example<br>ROM:<br>•<br>Store the start-up instructions (for the washing cycles)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">1 mark per bullet point<br>•<br>The system uses feedback<br>•<br>The system causes the temperature to change // produces an action</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    btn.textContent = '▶ Tiếp tục';
+  } else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('examTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('examTimer').textContent = '00:00:00';
+  const btn = document.getElementById('timerToggleBtn');
+  if (btn) btn.textContent = '▶ Bấm giờ';
+}
+
+function toggleMs(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.q-drawer-wrap').forEach(() => {});
+  document.querySelectorAll('.ms-drawer').forEach(d => {
+    if (allMsVisible) d.classList.add('open');
+    else d.classList.remove('open');
+  });
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    b.textContent = allMsVisible ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Mark Scheme' : '👁️ Hiện toàn bộ Mark Scheme';
+}
+
+function filterQuestions() {
+  const yr = document.getElementById('yearFilter').value;
+  const pp = document.getElementById('paperFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  let shown = 0, totalShownMarks = 0;
+  const cards = document.querySelectorAll('.q-card');
+  cards.forEach(c => {
+    const cy = c.getAttribute('data-year');
+    const cp = c.getAttribute('data-paper');
+    const txt = c.textContent.toLowerCase();
+    const okY = (yr === 'ALL' || cy === yr);
+    const okP = (pp === 'ALL' || cp === pp);
+    const okK = (!kw || txt.includes(kw));
+    if (okY && okP && okK) {
+      c.style.display = '';
+      shown++;
+      totalShownMarks += parseInt(c.getAttribute('data-marks') || '0', 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} câu hỏi (${totalShownMarks} marks)`;
+}
+
+function setupAutosave(chNum) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = `cs9618_ch${chNum}_` + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => {
+      localStorage.setItem(key, ta.value);
+    });
+  });
+}
+
+function exportSubmission(chNum, chTitle) {
+  const lines = [
+    `CAMBRIDGE 9618 — CHAPTER ${String(chNum).padStart(2, '0')} EXAM SUBMISSION`,
+    `Topic: ${chTitle}`,
+    `Elapsed Time: ${document.getElementById('examTimer').textContent}`,
+    `Exported: ${new Date().toLocaleString()}`,
+    '='.repeat(68),
+    ''
+  ];
+  let answered = 0;
+  document.querySelectorAll('.q-card').forEach(c => {
+    const qid = c.querySelector('.q-textarea').getAttribute('data-qid');
+    const val = c.querySelector('.q-textarea').value.trim();
+    const mk = c.getAttribute('data-marks');
+    if (val) {
+      answered++;
+      lines.push(`[${qid}] (${mk} marks)`);
+      lines.push(val);
+      lines.push('-'.repeat(40));
+    }
+  });
+  if (answered === 0) {
+    alert('Bạn chưa nhập câu trả lời nào trong trang này.');
+    return;
+  }
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Chapter${String(chNum).padStart(2, '0')}_Submission.txt`;
+  a.click();
+}
+
+setupAutosave(3);
+</script>
+</body>
+</html>

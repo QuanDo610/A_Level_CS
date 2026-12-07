@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 23 Revision: Algorithms, ADTs & Big O Complexity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --primary-accent: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-cyan: #0284c7;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+body { padding: 20px 16px 48px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* CROSS-NAV BAR */
+.top-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 14px; font-size: 13px;
+}
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.nav-pill.primary { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+/* HEADER */
+header.rev-hero {
+  color: #ffffff; padding: 28px; border-radius: 14px; margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+header.rev-hero h1 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
+.meta-tag { background: rgba(255,255,255,0.18); padding: 4px 11px; border-radius: 6px; font-weight: 600; color: #ffffff; }
+
+/* 4-TAB NAVIGATION */
+.nav-tabs {
+  display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  position: sticky; top: 8px; z-index: 100;
+  background: rgba(248, 250, 252, 0.96); backdrop-filter: blur(8px);
+  padding: 8px 0; border-bottom: 1px solid #e2e8f0;
+}
+.tab-btn {
+  background: #ffffff; border: 1.5px solid #cbd5e1; padding: 10px 16px; border-radius: 9px;
+  font-weight: 700; cursor: pointer; transition: all 0.18s; color: #475569; font-size: 13.5px;
+}
+.tab-btn:hover { background: #f1f5f9; color: #0f172a; border-color: #94a3b8; }
+.tab-btn.active {
+  background: #2563eb; color: #ffffff; border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.2s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & TYPOGRAPHY */
+.card {
+  background: var(--card-bg); border-radius: 12px; padding: 22px 24px;
+  margin-bottom: 18px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title, .card h2 {
+  font-size: 18.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 14px;
+  border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px;
+}
+h3 { font-size: 15.5px; font-weight: 700; color: #0f172a; margin: 16px 0 8px; }
+h4 { font-size: 14.5px; font-weight: 700; color: #0369a1; margin: 14px 0 6px; }
+p { margin: 8px 0; color: #1e293b; }
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin-bottom: 5px; color: #1e293b; }
+
+/* HIGHLIGHTS & CALLOUTS */
+.kw-red { color: #dc2626; font-weight: 800; }
+.kw-green { color: #047857; font-weight: 800; }
+.kw-blue { color: #1d4ed8; font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+
+.callout, .callout-rule, .callout-trap, .callout-warn, .callout-ms, .warn-box, .tip-box, .key-box, .case-card, .kc-box {
+  border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 14px; color: #0f172a;
+}
+.callout { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 5px solid #0284c7; }
+.callout.concept { background: #faf5ff; border: 1px solid #ddd6fe; border-left: 5px solid #7c3aed; }
+.callout.exam-tip, .callout-trap, .callout-warn, .warn-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626; }
+.callout-rule, .key-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; }
+.callout-ms, .tip-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669; }
+.callout-title { font-weight: 800; margin-bottom: 6px; color: #0f172a; display: flex; align-items: center; gap: 6px; }
+.case-card, .kc-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; }
+
+.score-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+
+/* TABLES */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; border-radius: 8px; }
+table.revision-table, table.dark-table, table.data-table, table.review-table {
+  width: 100%; border-collapse: collapse; font-size: 13.5px; background: #ffffff;
+}
+table.revision-table th, table.dark-table th, table.data-table th, table.review-table th {
+  background: #1e293b; color: #ffffff; text-align: left; padding: 11px 13px; border: 1px solid #334155; font-weight: 700;
+}
+table.revision-table td, table.dark-table td, table.data-table td, table.review-table td {
+  padding: 10px 13px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a;
+}
+table.revision-table tr:nth-child(even), table.dark-table tr:nth-child(even), table.data-table tr:nth-child(even), table.review-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* CODE & INLINE */
+pre, .code-box, .code-block {
+  background: #0f172a !important; color: #f8fafc !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.8px; line-height: 1.55; padding: 14px 16px; border-radius: 8px;
+  overflow-x: auto; white-space: pre-wrap; margin: 10px 0; border: 1px solid #334155;
+}
+code, .inline {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: #f1f5f9; color: #0f172a; padding: 1px 6px; border-radius: 4px;
+  font-size: 12.5px; border: 1px solid #e2e8f0;
+}
+pre code, .code-box code { background: transparent; border: none; color: inherit; padding: 0; }
+
+/* SVGS & DIAGRAMS */
+.diagram-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center; }
+svg { max-width: 100%; height: auto; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.gate-card, .sim-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; color: #0f172a; }
+.gate-name { font-weight: 800; color: #1e3a8a; font-size: 15px; margin-bottom: 4px; }
+.gate-formula { font-family: 'JetBrains Mono', monospace; background: #eff6ff; color: #1d4ed8; padding: 3px 8px; border-radius: 5px; display: inline-block; font-size: 12.5px; margin: 4px 0; }
+.gate-desc { font-size: 13px; color: #334155; }
+
+/* INTERACTIVE FLASHCARDS (TAB 4) */
+.fc-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.fc-btn { background: #ffffff; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.fc-btn:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin: 10px 0; }
+.flashcard {
+  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 18px;
+  cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.flashcard:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(37,99,235,0.1); }
+.fc-tag { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #2563eb; }
+.fc-q { font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.45; }
+.fc-ans {
+  display: none; margin-top: 6px; padding: 12px 14px; border-radius: 8px;
+  background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; font-size: 13.5px; line-height: 1.55;
+}
+.flashcard.revealed { border-color: #059669; background: #f8fafc; }
+.flashcard.revealed .fc-ans { display: block; }
+.flashcard::after { content: "👆 Bấm để xem đáp án Mark Scheme"; font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: auto; }
+.flashcard.revealed::after { content: "✅ Đã mở đáp án (bấm lại để ẩn)"; color: #059669; }
+
+@media print {
+  .top-nav, .nav-tabs, .fc-toolbar { display: none !important; }
+  .tab-content { display: block !important; page-break-after: always; }
+  .fc-ans { display: block !important; }
+}
+@media (max-width: 640px) {
+  body { padding: 12px 10px 32px; }
+  header.rev-hero { padding: 20px; }
+  header.rev-hero h1 { font-size: 20px; }
+  .card { padding: 16px; }
+  .flashcard-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter23_Review_Algorithms.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../exam/by_chapter/Chapter23_Exam_Algorithms_and_ADTs.html">📝 Chapter 23 Exam Bank</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter22_Revision_Artificial_Intelligence.html">‹ Ch 22</a>
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter24_Revision_Recursion.html">Ch 24 ›</a>
+    </div>
+  </div>
+
+  <header class="rev-hero" style="background: linear-gradient(135deg, #312e81 0%, #6d28d9 100%);">
+    <h1>🧠 Chapter 23 Revision: Algorithms, ADTs & Big O Complexity</h1>
+    <div class="hero-sub">Linear/Binary Search, Bubble/Insertion Sort, Linked List/BST/Hash Table/Graph & Big O</div>
+    <div class="header-meta">
+      <span class="meta-tag">Cambridge 9618 (A Level)</span>
+      <span class="meta-tag">Paper 3 • Advanced Theory</span>
+      <span class="meta-tag">4-Tab Unified Light Revision</span>
+      <span class="meta-tag">14 Flashcards</span>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab('tab-blueprint', this)">📘 1. Core Blueprint &amp; Keywords</button>
+    <button class="tab-btn" onclick="showTab('tab-matrices', this)">📊 2. Matrices, Formulas &amp; Visuals</button>
+    <button class="tab-btn" onclick="showTab('tab-traps', this)">🚨 3. Examiner Traps &amp; Case Studies</button>
+    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">⚡ 4. Oral Flashcards (14)</button>
+  </nav>
+
+  <section id="tab-blueprint" class="tab-content active">
+    
+  <div class="card">
+    <div class="card-title">Chapter 23: Algorithms & ADTs Blueprint</div>
+
+    <div class="callout concept">
+      <div class="callout-title">Core Search & Sort Algorithms</div>
+      <ul>
+        <li><strong>Binary Search ($O(\log n)$):</strong> Requires array to be sorted. Halves search interval on every step.</li>
+        <li><strong>Linear Search ($O(n)$):</strong> Unordered arrays. Sequential inspection.</li>
+        <li><strong>Bubble Sort ($O(n^2)$):</strong> Compares adjacent elements, swaps out-of-order pairs. Terminates early on zero swaps flag.</li>
+        <li><strong>Insertion Sort ($O(n^2)$):</strong> Divides array into sorted and unsorted segments; shifts elements to insert current card.</li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Abstract Data Types (ADTs) & Internal Memory Representation</div>
+      <ul>
+        <li><strong>Linked List:</strong> Nodes with <code>Data</code> and <code>Pointer</code>. Linked via <code>StartPointer</code>; available slots linked via <code>FreeListPtr</code>.</li>
+        <li><strong>Binary Search Tree (BST):</strong> Left child $<$ Root $<$ Right child. Traversals: In-Order (sorted order), Pre-Order (tree copy), Post-Order (expression evaluation/tree deletion).</li>
+        <li><strong>Hash Table:</strong> Direct addressing via <code>Hash(Key)</code>. Collisions resolved by Open Hashing (Linear Probing) or Closed Hashing (Chaining).</li>
+        <li><strong>Graph Representation:</strong> Adjacency Matrix ($O(V^2)$ dense) vs Adjacency List ($O(V+E)$ sparse).</li>
+      </ul>
+    </div>
+
+    <div class="callout concept">
+      <div class="callout-title">Big O Computational Complexity Hierarchy</div>
+      $$O(1) < O(\log n) < O(n) < O(n \log n) < O(n^2) < O(2^n)$$
+    </div>
+  </div>
+
+  </section>
+
+  <section id="tab-matrices" class="tab-content">
+    <div class="card"><h2>📊 Key Matrices, Formulas &amp; Visuals — Chapter 23</h2>
+<h4 style="color: #0369a1; margin: 24px 0 8px 0;">3. Adjacency Matrix vs Adjacency List for Graphs</h4>
+<div class="table-scroll">
+<table class="dark-table">
+      <thead>
+        <tr>
+          <th>Aspect</th>
+          <th>Adjacency Matrix</th>
+          <th>Adjacency List</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Structure</strong></td>
+          <td>2D array ($V 	imes V$).</td>
+          <td>1D array of linked lists.</td>
+        </tr>
+        <tr>
+          <td><strong>Memory Consumption</strong></td>
+          <td>$O(V^2)$ (Heavy for large $V$).</td>
+          <td>$O(V + E)$ (Space-efficient).</td>
+        </tr>
+        <tr>
+          <td><strong>Optimal Graph Type</strong></td>
+          <td>Dense graphs (many edges).</td>
+          <td>Sparse graphs (few edges).</td>
+        </tr>
+        <tr>
+          <td><strong>Edge Existence Check</strong></td>
+          <td>$O(1)$ constant time.</td>
+          <td>$O(\text{degree}(u))$ linked list traversal.</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+</div>
+  </section>
+
+  <section id="tab-traps" class="tab-content">
+    <div class="card"><h2>🚨 Examiner Traps &amp; Marking Case Studies — Chapter 23</h2>
+<div class="callout exam-tip">
+      <div class="callout-title">Trap 3: Stating Binary Search Works on Any List</div>
+      <p><strong>Candidate Error:</strong> Applying binary search to arbitrary unordered datasets.</p>
+      <p><strong>Correct Cambridge Answer:</strong> Binary search <strong>strictly requires the dataset to be ordered (sorted)</strong>. If the array is unsorted, a linear search must be used, or the array must be sorted first.</p>
+    </div>
+<div class="callout exam-tip">
+      <div class="callout-title">Trap 4: Forgetting the Free List Pointer Updates</div>
+      <p><strong>Candidate Error:</strong> Inserting a node into a linked list without updating <code>FreeListPtr</code>.</p>
+      <p><strong>Correct Cambridge Answer:</strong> When taking a free node from the free list, you must update <code>FreeListPtr &larr; Array[FreeListPtr].Pointer</code>. When deleting a node, you must point the freed node's pointer to the old <code>FreeListPtr</code> and reset <code>FreeListPtr</code> to the freed index.</p>
+    </div>
+</div>
+  </section>
+
+  <section id="tab-flashcards" class="tab-content">
+    <div class="card">
+  <div class="fc-toolbar">
+    <div>
+      <h2 style="border:none;margin:0;padding:0;">⚡ Oral Flashcards &amp; Quick Drill (14 thẻ)</h2>
+      <div style="font-size:13px;color:#475569;">Bấm trực tiếp vào từng thẻ để tự kiểm tra phản xạ từ khóa Cambridge Mark Scheme.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="fc-btn" onclick="toggleAllFc(true)">👁️ Mở tất cả</button>
+      <button class="fc-btn" onclick="toggleAllFc(false)">🙈 Ẩn tất cả</button>
+    </div>
+  </div>
+  <div class="flashcard-grid">
+<div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 23 &bull; Search</span>
+        <div class="fc-q">Why is Binary Search faster than Linear Search?</div>
+        <div class="fc-ans">Binary Search has $O(\log n)$ logarithmic time complexity by halving the search space on each comparison, compared to Linear Search's $O(n)$ sequential search.</div>
+      </div>
+<div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 23 &bull; BST</span>
+        <div class="fc-q">Which tree traversal produces elements of a BST in ascending sorted order?</div>
+        <div class="fc-ans"><strong>In-Order Traversal</strong> (Left Subtree &rarr; Root &rarr; Right Subtree).</div>
+      </div>
+<div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 23 &bull; Hash Table</span>
+        <div class="fc-q">What is a collision and how does Open Hashing resolve it?</div>
+        <div class="fc-ans">A collision occurs when two keys produce the same hash index. Open Hashing resolves this by linear probing: inspecting subsequent consecutive array slots until an empty slot is found.</div>
+      </div>
+<div class="flashcard" onclick="toggleFc(this)">
+        <span class="fc-tag">Chapter 23 &bull; Complexity</span>
+        <div class="fc-q">State the worst-case time complexity of Bubble Sort and Binary Search.</div>
+        <div class="fc-ans">Bubble Sort: $O(n^2)$ (quadratic).<br>Binary Search: $O(\log n)$ (logarithmic).</div>
+      </div>
+</div>
+<h3>Supplemental Quick-Check Cards</h3>
+<div class="flashcard-grid">
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 23 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Structure</div>
+  <div class="fc-ans">2D array ($V 	imes V$). — 1D array of linked lists.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 23 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Memory Consumption</div>
+  <div class="fc-ans">$O(V^2)$ (Heavy for large $V$). — $O(V + E)$ (Space-efficient).</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 23 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Optimal Graph Type</div>
+  <div class="fc-ans">Dense graphs (many edges). — Sparse graphs (few edges).</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 23 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Edge Existence Check</div>
+  <div class="fc-ans">$O(1)$ constant time. — $O(\text{degree}(u))$ linked list traversal.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 23 • Past Paper Drill</div>
+  <div class="fc-q">Q1: Describe how a binary tree is searched for a specific target value. [4 marks]</div>
+  <div class="fc-ans"><p><strong>Examiner Mark Scheme (4 marks):</strong></p>
+      <ol style="margin-left: 20px;">
+        <li>Start at the <strong>Root pointer / node</strong> of the tree. [1 mark]</li>
+        <li>Compare the target value with the value stored in the current node. [1 mark]</li>
+        <li>If target matches current node value, the search terminates successfully. [1 mark]</li>
+        <li>If target is less than current node value, follow the <strong>Left child pointer</strong>; if greater, follow the <strong>Right child pointer</strong>. Repeat until found or a NULL pointer is reached (target does not exist). [1 mark]</li>
+      </ol></div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 23 • Past Paper Drill</div>
+  <div class="fc-q">Q2: Explain how Open Hashing resolves a collision when inserting a record into a Hash Table. [3 marks]</div>
+  <div class="fc-ans"><p><strong>Examiner Mark Scheme (3 marks):</strong></p>
+      <ul style="margin-left: 20px;">
+        <li>Apply the hashing function to generate the target base index for the new record. [1 mark]</li>
+        <li>If that slot is already occupied, perform <strong>linear probing</strong> by inspecting successive consecutive array indices ($Index + 1, Index + 2 \dots$). [1 mark]</li>
+        <li>Wrap around to index 0 if the end of the array is reached, inserting the record into the first unoccupied slot found. [1 mark]</li>
+      </ul></div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 23 • Past Paper Drill</div>
+  <div class="fc-q">Q3: Compare the suitability of an Adjacency Matrix and an Adjacency List for storing a graph. [4 marks]</div>
+  <div class="fc-ans"><p><strong>Examiner Mark Scheme (1 mark per distinct comparative point, max 4):</strong></p>
+      <ul style="margin-left: 20px;">
+        <li>An Adjacency Matrix requires fixed $O(V^2)$ storage space regardless of edge count, making it inefficient for <strong>sparse graphs</strong> (wasting memory on zero-cells).</li>
+        <li>An Adjacency List uses $O(V + E)$ memory, storing only existing connections, making it ideal and space-efficient for sparse graphs.</li>
+        <li>An Adjacency Matrix allows $O(1)$ constant time lookup to check if an edge exists between two nodes by inspecting <code>Matrix[i][j]</code>.</li>
+        <li>An Adjacency List requires traversing the linked list for node $i$, taking time proportional to the node's degree.</li>
+      </ul></div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 23 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Linear Search</div>
+  <div class="fc-ans">None (Unordered list) — Sequentially inspects every item from index 0 until match is found or end reached. — $O(1)$ — $O(n)$ — $O(1)$</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 23 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Binary Search</div>
+  <div class="fc-ans"><strong>Must be pre-sorted</strong> — Divides search interval in half each iteration; compares target with midpoint. — $O(1)$ — $O(\log n)$ — $O(1)$</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 23 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Bubble Sort</div>
+  <div class="fc-ans">None — Repeatedly steps through list, swaps adjacent out-of-order elements; terminates early if no swaps. — $O(n)$ — $O(n^2)$ — $O(1)$</div>
+</div>
+</div>
+</div>
+  </section>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById(tabId);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+function toggleFc(card) {
+  card.classList.toggle('revealed');
+}
+function toggleAllFc(reveal) {
+  document.querySelectorAll('.flashcard').forEach(el => {
+    if (reveal) el.classList.add('revealed');
+    else el.classList.remove('revealed');
+  });
+}
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+</script>
+</body>
+</html>

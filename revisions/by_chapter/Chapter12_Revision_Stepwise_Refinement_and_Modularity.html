@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 12 Revision: Stepwise Refinement, Trace Tables & Subroutines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --primary-accent: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-cyan: #0284c7;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+body { padding: 20px 16px 48px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* CROSS-NAV BAR */
+.top-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 14px; font-size: 13px;
+}
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.nav-pill.primary { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+/* HEADER */
+header.rev-hero {
+  color: #ffffff; padding: 28px; border-radius: 14px; margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+header.rev-hero h1 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
+.meta-tag { background: rgba(255,255,255,0.18); padding: 4px 11px; border-radius: 6px; font-weight: 600; color: #ffffff; }
+
+/* 4-TAB NAVIGATION */
+.nav-tabs {
+  display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  position: sticky; top: 8px; z-index: 100;
+  background: rgba(248, 250, 252, 0.96); backdrop-filter: blur(8px);
+  padding: 8px 0; border-bottom: 1px solid #e2e8f0;
+}
+.tab-btn {
+  background: #ffffff; border: 1.5px solid #cbd5e1; padding: 10px 16px; border-radius: 9px;
+  font-weight: 700; cursor: pointer; transition: all 0.18s; color: #475569; font-size: 13.5px;
+}
+.tab-btn:hover { background: #f1f5f9; color: #0f172a; border-color: #94a3b8; }
+.tab-btn.active {
+  background: #2563eb; color: #ffffff; border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.2s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & TYPOGRAPHY */
+.card {
+  background: var(--card-bg); border-radius: 12px; padding: 22px 24px;
+  margin-bottom: 18px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title, .card h2 {
+  font-size: 18.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 14px;
+  border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px;
+}
+h3 { font-size: 15.5px; font-weight: 700; color: #0f172a; margin: 16px 0 8px; }
+h4 { font-size: 14.5px; font-weight: 700; color: #0369a1; margin: 14px 0 6px; }
+p { margin: 8px 0; color: #1e293b; }
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin-bottom: 5px; color: #1e293b; }
+
+/* HIGHLIGHTS & CALLOUTS */
+.kw-red { color: #dc2626; font-weight: 800; }
+.kw-green { color: #047857; font-weight: 800; }
+.kw-blue { color: #1d4ed8; font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+
+.callout, .callout-rule, .callout-trap, .callout-warn, .callout-ms, .warn-box, .tip-box, .key-box, .case-card, .kc-box {
+  border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 14px; color: #0f172a;
+}
+.callout { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 5px solid #0284c7; }
+.callout.concept { background: #faf5ff; border: 1px solid #ddd6fe; border-left: 5px solid #7c3aed; }
+.callout.exam-tip, .callout-trap, .callout-warn, .warn-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626; }
+.callout-rule, .key-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; }
+.callout-ms, .tip-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669; }
+.callout-title { font-weight: 800; margin-bottom: 6px; color: #0f172a; display: flex; align-items: center; gap: 6px; }
+.case-card, .kc-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; }
+
+.score-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+
+/* TABLES */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; border-radius: 8px; }
+table.revision-table, table.dark-table, table.data-table, table.review-table {
+  width: 100%; border-collapse: collapse; font-size: 13.5px; background: #ffffff;
+}
+table.revision-table th, table.dark-table th, table.data-table th, table.review-table th {
+  background: #1e293b; color: #ffffff; text-align: left; padding: 11px 13px; border: 1px solid #334155; font-weight: 700;
+}
+table.revision-table td, table.dark-table td, table.data-table td, table.review-table td {
+  padding: 10px 13px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a;
+}
+table.revision-table tr:nth-child(even), table.dark-table tr:nth-child(even), table.data-table tr:nth-child(even), table.review-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* CODE & INLINE */
+pre, .code-box, .code-block {
+  background: #0f172a !important; color: #f8fafc !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.8px; line-height: 1.55; padding: 14px 16px; border-radius: 8px;
+  overflow-x: auto; white-space: pre-wrap; margin: 10px 0; border: 1px solid #334155;
+}
+code, .inline {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: #f1f5f9; color: #0f172a; padding: 1px 6px; border-radius: 4px;
+  font-size: 12.5px; border: 1px solid #e2e8f0;
+}
+pre code, .code-box code { background: transparent; border: none; color: inherit; padding: 0; }
+
+/* SVGS & DIAGRAMS */
+.diagram-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center; }
+svg { max-width: 100%; height: auto; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.gate-card, .sim-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; color: #0f172a; }
+.gate-name { font-weight: 800; color: #1e3a8a; font-size: 15px; margin-bottom: 4px; }
+.gate-formula { font-family: 'JetBrains Mono', monospace; background: #eff6ff; color: #1d4ed8; padding: 3px 8px; border-radius: 5px; display: inline-block; font-size: 12.5px; margin: 4px 0; }
+.gate-desc { font-size: 13px; color: #334155; }
+
+/* INTERACTIVE FLASHCARDS (TAB 4) */
+.fc-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.fc-btn { background: #ffffff; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.fc-btn:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin: 10px 0; }
+.flashcard {
+  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 18px;
+  cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.flashcard:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(37,99,235,0.1); }
+.fc-tag { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #2563eb; }
+.fc-q { font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.45; }
+.fc-ans {
+  display: none; margin-top: 6px; padding: 12px 14px; border-radius: 8px;
+  background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; font-size: 13.5px; line-height: 1.55;
+}
+.flashcard.revealed { border-color: #059669; background: #f8fafc; }
+.flashcard.revealed .fc-ans { display: block; }
+.flashcard::after { content: "👆 Bấm để xem đáp án Mark Scheme"; font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: auto; }
+.flashcard.revealed::after { content: "✅ Đã mở đáp án (bấm lại để ẩn)"; color: #059669; }
+
+@media print {
+  .top-nav, .nav-tabs, .fc-toolbar { display: none !important; }
+  .tab-content { display: block !important; page-break-after: always; }
+  .fc-ans { display: block !important; }
+}
+@media (max-width: 640px) {
+  body { padding: 12px 10px 32px; }
+  header.rev-hero { padding: 20px; }
+  header.rev-hero h1 { font-size: 20px; }
+  .card { padding: 16px; }
+  .flashcard-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter12_Review_Modular_Design.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../exam/by_chapter/Chapter12_Exam_Stepwise_Refinement_and_Modularity.html">📝 Chapter 12 Exam Bank</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter11_Revision_Computational_Thinking.html">‹ Ch 11</a>
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter13_Revision_Data_Types_and_Structures.html">Ch 13 ›</a>
+    </div>
+  </div>
+
+  <header class="rev-hero" style="background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);">
+    <h1>🧠 Chapter 12 Revision: Stepwise Refinement, Trace Tables & Subroutines</h1>
+    <div class="hero-sub">Làm mịn từng bước, Bảng truy vết Trace Table, Structure Charts & BYVAL vs BYREF</div>
+    <div class="header-meta">
+      <span class="meta-tag">Cambridge 9618 (AS Level)</span>
+      <span class="meta-tag">Paper 2 • Problem-Solving &amp; Programming</span>
+      <span class="meta-tag">4-Tab Unified Light Revision</span>
+      <span class="meta-tag">12 Flashcards</span>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab('tab-blueprint', this)">📘 1. Core Blueprint &amp; Keywords</button>
+    <button class="tab-btn" onclick="showTab('tab-matrices', this)">📊 2. Matrices, Formulas &amp; Visuals</button>
+    <button class="tab-btn" onclick="showTab('tab-traps', this)">🚨 3. Examiner Traps &amp; Case Studies</button>
+    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">⚡ 4. Oral Flashcards (12)</button>
+  </nav>
+
+  <section id="tab-blueprint" class="tab-content active">
+    
+    
+    <!-- 1. Procedures vs Functions -->
+    <div class="card">
+      <h2>1. Subroutines: Procedures vs Functions</h2>
+
+      <div class="table-scroll">
+<table class="revision-table">
+        <tr>
+          <th>Feature</th>
+          <th>PROCEDURE</th>
+          <th>FUNCTION</th>
+        </tr>
+        <tr>
+          <td><strong>Return Value</strong></td>
+          <td><span class="kw-red">Does NOT return a value</span>.</td>
+          <td><span class="kw-green">MUST return a single value</span> of a defined type.</td>
+        </tr>
+        <tr>
+          <td><strong>Header Syntax</strong></td>
+          <td><code>PROCEDURE Name(Parameters)</code></td>
+          <td><code>FUNCTION Name(Parameters) RETURNS DataType</code></td>
+        </tr>
+        <tr>
+          <td><strong>Calling Syntax</strong></td>
+          <td>Called with keyword <code>CALL</code>:<br><code>CALL OutputData(X)</code></td>
+          <td>Called within expression:<br><code>Result &larr; CalcSum(A, B)</code></td>
+        </tr>
+      </table>
+</div>
+    </div>
+
+    <!-- 2. BYVAL vs BYREF -->
+    <div class="card">
+      <h2>2. Parameter Passing: Passing by Value (BYVAL) vs Reference (BYREF)</h2>
+
+      <div class="callout-rule">
+        ⚙️ <strong>HOW PARAMETERS ARE PASSED:</strong><br>
+        • <strong>BYVAL (By Value):</strong> Passes a <span class="ms-point">copy of the data value</span> into the subroutine. Changes made to the parameter inside the subroutine do NOT alter the original variable in the calling program [1].<br>
+        • <strong>BYREF (By Reference):</strong> Passes the <span class="highlight-term">memory address (pointer)</span> of the variable. Any modification made to the parameter inside the subroutine directly updates the original variable in RAM [1].
+      </div>
+
+      <div class="table-scroll">
+<table class="revision-table">
+        <tr>
+          <th>Dimension</th>
+          <th>Local Variable</th>
+          <th>Global Variable</th>
+        </tr>
+        <tr>
+          <td><strong>Scope & Visibility</strong></td>
+          <td>Only accessible within the subroutine where declared.</td>
+          <td>Accessible by any module anywhere in the program.</td>
+        </tr>
+        <tr>
+          <td><strong>Lifespan in Memory</strong></td>
+          <td>Created on call; destroyed when subroutine terminates.</td>
+          <td>Exists in RAM throughout entire program execution.</td>
+        </tr>
+        <tr>
+          <td><strong>Side-Effects</strong></td>
+          <td><span class="kw-green">No unintended side-effects</span> on other modules.</td>
+          <td><span class="kw-red">High risk of unintended alteration</span> by other subroutines.</td>
+        </tr>
+      </table>
+</div>
+    </div>
+  
+
+    
+    <div class="card">
+      <h2>1. Computational Thinking Core Definitions</h2>
+      <div class="table-scroll">
+<table class="revision-table">
+        <tr>
+          <th>Concept</th>
+          <th>Official Definition</th>
+          <th>Mark Scheme Point</th>
+        </tr>
+        <tr>
+          <td><strong>Abstraction</strong></td>
+          <td>Filtering out unnecessary details to <span class="highlight-term">focus only on essential characteristics</span>.</td>
+          <td>Reduces conceptual complexity [1]</td>
+        </tr>
+        <tr>
+          <td><strong>Decomposition</strong></td>
+          <td>Breaking down a complex problem into <span class="ms-point">smaller, manageable, self-contained sub-problems</span>.</td>
+          <td>Enables independent testing, debugging, and team development [1]</td>
+        </tr>
+        <tr>
+          <td><strong>Stepwise Refinement</strong></td>
+          <td>Successively decomposing high-level tasks into <span class="ms-point">finer levels of detail</span> until steps can be coded.</td>
+          <td>Produces structured, modular, maintainable code [1]</td>
+        </tr>
+      </table>
+</div>
+    </div>
+
+    <div class="card">
+      <h2>2. Structure Chart Symbols & Conventions</h2>
+      <div class="callout-ms">
+        📋 <strong>CAMBRIDGE MARKING CRITERIA FOR STRUCTURE CHARTS:</strong><br>
+        • <strong>Data Parameter:</strong> Arrow with an <span class="ms-point">open circle (&cir;&rarr;)</span> passing data values [1].<br>
+        • <strong>Control Flag:</strong> Arrow with a <span class="kw-red">solid/filled circle (&bull;&rarr;)</span> passing boolean status signals (e.g. <code>Found</code>, <code>Error</code>) [1].<br>
+        • <strong>Selection:</strong> Diamond shape at module base indicating conditional call [1].<br>
+        • <strong>Iteration:</strong> Curved circular arrow indicating loop repetition [1].
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Subroutines & Parameter Passing Mechanics</h2>
+      <div class="table-scroll">
+<table class="revision-table">
+        <tr>
+          <th>Mechanism</th>
+          <th>How It Works</th>
+          <th>Cambridge Exam Consequence</th>
+        </tr>
+        <tr>
+          <td><strong>Pass by Value (`BYVAL`)</strong></td>
+          <td>Creates a <span class="highlight-term">local copy</span> of the variable inside the subroutine.</td>
+          <td>Caller's original variable <span class="kw-red">remains unchanged</span> upon return [1]. Inefficient for large arrays [1].</td>
+        </tr>
+        <tr>
+          <td><strong>Pass by Reference (`BYREF`)</strong></td>
+          <td>Passes the <span class="ms-point">memory address / pointer</span> of the variable.</td>
+          <td>Any modification inside subroutine <span class="kw-green">directly alters the caller's variable</span> [1].</td>
+        </tr>
+      </table>
+</div>
+    </div>
+  
+  </section>
+
+  <section id="tab-matrices" class="tab-content">
+    <div class="table-scroll"><table class="revision-table">
+<tr>
+          <th>Topic / Component</th>
+          <th>Must-Know Technical Keywords</th>
+          <th>Exam Application</th>
+        </tr>
+<tr>
+          <td><strong>Structure Chart Symbols</strong></td>
+          <td>Open circle ($\circ$) = Data; Solid circle ($\bullet$) = Control; Diamond = Selection</td>
+          <td>Diagram interpretation questions</td>
+        </tr>
+<tr>
+          <td><strong>Procedure</strong></td>
+          <td>Does NOT return a value, called with <span class="kw-blue">CALL</span></td>
+          <td>Pseudocode writing questions</td>
+        </tr>
+<tr>
+          <td><strong>Function</strong></td>
+          <td><span class="kw-green">MUST return a value</span>, has <code>RETURNS Type</code> in header</td>
+          <td>Pseudocode writing questions</td>
+        </tr>
+<tr>
+          <td><strong>BYVAL</strong></td>
+          <td>Passes a copy; original variable remains unchanged</td>
+          <td>Parameter mechanism questions</td>
+        </tr>
+<tr>
+          <td><strong>BYREF</strong></td>
+          <td>Passes memory address; <span class="kw-red">modifies original variable directly</span></td>
+          <td>Parameter mechanism questions</td>
+        </tr>
+</table></div>
+<div class="card"><h2>📋 Modularity &amp; Parameter Matrix</h2><div class="table-scroll"><table class="revision-table">
+<tr>
+          <th>Topic</th>
+          <th>High-Alert Traps (Avoid ❌)</th>
+          <th>Must-Include Key Answer (Use ✅)</th>
+        </tr>
+<tr>
+          <td>Structure Charts</td>
+          <td>Confusing circle types</td>
+          <td>Open circle = Data parameter; Solid circle = Control flag</td>
+        </tr>
+<tr>
+          <td>Subroutine Call</td>
+          <td>Calling function with `CALL`</td>
+          <td>Procedures use `CALL`; Functions called in expressions</td>
+        </tr>
+<tr>
+          <td>File Handling</td>
+          <td>Forgetting to close file</td>
+          <td>Always include `CLOSEFILE &lt;Filename&gt;`</td>
+        </tr>
+</table></div></div>
+  </section>
+
+  <section id="tab-traps" class="tab-content">
+    <div class="case-card">
+        <h3>Question: "Explain why parameters should be passed BYREF instead of BYVAL in a Swap() procedure." [2 Marks]</h3>
+        <div>
+          <span class="score-badge badge-0">0 / 2 Marks:</span>
+          <p><em>"Because BYREF is better for swapping variables."</em></p>
+          <small style="color: #64748b;">(Examiner: Vague, colloquial without explaining copy vs memory address pointer).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-50">1 / 2 Marks:</span>
+          <p><em>"BYVAL only sends a copy [1] so it won't work."</em></p>
+          <small style="color: #64748b;">(Examiner: 1 mark for copy. Misses explaining that BYREF passes memory address to change original variables).</small>
+        </div>
+        <div style="margin-top: 10px;">
+          <span class="score-badge badge-100">2 / 2 Marks (Full Credit):</span>
+          <p><em>"1. BYVAL only passes a local copy, so swapping them leaves the original variables unchanged in the calling code [1].<br>2. BYREF passes the memory address of the original variables, ensuring that changes made inside the procedure directly alter the values in the main program [1]."</em></p>
+        </div>
+      </div>
+<div class="card"><h2>⚖️ Modular Design Marking Cases</h2><div class="case-card">
+        <h3>Case 1: Parameter Passing in Swap Routine</h3>
+        <p><em>Question: Explain why the procedure failed to swap values in the calling routine.</em></p>
+        <div class="score-badge badge-0">Student A (0/3 Marks)</div>
+        <p>"Because the procedure was wrong and didn't return anything." &rarr; <span class="kw-red">Zero credit: Fails to mention BYVAL or local copy.</span></p>
+
+        <div class="score-badge badge-100">Student B (3/3 Marks)</div>
+        <p>"The parameters were passed <strong>by value (BYVAL)</strong> by default [1]. This created a <strong>local copy</strong> of the variables inside the procedure [1]. When the procedure ended, the copies were discarded, leaving the original variables in the main program <strong>unaltered</strong> [1]." &rarr; <span class="kw-green">Full 3/3 marks awarded!</span></p>
+      </div></div>
+  </section>
+
+  <section id="tab-flashcards" class="tab-content">
+    <div class="card">
+  <div class="fc-toolbar">
+    <div>
+      <h2 style="border:none;margin:0;padding:0;">⚡ Oral Flashcards &amp; Quick Drill (12 thẻ)</h2>
+      <div style="font-size:13px;color:#475569;">Bấm trực tiếp vào từng thẻ để tự kiểm tra phản xạ từ khóa Cambridge Mark Scheme.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="fc-btn" onclick="toggleAllFc(true)">👁️ Mở tất cả</button>
+      <button class="fc-btn" onclick="toggleAllFc(false)">🙈 Ẩn tất cả</button>
+    </div>
+  </div>
+  <div class="flashcard-grid">
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Structure Chart Symbols</div>
+  <div class="fc-ans">Open circle ($\circ$) = Data; Solid circle ($\bullet$) = Control; Diamond = Selection — Diagram interpretation questions</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Procedure</div>
+  <div class="fc-ans">Does NOT return a value, called with <span class="kw-blue">CALL</span> — Pseudocode writing questions</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Function</div>
+  <div class="fc-ans"><span class="kw-green">MUST return a value</span>, has <code>RETURNS Type</code> in header — Pseudocode writing questions</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: BYVAL</div>
+  <div class="fc-ans">Passes a copy; original variable remains unchanged — Parameter mechanism questions</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: BYREF</div>
+  <div class="fc-ans">Passes memory address; <span class="kw-red">modifies original variable directly</span> — Parameter mechanism questions</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Structure Charts</div>
+  <div class="fc-ans">Confusing circle types — Open circle = Data parameter; Solid circle = Control flag</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Subroutine Call</div>
+  <div class="fc-ans">Calling function with `CALL` — Procedures use `CALL`; Functions called in expressions</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: File Handling</div>
+  <div class="fc-ans">Forgetting to close file — Always include `CLOSEFILE &lt;Filename&gt;`</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Return Value</div>
+  <div class="fc-ans"><span class="kw-red">Does NOT return a value</span>. — MUST return a single value of a defined type.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Header Syntax</div>
+  <div class="fc-ans"><code>PROCEDURE Name(Parameters)</code> — FUNCTION Name(Parameters) RETURNS DataType</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Calling Syntax</div>
+  <div class="fc-ans">Called with keyword <code>CALL</code>:<br><code>CALL OutputData(X)</code> — Called within expression: Result &larr; CalcSum(A, B)</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 12 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Scope & Visibility</div>
+  <div class="fc-ans">Only accessible within the subroutine where declared. — Accessible by any module anywhere in the program.</div>
+</div>
+</div>
+</div>
+  </section>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById(tabId);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+function toggleFc(card) {
+  card.classList.toggle('revealed');
+}
+function toggleAllFc(reveal) {
+  document.querySelectorAll('.flashcard').forEach(el => {
+    if (reveal) el.classList.add('revealed');
+    else el.classList.remove('revealed');
+  });
+}
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+</script>
+</body>
+</html>

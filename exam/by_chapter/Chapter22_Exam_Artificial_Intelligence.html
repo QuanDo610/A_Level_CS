@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 22 Question Bank Exam: Artificial Intelligence (Search, ML &amp; ANN)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.exam-hero {
+  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+}
+header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+/* CONTROL TOOLBAR */
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+/* QUESTION CARDS */
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
+}
+
+.q-work { margin-top: 12px; }
+.q-textarea {
+  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
+  resize: vertical;
+}
+.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
+table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
+table.ms-table tr:nth-child(even) { background: #f8fafc; }
+.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
+.ms-mk { text-align: center; font-weight: 800; color: #047857; }
+.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.exam-hero { padding: 18px; }
+  header.exam-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter22_Review_Artificial_Intelligence.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../revisions/by_chapter/Chapter22_Revision_Artificial_Intelligence.html">🧠 Chapter 22 Revision</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter21_Exam_Cryptography_and_Security.html">‹ Ch 21 Exam</a>
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter23_Exam_Algorithms_and_ADTs.html">Ch 23 Exam ›</a>
+    </div>
+  </div>
+
+  <header class="exam-hero" style="background: linear-gradient(135deg, #312e81 0%, #6d28d9 100%);">
+    <h1>📝 Chapter 22 Question-Bank Exam: Artificial Intelligence (Search, ML &amp; ANN)</h1>
+    <div class="hero-sub">Tìm kiếm đồ thị Dijkstra vs A*, Học máy Supervised/Unsupervised/RL, ANN &amp; Backpropagation</div>
+    <div class="hero-stats">
+      <span class="stat-tag">Cambridge 9618 (2021–2026)</span>
+      <span class="stat-tag">26 Câu Hỏi Chính Thức</span>
+      <span class="stat-tag">Tổng 157 Marks</span>
+      <span class="stat-tag">A Level • P3</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="yearFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả năm (2021–2026)</option><option value="2026">Năm 2026</option><option value="2025">Năm 2025</option><option value="2024">Năm 2024</option><option value="2023">Năm 2023</option><option value="2022">Năm 2022</option><option value="2021">Năm 2021</option></select>
+      <select id="paperFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả Papers</option><option value="P3">Paper 3</option></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc từ khóa trong chương..." oninput="filterQuestions()">
+    </div>
+    <div class="tb-group">
+      <span id="examTimer" class="timer-pill">00:00:00</span>
+      <button id="timerToggleBtn" class="tb-btn" onclick="toggleTimer(this)">▶ Bấm giờ</button>
+      <button class="tb-btn" onclick="resetTimer()">↺</button>
+      <button class="tb-btn" onclick="toggleAllMs(this)">👁️ Hiện toàn bộ Mark Scheme</button>
+      <button class="tb-btn export" onclick="exportSubmission(22, 'Artificial Intelligence (Search, ML &amp; ANN)')">📥 Xuất bài làm (.txt)</button>
+    </div>
+  </div>
+
+  <div class="filter-info" id="visibleStats">Đang hiển thị 26 / 26 câu hỏi (157 marks)</div>
+
+  <article class="q-card" data-year="2026" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 1</span>
+      <span class="q-src">9618_s26_31 • Q9 (May/June 2026 • P31)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_31.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Explain how supervised learning and unsupervised learning are trained.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(b)</strong> Calculate the best path between the Begin node and each of the nodes in the diagram using</p>
+<p>Dijkstra’s algorithm.</p>
+<p>Show your working and write your answers in the table provided.</p>
+<pre class="q-code">
+            S
+            5
+        Q
+            8
+            R
+        5
+            2
+            3
+          P   6
+            6
+        9
+            T
+            4
+            21
+    Begin
+            U
+</pre>
+<p>working   ______</p>
+<p>answers:</p>
+<pre class="q-code">
+      P   Q   R   S   T   U
+            [5]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_31_Q9" placeholder="Nhập bài làm của bạn cho 9618_s26_31_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>Supervised learning makes use of labelled training data<br>MP2<br>… to predict future events based on past outcomes<br>MP3<br>Unsupervised learning makes use of unlabelled training data / training<br>data without instructions on what to do with it / does not use training<br>data with the correct/expected outcomes<br>MP4<br>… to search for hidden patterns/relationships/structures/similarities/<br>outliers within the data<br>MP5<br>… to therefore get closer to the desired outcome as the training<br>progresses.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark per mark point - working (Max 3)<br>5 MP1 a 0 on the Begin node in the<br>May be seen on diagram or in working section<br>diagram or clearly labelled in working<br>MP2 requires an  symbol on EVERY<br>MP1<br>Initialisation – setting Begin to 0<br>node except Begin in the diagram or<br>…  and the rest of the nodes to <br>MP2<br>clearly labelled in working<br>MP3<br>Evidence to show values at nodes being updated<br>MP3 evidence of correct numbers being<br>MP4<br>Evidence to show ‘visited node(s)’<br>written on the diagram at the nodes to<br>MP5<br>Evidence to show a correct calculation of at least one route<br>represent ‘distance’ for a particular route<br>MP6<br>Evidence to show more than one route has been calculated for at least<br>MP4 any evidence of nodes being<br>one node<br>‘visited’ in a route on the diagram OR<br>listing of nodes by letter in the working<br>Correct Answers (Max 2)<br>MP5 numbers on the diagram or in<br>Two marks for all six correct values<br>working that show a route being<br>One mark for four or five correct values.<br>calculated from the component<br>distances between nodes<br>MP6 numbers on the diagram or in<br>P<br>Q<br>R<br>S<br>T<br>U<br>working to show distances calculated to<br>a node via different routes.<br>8<br>13<br>6<br>14<br>17<br>20</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 2</span>
+      <span class="q-src">9618_s26_32 • Q9 (May/June 2026 • P32)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_32.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> State the subset of Artificial Intelligence (AI) which makes use of an artificial neural network.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> The A* and Dijkstra’s algorithms are used to perform searches on a graph.</p>
+<p><strong class="q-part">(i)</strong> Outline how the A* algorithm is different from Dijkstra’s algorithm.</p>
+<pre class="q-code">
+     ______  [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> Calculate the best path between the Home node and each of the nodes in the diagram</p>
+<pre class="q-code">
+    using Dijkstra’s algorithm.
+</pre>
+<p>Show your working and write your answers in the table provided.</p>
+<pre class="q-code">
+            C
+            12
+            4
+          B
+            D
+            3
+            8
+            A   6
+            7
+            8
+            6
+            16
+            3
+            F
+        Home
+            E
+    working   ______ 
+</pre>
+<p>Answers:</p>
+<pre class="q-code">
+        A   B   C   D   E   F
+            [5]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_32_Q9" placeholder="Nhập bài làm của bạn cho 9618_s26_32_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark per correct machine learning type (Max 1)<br>1 Machine learning is NE because not all<br>Deep learning<br>machine learning uses ANNs.</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">9(b)(i)</td><td class="ms-ans">One mark per mark point (Max 3)<br>3 Do not award MP3 for searching through<br>MP1 The A* algorithm tries to find the shortest path using heuristics /<br>all routes/paths – it is looking at the<br>intelligent guesses<br>shortest path to all nodes<br>MP2 The A* algorithm doesn’t necessarily pass through all nodes/paths<br>MP3 Dijkstra’s algorithm finds the shortest path to all nodes // Dijkstra’s<br>algorithm simply checks each vertex looking for the shortest path<br>MP4 Dijkstra’s algorithm always finds the shortest path<br>MP5 The A* algorithm may not find the shortest path if the heuristics are<br>inaccurate.</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">9(b)(ii)</td><td class="ms-ans">One mark per mark point - working (Max 3)<br>5 MP1 a 0 on the home node in the<br>May be seen on diagram or in working section<br>diagram or clearly labelled in working<br>MP2 requires an  symbol on EVERY<br>MP1 Initialisation – setting Home to 0<br>MP2 … and the rest of the nodes to <br>node except Home in the diagram or<br>MP3 Evidence to show values at nodes being updated<br>clearly labelled in working<br>MP4 Evidence to show ‘visited node(s)’<br>MP5 Evidence to show a correct calculation of at least one route<br>MP3 evidence of correct numbers being<br>MP6 Evidence to show more than one route has been calculated for at least<br>written and amended on the diagram at<br>one node<br>the nodes to represent ‘distance’ for a<br>particular route, or in the working<br>Correct Answers (Max 2) - allow these marks if totals clearly identified in<br>working<br>MP4 any evidence of nodes being<br>Two marks for all six correct values<br>‘visited’ in a route on the diagram OR<br>One mark for four or five correct values<br>listing of nodes by letter in the working<br>MP5 numbers on the diagram or in<br>A<br>B<br>C<br>D<br>E<br>F<br>working that show a route being<br>calculated from the component<br>6<br>13<br>9<br>20<br>17<br>14<br>distances between nodes<br>MP6 numbers on the diagram or in<br>working to show distances calculated to<br>a node via different routes.</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 3</span>
+      <span class="q-src">9618_s26_33 • Q9 (May/June 2026 • P33)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.9)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_33.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Explain what is meant by regression methods in relation to machine learning.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> The A* algorithm is used to perform searches on a graph.</p>
+<p>Calculate the best path between the W and E nodes on the following diagram using the</p>
+<p>A* algorithm.</p>
+<p>Show your working in the table provided.</p>
+<p>The first two rows have been done for you.</p>
+<pre class="q-code">
+            3
+            N6
+          h=15   12
+            3
+            4
+            N1
+            7
+            E
+            N5
+            11
+      g=6
+            3
+            12
+            2
+            7
+</pre>
+<p>18   W</p>
+<pre class="q-code">
+            4
+            14
+            N4
+            N2
+            9
+          7   4
+            2
+            N3
+            13
+            cost of
+            destination   heuristic   total
+    current path   current path
+            node   (h)   (f = g + h)
+            (g)
+        W   W   0   18   18
+        W   N1   6   15   21
+</pre>
+<p>final path</p>
+<pre class="q-code">
+            [5]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_33_Q9" placeholder="Nhập bài làm của bạn cho 9618_s26_33_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–12 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>A supervised learning technique of machine learning<br>MP2<br>It finds a mathematical function // It plots a best-fit line/curve //<br>calculus is used to find the error gradient<br>MP3<br>… that maps how independent variables/cause influence a dependent<br>variable/effect between the data<br>MP4<br>It is used for forecasting trends and predicting outcomes<br>MP5<br>It will be trained to understand the relationship between different<br>causes and effects allow to find relationships between two sets of<br>data<br>MP6<br>The goal is to minimise the difference between the predicted values<br>and the actual values.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark for each correct calculation as follows (Max 4)<br>5 Lines 3 and 4 can be in either order.<br>MP1<br>W to N2 and W to N3 (Lines 3 and 4 in table)<br>MP2<br>W  N2 to N5 (Line 5 in table)<br>Lines 6, 7 and 8 can be in any order.<br>MP3<br>W  N2  N5 to N4 (Line 6 in table)<br>MP4<br>W  N2  N5 to N6 (Line 7 in table)<br>Everything else must be in the table<br>MP5<br>W  N2  N5 to E (Line 8 in table)<br>order.<br>MP6<br>W  N2  N5  N6 to E (Line 9 in table)<br>One mark for correct path (Max 1)<br>Shaded parts given in question.<br>MP7<br>W  N2  N5  N6  E<br>Current path<br>Destination<br>Cost of<br>Heuristic<br>Total<br>node<br>current path<br>(h)<br>(f = g + h)<br>(g)<br>1<br>W<br>W<br>0<br>18<br>18<br>2<br>W<br>N1<br>6<br>15<br>21<br>3<br>W<br>N2<br>4<br>14<br>18<br>4<br>W<br>N3<br>7<br>13<br>20<br>5<br>WN2<br>N5<br>4+7=11<br>7<br>18<br>6<br>WN2N5<br>N4<br>4+7+2=13<br>9<br>22<br>7<br>WN2N5<br>N6<br>4+7+4=15<br>3<br>18<br>8<br>WN2N5<br>E<br>4+7+11=22<br>0<br>22<br>9<br>WN2N5<br>E<br>4+7+4+3=18<br>0<br>18<br>N6<br>Final path<br>WN2N5N6E</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 4</span>
+      <span class="q-src">9618_s25_31 • Q10 (May/June 2025 • P31)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.11)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_31.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Describe the purpose of a graph when used in an Artificial Intelligence (AI) system.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Explain the use of artificial neural networks in Deep Learning.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_31_Q10" placeholder="Nhập bài làm của bạn cho 9618_s25_31_Q10 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>MP1<br>A graph is used in AI to record relationships between entities<br>MP2<br>… using vertices / nodes and edges<br>MP3<br>for example, to represent places on a map and the distances between them, in order to find the shortest route.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">10(b)</td><td class="ms-ans">One mark for each mark point (Max 4)<br>MP1<br>Artificial neural networks are designed to work in the same way as the human brain<br>MP2<br>ANNs provide the architecture and algorithms for learning from the data<br>MP3<br>They have a large number of connected processing units / nodes<br>MP4<br>… that are arranged in layers / interconnected and work together to process data<br>MP5<br>Deep learning models learn from data by adjusting the weights/biases of the connections between neurons<br>MP6<br>They use multiple hidden layers to extract complex features and to make predictions</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 5</span>
+      <span class="q-src">9618_s25_32 • Q6 (May/June 2025 • P32)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_32.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Describe the structure of a graph as used in an Artificial Intelligence (AI) system.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Explain how supervised learning and unsupervised learning differ from each other.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_32_Q6" placeholder="Nhập bài làm của bạn cho 9618_s25_32_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark per point (Max 2)<br>MP1<br>A graph uses vertices/nodes to identify/represent entities such as<br>destinations, people, etc<br>MP2<br>Edges are used to connect nodes and can represent possible paths<br>between them // a path is the list of nodes connected by edges between two<br>given nodes<br>MP3<br>Nodes/edges can be labelled/weighted, and this is a weighting that<br>can be applied and used in the context of the application<br>MP4<br>A cycle is a list of nodes that return to the same node.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>Supervised learning uses labelled data // Unsupervised learning<br>makes use of unlabelled data.<br>MP2<br>Labelled data means that known outcomes are applied to specific<br>inputs to help the AI predict outcomes.<br>MP3<br>Supervised learning requires initial human input/training //<br>Unsupervised learning does not require human input/training.<br>MP4<br>With unlabelled data in unsupervised learning, outcomes are not<br>known<br>MP5<br>… the AI has to search for hidden patterns/structures/clusters<br>MP6<br>… within the data in order to predict outcomes.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 6</span>
+      <span class="q-src">9618_s25_33 • Q10 (May/June 2025 • P33)</span>
+      <span class="q-marks">[6 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_33.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> State the purpose of the A* and Dijkstra’s algorithms.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> Outline the difference between the A* and Dijkstra’s algorithms.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> Explain how unsupervised learning takes place in machine learning.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_33_Q10" placeholder="Nhập bài làm của bạn cho 9618_s25_33_Q10 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–13 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">To find the path between two points on a graph using the algorithm.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">10(b)</td><td class="ms-ans">One mark per point (Max 2)<br>MP1<br>A* tries to find a better path (between two points) by using a heuristic function // A* finds the adjacent route with the<br>shortest path and continues this until the destination is reached<br>MP2<br>… Dijkstra’s just explores all possible routes.<br>MP3<br>The heuristic function on the A* algorithm gives priority to nodes that are supposed to be better than others / less<br>costly than others.<br>MP4<br>Dijkstra’s algorithm cannot work with negative values/weights //A* algorithm can work with negative<br>values/weights.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">10(c)</td><td class="ms-ans">One mark for each mark point (Max 3)<br>MP1<br>Unsupervised learning uses algorithms to analyse / cluster<br>MP2<br>… unlabelled data sets<br>MP3<br>They discover hidden patterns / data groupings / clusters without the need for human intervention.<br>MP4<br>It is able to discover similarities and differences in data / information.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 7</span>
+      <span class="q-src">9618_w25_31 • Q7 (October/November 2025 • P31)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_31.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Identify one Artificial Intelligence (AI) algorithm to find the shortest distance between two</p>
+<p>points on a graph.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> Describe Deep Learning.</p>
+<p>______  <span class="q-marks-inline">[5]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_31_Q7" placeholder="Nhập bài làm của bạn cho 9618_w25_31_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One from:<br>•<br>A* algorithm<br>•<br>Dijkstra’s algorithm</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark for each mark point (Max 5)<br>MP1<br>Deep learning is a branch of machine learning<br>MP2<br>It makes use of artificial neural networks<br>MP3<br>… to work in a similar manner to the human/biological brain // … neural<br>networks can be trained to process data<br>MP4<br>It is a structure consisting of many interconnected layers<br>MP5<br>… input, hidden and output // the input layer feeds the first hidden layer, the last<br>hidden layer feeds the output<br>MP6<br>… gradually breaking down and analysing the data to find (hidden) patterns<br>MP7<br>Deep leaning’s feature extraction/learning involves how to detect<br>features/categories from data<br>MP8<br>… and can involve different types of supervision<br>MP9<br>It works well with large data sets<br>MP10<br>Deep learning uses back propagation of errors to adjust parameters/weightings<br>to refine its results / improve its accuracy.<br>Guidance</td><td class="ms-mk">5</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 8</span>
+      <span class="q-src">9618_w25_32 • Q9 (October/November 2025 • P32)</span>
+      <span class="q-marks">[6 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_32.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Deep Learning is a form of Machine Learning.</p>
+<p><strong class="q-part">(i)</strong> State one example where Deep Learning is used.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Identify how Deep Learning can be made more effective.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(b)</strong> Describe the back propagation of errors method in Machine Learning.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_32_Q9" placeholder="Nhập bài làm của bạn cho 9618_w25_32_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–9 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)(i)</td><td class="ms-ans">One from:<br>e.g.<br>•<br>Virtual assistants // AI Agents<br>•<br>Chatbots<br>•<br>Composing music<br>•<br>Self-driving cars<br>•<br>Natural language processing<br>•<br>Fraud detection<br>•<br>Image colouring // photograph enhancement<br>•<br>Visual/Image recognition/facial recognition<br>•<br>Text mining<br>•<br>Computer assisted translation<br>•<br>Large language models (LLMs)<br>•<br>Playing chess<br>•<br>Grading student exams<br>•<br>Weather forecasting</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(a)(ii)</td><td class="ms-ans">Use / introduce more hidden layers</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>Initial outputs are compared to expected outputs<br>MP2<br>… weightings are adjusted to minimise the difference between actual and expected outputs<br>MP3<br>Calculus is used to find the error gradient in the obtained outputs<br>MP4<br>… the results are fed back into the neural network<br>MP5<br>… weightings of each neuron / node are adjusted as a result of the feedback<br>MP6<br>… the process repeats until results are more accurate</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 9</span>
+      <span class="q-src">9618_w25_33 • Q8 (October/November 2025 • P33)</span>
+      <span class="q-marks">[5 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_33.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Calculate the shortest distance between the Start node and each of the nodes in the graph using</p>
+<p>Dijkstra’s algorithm.</p>
+<p>Show your working on the graph or in the working space. Write your answers in the table provided.</p>
+<pre class="q-code">
+            V
+            4
+            9
+    T
+            X
+            3
+            5
+            W
+            3
+    6
+            10
+            Y
+            22
+            8
+    Start
+            Z
+</pre>
+<p>Working  ______</p>
+<p>Answers:</p>
+<pre class="q-code">
+      T   V   W   X   Y   Z
+            [5]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_33_Q8" placeholder="Nhập bài làm của bạn cho 9618_w25_33_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8</td><td class="ms-ans">One mark per mark point - working (Max 3)<br>May be seen on diagram or in working section<br>MP1<br>Initialisation – setting Start to 0<br>…  and the rest of the towns to <br>MP2<br>MP3<br>Evidence to show values at nodes being updated<br>MP4<br>Evidence to show ‘visited node(s)’<br>MP5<br>Evidence to show a correct calculation of at least one route<br>MP6<br>Evidence to show more than one route has been calculated for at<br>least one town<br>Correct Answers (Max 2)<br>Two marks for all six correct values<br>One mark for four or five correct values.<br>T<br>V<br>W<br>X<br>Y<br>Z<br>6<br>10<br>13<br>18<br>21<br>28<br>Guidance</td><td class="ms-mk">5</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 10</span>
+      <span class="q-src">9618_s24_31 • Q9 (May/June 2024 • P31)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_31.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Explain what is meant by Deep Learning in relation to Artificial Intelligence (AI).</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_31_Q9" placeholder="Nhập bài làm của bạn cho 9618_s24_31_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Deep learning learns by finding hidden patterns that are undetectable to humans.<br>MP2<br>It structures algorithms in layers: input layer, hidden layers and output layer.<br>MP3<br>… to create an artificial neural network to learn and make intelligent decisions on its own.<br>MP4<br>It is trained using large quantities of unlabelled data.<br>MP5<br>Deep learning requires/uses a large number of hidden layers.<br>MP6<br>… the larger the number of layers, the higher the level of success.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 11</span>
+      <span class="q-src">9618_s24_32 • Q11 (May/June 2024 • P32)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_32.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Explain what is meant by Reinforcement Learning in relation to Artificial Intelligence.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_32_Q11" placeholder="Nhập bài làm của bạn cho 9618_s24_32_Q11 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–12 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Reinforcement learning is a machine learning technique based on feedback / rewards / punishment.<br>MP2<br>… in which an agent learns to behave in an environment by performing the actions and seeing the results of the<br>actions.<br>MP3<br>… for each good action, the agent gets positive feedback / reward and each bad action receives negative feedback<br>/ punishment.<br>MP4<br>The agent learns automatically using feedback without any labelled data / specific instructions.<br>MP5<br>Adjust node weightings to achieve the correct outcome. // Using feedback to improve its performance at<br>accomplishing similar tasks.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 12</span>
+      <span class="q-src">9618_s24_33 • Q9 (May/June 2024 • P33)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_33.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Explain what is meant by Deep Learning in relation to Artificial Intelligence (AI).</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_33_Q9" placeholder="Nhập bài làm của bạn cho 9618_s24_33_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Deep learning learns by finding hidden patterns that are undetectable to humans.<br>MP2<br>It structures algorithms in layers: input layer, hidden layers and output layer.<br>MP3<br>… to create an artificial neural network to learn and make intelligent decisions on its own.<br>MP4<br>It is trained using large quantities of unlabelled data.<br>MP5<br>Deep learning requires/uses a large number of hidden layers.<br>MP6<br>… the larger the number of layers, the higher the level of success.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 13</span>
+      <span class="q-src">9618_s23_31 • Q2 (May/June 2023 • P31)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.3)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_31.pdf#page=3" target="_blank">📄 QP PDF (p.3)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Draw one line from each machine learning category to its most appropriate description.</p>
+<p>Machine learning category   Description</p>
+<pre class="q-code">
+            simulates the data-processing
+            capabilities of the human brain to
+            make decisions
+        Supervised
+        learning
+            enables learning by mapping an input
+            to an output based on example input–
+            output pairs
+      Reinforcement
+        learning
+            enables information related to errors
+            produced by the neural network to be
+            transmitted
+          Deep
+        learning
+            enables learning in an interactive
+            environment by trial and error using
+            its own experiences
+      Unsupervised
+        learning
+            enables learning by allowing the
+            process to discover patterns on its
+            own that were previously undetected
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Describe the purpose of both the A* algorithm and Dijkstra’s algorithm.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_31_Q2" placeholder="Nhập bài làm của bạn cho 9618_s23_31_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark for each correct line connecting a machine learning technique to its<br>most appropriate description (Max 4).<br>Machine learning category<br>Description<br>simulates the data processing<br>capabilities of the human brain to<br>make decisions<br>Supervised<br>learning<br>enables learning by mapping an input<br>to an output based on example input-<br>output pairs<br>Reinforcement<br>learning<br>enables information related to errors<br>produced by the neural network to be<br>transmitted<br>Deep learning<br>enables learning in an interactive<br>environment by trial and error using<br>its own experiences<br>Unsupervised<br>learning<br>enables learning by allowing the<br>process to discover patterns on its<br>own that were previously undetected</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>to find the optimal / shortest / most cost-effective route<br>•<br>… between two nodes in a<br>•<br>… based on distance / cost / time.</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 14</span>
+      <span class="q-src">9618_s23_32 • Q10 (May/June 2023 • P32)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.11)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_32.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> State one category of machine learning.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> Calculate the path that takes the shortest time to travel from the Begin node to the End node,</p>
+<p>using the A* algorithm.</p>
+<p>Show your working in the table provided.</p>
+<p>The first two rows have already been completed.</p>
+<pre class="q-code">
+            12
+            Begin
+            g = 5
+        h = 8
+            11
+            4
+            5
+          A
+            D
+            6   7
+            7   C
+            B
+      6
+            8
+            6
+            2
+</pre>
+<p>8</p>
+<pre class="q-code">
+            7
+    E
+            5
+            7
+            G
+            End
+      7
+            1
+            4
+          1   F
+            Cost from
+            Destination   Heuristic   Total
+</pre>
+<p>Start node   start node</p>
+<pre class="q-code">
+            node   (h)   (f = g + h)
+            (g)
+    Begin   Begin   0   12   12
+    Begin   A   5   8   13
+</pre>
+<p>Final path</p>
+<pre class="q-code">
+            [5]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_32_Q10" placeholder="Nhập bài làm của bạn cho 9618_s23_32_Q10 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–13 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">One mark from:<br>Supervised (learning)<br>Unsupervised (learning)<br>Reinforcement (learning)<br>Deep (learning)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">10(b)</td><td class="ms-ans">One mark for each correct calculation as follows (Max 2):<br>•<br>Node B (from Begin) (Line 3 in table)<br>•<br>Node C (from Begin) (Line 4 in table)<br>•<br>Node D (from Begin) (Line 5 in table)<br>One mark for each correct calculation as follows (Max 2):<br>•<br>Node G (from C) (Line 6 in table)<br>•<br>Node F and Node End (from G) (Lines 7 and 8 in table)<br>•<br>Node End (from F) (Line 9 in table)<br>One mark for correct path (Max 1):<br>•<br>Begin  C  G  F  End<br>Cost from<br>Start<br>Destination<br>Heuristic<br>Total<br>start node<br>node<br>node<br>(h)<br>(f = g + h)<br>(g)<br>Begin<br>Begin<br>0<br>12<br>12<br>Begin<br>A<br>5<br>8<br>13<br>Begin<br>B<br>6<br>7<br>13<br>Begin<br>C<br>5<br>7<br>12<br>Begin<br>D<br>4<br>11<br>15<br>C<br>G<br>5 + 2 = 7<br>5<br>12<br>G<br>F<br>5 + 2 + 4 = 11<br>1<br>12<br>G<br>End<br>5 + 2 + 7 = 14<br>0<br>14<br>5 + 2 + 4 + 1 =<br>F<br>End<br>0<br>12<br>12<br>Final Path<br>Begin  C  G  F  End</td><td class="ms-mk">5</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 15</span>
+      <span class="q-src">9618_s23_33 • Q2 (May/June 2023 • P33)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.3)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_33.pdf#page=3" target="_blank">📄 QP PDF (p.3)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Draw one line from each machine learning category to its most appropriate description.</p>
+<p>Machine learning category   Description</p>
+<pre class="q-code">
+            simulates the data-processing
+            capabilities of the human brain to
+            make decisions
+        Supervised
+        learning
+            enables learning by mapping an input
+            to an output based on example input–
+            output pairs
+      Reinforcement
+        learning
+            enables information related to errors
+            produced by the neural network to be
+            transmitted
+          Deep
+        learning
+            enables learning in an interactive
+            environment by trial and error using
+            its own experiences
+      Unsupervised
+        learning
+            enables learning by allowing the
+            process to discover patterns on its
+            own that were previously undetected
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Describe the purpose of both the A* algorithm and Dijkstra’s algorithm.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_33_Q2" placeholder="Nhập bài làm của bạn cho 9618_s23_33_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark for each correct line connecting a machine learning technique to its<br>most appropriate description (Max 4).<br>Machine learning category<br>Description<br>simulates the data processing<br>capabilities of the human brain to<br>make decisions<br>Supervised<br>learning<br>enables learning by mapping an input<br>to an output based on example input-<br>output pairs<br>Reinforcement<br>learning<br>enables information related to errors<br>produced by the neural network to be<br>transmitted<br>Deep learning<br>enables learning in an interactive<br>environment by trial and error using<br>its own experiences<br>Unsupervised<br>learning<br>enables learning by allowing the<br>process to discover patterns on its<br>own that were previously undetected</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>to find the optimal / shortest / most cost-effective route<br>•<br>… between two nodes in a<br>•<br>… based on distance / cost / time.</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 16</span>
+      <span class="q-src">9618_w23_31 • Q12 (October/November 2023 • P31)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_31.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Artificial neural networks have played a significant role in the development of machine learning.</p>
+<p>Explain what is meant by the term artificial neural network.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_31_Q12" placeholder="Nhập bài làm của bạn cho 9618_w23_31_Q12 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">12</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>An artificial neural network is the component of artificial intelligence<br>that is meant to simulate the functioning of a biological brain.<br>MP2<br>Artificial neural networks are a key component of machine learning.<br>MP3<br>They can solve problems that would prove impossible or difficult for<br>humans // Artificial neural networks have self-learning capabilities<br>that enable them to produce better results as more data becomes<br>available<br>MP4<br>Artificial neural networks can be layered (input, hidden and output<br>layers) // Artificial neural networks have many interconnected layers,<br>some / many of which are hidden<br>MP5<br>Weights are assigned between nodes<br>MP6<br>Weights are adjusted through training to give a more accurate result<br>MP7<br>More complex learning capabilities / more accurate results are<br>available with larger numbers of hidden layers</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 17</span>
+      <span class="q-src">9618_w23_32 • Q8 (October/November 2023 • P32)</span>
+      <span class="q-marks">[5 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_32.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Calculate the shortest distance between the Start and each of the destinations in the diagram</p>
+<p>using Dijkstra’s algorithm.</p>
+<p>Show your working and write your answers in the table provided.</p>
+<pre class="q-code">
+            4
+            8
+    A   B
+            C
+            2
+            3
+    8   9
+            D
+            2
+            E
+            7
+            10
+    Start
+            F
+</pre>
+<p>Working   ______</p>
+<p>Answers:</p>
+<p>A   B   C   D   E   F</p>
+<pre class="q-code">
+            [5]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_32_Q8" placeholder="Nhập bài làm của bạn cho 9618_w23_32_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8</td><td class="ms-ans">One mark per mark point - working (Max 3)<br>May be seen on diagram or in working section<br>MP1<br>Initialisation – setting Start to 0<br>MP2<br>…and the rest of the towns to<br>MP3<br>Evidence to show values at nodes being updated<br>MP4<br>Evidence to show ‘visited node(s)’<br>MP5<br>Evidence to show a correct calculation of at least one route<br>MP6<br>Evidence to show more than one route has been calculated for at<br>least one town<br>Correct Answers (Max 2)<br>Two marks for all six correct values<br>One mark for four or five correct values.<br>A<br>B<br>C<br>D<br>E<br>F<br>8<br>12<br>19<br>14<br>16<br>10</td><td class="ms-mk">5</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 18</span>
+      <span class="q-src">9618_w23_33 • Q12 (October/November 2023 • P33)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_33.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Artificial neural networks have played a significant role in the development of machine learning.</p>
+<p>Explain what is meant by the term artificial neural network.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_33_Q12" placeholder="Nhập bài làm của bạn cho 9618_w23_33_Q12 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">12</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>An artificial neural network is the component of artificial intelligence<br>that is meant to simulate the functioning of a biological brain.<br>MP2<br>Artificial neural networks are a key component of machine learning.<br>MP3<br>They can solve problems that would prove impossible or difficult for<br>humans // Artificial neural networks have self-learning capabilities<br>that enable them to produce better results as more data becomes<br>available<br>MP4<br>Artificial neural networks can be layered (input, hidden and output<br>layers) // Artificial neural networks have many interconnected layers,<br>some / many of which are hidden<br>MP5<br>Weights are assigned between nodes<br>MP6<br>Weights are adjusted through training to give a more accurate result<br>MP7<br>More complex learning capabilities / more accurate results are<br>available with larger numbers of hidden layers</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 19</span>
+      <span class="q-src">9618_w22_31 • Q9 (October/November 2022 • P31)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_31.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Deep learning is used in Artificial Intelligence (AI).</p>
+<p><strong class="q-part">(a)</strong> Describe what is meant by deep learning.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Outline the reasons for using deep learning.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_31_Q9" placeholder="Nhập bài làm của bạn cho 9618_w22_31_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark for each correct point (Max 2)<br>•<br>Uses artificial neural network(s)<br>•<br>… that contain(s) a high number of hidden layers<br>•<br>… modelled on the human brain.<br>•<br>Deep learning uses many layers to progressively extract higher level features from the (raw) input.<br>•<br>Deep learning is a specialised form of machine learning.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark for each correct point (Max 2)<br>•<br>Deep learning makes good use of unstructured data.<br>•<br>Deep learning outperforms other methods if the data size is large.<br>•<br>Deep learning systems enable machines to process data with a nonlinear approach.<br>•<br>Deep learning is effective at identifying (hidden) patterns / patterns that humans might not be able to see / patterns that<br>are too complex / time consuming for humans to carry out.<br>•<br>It can provide a more accurate outcome with higher numbers of hidden layers.</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 20</span>
+      <span class="q-src">9618_w22_32 • Q7 (October/November 2022 • P32)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_32.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Supervised and unsupervised learning are two categories of machine learning.</p>
+<p>Describe supervised learning and unsupervised learning.</p>
+<p>Supervised learning   ______</p>
+<p>Unsupervised learning   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_32_Q7" placeholder="Nhập bài làm của bạn cho 9618_w22_32_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7</td><td class="ms-ans">One mark for each point<br>Supervised learning (Max 3 of 4)<br>•<br>Supervised learning allows data to be collected, or a data output produced, from the previous experience.<br>•<br>In supervised learning, known input and associated outputs are given // uses sample data with known outputs (in<br>training) // uses labelled input data.<br>•<br>Able to predict future outcomes based on past data.<br>Unsupervised learning (Max 3 of 4)<br>•<br>Unsupervised machine learning helps all kinds of unknown patterns in data to be found.<br>•<br>Unsupervised learning only requires input data to be given.<br>•<br>Uses any data // not trained on the right output // uses unlabelled input data.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 21</span>
+      <span class="q-src">9618_w22_33 • Q9 (October/November 2022 • P33)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_33.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Deep learning is used in Artificial Intelligence (AI).</p>
+<p><strong class="q-part">(a)</strong> Describe what is meant by deep learning.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Outline the reasons for using deep learning.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_33_Q9" placeholder="Nhập bài làm của bạn cho 9618_w22_33_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark for each correct point (Max 2)<br>•<br>Uses artificial neural network(s)<br>•<br>… that contain(s) a high number of hidden layers<br>•<br>… modelled on the human brain.<br>•<br>Deep learning uses many layers to progressively extract higher level features from the (raw) input.<br>•<br>Deep learning is a specialised form of machine learning.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark for each correct point (Max 2)<br>•<br>Deep learning makes good use of unstructured data.<br>•<br>Deep learning outperforms other methods if the data size is large.<br>•<br>Deep learning systems enable machines to process data with a nonlinear approach.<br>•<br>Deep learning is effective at identifying (hidden) patterns / patterns that humans might not be able to see / patterns that<br>are too complex / time consuming for humans to carry out.<br>•<br>It can provide a more accurate outcome with higher numbers of hidden layers.</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 22</span>
+      <span class="q-src">9618_s21_31 • Q5 (May/June 2021 • P31)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_31.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong>  Calculate the shortest distance between the base and each of the other towns in the diagram</p>
+<p>using Dijkstra’s algorithm.</p>
+<p>Show your working and write your answers in the table provided.</p>
+<pre class="q-code">
+            Base
+          4
+            5
+</pre>
+<p>Town 1   2</p>
+<pre class="q-code">
+            Town 2
+            1
+            8
+            Town 3
+    7
+            3   Town 6
+            1
+            5
+            6
+            Town 5
+</pre>
+<p>Town 4</p>
+<p>Working   ______</p>
+<p>Answers</p>
+<p>Town 1   Town 2   Town 3   Town 4   Town 5   Town 6</p>
+<pre class="q-code">
+            [5]
+</pre>
+<p><strong class="q-part">(b)</strong>  Explain the use of graphs to aid Artificial Intelligence (AI).</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_31_Q5" placeholder="Nhập bài làm của bạn cho 9618_s21_31_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">Working (Max 3)<br>May be seen on diagram<br>•<br>Initialisation: setting Base to 0<br>•<br>…  and the rest of the towns to ∞<br>•<br>Evidence to show values at nodes being updated<br>•<br>Evidence to show ‘visited node(s)’<br>May be seen in working section of paper<br>•<br>Evidence to show calculation of at least one route<br>•<br>Evidence to show more than one route has been calculated for at least<br>one town<br>Correct Answer (Max 2)<br>One mark for four correct values…<br>… One mark for all values correct<br>Town 1<br>Town 2<br>Town 3<br>Town 4<br>Town 5<br>Town 6<br>3<br>5<br>2<br>9<br>3<br>8</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>Artificial Neural Networks can be represented using graphs<br>•<br>Graphs provide structures for relationships // graphs provide<br>relationships between nodes<br>•<br>AI problems can be defined/solved as finding a path in a graph<br>•<br>Graphs may be analysed/ingested by a range of algorithms<br>•<br>…e.g. A* / Dijksta’s algorithm<br>•<br>…used in machine learning.<br>•<br>Example of method e.g. Back propagation of errors / regression<br>methods</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 23</span>
+      <span class="q-src">9618_s21_32 • Q5 (May/June 2021 • P32)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_32.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong>  Calculate the shortest distance between the base and each of the other towns in the diagram</p>
+<p>using Dijkstra’s algorithm.</p>
+<p>Show your working and write your answers in the table provided.</p>
+<pre class="q-code">
+            Base
+          4
+            5
+</pre>
+<p>Town 1   2</p>
+<pre class="q-code">
+            Town 2
+            1
+            8
+            Town 3
+    7
+            3   Town 6
+            1
+            5
+            6
+            Town 5
+</pre>
+<p>Town 4</p>
+<p>Working   ______</p>
+<p>Answers</p>
+<p>Town 1   Town 2   Town 3   Town 4   Town 5   Town 6</p>
+<pre class="q-code">
+            [5]
+</pre>
+<p><strong class="q-part">(b)</strong>  Explain the use of graphs to aid Artificial Intelligence (AI).</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_32_Q5" placeholder="Nhập bài làm của bạn cho 9618_s21_32_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">Working (Max 3)<br>May be seen on diagram<br>•<br>Initialisation: setting Base to 0<br>•<br>…  and the rest of the towns to ∞<br>•<br>Evidence to show values at nodes being updated<br>•<br>Evidence to show ‘visited node(s)’<br>May be seen in working section of paper<br>•<br>Evidence to show calculation of at least one route<br>•<br>Evidence to show more than one route has been calculated for at least<br>one town<br>Correct Answer (Max 2)<br>One mark for four correct values…<br>… One mark for all values correct<br>Town 1<br>Town 2<br>Town 3<br>Town 4<br>Town 5<br>Town 6<br>3<br>5<br>2<br>9<br>3<br>8</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>Artificial Neural Networks can be represented using graphs<br>•<br>Graphs provide structures for relationships // graphs provide<br>relationships between nodes<br>•<br>AI problems can be defined/solved as finding a path in a graph<br>•<br>Graphs may be analysed/ingested by a range of algorithms<br>•<br>…e.g. A* / Dijksta’s algorithm<br>•<br>…used in machine learning.<br>•<br>Example of method e.g. Back propagation of errors / regression<br>methods</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 24</span>
+      <span class="q-src">9618_s21_33 • Q5 (May/June 2021 • P33)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_33.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong>  Calculate the shortest distance between the base and each of the other towns in the diagram</p>
+<p>using Dijkstra’s algorithm.</p>
+<p>Show your working and write your answers in the table provided.</p>
+<pre class="q-code">
+            Base
+          4
+            5
+</pre>
+<p>Town 1   2</p>
+<pre class="q-code">
+            Town 2
+            1
+            8
+            Town 3
+    7
+            3   Town 6
+            1
+            5
+            6
+            Town 5
+</pre>
+<p>Town 4</p>
+<p>Working   ______</p>
+<p>Answers</p>
+<p>Town 1   Town 2   Town 3   Town 4   Town 5   Town 6</p>
+<pre class="q-code">
+            [5]
+</pre>
+<p><strong class="q-part">(b)</strong>  Explain the use of graphs to aid Artificial Intelligence (AI).</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_33_Q5" placeholder="Nhập bài làm của bạn cho 9618_s21_33_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">Working (Max 3)<br>May be seen on diagram<br>•<br>Initialisation: setting Base to 0<br>•<br>…  and the rest of the towns to ∞<br>•<br>Evidence to show values at nodes being updated<br>•<br>Evidence to show ‘visited node(s)’<br>May be seen in working section of paper<br>•<br>Evidence to show calculation of at least one route<br>•<br>Evidence to show more than one route has been calculated for at least<br>one town<br>Correct Answer (Max 2)<br>One mark for four correct values…<br>… One mark for all values correct<br>Town 1<br>Town 2<br>Town 3<br>Town 4<br>Town 5<br>Town 6<br>3<br>5<br>2<br>9<br>3<br>8</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>Artificial Neural Networks can be represented using graphs<br>•<br>Graphs provide structures for relationships // graphs provide<br>relationships between nodes<br>•<br>AI problems can be defined/solved as finding a path in a graph<br>•<br>Graphs may be analysed/ingested by a range of algorithms<br>•<br>…e.g. A* / Dijksta’s algorithm<br>•<br>…used in machine learning.<br>•<br>Example of method e.g. Back propagation of errors / regression<br>methods</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 25</span>
+      <span class="q-src">9618_w21_31 • Q9 (October/November 2021 • P31)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.11)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_31.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> The diagram shown represents an artificial neural network.</p>
+<pre class="q-code">
+            Output
+            Layer
+</pre>
+<p>Input</p>
+<p>Layer</p>
+<pre class="q-code">
+            Hidden   Hidden
+            Hidden
+            Layer 1   Layer 3
+            Layer 2
+</pre>
+<p><strong class="q-part">(i)</strong> State the reason for having multiple hidden layers in an artificial neural network.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Explain how artificial neural networks enable machine learning.</p>
+<pre class="q-code">
+     ______  [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Find the shortest path between the Home and School nodes using the A* algorithm.</p>
+<p>Show your working in the table provided.</p>
+<p>The first two rows in the table have been completed.</p>
+<pre class="q-code">
+            14
+            Home
+            9
+          h = 10   g = 1   4
+            5
+            A   C
+            3
+            7
+            B   6
+            2
+          6
+            D   6
+            3
+            7
+            F
+            1
+            2
+            3
+            E
+          3   5
+            School
+</pre>
+<p>Node   Cost from Home node (g)   Heuristic (h)   Total (f = g + h)</p>
+<p>Home   0   14   14</p>
+<p>A   1   10   11</p>
+<p>Final path</p>
+<pre class="q-code">
+            [5]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_31_Q9" placeholder="Nhập bài làm của bạn cho 9618_w21_31_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–13 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)(i)</td><td class="ms-ans">One mark for correct statement (Max 1)<br>•<br>Enables deep learning to take place<br>•<br>Where the problem you are trying to solve has a higher level of<br>complexity it requires more layers to solve<br>•<br>To enable the neural network to learn and make decisions on its own<br>•<br>To improve the accuracy of the result.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(a)(ii)</td><td class="ms-ans">One mark for each correct marking point (Max 4)<br>•<br>Artificial neural networks are intended to replicate the way human brains<br>work<br>•<br>Weights / values are assigned for each connection between nodes<br>•<br>The data are input at the input layer and are passed into the system<br>•<br>They are analysed at each subsequent (hidden) layer where<br>characteristics are extracted / outputs are calculated<br>•<br>… this process of training / learning is repeated many times to achieve<br>optimum outputs // reinforcement learning takes place<br>•<br>Decisions can be made without being specifically programmed<br>•<br>The deep learning net will have created complex feature detectors<br>•<br>The output layer provides the results<br>•<br>Back propagation (of errors) will be used to correct any errors that have<br>been made.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark for each correct calculation as follows (Max 4)<br>•<br>Node B (from Home) (Line 3 in table)<br>•<br>Node C (from Home) (Line 4 in table)<br>•<br>Node B and Node E (from A) (Lines 5 and 6 in table)<br>•<br>Node F and Node School (from E) (Lines 7 and 8 in table)<br>•<br>Node School (from F) (Line 9 in table)<br>One mark for correct path (Max 1):<br>•<br>Home  A  E  F  School<br>Node<br>Cost from Home<br>Heuristic<br>Total<br>Node (g)<br>(h)<br>(f = g + h)<br>1<br>Home<br>0<br>14<br>14<br>2<br>A<br>1<br>10<br>11<br>3<br>B<br>5<br>7<br>12<br>4<br>C<br>4<br>9<br>13<br>5<br>B<br>1 + 3 = 4<br>7<br>11<br>6<br>E<br>1 + 6 = 7<br>3<br>10<br>7<br>F<br>7 + 1 = 8<br>3<br>11<br>8<br>School<br>7 + 5 = 12<br>0<br>12<br>9<br>School<br>8 + 3 = 11<br>0<br>11<br>Final Path<br>Home  A  E  F  School</td><td class="ms-mk">5</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 26</span>
+      <span class="q-src">9618_w21_32 • Q9 (October/November 2021 • P32)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.11)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_32.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> The diagram shown represents an artificial neural network.</p>
+<pre class="q-code">
+            Output
+            Layer
+</pre>
+<p>Input</p>
+<p>Layer</p>
+<pre class="q-code">
+            Hidden   Hidden
+            Hidden
+            Layer 1   Layer 3
+            Layer 2
+</pre>
+<p><strong class="q-part">(i)</strong> State the reason for having multiple hidden layers in an artificial neural network.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Explain how artificial neural networks enable machine learning.</p>
+<pre class="q-code">
+     ______  [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Find the shortest path between the Home and School nodes using the A* algorithm.</p>
+<p>Show your working in the table provided.</p>
+<p>The first two rows in the table have been completed.</p>
+<pre class="q-code">
+            14
+            Home
+            9
+          h = 10   g = 1   4
+            5
+            A   C
+            3
+            7
+            B   6
+            2
+          6
+            D   6
+            3
+            7
+            F
+            1
+            2
+            3
+            E
+          3   5
+            School
+</pre>
+<p>Node   Cost from Home node (g)   Heuristic (h)   Total (f = g + h)</p>
+<p>Home   0   14   14</p>
+<p>A   1   10   11</p>
+<p>Final path</p>
+<pre class="q-code">
+            [5]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_32_Q9" placeholder="Nhập bài làm của bạn cho 9618_w21_32_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–13 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)(i)</td><td class="ms-ans">One mark for correct statement (Max 1)<br>•<br>Enables deep learning to take place<br>•<br>Where the problem you are trying to solve has a higher level of<br>complexity it requires more layers to solve<br>•<br>To enable the neural network to learn and make decisions on its own<br>•<br>To improve the accuracy of the result.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(a)(ii)</td><td class="ms-ans">One mark for each correct marking point (Max 4)<br>•<br>Artificial neural networks are intended to replicate the way human brains<br>work<br>•<br>Weights / values are assigned for each connection between nodes<br>•<br>The data are input at the input layer and are passed into the system<br>•<br>They are analysed at each subsequent (hidden) layer where<br>characteristics are extracted / outputs are calculated<br>•<br>… this process of training / learning is repeated many times to achieve<br>optimum outputs // reinforcement learning takes place<br>•<br>Decisions can be made without being specifically programmed<br>•<br>The deep learning net will have created complex feature detectors<br>•<br>The output layer provides the results<br>•<br>Back propagation (of errors) will be used to correct any errors that have<br>been made.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark for each correct calculation as follows (Max 4)<br>•<br>Node B (from Home) (Line 3 in table)<br>•<br>Node C (from Home) (Line 4 in table)<br>•<br>Node B and Node E (from A) (Lines 5 and 6 in table)<br>•<br>Node F and Node School (from E) (Lines 7 and 8 in table)<br>•<br>Node School (from F) (Line 9 in table)<br>One mark for correct path (Max 1):<br>•<br>Home  A  E  F  School<br>Node<br>Cost from Home<br>Heuristic<br>Total<br>Node (g)<br>(h)<br>(f = g + h)<br>1<br>Home<br>0<br>14<br>14<br>2<br>A<br>1<br>10<br>11<br>3<br>B<br>5<br>7<br>12<br>4<br>C<br>4<br>9<br>13<br>5<br>B<br>1 + 3 = 4<br>7<br>11<br>6<br>E<br>1 + 6 = 7<br>3<br>10<br>7<br>F<br>7 + 1 = 8<br>3<br>11<br>8<br>School<br>7 + 5 = 12<br>0<br>12<br>9<br>School<br>8 + 3 = 11<br>0<br>11<br>Final Path<br>Home  A  E  F  School</td><td class="ms-mk">5</td></tr></tbody></table></div>
+  </div>
+</article>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    btn.textContent = '▶ Tiếp tục';
+  } else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('examTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('examTimer').textContent = '00:00:00';
+  const btn = document.getElementById('timerToggleBtn');
+  if (btn) btn.textContent = '▶ Bấm giờ';
+}
+
+function toggleMs(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.q-drawer-wrap').forEach(() => {});
+  document.querySelectorAll('.ms-drawer').forEach(d => {
+    if (allMsVisible) d.classList.add('open');
+    else d.classList.remove('open');
+  });
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    b.textContent = allMsVisible ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Mark Scheme' : '👁️ Hiện toàn bộ Mark Scheme';
+}
+
+function filterQuestions() {
+  const yr = document.getElementById('yearFilter').value;
+  const pp = document.getElementById('paperFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  let shown = 0, totalShownMarks = 0;
+  const cards = document.querySelectorAll('.q-card');
+  cards.forEach(c => {
+    const cy = c.getAttribute('data-year');
+    const cp = c.getAttribute('data-paper');
+    const txt = c.textContent.toLowerCase();
+    const okY = (yr === 'ALL' || cy === yr);
+    const okP = (pp === 'ALL' || cp === pp);
+    const okK = (!kw || txt.includes(kw));
+    if (okY && okP && okK) {
+      c.style.display = '';
+      shown++;
+      totalShownMarks += parseInt(c.getAttribute('data-marks') || '0', 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} câu hỏi (${totalShownMarks} marks)`;
+}
+
+function setupAutosave(chNum) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = `cs9618_ch${chNum}_` + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => {
+      localStorage.setItem(key, ta.value);
+    });
+  });
+}
+
+function exportSubmission(chNum, chTitle) {
+  const lines = [
+    `CAMBRIDGE 9618 — CHAPTER ${String(chNum).padStart(2, '0')} EXAM SUBMISSION`,
+    `Topic: ${chTitle}`,
+    `Elapsed Time: ${document.getElementById('examTimer').textContent}`,
+    `Exported: ${new Date().toLocaleString()}`,
+    '='.repeat(68),
+    ''
+  ];
+  let answered = 0;
+  document.querySelectorAll('.q-card').forEach(c => {
+    const qid = c.querySelector('.q-textarea').getAttribute('data-qid');
+    const val = c.querySelector('.q-textarea').value.trim();
+    const mk = c.getAttribute('data-marks');
+    if (val) {
+      answered++;
+      lines.push(`[${qid}] (${mk} marks)`);
+      lines.push(val);
+      lines.push('-'.repeat(40));
+    }
+  });
+  if (answered === 0) {
+    alert('Bạn chưa nhập câu trả lời nào trong trang này.');
+    return;
+  }
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Chapter${String(chNum).padStart(2, '0')}_Submission.txt`;
+  a.click();
+}
+
+setupAutosave(22);
+</script>
+</body>
+</html>

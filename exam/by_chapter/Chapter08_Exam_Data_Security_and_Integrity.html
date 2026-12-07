@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 08 Question Bank Exam: Data Security, Privacy &amp; Integrity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.exam-hero {
+  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+}
+header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+/* CONTROL TOOLBAR */
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+/* QUESTION CARDS */
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
+}
+
+.q-work { margin-top: 12px; }
+.q-textarea {
+  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
+  resize: vertical;
+}
+.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
+table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
+table.ms-table tr:nth-child(even) { background: #f8fafc; }
+.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
+.ms-mk { text-align: center; font-weight: 800; color: #047857; }
+.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.exam-hero { padding: 18px; }
+  header.exam-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter8_Review_Data_Security.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../revisions/by_chapter/Chapter08_Revision_Data_Security_and_Integrity.html">🧠 Chapter 08 Revision</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter07_Exam_System_Software.html">‹ Ch 07 Exam</a>
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter09_Exam_Ethics_and_Ownership.html">Ch 09 Exam ›</a>
+    </div>
+  </div>
+
+  <header class="exam-hero" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);">
+    <h1>📝 Chapter 08 Question-Bank Exam: Data Security, Privacy &amp; Integrity</h1>
+    <div class="hero-sub">An ninh mạng, Firewall, Mã hóa, Sinh trắc học, Parity Check/Block &amp; Checksum</div>
+    <div class="hero-stats">
+      <span class="stat-tag">Cambridge 9618 (2021–2026)</span>
+      <span class="stat-tag">19 Câu Hỏi Chính Thức</span>
+      <span class="stat-tag">Tổng 157 Marks</span>
+      <span class="stat-tag">AS Level • P1</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="yearFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả năm (2021–2026)</option><option value="2026">Năm 2026</option><option value="2025">Năm 2025</option><option value="2024">Năm 2024</option><option value="2023">Năm 2023</option><option value="2022">Năm 2022</option><option value="2021">Năm 2021</option></select>
+      <select id="paperFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả Papers</option><option value="P1">Paper 1</option></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc từ khóa trong chương..." oninput="filterQuestions()">
+    </div>
+    <div class="tb-group">
+      <span id="examTimer" class="timer-pill">00:00:00</span>
+      <button id="timerToggleBtn" class="tb-btn" onclick="toggleTimer(this)">▶ Bấm giờ</button>
+      <button class="tb-btn" onclick="resetTimer()">↺</button>
+      <button class="tb-btn" onclick="toggleAllMs(this)">👁️ Hiện toàn bộ Mark Scheme</button>
+      <button class="tb-btn export" onclick="exportSubmission(8, 'Data Security, Privacy &amp; Integrity')">📥 Xuất bài làm (.txt)</button>
+    </div>
+  </div>
+
+  <div class="filter-info" id="visibleStats">Đang hiển thị 19 / 19 câu hỏi (157 marks)</div>
+
+  <article class="q-card" data-year="2026" data-paper="P1" data-marks="13">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 1</span>
+      <span class="q-src">9618_s26_12 • Q2 (May/June 2026 • P12)</span>
+      <span class="q-marks">[13 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_12.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Personal data is entered into a computer using a keyboard. The data is validated and verified</p>
+<p>during data entry.</p>
+<p><strong class="q-part">(a)</strong> Describe two methods of data verification that can be used during data entry.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> The personal data includes the date of birth, for example 05/07/2010.</p>
+<p>Complete the table by identifying two methods of validation that can be used on the date</p>
+<p>of birth.</p>
+<p>State how each validation method will be used for the date of birth.</p>
+<pre class="q-code">
+    data validation method   use
+            [3]
+</pre>
+<p><strong class="q-part">(c)</strong> The data needs to be kept secure whilst on the computer.</p>
+<p><strong class="q-part">(i)</strong> A virus is a threat to data.</p>
+<p>Complete the table by describing what is meant by a virus.</p>
+<p>Identify and describe one method to restrict the risk posed by a virus.</p>
+<pre class="q-code">
+      virus description
+      method to
+      restrict risk
+      description
+      of method to
+      restrict risk
+            [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> A hacker is another threat to data.</p>
+<p>Complete the table by describing what is meant by a hacker.</p>
+<p>Identify and describe one method to restrict the risk posed by a hacker.</p>
+<pre class="q-code">
+      hacker
+      description
+      method to
+      restrict risk
+      description
+      of method to
+      restrict risk
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_12_Q2" placeholder="Nhập bài làm của bạn cho 9618_s26_12_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 13 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for method 1 mark for correct matching description (* 2)<br>4 Note: Question asks for methods of data<br>verification not validation<br>•<br>Visual check<br>Accept examples of visual checks, such<br>•<br>The entered data is compared with the original by a person<br>as printing a copy and comparing the<br>printout to the original<br>•<br>Double entry<br>•<br>Enter the data twice and the computer automatically compares if they<br>Data as intended is NE. It is the<br>match<br>comparison to the original that is<br>important</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark for two correct names of methods<br>3 Note: Question asks for methods of data<br>1 mark for each correct matching use to max 2<br>validation not verification<br>•<br>Mark the first answer in each box<br>Presence check<br>•<br>The Date of Birth (DoB) field cannot be left blank<br>The use must match the example given in<br>the question 05/07/2010<br>•<br>Range check<br>•<br>DoB must be after one date and before another date // between specific<br>Do not accept range and limit as two<br>dates – must include both ends<br>different checks<br>•<br>Limit check<br>•<br>DoB must be after or before a specific date  – must be only one end<br>Take care that answers do not just repeat<br>the method, must be applied in some<br>•<br>Format check<br>way.<br>•<br>DoB must be dd/mm/yyyy<br>The use must match the method<br>•<br>Length check<br>•<br>DoB must be exactly 10 characters<br>If no methods are given read the uses<br>which must be applied to the DoB.<br>•<br>Type check<br>•<br>The data type must be DATE or DATE/TIME<br>For format check accept mm/dd/yyyy</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(c)(i)</td><td class="ms-ans">1 mark for correct description of a virus<br>3 The description of the method must<br>match the method chosen<br>•<br>Description:<br>malicious software that replicates on the computer and can fill storage or<br>delete/corrupt/change data  - cause harm is NE<br>1 mark each for a correct method and matching description, 2 marks<br>•<br>Method: Anti-virus software // anti-malware software<br>•<br>Description: The software scans files/downloads/device and compares<br>against database of known viruses, and quarantines/deletes/alerts the<br>user if a match found</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(c)(ii)</td><td class="ms-ans">1 mark for correct description of a hacker<br>3 The description of the method must<br>match the method chosen<br>•<br>Description: person who gains unauthorised access to a computer<br>Just malicious intent is NE for<br>system<br>unauthorised access<br>1 mark each for a correct method and matching description, 2 marks<br>Accept two-factor for multi-factor<br>For example:<br>If firewall is the candidate’s answer for<br>question 2(c)(i) ensure it is not repeated<br>•<br>Method: Firewall<br>here<br>•<br>Description: The firewall monitors all incoming and outgoing data<br>compares it to stored criteria and blocks transmissions that are not allowed<br>Just authentication is NE for multi-factor<br>•<br>Method: Multi-factor authentication<br>authentication<br>•<br>Description: A second form of verification such as biometrics or use of an<br>authenticator app is required for logging in<br>Map biometrics/use of biometric<br>password as the method to strong<br>•<br>Method: Strong passwords<br>password<br>•<br>Description:<br>•<br>The password contains a mixture of different types of characters and is at<br>Description: Uses features of an<br>least a set number of characters and is not something connected to the<br>individual that are unique and which are<br>individual such as a date of birth<br>almost impossible to duplicate<br>•<br>Method: Encryption<br>•<br>Description: Scramble/encode the data/turn into ciphertext so that even if<br>it is accessed it will not be understood/useable without the decryption key</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P1" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 2</span>
+      <span class="q-src">9618_s26_13 • Q1 (May/June 2026 • P13)</span>
+      <span class="q-marks">[5 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.2)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_13.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Validation and verification can be used to protect the integrity of data.</p>
+<p>Complete the description of methods of ensuring data integrity by writing the missing terms.</p>
+<p>______  is a method of verification where the data is</p>
+<p>entered by a user and then manually compared to the original data to make sure that they are</p>
+<p>the same.</p>
+<p>A verification method used during data transfer calculates a value from the data</p>
+<p>which is transferred with the data. The receiver performs the same calculation</p>
+<p>and compares the result with the value transferred.</p>
+<p>This method of verification is  ______  .</p>
+<p>There are several methods of data validation.  ______</p>
+<p>check compares the data entered to a list of possible values that can be entered. If the data is</p>
+<p>not one of these values it is rejected.</p>
+<p>______  check can be used to make sure data</p>
+<p>entered has the correct combination of letters, numbers and symbols. For example, a code may</p>
+<p>need to be two capital letters, one number followed by one symbol.</p>
+<p>______  check is used to make sure the correct</p>
+<p>quantity of characters has been entered. For example, a name must be more than one character</p>
+<p>and less than or equal to 100 characters.</p>
+<pre class="q-code">
+            [5]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_13_Q1" placeholder="Nhập bài làm của bạn cho 9618_s26_13_Q1 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1</td><td class="ms-ans">1 mark for each correct term<br>Visual check is a method of verification where the data is entered by a user and then<br>manually compared to the original data to make sure that they are the same.<br>A verification method used during data transfer calculates a value from the data which is<br>transferred with the data. The receiver performs the same calculation and compares the<br>result with the value transferred. This method of verification is checksum.<br>There are several methods of data validation.  Existence check compares the data<br>entered to a list of possible values that can be entered. If the data is not one of these<br>values, it is rejected.<br>Format check can be used to make sure data entered has the correct combination of<br>letters, numbers and symbols. For example, a code may need to be two capital letters,<br>one number followed by one symbol.<br>Length check is used to make sure the correct quantity of characters has been entered.<br>For example, a name must be more than one character and less than or equal to 100<br>characters.</td><td class="ms-mk">5</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="11">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 3</span>
+      <span class="q-src">9618_s25_11 • Q7 (May/June 2025 • P11)</span>
+      <span class="q-marks">[11 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.12)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_11.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A banker stores personal data on their work computer.</p>
+<p><strong class="q-part">(a)</strong> The banker needs to transfer confidential data across the internet.</p>
+<p>Identify and describe one method of restricting the risks posed by an unauthorised person</p>
+<p>intercepting the data whilst it is being transferred across the internet.</p>
+<p>Method   ______</p>
+<p>Description   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> The banker receives confidential data across the internet. The data includes a digital</p>
+<p>signature.</p>
+<p>Explain how a digital signature can make sure the data has not been changed during</p>
+<p>transmission.</p>
+<p>______  <span class="q-marks-inline">[5]</span></p>
+<p><strong class="q-part">(c)</strong> The data that is transferred can also be verified using a checksum.</p>
+<p>Explain how data can be verified using a checksum.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_11_Q7" placeholder="Nhập bài làm của bạn cho 9618_s25_11_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–14 • 11 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for a correct method:<br>1 mark each to max 2 for a corresponding description<br>Method: Encryption<br>Description:<br>•<br>Data is encoded/scrambled using a key to create cipher text<br>•<br>if intercepted it cannot be understood<br>•<br>without being decrypted using a key</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark each to max 5<br>•<br>The sender hashes the document / message<br>•<br>to produce a digest<br>•<br>The sender encrypts the digest to create the digital signature<br>•<br>The message and the signature are sent to the banker / receiver<br>•<br>The receiver decrypts the signature to reproduce the digest<br>•<br>The receiver uses the same hashing algorithm on the document received<br>to produce a second digest<br>•<br>The receiver compares this digest with the one from the digital signature<br>•<br>If both of the receiver’s digests are the same the document has not<br>changed</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark each to max 3<br>•<br>The data is put through an algorithm to create a checksum value<br>•<br>The data and checksum are sent to the receiver<br>•<br>The receiver performs the same algorithm on the data<br>•<br>if both checksums match the data is verified</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="15">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 4</span>
+      <span class="q-src">9618_s25_13 • Q3 (May/June 2025 • P13)</span>
+      <span class="q-marks">[15 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_13.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A programmer is writing a program in a high-level language.</p>
+<p><strong class="q-part">(a)</strong> Complete the description of compilers and interpreters by writing the missing words.</p>
+<p>A compiler checks all the code before attempting to translate the program. If any errors are</p>
+<p>found, they are all reported at the same time and the program does not translate or run. If</p>
+<p>there are no errors found, the compiler produces  ______  which</p>
+<p>can run without access to the  ______  .</p>
+<p>An interpreter translates one line of code and then runs it, before moving to the next line of</p>
+<p>code. If the line of code has an error, the interpreter  ______  and</p>
+<p>displays the error. The programmer can correct the error  ______</p>
+<p>and then the interpreter continues translating from that point.</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> The programmer needs to keep the program files secure on their computer and during</p>
+<p>electronic data transmission over the internet. The files are protected by a password.</p>
+<p>Complete the table by identifying one other method of keeping the files secure during</p>
+<p>electronic data transmission and one other method of keeping the files secure on the</p>
+<p>computer.</p>
+<p>State how each method protects the data.</p>
+<p>The methods must be different.</p>
+<pre class="q-code">
+            Method   How the method protects the data
+</pre>
+<p>during</p>
+<p>transmission</p>
+<p>on the</p>
+<p>computer</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(c)</strong> The computer program allows users to play a game in a virtual world. Users can play the</p>
+<p>game from any computer with internet access using a web browser. The game allows users</p>
+<p>to interact with other users.</p>
+<p>Explain the reasons why the statement ‘This computer game uses a client-server model’ is</p>
+<p>correct.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(d)</strong> Describe the possible consequences of the programmer not joining a professional ethical</p>
+<p>body.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_13_Q3" placeholder="Nhập bài làm của bạn cho 9618_s25_13_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 15 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each correctly completed term<br>•<br>an executable file/.exe<br>•<br>source/program code<br>•<br>stops<br>•<br>immediately/in real-time<br>A compiler checks all of the code before attempting to translate the program.<br>If any errors are found, they are all reported at the same time and the program<br>does not translate or run. If there are no errors found, the compiler produces<br>an executable file/.exe which can run without access to the source/program<br>code.<br>An interpreter translates one line of code and then runs it, before moving to<br>the next line of code. If the line of code has an error, the interpreter stops and<br>displays the error. The programmer can correct the error immediately/in real-<br>time and then the interpreter continues translating from that point.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for method and 1 mark for corresponding description<br>During transmission<br>e.g.<br>•<br>Encryption // by example such as VPN<br>•<br>Jumble / encode data so it cannot be decrypted/understood without the<br>key<br>On computer<br>e.g.<br>•<br>Firewall / proxy<br>•<br>Filter incoming transmissions and stop any that could be attempting<br>unauthorised access<br>•<br>Anti-malware<br>•<br>Find and delete or quarantine any malware that could delete the data /<br>files<br>•<br>Encryption<br>•<br>Jumble / encode data so it cannot be decrypted / understood without the<br>key<br>•<br>Physical method // by example<br>•<br>For example, the computer storing the data cannot be accessed without<br>the key to the room</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark each to max 4<br>•<br>A webserver stores all the data for each player<br>•<br>Each player is on a client computer // The player’s web browser is the<br>client<br>•<br>that sends requests over the internet to the web server<br>•<br>the server performs the required action in the game<br>•<br>the server updates the data in the game<br>•<br>the server sends the results to the player</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(d)</td><td class="ms-ans">1 mark each to max 3<br>e.g.<br>•<br>There is no / limited access to legal advice<br>•<br>in case action is taken against them<br>•<br>There are fewer networking opportunities<br>•<br>so they could miss out on contacts / jobs<br>•<br>There would be less access to training<br>•<br>There would be no clear laid out ethical guidelines<br>•<br>and / or people to discuss potential ethical problems with<br>•<br>possibly leading to inappropriate / unethical actions<br>•<br>which might lead to legal proceedings / recourse</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 5</span>
+      <span class="q-src">9618_w25_11 • Q8 (October/November 2025 • P11)</span>
+      <span class="q-marks">[9 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_11.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>One ethical consideration for a student connecting their personal computer to the school network</p>
+<p>is the risk of spreading malware on the network.</p>
+<p><strong class="q-part">(a)</strong> Viruses and pharming are examples of malware.</p>
+<p>Explain what is meant by a virus and pharming.</p>
+<p>Virus   ______</p>
+<p>Pharming   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Give three other ethical considerations for a student using their personal computer to connect</p>
+<p>to the school network.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<p>3   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(c)</strong> Describe two social impacts of students using Artificial Intelligence (AI) to complete their</p>
+<p>homework.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_11_Q8" placeholder="Nhập bài làm của bạn cho 9618_w25_11_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–15 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark for each correct explanation, max 2 marks<br>Virus:<br>Malicious program/software that replicates/copies itself and deletes/alters<br>files/data stored on a computer<br>Pharming:<br>Malicious code/software installed on a computer which redirects user to a fake<br>website to obtain personal data</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark per bullet point, max 3 marks<br>e. g.<br>•<br>Students should consider privacy issues<br>•<br>Students should not make inappropriate use of social networking //<br>Students should not engage in cyberbullying<br>•<br>Students should not copy work that is not their own<br>•<br>Students should abide by the school rules/guidelines for accessing the<br>network<br>•<br>Students should only use the school network for legitimate purposes<br>•<br>Students should not hack / crack other computers</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">1 mark per bullet point, max 4 marks<br>e. g.<br>Negative Impacts<br>•<br>If students use AI to shortcut learning, they may miss out on developing<br>reasoning and problem-solving skills // Students may not be learning<br>anything // It could lead to a decline in specific skills<br>•<br>It could have negative impacts on student communication // heavy<br>reliance on AI may limit opportunities for collaboration, teamwork, and<br>face-to-face communication<br>•<br>Emphasises the digital divide// some students may not have access to<br>the technology<br>•<br>The AI answer might not be correct leading to mis-information<br>•<br>Increased screen time and isolation could contribute to anxiety or<br>loneliness<br>Positive Impacts<br>•<br>Students given additional support may do better<br>•<br>Pupils who struggle in traditional settings may gain self -esteem through<br>AI-assisted learning at their own pace<br>Long-Term Impacts<br>•<br>Protection of intellectual property // ethical issues and considerations<br>•<br>Schools may need to redesign curricula and/or assessment to integrate<br>AI</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="2">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 6</span>
+      <span class="q-src">9618_w25_12 • Q1 (October/November 2025 • P12)</span>
+      <span class="q-marks">[2 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.2)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_12.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Draw one line from each verification method to indicate whether it is used during data transfer or</p>
+<p>data entry.</p>
+<pre class="q-code">
+      Verification Method   Use
+      Parity byte check
+        Checksum   Data transfer
+        Visual check
+            Data entry
+      Parity block check
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_12_Q1" placeholder="Nhập bài làm của bạn cho 9618_w25_12_Q1 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 2–2 • 2 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1</td><td class="ms-ans">1 mark for 2 or 3 correctly connected verification method boxes, 2 marks for<br>all 4 correct<br>Verification Method<br>Use<br>Parity byte check<br>Checksum<br>Data transfer<br>Visual check<br>Data entry<br>Parity block<br>check</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P1" data-marks="14">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 7</span>
+      <span class="q-src">9618_w25_13 • Q7 (October/November 2025 • P13)</span>
+      <span class="q-marks">[14 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.12)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_13.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A digital video camera records students in a classroom. The data is transferred from the digital</p>
+<p>video camera over the internet to a server. Artificial Intelligence (AI) is used to analyse the video</p>
+<p>on the server to identify when students are interacting with the lesson and the teacher.</p>
+<p><strong class="q-part">(a)</strong> Describe one ethical impact of this use of AI in the classroom.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> A video is made of many bitmap images called frames. 30 frames are recorded every second.</p>
+<p>Each frame is 4000 pixels wide by 3000 pixels high. The video records using 16‑bit</p>
+<p>colour depth.</p>
+<p>Calculate an estimate for the file size for one second of the video in gigabytes.</p>
+<p>Show your working.</p>
+<p>File size  ______  gigabytes</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Identify and describe one method of data verification that can be used when transferring data</p>
+<p>from the digital video camera to the server.</p>
+<p>Method   ______</p>
+<p>Description   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(d)</strong> Describe two reasons why the server that stores the videos uses magnetic hard disks instead of</p>
+<p>solid state (flash) memory.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(e)</strong> The table contains three algorithms that perform data validation. The third algorithm uses the</p>
+<p>functions MID and LENGTH.</p>
+<p>The functions MID and LENGTH are defined as follows:</p>
+<p>•   MID(ThisString : STRING, x : INTEGER, y : INTEGER) RETURNS STRING</p>
+<pre class="q-code">
+    returns a string of length y starting at position x from ThisString
+</pre>
+<p>•   LENGTH(ThisString : STRING) RETURNS INTEGER</p>
+<pre class="q-code">
+    returns the integer value representing the length of ThisString
+</pre>
+<p>Complete the table to identify the method of data validation for each algorithm. Each method</p>
+<p>of data validation must be different.</p>
+<pre class="q-code">
+            Algorithm   Method of data validation
+INPUT x
+IF x &lt; 1 or x &gt; 26 THEN
+OUTPUT &quot;Invalid&quot;
+ENDIF
+INPUT x
+IF x &lt;&gt; &#x27;R&#x27; AND x &lt;&gt; &#x27;G&#x27; AND x &lt;&gt; &#x27;B&#x27; THEN
+OUTPUT &quot;Invalid&quot;
+ENDIF
+INPUT x
+</pre>
+<p>FLAG   FALSE</p>
+<pre class="q-code">
+FOR INDEX   1 TO LENGTH(x)
+IF MID(x, INDEX, 1) = &quot;@&quot; THEN
+</pre>
+<p>FLAG   TRUE</p>
+<pre class="q-code">
+ENDIF
+NEXT INDEX
+IF NOT FLAG THEN
+OUTPUT &quot;Invalid&quot;
+ENDIF
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_13_Q7" placeholder="Nhập bài làm của bạn cho 9618_w25_13_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–15 • 14 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark per point, max 2 marks<br>e.g.<br>•<br>The learning experience could be improved<br>•<br>… by identifying students who are struggling<br>•<br>…. and employing more personalised learning<br>•<br>There could be early Intervention<br>•<br>… to determine which students require extra support<br>•<br>•<br>Teachers and students could understand the challenges better<br>•<br>…and identify optimal times for learning<br>•<br>There could be privacy concerns<br>•<br>…. students / teachers could be uncomfortable with constant surveillance<br>•<br>... students might not want their data / actions passed to third parties<br>•<br>There could be Mental Health concerns<br>•<br>…. due to constant monitoring and pressure<br>•<br>…. contributing to student stress and anxiety</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark for the working<br>1 mark for the correct answer<br>Working:<br>(4000*3000*30*16) / (8*1000*1000*1000)<br>//(4000*3000*30*2) / (1000*1000*1000)<br>Answer: 0.72 gigabytes</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark for the name 2 marks for the matching description, max 3 marks<br>•<br>Parity Byte Check<br>•<br>a parity bit is added to each byte to make the number of 1s match the<br>parity, odd or even<br>•<br>each byte can be checked on receipt and request to be resent if the byte<br>does not match parity<br>•<br>Parity Block Check<br>•<br>a bit is added to each byte, but a parity byte is also set for each block<br>•<br>the location of an error can be found using vertical and horizontal parity<br>•<br>Checksum<br>•<br>A calculation is made from the data and transmitted with the data<br>•<br>The receiver performs the same calculation and compares with received<br>checksum to see if they match</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(d)</td><td class="ms-ans">1 mark per reason, 1 mark for corresponding justification x2<br>max 4 marks<br>•<br>Lower cost per unit of storage<br>•<br>... so the high capacity of storage required for large number of video files<br>will be less costly<br>•<br>A large number of read/write operations are being performed<br>continuously<br>•<br>... and magnetic storage is likely to have a longer life span compared with<br>solid state</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(e)</td><td class="ms-ans">1 mark for each validation check correctly identified, max 3 marks<br>Range Check<br>Existence Check<br>Format Check</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P1" data-marks="16">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 8</span>
+      <span class="q-src">9618_s24_11 • Q5 (May/June 2024 • P11)</span>
+      <span class="q-marks">[16 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_11.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A bank allows customers to access their accounts using an application that they can download</p>
+<p>onto a device such as a smartphone.</p>
+<p><strong class="q-part">(a)</strong> The system that allows customers to access their accounts using the application is a</p>
+<p>client-server model.</p>
+<p>Describe the roles of the different devices in this model.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(b)</strong> The bank wants to protect the integrity of its data while transferring the data to other banks.</p>
+<p>Parity check is one example of data verification.</p>
+<p>Complete the description of parity check when Computer A is transmitting data to Computer B.</p>
+<p>Computer A and Computer B agree on whether to use  ______</p>
+<p>parity. Computer A divides the data into groups of  ______  . The</p>
+<p>number of 1s in each group is counted. If the agreed parity is  ______</p>
+<p>and the group has an even number of 1s, a parity bit of 1 is appended, otherwise a parity bit</p>
+<p>of 0 is appended.</p>
+<p>In a parity  ______  check the bytes are grouped together, for</p>
+<p>example in a grid. The number of 1s in each column (bit position) is counted. A bit is assigned</p>
+<p>to each column to make the column match the parity. These parity bits are transmitted with</p>
+<p>the data as a parity  ______  .</p>
+<pre class="q-code">
+            [5]
+</pre>
+<p><strong class="q-part">(c)</strong> The bank also needs to keep its customers’ data private and secure.</p>
+<p><strong class="q-part">(i)</strong> The bank’s network has a firewall.</p>
+<p>Explain how a firewall can help protect the customers’ data.</p>
+<pre class="q-code">
+     ______  [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> Customers need to use biometric authentication to access their accounts.</p>
+<p>One biometric authentication method is facial recognition.</p>
+<p>Facial recognition uses Artificial Intelligence (AI).</p>
+<p>Describe how AI is used in facial recognition.</p>
+<pre class="q-code">
+     ______  [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_11_Q5" placeholder="Nhập bài làm của bạn cho 9618_s24_11_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–13 • 16 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark each:<br>•<br>Identification of server in the bank scenario<br>•<br>Description e.g. Receives requests, processes the requests<br>•<br>Identification of client in bank scenario<br>•<br>Description e.g. Sends request to the server, waits and outputs the<br>response</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for each correctly completed term:<br>•<br>odd or even<br>•<br>7-bits<br>•<br>odd<br>•<br>block<br>•<br>byte<br>Computer A and Computer B agree on whether to use odd or even parity.<br>Computer A divides the data into groups of 7-bits. The number of 1s in each<br>group is counted. If the agreed parity is odd and the group has an even<br>number of 1s a parity bit of 1 is appended, otherwise a parity bit of 0 is<br>appended.<br>In a parity block check the bytes are grouped together, for example in a grid.<br>The number of 1s in each column (bit position) is counted. A bit is assigned to<br>each column to make the column match the parity. These parity bits are<br>transmitted with the data as a parity byte.</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">5(c)(i)</td><td class="ms-ans">1 mark each to max 3:<br>•<br>Compares all incoming and outgoing transmissions<br>•<br>... against set criteria/whitelist/blacklist<br>•<br>Blocks all transmissions that do not meet rules<br>•<br>Blocks data entering from specific ports<br>•<br>Blocks unauthorised/unknown internal software transmitting data</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(c)(ii)</td><td class="ms-ans">1 mark each to max 4:<br>e.g.<br>•<br>Captures an image of the face<br>•<br>Uses image recognition<br>•<br>Trained to identify the features of a face in an image<br>•<br>… using a large number of images<br>•<br>Analyse images for facial features<br>•<br>Uses the probability of a match</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 9</span>
+      <span class="q-src">9618_w23_12 • Q5 (October/November 2023 • P12)</span>
+      <span class="q-marks">[6 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_12.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> State the meaning of privacy of data.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> State the meaning of integrity of data.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Describe the following threats to a computer system.</p>
+<p>Phishing email   ______</p>
+<p>Spyware   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_12_Q5" placeholder="Nhập bài làm của bạn cho 9618_w23_12_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for:<br>Either<br>•<br>Ensuring data can only be accessed by / disclosed to authorised persons<br>Or<br>•<br>Ensuring data cannot be accessed by / disclosed to unauthorised<br>persons</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for each bullet point (max 1)<br>•<br>Ensuring the accuracy / completeness  / consistency of data (during /<br>after processing)<br>•<br>Ensuring the data is up to date</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">1 mark for each bullet point.<br>Phishing email (max 2)<br>•<br>The email pretends to be from an official body<br>•<br>... persuading individuals to disclose private information // by example<br>such as bank details<br>•<br>... or requesting authentication by redirecting to an unofficial/unauthorised<br>website // inviting a user to click a link<br>Spyware (max 2)<br>•<br>Malware downloaded without the user’s knowledge<br>•<br>... which secretly records the user’s actions / keystrokes on the computer<br>•<br>... and sends logs of the actions to a third party</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="18">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 10</span>
+      <span class="q-src">9618_w23_13 • Q3 (October/November 2023 • P13)</span>
+      <span class="q-marks">[18 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_13.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A company sells online Computer Science courses to students in different countries.</p>
+<p>The courses are stored on a public cloud.</p>
+<p><strong class="q-part">(a)</strong> (i) Explain why the company uses a public cloud to store these courses.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Describe two disadvantages of storing data on a public cloud compared to storing data</p>
+<pre class="q-code">
+    on a server in a Local Area Network (LAN).
+    1   ______ 
+    2   ______ 
+            [4]
+</pre>
+<p><strong class="q-part">(iii)</strong> State how the following security measures can be used to protect computer systems.</p>
+<pre class="q-code">
+    Firewall   ______ 
+    Encryption   ______ 
+    Passwords   ______ 
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> The company uses a database, COURSES, to store data about the courses and their tutors.</p>
+<p>Each course starts at different times of the year and may have a different tutor.</p>
+<p>The database has the following structure:</p>
+<p>COURSE_INFORMATION(CourseID, Description, Cost)</p>
+<p>TUTOR(TutorID, TelephoneNumber, EmailAddress, TutorName)</p>
+<p>COURSE_SCHEDULE(CourseID, DateStarted, TutorID)</p>
+<p><strong class="q-part">(i)</strong> Complete the entity‑relationship (E‑R) diagram for the database COURSES.</p>
+<pre class="q-code">
+        COURSE_SCHEDULE   TUTOR
+            COURSE_INFORMATION
+            [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Write the Structured Query Language (SQL) script to return the total number of courses</p>
+<pre class="q-code">
+    that have started after 9 September 2023.
+</pre>
+<p>The value returned must have an appropriate field name.</p>
+<pre class="q-code">
+     ______  [4]
+</pre>
+<p><strong class="q-part">(c)</strong> An example of a tutor ID is NK16C6.</p>
+<p>An administrative officer enters the tutor ID into the TUTOR table.</p>
+<p>Explain how data verification can be used when the tutor ID is entered.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_13_Q3" placeholder="Nhập bài làm của bạn cho 9618_w23_13_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–7 • 18 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)(i)</td><td class="ms-ans">1 mark for each bullet point (max 2).<br>•<br>Courses must be available to anyone who wishes to follow them<br>•<br>Courses must be available on the internet<br>•<br>Company is willing to share infrastructure with other companies (public)<br>•<br>…which is more economic for the company</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(a)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 2 for each disadvantage).<br>•<br>There could be a possible loss of control unlike the LAN<br>•<br>…because the data is stored on a remote infrastructure / someone else’s<br>infrastructure<br>•<br>…reliance on external agency to complete tasks, e.g. backups, security<br>•<br>Requires reliable internet connection<br>•<br>…to ensure access to the remote data, more likely with LAN<br>•<br>Increased recurring costs<br>•<br>...as cloud provider charges must be paid, costs for LAN once only.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(a)(iii)</td><td class="ms-ans">1 mark each for firewall, encryption and passwords.<br>Firewall:<br>•<br>Monitors incoming and outgoing traffic and rejects any traffic that does not<br>meet the set rules<br>Encryption:<br>•<br>Ensures that if data is intercepted / obtained it cannot be understood<br>without the decryption key<br>Passwords:<br>•<br>Ensures only users with the correct password can access the resources //<br>prevents unauthorised access</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">1 mark for both 1:M relationships as follows:</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">1 mark for each bullet point.<br>•<br>SELECT Count(CourseID)<br>•<br>AS NumOfCourses<br>•<br>FROM COURSE_SCHEDULE<br>•<br>WHERE DateStarted &gt; &quot;09/09/23&quot;;<br>SELECT Count(CourseID) AS NumOfCourses FROM<br>COURSE_SCHEDULE<br>WHERE DateStarted &gt; &quot;09/09/23&quot;;</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark for each bullet point.<br>•<br>The administrator completes a visual check / checks by eye<br>•<br>…that the tutor identifier input matches the tutor identifier on the original<br>document<br>•<br>Double entry check // the administrator (or a second person) enters the<br>number a second time<br>•<br>…and the system compares it with the first entry</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P1" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 11</span>
+      <span class="q-src">9618_w23_13 • Q8 (October/November 2023 • P13)</span>
+      <span class="q-marks">[7 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_13.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Data verification is one method of protecting the integrity of data.</p>
+<p>Describe one other method of protecting the integrity of data.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> State one difference and one similarity between pharming and phishing.</p>
+<p>Difference   ______</p>
+<p>Similarity   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Explain how the data security risks of malware can be restricted.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_13_Q8" placeholder="Nhập bài làm của bạn cho 9618_w23_13_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–13 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>Validation // a validation method named or described<br>•<br>…protects the data by ensuring that the data is reasonable / sensible and<br>within specified bounds</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark for difference<br>1 mark for similarity<br>Difference:<br>•<br>Pharming is malicious code that redirects to a fake website. Phishing<br>uses an email to prompt user action.<br>•<br>Pharming is automatic. Phishing requires user action.<br>Similarity:<br>•<br>Both try to obtain financial or personal information<br>•<br>Both are a false representation of an official organisation, e.g. a bank<br>•<br>Both make use of fake websites</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">1 mark for each bullet point (max 3).<br>•<br>Download programs from reputable websites / sources<br>•<br>…as these are less likely to contain malware<br>•<br>Backup / archive computer systems<br>•<br>…so they can be restored in case of data loss from malware program<br>installation<br>•<br>Install and run anti-malware program<br>•<br>…so that regular scans can be made for known malware<br>•<br>…and if malware is found it can be quarantined / removed<br>•<br>…and computer’s anti-malware definitions are regularly updated<br>•<br>Using a firewall to block unused ports<br>•<br>…so that malware cannot enter the computer system<br>•<br>Deny administrator privileges to everyday users<br>•<br>…so that malware cannot be downloaded by everyday users<br>•<br>Avoid the use of / access to removable devices<br>•<br>…so that malware cannot be installed from these devices</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P1" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 12</span>
+      <span class="q-src">9618_w22_11 • Q2 (October/November 2022 • P11)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_11.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Draw one line from each security feature to its most appropriate description.</p>
+<pre class="q-code">
+    Security feature   Description
+            converts data to an
+            alternative form
+      firewall
+            redirects a user to a fake
+            website
+      pharming
+            verifies the authenticity of
+            data
+</pre>
+<p>anti-virus software</p>
+<pre class="q-code">
+            scans files on the hard drive
+            for malicious software
+      encryption
+            accepts or rejects incoming
+            and outgoing packets based
+            on criteria
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_11_Q2" placeholder="Nhập bài làm của bạn cho 9618_w22_11_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2</td><td class="ms-ans">1 mark for each correct line.<br>Description<br>Security feature<br>converts data to an<br>alternative form<br>firewall<br>redirects a user to a false<br>website<br>pharming<br>verifies the authenticity of<br>data<br>anti-virus<br>software<br>scans files on the hard drive<br>for malicious software<br>encryption<br>accepts or rejects incoming<br>and outgoing packets based<br>on criteria</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P1" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 13</span>
+      <span class="q-src">9618_w22_12 • Q4 (October/November 2022 • P12)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_12.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> State the difference between data verification and data validation.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> A checksum can be used to detect errors during data transmission.</p>
+<p>Describe how a checksum is used.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(c)</strong> One validation method is a presence check.</p>
+<p>Describe two other validation methods that can be used to validate non-numeric data.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_12_Q4" placeholder="Nhập bài làm của bạn cho 9618_w22_12_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">data verification is checking if input data is the same as the original whereas<br>data validation is checking that the data is reasonable / sensible</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for each bullet point (max 3):<br>•<br>checksum value is calculated from the data before transmission //<br>correct description of a checksum algorithm<br>•<br>... this calculated value is transmitted with the data<br>•<br>receiving computer recalculates the checksum from the received data<br>•<br>if the checksum received and calculated match, no error has occurred //<br>if the checksum received and calculated do not match, an error has<br>occurred</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">1 mark for each bullet point (max 2).<br>For example:<br>•<br>to make sure data is in the required format // only expected characters<br>allowed<br>•<br>to make sure the data is already present in the system<br>•<br>to make sure the data contains the correct number of characters<br>•<br>to ensure that non-numeric data is entered</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P1" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 14</span>
+      <span class="q-src">9618_s21_11 • Q6 (May/June 2021 • P11)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_11.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Each of the following algorithms performs data validation.</p>
+<p>State the type of validation check that each of the algorithms performs.</p>
+<p><strong class="q-part">(a)</strong></p>
+<pre class="q-code">
+INPUT x
+IF x &lt; 0 OR x &gt; 10 THEN
+OUTPUT &quot;Invalid&quot;
+ENDIF
+</pre>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong></p>
+<pre class="q-code">
+INPUT x
+IF x = &quot;&quot; THEN
+OUTPUT &quot;Invalid&quot;
+ENDIF
+</pre>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong></p>
+<pre class="q-code">
+INPUT x
+IF NOT(x = &quot;Red&quot; OR x = &quot;Yellow&quot; OR x = &quot;Blue&quot;) THEN
+OUTPUT &quot;Invalid&quot;
+ENDIF
+</pre>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_11_Q6" placeholder="Nhập bài làm của bạn cho 9618_s21_11_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–15 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">Range (check)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Presence (check)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">Existence (check)</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P1" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 15</span>
+      <span class="q-src">9618_s21_12 • Q8 (May/June 2021 • P12)</span>
+      <span class="q-marks">[5 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_12.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A company has several security measures in place to prevent unauthorised access to the data on</p>
+<p>its computers.</p>
+<p><strong class="q-part">(a)</strong> Describe the difference between the security and privacy of data.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Each employee has a username and password to allow them to log onto a computer. An</p>
+<p>employee’s access rights to the data on the computers is set to either read-only, or read and</p>
+<p>write.</p>
+<p>Identify one other software-based measure that could be used to restrict the access to the</p>
+<p>data on the computers.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> The company is also concerned about threats posed by networks and the internet.</p>
+<p>Identify two threats to the data that are posed by networks and the internet.</p>
+<p>Threat 1   ______</p>
+<p>Threat 2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_12_Q8" placeholder="Nhập bài làm của bạn cho 9618_s21_12_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Security protects data against loss<br>•<br>Privacy protects data against unauthorised access</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark for a correct answer<br>•<br>Two factor authentication<br>•<br>Biometric passwords<br>•<br>Key Card Access<br>•<br>Firewall</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">1 mark per correct answer to max 2<br>•<br>Malware // viruses // spyware // by example<br>•<br>Hacking<br>•<br>Phishing<br>•<br>Pharming</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P1" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 16</span>
+      <span class="q-src">9618_s21_13 • Q6 (May/June 2021 • P13)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_13.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Each of the following algorithms performs data validation.</p>
+<p>State the type of validation check that each of the algorithms performs.</p>
+<p><strong class="q-part">(a)</strong></p>
+<pre class="q-code">
+INPUT x
+IF x &lt; 0 OR x &gt; 10 THEN
+OUTPUT &quot;Invalid&quot;
+ENDIF
+</pre>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong></p>
+<pre class="q-code">
+INPUT x
+IF x = &quot;&quot; THEN
+OUTPUT &quot;Invalid&quot;
+ENDIF
+</pre>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong></p>
+<pre class="q-code">
+INPUT x
+IF NOT(x = &quot;Red&quot; OR x = &quot;Yellow&quot; OR x = &quot;Blue&quot;) THEN
+OUTPUT &quot;Invalid&quot;
+ENDIF
+</pre>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_13_Q6" placeholder="Nhập bài làm của bạn cho 9618_s21_13_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–15 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">Range (check)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Presence (check)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">Existence (check)</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P1" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 17</span>
+      <span class="q-src">9618_w21_11 • Q2 (October/November 2021 • P11)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.3)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_11.pdf#page=3" target="_blank">📄 QP PDF (p.3)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_11.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Xanthe wants to maintain the integrity and security of data stored on her computer.</p>
+<p><strong class="q-part">(a)</strong> Explain the difference between data security and data integrity.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Xanthe uses both data validation and data verification when entering data on her computer.</p>
+<p><strong class="q-part">(i)</strong> Describe how data validation helps to protect the integrity of the data. Give an example</p>
+<pre class="q-code">
+    in your answer.
+    Description   ______ 
+    Example   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Describe how data verification helps to protect the integrity of the data. Give an example</p>
+<pre class="q-code">
+    in your answer.
+    Description   ______ 
+    Example   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Two malware threats are spyware and viruses.</p>
+<p>Give two similarities and one difference between spyware and a virus.</p>
+<p>Similarity 1   ______</p>
+<p>Similarity 2   ______</p>
+<p>Difference   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_11_Q2" placeholder="Nhập bài làm của bạn cho 9618_w21_11_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark per bullet point<br>•<br>security is protecting data from loss / corruption<br>•<br>integrity is ensuring the consistency / accuracy of the data</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">1 mark per bullet point<br>•<br>validation checks that data is reasonable / sensible<br>•<br>example e.g. checking data is the right number / type of characters</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">1 mark per bullet point<br>•<br>verification checks that data is the same as the original<br>•<br>by example e.g. double entry</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark per similarity to max 2<br>•<br>Both are pieces of malicious software<br>•<br>Both are downloaded / installed/run without the user&#x27;s knowledge<br>•<br>Both can pretend to be / are embedded in other legitimate software when<br>downloaded // both try to avoid the firewall<br>•<br>Both run in the background<br>1 mark for difference<br>•<br>Virus can damage computer data; spyware only records / accesses data<br>•<br>Virus does not send data out of the computer; spyware sends recorded<br>data to third party<br>•<br>Virus replicates itself; spyware does not replicate itself</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P1" data-marks="2">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 18</span>
+      <span class="q-src">9618_w21_12 • Q1 (October/November 2021 • P12)</span>
+      <span class="q-marks">[2 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.2)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_12.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_12.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>When designing computer systems, it is important to consider the security, integrity and privacy of</p>
+<p>the data.</p>
+<p>Draw one line from each measure to indicate whether it keeps data secure or protects the integrity</p>
+<p>of data.</p>
+<pre class="q-code">
+    Measure
+    Firewall
+</pre>
+<p>Double entry</p>
+<pre class="q-code">
+            Data Security
+</pre>
+<p>Presence check</p>
+<pre class="q-code">
+            Data Integrity
+</pre>
+<p>Access rights</p>
+<pre class="q-code">
+    Password
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_12_Q1" placeholder="Nhập bài làm của bạn cho 9618_w21_12_Q1 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 2 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1</td><td class="ms-ans">1 mark for 3 correct lines only from Data Security<br>1 mark for 2 correct lines only from Data Integrity<br>Firewall<br>Double entry<br>Data Security<br>Presence check<br>Access rights<br>Data Integrity<br>Password</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P1" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 19</span>
+      <span class="q-src">9618_w21_13 • Q2 (October/November 2021 • P13)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.3)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_13.pdf#page=3" target="_blank">📄 QP PDF (p.3)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_13.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Xanthe wants to maintain the integrity and security of data stored on her computer.</p>
+<p><strong class="q-part">(a)</strong> Explain the difference between data security and data integrity.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Xanthe uses both data validation and data verification when entering data on her computer.</p>
+<p><strong class="q-part">(i)</strong> Describe how data validation helps to protect the integrity of the data. Give an example</p>
+<pre class="q-code">
+    in your answer.
+    Description   ______ 
+    Example   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Describe how data verification helps to protect the integrity of the data. Give an example</p>
+<pre class="q-code">
+    in your answer.
+    Description   ______ 
+    Example   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Two malware threats are spyware and viruses.</p>
+<p>Give two similarities and one difference between spyware and a virus.</p>
+<p>Similarity 1   ______</p>
+<p>Similarity 2   ______</p>
+<p>Difference   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_13_Q2" placeholder="Nhập bài làm của bạn cho 9618_w21_13_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark per bullet point<br>•<br>security is protecting data from loss / corruption<br>•<br>integrity is ensuring the consistency / accuracy of the data</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">1 mark per bullet point<br>•<br>validation checks that data is reasonable / sensible<br>•<br>example e.g. checking data is the right number / type of characters</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">1 mark per bullet point<br>•<br>verification checks that data is the same as the original<br>•<br>by example e.g. double entry</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark per similarity to max 2<br>•<br>Both are pieces of malicious software<br>•<br>Both are downloaded / installed/run without the user&#x27;s knowledge<br>•<br>Both can pretend to be / are embedded in other legitimate software when<br>downloaded // both try to avoid the firewall<br>•<br>Both run in the background<br>1 mark for difference<br>•<br>Virus can damage computer data; spyware only records / accesses data<br>•<br>Virus does not send data out of the computer; spyware sends recorded<br>data to third party<br>•<br>Virus replicates itself; spyware does not replicate itself</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    btn.textContent = '▶ Tiếp tục';
+  } else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('examTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('examTimer').textContent = '00:00:00';
+  const btn = document.getElementById('timerToggleBtn');
+  if (btn) btn.textContent = '▶ Bấm giờ';
+}
+
+function toggleMs(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.q-drawer-wrap').forEach(() => {});
+  document.querySelectorAll('.ms-drawer').forEach(d => {
+    if (allMsVisible) d.classList.add('open');
+    else d.classList.remove('open');
+  });
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    b.textContent = allMsVisible ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Mark Scheme' : '👁️ Hiện toàn bộ Mark Scheme';
+}
+
+function filterQuestions() {
+  const yr = document.getElementById('yearFilter').value;
+  const pp = document.getElementById('paperFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  let shown = 0, totalShownMarks = 0;
+  const cards = document.querySelectorAll('.q-card');
+  cards.forEach(c => {
+    const cy = c.getAttribute('data-year');
+    const cp = c.getAttribute('data-paper');
+    const txt = c.textContent.toLowerCase();
+    const okY = (yr === 'ALL' || cy === yr);
+    const okP = (pp === 'ALL' || cp === pp);
+    const okK = (!kw || txt.includes(kw));
+    if (okY && okP && okK) {
+      c.style.display = '';
+      shown++;
+      totalShownMarks += parseInt(c.getAttribute('data-marks') || '0', 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} câu hỏi (${totalShownMarks} marks)`;
+}
+
+function setupAutosave(chNum) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = `cs9618_ch${chNum}_` + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => {
+      localStorage.setItem(key, ta.value);
+    });
+  });
+}
+
+function exportSubmission(chNum, chTitle) {
+  const lines = [
+    `CAMBRIDGE 9618 — CHAPTER ${String(chNum).padStart(2, '0')} EXAM SUBMISSION`,
+    `Topic: ${chTitle}`,
+    `Elapsed Time: ${document.getElementById('examTimer').textContent}`,
+    `Exported: ${new Date().toLocaleString()}`,
+    '='.repeat(68),
+    ''
+  ];
+  let answered = 0;
+  document.querySelectorAll('.q-card').forEach(c => {
+    const qid = c.querySelector('.q-textarea').getAttribute('data-qid');
+    const val = c.querySelector('.q-textarea').value.trim();
+    const mk = c.getAttribute('data-marks');
+    if (val) {
+      answered++;
+      lines.push(`[${qid}] (${mk} marks)`);
+      lines.push(val);
+      lines.push('-'.repeat(40));
+    }
+  });
+  if (answered === 0) {
+    alert('Bạn chưa nhập câu trả lời nào trong trang này.');
+    return;
+  }
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Chapter${String(chNum).padStart(2, '0')}_Submission.txt`;
+  a.click();
+}
+
+setupAutosave(8);
+</script>
+</body>
+</html>

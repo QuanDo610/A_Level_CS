@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 15 Question Bank Exam: Software Development (PDLC &amp; Testing)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.exam-hero {
+  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+}
+header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+/* CONTROL TOOLBAR */
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+/* QUESTION CARDS */
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
+}
+
+.q-work { margin-top: 12px; }
+.q-textarea {
+  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
+  resize: vertical;
+}
+.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
+table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
+table.ms-table tr:nth-child(even) { background: #f8fafc; }
+.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
+.ms-mk { text-align: center; font-weight: 800; color: #047857; }
+.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.exam-hero { padding: 18px; }
+  header.exam-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter15_Review_Software_Development.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../revisions/by_chapter/Chapter15_Revision_Software_Development_and_Testing.html">🧠 Chapter 15 Revision</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter14_Exam_Programming_and_Built_in_Functions.html">‹ Ch 14 Exam</a>
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter16_Exam_Advanced_Data_Representation.html">Ch 16 Exam ›</a>
+    </div>
+  </div>
+
+  <header class="exam-hero" style="background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);">
+    <h1>📝 Chapter 15 Question-Bank Exam: Software Development (PDLC &amp; Testing)</h1>
+    <div class="hero-sub">Vòng đời PDLC (Waterfall, Iterative, RAD), 3 loại lỗi, White/Black-box Testing &amp; Bảo trì</div>
+    <div class="hero-stats">
+      <span class="stat-tag">Cambridge 9618 (2021–2026)</span>
+      <span class="stat-tag">14 Câu Hỏi Chính Thức</span>
+      <span class="stat-tag">Tổng 113 Marks</span>
+      <span class="stat-tag">AS Level • P2</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="yearFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả năm (2021–2026)</option><option value="2026">Năm 2026</option><option value="2025">Năm 2025</option><option value="2024">Năm 2024</option><option value="2023">Năm 2023</option><option value="2022">Năm 2022</option><option value="2021">Năm 2021</option></select>
+      <select id="paperFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả Papers</option><option value="P2">Paper 2</option></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc từ khóa trong chương..." oninput="filterQuestions()">
+    </div>
+    <div class="tb-group">
+      <span id="examTimer" class="timer-pill">00:00:00</span>
+      <button id="timerToggleBtn" class="tb-btn" onclick="toggleTimer(this)">▶ Bấm giờ</button>
+      <button class="tb-btn" onclick="resetTimer()">↺</button>
+      <button class="tb-btn" onclick="toggleAllMs(this)">👁️ Hiện toàn bộ Mark Scheme</button>
+      <button class="tb-btn export" onclick="exportSubmission(15, 'Software Development (PDLC &amp; Testing)')">📥 Xuất bài làm (.txt)</button>
+    </div>
+  </div>
+
+  <div class="filter-info" id="visibleStats">Đang hiển thị 14 / 14 câu hỏi (113 marks)</div>
+
+  <article class="q-card" data-year="2026" data-paper="P2" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 1</span>
+      <span class="q-src">9618_s26_21 • Q3 (May/June 2026 • P21)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_21.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A business operates five call centres. The software currently in use in each call centre is to be</p>
+<p>replaced; a new system will be developed by a software company.</p>
+<p><strong class="q-part">(a)</strong> The analysis stage included a feasibility study.</p>
+<p>State three other activities carried out during the analysis stage.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<p>3   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> The analysis stage has ended.</p>
+<p>Complete the statements about the development of the new system.</p>
+<p>Before any programming is started, the  ______  stage for the</p>
+<p>proposed new system must be completed.</p>
+<p>For this large project, the tasks will be broken down into several</p>
+<p>______  ; each will be coded by a different programming team.</p>
+<p>Once each team has completed its work,  ______  testing must be</p>
+<p>carried out.</p>
+<p>Before the new system is delivered to the business,  ______  testing</p>
+<p>will be carried out in-house.</p>
+<p>It is decided to install the software initially in only one of the call centres where</p>
+<p>______  testing will be carried out.</p>
+<p>The new software is finally rolled out to all five call centres. In the first week of its use, staff</p>
+<p>report that the software still requires extra features which were not originally agreed. The</p>
+<p>software is withdrawn until  ______  maintenance is completed.</p>
+<pre class="q-code">
+            [6]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_21_Q3" placeholder="Nhập bài làm của bạn cho 9618_s26_21_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">MP1<br>Investigate the current system /any example<br>// investigate any other similar systems<br>MP2<br>Discussion/interviews with managers<br>MP3<br>Discussion/interviews with staff who operate the system<br>MP4<br>Carry out a survey of employees/customers<br>// carry out a focus group of employees/customers<br>MP5<br>Observe the current system in use<br>MP6<br>Produce the requirements specification<br>MP7<br>Decide on the (program development) life cycle to be used<br>Max 3</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">Before any programming is started, the DESIGN stage for the proposed new<br>system must be completed.<br>For this large project, the tasks will be broken down into<br>several MODULES // SUB-TASKS each will be coded by a different<br>programming team.<br>Once each team has completed its work, INTEGRATION // UNIT testing must<br>be carried out.<br>Before the new system is delivered to the business, ALPHA testing<br>is carried out in-house.<br>It is decided to install the software initially in only one of the call centres where<br>BETA testing is carried out.<br>The new software is finally rolled out to all five call centres. In the first week of<br>its use, staff report that the software still requires extra features which were<br>not originally agreed.<br>The software is withdrawn until ADAPTIVE maintenance is completed.<br>1 mark per gap</td><td class="ms-mk">6</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P2" data-marks="11">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 2</span>
+      <span class="q-src">9618_s26_23 • Q3 (May/June 2026 • P23)</span>
+      <span class="q-marks">[11 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_23.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A company wishes to replace the point-of-sale software that each shop uses at its checkout. A</p>
+<p>software company is developing a new system.</p>
+<p><strong class="q-part">(a)</strong> Complete the summary about the development of the new system.</p>
+<p>The initial  ______  stage is carried out by studying in</p>
+<p>detail the current system.</p>
+<p>A design for the proposed new system is produced.</p>
+<p>Following the design and coding stages, it is decided to install the completed new software</p>
+<p>initially in only two of the shops.  ______  testing is</p>
+<p>carried out.</p>
+<p>The final stage of the project uses  ______  testing to test</p>
+<p>all programs on the company’s hardware. After successful testing, the company approves</p>
+<p>the new system.</p>
+<p>The company then installs the new software in all shops. In the first week of its use,</p>
+<p>unexpected bugs are reported.  ______  maintenance</p>
+<p>has to be carried out.</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> For this large project, the task was divided between two programming teams.</p>
+<p>Team A were responsible for the screen designs and all outputs; they involved the company</p>
+<p>at the earliest possible stage and obtained feedback.</p>
+<p>Team B used a more traditional approach to the program development life cycle; the stages</p>
+<p>in the development followed an agreed sequence.</p>
+<p>Identify the program development life cycle model adopted by each team, and describe one</p>
+<p>additional feature of each approach.</p>
+<p>team A model   ______</p>
+<p>feature   ______</p>
+<p>team B model   ______</p>
+<p>feature   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(c)</strong> State three activities carried out during the design stage of the program development</p>
+<p>life cycle.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<p>3   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_23_Q3" placeholder="Nhập bài làm của bạn cho 9618_s26_23_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–9 • 11 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">The initial ANALYSIS stage is carried out by studying in detail the current<br>system.<br>A design for the proposed new system is produced.<br>Following the design and coding stages, it is decided to install the completed<br>new software initially in only two of the shops. BETA testing is carried out.<br>The final stage of the project uses ACCEPTANCE testing to test all<br>programs on the company&#x27;s hardware.  After successful testing, the<br>company approves the new system.<br>The company then installs the new software in all shops. In the first week of<br>its use, unexpected bugs are reported. CORRECTIVE maintenance has to<br>be carried out.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">Team A<br>MP1<br>Rapid Application Development /RAD // Iterative<br>MP2<br>Large project can be broken down into smaller steps<br>MP3<br>All stakeholders/users are involved (at all stages)<br>MP4<br>There is constant discussion between the client (and Team A)<br>MP5<br>Prioritises the client needs and end-user experience<br>MP6<br>A prototype is available at an early stage<br>Reject ‘early<br>MP7<br>More readily allows for requirement changes to be made<br>version’.<br>MP8<br>Minimal planning is required<br>MP9<br>Programs/modules can be developed in parallel<br>Max 2<br>Team B<br>MP10    Waterfall (method/model)<br>MP11<br>Next stage does not start until the current stage is successfully<br>completed<br>MP12<br>More predictable for budget<br>MP13<br>More predictable for timeline/completion<br>MP14<br>All requirements are identified before coding<br>MP15<br>Late changes cannot be accommodated<br>Max 2</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">MP1<br>Production of flowcharts // structure charts // STDs // Structured<br>English // E-R diagrams<br>MP2<br>Consider data storage (hardware / database / files)<br>MP3<br>Design inputs screens // Design screen outputs // reports to be<br>produced<br>MP4<br>Select (Programming) language to be used<br>MP5<br>Produce pseudocode algorithms / data structures /<br>Reject<br>procedures/functions/modules are produced / Identifier table<br>‘program<br>MP6<br>Produce a testing strategy statement // (detailed) test plan<br>structure’.<br>MP7<br>Consider – is there relevant code available from program<br>libraries?<br>Max 3</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P2" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 3</span>
+      <span class="q-src">9618_s25_23 • Q4 (May/June 2025 • P23)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_23.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A programmer is developing a new stock control program for a shop owner to produce sales</p>
+<p>reports.</p>
+<p><strong class="q-part">(a)</strong> A text file Sales.txt stores strings representing the number of items sold.</p>
+<p>The file contains 52 lines, each representing the number of items sold in each week of the</p>
+<p>year.</p>
+<p>For example:</p>
+<p>File line number   File data</p>
+<pre class="q-code">
+        1   &quot;350&quot;
+        2   &quot;502&quot;
+        3   &quot;434&quot;
+      49   &quot;492&quot;
+      50   &quot;872&quot;
+      51   &quot;772&quot;
+      52   &quot;201&quot;
+</pre>
+<p>The example shows that 502 items were sold in week 2.</p>
+<p>The owner requires a module to output all week numbers where the number of items sold is</p>
+<p>greater than 500.</p>
+<p>Describe an algorithm that produces the required module.</p>
+<p>Do not include pseudocode statements in your answer.</p>
+<p>______  <span class="q-marks-inline">[5]</span></p>
+<p><strong class="q-part">(b)</strong> Once the program has been completed, it is tested using the walkthrough method.</p>
+<p>Describe the walkthrough method and explain how it can be used to identify errors.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_23_Q4" placeholder="Nhập bài làm của bạn cho 9618_s25_23_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">MP2<br>Read a line (from the text file)<br>MP3<br>Convert the line read (string) to a number<br>MP4<br>If the number is greater than 500 and then output week number<br>MP5<br>Increment week number (must have been Initialised …)<br>MP6<br>Repeat from step 2 for 52 times // Repeat from step 2 until end of file<br>Max 5</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">MP1<br>Going through the program a line / statement at a time<br>// doing a dry run<br>// single-stepping (at run-time with an IDE)<br>// Peer testing/review is carried out<br>MP2<br>Creating a trace table<br>MP3<br>Draw up test data  // draw up list of inputs with expected output<br>// boundary, normal, abnormal data is used<br>MP4<br>Errors will be indicated when a variable / output gives an<br>unexpected value<br>MP5<br>Faults in the logic of the program can be detected // Errors may be<br>indicated by an unexpected path through the program<br>Max 3</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P2" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 4</span>
+      <span class="q-src">9618_w25_21 • Q1 (October/November 2025 • P21)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.2)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_21.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program is being developed to meet a particular customer requirement.</p>
+<p><strong class="q-part">(a)</strong> The program contains these variables:</p>
+<pre class="q-code">
+    Variable   Data type
+</pre>
+<p>MyChar   CHAR</p>
+<p>MyString   STRING</p>
+<p>MyInt   INTEGER</p>
+<p>MyDOB   DATE</p>
+<p>Complete the table by filling in the gaps using functions and/or operators from the insert.</p>
+<p>Each expression must be valid.</p>
+<pre class="q-code">
+            Expression
+</pre>
+<p>MyString   &#x27;X&#x27;  ______  MyString</p>
+<p>MyChar   ______  (&quot;ABCD&quot;,  ______  , ______ )</p>
+<p>MyString   ______  ( ______  (MyDOB))</p>
+<p>MyInt   ______  ( ______  (MyString) / 2)</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Different test methods will be used at different stages of the program development.</p>
+<p>Complete the table by identifying the test method that matches the test description.</p>
+<p>The first row has been completed for you.</p>
+<pre class="q-code">
+          Test description   Test method
+</pre>
+<p>carried out as soon as a program module has been coded   alpha</p>
+<p>carried out as program modules are being combined</p>
+<p>completed by the developers without referring to the code</p>
+<p>completed by the customer</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(c)</strong> During the alpha testing stage, an Integrated Development Environment (IDE) is used to help</p>
+<p>locate an error that has been identified. The IDE report window feature is used to examine</p>
+<p>the values assigned to variables.</p>
+<p>Explain how two other IDE features are used together with the report window feature to help</p>
+<p>locate the error.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_21_Q1" placeholder="Nhập bài làm của bạn cho 9618_w25_21_Q1 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">Expression<br>MyString  &#x27;X&#x27; &amp; MyString<br>MyChar  MID (&quot;ABCD&quot;, 1 / 2 / 3 / 4 , 1)<br>MyString  NUM_TO_STR (DAY / MONTH / YEAR / DAYINDEX<br>(MyDOB))<br>MyInt  INT(LENGTH(MyString) / 2)<br>One mark per row</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">Test description<br>Test method<br>carried out as soon as a program module has been<br>alpha<br>coded<br>carried out as program modules are being<br>integration<br>combined<br>completed by the developers without referring to<br>black-box<br>the code<br>completed by the customer<br>acceptance / beta<br>One mark per row (2 to 4)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">One mark per point:<br>1<br>reference to a breakpoint<br>2<br>reference to single stepping<br>3<br>Correct explanation of both e.g. to stop program execution at specific<br>point / line / statement / instruction and to execute one line / statement /<br>instruction at a time to (locate an/the error)<br>One mark for each bulleted point</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P2" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 5</span>
+      <span class="q-src">9618_w25_22 • Q5 (October/November 2025 • P22)</span>
+      <span class="q-marks">[5 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_22.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program is developed to satisfy a specific customer requirement.</p>
+<p>The project follows a program development life cycle model. This model divides the development</p>
+<p>process into several different stages.</p>
+<p><strong class="q-part">(a)</strong> The table lists some of the development activities.</p>
+<p>Complete the table by writing the name of the life cycle stage for each activity:</p>
+<pre class="q-code">
+            Activity   Name of life cycle stage
+</pre>
+<p>a structure chart is produced</p>
+<p>a program is modified to allow it to run on new hardware</p>
+<p>the programmer identifies the customer’s requirements</p>
+<p>an Integrated Development Environment (IDE) provides</p>
+<p>context-sensitive help such as ‘auto-complete’</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Alpha and beta testing has been completed. The final testing stage is carried out by the</p>
+<p>customer.</p>
+<p>Identify this final testing stage.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_22_Q5" placeholder="Nhập bài làm của bạn cho 9618_w25_22_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">Activity<br>Name of life cycle stage<br>a structure chart is produced<br>Design<br>a program is modified to allow it to run on new<br>Maintenance<br>hardware<br>the programmer identifies the customer&#x27;s<br>Analysis<br>requirements<br>an Integrated Development Environment (IDE)<br>Coding<br>provides context-sensitive help such as &#x27;auto-<br>complete&#x27;<br>One mark per row</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">Acceptance testing</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P2" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 6</span>
+      <span class="q-src">9618_w24_21 • Q5 (October/November 2024 • P21)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_21.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A software developer follows a program development life cycle. The life cycle divides the</p>
+<p>development process into various stages.</p>
+<p><strong class="q-part">(a)</strong> The following table lists some development activities.</p>
+<p>Complete the table by writing the name of the life cycle stage for each activity.</p>
+<pre class="q-code">
+            Activity   Name of life cycle stage
+</pre>
+<p>The walkthrough method is used.</p>
+<p>An algorithm is implemented in a programming language.</p>
+<p>The client is interviewed about problems with the current system.</p>
+<p>The program is modified to run on new hardware.</p>
+<p>Records and file structures are defined.</p>
+<pre class="q-code">
+            [5]
+</pre>
+<p><strong class="q-part">(b)</strong> The program contains a validation function.</p>
+<p><strong class="q-part">(i)</strong> The function will:</p>
+<pre class="q-code">
+    •   take an integer value as a parameter
+    •   return TRUE if the value is within the range 24 to 37, inclusive
+    •   otherwise return FALSE.
+</pre>
+<p>Complete the table to define a test plan to thoroughly test the operation of the function.</p>
+<pre class="q-code">
+          Type of test data   Test data value   Expected result
+            Normal   30   TRUE
+            [4]
+</pre>
+<p><strong class="q-part">(ii)</strong> The function is to be tested on its own. When it is shown to work correctly the function</p>
+<pre class="q-code">
+    will be combined with other modules and testing will continue.
+</pre>
+<p>Identify the type of testing that this represents.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_21_Q5" placeholder="Nhập bài làm của bạn cho 9618_w24_21_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">Name of life<br>Activity<br>cycle stage<br>The walkthrough method is used.<br>Testing<br>An algorithm is implemented in a programming language.<br>Coding<br>The client is interviewed about problems with the current<br>Analysis<br>system.<br>The program is modified to run on new hardware.<br>Maintenance<br>Records and file structures are defined.<br>Design<br>One mark per row</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans">One mark per row<br>Type of test data<br>Test data value<br>Expected result<br>Abnormal<br>12 (&lt; 23)<br>FALSE<br>Abnormal / Boundary / Extreme<br>23<br>FALSE<br>Boundary / Extreme<br>24<br>TRUE<br>Boundary<br>25<br>TRUE<br>Boundary<br>36<br>TRUE<br>Boundary /Extreme<br>37<br>TRUE<br>Abnormal / Boundary / Extreme<br>38<br>FALSE<br>Abnormal<br>99 (&gt; 38)<br>FALSE<br>Max 4 marks</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans">Integration (testing)</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P2" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 7</span>
+      <span class="q-src">9618_w24_23 • Q5 (October/November 2024 • P23)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_23.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A software developer follows a program development life cycle. The life cycle divides the</p>
+<p>development process into various stages.</p>
+<p><strong class="q-part">(a)</strong> The following table lists some development activities.</p>
+<p>Complete the table by writing the name of the life cycle stage for each activity.</p>
+<pre class="q-code">
+            Activity   Name of life cycle stage
+</pre>
+<p>A compiler is used.</p>
+<p>A program that has been released for general use is modified.</p>
+<p>The dry run method is used.</p>
+<p>The program structure is specified.</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> A software developer has written modules Test_A() and Test_B(). These have been</p>
+<p>written but contain errors. These modules are called from several places in the main program</p>
+<p>and testing of the main program (integration testing) has to stop.</p>
+<p>Identify a method that can be used to continue testing the main program before the errors in</p>
+<p>these modules have been corrected and describe how this would work.</p>
+<p>Method   ______</p>
+<p>Description   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_23_Q5" placeholder="Nhập bài làm của bạn cho 9618_w24_23_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">Name of life<br>Activity<br>cycle stage<br>A compiler is be used.<br>Coding<br>A program that has been released for general use<br>Maintenance<br>is modified<br>The dry run method is used.<br>Testing<br>The program structure is specified.<br>Design<br>One mark per row</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark for method – two marks for the description<br>MP1 Stub testing<br>MP2 The modules Test_A() and Test_B()are replaced by dummy<br>modules<br>MP3 ... which return a known result // An output statement is displayed<br>when called (to check it works) // gives expected output</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P2" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 8</span>
+      <span class="q-src">9618_s23_21 • Q5 (May/June 2023 • P21)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.9)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_21.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Several companies are developing websites to market a new type of games console. The company</p>
+<p>that is first to create a website that can demonstrate the interactive features of the games console</p>
+<p>will have an advantage over the others. The requirements for the website are likely to change as</p>
+<p>more information about the features of the console are made available.</p>
+<p>One company has decided to develop their website using a program development life cycle based</p>
+<p>on the waterfall model.</p>
+<p><strong class="q-part">(a)</strong> (i) Give two reasons why this may not be the most appropriate model to use in this case.</p>
+<pre class="q-code">
+    Reason 1   ______ 
+    Reason 2   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Identify a more appropriate program development life cycle model for this scenario.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(b)</strong> The website has been running in test mode for several weeks.</p>
+<p>Identify and describe a final stage of testing that should take place before the website is</p>
+<p>made available to all customers.</p>
+<p>Stage   ______</p>
+<p>Description   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_21_Q5" placeholder="Nhập bài làm của bạn cho 9618_s23_21_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)(i)</td><td class="ms-ans">Reasons include:<br>1<br>No working software until late in the life cycle so slower to market than<br>competitors // Does not allow the creation of early versions/prototypes<br>(which can be updated later)<br>2<br>More difficult/slower to cope with changes to the requirements //<br>website slower to be updated to reflect new requirements<br>3<br>Needs high involvement/feedback of the stake holders /customer / client<br>One mark per point<br>Max 2 marks</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(a)(ii)</td><td class="ms-ans">Iterative / Rapid Application Development / RAD</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark for Stage<br>Stage: Beta testing<br>Max 2 marks for Description<br>Description:<br>1<br>Testing carried out by a small group of (potential) users<br>2<br>Users will check that the website/software works as required / works in<br>the real world //User will identify errors in the website/software<br>3<br>Users will feedback (problems) / suggestions for improvement<br>4<br>Problems / suggestions identified are addressed (before the program is<br>sold)<br>PROCEDURE Mix()</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P2" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 9</span>
+      <span class="q-src">9618_s23_23 • Q5 (May/June 2023 • P23)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_23.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program is designed, coded and compiled without errors. The compiled code is sent for testing.</p>
+<p><strong class="q-part">(a)</strong> The program will be tested using the walkthrough method.</p>
+<p>Additional information will be needed before this method can be used.</p>
+<p>Identify this additional information and explain why it is needed.</p>
+<p>Additional information   ______</p>
+<p>Explanation   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Testing is completed and the program is made available to users.</p>
+<p>Some time later, changes are made to the program to improve the speed of response.</p>
+<p>State the type of maintenance that has been applied to the program.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_23_Q5" placeholder="Nhập bài làm của bạn cho 9618_s23_23_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">Max 3 marks<br>Additional Information:<br>MP1<br>The (program/source) code/specification<br>MP2<br>test plan // inputs/test data and expected outputs<br>Explanation:<br>MP3<br>The structure / design / algorithm of the program of the program<br>needs to be known<br>MP4<br>…. so that all paths through the program can be tested</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">Perfective</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P2" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 10</span>
+      <span class="q-src">9618_w23_21 • Q5 (October/November 2023 • P21)</span>
+      <span class="q-marks">[7 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_21.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>An algorithm is designed to find the smallest numeric value from an input sequence and count</p>
+<p>how many numeric values have been input.</p>
+<p>An example of an input sequence is:</p>
+<p>23, AB56, 17, 23ZW, 4, 10, END</p>
+<p>Numeric input values are all integers and non-numeric input is ignored, except for the string &quot;END&quot;</p>
+<p>which is used to terminate the sequence.</p>
+<p>The algorithm is expressed in pseudocode as shown:</p>
+<pre class="q-code">
+DECLARE NextInput : STRING
+DECLARE Min, Count, Num : INTEGER
+Min ← 999
+Count ← 0
+REPEAT
+INPUT NextInput
+IF IS_NUM(NextInput) = TRUE THEN
+Num ← STR_TO_NUM(NextInput)
+IF Num &gt; Min THEN
+Min ← Num
+ENDIF
+Count ← Count &amp; 1
+ENDIF
+UNTIL NextInput ← &quot;END&quot;
+OUTPUT &quot;The minimum value is &quot;, Min, &quot; and the count was &quot;, Count
+</pre>
+<p><strong class="q-part">(a)</strong> The pseudocode contains three errors due to the incorrect use of operators.</p>
+<p>Identify each error and state the correction required.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<p>3   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> The operator errors are corrected and the algorithm is tested as follows:</p>
+<p>The input sequence:</p>
+<pre class="q-code">
+    18, 4, ONE, 27, 189, ERIC, 3, 65, END
+</pre>
+<p>produces the output:</p>
+<pre class="q-code">
+    The minimum value is 3 and the count was 6
+</pre>
+<p>The algorithm is tested with a different test data sequence. The sequence contains a mix</p>
+<p>of integer and non-numeric values. It is terminated correctly but the algorithm produces</p>
+<p>unexpected results.</p>
+<p><strong class="q-part">(i)</strong> Explain the problem with the algorithm.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Give a sequence of four test data values that could be input to demonstrate the problem.</p>
+<pre class="q-code">
+    Value 1   ______ 
+    Value 2   ______ 
+    Value 3   ______ 
+    Value 4   ______ 
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_21_Q5" placeholder="Nhập bài làm của bạn cho 9618_w23_21_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">MP2 Count &amp; 1 should be Count + 1<br>MP3 NextInput  &quot;END&quot; should be NextInput = &quot;END&quot;</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans">MP1 If all the numeric input values are greater than 999 // If there are no<br>numeric values in the sequence<br>MP2 then the minimum will be given as 999 (and not one of the input values)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans">Many possible correct answers, for example:<br>MP1<br>Mixture non-numeric and numeric with 3 or 4 values - with all numerics<br>greater than 999<br>Examples:<br>1325, DOG, 7868, 7615<br>// SNAKE, 3478, SPIDER<br>MP2 Final value: END<br>PROCEDURE MyOutput(NewString : STRING, EOL : BOOLEAN)</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P2" data-marks="12">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 11</span>
+      <span class="q-src">9618_w22_23 • Q1 (October/November 2022 • P23)</span>
+      <span class="q-marks">[12 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.2)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_23.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program is required for a shopping website.</p>
+<p><strong class="q-part">(a)</strong> Part of the program requires four variables. The following table describes the use of each</p>
+<p>variable.</p>
+<p>Complete the table by adding the most appropriate data type for each variable.</p>
+<pre class="q-code">
+            Variable use   Data type
+    Store the number of days in the current month
+    Store the first letter of the customer’s first name
+    Store an indication of whether a year is a leap year
+    Store the average amount spent per customer visit
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> The designer considers the use of a development life cycle to split the development of the</p>
+<p>website into several stages.</p>
+<p><strong class="q-part">(i)</strong> State one benefit of a development life cycle when developing the website.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Analysis is one stage of a development life cycle.</p>
+<p>State one document that may be produced from the analysis stage of the website project.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(c)</strong> The program will be developed using the Rapid Application Development (RAD) life cycle.</p>
+<p><strong class="q-part">(i)</strong> State one principle of this life cycle.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Give two benefits and one drawback of its use compared to the waterfall life cycle.</p>
+<pre class="q-code">
+    Benefit 1   ______ 
+    Benefit 2   ______ 
+    Drawback   ______ 
+            [3]
+</pre>
+<p><strong class="q-part">(d)</strong> Adaptive maintenance needs to be carried out on the website program.</p>
+<p>Give two reasons why adaptive maintenance may be required.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_23_Q1" placeholder="Nhập bài làm của bạn cho 9618_w22_23_Q1 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 12 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per row<br>Variable use<br>Data type<br>Store the number of days in the current month<br>INTEGER<br>Store the first letter of the customer&#x27;s first name<br>CHAR<br>Store an indication of whether a year is a leap<br>BOOLEAN<br>year<br>Store the average amount spent per customer<br>REAL<br>visit</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">Easier to manage/plan/cost // Clear deliverables produced at (end of) each<br>stage</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">One mark per point (Max 1):<br>•<br>The problem definition<br>•<br>Requirements specification // Client requirements<br>•<br>Documentation related to current system (e.g. ER diagram of current<br>system, DFD of current system, feasibility study)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">One mark per point (Max 1):<br>•<br>Modules are developed in parallel / as prototypes<br>•<br>Minimal / no detailed planning is carried out // Allows for changes to<br>requirements<br>•<br>Flexible development process<br>•<br>Small incremental releases are made, each adding functionality<br>•<br>Used for time critical development<br>•<br>Client involved during (all stages) of development</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans">Examples include:<br>Benefits: (Max 2 marks)<br>•<br>Quicker development possible / Multiple areas can be worked on at<br>same time<br>•<br>Prototype produced (at early stage in process)<br>•<br>Easier to change requirements / quicker delivery of usable modules<br>•<br>Early review possible / closer cooperation between client and<br>developers<br>Drawback: (Max 1 mark)<br>•<br>Difficult to estimate cost / time to complete project<br>•<br>Documentation often omitted<br>•<br>Lack of client availability throughout life cycle // too easy for client to<br>keep changing their mind</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(d)</td><td class="ms-ans">One mark for each point (Max 2)<br>Examples include:<br>1<br>Change to website requirements<br>2<br>New technologies available to host website // changes made to library<br>modules used<br>3<br>Change in relevant legislation</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P2" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 12</span>
+      <span class="q-src">9618_w21_21 • Q4 (October/November 2021 • P21)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.11)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_21.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_21.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program controls the heating system in a sports hall.</p>
+<p>Part of the program involves reading a value from a sensor. The sensor produces a numeric value</p>
+<p>that represents the temperature. The value is an integer, which should be in the range 0 to 40</p>
+<p>inclusive.</p>
+<p>A program function has been written to validate the values from the sensor.</p>
+<p><strong class="q-part">(a)</strong> A test plan is needed to test the function.</p>
+<p>Complete the table. The first line has been completed for you.</p>
+<p>You can assume that the sensor will generate only integer data values.</p>
+<p>Test   Test data value   Explanation   Expected outcome</p>
+<pre class="q-code">
+    1   23   Normal data   Data is accepted
+    2
+    3
+    4
+    5
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> A program module controls the heaters. This module operates as follows:</p>
+<p>•   If the temperature is below 10, switch the heaters on.</p>
+<p>•   If the temperature is above 20, switch the heaters off.</p>
+<p>Complete the following state-transition diagram for the heating system:</p>
+<pre class="q-code">
+    Start
+            Heaters
+            Heaters
+            On
+            Off
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_21_Q4" placeholder="Nhập bài làm của bạn cho 9618_w21_21_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">Test<br>Test data value<br>Explanation<br>Expected Outcome<br>1<br>23<br>Normal Data<br>Data is accepted<br>2<br>0<br>Boundary Data<br>Data is accepted<br>3<br>40<br>Boundary Data<br>Data is accepted<br>4<br>&gt;= 41<br>Abnormal Data<br>Data is rejected<br>5<br>&lt;= −1<br>Abnormal Data<br>Data is rejected<br>One mark per row for rows 2 to 5.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark for each label:<br>•<br>Temp &lt; 10 (Heaters Off to Heaters On)<br>•<br>Temp &gt; 20 (Heaters On to Heaters Off)<br>•<br>on BOTH loops (non-contradictory values)</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P2" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 13</span>
+      <span class="q-src">9618_w21_22 • Q2 (October/November 2021 • P22)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_22.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_22.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong>  An algorithm will:</p>
+<p>1.   input an integer value</p>
+<p>2.   jump to step 6 if the value is zero</p>
+<p>3.   sum and count the positive values</p>
+<p>4.   sum and count the negative values</p>
+<p>5.   repeat from step 1</p>
+<p>6.   output the two sum values and the two count values.</p>
+<p>Draw a program flowchart on the following page to represent the algorithm.</p>
+<p>Note that variable declarations are not required in program flowcharts.</p>
+<pre class="q-code">
+            [5]
+</pre>
+<p><strong class="q-part">(b)</strong> A software company is working on a project to develop a website for a school.</p>
+<p>The school principal has some ideas about the appearance of the website but is unclear</p>
+<p>about all the details of the solution. The principal would like to see an initial version of the</p>
+<p>website.</p>
+<p><strong class="q-part">(i)</strong> Identify a life cycle method that would be appropriate in this case.</p>
+<p>Give a reason for your choice.</p>
+<pre class="q-code">
+    Life cycle method   ______ 
+    Reason   ______ 
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> The website project has progressed to the design stage.</p>
+<p>State three activities that will take place during the design stage of the program</p>
+<pre class="q-code">
+    development life cycle.
+    1   ______ 
+    2   ______ 
+    3   ______ 
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_22_Q2" placeholder="Nhập bài làm của bạn cho 9618_w21_22_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark for each outlined group.<br>Note:<br>•<br>Sum and increment steps (bottom-right rectangles) may be in reverse<br>order in which case sum group will have two output lines<br>•<br>Max 4 for non-working solution</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">One mark for each:<br>Life cycle method: Iterative // Rapid Application Development (RAD)<br>Reason: Provides a working model / prototype at an early stage for the<br>principal to approve / review</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">Decisions will be made regarding:<br>•<br>Data structures<br>•<br>Algorithms / flowcharts / pseudocode<br>•<br>Program structure (modules) / use of library routines / module - team<br>allocation<br>•<br>User interface // Web-page layout / content (for given scenario)<br>•<br>Testing method / plan<br>•<br>Choice of programming language / program environment<br>Max 3</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P2" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 14</span>
+      <span class="q-src">9618_w21_23 • Q4 (October/November 2021 • P23)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.11)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_23.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_23.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A program controls the heating system in a sports hall.</p>
+<p>Part of the program involves reading a value from a sensor. The sensor produces a numeric value</p>
+<p>that represents the temperature. The value is an integer, which should be in the range 0 to 40</p>
+<p>inclusive.</p>
+<p>A program function has been written to validate the values from the sensor.</p>
+<p><strong class="q-part">(a)</strong> A test plan is needed to test the function.</p>
+<p>Complete the table. The first line has been completed for you.</p>
+<p>You can assume that the sensor will generate only integer data values.</p>
+<p>Test   Test data value   Explanation   Expected outcome</p>
+<pre class="q-code">
+    1   23   Normal data   Data is accepted
+    2
+    3
+    4
+    5
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> A program module controls the heaters. This module operates as follows:</p>
+<p>•   If the temperature is below 10, switch the heaters on.</p>
+<p>•   If the temperature is above 20, switch the heaters off.</p>
+<p>Complete the following state-transition diagram for the heating system:</p>
+<pre class="q-code">
+    Start
+            Heaters
+            Heaters
+            On
+            Off
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_23_Q4" placeholder="Nhập bài làm của bạn cho 9618_w21_23_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">Test<br>Test data value<br>Explanation<br>Expected Outcome<br>1<br>23<br>Normal Data<br>Data is accepted<br>2<br>0<br>Boundary Data<br>Data is accepted<br>3<br>40<br>Boundary Data<br>Data is accepted<br>4<br>&gt;= 41<br>Abnormal Data<br>Data is rejected<br>5<br>&lt;= −1<br>Abnormal Data<br>Data is rejected<br>One mark per row for rows 2 to 5.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark for each label:<br>•<br>Temp &lt; 10 (Heaters Off to Heaters On)<br>•<br>Temp &gt; 20 (Heaters On to Heaters Off)<br>•<br>on BOTH loops (non-contradictory values)</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    btn.textContent = '▶ Tiếp tục';
+  } else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('examTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('examTimer').textContent = '00:00:00';
+  const btn = document.getElementById('timerToggleBtn');
+  if (btn) btn.textContent = '▶ Bấm giờ';
+}
+
+function toggleMs(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.q-drawer-wrap').forEach(() => {});
+  document.querySelectorAll('.ms-drawer').forEach(d => {
+    if (allMsVisible) d.classList.add('open');
+    else d.classList.remove('open');
+  });
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    b.textContent = allMsVisible ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Mark Scheme' : '👁️ Hiện toàn bộ Mark Scheme';
+}
+
+function filterQuestions() {
+  const yr = document.getElementById('yearFilter').value;
+  const pp = document.getElementById('paperFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  let shown = 0, totalShownMarks = 0;
+  const cards = document.querySelectorAll('.q-card');
+  cards.forEach(c => {
+    const cy = c.getAttribute('data-year');
+    const cp = c.getAttribute('data-paper');
+    const txt = c.textContent.toLowerCase();
+    const okY = (yr === 'ALL' || cy === yr);
+    const okP = (pp === 'ALL' || cp === pp);
+    const okK = (!kw || txt.includes(kw));
+    if (okY && okP && okK) {
+      c.style.display = '';
+      shown++;
+      totalShownMarks += parseInt(c.getAttribute('data-marks') || '0', 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} câu hỏi (${totalShownMarks} marks)`;
+}
+
+function setupAutosave(chNum) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = `cs9618_ch${chNum}_` + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => {
+      localStorage.setItem(key, ta.value);
+    });
+  });
+}
+
+function exportSubmission(chNum, chTitle) {
+  const lines = [
+    `CAMBRIDGE 9618 — CHAPTER ${String(chNum).padStart(2, '0')} EXAM SUBMISSION`,
+    `Topic: ${chTitle}`,
+    `Elapsed Time: ${document.getElementById('examTimer').textContent}`,
+    `Exported: ${new Date().toLocaleString()}`,
+    '='.repeat(68),
+    ''
+  ];
+  let answered = 0;
+  document.querySelectorAll('.q-card').forEach(c => {
+    const qid = c.querySelector('.q-textarea').getAttribute('data-qid');
+    const val = c.querySelector('.q-textarea').value.trim();
+    const mk = c.getAttribute('data-marks');
+    if (val) {
+      answered++;
+      lines.push(`[${qid}] (${mk} marks)`);
+      lines.push(val);
+      lines.push('-'.repeat(40));
+    }
+  });
+  if (answered === 0) {
+    alert('Bạn chưa nhập câu trả lời nào trong trang này.');
+    return;
+  }
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Chapter${String(chNum).padStart(2, '0')}_Submission.txt`;
+  a.click();
+}
+
+setupAutosave(15);
+</script>
+</body>
+</html>

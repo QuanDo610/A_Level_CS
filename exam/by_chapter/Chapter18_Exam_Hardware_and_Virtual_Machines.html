@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 18 Question Bank Exam: Hardware &amp; Virtual Machines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.exam-hero {
+  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+}
+header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+/* CONTROL TOOLBAR */
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+/* QUESTION CARDS */
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
+}
+
+.q-work { margin-top: 12px; }
+.q-textarea {
+  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
+  resize: vertical;
+}
+.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
+table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
+table.ms-table tr:nth-child(even) { background: #f8fafc; }
+.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
+.ms-mk { text-align: center; font-weight: 800; color: #047857; }
+.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.exam-hero { padding: 18px; }
+  header.exam-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter18_Review_Hardware_and_Virtual_Machines.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../revisions/by_chapter/Chapter18_Revision_Hardware_and_Virtual_Machines.html">🧠 Chapter 18 Revision</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter17_Exam_Advanced_Communication_and_Protocols.html">‹ Ch 17 Exam</a>
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter19_Exam_Logic_Circuits_and_Boolean_Algebra.html">Ch 19 Exam ›</a>
+    </div>
+  </div>
+
+  <header class="exam-hero" style="background: linear-gradient(135deg, #312e81 0%, #6d28d9 100%);">
+    <h1>📝 Chapter 18 Question-Bank Exam: Hardware &amp; Virtual Machines</h1>
+    <div class="hero-sub">Control Unit, RISC vs CISC, Pipelining 5 tầng &amp; Hazards, Phân loại Flynn &amp; Máy ảo VM</div>
+    <div class="hero-stats">
+      <span class="stat-tag">Cambridge 9618 (2021–2026)</span>
+      <span class="stat-tag">18 Câu Hỏi Chính Thức</span>
+      <span class="stat-tag">Tổng 90 Marks</span>
+      <span class="stat-tag">A Level • P3</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="yearFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả năm (2021–2026)</option><option value="2026">Năm 2026</option><option value="2024">Năm 2024</option><option value="2023">Năm 2023</option><option value="2022">Năm 2022</option></select>
+      <select id="paperFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả Papers</option><option value="P3">Paper 3</option></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc từ khóa trong chương..." oninput="filterQuestions()">
+    </div>
+    <div class="tb-group">
+      <span id="examTimer" class="timer-pill">00:00:00</span>
+      <button id="timerToggleBtn" class="tb-btn" onclick="toggleTimer(this)">▶ Bấm giờ</button>
+      <button class="tb-btn" onclick="resetTimer()">↺</button>
+      <button class="tb-btn" onclick="toggleAllMs(this)">👁️ Hiện toàn bộ Mark Scheme</button>
+      <button class="tb-btn export" onclick="exportSubmission(18, 'Hardware &amp; Virtual Machines')">📥 Xuất bài làm (.txt)</button>
+    </div>
+  </div>
+
+  <div class="filter-info" id="visibleStats">Đang hiển thị 18 / 18 câu hỏi (90 marks)</div>
+
+  <article class="q-card" data-year="2026" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 1</span>
+      <span class="q-src">9618_s26_31 • Q5 (May/June 2026 • P31)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_31.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A virtual machine may be used to emulate computer hardware using software.</p>
+<p>Outline two benefits and two limitations of using a virtual machine.</p>
+<p>benefit 1   ______</p>
+<p>benefit 2   ______</p>
+<p>limitation 1   ______</p>
+<p>limitation 2   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_31_Q5" placeholder="Nhập bài làm của bạn cho 9618_s26_31_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5</td><td class="ms-ans">One mark for each correct benefit (Max 2)<br>4 MP2 do not allow the mark for ‘virtual<br>MP1<br>Virtual machines can provide an instruction set architecture that is<br>machines can be cheaper’, ‘cost saving’<br>different to the actual computer. // Multiple operating system<br>by itself, or similar. The answer must<br>environments can be used on the same computer. // You can run an<br>match the phrase in the mark scheme.<br>application / legacy software which is not compatible with the host<br>computer / operating system using a guest operating system that is<br>compatible with the application / software.<br>MP2<br>Costs can be saved by not having to purchase additional hardware to<br>test / use applications.<br>MP3<br>The guest operating system can crash without affecting the host<br>machine. // Guest operating system hosted on a virtual machine can be<br>used without impacting anything outside the virtual machine. // When<br>trying a piece of suspicious software, if it causes a problem, it will only<br>infect the virtual machine.<br>One mark for each correct limitation (Max 2)<br>MP4<br>Degraded performance. // A virtual machine is less efficient than real<br>machines because they access hardware indirectly. // The virtual<br>machine has to request access to the hardware from the host, which<br>slows usability. // If multiple virtual machines are running on the same<br>host, performance may be negatively affected if the host lacks sufficient<br>power to deal with all their requirements.<br>MP5<br>A virtual machine is dependent on the features / standard of the host<br>machine. // It may be affected by the weaknesses of the host machine //<br>MP6 do not allow for just saying ‘virtual<br>Not all hardware/software can be emulated.<br>machine can be expensive’. It has to<br>MP6<br>Managing and maintaining a virtual machine can be quite complex<br>have a reason e.g. expensive to<br>/specialised.<br>maintain.<br>•</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 2</span>
+      <span class="q-src">9618_s26_32 • Q5 (May/June 2026 • P32)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_32.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Explain what is meant by the term virtual machine.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_32_Q5" placeholder="Nhập bài làm của bạn cho 9618_s26_32_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1 A VM is a standalone environment running on a physical computer<br>Do not allow benefits, drawbacks or<br>// A VM is not a physical machine<br>uses, as the question is about the<br>MP2 It can emulate the hardware/software of another system<br>meaning of the term virtual machine, so<br>MP3 VM software has all the components of a physical computer system<br>requires a description.<br>MP4 The host machine provides all the physical resources e.g. RAM/ROM<br>MP5 … and is controlled via a host operating system<br>MP6 The hypervisor runs between the host and guest operating systems<br>MP7 … and creates and runs virtual machines / allocates resources from the<br>host to the guest OS.<br>MP8 A guest OS runs within the VM/host OS<br>MP9 Multiple guest OS can run on the same VM<br>// Multiple VMs can run on the same host OS<br>MP10 The guest operating system controls/accesses the virtual<br>hardware/software.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P3" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 3</span>
+      <span class="q-src">9618_s26_33 • Q4 (May/June 2026 • P33)</span>
+      <span class="q-marks">[5 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_33.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Describe the characteristics of massively parallel computers.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> State one difference and one similarity between the SIMD and MISD computer architectures.</p>
+<p>difference   ______</p>
+<p>similarity   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_33_Q4" placeholder="Nhập bài làm của bạn cho 9618_s26_33_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>3 Accept<br>MP1<br>Massively parallel computers involve the linking together of many<br>many/multiple/thousands/extremely large<br>processors / computers<br>number<br>MP2<br>… to form a more powerful ‘single machine’<br>for ‘many’<br>MP3<br>All the processors work simultaneously on the same problem<br>but not some/several.<br>MP4<br>… with each processor being responsible for its own part of the<br>problem<br>MP5<br>… and communication being via interconnected data<br>pathways/networks // … and communicate via shared pools of memory.</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark for a difference (Max 1)<br>2 Both SIMD and MISD must appear or be<br>MP1<br>SIMD systems all execute the same instruction and MISD systems<br>clearly inferred in each response for the<br>perform different instructions<br>mark.<br>MP2<br>SIMD systems work on many data streams/elements simultaneously<br>MISD systems all work on the same data source/element<br>Simply expanding the acronym is NE.<br>MP3<br>MISD systems are more complex than SISD systems // allow the<br>reverse<br>One mark for a similarity (Max 1)<br>MP4<br>SIMD and MISD are both parallel systems<br>MP5<br>SIMD and MISD using multiple processors<br>MP6<br>SIMD and MISD both may be pipelined<br>MP7<br>Neither SIMD nor MISD are well suited for sequential applications<br>such as office productivity software or compilers</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 4</span>
+      <span class="q-src">9618_s24_31 • Q11 (May/June 2024 • P31)</span>
+      <span class="q-marks">[8 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_31.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) are</p>
+<p>two types of processor.</p>
+<p><strong class="q-part">(a)</strong> State two features of RISC processors.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Outline the process of interrupt handling as it could be applied to RISC or CISC processors.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(c)</strong> Explain how pipelining affects interrupt handling for RISC processors.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_31_Q11" placeholder="Nhập bài làm của bạn cho 9618_s24_31_Q11 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Uses hard-wired code/control units<br>MP2<br>Uses relatively few instructions / simple instructions<br>MP3<br>Uses relatively few addressing modes<br>MP4<br>Makes use of a single-cycle for each instruction<br>MP5<br>Makes use of fixed length / fixed format instructions<br>MP6<br>Makes use of general-purpose registers<br>MP7<br>Pipelining is straightforward to apply<br>MP8<br>The design emphasis is on the software<br>MP9<br>Processor chips require few transistors.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Once the processor detects an interrupt at the start/end of the fetch-execute cycle<br>MP2<br>… the current program is temporarily stopped and the status of each register stored on the stack.<br>MP3<br>After the interrupt has been serviced/the Interrupt Service Routine (ISR) has been executed …<br>MP4<br>… the registers can be restored to its original status before the interrupt was detected // … the data can be<br>restored from the stack.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">11(c)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Pipelining adds an additional complexity // there could be a number of instructions still in the pipeline when the<br>interrupt is received<br>MP2<br>All the instructions currently in operation are usually discarded except for the last one/the one at write back<br>MP3<br>… the interrupt handler routine is applied to the remaining instruction.<br>MP4<br>Once the interrupt has been serviced the processor can restart with the next instruction in the sequence.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 5</span>
+      <span class="q-src">9618_s24_32 • Q9 (May/June 2024 • P32)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_32.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Outline two benefits and two limitations of a virtual machine.</p>
+<p>Benefit 1   ______</p>
+<p>Benefit 2   ______</p>
+<p>Limitation 1   ______</p>
+<p>Limitation 2   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Explain the roles of the host operating system and the guest operating system as used in a</p>
+<p>computer system running a virtual machine.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_32_Q9" placeholder="Nhập bài làm của bạn cho 9618_s24_32_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark per mark point for up to two benefits (Max 2)<br>MP1<br>COMPATIBILTY e.g. Applications that aren’t compatible with the host computer can be run on the virtual machine<br>// It is possible to emulate old software on a new system by running a compatible guest operating system as a<br>virtual machine // Software can be tried on different OS on the same hardware.<br>MP2<br>PROTECTION e.g. The guest operating system has no effect on anything outside the virtual machine other virtual<br>machines or the host computer//Virtual machines are useful for testing as they will not crash the host computer if<br>something goes wrong // Easier to recover if software causes a system crash as virtual machine software protects<br>the host system.<br>MP3<br>COST e.g. No need to buy extra computers / hardware as multiple virtual machines can be implemented on the<br>same hardware.<br>One mark per mark point for up to two limitations (Max 2)<br>MP4<br>PERFORMANCE e.g. The performance of the guest operating system will not be as good on a virtual machine as<br>it would be on its own compatible machine because of the extra code / using more RAM/memory space // The<br>performance of the VM is dependent on the capabilities of the host computer // Response times cannot be<br>accurately measured using a virtual machine.<br>MP5<br>COMPLEXITY e.g. Building an in-house virtual machine can be expensive, time consuming and complex to<br>maintain / set-up.<br>MP6<br>HARDWARE/SOFTWARE ISSUES e.g. Some hardware/software can’t be emulated with a virtual machine //<br>Some of the host machine’s hardware can’t be directly accessed by the virtual machine.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark per mark point – host operating system (Max 2)<br>MP1<br>The host operating system is the normal operating system for the host computer / machine.<br>MP2<br>It has control of all the resources of the host computer / machine. // It can access the physical resources of the<br>host computer / machine.<br>MP3<br>It provides a user interface to operate the virtual machine software.<br>MP4<br>It also runs the virtual machine software.<br>One mark per mark point – guest operating system (Max 2)<br>MP5<br>The guest operating system runs within the virtual machine.<br>MP6<br>… it controls the virtual hardware/software during the emulation. // It accesses the actual hardware through the<br>virtual machine and host operating system.<br>MP7<br>It provides a virtual user interface for the emulated hardware/software.<br>MP8<br>The guest operating system runs under the control of the host operating system.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 6</span>
+      <span class="q-src">9618_s24_33 • Q11 (May/June 2024 • P33)</span>
+      <span class="q-marks">[8 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_33.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) are</p>
+<p>two types of processor.</p>
+<p><strong class="q-part">(a)</strong> State two features of RISC processors.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Outline the process of interrupt handling as it could be applied to RISC or CISC processors.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(c)</strong> Explain how pipelining affects interrupt handling for RISC processors.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_33_Q11" placeholder="Nhập bài làm của bạn cho 9618_s24_33_Q11 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Uses hard-wired code/control units<br>MP2<br>Uses relatively few instructions / simple instructions<br>MP3<br>Uses relatively few addressing modes<br>MP4<br>Makes use of a single-cycle for each instruction<br>MP5<br>Makes use of fixed length / fixed format instructions<br>MP6<br>Makes use of general-purpose registers<br>MP7<br>Pipelining is straightforward to apply<br>MP8<br>The design emphasis is on the software<br>MP9<br>Processor chips require few transistors.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Once the processor detects an interrupt at the start/end of the fetch-execute cycle<br>MP2<br>… the current program is temporarily stopped and the status of each register stored on the stack.<br>MP3<br>After the interrupt has been serviced/the Interrupt Service Routine (ISR) has been executed …<br>MP4<br>… the registers can be restored to its original status before the interrupt was detected // … the data can be<br>restored from the stack.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">11(c)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Pipelining adds an additional complexity // there could be a number of instructions still in the pipeline when the<br>interrupt is received<br>MP2<br>All the instructions currently in operation are usually discarded except for the last one/the one at write back<br>MP3<br>… the interrupt handler routine is applied to the remaining instruction.<br>MP4<br>Once the interrupt has been serviced the processor can restart with the next instruction in the sequence.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 7</span>
+      <span class="q-src">9618_w24_31 • Q2 (October/November 2024 • P31)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_31.pdf#page=3" target="_blank">📄 QP PDF (p.3)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Reduced Instruction Set Computers (RISC) is a type of processor.</p>
+<p>Identify four features of a RISC processor.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<p>3   ______</p>
+<p>4   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_31_Q2" placeholder="Nhập bài làm của bạn cho 9618_w24_31_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 3–3 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1 low number of instruction formats //low number of instruction sets<br>MP2 uses single-clock cycle instructions<br>MP3 uses fixed length instructions<br>MP4 uses many general-purpose registers<br>MP5 works well with pipelining<br>MP6 hard-wired control unit<br>MP7 makes extensive use of RAM<br>MP8 uses a low number of addressing modes<br>MP9 the design emphasis is on the software.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 8</span>
+      <span class="q-src">9618_w24_32 • Q8 (October/November 2024 • P32)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_32.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Complex Instruction Set Computer (CISC) is a type of processor.</p>
+<p>Identify four features of a CISC processor.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<p>3   ______</p>
+<p>4   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_32_Q8" placeholder="Nhập bài làm của bạn cho 9618_w24_32_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–10 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1 many instruction formats possible<br>MP2 large instruction set<br>MP3 many addressing modes available<br>MP4 uses variable length/multi-operation instructions<br>MP5 multi-clock cycle instructions<br>MP6 complex decoding of instructions<br>MP7 uses complex circuits<br>MP8 makes frequent use of cache memory<br>MP9 uses programmable control unit // uses micro-programmed control unit // uses hardwired control unit<br>MP10 hardware needs to be able to handle more complex instructions convert into sub-instructions // Design emphasis is<br>on the hardware.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 9</span>
+      <span class="q-src">9618_w24_33 • Q2 (October/November 2024 • P33)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_33.pdf#page=3" target="_blank">📄 QP PDF (p.3)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Reduced Instruction Set Computers (RISC) is a type of processor.</p>
+<p>Identify four features of a RISC processor.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<p>3   ______</p>
+<p>4   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_33_Q2" placeholder="Nhập bài làm của bạn cho 9618_w24_33_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 3–3 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1 low number of instruction formats //low number of instruction sets<br>MP2 uses single-clock cycle instructions<br>MP3 uses fixed length instructions<br>MP4 uses many general-purpose registers<br>MP5 works well with pipelining<br>MP6 hard-wired control unit<br>MP7 makes extensive use of RAM<br>MP8 uses a low number of addressing modes<br>MP9 the design emphasis is on the software.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 10</span>
+      <span class="q-src">9618_s23_31 • Q8 (May/June 2023 • P31)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_31.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Outline the characteristics of massively parallel computers.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_31_Q8" placeholder="Nhập bài làm của bạn cho 9618_s23_31_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–9 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>A large number of computer processors / separate computers<br>connected together<br>MP2<br>… simultaneously performing a set of coordinated computations //<br>collaborative processing<br>MP3<br>network infrastructure<br>MP4<br>communicate using a message interface / by sending messages.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 11</span>
+      <span class="q-src">9618_s23_32 • Q8 (May/June 2023 • P32)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.9)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_32.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Describe the use of pipelining in Reduced Instruction Set Computers (RISC).</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> The processing of instructions is divided into five stages:</p>
+<p>•   instruction fetch (IF)</p>
+<p>•   instruction decode (ID)</p>
+<p>•   operand fetch (OF)</p>
+<p>•   instruction execute (IE)</p>
+<p>•   write back result (WB)</p>
+<p>Each stage is carried out using a different register when pipelining is used.</p>
+<p>Complete the table to show how a program consisting of six instructions would be completed</p>
+<p>using pipelining.</p>
+<pre class="q-code">
+            Clock cycles
+          1   2   3   4   5   6   7   8   9   10   11   12
+    IF
+</pre>
+<p>Processor stages</p>
+<pre class="q-code">
+    ID
+    OF
+    IE
+    WB
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_32_Q8" placeholder="Nhập bài làm của bạn cho 9618_s23_32_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Pipelining allows several instructions to be processed simultaneously<br>/ concurrently.<br>MP2<br>… therefore, increasing the CPU instruction throughput / the number<br>of instructions completed per unit of time.<br>MP3<br>Each instruction stage / subtask is completed during one clock cycle<br>MP4<br>No two instructions can execute their same stage of instruction /<br>subtask at the same clock cycle.<br>MP5<br>… e.g., while one instruction is being decoded, the next instruction<br>can be fetched, etc.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>•<br>First stage of first instruction in first clock cycle<br>•<br>First instruction successfully completed over five clock cycles<br>•<br>Remaining instructions completed over ten clock cycles …<br>•<br>… with no extra instruction sections added on any row.<br>Example answer 1<br>Clock cycles<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>IF<br>1.1<br>2.1<br>3.1<br>4.1<br>5.1<br>6.1<br>Processor stages<br>ID<br>1.2<br>2.2<br>3.2<br>4.2<br>5.2<br>6.2<br>OF<br>1.3<br>2.3<br>3.3<br>4.3<br>5.3<br>6.3<br>IE<br>1.4<br>2.4<br>3.4<br>4.4<br>5.4<br>6.4<br>WB<br>1.5<br>2.5<br>3.5<br>4.5<br>5.5<br>6.5<br>Example answer 2<br>Clock cycles<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>IF<br>A<br>B<br>C<br>D<br>E<br>F<br>Processor stages<br>ID<br>A<br>B<br>C<br>D<br>E<br>F<br>OF<br>A<br>B<br>C<br>D<br>E<br>F<br>IE<br>A<br>B<br>C<br>D<br>E<br>F<br>WB<br>A<br>B<br>C<br>D<br>E<br>F</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 12</span>
+      <span class="q-src">9618_s23_33 • Q8 (May/June 2023 • P33)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_33.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Outline the characteristics of massively parallel computers.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_33_Q8" placeholder="Nhập bài làm của bạn cho 9618_s23_33_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–9 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>A large number of computer processors / separate computers<br>connected together<br>MP2<br>… simultaneously performing a set of coordinated computations //<br>collaborative processing<br>MP3<br>network infrastructure<br>MP4<br>communicate using a message interface / by sending messages.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 13</span>
+      <span class="q-src">9618_w23_31 • Q5 (October/November 2023 • P31)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_31.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Describe the features of SISD and MIMD computer architectures.</p>
+<p>SISD   ______</p>
+<p>MIMD  ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_31_Q5" placeholder="Nhập bài làm của bạn cho 9618_w23_31_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5</td><td class="ms-ans">One mark per mark point – SISD (Max 2)<br>MP1<br>Single Instruction, Single Data (architecture). // Data is taken from a<br>single source and a single instruction is performed on the data.<br>MP2<br>Contains one processor, a control unit and a memory unit.<br>MP3<br>…that executes instructions sequentially.<br>One mark per mark point – MIMD (Max 2)<br>MP4<br>Multiple Instruction, Multiple Data (architecture). // At any time, any<br>processor can execute different instructions on different sets of data.<br>MP5<br>Contains many processors<br>MP6<br>…that operate asynchronously / independently.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 14</span>
+      <span class="q-src">9618_w23_32 • Q10 (October/November 2023 • P32)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.9)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_32.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Describe the features of the SIMD and MISD computer architectures.</p>
+<p>SIMD   ______</p>
+<p>MISD   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_32_Q10" placeholder="Nhập bài làm của bạn cho 9618_w23_32_Q10 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10</td><td class="ms-ans">One mark per mark point – SIMD (Max 2)<br>MP1<br>Single Instruction, Multiple Data (architecture) // Performs the same<br>operation on multiple different data streams simultaneously.<br>MP2<br>The instructions can be performed sequentially, taking advantage of<br>pipelining.<br>MP3<br>Parallel computers with multiple processors.<br>One mark per mark point – MISD (Max 2)<br>MP4<br>Multiple Instruction, Single Data (architecture) // Performs different<br>operations on the same data stream.<br>MP5<br>Each processor works on the same data stream independently.<br>MP6<br>Parallel computers with multiple processors.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 15</span>
+      <span class="q-src">9618_w23_33 • Q5 (October/November 2023 • P33)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_33.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Describe the features of SISD and MIMD computer architectures.</p>
+<p>SISD   ______</p>
+<p>MIMD  ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_33_Q5" placeholder="Nhập bài làm của bạn cho 9618_w23_33_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5</td><td class="ms-ans">One mark per mark point – SISD (Max 2)<br>MP1<br>Single Instruction, Single Data (architecture). // Data is taken from a<br>single source and a single instruction is performed on the data.<br>MP2<br>Contains one processor, a control unit and a memory unit.<br>MP3<br>…that executes instructions sequentially.<br>One mark per mark point – MIMD (Max 2)<br>MP4<br>Multiple Instruction, Multiple Data (architecture). // At any time, any<br>processor can execute different instructions on different sets of data.<br>MP5<br>Contains many processors<br>MP6<br>…that operate asynchronously / independently.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 16</span>
+      <span class="q-src">9618_w22_31 • Q10 (October/November 2022 • P31)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.9)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_31.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) are</p>
+<p>two types of processor.</p>
+<p><strong class="q-part">(a)</strong> Tick (3) one box in each row to show if the statement applies to RISC or CISC processors.</p>
+<pre class="q-code">
+            Statement   RISC   CISC
+</pre>
+<p>uses a smaller instruction set</p>
+<p>uses single-cycle instructions and limited addressing modes</p>
+<p>uses fewer general-purpose registers</p>
+<p>uses both hardwired and micro-coded control unit</p>
+<p>uses a system where cache is split between data and</p>
+<p>instructions</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Describe the process of pipelining during the fetch-execute cycle in RISC processors.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_31_Q10" placeholder="Nhập bài làm của bạn cho 9618_w22_31_Q10 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">Two marks for all five rows correct<br>One mark for four rows correct<br>Statement<br>RISC<br>CISC<br>✓<br>uses a smaller instruction set<br>✓<br>uses single-cycle instructions and limited addressing modes<br>✓<br>uses fewer general-purpose registers<br>✓<br>uses both hardwired and micro coded control unit<br>uses a system where cache is split between data and<br>✓<br>instructions</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">10(b)</td><td class="ms-ans">One mark for each correct point (Max 4)<br>•<br>Instructions are divided into subtasks / 5 stages<br>•<br>… Instruction fetch / IF, Instruction decode / ID, operand fetch / OF, opcode/instruction execute IE, result store / write<br>back result / WB<br>•<br>Each subtask is completed during one clock cycle<br>•<br>No two instructions can execute their same stage at the same clock cycle<br>•<br>The second instruction begins in the second clock cycle, while the first instruction has moved on to its second subtask.<br>•<br>The third instruction begins in the third clock cycle while the first and second instructions move on to their second and<br>third subtasks, respectively, etc.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 17</span>
+      <span class="q-src">9618_w22_32 • Q5 (October/November 2022 • P32)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_32.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Describe what is meant by a virtual machine.</p>
+<p>Include in your answer two benefits and two drawbacks of using a virtual machine.</p>
+<p>Description   ______</p>
+<p>Benefit 1   ______</p>
+<p>Benefit 2   ______</p>
+<p>Drawback 1   ______</p>
+<p>Drawback 2   ______</p>
+<pre class="q-code">
+            [6]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_32_Q5" placeholder="Nhập bài làm của bạn cho 9618_w22_32_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5</td><td class="ms-ans">One mark for each description (Max 2)<br>•<br>The emulation of a computer system / hardware and/or software<br>•<br>… using a host computer system.<br>•<br>Using guest operating system(s) for emulation.<br>One mark for each correct benefit (Max 2)<br>•<br>Multiple guest operating systems / VMs can be used on the same computer.<br>•<br>Different instruction set architectures can be emulated on a single computer.<br>•<br>A virtual machine can crash without affecting the host machine.<br>•<br>There are security benefits // Trying a piece of suspicious software and if it is / has a virus, it will only infect the virtual<br>machine.<br>•<br>Cost savings due to not needing to purchase extra hardware.<br>•<br>Can run legacy applications that are currently incompatible.<br>One mark for each correct drawback (Max 2)<br>•<br>A virtual machine is less efficient / has poorer performance than real machines because of extra load on the host<br>computer<br>•<br>Performance of the guest system cannot be adequately measured.<br>•<br>A virtual machine may be affected by any weaknesses of the host machine.<br>•<br>Costly and/or complex to maintain / implement / manage.<br>•<br>Cannot emulate some hardware.</td><td class="ms-mk">6</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 18</span>
+      <span class="q-src">9618_w22_33 • Q10 (October/November 2022 • P33)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.9)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_33.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Reduced Instruction Set Computers (RISC) and Complex Instruction Set Computers (CISC) are</p>
+<p>two types of processor.</p>
+<p><strong class="q-part">(a)</strong> Tick (3) one box in each row to show if the statement applies to RISC or CISC processors.</p>
+<pre class="q-code">
+            Statement   RISC   CISC
+</pre>
+<p>uses a smaller instruction set</p>
+<p>uses single-cycle instructions and limited addressing modes</p>
+<p>uses fewer general-purpose registers</p>
+<p>uses both hardwired and micro-coded control unit</p>
+<p>uses a system where cache is split between data and</p>
+<p>instructions</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Describe the process of pipelining during the fetch-execute cycle in RISC processors.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_33_Q10" placeholder="Nhập bài làm của bạn cho 9618_w22_33_Q10 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">Two marks for all five rows correct<br>One mark for four rows correct<br>Statement<br>RISC<br>CISC<br>✓<br>uses a smaller instruction set<br>✓<br>uses single-cycle instructions and limited addressing modes<br>✓<br>uses fewer general-purpose registers<br>✓<br>uses both hardwired and micro coded control unit<br>uses a system where cache is split between data and<br>✓<br>instructions</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">10(b)</td><td class="ms-ans">One mark for each correct point (Max 4)<br>•<br>Instructions are divided into subtasks / 5 stages<br>•<br>… Instruction fetch / IF, Instruction decode / ID, operand fetch / OF, opcode/instruction execute IE, result store / write<br>back result / WB<br>•<br>Each subtask is completed during one clock cycle<br>•<br>No two instructions can execute their same stage at the same clock cycle<br>•<br>The second instruction begins in the second clock cycle, while the first instruction has moved on to its second subtask.<br>•<br>The third instruction begins in the third clock cycle while the first and second instructions move on to their second and<br>third subtasks, respectively, etc.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    btn.textContent = '▶ Tiếp tục';
+  } else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('examTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('examTimer').textContent = '00:00:00';
+  const btn = document.getElementById('timerToggleBtn');
+  if (btn) btn.textContent = '▶ Bấm giờ';
+}
+
+function toggleMs(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.q-drawer-wrap').forEach(() => {});
+  document.querySelectorAll('.ms-drawer').forEach(d => {
+    if (allMsVisible) d.classList.add('open');
+    else d.classList.remove('open');
+  });
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    b.textContent = allMsVisible ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Mark Scheme' : '👁️ Hiện toàn bộ Mark Scheme';
+}
+
+function filterQuestions() {
+  const yr = document.getElementById('yearFilter').value;
+  const pp = document.getElementById('paperFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  let shown = 0, totalShownMarks = 0;
+  const cards = document.querySelectorAll('.q-card');
+  cards.forEach(c => {
+    const cy = c.getAttribute('data-year');
+    const cp = c.getAttribute('data-paper');
+    const txt = c.textContent.toLowerCase();
+    const okY = (yr === 'ALL' || cy === yr);
+    const okP = (pp === 'ALL' || cp === pp);
+    const okK = (!kw || txt.includes(kw));
+    if (okY && okP && okK) {
+      c.style.display = '';
+      shown++;
+      totalShownMarks += parseInt(c.getAttribute('data-marks') || '0', 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} câu hỏi (${totalShownMarks} marks)`;
+}
+
+function setupAutosave(chNum) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = `cs9618_ch${chNum}_` + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => {
+      localStorage.setItem(key, ta.value);
+    });
+  });
+}
+
+function exportSubmission(chNum, chTitle) {
+  const lines = [
+    `CAMBRIDGE 9618 — CHAPTER ${String(chNum).padStart(2, '0')} EXAM SUBMISSION`,
+    `Topic: ${chTitle}`,
+    `Elapsed Time: ${document.getElementById('examTimer').textContent}`,
+    `Exported: ${new Date().toLocaleString()}`,
+    '='.repeat(68),
+    ''
+  ];
+  let answered = 0;
+  document.querySelectorAll('.q-card').forEach(c => {
+    const qid = c.querySelector('.q-textarea').getAttribute('data-qid');
+    const val = c.querySelector('.q-textarea').value.trim();
+    const mk = c.getAttribute('data-marks');
+    if (val) {
+      answered++;
+      lines.push(`[${qid}] (${mk} marks)`);
+      lines.push(val);
+      lines.push('-'.repeat(40));
+    }
+  });
+  if (answered === 0) {
+    alert('Bạn chưa nhập câu trả lời nào trong trang này.');
+    return;
+  }
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Chapter${String(chNum).padStart(2, '0')}_Submission.txt`;
+  a.click();
+}
+
+setupAutosave(18);
+</script>
+</body>
+</html>

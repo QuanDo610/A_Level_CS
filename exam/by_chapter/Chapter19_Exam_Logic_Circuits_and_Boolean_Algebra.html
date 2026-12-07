@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 19 Question Bank Exam: Logic Circuits, Flip-Flops &amp; K-Maps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.exam-hero {
+  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+}
+header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+/* CONTROL TOOLBAR */
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+/* QUESTION CARDS */
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
+}
+
+.q-work { margin-top: 12px; }
+.q-textarea {
+  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
+  resize: vertical;
+}
+.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
+table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
+table.ms-table tr:nth-child(even) { background: #f8fafc; }
+.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
+.ms-mk { text-align: center; font-weight: 800; color: #047857; }
+.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.exam-hero { padding: 18px; }
+  header.exam-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter19_Review_Logic_Circuits_and_Boolean_Algebra.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../revisions/by_chapter/Chapter19_Revision_Logic_Circuits_and_Boolean_Algebra.html">🧠 Chapter 19 Revision</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter18_Exam_Hardware_and_Virtual_Machines.html">‹ Ch 18 Exam</a>
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter20_Exam_Advanced_System_Software.html">Ch 20 Exam ›</a>
+    </div>
+  </div>
+
+  <header class="exam-hero" style="background: linear-gradient(135deg, #312e81 0%, #6d28d9 100%);">
+    <h1>📝 Chapter 19 Question-Bank Exam: Logic Circuits, Flip-Flops &amp; K-Maps</h1>
+    <div class="hero-sub">Half/Full Adders, SR &amp; JK Flip-Flops, Định luật De Morgan &amp; Rút gọn Bìa Karnaugh (K-Maps)</div>
+    <div class="hero-stats">
+      <span class="stat-tag">Cambridge 9618 (2021–2026)</span>
+      <span class="stat-tag">30 Câu Hỏi Chính Thức</span>
+      <span class="stat-tag">Tổng 246 Marks</span>
+      <span class="stat-tag">A Level • P3</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="yearFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả năm (2021–2026)</option><option value="2026">Năm 2026</option><option value="2025">Năm 2025</option><option value="2024">Năm 2024</option><option value="2023">Năm 2023</option><option value="2022">Năm 2022</option><option value="2021">Năm 2021</option></select>
+      <select id="paperFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả Papers</option><option value="P3">Paper 3</option></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc từ khóa trong chương..." oninput="filterQuestions()">
+    </div>
+    <div class="tb-group">
+      <span id="examTimer" class="timer-pill">00:00:00</span>
+      <button id="timerToggleBtn" class="tb-btn" onclick="toggleTimer(this)">▶ Bấm giờ</button>
+      <button class="tb-btn" onclick="resetTimer()">↺</button>
+      <button class="tb-btn" onclick="toggleAllMs(this)">👁️ Hiện toàn bộ Mark Scheme</button>
+      <button class="tb-btn export" onclick="exportSubmission(19, 'Logic Circuits, Flip-Flops &amp; K-Maps')">📥 Xuất bài làm (.txt)</button>
+    </div>
+  </div>
+
+  <div class="filter-info" id="visibleStats">Đang hiển thị 30 / 30 câu hỏi (246 marks)</div>
+
+  <article class="q-card" data-year="2026" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 1</span>
+      <span class="q-src">9618_s26_31 • Q6 (May/June 2026 • P31)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_31.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> The diagram shows a logic circuit.</p>
+<pre class="q-code">
+            P
+</pre>
+<p>A</p>
+<pre class="q-code">
+            R
+            Q
+</pre>
+<p>B   Z</p>
+<pre class="q-code">
+            S
+</pre>
+<p>C</p>
+<p>Complete the truth table for the given logic circuit.</p>
+<p>Show your working.</p>
+<pre class="q-code">
+            working space
+    A   B   C   P   Q   R   S   Z
+    0   0   0
+    0   0   1
+    0   1   0
+    0   1   1
+    1   0   0
+    1   0   1
+    1   1   0
+    1   1   1
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Describe one benefit of using a Karnaugh map (K‑map) for solving logic problems.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> The Karnaugh map (K‑map) represents a logic circuit with four inputs.</p>
+<pre class="q-code">
+            AB
+            CD
+            00   01   11   10
+            00   0   0   1   0
+            01   0   1   1   0
+            11   1   1   1   1
+            10   0   0   1   0
+</pre>
+<p><strong class="q-part">(i)</strong> Draw loop(s) around appropriate group(s) in the K‑map to produce an</p>
+<pre class="q-code">
+    optimal sum‑of‑products.   [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> Write the Boolean expression from your answer to 6(c)(i) as a simplified</p>
+<pre class="q-code">
+    sum‑of‑products. Do not carry out any further simplification.
+     ______  [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_31_Q6" placeholder="Nhập bài làm của bạn cho 9618_s26_31_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for columns P, Q and R<br>•<br>One mark for column S<br>•<br>One mark for column Z<br>Working space<br>A<br>B<br>C<br>P<br>Q<br>R<br>S<br>Z<br>0<br>0<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>1<br>0<br>0</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark per mark point (Max 1)<br>1 Makes it easier by itself is not enough.<br>Solving logic expressions using a K-map makes it easier because you don’t<br>Do not allow optimal sum-of-products<br>need to use Boolean algebra. // It is guaranteed to give you an optimal solution.<br>instead of optimal solution.<br>// Converts complex logic problems into simpler ones.</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(c)(i)</td><td class="ms-ans">One mark for each correct loop (Max 3)<br>3 Max 2 if incorrect loops seen.<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>0<br>0<br>1<br>0<br>01<br>0<br>1<br>1<br>0<br>11<br>1<br>1<br>1<br>1<br>10<br>0<br>0<br>1<br>0</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(c)(ii)</td><td class="ms-ans">One mark per mark point (Max 2)<br>2 Terms can be in any order.<br>MP1<br>One correct Boolean term with an OR (+) sign<br>MP2<br>All three correct Boolean terms connected by OR signs and no other<br>terms present.<br>A.B + B.D + C.D</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 2</span>
+      <span class="q-src">9618_s26_32 • Q7 (May/June 2026 • P32)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_32.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>This truth table represents a logic circuit.</p>
+<pre class="q-code">
+            INPUT   OUTPUT
+</pre>
+<p>A   B   C   D   Z</p>
+<p>0   0   0   0   0</p>
+<p>0   0   0   1   1</p>
+<p>0   0   1   0   0</p>
+<p>0   0   1   1   0</p>
+<p>0   1   0   0   1</p>
+<p>0   1   0   1   1</p>
+<p>0   1   1   0   1</p>
+<p>0   1   1   1   1</p>
+<p>1   0   0   0   0</p>
+<p>1   0   0   1   1</p>
+<p>1   0   1   0   0</p>
+<p>1   0   1   1   0</p>
+<p>1   1   0   0   1</p>
+<p>1   1   0   1   1</p>
+<p>1   1   1   0   1</p>
+<p>1   1   1   1   1</p>
+<p><strong class="q-part">(a)</strong> (i) Complete the Karnaugh map (K-map) for the given truth table.</p>
+<pre class="q-code">
+            AB
+            00   01   11   10
+            CD
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal</p>
+<pre class="q-code">
+    sum-of-products.   [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Write the Boolean expression from your answer to 7(a)(ii) as a</p>
+<pre class="q-code">
+    simplified sum-of-products.
+     ______  [1]
+</pre>
+<p><strong class="q-part">(b)</strong> Simplify the following expression using De Morgan’s laws and Boolean algebra.</p>
+<p>Show all the stages in your simplification.</p>
+<p>X = A.B.C.D + A.D</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_32_Q7" placeholder="Nhập bài làm của bạn cho 9618_s26_32_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)(i)</td><td class="ms-ans">Two marks if no errors present<br>2 0’s must be present<br>One mark if one error present<br>AB<br>CD<br>00<br>01<br>11<br>10<br>0<br>1<br>1<br>0<br>00<br>1<br>1<br>1<br>1<br>01<br>0<br>1<br>1<br>0<br>11<br>0<br>1<br>1<br>0<br>10</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">7(a)(ii)</td><td class="ms-ans">One mark for each correct loop (Max 2)<br>2 Max 1 if incorrect loops present.<br>AB<br>CD<br>00<br>01<br>11<br>10<br>0<br>1<br>1<br>0<br>00<br>1<br>1<br>1<br>1<br>01<br>0<br>1<br>1<br>0<br>11<br>0<br>1<br>1<br>0<br>10</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">7(a)(iii)</td><td class="ms-ans">B + C.D // C.D + B<br>1 Allow products with or without dots<br>e.g. C.D or CD.</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark for correct answer<br>3 One mark for correct answer and up to<br>(Max 2) for correct working from points shown<br>two marks to show correct use of<br>different laws in the solution, which<br>X = A.B.C.D + A.D<br>could be in the same line.<br>De Morgan’s laws<br>The top line, shaded grey, is given in the<br>(X =) A + B + C + D + A . D<br>question.<br>// (X =) A + B + C + D + A.D<br>Other solutions are possible.<br>Double negation law<br>If distributive law is seen, that is also<br>worth 1 working mark.<br>(X =) A + B + C + D + A.D<br>Mark correct working lines where you<br>Absorption law<br>see them.<br>Correct answer<br>(X =) A + B + C + D<br>Guidance</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 3</span>
+      <span class="q-src">9618_s26_33 • Q6 (May/June 2026 • P33)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_33.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> The Karnaugh map (K‑map) represents a logic circuit with four inputs.</p>
+<pre class="q-code">
+            AB
+            CD
+            00   01   11   10
+            00   0   1   1   0
+            01   0   1   0   0
+            11   0   1   0   0
+            10   0   1   1   0
+</pre>
+<p><strong class="q-part">(i)</strong> Draw loop(s) around appropriate group(s) in the K‑map to produce an</p>
+<pre class="q-code">
+    optimal sum‑of‑products.   [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Write the Boolean expression from your answer to 6(a)(i) as a simplified</p>
+<pre class="q-code">
+    sum‑of‑products. Do not carry out any further simplification.
+     ______  [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Write the Boolean expression from your answer to 6(a)(ii) in its simplest form by using</p>
+<pre class="q-code">
+    Boolean algebra to simplify it.
+     ______  [1]
+</pre>
+<p><strong class="q-part">(b)</strong> Simplify the following expression using De Morgan’s laws and Boolean algebra.</p>
+<p>Show all the stages in your simplification.</p>
+<p>X = A + B + C + B + C</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_33_Q6" placeholder="Nhập bài làm của bạn cho 9618_s26_33_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)(i)</td><td class="ms-ans">One mark for each correct loop (Max 2)<br>2 If incorrect loops seen, max 1.<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>0<br>1<br>1<br>0<br>01<br>0<br>1<br>0<br>0<br>11<br>0<br>1<br>0<br>0<br>10<br>0<br>1<br>1<br>0</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(a)(ii)</td><td class="ms-ans">One mark per mark point (Max 2)<br>2 Terms can be in either order<br>MP1<br>One correct Boolean term<br>Accept answers as AND if no dot e.g.<br>MP2<br>Both correct Boolean terms connected by an OR sign and no other<br>A.B = AB<br>terms present<br>A.B + B.D</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(a)(iii)</td><td class="ms-ans">B.(A + D) // B.(A.D)<br>1 Terms can be in any order<br>Allow answers with or without dot e.g. AB<br>for A.B</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for correct answer<br>3 One mark for correct answer and up to<br>(Max 2) for correct working from points shown<br>two marks to show correct use of different<br>laws in the solution.<br>X = A + B + C + B + C<br>De Morgan’s laws<br>The top line, shaded grey, is given in the<br>(X =) A.B.C + B.C<br>question.<br>Distributive law<br>(X =) B.C.(A + 1)<br>Annulment law<br>Correct answer<br>(X =) B.C // B + C</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 4</span>
+      <span class="q-src">9618_s25_31 • Q5 (May/June 2025 • P31)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_31.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>This truth table represents a logic circuit.</p>
+<pre class="q-code">
+            INPUT   OUTPUT
+            A   B   C   D   Z
+            0   0   0   0   1
+            0   0   0   1   0
+            0   0   1   0   0
+            0   0   1   1   0
+            0   1   0   0   0
+            0   1   0   1   1
+            0   1   1   0   0
+            0   1   1   1   1
+            1   0   0   0   1
+            1   0   0   1   0
+            1   0   1   0   0
+            1   0   1   1   0
+            1   1   0   0   0
+            1   1   0   1   1
+            1   1   1   0   0
+            1   1   1   1   1
+</pre>
+<p><strong class="q-part">(a)</strong> Write the Boolean logic expression that corresponds to the given truth table as the</p>
+<p>sum-of-products.</p>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> (i) Complete the Karnaugh map (K-map) for the given truth table.</p>
+<pre class="q-code">
+            AB
+            01   11   10
+            00
+            CD
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal</p>
+<pre class="q-code">
+    sum-of-products.   [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Write the Boolean logic expression from your answer to part (b)(ii) as the simplified</p>
+<pre class="q-code">
+    sum-of-products.
+    Z =   ______ 
+     ______  [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_31_Q5" placeholder="Nhập bài làm của bạn cho 9618_s25_31_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">Two marks for all six correct terms<br>One mark for any three correct terms<br>Z = A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans">Two marks if no errors present<br>One mark if one error present<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>1<br>0<br>0<br>1<br>01<br>0<br>1<br>1<br>0<br>11<br>0<br>1<br>1<br>0<br>10<br>0<br>0<br>0<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans">One mark for each correct loop<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>1<br>0<br>0<br>1<br>01<br>0<br>1<br>1<br>0<br>11<br>0<br>1<br>1<br>0<br>10<br>0<br>0<br>0<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)(iii)</td><td class="ms-ans">One mark for each mark point<br>• One correct Boolean term<br>• Boolean terms and operator correct and no other terms present<br>Z = B.D + B.C.D // B.C.D + B.D</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 5</span>
+      <span class="q-src">9618_s25_32 • Q7 (May/June 2025 • P32)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_32.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The diagram shows a logic circuit.</p>
+<p>A</p>
+<pre class="q-code">
+            Q
+</pre>
+<p>B</p>
+<pre class="q-code">
+            S
+          P
+</pre>
+<p>C</p>
+<pre class="q-code">
+            Z
+            R
+</pre>
+<p>D</p>
+<p><strong class="q-part">(a)</strong> Complete the truth table for the given logic circuit.</p>
+<p>Show your working.</p>
+<pre class="q-code">
+            Working space
+      A   B   C   D   P   Q   R   S   Z
+      0   0   0   0
+      0   0   0   1
+      0   0   1   0
+      0   0   1   1
+      0   1   0   0
+      0   1   0   1
+      0   1   1   0
+      0   1   1   1
+      1   0   0   0
+      1   0   0   1
+      1   0   1   0
+        1   0   1   1
+        1   1   0   0
+        1   1   0   1
+        1   1   1   0
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Write the Boolean logic expression that corresponds to the given logic circuit as the</p>
+<p>sum-of-products.</p>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Use Boolean algebra including De Morgan’s laws to simplify the following expression.</p>
+<p>Show all working.</p>
+<pre class="q-code">
+            (A + B) . (A . B + B . C)
+</pre>
+<p>Working   ______</p>
+<p>Simplified expression   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_32_Q7" placeholder="Nhập bài làm của bạn cho 9618_s25_32_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark for working, (all four columns P, Q, R and S)<br>One mark for first eight rows of column Z (Shaded)<br>One mark for second eight rows of column Z (Unshaded)<br>Working space<br>A<br>B<br>C<br>D<br>P<br>Q<br>R<br>S<br>Z<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>0<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>0<br>0<br>0<br>1<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>0<br>0<br>1<br>1<br>1<br>1<br>1<br>0<br>0<br>1<br>0<br>0</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark for correct answer (terms may be in any order)<br>Z =  A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark for each mark point<br>• Correct application of De Morgan’s laws<br>• Correct application of Idempotent, Distributive or Absorption laws<br>• Correct application of Idempotent, Distributive or Absorption laws<br>• Correct final answer<br>(A+B).(A.B+B.C)<br>(A.B).(A+B+B+C)<br>DeMorgan’s laws<br>(A.B).(A+B+C)<br>Idempotent laws<br>(A.A+A.B+A.C).(B.A+B.B+B.C)<br>Distributive laws<br>(A+A.B+A.C).(A.B+B+B.C)<br>Idempotent laws<br>(A+A.C).(B+B.C)<br>Absorption laws<br>A.B // A + B<br>Absorption laws / Final Answer</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 6</span>
+      <span class="q-src">9618_s25_33 • Q3 (May/June 2025 • P33)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_33.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>This truth table represents a logic circuit.</p>
+<pre class="q-code">
+            INPUT   OUTPUT
+            A   B   C   D   Z
+            0   0   0   0   0
+            0   0   0   1   0
+            0   0   1   0   1
+            0   0   1   1   1
+            0   1   0   0   1
+            0   1   0   1   0
+            0   1   1   0   0
+            0   1   1   1   0
+            1   0   0   0   0
+            1   0   0   1   0
+            1   0   1   0   1
+            1   0   1   1   1
+            1   1   0   0   1
+            1   1   0   1   0
+            1   1   1   0   0
+            1   1   1   1   0
+</pre>
+<p><strong class="q-part">(a)</strong> Write the Boolean logic expression that corresponds to the given truth table as the</p>
+<p>sum-of-products.</p>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> (i) Complete the Karnaugh map (K-map) for the given truth table.</p>
+<pre class="q-code">
+            AB
+            00   01   11   10
+            CD
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal</p>
+<pre class="q-code">
+    sum-of-products.   [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Write the Boolean logic expression from your answer to part (b)(ii) as the simplified</p>
+<pre class="q-code">
+    sum-of-products.
+    Z =   ______ 
+     ______  [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_33_Q3" placeholder="Nhập bài làm của bạn cho 9618_s25_33_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">Two marks for all six correct terms<br>One mark for any four correct terms<br>Z = A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">Two marks if no errors present<br>One mark if one error present<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>0<br>1<br>1<br>0<br>01<br>0<br>0<br>0<br>0<br>11<br>1<br>0<br>0<br>1<br>10<br>1<br>0<br>0<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">One mark for each correct loop (Max 2)<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>0<br>1<br>1<br>0<br>01<br>0<br>0<br>0<br>0<br>11<br>1<br>0<br>0<br>1<br>10<br>1<br>0<br>0<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)(iii)</td><td class="ms-ans">One mark for each mark point<br>• One correct Boolean term<br>• Boolean terms and operator correct and no other terms present<br>Z = B.C + B.C.D // B.C.D + B.C</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 7</span>
+      <span class="q-src">9618_w25_31 • Q6 (October/November 2025 • P31)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_31.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> The diagram shows a logic circuit.</p>
+<pre class="q-code">
+            P
+</pre>
+<p>A</p>
+<pre class="q-code">
+            R
+</pre>
+<p>B   Z</p>
+<pre class="q-code">
+            S
+            Q
+</pre>
+<p>C</p>
+<p>Complete the truth table for the given logic circuit.</p>
+<p>Show your working.</p>
+<pre class="q-code">
+            Working space
+        A   B   C   P   Q   R   S   Z
+        0   0   0
+        0   0   1
+        0   1   0
+        0   1   1
+        1   0   0
+        1   0   1
+        1   1   0
+        1   1   1
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> (i) Complete the Karnaugh map (K‑map) for the Boolean expression:</p>
+<p>A.B.C + A.B.C + A.B.C + A.B.C</p>
+<pre class="q-code">
+            BC
+            A   00   01   11   10
+            0
+            1
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Draw loop(s) around appropriate group(s) in the K‑map to produce an optimal</p>
+<pre class="q-code">
+    sum‑of‑products.
+            [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Write the Boolean expression from your answer to part b(ii) as a simplified</p>
+<pre class="q-code">
+    sum‑of‑products. Do not carry out any further simplification.
+</pre>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_31_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_31_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for first four rows of column Z<br>One mark for second four rows of column Z<br>Working space<br>A<br>B<br>C<br>P<br>Q<br>R<br>S<br>Z<br>0<br>0<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">Two marks if no errors present<br>One mark if only one error present<br>BC<br>00<br>01<br>11<br>10<br>A<br>0<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">One mark for each correct loop (Max 2)<br>BC<br>00<br>01<br>11<br>10<br>A<br>0<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)(iii)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>• One correct Boolean term with a + / OR sign<br>• All Boolean terms and operators correct and no other terms present<br>A.B + B.C + A.B.C<br>Guidance</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 8</span>
+      <span class="q-src">9618_w25_32 • Q6 (October/November 2025 • P32)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_32.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> The diagram shows a logic circuit.</p>
+<p>A</p>
+<pre class="q-code">
+            Q
+            S
+            Z
+            P
+</pre>
+<p>B</p>
+<pre class="q-code">
+            R
+</pre>
+<p>C</p>
+<p>Complete the truth table for the given logic circuit.</p>
+<p>Show your working.</p>
+<pre class="q-code">
+            Working space
+        A   B   C   P   Q   R   S   Z
+        0   0   0
+        0   0   1
+        0   1   0
+        0   1   1
+        1   0   0
+        1   0   1
+        1   1   0
+        1   1   1
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> (i) Complete the Karnaugh map (K-map) for the Boolean expression:</p>
+<p>A.B.C + A.B.C + A.B.C + A.B.C</p>
+<pre class="q-code">
+            BC
+            A   00   01   11   10
+            0
+            1
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal</p>
+<pre class="q-code">
+    sum-of-products.   [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Write the Boolean expression from your answer to part b(ii) as a simplified</p>
+<pre class="q-code">
+    sum-of-products. Do not carry out any further simplification.
+     ______  [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_32_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_32_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for working, (all four columns P, Q, R and S)<br>•<br>One mark for first four rows of column Z<br>•<br>One mark for second four rows of column Z<br>Working space<br>A<br>B<br>C<br>P<br>Q<br>R<br>S<br>Z<br>0<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>0<br>0<br>0</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">Two marks if no errors present<br>One mark if only one error present<br>BC<br>00<br>01<br>11<br>10<br>A<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">One mark for each correct loop (Max 2)<br>BC<br>00<br>01<br>11<br>10<br>A<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)(iii)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>•<br>One correct Boolean term with a + / OR sign<br>•<br>All Boolean terms and operators correct and no other terms present<br>_         _                _<br>A.C + B.C + A.B.C</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 9</span>
+      <span class="q-src">9618_w25_33 • Q6 (October/November 2025 • P33)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_33.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> The Karnaugh map (K‑map) represents a logic circuit with four inputs.</p>
+<pre class="q-code">
+            AB
+            CD   00   01   11   10
+            00   0   0   0   0
+            01   1   1   1   0
+            11   0   1   1   1
+            10   0   0   1   1
+</pre>
+<p><strong class="q-part">(i)</strong> Draw loop(s) around appropriate group(s) in the K‑map to produce an optimal</p>
+<pre class="q-code">
+    sum‑of‑products.   [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> Write the Boolean expression from your answer to part a(i) as a simplified sum‑of‑products.</p>
+<pre class="q-code">
+    Do not carry out any further simplification.
+     ______  [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Simplify the following expression using De Morgan’s laws and Boolean algebra.</p>
+<p>Show all the stages in your simplification.</p>
+<p>X = A+B+C+B+C</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_33_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_33_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)(i)</td><td class="ms-ans">One mark for each correct loop (Max 3)<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>0<br>0<br>0<br>0<br>01<br>1<br>1<br>1<br>0<br>11<br>0<br>1<br>1<br>1<br>10<br>0<br>0<br>1<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(a)(ii)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>One correct Boolean term with an OR sign<br>MP2<br>All three correct Boolean terms connected by OR signs and no<br>other terms present.<br>A.C.D + B.D + A.C</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for correct use of De Morgan’s laws<br>One mark for correct use of any other Boolean algebra law<br>X = A+B+C + B+C<br>(X=) A.B.C + B.C ………………………………….(De Morgan’s)<br>(X=) A.B.C + B.C ………………………………….(Double negation)<br>(X=) C.(A.B + B) …………………………………..(Distributive)<br>One mark for correct answer<br>(X=) C.(A + B) ……………………………………..(Redundancy)<br>Guidance</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 10</span>
+      <span class="q-src">9618_s24_31 • Q6 (May/June 2024 • P31)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_31.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The diagram shows a logic circuit.</p>
+<pre class="q-code">
+            Q
+</pre>
+<p>A</p>
+<pre class="q-code">
+            P   R
+</pre>
+<p>B   Z</p>
+<pre class="q-code">
+            S
+</pre>
+<p>C</p>
+<p><strong class="q-part">(a)</strong> Complete the truth table for the given logic circuit.</p>
+<p>Show your working.</p>
+<pre class="q-code">
+            Working space
+    A   B   C   P   Q   R   S   Z
+    0   0   0
+    0   0   1
+    0   1   0
+    0   1   1
+    1   0   0
+    1   0   1
+    1   1   0
+    1   1   1
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Write the Boolean expression that corresponds to the logic circuit as a sum-of-products.</p>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> (i) Complete the Karnaugh map (K-map) for the Boolean expression:</p>
+<pre class="q-code">
+    A.B.C + A.B.C + A.B.C + A.B.C + A.B.C + A.B.C
+        BC
+            00   01   11   10
+      A
+        0
+        1
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal</p>
+<pre class="q-code">
+    sum-of-products.   [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Write the Boolean expression from your answer to part (c)(ii) as a simplified</p>
+<pre class="q-code">
+    sum-of-products.
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_31_Q6" placeholder="Nhập bài làm của bạn cho 9618_s24_31_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for working, all four columns P, Q, R and S<br>One mark for first four rows of column Z<br>One mark for second four rows of column Z<br>Working space<br>A<br>B<br>C<br>P<br>Q<br>R<br>S<br>Z<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>1<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>0<br>1<br>1<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Two marks for all five correct terms and no extras<br>One mark for any three correct terms<br>(Z =) A.B.C + A.B.C + A.B.C + A.B.C + A.B.C</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(i)</td><td class="ms-ans">Two marks if all correct<br>One mark if one error present<br>BC<br>00<br>01<br>11<br>10<br>A<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(ii)</td><td class="ms-ans">One mark for each correct loop (Max 2)<br>BC<br>00<br>01<br>11<br>10<br>A<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(iii)</td><td class="ms-ans">A + B</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 11</span>
+      <span class="q-src">9618_s24_32 • Q6 (May/June 2024 • P32)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_32.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The diagram shows a logic circuit.</p>
+<pre class="q-code">
+            P
+      A
+            S
+            Q
+            Z
+      B
+            T
+            R
+      C
+</pre>
+<p><strong class="q-part">(a)</strong> Complete the truth table for the given logic circuit.</p>
+<p>Show your working.</p>
+<pre class="q-code">
+            Working space
+      A   B   C   P   Q   R   S   T   Z
+      0   0   0
+      0   0   1
+      0   1   0
+      0   1   1
+      1   0   0
+      1   0   1
+      1   1   0
+      1   1   1
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Write the Boolean expression that corresponds to the logic circuit as a sum-of-products.</p>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> (i) Complete the Karnaugh map (K-map) for this Boolean expression:</p>
+<p>A–.B–.C– + A–.B.C– + A–.B.C + A.B–.C– + A.B.C– + A.B.C</p>
+<pre class="q-code">
+            BC
+            00   01   11   10
+            A
+            0
+            1
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal</p>
+<pre class="q-code">
+    sum-of-products.   [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Write the Boolean expression from your answer to part c(ii) as a simplified</p>
+<pre class="q-code">
+    sum-of-products.
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_32_Q6" placeholder="Nhập bài làm của bạn cho 9618_s24_32_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for working, all five columns P, Q, R, S and T<br>One mark for first four rows of column Z<br>One mark for second four rows of column Z<br>Working space<br>A<br>B<br>C<br>P<br>Q<br>R<br>S<br>T<br>Z<br>0<br>0<br>0<br>1<br>1<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>0<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Two marks for all six correct terms only<br>One mark for any three correct terms<br>(Z = ) A.B.C + A.B.C + A.B.C + A.B.C + A.B.C + A.B.C</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(i)</td><td class="ms-ans">Two marks if all correct<br>One mark if only one error present<br>BC<br>00<br>01<br>11<br>10<br>A<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(ii)</td><td class="ms-ans">One mark for each correct loop (Max 2)<br>BC<br>00<br>01<br>11<br>10<br>A<br>0<br>0<br>1<br>1<br>1<br>1<br>1<br>0<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(iii)</td><td class="ms-ans">B + C</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 12</span>
+      <span class="q-src">9618_s24_33 • Q6 (May/June 2024 • P33)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_33.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The diagram shows a logic circuit.</p>
+<pre class="q-code">
+            Q
+</pre>
+<p>A</p>
+<pre class="q-code">
+            P   R
+</pre>
+<p>B   Z</p>
+<pre class="q-code">
+            S
+</pre>
+<p>C</p>
+<p><strong class="q-part">(a)</strong> Complete the truth table for the given logic circuit.</p>
+<p>Show your working.</p>
+<pre class="q-code">
+            Working space
+    A   B   C   P   Q   R   S   Z
+    0   0   0
+    0   0   1
+    0   1   0
+    0   1   1
+    1   0   0
+    1   0   1
+    1   1   0
+    1   1   1
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Write the Boolean expression that corresponds to the logic circuit as a sum-of-products.</p>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> (i) Complete the Karnaugh map (K-map) for the Boolean expression:</p>
+<pre class="q-code">
+    A.B.C + A.B.C + A.B.C + A.B.C + A.B.C + A.B.C
+        BC
+            00   01   11   10
+      A
+        0
+        1
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal</p>
+<pre class="q-code">
+    sum-of-products.   [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Write the Boolean expression from your answer to part (c)(ii) as a simplified</p>
+<pre class="q-code">
+    sum-of-products.
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_33_Q6" placeholder="Nhập bài làm của bạn cho 9618_s24_33_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for working, all four columns P, Q, R and S<br>One mark for first four rows of column Z<br>One mark for second four rows of column Z<br>Working space<br>A<br>B<br>C<br>P<br>Q<br>R<br>S<br>Z<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>1<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>0<br>1<br>1<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Two marks for all five correct terms and no extras<br>One mark for any three correct terms<br>(Z =) A.B.C + A.B.C + A.B.C + A.B.C + A.B.C</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(i)</td><td class="ms-ans">Two marks if all correct<br>One mark if one error present<br>BC<br>00<br>01<br>11<br>10<br>A<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(ii)</td><td class="ms-ans">One mark for each correct loop (Max 2)<br>BC<br>00<br>01<br>11<br>10<br>A<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(iii)</td><td class="ms-ans">A + B</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 13</span>
+      <span class="q-src">9618_w24_31 • Q7 (October/November 2024 • P31)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_31.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The truth table for a logic circuit is shown.</p>
+<pre class="q-code">
+            INPUT   OUTPUT
+            A   B   C   D   T
+            0   0   0   0   0
+            0   0   0   1   1
+            0   0   1   0   0
+            0   0   1   1   1
+            0   1   0   0   0
+            0   1   0   1   0
+            0   1   1   0   0
+            0   1   1   1   0
+            1   0   0   0   0
+            1   0   0   1   1
+            1   0   1   0   0
+            1   0   1   1   1
+            1   1   0   0   0
+            1   1   0   1   1
+            1   1   1   0   0
+            1   1   1   1   1
+</pre>
+<p><strong class="q-part">(a)</strong> Write the Boolean logic expression that corresponds to the given truth table as the</p>
+<p>sum-of-products.</p>
+<p>T =   ______</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> Complete the Karnaugh map (K-map) for the given truth table.</p>
+<pre class="q-code">
+            AB
+            CD
+            00   01   11   10
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal sum-of-products.</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(d)</strong> (i) Write the Boolean logic expression from your answer to part (c) as the simplified</p>
+<pre class="q-code">
+    sum-of-products.
+    T =  ______ 
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Use Boolean algebra to write your answer to part (d)(i) in its simplest form.</p>
+<pre class="q-code">
+    T =   ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_31_Q7" placeholder="Nhập bài làm của bạn cho 9618_w24_31_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark for every two correct products (Max 3)<br>(T =) A. B. C. D + A. B. C. D + A. B. C. D + A. B. C. D + A. B. C. D + A. B. C. D</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Two marks if no errors present<br>One mark if one error present<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>0<br>0<br>0<br>0<br>01<br>1<br>0<br>1<br>1<br>11<br>1<br>0<br>1<br>1<br>10<br>0<br>0<br>0<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark for each correct loop (Max 2)<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>0<br>0<br>0<br>0<br>01<br>1<br>0<br>1<br>1<br>11<br>1<br>0<br>1<br>1<br>10<br>0<br>0<br>0<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(d)(i)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>•<br>Any correct Boolean term<br>•<br>Boolean terms and operator correct and no other terms present<br>(T =) A. D + B. D // B. D. + A. D</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(d)(ii)</td><td class="ms-ans">One mark for simplest form (Max 1)<br>(T =) D. (A. B)</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 14</span>
+      <span class="q-src">9618_w24_32 • Q6 (October/November 2024 • P32)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_32.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The truth table for a logic circuit is shown.</p>
+<pre class="q-code">
+            INPUT   OUTPUT
+            A   B   C   D   X
+            0   0   0   0   0
+            0   0   0   1   1
+            0   0   1   0   1
+            0   0   1   1   0
+            0   1   0   0   0
+            0   1   0   1   1
+            0   1   1   0   1
+            0   1   1   1   0
+            1   0   0   0   0
+            1   0   0   1   1
+            1   0   1   0   1
+            1   0   1   1   0
+            1   1   0   0   0
+            1   1   0   1   1
+            1   1   1   0   1
+            1   1   1   1   0
+</pre>
+<p><strong class="q-part">(a)</strong> Write the Boolean logic expression that corresponds to the given truth table as the</p>
+<p>sum‑of‑products.</p>
+<p>X =   ______</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> Complete the Karnaugh map (K‑map) for the given truth table.</p>
+<pre class="q-code">
+            AB
+            CD
+            00   01   11   10
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Draw loop(s) around appropriate group(s) in the K‑map to produce an optimal sum‑of‑products.</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(d)</strong> Write the Boolean logic expression from your answer to part (c) as the simplified</p>
+<p>sum‑of‑products.</p>
+<p>X =   ______</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_32_Q6" placeholder="Nhập bài làm của bạn cho 9618_w24_32_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">Three marks for all eight correct products and no additional products<br>Two marks for five, six or seven correct products<br>One mark for three or four correct products<br>(X =) A. B. C. D + A. B. C. D + A. B. C. D. + A. B. C. D + A. B. C. D + A. B. C. D + A. B. C. D + A. B. C. D</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Two marks if no errors present<br>One mark if one error present<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>0<br>0<br>0<br>0<br>01<br>1<br>1<br>1<br>1<br>11<br>0<br>0<br>0<br>0<br>10<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">One mark for each correct loop (Max 2)<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>0<br>0<br>0<br>0<br>01<br>1<br>1<br>1<br>1<br>11<br>0<br>0<br>0<br>0<br>10<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(d)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>MP1 Any correct relevant Boolean term<br>MP2 Boolean terms with correct operator + and no other terms present<br>(X =) C. D + C. D // C. D. + C. D</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 15</span>
+      <span class="q-src">9618_w24_32 • Q9 (October/November 2024 • P32)</span>
+      <span class="q-marks">[5 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_32.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> The kernel is the central component of an Operating System (OS).</p>
+<p>Outline how the kernel of an OS acts as an interrupt handler.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> (i) State what is meant by the term multi‑tasking in an Operating System.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Describe how multi‑tasking is implemented in an Operating System.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_32_Q9" placeholder="Nhập bài làm của bạn cho 9618_w24_32_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 the kernel receives a signal when an interrupt is generated<br>MP2 the kernel checks the priority and reviews the status/priority of the current interrupts<br>MP3 system enters kernel mode if the type of interrupt is of higher priority than the current process<br>MP4 the kernel consults the interrupt dispatch table / IDT<br>MP5 … and saves the state of the interrupted process / contents of the registers on the kernel stack<br>MP6 the kernel restores the process state e.g. contents of registers once the interrupt is serviced</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)(i)</td><td class="ms-ans">One mark per mark point (Max 1)<br>MP1 multi-tasking allows computers to carry out / seem to carry out more than one process at a time</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(b)(ii)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 processor time/common hardware and resources is/are shared between tasks<br>MP2 scheduling is used to decide on the processes to be carried out to ensure multi-tasking operates correctly / efficiently<br>/ without clashes<br>MP3 one task of a higher priority can interrupt another task that is currently running</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 16</span>
+      <span class="q-src">9618_w24_33 • Q7 (October/November 2024 • P33)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_33.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The truth table for a logic circuit is shown.</p>
+<pre class="q-code">
+            INPUT   OUTPUT
+            A   B   C   D   T
+            0   0   0   0   0
+            0   0   0   1   1
+            0   0   1   0   0
+            0   0   1   1   1
+            0   1   0   0   0
+            0   1   0   1   0
+            0   1   1   0   0
+            0   1   1   1   0
+            1   0   0   0   0
+            1   0   0   1   1
+            1   0   1   0   0
+            1   0   1   1   1
+            1   1   0   0   0
+            1   1   0   1   1
+            1   1   1   0   0
+            1   1   1   1   1
+</pre>
+<p><strong class="q-part">(a)</strong> Write the Boolean logic expression that corresponds to the given truth table as the</p>
+<p>sum-of-products.</p>
+<p>T =   ______</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> Complete the Karnaugh map (K-map) for the given truth table.</p>
+<pre class="q-code">
+            AB
+            CD
+            00   01   11   10
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal sum-of-products.</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(d)</strong> (i) Write the Boolean logic expression from your answer to part (c) as the simplified</p>
+<pre class="q-code">
+    sum-of-products.
+    T =  ______ 
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Use Boolean algebra to write your answer to part (d)(i) in its simplest form.</p>
+<pre class="q-code">
+    T =   ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_33_Q7" placeholder="Nhập bài làm của bạn cho 9618_w24_33_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark for every two correct products (Max 3)<br>(T =) A. B. C. D + A. B. C. D + A. B. C. D + A. B. C. D + A. B. C. D + A. B. C. D</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Two marks if no errors present<br>One mark if one error present<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>0<br>0<br>0<br>0<br>01<br>1<br>0<br>1<br>1<br>11<br>1<br>0<br>1<br>1<br>10<br>0<br>0<br>0<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark for each correct loop (Max 2)<br>AB<br>CD<br>00<br>01<br>11<br>10<br>00<br>0<br>0<br>0<br>0<br>01<br>1<br>0<br>1<br>1<br>11<br>1<br>0<br>1<br>1<br>10<br>0<br>0<br>0<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(d)(i)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>•<br>Any correct Boolean term<br>•<br>Boolean terms and operator correct and no other terms present<br>(T =) A. D + B. D // B. D. + A. D</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(d)(ii)</td><td class="ms-ans">One mark for simplest form (Max 1)<br>(T =) D. (A. B)</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 17</span>
+      <span class="q-src">9618_s23_31 • Q7 (May/June 2023 • P31)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_31.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Complete the Karnaugh map (K-map) for the following Boolean expression.</p>
+<pre class="q-code">
+      Z = A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D
+            AB
+            00   01   11   10
+            CD
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal</p>
+<p>sum-of-products.   <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> Write the Boolean logic expression from your answer to part (b) as a simplified</p>
+<p>sum-of-products.</p>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(d)</strong> Use Boolean algebra to give your answer to part (c) in its simplest form.</p>
+<p>Z =   ______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_31_Q7" placeholder="Nhập bài làm của bạn cho 9618_s23_31_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">Two marks if no errors present<br>One mark if one error present</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark for each correct loop (Max 2)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>•<br>Any correct Boolean term<br>•<br>Boolean terms and operator correct and no other terms present<br>(Z =) AC + BC</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(d)</td><td class="ms-ans">One mark for simplest form (Max 1)<br>(Z =) C (A + B)</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 18</span>
+      <span class="q-src">9618_s23_32 • Q9 (May/June 2023 • P32)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_32.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>This truth table represents a logic circuit.</p>
+<pre class="q-code">
+            INPUT   OUTPUT
+            A   B   C   D   Z
+            0   0   0   0   1
+            0   0   0   1   1
+            0   0   1   0   1
+            0   0   1   1   1
+            0   1   0   0   0
+            0   1   0   1   0
+            0   1   1   0   1
+            0   1   1   1   1
+            1   0   0   0   0
+            1   0   0   1   0
+            1   0   1   0   0
+            1   0   1   1   0
+            1   1   0   0   0
+            1   1   0   1   0
+            1   1   1   0   0
+            1   1   1   1   0
+</pre>
+<p><strong class="q-part">(a)</strong> Write the Boolean logic expression that corresponds to the given truth table as the</p>
+<p>sum‑of‑products.</p>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> Complete the Karnaugh map (K‑map) for the given truth table.</p>
+<pre class="q-code">
+            AB
+            CD   00   01   11   10
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> Draw loop(s) around appropriate group(s) in the K‑map to produce an optimal sum‑of‑products.</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(d)</strong> Write the Boolean logic expression from your answer to part (c) as a simplified</p>
+<p>sum‑of‑products.</p>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(e)</strong> Use Boolean algebra to give your answer to part (d) in its simplest form.</p>
+<p>Z =   ______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_32_Q9" placeholder="Nhập bài làm của bạn cho 9618_s23_32_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark for every two correct products (Max 3)<br>(Z =) ABCD + ABCD + ABCD + ABCD + ABCD + ABCD</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">Two marks if no errors present<br>One mark if one error present</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(c)</td><td class="ms-ans">One mark for each correct loop (Max 2)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(d)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>• Any correct Boolean term<br>• Boolean terms and operator correct and no other terms present<br>(Z =) AB + AC</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(e)</td><td class="ms-ans">One mark for simplest form (Max 1)<br>(Z =) A (B + C)</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 19</span>
+      <span class="q-src">9618_s23_33 • Q7 (May/June 2023 • P33)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_33.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Complete the Karnaugh map (K-map) for the following Boolean expression.</p>
+<pre class="q-code">
+      Z = A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D
+            AB
+            00   01   11   10
+            CD
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal</p>
+<p>sum-of-products.   <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> Write the Boolean logic expression from your answer to part (b) as a simplified</p>
+<p>sum-of-products.</p>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(d)</strong> Use Boolean algebra to give your answer to part (c) in its simplest form.</p>
+<p>Z =   ______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_33_Q7" placeholder="Nhập bài làm của bạn cho 9618_s23_33_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">Two marks if no errors present<br>One mark if one error present</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark for each correct loop (Max 2)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>•<br>Any correct Boolean term<br>•<br>Boolean terms and operator correct and no other terms present<br>(Z =) AC + BC</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(d)</td><td class="ms-ans">One mark for simplest form (Max 1)<br>(Z =) C (A + B)</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 20</span>
+      <span class="q-src">9618_w23_31 • Q6 (October/November 2023 • P31)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_31.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>This diagram represents a logic circuit.</p>
+<pre class="q-code">
+    A
+    B
+            Z
+    C
+    D
+</pre>
+<p><strong class="q-part">(a)</strong> Complete the truth table for the given logic circuit.</p>
+<pre class="q-code">
+            Working space
+    A   B   C   D   Z
+    0   0   0   0
+    0   0   0   1
+    0   0   1   0
+    0   0   1   1
+    0   1   0   0
+    0   1   0   1
+    0   1   1   0
+    0   1   1   1
+    1   0   0   0
+    1   0   0   1
+    1   0   1   0
+    1   0   1   1
+    1   1   0   0
+    1   1   0   1
+    1   1   1   0
+    1   1   1   1
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Simplify the given Boolean expression using Boolean algebra.</p>
+<p>Show your working.</p>
+<p>Y = A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_31_Q6" placeholder="Nhập bài làm của bạn cho 9618_w23_31_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for every shaded block of rows for column Z correct (Max 3)<br>A<br>B<br>C<br>D<br>Z<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>0</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for correct working from points (Max 2), for example:<br>(Y =) A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D<br>(Y =) A.D.(B.C + B.C + B.C + B.C)<br>(Y =) A.D.(B.(C + C) + B.(C + C))<br>(Y =) A.D.(B.(1) + B.(1))<br>(Y =) A.D.(B + B)<br>(Y =) A.D.(1)<br>One mark for correct answer<br>(Y =) A.D</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 21</span>
+      <span class="q-src">9618_w23_32 • Q7 (October/November 2023 • P32)</span>
+      <span class="q-marks">[5 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_32.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> This logic circuit represents the Boolean expression: X = A + B + C</p>
+<pre class="q-code">
+            A
+            X
+            B
+            C
+</pre>
+<p>Complete this truth table for the given logic circuit.</p>
+<pre class="q-code">
+            A   B   C   X
+            0   0   0
+            0   0   1
+            0   1   0
+            0   1   1
+            1   0   0
+            1   0   1
+            1   1   0
+            1   1   1
+            [1]
+</pre>
+<p><strong class="q-part">(b)</strong> Apply De Morgan’s laws to the expression: X = A + B + C</p>
+<p>X =   ______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Simplify the following expression using Boolean algebra.</p>
+<p>Show all the stages in your simplification.</p>
+<p>T = X.Y.Z + X.Y.Z + X</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_32_Q7" placeholder="Nhập bài làm của bạn cho 9618_w23_32_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">A<br>B<br>C<br>X<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>0</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">X= A.B.C</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">(Max 2) for correct working from points shown<br>(T =) X.Y.Z + X.Y.Z + X<br>Distributive law<br>(T=) X.Z.(Y + Y) + X<br>Complement law<br>(T=) X.Z.(1) + X<br>Identity law<br>(T=) X.Z + X<br>Redundancy law (to get final answer)<br>One mark for correct answer<br>(T=) X + Z</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 22</span>
+      <span class="q-src">9618_w23_33 • Q6 (October/November 2023 • P33)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_33.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>This diagram represents a logic circuit.</p>
+<pre class="q-code">
+    A
+    B
+            Z
+    C
+    D
+</pre>
+<p><strong class="q-part">(a)</strong> Complete the truth table for the given logic circuit.</p>
+<pre class="q-code">
+            Working space
+    A   B   C   D   Z
+    0   0   0   0
+    0   0   0   1
+    0   0   1   0
+    0   0   1   1
+    0   1   0   0
+    0   1   0   1
+    0   1   1   0
+    0   1   1   1
+    1   0   0   0
+    1   0   0   1
+    1   0   1   0
+    1   0   1   1
+    1   1   0   0
+    1   1   0   1
+    1   1   1   0
+    1   1   1   1
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Simplify the given Boolean expression using Boolean algebra.</p>
+<p>Show your working.</p>
+<p>Y = A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_33_Q6" placeholder="Nhập bài làm của bạn cho 9618_w23_33_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for every shaded block of rows for column Z correct (Max 3)<br>A<br>B<br>C<br>D<br>Z<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>0</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for correct working from points (Max 2), for example:<br>(Y =) A.B.C.D + A.B.C.D + A.B.C.D + A.B.C.D<br>(Y =) A.D.(B.C + B.C + B.C + B.C)<br>(Y =) A.D.(B.(C + C) + B.(C + C))<br>(Y =) A.D.(B.(1) + B.(1))<br>(Y =) A.D.(B + B)<br>(Y =) A.D.(1)<br>One mark for correct answer<br>(Y =) A.D</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 23</span>
+      <span class="q-src">9618_w22_31 • Q7 (October/November 2022 • P31)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_31.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Complete the Karnaugh map (K-map) for the Boolean expression.</p>
+<pre class="q-code">
+    Z = ¯A. B. ¯C. ¯D + ¯A. B. ¯C. D + A. B. ¯C. ¯D + A. B. ¯C. D + A. ¯B. ¯C. ¯D + A. ¯B. ¯C. D
+            AB
+            00   01   11   10
+            CD
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal</p>
+<p>sum-of-products.   <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong>  Write the Boolean expression from your answer to part (b) as a simplified sum-of-products.</p>
+<p>Use Boolean algebra to give your answer in its simplest form.</p>
+<p>Simplified sum-of-products</p>
+<p>Z =   ______</p>
+<p>Simplest form</p>
+<p>Z =   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_31_Q7" placeholder="Nhập bài làm của bạn cho 9618_w22_31_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">Two marks if no errors present<br>One mark if one error present<br>AB<br>00<br>01<br>11<br>10<br>CD<br>00<br>0<br>1<br>1<br>1<br>01<br>0<br>1<br>1<br>1<br>11<br>0<br>0<br>0<br>0<br>10<br>0<br>0<br>0<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark for correct loop (Max 2)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark for each point<br>•<br>Any correct Boolean term<br>•<br>Boolean terms and operator correct and no other terms present<br>_       _<br>(Z =) BC + AC<br>One mark for simplest form<br>_<br>(Z =) C (A + B)</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 24</span>
+      <span class="q-src">9618_w22_32 • Q8 (October/November 2022 • P32)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_32.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Draw a logic circuit for an SR flip-flop and label the inputs.</p>
+<pre class="q-code">
+            Q
+            Q¯
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> State the purpose of a flip-flop.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Simplify the following expression using Boolean algebra, including De Morgan’s laws.</p>
+<p>Show your working.</p>
+<pre class="q-code">
+            (A.B).(A.C).(B.D)
+</pre>
+<p>Working   ______</p>
+<p>Answer   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_32_Q8" placeholder="Nhập bài làm của bạn cho 9618_w22_32_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for each point (Max 4)<br>•<br>One correct NAND or NOR gate with two separate inputs and one output<br>•<br>Second correct logic gate of same type as first with two separate inputs and one output<br>•<br>Correct connections between logic gates<br>•<br>Correctly labelled inputs<br>Example answers:<br>S/Set<br>R/Reset</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">8(a)</td><td class="ms-ans">Or<br>R/Reset<br>S/Set</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">To store a binary digit / (single) bit.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">One mark for each point (Max 3)<br>•<br>Correct application of De Morgan’s Law<br>•<br>Correct application of Double Negation Law or Distributive Law<br>•<br>Correct answer<br>(A.B).(A.C).(B.D)<br>(A.B) + (A.C) + (B.D) [1]<br>_  _       _<br>(A.B) + (A.C) + (B.D) [1]<br>_    _<br>A. (B + C) + B.D [1]</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 25</span>
+      <span class="q-src">9618_w22_33 • Q7 (October/November 2022 • P33)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_33.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Complete the Karnaugh map (K-map) for the Boolean expression.</p>
+<pre class="q-code">
+    Z = ¯A. B. ¯C. ¯D + ¯A. B. ¯C. D + A. B. ¯C. ¯D + A. B. ¯C. D + A. ¯B. ¯C. ¯D + A. ¯B. ¯C. D
+            AB
+            00   01   11   10
+            CD
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Draw loop(s) around appropriate group(s) in the K-map to produce an optimal</p>
+<p>sum-of-products.   <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong>  Write the Boolean expression from your answer to part (b) as a simplified sum-of-products.</p>
+<p>Use Boolean algebra to give your answer in its simplest form.</p>
+<p>Simplified sum-of-products</p>
+<p>Z =   ______</p>
+<p>Simplest form</p>
+<p>Z =   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_33_Q7" placeholder="Nhập bài làm của bạn cho 9618_w22_33_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">Two marks if no errors present<br>One mark if one error present<br>AB<br>00<br>01<br>11<br>10<br>CD<br>00<br>0<br>1<br>1<br>1<br>01<br>0<br>1<br>1<br>1<br>11<br>0<br>0<br>0<br>0<br>10<br>0<br>0<br>0<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark for correct loop (Max 2)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark for each point<br>•<br>Any correct Boolean term<br>•<br>Boolean terms and operator correct and no other terms present<br>_       _<br>(Z =) BC + AC<br>One mark for simplest form<br>_<br>(Z =) C (A + B)</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 26</span>
+      <span class="q-src">9618_s21_31 • Q7 (May/June 2021 • P31)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.9)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_31.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The diagram shows a logic circuit.</p>
+<pre class="q-code">
+      A   P
+            Y
+      B
+            R
+      C
+            Z
+            Q
+</pre>
+<p><strong class="q-part">(a)</strong>  Complete the truth table for the given logic circuit. Show your working.</p>
+<pre class="q-code">
+            Inputs   Working space   Outputs
+        A   B   C   P   Q   R   Y   Z
+        0   0   0
+        0   0   1
+        0   1   0
+        0   1   1
+        1   0   0
+        1   0   1
+        1   1   0
+        1   1   1
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> State the name of the logic circuit.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong>  Write the Boolean expressions for the two outputs Y and Z in the truth table as</p>
+<p>sum-of-products and state the purpose of each output.</p>
+<p>Y =   ______</p>
+<p>Purpose   ______</p>
+<p>Z =   ______</p>
+<p>Purpose   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_31_Q7" placeholder="Nhập bài làm của bạn cho 9618_s21_31_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark for working, (all three columns P, Q and R)<br>One mark for each correct column Y, Z<br>A<br>B<br>C<br>P<br>Q<br>R<br>Y<br>Z<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Full adder</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark for each point<br>_ _     _   _     _ _<br>Y = A B C + A B C + A B C + A B C<br>Purpose: Sum bit<br>_         _         _<br>Z = A B C + A B C + A B C + A B C<br>Purpose: Carry output</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 27</span>
+      <span class="q-src">9618_s21_32 • Q7 (May/June 2021 • P32)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.9)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_32.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The diagram shows a logic circuit.</p>
+<pre class="q-code">
+      A   P
+            Y
+      B
+            R
+      C
+            Z
+            Q
+</pre>
+<p><strong class="q-part">(a)</strong>  Complete the truth table for the given logic circuit. Show your working.</p>
+<pre class="q-code">
+            Inputs   Working space   Outputs
+        A   B   C   P   Q   R   Y   Z
+        0   0   0
+        0   0   1
+        0   1   0
+        0   1   1
+        1   0   0
+        1   0   1
+        1   1   0
+        1   1   1
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> State the name of the logic circuit.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong>  Write the Boolean expressions for the two outputs Y and Z in the truth table as</p>
+<p>sum-of-products and state the purpose of each output.</p>
+<p>Y =   ______</p>
+<p>Purpose   ______</p>
+<p>Z =   ______</p>
+<p>Purpose   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_32_Q7" placeholder="Nhập bài làm của bạn cho 9618_s21_32_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark for working, (all three columns P, Q and R)<br>One mark for each correct column Y, Z<br>A<br>B<br>C<br>P<br>Q<br>R<br>Y<br>Z<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Full adder</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark for each point<br>_ _     _   _     _ _<br>Y = A B C + A B C + A B C + A B C<br>Purpose: Sum bit<br>_         _         _<br>Z = A B C + A B C + A B C + A B C<br>Purpose: Carry output</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 28</span>
+      <span class="q-src">9618_s21_33 • Q7 (May/June 2021 • P33)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.9)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_33.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The diagram shows a logic circuit.</p>
+<pre class="q-code">
+      A   P
+            Y
+      B
+            R
+      C
+            Z
+            Q
+</pre>
+<p><strong class="q-part">(a)</strong>  Complete the truth table for the given logic circuit. Show your working.</p>
+<pre class="q-code">
+            Inputs   Working space   Outputs
+        A   B   C   P   Q   R   Y   Z
+        0   0   0
+        0   0   1
+        0   1   0
+        0   1   1
+        1   0   0
+        1   0   1
+        1   1   0
+        1   1   1
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> State the name of the logic circuit.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong>  Write the Boolean expressions for the two outputs Y and Z in the truth table as</p>
+<p>sum-of-products and state the purpose of each output.</p>
+<p>Y =   ______</p>
+<p>Purpose   ______</p>
+<p>Z =   ______</p>
+<p>Purpose   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_33_Q7" placeholder="Nhập bài làm của bạn cho 9618_s21_33_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark for working, (all three columns P, Q and R)<br>One mark for each correct column Y, Z<br>A<br>B<br>C<br>P<br>Q<br>R<br>Y<br>Z<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Full adder</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark for each point<br>_ _     _   _     _ _<br>Y = A B C + A B C + A B C + A B C<br>Purpose: Sum bit<br>_         _         _<br>Z = A B C + A B C + A B C + A B C<br>Purpose: Carry output</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 29</span>
+      <span class="q-src">9618_w21_31 • Q7 (October/November 2021 • P31)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_31.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Write the Boolean expression that corresponds to the given truth table as a sum-of-products.</p>
+<pre class="q-code">
+            INPUT   OUTPUT
+            A   B   C   D   Z
+            0   0   0   0   0
+            0   0   0   1   0
+            0   0   1   0   0
+            0   0   1   1   0
+            0   1   0   0   0
+            0   1   0   1   0
+            0   1   1   0   0
+            0   1   1   1   0
+            1   0   0   0   0
+            1   0   0   1   1
+            1   0   1   0   0
+            1   0   1   1   1
+            1   1   0   0   1
+            1   1   0   1   1
+            1   1   1   0   1
+            1   1   1   1   1
+</pre>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> (i) Complete the Karnaugh map (K-map) for the given truth table.</p>
+<pre class="q-code">
+            AB
+            00   01   11   10
+            CD
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Draw loop(s) around appropriate group(s) of 1s in the K-map to produce an optimal</p>
+<pre class="q-code">
+    sum-of-products.   [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Write the Boolean expression from your answer to part b(ii) as a simplified</p>
+<pre class="q-code">
+    sum-of-products.
+    Z =   ______ 
+     ______  [2]
+</pre>
+<p><strong class="q-part">(iv)</strong> Write the simplified Boolean expression for your answer to part b(iii).</p>
+<pre class="q-code">
+    Z =   ______ 
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_31_Q7" placeholder="Nhập bài làm của bạn cho 9618_w21_31_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark per two correct products (Max 3)<br>_  _            _                   _  _           _<br>(Z =) A B C D + A B C D + A B C D + A B C D +<br>_<br>A B C D + A B C D</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">One mark for every two correct rows or columns (Max 2)<br>AB<br>00<br>01<br>11<br>10<br>00<br>0<br>0<br>1<br>0<br>01<br>0<br>0<br>1<br>1<br>CD<br>11<br>0<br>0<br>1<br>1<br>10<br>0<br>0<br>1<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">One mark for correct loop (Max 2)<br>AB<br>00<br>01<br>11<br>10<br>0<br>1<br>00<br>0<br>0<br>01<br>0<br>0<br>1<br>1<br>CD<br>11<br>0<br>0<br>1<br>1<br>01<br>0<br>0<br>1<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(iii)</td><td class="ms-ans">One mark per correct marking point (Max 2)<br>•<br>A B // A D<br>•<br>+ A D // + A B<br>(Z =) A B + A D // A D + A B</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(iv)</td><td class="ms-ans">(Z =) A (B + D) // A (D + B)</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="10">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 30</span>
+      <span class="q-src">9618_w21_32 • Q7 (October/November 2021 • P32)</span>
+      <span class="q-marks">[10 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_32.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Write the Boolean expression that corresponds to the given truth table as a sum-of-products.</p>
+<pre class="q-code">
+            INPUT   OUTPUT
+            A   B   C   D   Z
+            0   0   0   0   0
+            0   0   0   1   0
+            0   0   1   0   0
+            0   0   1   1   0
+            0   1   0   0   0
+            0   1   0   1   0
+            0   1   1   0   0
+            0   1   1   1   0
+            1   0   0   0   0
+            1   0   0   1   1
+            1   0   1   0   0
+            1   0   1   1   1
+            1   1   0   0   1
+            1   1   0   1   1
+            1   1   1   0   1
+            1   1   1   1   1
+</pre>
+<p>Z =   ______</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> (i) Complete the Karnaugh map (K-map) for the given truth table.</p>
+<pre class="q-code">
+            AB
+            00   01   11   10
+            CD
+            00
+            01
+            11
+            10
+            [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Draw loop(s) around appropriate group(s) of 1s in the K-map to produce an optimal</p>
+<pre class="q-code">
+    sum-of-products.   [2]
+</pre>
+<p><strong class="q-part">(iii)</strong> Write the Boolean expression from your answer to part b(ii) as a simplified</p>
+<pre class="q-code">
+    sum-of-products.
+    Z =   ______ 
+     ______  [2]
+</pre>
+<p><strong class="q-part">(iv)</strong> Write the simplified Boolean expression for your answer to part b(iii).</p>
+<pre class="q-code">
+    Z =   ______ 
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_32_Q7" placeholder="Nhập bài làm của bạn cho 9618_w21_32_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 10 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark per two correct products (Max 3)<br>_  _            _                   _  _           _<br>(Z =) A B C D + A B C D + A B C D + A B C D +<br>_<br>A B C D + A B C D</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">One mark for every two correct rows or columns (Max 2)<br>AB<br>00<br>01<br>11<br>10<br>00<br>0<br>0<br>1<br>0<br>01<br>0<br>0<br>1<br>1<br>CD<br>11<br>0<br>0<br>1<br>1<br>10<br>0<br>0<br>1<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">One mark for correct loop (Max 2)<br>AB<br>00<br>01<br>11<br>10<br>0<br>1<br>00<br>0<br>0<br>01<br>0<br>0<br>1<br>1<br>CD<br>11<br>0<br>0<br>1<br>1<br>01<br>0<br>0<br>1<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(iii)</td><td class="ms-ans">One mark per correct marking point (Max 2)<br>•<br>A B // A D<br>•<br>+ A D // + A B<br>(Z =) A B + A D // A D + A B</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(iv)</td><td class="ms-ans">(Z =) A (B + D) // A (D + B)</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    btn.textContent = '▶ Tiếp tục';
+  } else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('examTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('examTimer').textContent = '00:00:00';
+  const btn = document.getElementById('timerToggleBtn');
+  if (btn) btn.textContent = '▶ Bấm giờ';
+}
+
+function toggleMs(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.q-drawer-wrap').forEach(() => {});
+  document.querySelectorAll('.ms-drawer').forEach(d => {
+    if (allMsVisible) d.classList.add('open');
+    else d.classList.remove('open');
+  });
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    b.textContent = allMsVisible ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Mark Scheme' : '👁️ Hiện toàn bộ Mark Scheme';
+}
+
+function filterQuestions() {
+  const yr = document.getElementById('yearFilter').value;
+  const pp = document.getElementById('paperFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  let shown = 0, totalShownMarks = 0;
+  const cards = document.querySelectorAll('.q-card');
+  cards.forEach(c => {
+    const cy = c.getAttribute('data-year');
+    const cp = c.getAttribute('data-paper');
+    const txt = c.textContent.toLowerCase();
+    const okY = (yr === 'ALL' || cy === yr);
+    const okP = (pp === 'ALL' || cp === pp);
+    const okK = (!kw || txt.includes(kw));
+    if (okY && okP && okK) {
+      c.style.display = '';
+      shown++;
+      totalShownMarks += parseInt(c.getAttribute('data-marks') || '0', 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} câu hỏi (${totalShownMarks} marks)`;
+}
+
+function setupAutosave(chNum) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = `cs9618_ch${chNum}_` + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => {
+      localStorage.setItem(key, ta.value);
+    });
+  });
+}
+
+function exportSubmission(chNum, chTitle) {
+  const lines = [
+    `CAMBRIDGE 9618 — CHAPTER ${String(chNum).padStart(2, '0')} EXAM SUBMISSION`,
+    `Topic: ${chTitle}`,
+    `Elapsed Time: ${document.getElementById('examTimer').textContent}`,
+    `Exported: ${new Date().toLocaleString()}`,
+    '='.repeat(68),
+    ''
+  ];
+  let answered = 0;
+  document.querySelectorAll('.q-card').forEach(c => {
+    const qid = c.querySelector('.q-textarea').getAttribute('data-qid');
+    const val = c.querySelector('.q-textarea').value.trim();
+    const mk = c.getAttribute('data-marks');
+    if (val) {
+      answered++;
+      lines.push(`[${qid}] (${mk} marks)`);
+      lines.push(val);
+      lines.push('-'.repeat(40));
+    }
+  });
+  if (answered === 0) {
+    alert('Bạn chưa nhập câu trả lời nào trong trang này.');
+    return;
+  }
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Chapter${String(chNum).padStart(2, '0')}_Submission.txt`;
+  a.click();
+}
+
+setupAutosave(19);
+</script>
+</body>
+</html>

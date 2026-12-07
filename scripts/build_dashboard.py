@@ -1,9 +1,14 @@
 import json
 import os
+import sys
 import unicodedata
 import urllib.parse
 
-WORKSPACE = "/Users/admin/Desktop/ComputerScience"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+WORKSPACE = os.path.dirname(SCRIPT_DIR)
+sys.path.insert(0, SCRIPT_DIR)
+
+from chapters_meta import CHAPTERS, rev_filename, exam_filename
 
 
 def find_actual_file(rel_path: str) -> str:
@@ -74,36 +79,69 @@ chapter_reviews = [
     {"ch": "Ch 27", "num": 27, "paper": "P4", "level": "A Level", "score": "Mới bàn giao", "title": "Object-Oriented Programming (OOP)", "vi": "Encapsulation, UML Class Diagrams, Inheritance (IS-A), Polymorphism & Overriding, Garbage Collection & Containment (HAS-A)", "href": url_for("chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html"), "pdf": url_for("book/chapter27.pdf")},
 ]
 
-revisions = [
-    {"cat": "chapter", "paper": "P1", "tag": "Chapters 1 & 2", "title": "Master Revision: Information Rep & Networking", "desc": "Tổng hợp cô đọng từ khóa barem, bảng đổi cơ số nhanh, Nyquist, CSMA/CD, IPv4/IPv6 & bài tập phản xạ.", "href": url_for("revisions/Master_Revision_Chapter1_2.html"), "format": "HTML Interactive"},
-    {"cat": "chapter", "paper": "P1", "tag": "Chapters 3 & 4", "title": "Master Revision: Hardware & Logic Circuits", "desc": "Bảng đối chiếu DRAM/SRAM, NAND/NOR Flash, Laser Optical, 6 cổng Logic & mẹo kiểm tra nhanh Truth Table.", "href": url_for("revisions/Master_Revision_Chapter3_4.html"), "format": "HTML Interactive"},
-    {"cat": "chapter", "paper": "P1", "tag": "Chapters 5 & 6", "title": "Master Revision: Processor & Assembly Language", "desc": "Chu trình Fetch-Execute RTN từng bước, xử lý ngắt ISR trên Stack, Two-Pass Assembler & 5 chế độ định địa chỉ.", "href": url_for("revisions/Master_Revision_Chapter5_6.html"), "format": "HTML Interactive"},
-    {"cat": "chapter", "paper": "P1", "tag": "Chapters 7 & 8", "title": "Master Revision: System Software & Data Security", "desc": "Quản lý bộ nhớ/tiến trình OS, DLL, Compiler vs Interpreter, Firewall, Mã hóa & kiểm lỗi Parity/Checksum.", "href": url_for("revisions/Master_Revision_Chapter7_8.html"), "format": "HTML Interactive"},
-    {"cat": "chapter", "paper": "P1", "tag": "Chapters 9 & 10", "title": "Master Revision: Ethics, Licensing & Databases", "desc": "8 nguyên tắc đạo đức ACM/IEEE, 4 loại bản quyền phần mềm, chuẩn hóa CSDL 1NF–3NF & cẩm nang truy vấn SQL.", "href": url_for("revisions/Master_Revision_Chapter9_10.html"), "format": "HTML Interactive"},
-    {"cat": "chapter", "paper": "P2", "tag": "Chapters 11 & 12", "title": "Master Revision: Algorithm Design & Modularity", "desc": "Abstraction, Decomposition, Stepwise Refinement, Structure Charts & truyền tham số BYVAL / BYREF.", "href": url_for("revisions/Master_Revision_Chapter11_12.html"), "format": "HTML Interactive"},
-    {"cat": "chapter", "paper": "P2", "tag": "Chapters 12 & 13", "title": "Master Revision: Subroutines, Arrays, Files & ADTs", "desc": "Khung code chuẩn Cambridge cho Record TYPE, duyệt mảng 2D, đọc/ghi File tuần tự và Stack/Queue.", "href": url_for("revisions/Master_Revision_Chapter12_13.html"), "format": "HTML Interactive"},
-    {"cat": "chapter", "paper": "P2", "tag": "Chapters 14 & 15", "title": "Master Revision: String Ops, PDLC & Software Testing", "desc": "Bảng hàm xử lý chuỗi, DIV/MOD, mô hình Waterfall/Iterative/RAD, phân loại lỗi, Stub/Walkthrough & Bảo trì.", "href": url_for("revisions/Master_Revision_Chapter14_15.html"), "format": "HTML Interactive"},
-    {"cat": "chapter", "paper": "P3", "tag": "Chapters 16 & 17", "title": "Master Revision: Floating-Point, Files & TCP/IP", "desc": "Chuẩn hóa số thực 2's Comp, bẫy Overflow/Underflow, Hashing collisions, TCP/IP 4 tầng & BitTorrent P2P + Flashcards.", "href": url_for("revisions/Master_Revision_Chapter16_17.html"), "format": "HTML + Flashcards"},
-    {"cat": "chapter", "paper": "P3", "tag": "Chapters 18 & 19", "title": "Master Revision: RISC/CISC, Pipelining, Flip-Flops & K-Maps", "desc": "Sơ đồ vi xử lý & mạch cộng SVG, bảng trạng thái SR vs JK Flip-Flop, rút gọn K-map 4 biến & bẫy Static Hazard.", "href": url_for("revisions/Master_Revision_Chapter18_19.html"), "format": "HTML + Flashcards"},
-    {"cat": "chapter", "paper": "P3", "tag": "Chapters 20 & 21", "title": "Master Revision: OS Kernel, RPN, PKI & Quantum QKD", "desc": "Cẩm nang 5 Tab: Paging vs Segmentation, chuyển đổi biểu thức RPN bằng Stack, chữ ký số, TLS Handshake & QKD.", "href": url_for("revisions/Master_Revision_Chapter20_21.html"), "format": "HTML 5-Tab"},
-    {"cat": "chapter", "paper": "P3", "tag": "Chapters 22 & 23", "title": "Master Revision: AI Search (Dijkstra/A*), ML & ADTs", "desc": "Cẩm nang 5 Tab: Bản đồ tư duy AI & Thuật toán, Dijkstra vs A*, 3 nhánh ML, con trỏ Linked List/BST & Big O.", "href": url_for("revisions/Master_Revision_Chapter22_23.html"), "format": "HTML 5-Tab"},
-    {"cat": "chapter", "paper": "P4", "tag": "Chapters 24 & 25", "title": "Master Revision: Recursion & Programming Paradigms", "desc": "Cẩm nang 5 Tab: Blueprint Recursion (Base/General case, Call Stack), Ma trận 4 Paradigms, Bẫy giám khảo & Flashcards.", "href": url_for("revisions/Master_Revision_Chapter24_25.html"), "format": "HTML 5-Tab"},
-    {"cat": "chapter", "paper": "P4", "tag": "Chapters 26 & 27", "title": "Master Revision: File Processing, Exceptions & OOP", "desc": "Cẩm nang 5 Tab: Serial/Sequential/Random Files, TRY/EXCEPT/FINALLY, Encapsulation, Inheritance vs Containment & Flashcards.", "href": url_for("revisions/Master_Revision_Chapter26_27.html"), "format": "HTML 5-Tab"},
-    {"cat": "master", "paper": "P3", "tag": "Paper 3 Full Guide", "title": "Paper 3 Advanced Theory — Master Revision Guide", "desc": "Đại cẩm nang tổng hợp xuyên suốt toàn bộ chương trình A Level Paper 3 (Chapters 16–23) trước kỳ thi.", "href": url_for("revisions/Master_Revision_Paper3_Advanced_Theory.html"), "format": "Master Guide"},
+# Load per-chapter Question Bank stats
+qb_stats_path = os.path.join(WORKSPACE, "question_bank", "json", "questions_by_chapter.json")
+with open(qb_stats_path, encoding="utf-8") as f:
+    qb_stats = json.load(f)
 
-    # Interactive Practice Labs & Master Summaries
-    {"cat": "lab", "paper": "P1", "tag": "Paper 1 Master", "title": "Cẩm Nang Ôn Tập Toàn Diện Paper 1 (Ch 1–11)", "desc": "Tổng hợp trọn bộ lý thuyết cốt lõi Paper 1 thiết kế chuyên biệt bằng Tiếng Việt dễ tra cứu nhanh.", "href": url_for("practice/Cambridge_9618_Paper1_Master_Summary.html"), "format": "Master Summary"},
-    {"cat": "lab", "paper": "P1", "tag": "Oral Quiz & Flashcards", "title": "Bộ Câu Hỏi Kiểm Tra Miệng & Flashcards Paper 1", "desc": "Hệ thống câu hỏi vấn đáp lý thuyết thuần túy bám sát từng dòng Mark Scheme Cambridge các năm.", "href": url_for("practice/Cambridge_9618_Paper1_Theory_QnA_Flashcards.html"), "format": "Interactive Quiz"},
-    {"cat": "lab", "paper": "P2", "tag": "Paper 2 Master (VN)", "title": "Cẩm Nang Toàn Diện Paper 2 (Bản Tiếng Việt)", "desc": "Flowcharts SVG, PDLC, Testing, Structure Charts, bảng tra cứu hàm chuỗi và 8 khung thuật toán Pseudocode.", "href": url_for("practice/Cambridge_9618_Paper2_Master_Summary.html"), "format": "Master Summary"},
-    {"cat": "lab", "paper": "P2", "tag": "Paper 2 Master (EN)", "title": "Paper 2 Comprehensive Master Guide (100% English)", "desc": "Phiên bản học thuật 100% tiếng Anh chuẩn thuật ngữ phòng thi quốc tế cho toàn bộ Chapters 12–15.", "href": url_for("practice/Cambridge_9618_Paper2_Master_Summary_EN.html"), "format": "Academic EN"},
-    {"cat": "lab", "paper": "P2", "tag": "Pseudocode vs Python", "title": "Pseudocode Master Syntax Guide & Live Drills", "desc": "Đối chiếu song song cú pháp Cambridge Pseudocode và Python, phân tích bẫy cú pháp và bài tập tương tác.", "href": url_for("practice/Cambridge_9618_Pseudocode_Master_Syntax_Guide.html"), "format": "Interactive Lab"},
-    {"cat": "lab", "paper": "P2", "tag": "Structure Charts", "title": "Structure Charts Master Guide & Vector Visualizer", "desc": "Chuẩn hóa 5 ký hiệu Structure Chart (Open/Solid Circle, Selection diamond, Loop arc) và chuyển đổi sang code.", "href": url_for("practice/Cambridge_9618_Structure_Charts_Master_Guide.html"), "format": "Interactive Sim"},
-    {"cat": "lab", "paper": "P1", "tag": "SQL Sandbox", "title": "SQL DDL & DML Master Guide + Live SQL Sandbox", "desc": "Phân biệt DDL/DML, CREATE/ALTER, SELECT/GROUP BY/INNER JOIN kèm trình giả lập chạy thử SQL trực tiếp.", "href": url_for("practice/Cambridge_9618_SQL_DDL_DML_Master_Guide.html"), "format": "SQL Simulator"},
-    {"cat": "lab", "paper": "P1", "tag": "10 SQL Drills", "title": "10 Bài Luyện SQL Thực Chiến (5 DDL & 5 DML)", "desc": "10 bài tập viết câu lệnh SQL chấm tự động theo từng keyword của đáp án Cambridge Mark Scheme.", "href": url_for("practice/Cambridge_9618_SQL_10_Master_Drills.html"), "format": "Practice Drills"},
-    {"cat": "lab", "paper": "P1", "tag": "CPU & RAM Simulator", "title": "Assembly Language & Trace Table Simulator", "desc": "Mô phỏng trực quan CPU/RAM chạy từng dòng lệnh LDM, LDD, LDI, LDX, CMI và hướng dẫn điền Trace Table.", "href": url_for("practice/Cambridge_9618_Assembly_Trace_Table_Master_Guide.html"), "format": "CPU Simulator"},
-    {"cat": "lab", "paper": "ALL", "tag": "Keywords Quiz", "title": "Master Flashcard & Mark Scheme Quiz System", "desc": "Hệ thống thẻ lật thông minh rèn phản xạ từ khóa ăn điểm tuyệt đối theo barem chấm thi Cambridge.", "href": url_for("CAMBRIDGE_9618_FLASHCARD_QUIZ_SYSTEM.html"), "format": "Flashcard App"},
-    {"cat": "lab", "paper": "ALL", "tag": "Barem Keywords", "title": "Cẩm Nang Bí Kíp Từ Khóa Barem Cambridge 9618", "desc": "Tổng hợp các từ khóa bắt buộc phải có (Required Keywords) và từ cấm dùng (Banned Vague Words) khi làm bài.", "href": url_for("CAMBRIDGE_9618_STUDENT_MARK_SCHEME_GUIDE.html"), "format": "Barem Guide"},
-    {"cat": "pdf", "paper": "P1", "tag": "PDF & Markdown", "title": "Tài Liệu Revision PDF Chương 1 & Chương 2", "desc": "Bản PDF ôn tập và đáp án chi tiết cho Chapter 1 (Information Rep) & Chapter 2 (Networking).", "href": url_for("revisions/AS_Level_9618_Chapter1_Revision_and_Answers.pdf"), "href2": url_for("revisions/AS_Level_9618_Chapter2_Revision_and_Answers.pdf"), "format": "PDF Print"},
+revisions = []
+for ch in CHAPTERS:
+    revisions.append({
+        "ch": f"Ch {ch['num']:02d}",
+        "num": ch["num"],
+        "paper": ch["paper"],
+        "level": ch["level"],
+        "tag": f"Ch {ch['num']:02d} • {ch['paper']}",
+        "title": f"Chapter {ch['num']:02d} Revision: {ch['title']}",
+        "desc": ch["vi"],
+        "href": url_for(rev_filename(ch)),
+        "exam_href": url_for(exam_filename(ch)),
+        "review_href": url_for(ch["review"]),
+        "format": "4-Tab Light",
+    })
+
+chapter_exams = []
+for ch in CHAPTERS:
+    st = qb_stats.get(str(ch["num"]), {"count": 0, "marks": 0, "years": []})
+    chapter_exams.append({
+        "ch": f"Ch {ch['num']:02d}",
+        "num": ch["num"],
+        "paper": ch["paper"],
+        "level": ch["level"],
+        "code": f"QB-CH{ch['num']:02d}",
+        "title": f"Chapter {ch['num']:02d} Exam Bank: {ch['title']}",
+        "desc": ch["vi"],
+        "q_count": st["count"],
+        "marks": f"{st['marks']} Marks",
+        "q_label": f"{st['count']} câu (2021–2026)",
+        "href": url_for(exam_filename(ch)),
+        "rev_href": url_for(rev_filename(ch)),
+        "review_href": url_for(ch["review"]),
+    })
+
+labs = [
+    # Interactive Simulators (4)
+    {"cat": "sim", "paper": "P1", "tag": "SQL Sandbox", "title": "SQL DDL & DML Master Guide + Live SQL Sandbox", "desc": "Phân biệt DDL/DML, CREATE/ALTER, SELECT/GROUP BY/INNER JOIN kèm trình giả lập chạy thử SQL trực tiếp.", "href": url_for("practice/Cambridge_9618_SQL_DDL_DML_Master_Guide.html"), "format": "SQL Simulator"},
+    {"cat": "sim", "paper": "P1", "tag": "CPU & RAM Simulator", "title": "Assembly Language & Trace Table Simulator", "desc": "Mô phỏng trực quan CPU/RAM chạy từng dòng lệnh LDM, LDD, LDI, LDX, CMI và hướng dẫn điền Trace Table.", "href": url_for("practice/Cambridge_9618_Assembly_Trace_Table_Master_Guide.html"), "format": "CPU Simulator"},
+    {"cat": "sim", "paper": "P2", "tag": "Structure Charts", "title": "Structure Charts Master Guide & Vector Visualizer", "desc": "Chuẩn hóa 5 ký hiệu Structure Chart (Open/Solid Circle, Selection diamond, Loop arc) và chuyển đổi sang code.", "href": url_for("practice/Cambridge_9618_Structure_Charts_Master_Guide.html"), "format": "Interactive Sim"},
+    {"cat": "sim", "paper": "P2", "tag": "Pseudocode vs Python", "title": "Pseudocode Master Syntax Guide & Live Drills", "desc": "Đối chiếu song song cú pháp Cambridge Pseudocode và Python, phân tích bẫy cú pháp và bài tập tương tác.", "href": url_for("practice/Cambridge_9618_Pseudocode_Master_Syntax_Guide.html"), "format": "Interactive Lab"},
+
+    # Homework & Targeted Drills (3)
+    {"cat": "homework", "paper": "P1", "tag": "10 SQL Drills", "title": "10 Bài Luyện SQL Thực Chiến (5 DDL & 5 DML)", "desc": "10 bài tập viết câu lệnh SQL chấm tự động theo từng keyword của đáp án Cambridge Mark Scheme.", "href": url_for("practice/Cambridge_9618_SQL_10_Master_Drills.html"), "format": "Practice Drills"},
+    {"cat": "homework", "paper": "P1", "tag": "Assembly Workout", "title": "Special Thematic Workout: Assembly & Trace Tables", "desc": "Bài tập chuyên đề Assembly Language & Trace Table 60 Marks (kèm báo cáo chấm chi tiết 32.5/60).", "href": url_for("exam/Master_Exam_Assembly_and_Trace_Tables_Special_Workout.html"), "format": "Thematic Homework"},
+    {"cat": "homework", "paper": "P4", "tag": "Paper 4 Practical", "title": "Python Practical Learning Hub (9618/41 Drills)", "desc": "Trung tâm bài tập Python Paper 4: Bubble Sort, OOP, Binary Tree & File I/O kèm code starter/solution.", "href": url_for("python/index.html"), "format": "Python Coding Lab"},
+
+    # Flashcards & Barem Rules (3)
+    {"cat": "flashcard", "paper": "ALL", "tag": "Keywords Quiz", "title": "Master Flashcard & Mark Scheme Quiz System", "desc": "Hệ thống thẻ lật thông minh rèn phản xạ từ khóa ăn điểm tuyệt đối theo barem chấm thi Cambridge.", "href": url_for("CAMBRIDGE_9618_FLASHCARD_QUIZ_SYSTEM.html"), "format": "Flashcard App"},
+    {"cat": "flashcard", "paper": "P1", "tag": "Oral Quiz P1", "title": "Bộ Câu Hỏi Kiểm Tra Miệng & Flashcards Paper 1", "desc": "Hệ thống câu hỏi vấn đáp lý thuyết thuần túy bám sát từng dòng Mark Scheme Cambridge các năm.", "href": url_for("practice/Cambridge_9618_Paper1_Theory_QnA_Flashcards.html"), "format": "Interactive Quiz"},
+    {"cat": "flashcard", "paper": "ALL", "tag": "Barem Keywords", "title": "Cẩm Nang Bí Kíp Từ Khóa Barem Cambridge 9618", "desc": "Tổng hợp các từ khóa bắt buộc phải có (Required Keywords) và từ cấm dùng (Banned Vague Words) khi làm bài.", "href": url_for("CAMBRIDGE_9618_STUDENT_MARK_SCHEME_GUIDE.html"), "format": "Barem Guide"},
+
+    # Full-Paper Master Guides & Playbooks (5)
+    {"cat": "guide", "paper": "P4", "tag": "Ch 26–27 Playbook", "title": "Thần Chú & Dàn Ý Tư Duy Giải Đề (Chapters 26 & 27)", "desc": "Playbook tư duy giải nhanh File Processing, Exception Handling & OOP kèm 10 câu thần chú ăn trọn Mark Scheme.", "href": url_for("revisions/Chapter26_27_Exam_Playbook_ThanChu_TuDuy.html"), "format": "Exam Playbook"},
+    {"cat": "guide", "paper": "P3", "tag": "Paper 3 Full Guide", "title": "Paper 3 Advanced Theory — Master Revision Guide", "desc": "Đại cẩm nang tổng hợp xuyên suốt toàn bộ chương trình A Level Paper 3 (Chapters 16–23) trước kỳ thi.", "href": url_for("revisions/Master_Revision_Paper3_Advanced_Theory.html"), "format": "Master Guide"},
+    {"cat": "guide", "paper": "P1", "tag": "Paper 1 Master", "title": "Cẩm Nang Ôn Tập Toàn Diện Paper 1 (Ch 1–11)", "desc": "Tổng hợp trọn bộ lý thuyết cốt lõi Paper 1 thiết kế chuyên biệt bằng Tiếng Việt dễ tra cứu nhanh.", "href": url_for("practice/Cambridge_9618_Paper1_Master_Summary.html"), "format": "Master Summary"},
+    {"cat": "guide", "paper": "P2", "tag": "Paper 2 Master (VN/EN)", "title": "Cẩm Nang Toàn Diện Paper 2 (Tiếng Việt & English)", "desc": "Flowcharts SVG, PDLC, Testing, Structure Charts và 8 khung Pseudocode (có bản EN chuẩn học thuật).", "href": url_for("practice/Cambridge_9618_Paper2_Master_Summary.html"), "href2": url_for("practice/Cambridge_9618_Paper2_Master_Summary_EN.html"), "format": "Master Summary"},
+    {"cat": "guide", "paper": "P1", "tag": "PDF Print Ch 1–2", "title": "Tài Liệu In Ấn Revision PDF Chương 1 & Chương 2", "desc": "Bản PDF ôn tập và đáp án chi tiết cho Chapter 1 (Information Rep) & Chapter 2 (Networking).", "href": url_for("revisions/AS_Level_9618_Chapter1_Revision_and_Answers.pdf"), "href2": url_for("revisions/AS_Level_9618_Chapter2_Revision_and_Answers.pdf"), "format": "PDF Print"},
 ]
 
 exams = [
@@ -400,7 +438,9 @@ extra_resources = {
 data_payload = {
     "reviews": chapter_reviews,
     "revisions": revisions,
+    "chapterExams": chapter_exams,
     "exams": exams,
+    "labs": labs,
     "summaryReports": summary_reports,
     "gradedSessions": graded_sessions,
     "pastPapers": past_papers,
@@ -750,6 +790,29 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     }
     .sb-jump-item:hover { background: var(--sidebar-surface); color: #ffffff; }
     .sb-jump-item.active { background: rgba(59, 130, 246, 0.25); color: #ffffff; font-weight: 700; }
+    .sb-jump-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin: 4px 0 8px;
+      padding: 3px;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .sb-mode-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .sb-mode-btn:hover { color: #ffffff; background: rgba(255,255,255,0.08); }
+    .sb-mode-btn.active { background: #2563eb; color: #ffffff; }
     .sb-jump-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
@@ -1024,8 +1087,8 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       padding: 11px 13px;
     }
     .roadmap-step-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
-    .roadmap-badge-pass { background: #047857; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; }
-    .roadmap-badge-active { background: #0369a1; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; }
+    .roadmap-badge-pass { background: #047857; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; white-space: nowrap; flex-shrink: 0; }
+    .roadmap-badge-active { background: #0369a1; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; white-space: nowrap; flex-shrink: 0; }
     .roadmap-step-desc { font-size: 12px; color: #e2e8f0; }
 
     /* KPI GRID */
@@ -1407,32 +1470,50 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- REVISIONS & LABS MENU -->
+      <!-- CHAPTER REVISIONS MENU (MIRRORS CHAPTER REVIEWS 1-TO-1) -->
       <div class="sb-item-wrap" id="sb-group-revisions">
         <button class="sb-btn" data-tab="revisions" onclick="toggleGroupAndTab('sb-group-revisions', 'revisions', 'ALL')">
-          <span class="sb-btn-left"><span>🧠</span><span>Revisions &amp; Labs</span></span>
+          <span class="sb-btn-left"><span>🧠</span><span>Chapter Revisions</span></span>
           <span class="sb-btn-right"><span class="sb-count">27</span><span class="sb-caret">▶</span></span>
         </button>
         <div class="sb-submenu">
-          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'ALL', this)">Tất cả Revisions &amp; Labs</button>
-          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'chapter', this)">Master Revision (14 bộ)</button>
-          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'lab', this)">Labs &amp; Simulators (11 bộ)</button>
-          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'A2', this)">A Level Paper 3 &amp; 4</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'ALL', this)">Tất cả 27 chương</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'P1', this)">AS Paper 1 (Ch 1–10)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'P2', this)">AS Paper 2 (Ch 11–15)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'P3', this)">A2 Paper 3 (Ch 16–23)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'P4', this)">Part 4 Practical (Ch 24–27)</button>
         </div>
       </div>
 
       <!-- EXAMS MENU -->
       <div class="sb-item-wrap" id="sb-group-exams">
-        <button class="sb-btn" data-tab="exams" onclick="toggleGroupAndTab('sb-group-exams', 'exams', 'ALL')">
+        <button class="sb-btn" data-tab="exams" onclick="toggleGroupAndTab('sb-group-exams', 'exams', 'BY_CH_ALL')">
           <span class="sb-btn-left"><span>📝</span><span>Bài Thi Exam</span></span>
-          <span class="sb-btn-right"><span class="sb-count">30</span><span class="sb-caret">▶</span></span>
+          <span class="sb-btn-right"><span class="sb-count">57</span><span class="sb-caret">▶</span></span>
         </button>
         <div class="sb-submenu">
-          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'ALL', this)">Tất cả 30 đề thi</button>
-          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'chapter', this)">Master Exams Theo Chương</button>
-          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'mock', this)">Daily &amp; Homework Mocks</button>
-          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'special', this)">Grand Master &amp; 2026 Series</button>
-          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'A2', this)">Đề A Level (P3 &amp; P4)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_ALL', this)">Đề Theo Từng Chương (27)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_P1', this)">• Đề Ch 1–10 (Paper 1)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_P2', this)">• Đề Ch 11–15 (Paper 2)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_P3', this)">• Đề Ch 16–23 (Paper 3)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_P4', this)">• Đề Ch 24–27 (Part 4)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'MOCK_SPECIAL', this)">Full Mocks &amp; Grand Master (16)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'PAIRED_LEGACY', this)">Đề Cặp Chương Đã Thi (14)</button>
+        </div>
+      </div>
+
+      <!-- LABS, SIMULATORS & HOMEWORK MENU -->
+      <div class="sb-item-wrap" id="sb-group-labs">
+        <button class="sb-btn" data-tab="labs" onclick="toggleGroupAndTab('sb-group-labs', 'labs', 'ALL')">
+          <span class="sb-btn-left"><span>🛠️</span><span>Labs &amp; Bài Tập</span></span>
+          <span class="sb-btn-right"><span class="sb-count">15</span><span class="sb-caret">▶</span></span>
+        </button>
+        <div class="sb-submenu">
+          <button class="sb-sub-btn" onclick="jumpFilter('labs', 'ALL', this)">Tất cả Labs &amp; Guides (15)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('labs', 'sim', this)">Simulators Tương Tác (4)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('labs', 'homework', this)">Bài Tập &amp; Homework (3)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('labs', 'flashcard', this)">Flashcards &amp; Barem (3)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('labs', 'guide', this)">Cẩm Nang &amp; Playbook (5)</button>
         </div>
       </div>
 
@@ -1465,10 +1546,15 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       <!-- QUICK CHAPTER JUMP (TEACHING MODE) -->
       <div class="sb-item-wrap expanded" id="sb-group-jump">
         <button class="sb-btn" onclick="document.getElementById('sb-group-jump').classList.toggle('expanded')" style="padding:7px 10px;font-size:12px;color:#94a3b8;">
-          <span class="sb-btn-left"><span>🎓</span><span>Mở Nhanh Bài Giảng (Ch 1–27)</span></span>
+          <span class="sb-btn-left"><span>🎓</span><span>Mở Nhanh Chương 1–27</span></span>
           <span class="sb-caret">▶</span>
         </button>
         <div class="sb-submenu" style="margin-left:6px;padding-left:6px;border-left:none;">
+          <div class="sb-jump-modes" id="jumpModeSwitch">
+            <button class="sb-mode-btn active" onclick="setJumpMode('reviews', this)">📖 Rev</button>
+            <button class="sb-mode-btn" onclick="setJumpMode('revisions', this)">🧠 Ôn</button>
+            <button class="sb-mode-btn" onclick="setJumpMode('chapterExams', this)">📝 Đề</button>
+          </div>
           <div class="sb-jump-list" id="sidebarChapterJump"></div>
         </div>
       </div>
@@ -1543,7 +1629,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <div>
               <div class="hero-pill">🎓 CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL COMPUTER SCIENCE (9618)</div>
               <h1>Hệ Thống Tài Liệu Giảng Dạy &amp; Theo Dõi Luyện Thi</h1>
-              <p>Slidebar bên trái giúp mở nhanh toàn bộ <strong>28 Chapter Reviews</strong>, <strong>27 Master Revisions &amp; Interactive Labs</strong>, <strong>30 Đề thi Exam</strong> và <strong>20 Đợt báo cáo chấm điểm</strong> trực tiếp ngay trong khung đọc hoặc mở tab riêng.</p>
+              <p>Slidebar bên trái tổ chức mạch lạc theo từng Paper &amp; Chương: <strong>28 Chapter Reviews</strong>, <strong>27 Chapter Revisions (4 Tab Sáng)</strong>, <strong>27 Đề Kho Câu Hỏi 2021–2026 + 30 Mocks</strong>, <strong>15 Labs &amp; Playbooks</strong> và <strong>20 Đợt báo cáo chấm điểm</strong>.</p>
             </div>
             <div class="hero-milestone">
               <div class="hero-milestone-label">Thành tích AS Level (P1 + P2)</div>
@@ -1580,14 +1666,19 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <div class="kpi-foot">Trọn bộ Ch 1 – Ch 27 + SGK PDF →</div>
           </div>
           <div class="kpi-card" onclick="switchTab('revisions')">
-            <div class="kpi-top"><span class="kpi-label">Revisions &amp; Labs</span><span class="kpi-icon" style="background:var(--purple-soft);color:var(--purple);">🧠</span></div>
-            <div class="kpi-val">27 Bộ</div>
-            <div class="kpi-foot">15 Master Revisions + 12 Labs →</div>
+            <div class="kpi-top"><span class="kpi-label">Chapter Revisions</span><span class="kpi-icon" style="background:var(--purple-soft);color:var(--purple);">🧠</span></div>
+            <div class="kpi-val">27 Chương</div>
+            <div class="kpi-foot">4 Tab chuẩn hóa Sáng • P1–P4 →</div>
           </div>
           <div class="kpi-card" onclick="switchTab('exams')">
-            <div class="kpi-top"><span class="kpi-label">Đề Thi Tương Tác</span><span class="kpi-icon" style="background:var(--warning-soft);color:var(--warning);">📝</span></div>
-            <div class="kpi-val">30 Đề</div>
-            <div class="kpi-foot">Ch 1–27, Daily Mocks &amp; S26 →</div>
+            <div class="kpi-top"><span class="kpi-label">Kho Đề Thi Exam</span><span class="kpi-icon" style="background:var(--warning-soft);color:var(--warning);">📝</span></div>
+            <div class="kpi-val">27 + 30</div>
+            <div class="kpi-foot">886 câu theo chương + Full Mocks →</div>
+          </div>
+          <div class="kpi-card" onclick="switchTab('labs')">
+            <div class="kpi-top"><span class="kpi-label">Labs &amp; Bài Tập</span><span class="kpi-icon" style="background:#ecfdf5;color:#047857;">🛠️</span></div>
+            <div class="kpi-val">15 Bộ</div>
+            <div class="kpi-foot">SQL Sandbox, CPU Sim &amp; Playbook →</div>
           </div>
           <div class="kpi-card" onclick="switchTab('reports')">
             <div class="kpi-top"><span class="kpi-label">Báo Cáo Chấm Bài</span><span class="kpi-icon" style="background:var(--success-soft);color:var(--success);">📊</span></div>
@@ -1595,7 +1686,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <div class="kpi-foot">+ 4 Báo cáo tổng hợp &amp; Trackers →</div>
           </div>
           <div class="kpi-card" onclick="switchTab('resources')">
-            <div class="kpi-top"><span class="kpi-label">Đề Chính Thức 2021–26</span><span class="kpi-icon" style="background:var(--danger-soft);color:var(--danger);">📚</span></div>
+            <div class="kpi-top"><span class="kpi-label">Đề Gốc 2021–26</span><span class="kpi-icon" style="background:var(--danger-soft);color:var(--danger);">📚</span></div>
             <div class="kpi-val">248 PDF</div>
             <div class="kpi-foot">QP, Mark Schemes &amp; Python Hub →</div>
           </div>
@@ -1616,19 +1707,25 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <span class="hub-card-cta">Mở 28 bài Chapter Review →</span>
           </div>
           <div class="hub-card" onclick="switchTab('revisions')">
-            <span class="pill pill-p2" style="width:fit-content;">PHÂN HỆ 2 • REVISION &amp; LABS</span>
-            <h3>🧠 Revisions, Flashcards &amp; Sims</h3>
-            <p>Tổng hợp từ khóa Barem, Top bẫy giám khảo Cambridge, Flashcards vấn đáp, SQL Sandbox và CPU Assembly Simulator.</p>
-            <span class="hub-card-cta">Mở 27 bộ Revision &amp; Labs →</span>
+            <span class="pill pill-p2" style="width:fit-content;">PHÂN HỆ 2 • CHAPTER REVISIONS</span>
+            <h3>🧠 Chapter Revisions (27 Chương)</h3>
+            <p>Cấu trúc 4 tab đồng bộ chuẩn Sáng cho 27 chương riêng biệt: Blueprint, Matrices, Traps và Flashcards tự kiểm tra.</p>
+            <span class="hub-card-cta">Mở 27 Chapter Revisions (P1–P4) →</span>
           </div>
           <div class="hub-card" onclick="switchTab('exams')">
-            <span class="pill pill-all" style="width:fit-content;">PHÂN HỆ 3 • INTERACTIVE EXAMS</span>
-            <h3>📝 Phòng Thi Mock &amp; Master Exams</h3>
-            <p>30 đề thi chuẩn Cambridge tích hợp bấm giờ, Toggle Mark Scheme chính thức và xuất transcript bài nộp .txt.</p>
-            <span class="hub-card-cta">Vào phòng luyện đề (30 đề) →</span>
+            <span class="pill pill-all" style="width:fit-content;">PHÂN HỆ 3 • KHO ĐỀ &amp; MOCK EXAMS</span>
+            <h3>📝 Bài Thi Theo Chương (886 Câu) &amp; Mocks</h3>
+            <p>27 bộ đề gom trọn bộ câu hỏi Past Paper 2021–2026 cho từng chương, kèm 16 Full Mocks và 14 đề cặp cũ.</p>
+            <span class="hub-card-cta">Vào phòng luyện đề →</span>
+          </div>
+          <div class="hub-card" onclick="switchTab('labs')">
+            <span class="pill pill-p4" style="width:fit-content;">PHÂN HỆ 4 • LABS &amp; HOMEWORK</span>
+            <h3>🛠️ Labs, Simulators &amp; Playbooks</h3>
+            <p>Trình giả lập SQL Sandbox, CPU Assembly Simulator, Structure Charts, 10 bài tập SQL và Thần Chú Ch 26–27.</p>
+            <span class="hub-card-cta">Mở 15 Labs &amp; Simulators →</span>
           </div>
           <div class="hub-card" onclick="switchTab('reports')">
-            <span class="pill pill-p3" style="width:fit-content;">PHÂN HỆ 4 • GRADED REPORTS</span>
+            <span class="pill pill-p3" style="width:fit-content;">PHÂN HỆ 5 • GRADED REPORTS</span>
             <h3>📊 Báo Cáo Chấm Bài &amp; Tiến Độ</h3>
             <p>20 đợt chấm bài chi tiết kèm biểu đồ phân tích câu đúng/sai, lỗi bỏ trắng và nhận xét chuyên môn.</p>
             <span class="hub-card-cta">Xem toàn bộ 20 báo cáo →</span>
@@ -1678,19 +1775,20 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         <div class="cards-grid" id="reviewsGrid"></div>
       </section>
 
-      <!-- TAB 2: REVISIONS & LABS -->
+      <!-- TAB 2: CHAPTER REVISIONS (1-TO-1 MIRROR BY PAPER & CHAPTER) -->
       <section class="tab-panel" id="panel-revisions">
         <div class="section-head">
           <div>
-            <div class="section-title">🧠 Master Revisions, Cẩm Nang Từ Khóa &amp; Phòng Lab</div>
-            <div class="section-sub">27 bộ tài liệu ôn tập phản xạ nhanh theo cặp chương, Flashcards và Simulators</div>
+            <div class="section-title">🧠 Hệ Thống Ôn Tập Từng Chương (Chapter Revisions)</div>
+            <div class="section-sub">27 bộ Revision tách riêng từng chương từ Ch 1 đến Ch 27 — chuẩn 4 Tab Sáng đồng bộ (Blueprint • Matrices • Traps • Flashcards)</div>
           </div>
         </div>
         <div class="filter-bar" id="revisionFilters">
           <button class="filter-btn active" data-filter="ALL" onclick="filterRevisions('ALL', this)">Tất cả (27)</button>
-          <button class="filter-btn" data-filter="chapter" onclick="filterRevisions('chapter', this)">Master Revision Theo Chương (14)</button>
-          <button class="filter-btn" data-filter="lab" onclick="filterRevisions('lab', this)">Interactive Labs &amp; Guides (11)</button>
-          <button class="filter-btn" data-filter="A2" onclick="filterRevisions('A2', this)">A Level Paper 3 &amp; 4 (7)</button>
+          <button class="filter-btn" data-filter="P1" onclick="filterRevisions('P1', this)">Paper 1 • AS Theory (Ch 1–10)</button>
+          <button class="filter-btn" data-filter="P2" onclick="filterRevisions('P2', this)">Paper 2 • AS Prog (Ch 11–15)</button>
+          <button class="filter-btn" data-filter="P3" onclick="filterRevisions('P3', this)">Paper 3 • A2 Theory (Ch 16–23)</button>
+          <button class="filter-btn" data-filter="P4" onclick="filterRevisions('P4', this)">Part 4 • Further Skills (Ch 24–27)</button>
         </div>
         <div class="cards-grid" id="revisionsGrid"></div>
       </section>
@@ -1699,18 +1797,38 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       <section class="tab-panel" id="panel-exams">
         <div class="section-head">
           <div>
-            <div class="section-title">📝 Phòng Luyện Đề Thi Chuẩn Cambridge (Interactive Exams)</div>
-            <div class="section-sub">30 đề thi tích hợp bấm giờ, Mark Scheme ẩn/hiện, xuất bài nộp .txt và liên kết báo cáo chấm</div>
+            <div class="section-title">📝 Phòng Luyện Đề &amp; Kho Câu Hỏi Theo Chương</div>
+            <div class="section-sub">27 đề gom trọn 886 câu Past Papers (2021–2026) riêng từng chương kèm Mark Scheme chính thức + 30 đề Mocks/Legacy</div>
           </div>
         </div>
         <div class="filter-bar" id="examFilters">
-          <button class="filter-btn active" data-filter="ALL" onclick="filterExams('ALL', this)">Tất cả đề thi (30)</button>
-          <button class="filter-btn" data-filter="chapter" onclick="filterExams('chapter', this)">Master Exams Theo Chương (14)</button>
-          <button class="filter-btn" data-filter="mock" onclick="filterExams('mock', this)">Daily &amp; Homework Mocks (9)</button>
-          <button class="filter-btn" data-filter="special" onclick="filterExams('special', this)">Grand Master &amp; 2026 Series (7)</button>
-          <button class="filter-btn" data-filter="A2" onclick="filterExams('A2', this)">Đề A Level P3 &amp; P4 (7)</button>
+          <button class="filter-btn active" data-filter="BY_CH_ALL" onclick="filterExams('BY_CH_ALL', this)">Đề Theo Từng Chương (27)</button>
+          <button class="filter-btn" data-filter="BY_CH_P1" onclick="filterExams('BY_CH_P1', this)">Paper 1 (Ch 1–10)</button>
+          <button class="filter-btn" data-filter="BY_CH_P2" onclick="filterExams('BY_CH_P2', this)">Paper 2 (Ch 11–15)</button>
+          <button class="filter-btn" data-filter="BY_CH_P3" onclick="filterExams('BY_CH_P3', this)">Paper 3 (Ch 16–23)</button>
+          <button class="filter-btn" data-filter="BY_CH_P4" onclick="filterExams('BY_CH_P4', this)">Part 4 (Ch 24–27)</button>
+          <button class="filter-btn" data-filter="MOCK_SPECIAL" onclick="filterExams('MOCK_SPECIAL', this)">Full Mocks &amp; Grand Master (16)</button>
+          <button class="filter-btn" data-filter="PAIRED_LEGACY" onclick="filterExams('PAIRED_LEGACY', this)">Đề Cặp Chương Đã Thi (14)</button>
         </div>
         <div class="cards-grid" id="examsGrid"></div>
+      </section>
+
+      <!-- TAB 3B: LABS, SIMULATORS & HOMEWORK -->
+      <section class="tab-panel" id="panel-labs">
+        <div class="section-head">
+          <div>
+            <div class="section-title">🛠️ Labs, Simulators, Bài Tập &amp; Playbooks</div>
+            <div class="section-sub">Kho thực hành tương tác tách riêng khỏi Revision: SQL Sandbox, CPU Simulator, 10 bài tập SQL, Flashcards &amp; Thần Chú</div>
+          </div>
+        </div>
+        <div class="filter-bar" id="labFilters">
+          <button class="filter-btn active" data-filter="ALL" onclick="filterLabs('ALL', this)">Tất cả (15)</button>
+          <button class="filter-btn" data-filter="sim" onclick="filterLabs('sim', this)">Simulators Tương Tác (4)</button>
+          <button class="filter-btn" data-filter="homework" onclick="filterLabs('homework', this)">Bài Tập &amp; Homework (3)</button>
+          <button class="filter-btn" data-filter="flashcard" onclick="filterLabs('flashcard', this)">Flashcards &amp; Barem (3)</button>
+          <button class="filter-btn" data-filter="guide" onclick="filterLabs('guide', this)">Cẩm Nang &amp; Playbook (5)</button>
+        </div>
+        <div class="cards-grid" id="labsGrid"></div>
       </section>
 
       <!-- TAB 4: REPORTS -->
@@ -1819,12 +1937,14 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
 
   const TAB_BREADCRUMBS = {
     overview: '🏠 Tổng Quan Học Tập & Giảng Dạy',
-    reviews: '📖 Chapter Reviews (Ch 1 – Ch 27)',
-    revisions: '🧠 Master Revisions & Interactive Labs',
-    exams: '📝 Phòng Thi Interactive Exams',
+    reviews: '📖 Chapter Reviews (28 Bài • Ch 1–27)',
+    revisions: '🧠 Chapter Revisions (27 Chương • P1–P4)',
+    exams: '📝 Đề Thi Theo Chương (27) & Full Mocks',
+    labs: '🛠️ Labs, Simulators & Bài Tập (15)',
     reports: '📊 Báo Cáo Chấm Bài & Tiến Độ',
     resources: '📚 Kho Đề Chính Thức (2021–2026) & Python Hub'
   };
+  let quickJumpMode = 'reviews';
 
   function pillClass(paper) {
     if (paper === 'P1') return 'pill-p1';
@@ -1877,6 +1997,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       reviews: { bar: 'reviewFilters', fn: renderReviews },
       revisions: { bar: 'revisionFilters', fn: renderRevisions },
       exams: { bar: 'examFilters', fn: renderExams },
+      labs: { bar: 'labFilters', fn: renderLabs },
       reports: { bar: 'reportFilters', fn: renderReports }
     };
     const cfg = filterMap[tabId];
@@ -2014,11 +2135,19 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     document.getElementById('docModal').classList.remove('open');
   }
 
-  // SIDEBAR QUICK JUMP RENDER
+  // SIDEBAR QUICK JUMP RENDER (3 MODES: REVIEWS / REVISIONS / CHAPTER EXAMS)
+  function setJumpMode(mode, btn) {
+    quickJumpMode = mode;
+    document.querySelectorAll('#jumpModeSwitch .sb-mode-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderSidebarQuickJump();
+  }
+
   function renderSidebarQuickJump() {
     const container = document.getElementById('sidebarChapterJump');
-    container.innerHTML = PORTAL_DATA.reviews.map((r, idx) => `
-      <button class="sb-jump-item" data-href="${r.href}" onclick="openInReader('${r.href}', '${escJs(r.ch + ': ' + r.title)}', '${escJs(r.ch)}', 'reviews', ${idx})">
+    const items = PORTAL_DATA[quickJumpMode] || PORTAL_DATA.reviews;
+    container.innerHTML = items.map((r, idx) => `
+      <button class="sb-jump-item" data-href="${r.href}" onclick="openInReader('${r.href}', '${escJs(r.ch + ': ' + r.title)}', '${escJs(r.ch)}', '${quickJumpMode}', ${idx})">
         <span class="sb-jump-tag">${escHtml(r.ch)}</span>
         <span class="sb-jump-title">${escHtml(r.title)}</span>
       </button>
@@ -2055,39 +2184,29 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     renderReviews(f);
   }
 
-  // RENDER REVISIONS
+  // RENDER CHAPTER REVISIONS (1-TO-1 MIRROR BY PAPER)
   function renderRevisions(filter = 'ALL') {
     const grid = document.getElementById('revisionsGrid');
     const list = PORTAL_DATA.revisions
       .map((r, idx) => ({ r, idx }))
-      .filter(({ r }) => {
-        if (filter === 'ALL') return true;
-        if (filter === 'A2') return r.paper === 'P3' || r.paper === 'P4';
-        if (filter === 'P3') return r.paper === 'P3';
-        return r.cat === filter;
-      });
-    grid.innerHTML = list.map(({ r, idx }) => {
-      const isPdf = r.href.endsWith('.pdf');
-      return `
-        <article class="item-card">
-          <div>
-            <div class="item-meta">
-              <span class="pill ${pillClass(r.paper)}">${escHtml(r.tag)}</span>
-              <span class="grade-badge grade-neutral">${escHtml(r.format)}</span>
-            </div>
-            <div class="item-title">${escHtml(r.title)}</div>
-            <div class="item-desc">${escHtml(r.desc)}</div>
+      .filter(({ r }) => filter === 'ALL' || r.paper === filter);
+    grid.innerHTML = list.map(({ r, idx }) => `
+      <article class="item-card">
+        <div>
+          <div class="item-meta">
+            <span class="pill ${pillClass(r.paper)}">${escHtml(r.ch)} • ${escHtml(r.paper)} (${escHtml(r.level)})</span>
+            <span class="grade-badge grade-neutral">${escHtml(r.format)}</span>
           </div>
-          <div class="item-actions">
-            ${isPdf
-              ? `<a href="${r.href}" target="_blank" class="btn btn-primary">📄 Mở PDF Ch 1</a>`
-              : `<button onclick="openInReader('${r.href}', '${escJs(r.title)}', '${escJs(r.tag)}', 'revisions', ${idx})" class="btn btn-primary">🧠 Xem ngay</button>
-                 <a href="${r.href}" target="_blank" class="btn btn-outline" title="Mở trong tab mới">↗</a>`}
-            ${r.href2 ? `<a href="${r.href2}" target="_blank" class="btn btn-outline">📄 Ch 2 PDF</a>` : ''}
-          </div>
-        </article>
-      `;
-    }).join('');
+          <div class="item-title">${escHtml(r.title)}</div>
+          <div class="item-desc">${escHtml(r.desc)}</div>
+        </div>
+        <div class="item-actions">
+          <button onclick="openInReader('${r.href}', '${escJs(r.title)}', '${escJs(r.tag)}', 'revisions', ${idx})" class="btn btn-primary">🧠 Ôn Chapter</button>
+          <a href="${r.href}" target="_blank" class="btn btn-outline" title="Mở trong tab mới">↗</a>
+          <button onclick="openInReader('${r.exam_href}', 'Đề Chương ${escJs(r.ch)}', '${escJs(r.ch)}')" class="btn btn-outline" title="Mở Đề Kho Câu Hỏi Chương này">📝 Đề</button>
+        </div>
+      </article>
+    `).join('');
   }
   function filterRevisions(f, btn) {
     document.querySelectorAll('#revisionFilters .filter-btn').forEach(b => b.classList.remove('active'));
@@ -2095,16 +2214,40 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     renderRevisions(f);
   }
 
-  // RENDER EXAMS
-  function renderExams(filter = 'ALL') {
+  // RENDER EXAMS (27 PER-CHAPTER + 16 MOCKS + 14 PAIRED LEGACY)
+  function renderExams(filter = 'BY_CH_ALL') {
     const grid = document.getElementById('examsGrid');
+    if (filter.startsWith('BY_CH_')) {
+      const pFilter = filter.replace('BY_CH_', '');
+      const list = PORTAL_DATA.chapterExams
+        .map((e, idx) => ({ e, idx }))
+        .filter(({ e }) => pFilter === 'ALL' || e.paper === pFilter);
+      grid.innerHTML = list.map(({ e, idx }) => `
+        <article class="item-card">
+          <div>
+            <div class="item-meta">
+              <span class="pill ${pillClass(e.paper)}">${escHtml(e.ch)} • ${escHtml(e.paper)}</span>
+              <span class="grade-badge grade-astar">${escHtml(e.q_label)} • ${escHtml(e.marks)}</span>
+            </div>
+            <div class="item-title">${escHtml(e.title)}</div>
+            <div class="item-desc">${escHtml(e.desc)}</div>
+          </div>
+          <div class="item-actions">
+            <button onclick="openInReader('${e.href}', '${escJs(e.title)}', '${escJs(e.code)}', 'chapterExams', ${idx})" class="btn btn-primary">📝 Mở Kho Đề</button>
+            <a href="${e.href}" target="_blank" class="btn btn-outline" title="Mở trong tab mới">↗</a>
+            <button onclick="openInReader('${e.rev_href}', 'Ôn tập ${escJs(e.ch)}', '${escJs(e.ch)}')" class="btn btn-outline" title="Mở bài Revision chương này">🧠 Ôn</button>
+          </div>
+        </article>
+      `).join('');
+      return;
+    }
+
     const list = PORTAL_DATA.exams
       .map((e, idx) => ({ e, idx }))
       .filter(({ e }) => {
-        if (filter === 'ALL') return true;
-        if (filter === 'A2') return e.paper === 'P3' || e.paper === 'P4';
-        if (filter === 'P3') return e.paper === 'P3';
-        return e.cat === filter;
+        if (filter === 'MOCK_SPECIAL') return e.cat === 'mock' || e.cat === 'special';
+        if (filter === 'PAIRED_LEGACY') return e.cat === 'chapter';
+        return true;
       });
     grid.innerHTML = list.map(({ e, idx }) => {
       let reportBtn = '';
@@ -2139,6 +2282,41 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     document.querySelectorAll('#examFilters .filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     renderExams(f);
+  }
+
+  // RENDER LABS, SIMULATORS & HOMEWORK
+  function renderLabs(filter = 'ALL') {
+    const grid = document.getElementById('labsGrid');
+    const list = PORTAL_DATA.labs
+      .map((l, idx) => ({ l, idx }))
+      .filter(({ l }) => filter === 'ALL' || l.cat === filter);
+    grid.innerHTML = list.map(({ l, idx }) => {
+      const isPdf = l.href.endsWith('.pdf');
+      return `
+        <article class="item-card">
+          <div>
+            <div class="item-meta">
+              <span class="pill ${pillClass(l.paper)}">${escHtml(l.tag)}</span>
+              <span class="grade-badge grade-neutral">${escHtml(l.format)}</span>
+            </div>
+            <div class="item-title">${escHtml(l.title)}</div>
+            <div class="item-desc">${escHtml(l.desc)}</div>
+          </div>
+          <div class="item-actions">
+            ${isPdf
+              ? `<a href="${l.href}" target="_blank" class="btn btn-primary">📄 Mở PDF Ch 1</a>`
+              : `<button onclick="openInReader('${l.href}', '${escJs(l.title)}', '${escJs(l.tag)}', 'labs', ${idx})" class="btn btn-primary">🛠️ Mở Lab</button>
+                 <a href="${l.href}" target="_blank" class="btn btn-outline" title="Mở trong tab mới">↗</a>`}
+            ${l.href2 ? `<a href="${l.href2}" target="_blank" class="btn btn-outline">${isPdf ? '📄 Ch 2 PDF' : '🌐 Bản EN'}</a>` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+  function filterLabs(f, btn) {
+    document.querySelectorAll('#labFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderLabs(f);
   }
 
   // RENDER REPORTS
@@ -2329,8 +2507,18 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       }
     });
     PORTAL_DATA.revisions.forEach((r, idx) => {
-      if ((r.tag + ' ' + r.title + ' ' + r.desc + ' ' + r.paper).toLowerCase().includes(query)) {
-        hits.push({ badge: `Revision • ${r.tag}`, cls: pillClass(r.paper), title: r.title, desc: r.desc, href: r.href, listKey: r.href.endsWith('.pdf') ? null : 'revisions', idx, btn: '🧠 Mở Revision' });
+      if ((r.ch + ' ' + r.tag + ' ' + r.title + ' ' + r.desc + ' ' + r.paper).toLowerCase().includes(query)) {
+        hits.push({ badge: `Revision • ${r.ch}`, cls: pillClass(r.paper), title: r.title, desc: r.desc, href: r.href, listKey: 'revisions', idx, btn: '🧠 Mở Revision' });
+      }
+    });
+    PORTAL_DATA.chapterExams.forEach((e, idx) => {
+      if ((e.ch + ' ' + e.code + ' ' + e.title + ' ' + e.desc + ' ' + e.paper).toLowerCase().includes(query)) {
+        hits.push({ badge: `Đề Chương • ${e.ch} (${e.q_label})`, cls: pillClass(e.paper), title: e.title, desc: e.desc, href: e.href, listKey: 'chapterExams', idx, btn: '📝 Mở Kho Đề' });
+      }
+    });
+    PORTAL_DATA.labs.forEach((l, idx) => {
+      if ((l.tag + ' ' + l.title + ' ' + l.desc + ' ' + l.paper).toLowerCase().includes(query)) {
+        hits.push({ badge: `Lab • ${l.tag}`, cls: pillClass(l.paper), title: l.title, desc: l.desc, href: l.href, listKey: l.href.endsWith('.pdf') ? null : 'labs', idx, btn: '🛠️ Mở Lab' });
       }
     });
     PORTAL_DATA.exams.forEach((e, idx) => {
@@ -2507,7 +2695,8 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     renderSidebarQuickJump();
     renderReviews();
     renderRevisions();
-    renderExams();
+    renderExams('BY_CH_ALL');
+    renderLabs();
     renderReports();
     renderResources();
     initCharts();
@@ -2542,7 +2731,8 @@ def main():
     print(f"Successfully generated {out_path} ({len(out_html)//1024} KB)")
     print(
         f"Verified: {len(chapter_reviews)} reviews, {len(revisions)} revisions, "
-        f"{len(exams)} exams, {len(graded_sessions)} graded sessions, "
+        f"{len(chapter_exams)} chapter exams, {len(exams)} legacy/mock exams, {len(labs)} labs, "
+        f"{len(graded_sessions)} graded sessions, "
         f"{sum(len(v) for v in past_papers.values())} past papers."
     )
 

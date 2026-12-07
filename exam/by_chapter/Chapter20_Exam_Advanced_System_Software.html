@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 20 Question Bank Exam: Advanced System Software (OS &amp; Translation)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.exam-hero {
+  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+}
+header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+/* CONTROL TOOLBAR */
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+/* QUESTION CARDS */
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
+}
+
+.q-work { margin-top: 12px; }
+.q-textarea {
+  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
+  resize: vertical;
+}
+.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
+table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
+table.ms-table tr:nth-child(even) { background: #f8fafc; }
+.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
+.ms-mk { text-align: center; font-weight: 800; color: #047857; }
+.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.exam-hero { padding: 18px; }
+  header.exam-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter20_Review_System_Software.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../revisions/by_chapter/Chapter20_Revision_Advanced_System_Software.html">🧠 Chapter 20 Revision</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter19_Exam_Logic_Circuits_and_Boolean_Algebra.html">‹ Ch 19 Exam</a>
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter21_Exam_Cryptography_and_Security.html">Ch 21 Exam ›</a>
+    </div>
+  </div>
+
+  <header class="exam-hero" style="background: linear-gradient(135deg, #312e81 0%, #6d28d9 100%);">
+    <h1>📝 Chapter 20 Question-Bank Exam: Advanced System Software (OS &amp; Translation)</h1>
+    <div class="hero-sub">5 trạng thái tiến trình &amp; PCB, Paging vs Segmentation, Thrashing, 6 bước Biên dịch, BNF &amp; RPN</div>
+    <div class="hero-stats">
+      <span class="stat-tag">Cambridge 9618 (2021–2026)</span>
+      <span class="stat-tag">50 Câu Hỏi Chính Thức</span>
+      <span class="stat-tag">Tổng 345 Marks</span>
+      <span class="stat-tag">A Level • P3</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="yearFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả năm (2021–2026)</option><option value="2026">Năm 2026</option><option value="2025">Năm 2025</option><option value="2024">Năm 2024</option><option value="2023">Năm 2023</option><option value="2022">Năm 2022</option><option value="2021">Năm 2021</option></select>
+      <select id="paperFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả Papers</option><option value="P3">Paper 3</option></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc từ khóa trong chương..." oninput="filterQuestions()">
+    </div>
+    <div class="tb-group">
+      <span id="examTimer" class="timer-pill">00:00:00</span>
+      <button id="timerToggleBtn" class="tb-btn" onclick="toggleTimer(this)">▶ Bấm giờ</button>
+      <button class="tb-btn" onclick="resetTimer()">↺</button>
+      <button class="tb-btn" onclick="toggleAllMs(this)">👁️ Hiện toàn bộ Mark Scheme</button>
+      <button class="tb-btn export" onclick="exportSubmission(20, 'Advanced System Software (OS &amp; Translation)')">📥 Xuất bài làm (.txt)</button>
+    </div>
+  </div>
+
+  <div class="filter-info" id="visibleStats">Đang hiển thị 50 / 50 câu hỏi (345 marks)</div>
+
+  <article class="q-card" data-year="2026" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 1</span>
+      <span class="q-src">9618_s26_31 • Q7 (May/June 2026 • P31)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_31.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Write this infix expression in Reverse Polish Notation (RPN).</p>
+<p>21 * (15 – 3 + 8) / 7</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Write this RPN expression in infix form.</p>
+<p>c d + a b – a c - * /</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(c)</strong> The RPN expression</p>
+<p>15  9 – 24  3 / * 18  6 + /</p>
+<p>is to be evaluated.</p>
+<p>Show the changing contents of the stack as the RPN expression is evaluated.</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_31_Q7" placeholder="Nhập bài làm của bạn cho 9618_s26_31_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 21 15 3 –<br>MP2 8 + * 7 /<br>Final correct expression<br>21 15 3 – 8 + * 7 /</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 (c + d)<br>MP2 (a - b) * (a - c)<br>MP3 /( MP2 )<br>Final correct expression<br>(c + d) / ((a - b) * (a - c))</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark per ring (Max 3)<br>4 Do not allow operators in stacks<br>One mark for the interim total (48) and the final total (2).<br>Values in shaded areas are necessary<br>to award the marks in the rings.<br>3<br>6<br>9<br>24<br>24<br>8<br>18<br>18<br>24<br>15<br>15<br>6<br>6<br>6<br>6<br>48<br>48<br>48<br>48<br>2</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 2</span>
+      <span class="q-src">9618_s26_32 • Q6 (May/June 2026 • P32)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_32.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Write this infix expression in Reverse Polish Notation (RPN).</p>
+<p>16 + ((9 – 7) / (18 + 6))</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Write this RPN expression in infix form.</p>
+<p>6  15 + 20  3 - - 27  9 * /</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(c)</strong> The RPN expression</p>
+<p>c a b - * b c + / d *</p>
+<p>is to be evaluated, where:</p>
+<p>a = 8, b = 2, c = 10 and d = 18.</p>
+<p>Show the changing contents of the stack as the RPN expression is evaluated.</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_32_Q6" placeholder="Nhập bài làm của bạn cho 9618_s26_32_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 16 9 7 –<br>MP2 18 6 + / +<br>Final correct expression<br>16 9 7 – 18 6 + / +</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 (6 + 15) // 6 + 15<br>MP2 - (20 – 3)<br>MP3 / (27 * 9) and the pair of brackets around the whole numerator<br>Final correct expression<br>((6 + 15) - (20 – 3)) / (27 * 9) //<br>(6 + 15 - (20 – 3)) / (27 * 9)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">One mark per ring (Max 3)<br>4 Do not allow operators in stacks<br>One mark for the interim totals (60) and (5).<br>Do not allow letters in stacks<br>Values in shaded areas are necessary<br>to award the marks in the rings.<br>2<br>10<br>8<br>8<br>6<br>2<br>2<br>12<br>18<br>10<br>10<br>10<br>10<br>60<br>60<br>60<br>60<br>5<br>5<br>90</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2026" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 3</span>
+      <span class="q-src">9618_s26_33 • Q7 (May/June 2026 • P33)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_33.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Outline the process of using a stack to evaluate an expression written using Reverse Polish</p>
+<p>Notation (RPN).</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> Write the following infix expression in RPN.</p>
+<p>((18 – 15 + 3) * 5) / 12</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> The RPN expression</p>
+<p>16  3 * 36  6 / 18  6 - * +</p>
+<p>is to be evaluated.</p>
+<p>Show the changing contents of the stack as the RPN expression is evaluated.</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_33_Q7" placeholder="Nhập bài làm của bạn cho 9618_s26_33_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>The RPN expression is read from left to right<br>MP2<br>If the next element is a number it is pushed onto the stack<br>MP3<br>If the next element is an operator, the last two elements are popped<br>from the stack<br>MP4<br>…the operator is applied to them and the result is pushed onto the<br>stack<br>MP5<br>The process repeats until the whole expression has been evaluated</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>18 15 – 3 +<br>MP2<br>5 * 12 /<br>Final correct expression<br>18 15 – 3 + 5 * 12 /</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark per ring (Max 4)<br>4 Values in shaded areas are necessary to<br>award the marks in the rings.<br>6<br>6<br>18<br>18<br>12<br>3<br>36<br>36<br>6<br>6<br>6<br>6<br>72<br>16<br>16<br>48<br>48<br>48<br>48<br>48<br>48<br>48<br>48<br>120</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 4</span>
+      <span class="q-src">9618_s25_31 • Q7 (May/June 2025 • P31)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_31.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Several syntax diagrams are shown.</p>
+<p>uppercase   lowercase</p>
+<pre class="q-code">
+            A   b
+            C   d
+            E   f
+            G   h
+            J   k
+</pre>
+<p>symbol   digit</p>
+<pre class="q-code">
+            $   0
+            @   1
+            #   2
+            3
+            &amp;
+            4
+            %
+            5
+            6
+            7
+            8
+            9
+            lowercase
+</pre>
+<p>passcode</p>
+<pre class="q-code">
+      uppercase   symbol
+            digit
+</pre>
+<p><strong class="q-part">(a)</strong> State why each passcode is invalid for the given syntax diagrams.</p>
+<p>#Jd7</p>
+<p>Reason   ______</p>
+<p>C%6A</p>
+<p>Reason   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Complete the Backus-Naur Form (BNF) for &lt;uppercase&gt; and &lt;passcode&gt;.</p>
+<p>&lt;uppercase&gt; ::=   ______</p>
+<p>&lt;passcode&gt; ::=   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_31_Q7" placeholder="Nhập bài làm của bạn cho 9618_s25_31_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark for each correct answer<br>#Jd7 – must begin with a member of the group uppercase // cannot begin with a symbol<br>C%6A – the fourth character cannot be a member of the group uppercase // the fourth character must be either a symbol,<br>digit or lowercase</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark per mark point<br>&lt;uppercase&gt; ::= A | C | E | G | J<br>&lt;passcode&gt; ::= &lt;uppercase&gt;&lt;code&gt;<br>&lt;code&gt; ::= &lt;lowercase&gt;|&lt;symbol&gt;|&lt;digit&gt;<br>|&lt;lowercase&gt;&lt;code&gt;|&lt;symbol&gt;&lt;code&gt;|&lt;digit&gt;&lt;code&gt;</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 5</span>
+      <span class="q-src">9618_s25_31 • Q8 (May/June 2025 • P31)</span>
+      <span class="q-marks">[6 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_31.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Describe what is meant by multi-tasking and how it benefits process management.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Explain the function of the shortest remaining time scheduling routine and give a benefit of</p>
+<p>this routine.</p>
+<p>Function   ______</p>
+<p>Benefit   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_31_Q8" placeholder="Nhập bài làm của bạn cho 9618_s25_31_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–10 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for each mark point<br>MP1<br>Running multiple processes concurrently<br>MP2<br>… which benefits process management by allowing more tasks to complete than would be the case if they had to<br>run one task after another.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark for each mark point (Max 3)<br>MP1 The processes are queued as they arrive<br>MP2 Processes with the shortest burst time are executed first<br>MP3 It is a pre-emptive scheduling function // When a process with a shorter burst time arrives the existing process is<br>replaced by the shorter process.<br>MP4 The scheduler will continue to choose shorter processes over longer processes if they continue to be added to the<br>queue can cause starvation for longer jobs<br>One mark for benefit (Max 1) e.g.<br>MP5<br>Processes with a short burst time are processed very quickly<br>MP6<br>Waiting time is minimised</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 6</span>
+      <span class="q-src">9618_s25_32 • Q5 (May/June 2025 • P32)</span>
+      <span class="q-marks">[7 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_32.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The management and scheduling of processes are tasks carried out by an operating system.</p>
+<p><strong class="q-part">(a)</strong> Identify three process states.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<p>3   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Describe the function of the shortest job first scheduling routine and give a benefit of this</p>
+<p>routine.</p>
+<p>Function   ______</p>
+<p>Benefit   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_32_Q5" placeholder="Nhập bài làm của bạn cho 9618_s25_32_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–5 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per point<br>• Running state<br>• Ready state<br>• Blocked state</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>The processes are queued as they arrive<br>MP2<br>The process with the shortest time to complete/burst time is selected<br>first and executed<br>MP3<br>The process will continue until complete or put in a waiting state once<br>execution has begun // it is non-pre-emptive<br>MP4<br>The scheduler will continue to choose shorter processes over longer<br>processes if they continue to be added to the queue can cause starvation for<br>longer jobs<br>One mark for a benefit (Max 1)<br>MP5<br>Shorter jobs don’t have to wait for longer jobs to complete before<br>processing // Significantly reduces the average overall waiting time for<br>processes // Ensures starvation doesn’t occur for process with shorter burst<br>times<br>MP6<br>Higher throughput of processes</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 7</span>
+      <span class="q-src">9618_s25_32 • Q8 (May/June 2025 • P32)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_32.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Explain what is meant by lexical analysis during program compilation.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_32_Q8" placeholder="Nhập bài làm của bạn cho 9618_s25_32_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>It is the first stage of compilation<br>MP2<br>White space and comments are removed<br>MP3<br>It takes modified source code and breaks it into a series of tokens<br>MP4<br>Each token is categorised and assigned types<br>MP5<br>Identifiers are stored in a symbol table<br>MP6<br>If the lexical analyser finds invalid tokens, it generates an error<br>MP7<br>Acceptable data from the lexical analyser passes to the syntax<br>analyser</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 8</span>
+      <span class="q-src">9618_s25_32 • Q9 (May/June 2025 • P32)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_32.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Several syntax diagrams are shown.</p>
+<p>letter   digit</p>
+<pre class="q-code">
+            A   0
+          B   1
+          C   2
+          D   3
+          E   4
+            F   5
+          G   6
+          H   7
+            J   8
+          K   9
+            operator
+            +
+            –
+            *
+            /
+            letter
+</pre>
+<p>variable</p>
+<pre class="q-code">
+      letter   digit   ^
+</pre>
+<p><strong class="q-part">(a)</strong> State why 9K is not a valid variable for the given syntax diagrams.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> Complete the Backus-Naur Form (BNF) for &lt;operator&gt;.</p>
+<p>&lt;operator&gt; ::=   ______</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> An expression is defined as follows:</p>
+<p>•   A variable is assigned to a variable followed by an operator followed by another variable.</p>
+<p>•   The operator and final variable stage can be repeated as many times as necessary.</p>
+<p>Complete the syntax diagram for an expression.</p>
+<p>expression</p>
+<pre class="q-code">
+            =
+            variable
+            [3]
+</pre>
+<p><strong class="q-part">(d)</strong> A character can be a letter or a digit.</p>
+<p>An additional constraint has been applied to the definition of variable.  It must comply with the</p>
+<p>given syntax diagram, but it will only pass validation if it has at least four characters.</p>
+<p>State one example of a valid variable.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_32_Q9" placeholder="Nhập bài làm của bạn cho 9618_s25_32_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">Variables must begin with a letter / not a digit<br>&lt;operator&gt; ::= + | - | * | / | ^</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(c)</td><td class="ms-ans">One mark per mark point<br>MP1<br>Two variable boxes added to diagram<br>MP2<br>One operator box added to diagram and all boxes in correct order<br>MP3<br>Connections, arrows and return loop correctly added and no<br>additional boxes or connections<br>expression<br>variable<br>variable<br>operator<br>variable<br>=</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">9(d)</td><td class="ms-ans">Answer must begin with a valid letter. It can then be followed by any number<br>of valid digits and/or letters, as long as it is at least four characters in length.<br>Example answer<br>AC768</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 9</span>
+      <span class="q-src">9618_s25_33 • Q6 (May/June 2025 • P33)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.7)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_33.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The management and scheduling of processes are tasks carried out by an operating system.</p>
+<p><strong class="q-part">(a)</strong> Describe one reason why scheduling is necessary in process management.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Explain the function of the round robin scheduling routine and give a benefit of this routine.</p>
+<p>Function   ______</p>
+<p>Benefit   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_33_Q6" placeholder="Nhập bài làm của bạn cho 9618_s25_33_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>•<br>Process scheduling is required to ensure that all processes are executed in a timely manner<br>•<br>… and enables multitasking/multiprogramming/multiprocessing<br>•<br>… to minimise CPU idle time<br>•<br>… to ensure that no process is starved of resources. // … to ensure fair access to resources.<br>•<br>… ensures jobs/processes are completed in order of priority.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for each mark point (Max 3)<br>MP1<br>Processes are queued as they arrive.<br>MP2<br>It is a pre-emptive scheduling routine.<br>MP3<br>A fixed time quantum is given to each process. // Each process has an equal time slice.<br>MP4<br>When a time slice ends, the status of the process is saved/queued so it can continue from where it left off in its<br>next time slice.<br>MP5<br>and the next process is executed for its time slice; its previous state is reinstated/restored, if applicable.<br>MP6<br>If a process completes within its time slice, the next process is executed for its time slice.<br>One mark for benefit (Max 1)<br>MP7<br>Reduces average response time by limiting each process to a fixed amount of time.<br>MP8<br>No issue with starvation of resources.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 10</span>
+      <span class="q-src">9618_s25_33 • Q8 (May/June 2025 • P33)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_33.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Explain the process of syntax analysis during program compilation.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_33_Q8" placeholder="Nhập bài làm của bạn cho 9618_s25_33_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>It is the second stage of compilation // It’s the compilation stage after lexical analysis.<br>MP2<br>It takes input from the lexical analyser in the form of token streams.<br>MP3<br>The source code is analysed / parsed against the rules of the language to detect any errors in the code.<br>MP4<br>The output from this phase is a parse tree.<br>MP5<br>Syntax errors are reported.</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 11</span>
+      <span class="q-src">9618_s25_33 • Q9 (May/June 2025 • P33)</span>
+      <span class="q-marks">[6 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_33.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_s25_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Several syntax diagrams are shown.</p>
+<p>upper   digit</p>
+<pre class="q-code">
+            J   0
+            K   1
+            2
+            L
+            3
+            V
+            4
+            X
+            5
+            Z
+</pre>
+<p>lower   6</p>
+<pre class="q-code">
+            a
+            7
+            e
+            8
+            i
+            9
+            p
+            u
+            y
+            lower   lower
+</pre>
+<p>passcode</p>
+<pre class="q-code">
+          upper   digit   digit   digit
+</pre>
+<p><strong class="q-part">(a)</strong> State why JJ90 is not a valid passcode for the given syntax diagrams.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> Complete the Backus-Naur Form (BNF) for &lt;upper&gt; and &lt;passcode&gt;.</p>
+<p>&lt;upper&gt; ::=   ______</p>
+<p>&lt;passcode&gt; ::=   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(c)</strong> A character can be an upper, a lower or a digit.</p>
+<p>The rules for passcode have been changed so that the third character may also be selected</p>
+<p>from upper and the final character may be repeated one or more times.</p>
+<p>Complete the syntax diagram for passcode to show these changes.</p>
+<pre class="q-code">
+            lower   lower
+</pre>
+<p>passcode</p>
+<pre class="q-code">
+          upper   digit   digit   digit
+            [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s25_33_Q9" placeholder="Nhập bài làm của bạn cho 9618_s25_33_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">The second character must come from either lower or digit.  It can’t be upper.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">Max 3<br>One mark<br>MP1<br>&lt;upper&gt; ::= J | K | L | V | X | Z<br>Either: fully written out answer<br>MP2<br>Any two correct options for &lt;passcode&gt;<br>MP3<br>Remaining two options correct for &lt;passcode&gt;<br>Example answer<br>&lt;passcode&gt; ::=<br>&lt;upper&gt;&lt;lower&gt;&lt;lower&gt;&lt;digit&gt;|<br>&lt;upper&gt;&lt;lower&gt;&lt;digit&gt;&lt;digit&gt;|<br>&lt;upper&gt;&lt;digit&gt;&lt;digit&gt;&lt;digit&gt;|<br>&lt;upper&gt;&lt;digit&gt;&lt;lower&gt;&lt;digit&gt;<br>Or: answer with interim expression<br>MP4<br>&lt;passcode&gt; ::= &lt;upper&gt;&lt;middle&gt;&lt;middle&gt;&lt;digit&gt;<br>MP5<br>&lt;middle&gt; ::= &lt;lower&gt;|&lt;digit&gt;</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">9(c)</td><td class="ms-ans">One mark per mark point<br>MP1 Box for upper in correct place with correct connections<br>MP2 Correct repetition arrow for final digit<br>lower<br>lower<br>passcode<br>digit<br>upper<br>digit<br>digit<br>upper</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="6">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 12</span>
+      <span class="q-src">9618_w25_31 • Q4 (October/November 2025 • P31)</span>
+      <span class="q-marks">[6 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_31.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> A scheduling routine determines how processes are managed by the operating system.</p>
+<p>Identify two scheduling routines.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Describe two ways in which the complexities of the computer hardware are hidden from the</p>
+<p>user.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_31_Q4" placeholder="Nhập bài làm của bạn cho 9618_w25_31_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–5 • 6 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark per scheduling routine (Max 2) from:<br>•<br>Round robin<br>•<br>Shortest job first<br>•<br>First come first served<br>•<br>Shortest remaining time</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark for identification and one mark for a description (Max 4)<br>Two from:<br>Provision of a User Interface // Provision of a Graphical User Interface [1]<br>Allows the user to interact with the computer in a more intuitive way // Icons and menus<br>are used to control devices by simply ‘pointing and clicking’ [1]<br>Use of device drivers [1]<br>Makes it easier to control peripherals such as printers within the operating system of the<br>computer rather than on the separate device itself [1]<br>Device mapping [1]<br>Different devices (physical and virtual) are easy to identify on the network, check their<br>status, or use [1]<br>The user interacts only with the Application / top layer (of the TCP/IP protocol suite) [1]<br>leaving the lower layers and their complexities hidden from the user [1]<br>Guidance</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 13</span>
+      <span class="q-src">9618_w25_31 • Q8 (October/November 2025 • P31)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_31.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Outline the purpose of lexical analysis during the compilation of a program.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Write the Reverse Polish Notation (RPN) for the given infix expression:</p>
+<p>(2 – 6) * (13 + 7) / 5</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> The RPN expression:</p>
+<p>d a b + * c a ‑ /</p>
+<p>is to be evaluated, where:</p>
+<p>a = 6, b = 12, c = 15 and d = 5.</p>
+<p>Show the changing contents of the stack as the RPN expression is evaluated.</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_31_Q8" placeholder="Nhập bài làm của bạn cho 9618_w25_31_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>To convert the high-level source code / program into a sequence of tokens<br>MP2<br>… that can be sent to the parser for syntax analysis<br>MP3<br>To create a symbol table<br>MP4<br>To remove the unnecessary white space and comments from the code</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark 2 6 –<br>One mark 13 7 + * 5 /<br>Complete answer<br>2 6 – 13 7 + * 5 /</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">One mark per ring (Max 4)<br>12<br>6<br>6<br>6<br>18<br>15<br>15<br>9<br>5<br>5<br>5<br>5<br>90<br>90<br>90<br>90<br>10<br>Guidance</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 14</span>
+      <span class="q-src">9618_w25_32 • Q5 (October/November 2025 • P32)</span>
+      <span class="q-marks">[5 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_32.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Describe how interrupt handling is used in low-level scheduling.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> In process management, a process can be in one of three process states: running, ready or</p>
+<p>blocked.</p>
+<p>Complete the table to identify one reason why a process could be in each of the three states.</p>
+<pre class="q-code">
+    Process state   Reason
+      running
+      ready
+      blocked
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_32_Q5" placeholder="Nhập bài làm của bạn cho 9618_w25_32_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>The low-level scheduler manages the handling of interrupts based on priority<br>MP2<br>… ensuring that critical events are handled without delay<br>MP3<br>It uses an Interrupt Vector Table (IVT) / Interrupt Descriptor/Despatch Table (IDT) / Interrupt Service Routine (ISR)<br>lookup<br>MP4<br>… to map the interrupt to the specific handling routine / ISR.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per correct answer (Max 3)<br>Process state Reason<br>running<br>CPU time has been allocated and the process is being executed.<br>The process is waiting (in the ready queue) for a slice of CPU time. It could run. // It has been displaced<br>ready<br>by a higher priority process and could otherwise still run.<br>blocked<br>The process is waiting for an I/O operation / some event to take place / be completed.<br>•</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 15</span>
+      <span class="q-src">9618_w25_32 • Q8 (October/November 2025 • P32)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_32.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> State the purpose of the optimisation stage in the compilation of a program.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> Convert this Reverse Polish Notation (RPN) back to its original infix form:</p>
+<p>a b - c + c a - * d /</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(c)</strong> The RPN expression:</p>
+<p>c a / b d – * b +</p>
+<p>is to be evaluated, where:</p>
+<p>a = 3, b = 16, c = 9 and d = 6.</p>
+<p>Show the changing contents of the stack as the RPN expression is evaluated.</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_32_Q8" placeholder="Nhập bài làm của bạn cho 9618_w25_32_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">To improve the code by making it use minimum resources (CPU, memory/storage, time) // Answer by example: To improve<br>the code by<br>•<br>minimising program storage<br>•<br>minimising CPU time<br>•<br>minimising memory use<br>•<br>minimising program execution time (includes peripheral use as well as CPU)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark (a – b + c)<br>One mark * (c - a)<br>One mark / d<br>Complete answer<br>(a – b + c) * (c - a) / d</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">One mark per ring (Max 4)<br>6<br>3<br>16<br>16<br>10<br>16<br>9<br>9<br>3<br>3<br>3<br>3<br>30<br>30<br>46</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 16</span>
+      <span class="q-src">9618_w25_33 • Q5 (October/November 2025 • P33)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_33.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> State the purpose of multi‑tasking.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> Explain how an operating system ensures that multi‑tasking operates efficiently.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_33_Q5" placeholder="Nhập bài làm của bạn cho 9618_w25_33_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">To enable multiple programs/processes to be executed at the same time</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>the operating system monitors the state of each task/process<br>MP2<br>using scheduling to ensure hardware resources are used efficiently<br>MP3<br>… and making sure that tasks/processes do not clash.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2025" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 17</span>
+      <span class="q-src">9618_w25_33 • Q7 (October/November 2025 • P33)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_33.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2025/9618_w25_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Outline the process of optimisation during the compilation of a program.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Write the Reverse Polish Notation (RPN) for the given infix expression:</p>
+<p>((6 + 12) / (16 – 10)) * 18</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(c)</strong> The RPN expression</p>
+<p>c a – b d + * b c + /</p>
+<p>is to be evaluated, where:</p>
+<p>a = 4, b = 12, c = 24 and d = 6.</p>
+<p>Show the changing contents of the stack as the RPN expression is evaluated.</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w25_33_Q7" placeholder="Nhập bài làm của bạn cho 9618_w25_33_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>To identify and remove redundant code / To simplify expressions /<br>To reorder the code<br>MP2<br>… so that storage size/memory use/power consumption/program<br>execution time/CPU time is minimized.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 6  12  +<br>MP2 16  10  –  /<br>MP3 18  *<br>Final correct expression<br>6  12  +  16  10  –  /  18  *</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark per ring (Max 3)<br>One mark for the interim total (360) and the final total (10).<br>6<br>24<br>4<br>12<br>12<br>18<br>12<br>12<br>36<br>24<br>24<br>20<br>20<br>20<br>20<br>360<br>360<br>360<br>360</td><td class="ms-mk">4+10</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 18</span>
+      <span class="q-src">9618_s24_31 • Q5 (May/June 2024 • P31)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_31.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Write this Reverse Polish Notation (RPN) in infix form:</p>
+<p>5 2 + 9 3 - / 3 *</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> Write this infix expression in RPN:</p>
+<p>((7 + 3) - (2 * 8)) / 6</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> Evaluate this RPN expression:</p>
+<p>a b - c d + * e /</p>
+<p>when</p>
+<p>a = 17, b = 5, c = 7, d = 3 and e = 10</p>
+<p>Show the changing contents of the stack as the RPN expression is evaluated.</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_31_Q5" placeholder="Nhập bài làm của bạn cho 9618_s24_31_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per correct term (Max 3)<br>(5 + 2)<br>/ (9 – 3)<br>* 3<br>Complete correct answer<br>((5 + 2) / (9 - 3)) * 3</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark 7 3 +<br>One mark 2 8 * - 6 /<br>Complete answer<br>7 3 + 2 8 * - 6 /</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">One mark per ring (Max 4)<br>3<br>5<br>7<br>7<br>10<br>10<br>17<br>17<br>12<br>12<br>12<br>12<br>120<br>120<br>12</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 19</span>
+      <span class="q-src">9618_s24_32 • Q5 (May/June 2024 • P32)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_32.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Write this infix expression in Reverse Polish Notation (RPN):</p>
+<p>(7 – 2 + 8) / (9 – 5)</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Evaluate this RPN expression:</p>
+<p>a d + a b + c - *</p>
+<p>when</p>
+<p>a = 6, b = 3, c = 7 and d = 9</p>
+<p>Show the changing contents of the stack as the RPN expression is evaluated.</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(c)</strong> Write this RPN expression in infix form:</p>
+<p>b a c - + d b + * c /</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_32_Q5" placeholder="Nhập bài làm của bạn cho 9618_s24_32_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark 7 2 – 8 +<br>One mark 9 5 - /<br>Complete answer<br>7 2 – 8 + 9 5 - /</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per ring (Max 4)<br>3<br>7<br>9<br>6<br>6<br>9<br>9<br>2<br>6<br>6<br>15<br>15<br>15<br>15<br>15<br>15<br>30</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">One mark per correct term (Max 3)<br>(a – c + b)<br>* (d + b)<br>/c<br>Complete correct answer<br>(((a – c) + b) * (d + b))/c<br>Or<br>(a – c + b) * (d + b)/c</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 20</span>
+      <span class="q-src">9618_s24_33 • Q5 (May/June 2024 • P33)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_33.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Write this Reverse Polish Notation (RPN) in infix form:</p>
+<p>5 2 + 9 3 - / 3 *</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> Write this infix expression in RPN:</p>
+<p>((7 + 3) - (2 * 8)) / 6</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(c)</strong> Evaluate this RPN expression:</p>
+<p>a b - c d + * e /</p>
+<p>when</p>
+<p>a = 17, b = 5, c = 7, d = 3 and e = 10</p>
+<p>Show the changing contents of the stack as the RPN expression is evaluated.</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_33_Q5" placeholder="Nhập bài làm của bạn cho 9618_s24_33_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per correct term (Max 3)<br>(5 + 2)<br>/ (9 – 3)<br>* 3<br>Complete correct answer<br>((5 + 2) / (9 - 3)) * 3</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark 7 3 +<br>One mark 2 8 * - 6 /<br>Complete answer<br>7 3 + 2 8 * - 6 /</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">One mark per ring (Max 4)<br>3<br>5<br>7<br>7<br>10<br>10<br>17<br>17<br>12<br>12<br>12<br>12<br>120<br>120<br>12</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 21</span>
+      <span class="q-src">9618_w24_31 • Q8 (October/November 2024 • P31)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_31.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Describe the process of segmentation for memory management.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(b)</strong> Explain what is meant by disk thrashing.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_31_Q8" placeholder="Nhập bài làm của bạn cho 9618_w24_31_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1 In segmented memory, the logical / virtual address space is broken into varying sized blocks called segments /<br>sections.<br>MP2 Each segment has a name and size.<br>MP3 During execution segments from logical / virtual memory are loaded into physical memory.<br>MP4 The address is specified by the user<br>MP5 … it contains the segment name and offset value.<br>MP6 Segments are numbered<br>MP7 … and this number is used as an index in the segment map table.<br>MP8 The offset value determines the size of the segment.<br>MP9 A segment map table maps logical / virtual addresses to physical addresses / contains the segment number and<br>offset.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 Disk thrashing is a problem that may occur when virtual memory is being used.<br>MP2 As the main memory fills up, more and more pages need to be swapped in and out of virtual memory.<br>MP3 This swapping leads to a very high rate of hard disk access / excessive disk head movements.<br>MP4 Moving a hard disk read/write head takes a relatively long time / long latency time.<br>MP5 Eventually, more time is spent swapping pages than processing data thrash point, which can cause the program to<br>freeze or not run.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 22</span>
+      <span class="q-src">9618_w24_31 • Q10 (October/November 2024 • P31)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_31.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Several syntax diagrams are shown.</p>
+<p>letter   operator</p>
+<pre class="q-code">
+            A   +
+            E   –
+            I   *
+            O   /
+            U   digit
+            0
+            Y
+            1
+</pre>
+<p>symbol</p>
+<pre class="q-code">
+            2
+            #
+            3
+            $
+            4
+            ?
+            5
+            &amp;
+            6
+            @
+            7
+            8
+            9
+</pre>
+<p>label</p>
+<pre class="q-code">
+          letter   digit   digit
+</pre>
+<p>equation</p>
+<pre class="q-code">
+      label   label   operator   label
+            =
+</pre>
+<p><strong class="q-part">(a)</strong> Complete the Backus-Naur Form (BNF) for the given syntax diagrams.</p>
+<p>&lt;operator&gt; ::=   ______</p>
+<p>&lt;label&gt; ::=   ______</p>
+<p>&lt;equation&gt; ::=   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> A new syntax rule, password, is required. It must begin with a letter or a symbol, followed by</p>
+<p>a digit and end with one or two symbols.</p>
+<p><strong class="q-part">(i)</strong> Draw a syntax diagram for password.</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> Write the BNF for password.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_31_Q10" placeholder="Nhập bài làm của bạn cho 9618_w24_31_Q10 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">One mark per mark point (Max 4)<br>•<br>&lt;operator&gt; ::= + | – | * | /<br>•<br>&lt;label&gt; ::= &lt;letter&gt;&lt;digit&gt;|&lt;letter&gt;&lt;digit&gt;&lt;digit&gt;<br>•<br>&lt;equation&gt; ::= &lt;label&gt; =<br>•<br>&lt;label&gt;&lt;operator&gt;&lt;label&gt;</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">10(b)(i)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 begin with either a letter or a symbol<br>MP2 end with either one or two symbols<br>MP3 digit and all other connections and label correct.<br>password<br>letter<br>digit<br>symbol<br>symbol<br>symbol</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">10(b)(ii)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>&lt;password&gt; ::= &lt;letter&gt;&lt;digit&gt;&lt;symbol&gt;|<br>•<br>&lt;letter&gt;&lt;digit&gt;&lt;symbol&gt;&lt;symbol&gt;|&lt;symbol&gt;&lt;digit&gt;&lt;symbol&gt;|<br>&lt;symbol&gt;&lt;digit&gt;&lt;symbol&gt;&lt;symbol&gt;<br>&lt;password&gt; ::= &lt;letter&gt;&lt;digit&gt;&lt;symbol&gt;|<br>&lt;letter&gt;&lt;digit&gt;&lt;symbol&gt;&lt;symbol&gt;|&lt;symbol&gt;&lt;digit&gt;&lt;symbol&gt;|<br>&lt;symbol&gt;&lt;digit&gt;&lt;symbol&gt;&lt;symbol&gt;<br>Alternative Answer<br>One mark per mark point (Max 2)<br>•<br>All three lines correct<br>•<br>Any two lines correct<br>&lt;first&gt; ::= &lt;letter&gt;|&lt;symbol&gt;<br>&lt;last&gt; ::= &lt;symbol&gt;|&lt;symbol&gt;&lt;symbol&gt;<br>&lt;password&gt; ::= &lt;first&gt;&lt;digit&gt;&lt;last&gt;</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 23</span>
+      <span class="q-src">9618_w24_32 • Q7 (October/November 2024 • P32)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_32.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Several syntax diagrams are shown.</p>
+<p>odd   even</p>
+<pre class="q-code">
+            1   0
+            3   2
+            5   4
+            7   6
+            9   8
+</pre>
+<p>symbol   letter</p>
+<pre class="q-code">
+            %   A
+            £   B
+            #   C
+            @   D
+            $   E
+</pre>
+<p>number</p>
+<pre class="q-code">
+          odd   odd
+            even
+</pre>
+<p><strong class="q-part">(a)</strong> State why each number is invalid for the given syntax diagrams.</p>
+<p>21</p>
+<p>Reason   ______</p>
+<p>123</p>
+<p>Reason   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Complete the Backus‑Naur Form (BNF) for the given syntax diagrams.</p>
+<p>&lt;symbol&gt; ::=   ______</p>
+<p>&lt;number&gt; ::=   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(c)</strong> A new syntax rule, code, is required. It must begin with a letter, followed by one or two</p>
+<p>numbers, and end with a symbol.</p>
+<p><strong class="q-part">(i)</strong> Draw a syntax diagram for code.</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> Write the BNF for code.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_32_Q7" placeholder="Nhập bài làm của bạn cho 9618_w24_32_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 21 - a number must begin with an odd digit, 2 is even<br>MP2 123 - a number can only be one or two digits in length not three</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 &lt;symbol&gt; ::= % | £ | # | @ | $<br>MP2 &lt;number&gt; ::= &lt;odd&gt;|&lt;odd&gt;&lt;even&gt;|&lt;odd&gt;&lt;odd&gt;</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)(i)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 letter, number and symbol all included in correct order: letter first, followed by number, finishing with symbol<br>MP2 provision for one or two numbers including relevant connectors<br>MP3 all other connections and label correct and no additional data<br>Example answer<br>code<br>number<br>letter<br>number<br>symbol</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(c)(ii)</td><td class="ms-ans">One mark per correct line (Max 2)<br>&lt;code&gt; ::= &lt;letter&gt;&lt;number&gt;&lt;symbol&gt;|<br>&lt;letter&gt;&lt;number&gt;&lt;number&gt;&lt;symbol&gt;<br>OR<br>&lt;code&gt; ::= &lt;letter&gt;&lt;number&gt;&lt;number&gt;&lt;symbol&gt;|<br>&lt;letter&gt;&lt;number&gt;&lt;symbol&gt;<br>Alternative Answer<br>One mark per correct line (Max 2)<br>&lt;digits&gt; ::= &lt;number&gt;|&lt;number&gt;&lt;number&gt;<br>&lt;code&gt; ::= &lt;letter&gt;&lt;digits&gt;&lt;symbol&gt;</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 24</span>
+      <span class="q-src">9618_w24_33 • Q8 (October/November 2024 • P33)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_33.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Describe the process of segmentation for memory management.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+<p><strong class="q-part">(b)</strong> Explain what is meant by disk thrashing.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_33_Q8" placeholder="Nhập bài làm của bạn cho 9618_w24_33_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1 In segmented memory, the logical / virtual address space is broken into varying sized blocks called segments /<br>sections.<br>MP2 Each segment has a name and size.<br>MP3 During execution segments from logical / virtual memory are loaded into physical memory.<br>MP4 The address is specified by the user<br>MP5 … it contains the segment name and offset value.<br>MP6 Segments are numbered<br>MP7 … and this number is used as an index in the segment map table.<br>MP8 The offset value determines the size of the segment.<br>MP9 A segment map table maps logical / virtual addresses to physical addresses / contains the segment number and<br>offset.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 Disk thrashing is a problem that may occur when virtual memory is being used.<br>MP2 As the main memory fills up, more and more pages need to be swapped in and out of virtual memory.<br>MP3 This swapping leads to a very high rate of hard disk access / excessive disk head movements.<br>MP4 Moving a hard disk read/write head takes a relatively long time / long latency time.<br>MP5 Eventually, more time is spent swapping pages than processing data thrash point, which can cause the program to<br>freeze or not run.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 25</span>
+      <span class="q-src">9618_w24_33 • Q10 (October/November 2024 • P33)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_33.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_w24_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Several syntax diagrams are shown.</p>
+<p>letter   operator</p>
+<pre class="q-code">
+            A   +
+            E   –
+            I   *
+            O   /
+            U   digit
+            0
+            Y
+            1
+</pre>
+<p>symbol</p>
+<pre class="q-code">
+            2
+            #
+            3
+            $
+            4
+            ?
+            5
+            &amp;
+            6
+            @
+            7
+            8
+            9
+</pre>
+<p>label</p>
+<pre class="q-code">
+          letter   digit   digit
+</pre>
+<p>equation</p>
+<pre class="q-code">
+      label   label   operator   label
+            =
+</pre>
+<p><strong class="q-part">(a)</strong> Complete the Backus-Naur Form (BNF) for the given syntax diagrams.</p>
+<p>&lt;operator&gt; ::=   ______</p>
+<p>&lt;label&gt; ::=   ______</p>
+<p>&lt;equation&gt; ::=   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> A new syntax rule, password, is required. It must begin with a letter or a symbol, followed by</p>
+<p>a digit and end with one or two symbols.</p>
+<p><strong class="q-part">(i)</strong> Draw a syntax diagram for password.</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(ii)</strong> Write the BNF for password.</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w24_33_Q10" placeholder="Nhập bài làm của bạn cho 9618_w24_33_Q10 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">One mark per mark point (Max 4)<br>•<br>&lt;operator&gt; ::= + | – | * | /<br>•<br>&lt;label&gt; ::= &lt;letter&gt;&lt;digit&gt;|&lt;letter&gt;&lt;digit&gt;&lt;digit&gt;<br>•<br>&lt;equation&gt; ::= &lt;label&gt; =<br>•<br>&lt;label&gt;&lt;operator&gt;&lt;label&gt;</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">10(b)(i)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 begin with either a letter or a symbol<br>MP2 end with either one or two symbols<br>MP3 digit and all other connections and label correct.<br>password<br>letter<br>digit<br>symbol<br>symbol<br>symbol</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">10(b)(ii)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>&lt;password&gt; ::= &lt;letter&gt;&lt;digit&gt;&lt;symbol&gt;|<br>•<br>&lt;letter&gt;&lt;digit&gt;&lt;symbol&gt;&lt;symbol&gt;|&lt;symbol&gt;&lt;digit&gt;&lt;symbol&gt;|<br>&lt;symbol&gt;&lt;digit&gt;&lt;symbol&gt;&lt;symbol&gt;<br>&lt;password&gt; ::= &lt;letter&gt;&lt;digit&gt;&lt;symbol&gt;|<br>&lt;letter&gt;&lt;digit&gt;&lt;symbol&gt;&lt;symbol&gt;|&lt;symbol&gt;&lt;digit&gt;&lt;symbol&gt;|<br>&lt;symbol&gt;&lt;digit&gt;&lt;symbol&gt;&lt;symbol&gt;<br>Alternative Answer<br>One mark per mark point (Max 2)<br>•<br>All three lines correct<br>•<br>Any two lines correct<br>&lt;first&gt; ::= &lt;letter&gt;|&lt;symbol&gt;<br>&lt;last&gt; ::= &lt;symbol&gt;|&lt;symbol&gt;&lt;symbol&gt;<br>&lt;password&gt; ::= &lt;first&gt;&lt;digit&gt;&lt;last&gt;</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 26</span>
+      <span class="q-src">9618_s23_31 • Q6 (May/June 2023 • P31)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_31.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Several syntax diagrams are shown.</p>
+<p>operator   digit</p>
+<pre class="q-code">
+            +   0
+            –   1
+            *   2
+            /   3
+</pre>
+<p>symbol</p>
+<pre class="q-code">
+            4
+            $
+            5
+            %
+            6
+            &amp;
+            7
+            @
+            8
+            #
+</pre>
+<p>letter</p>
+<pre class="q-code">
+            9
+            A
+            D
+            P
+            R
+            Y
+</pre>
+<p>password</p>
+<pre class="q-code">
+            letter   digit   symbol
+</pre>
+<p><strong class="q-part">(a)</strong> State whether each of the following passwords is valid or invalid and give a reason for your</p>
+<p>choice.</p>
+<p>DPAD99$   ______</p>
+<p>Reason   ______</p>
+<p>DAD#95   ______</p>
+<p>Reason   ______</p>
+<p>ADY123?   ______</p>
+<p>Reason   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Complete the Backus-Naur Form (BNF) for the syntax diagrams shown.</p>
+<p>&lt;symbol&gt; ::=   ______</p>
+<p>&lt;letter&gt; ::=   ______</p>
+<pre class="q-code">
+            [1]
+</pre>
+<p><strong class="q-part">(c)</strong> An identifier begins with one or more letters, followed by zero digits or one digit or more</p>
+<p>digits.</p>
+<p>Valid letters and digits are shown in the syntax diagrams on page 6.</p>
+<p>Draw a syntax diagram for an identifier.</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_31_Q6" placeholder="Nhập bài làm của bạn cho 9618_s23_31_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark per correct valid/invalid and reason combination (Max 3)<br>DPAD99$ – Valid<br>Reason – 4/multiple letters followed by 2/multiple digits followed by a symbol.<br>DAD#95 – Invalid<br>Reason – The symbol comes before the digits – it should be after.<br>ADY123? – Invalid<br>Reason – The ? is not a valid symbol.<br>&lt;symbol&gt; ::= $ | % | &amp; | @ | #</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">&lt;letter&gt; ::= A | D | P | R | Y</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>•<br>begins with a letter<br>•<br>letter can repeat and digit present<br>•<br>digit can repeat or can be bypassed<br>•<br>correct structure – name, boxes and arrows (in and out).<br>Example answers:<br>identifier<br>letter<br>digit<br>identifier<br>letter<br>digit<br>letter</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 27</span>
+      <span class="q-src">9618_s23_32 • Q3 (May/June 2023 • P32)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_32.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Several syntax diagrams are shown.</p>
+<p>digit   letter</p>
+<pre class="q-code">
+            0   A
+            1   C
+            2   E
+            3   G
+            4   I
+            5   K
+            6   M
+            7   O
+            8   Q
+            9   S
+            U
+            W
+            Y
+</pre>
+<p>variable</p>
+<pre class="q-code">
+            letter   digit
+</pre>
+<p><strong class="q-part">(a)</strong> State whether each variable is valid or invalid and give a reason for your choice in each case.</p>
+<p>9SW   ______</p>
+<p>Reason   ______</p>
+<p>UWY   ______</p>
+<p>Reason   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> &lt;word&gt; contains one or more letters.</p>
+<p>Complete the Backus‑Naur Form (BNF) for &lt;word&gt; and use this to complete the BNF for</p>
+<p>&lt;variable&gt;.</p>
+<p>&lt;word&gt; ::=   ______</p>
+<p>&lt;variable&gt; ::=   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(c)</strong> Vehicle registrations must begin with two letters and be followed by one, two or three digits.</p>
+<p>Valid letters and digits are shown in the syntax diagrams on page 4.</p>
+<p><strong class="q-part">(i)</strong> State an example of a valid vehicle registration.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Draw a syntax diagram for a vehicle registration.</p>
+<pre class="q-code">
+            [3]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_32_Q3" placeholder="Nhập bài làm của bạn cho 9618_s23_32_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per correct valid/invalid and reason combination (Max 2)<br>9SW – Invalid<br>Reason - This begins with a digit and a variable must begin with a letter<br>UWY – Valid<br>Reason – This begins with a letter and is followed by two other letters.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>•<br>&lt;word&gt; ::= &lt;letter&gt;|<br>•<br>…&lt;word&gt;&lt;letter&gt;<br>•<br>&lt;variable&gt; ::= &lt;word&gt;|&lt;word&gt;&lt;digit&gt;<br>Example answers<br>&lt;word&gt; ::= &lt;letter&gt;|&lt;word&gt;&lt;letter&gt;<br>&lt;word&gt; ::= &lt;letter&gt;&lt;word&gt;|&lt;letter&gt;<br>&lt;variable&gt; ::= &lt;word&gt;|&lt;word&gt;&lt;digit&gt;<br>&lt;variable&gt; ::= &lt;word&gt;&lt;digit&gt;|&lt;word&gt;</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(c)(i)</td><td class="ms-ans">Answer must be two letters followed by one, two or three digits using the letters<br>and digits on the syntax diagram.<br>Example answer<br>AC768</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)(ii)</td><td class="ms-ans">One mark per mark point (Max 3)<br>•<br>always has only two letters<br>•<br>one, two or three digits possible<br>•<br>correct arrows, boxes and name of syntax diagram<br>Example answer<br>Vehicle registration<br>letter<br>digit<br>letter<br>digit<br>digit</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 28</span>
+      <span class="q-src">9618_s23_33 • Q6 (May/June 2023 • P33)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_33.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_s23_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Several syntax diagrams are shown.</p>
+<p>operator   digit</p>
+<pre class="q-code">
+            +   0
+            –   1
+            *   2
+            /   3
+</pre>
+<p>symbol</p>
+<pre class="q-code">
+            4
+            $
+            5
+            %
+            6
+            &amp;
+            7
+            @
+            8
+            #
+</pre>
+<p>letter</p>
+<pre class="q-code">
+            9
+            A
+            D
+            P
+            R
+            Y
+</pre>
+<p>password</p>
+<pre class="q-code">
+            letter   digit   symbol
+</pre>
+<p><strong class="q-part">(a)</strong> State whether each of the following passwords is valid or invalid and give a reason for your</p>
+<p>choice.</p>
+<p>DPAD99$   ______</p>
+<p>Reason   ______</p>
+<p>DAD#95   ______</p>
+<p>Reason   ______</p>
+<p>ADY123?   ______</p>
+<p>Reason   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Complete the Backus-Naur Form (BNF) for the syntax diagrams shown.</p>
+<p>&lt;symbol&gt; ::=   ______</p>
+<p>&lt;letter&gt; ::=   ______</p>
+<pre class="q-code">
+            [1]
+</pre>
+<p><strong class="q-part">(c)</strong> An identifier begins with one or more letters, followed by zero digits or one digit or more</p>
+<p>digits.</p>
+<p>Valid letters and digits are shown in the syntax diagrams on page 6.</p>
+<p>Draw a syntax diagram for an identifier.</p>
+<pre class="q-code">
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s23_33_Q6" placeholder="Nhập bài làm của bạn cho 9618_s23_33_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark per correct valid/invalid and reason combination (Max 3)<br>DPAD99$ – Valid<br>Reason – 4/multiple letters followed by 2/multiple digits followed by a symbol.<br>DAD#95 – Invalid<br>Reason – The symbol comes before the digits – it should be after.<br>ADY123? – Invalid<br>Reason – The ? is not a valid symbol.<br>&lt;symbol&gt; ::= $ | % | &amp; | @ | #</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">&lt;letter&gt; ::= A | D | P | R | Y</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>•<br>begins with a letter<br>•<br>letter can repeat and digit present<br>•<br>digit can repeat or can be bypassed<br>•<br>correct structure – name, boxes and arrows (in and out).<br>Example answers:<br>identifier<br>letter<br>digit<br>identifier<br>letter<br>digit<br>letter</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 29</span>
+      <span class="q-src">9618_w23_31 • Q7 (October/November 2023 • P31)</span>
+      <span class="q-marks">[5 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_31.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> A student buys a new computer.</p>
+<p>State one benefit to the student of a user interface and give an example.</p>
+<p>Benefit   ______</p>
+<p>Example   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Two of the process states are the running state and the ready state.</p>
+<p>Identify one other process state.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Outline conditions under which a process could change from the running state to the ready</p>
+<p>state.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_31_Q7" placeholder="Nhập bài làm của bạn cho 9618_w23_31_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark for a benefit (Max 1) e.g.<br>MP1<br>The user interface hides the complexities of the computer<br>hardware/operating system from the user<br>MP2<br>It provides appropriate access systems for users with differing needs<br>MP3<br>Complex commands involving memory locations/buses/computer<br>hardware/ are avoided<br>One mark for a valid example (Max 1) e.g.<br>Clicking on icon rather than writing code<br>Using a graphical user interface / icons for navigation</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Blocked (state)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>When the time slice of the running process expires (round robin).<br>MP2<br>…and there is a process with a higher priority in the ready queue, the<br>running process is pre-empted<br>MP3<br>When an interrupt arrives at the CPU, (the process running on the<br>CPU gets pre-empted).</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 30</span>
+      <span class="q-src">9618_w23_31 • Q9 (October/November 2023 • P31)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.9)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_31.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> (i) Write the infix expression for this Reverse Polish Notation (RPN) expression:</p>
+<p>5 2 – 5 4 + * 9 /</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Show how the contents of the following stack will change as the RPN expression in</p>
+<pre class="q-code">
+    part (a)(i) is evaluated.
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Explain how a stack can be used to evaluate RPN expressions.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_31_Q9" placeholder="Nhập bài làm của bạn cho 9618_w23_31_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)(i)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>(5 – 2)<br>•<br>* (5 + 4) / 9<br>Final correct expression<br>(5 – 2) * (5 + 4) / 9</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(a)(ii)</td><td class="ms-ans">One mark per ring (Max 4)<br>4<br>2<br>5<br>5<br>9<br>9<br>5<br>5<br>3<br>3<br>3<br>3<br>27<br>27<br>3<br>OR<br>5<br>2<br>3<br>5<br>4<br>9<br>27<br>9<br>3<br>5<br>3<br>5<br>3<br>27<br>3</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Evaluate the RPN expression from left to right<br>MP2<br>Push each element of the RPN expression onto the stack in order<br>until an operator is reached<br>MP3<br>Pop the last two elements from the stack and apply the operator<br>MP4<br>Push the result of the operation onto the stack<br>MP5<br>Repeat the process until the whole expression is evaluated.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 31</span>
+      <span class="q-src">9618_w23_32 • Q5 (October/November 2023 • P32)</span>
+      <span class="q-marks">[5 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_32.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Outline the reasons why an operating system may need to use virtual memory.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> Explain the circumstances in which disk thrashing could occur.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_32_Q5" placeholder="Nhập bài làm của bạn cho 9618_w23_32_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Virtual memory is used when RAM is running low<br>MP2<br>…such as when a computer is running many processes at once.<br>MP3<br>Virtual memory may be used for efficient use of RAM / the processor<br>MP4<br>…such as if data / programs are not immediately needed, they can be<br>moved from RAM to virtual memory</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Disk thrashing is a problem that may occur when frequent transfers<br>between main memory and secondary memory take place // Disk<br>thrashing is a problem that may occur when virtual memory is being<br>used<br>MP2<br>As main memory fills up, more pages need to be swapped in and out<br>of secondary/virtual memory<br>MP3<br>This swapping leads to a very high rate of hard disk head movements<br>MP4<br>Eventually, more time is spent swapping the pages/data than<br>processing the data.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 32</span>
+      <span class="q-src">9618_w23_32 • Q6 (October/November 2023 • P32)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_32.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> The Reverse Polish Notation (RPN) expression:</p>
+<pre class="q-code">
+    a  b  *  2  /  c  d  /  *
+</pre>
+<p>is to be evaluated where a = 20, b = 3, c = 10 and d = 5.</p>
+<p>Show the changing contents of the following stack as the RPN expression is evaluated.</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Explain how an expression stored in RPN can be evaluated.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_32_Q6" placeholder="Nhập bài làm của bạn cho 9618_w23_32_Q6 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark per ring (Max 4).<br>5<br>3<br>2<br>10<br>10<br>2<br>20<br>20<br>60<br>60<br>30<br>30<br>30<br>30<br>60<br>OR<br>20<br>3<br>60<br>2<br>30<br>10<br>5<br>2<br>60<br>20<br>60<br>30<br>10<br>30<br>30</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>The (RPN) expression is read from left to right, one item at a time<br>MP2<br>Each element is checked to see if it as operator or a value<br>MP3<br>Values are pushed onto a stack until an operator is found<br>MP4<br>The operator is applied to the last two values on the stack and the<br>result is pushed back onto the stack<br>MP5<br>This repeats until a single value remains, which is the solution.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="5">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 33</span>
+      <span class="q-src">9618_w23_33 • Q7 (October/November 2023 • P33)</span>
+      <span class="q-marks">[5 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_33.pdf#page=7" target="_blank">📄 QP PDF (p.7)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> A student buys a new computer.</p>
+<p>State one benefit to the student of a user interface and give an example.</p>
+<p>Benefit   ______</p>
+<p>Example   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Two of the process states are the running state and the ready state.</p>
+<p>Identify one other process state.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Outline conditions under which a process could change from the running state to the ready</p>
+<p>state.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_33_Q7" placeholder="Nhập bài làm của bạn cho 9618_w23_33_Q7 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 5 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark for a benefit (Max 1) e.g.<br>MP1<br>The user interface hides the complexities of the computer<br>hardware/operating system from the user<br>MP2<br>It provides appropriate access systems for users with differing needs<br>MP3<br>Complex commands involving memory locations/buses/computer<br>hardware/ are avoided<br>One mark for a valid example (Max 1) e.g.<br>Clicking on icon rather than writing code<br>Using a graphical user interface / icons for navigation</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Blocked (state)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>When the time slice of the running process expires (round robin).<br>MP2<br>…and there is a process with a higher priority in the ready queue, the<br>running process is pre-empted<br>MP3<br>When an interrupt arrives at the CPU, (the process running on the<br>CPU gets pre-empted).</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 34</span>
+      <span class="q-src">9618_w23_33 • Q9 (October/November 2023 • P33)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.9)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_33.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> (i) Write the infix expression for this Reverse Polish Notation (RPN) expression:</p>
+<p>5 2 – 5 4 + * 9 /</p>
+<pre class="q-code">
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong> Show how the contents of the following stack will change as the RPN expression in</p>
+<pre class="q-code">
+    part (a)(i) is evaluated.
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Explain how a stack can be used to evaluate RPN expressions.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_33_Q9" placeholder="Nhập bài làm của bạn cho 9618_w23_33_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)(i)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>(5 – 2)<br>•<br>* (5 + 4) / 9<br>Final correct expression<br>(5 – 2) * (5 + 4) / 9</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(a)(ii)</td><td class="ms-ans">One mark per ring (Max 4)<br>4<br>2<br>5<br>5<br>9<br>9<br>5<br>5<br>3<br>3<br>3<br>3<br>27<br>27<br>3<br>OR<br>5<br>2<br>3<br>5<br>4<br>9<br>27<br>9<br>3<br>5<br>3<br>5<br>3<br>27<br>3</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Evaluate the RPN expression from left to right<br>MP2<br>Push each element of the RPN expression onto the stack in order<br>until an operator is reached<br>MP3<br>Pop the last two elements from the stack and apply the operator<br>MP4<br>Push the result of the operation onto the stack<br>MP5<br>Repeat the process until the whole expression is evaluated.</td><td class="ms-mk">3</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 35</span>
+      <span class="q-src">9618_w22_31 • Q4 (October/November 2022 • P31)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_31.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Draw one line to connect each stage of compilation to its most appropriate description.</p>
+<p>Stage of compilation   Description</p>
+<pre class="q-code">
+            minimising a program’s execution time and
+            memory requirement
+</pre>
+<p>Lexical analysis</p>
+<pre class="q-code">
+            converting an intermediate representation of
+            source code into an executable form
+</pre>
+<p>Syntax analysis</p>
+<pre class="q-code">
+            converting a sequence of characters into a
+            sequence of tokens
+</pre>
+<p>Code generation</p>
+<pre class="q-code">
+            directly executing instructions written in a
+            scripting language
+</pre>
+<p>Optimisation</p>
+<pre class="q-code">
+            using parsing algorithms to interpret the
+            meaning of a sequence of tokens
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_31_Q4" placeholder="Nhập bài làm của bạn cho 9618_w22_31_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">One mark for each correct line connecting one stage of compilation to a description<br>a b * b + d - 15 +</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 36</span>
+      <span class="q-src">9618_w22_31 • Q5 (October/November 2022 • P31)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_31.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Write the infix expression in Reverse Polish Notation (RPN).</p>
+<pre class="q-code">
+    a * b + b - d + 15
+</pre>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> (i) Write the RPN expression in infix form.</p>
+<pre class="q-code">
+        a b - c d + * a /
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Evaluate your infix expression from part (b)(i) when a = 5, b = 10, c = 27 and d = 12.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_31_Q5" placeholder="Nhập bài làm của bạn cho 9618_w22_31_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–6 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">(a - b) * (c + d) / a</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans">–39</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 37</span>
+      <span class="q-src">9618_w22_31 • Q8 (October/November 2022 • P31)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_31.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Virtual memory, paging and segmentation are used in memory management.</p>
+<p><strong class="q-part">(a)</strong> Explain what is meant by virtual memory.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> State one difference between paging and segmentation in the way memory is divided.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_31_Q8" placeholder="Nhập bài làm của bạn cho 9618_w22_31_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–8 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for each correct point (Max 3)<br>•<br>Disk / secondary storage is used to extend the RAM / memory available<br>•<br>… so the CPU appears to be able to access more memory space than the available RAM<br>•<br>Only the data in use needs to be in main memory so data can be swapped between RAM and virtual memory as<br>necessary<br>•<br>Virtual memory is created temporarily.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark for a correct statement about the difference between paging and segmentation e.g.<br>•<br>Paging allows the memory to be divided into fixed size blocks and<br>Segmentation divides the memory into variable sized blocks.<br>•<br>The operating system divides the memory into pages, the compiler is responsible for calculating the segment size.<br>•<br>Access times for paging is faster than for segmentation.</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 38</span>
+      <span class="q-src">9618_w22_32 • Q2 (October/November 2022 • P32)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_32.pdf#page=3" target="_blank">📄 QP PDF (p.3)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Lexical analysis and syntax analysis are stages in the compilation of a program.</p>
+<p><strong class="q-part">(a)</strong> Identify two other stages that take place during the compilation of a program.</p>
+<p>1   ______</p>
+<p>2   ______</p>
+<pre class="q-code">
+            [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Outline the purpose of syntax analysis.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_32_Q2" placeholder="Nhập bài làm của bạn cho 9618_w22_32_Q2 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 3–3 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark per point<br>•<br>Code generation<br>•<br>Optimisation</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per point (Max 2)<br>•<br>It checks that the code matches the grammar of the language // It checks that the tokens conform with the rules of the<br>programming language<br>•<br>Syntax errors are reported<br>•<br>A parse tree is produced.</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 39</span>
+      <span class="q-src">9618_w22_32 • Q9 (October/November 2022 • P32)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_32.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Explain the need for scheduling in process management.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> Describe these scheduling routines and identify a benefit for each one.</p>
+<p>Shortest job first   ______</p>
+<p>Round robin   ______</p>
+<p>First come first served   ______</p>
+<pre class="q-code">
+            [6]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_32_Q9" placeholder="Nhập bài làm của bạn cho 9618_w22_32_Q9 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark for each point (Max 3)<br>•<br>Process scheduling allows more than one program/task to appear to be executed at the same time / enables multi-<br>tasking / multiprogramming.<br>•<br>To allow high priority jobs to be completed first.<br>•<br>To keep the CPU busy all the time<br>•<br>… to ensure that all processes execute efficiently<br>•<br>… and to have reduced wait times for all processes / to ensure all processes have fair access to the CPU / prevent<br>starvation of some processes.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark for each point (Max 2) for Shortest job first:<br>•<br>Process are executed in ascending order of the amount of CPU time required // Short processes are executed first and<br>followed by longer processes.<br>•<br>…which leads to an increased throughput (because more processes can be executed in a smaller amount of time).<br>One mark for each point (Max 2) for Round robin:<br>•<br>Each process is served by the CPU for a fixed time/time slice (so all processes are given the same priority).<br>•<br>Starvation doesn’t occur (because for each round robin cycle, every process is given a fixed time/time slice to execute).<br>One mark for each point (Max 2) for First come first served:<br>•<br>No complex logic, each process request is queued as it is received and executed one by one.<br>•<br>Starvation doesn’t occur (because every process will eventually get a chance to run) // less processor overhead.</td><td class="ms-mk">6</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 40</span>
+      <span class="q-src">9618_w22_33 • Q4 (October/November 2022 • P33)</span>
+      <span class="q-marks">[4 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_33.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Draw one line to connect each stage of compilation to its most appropriate description.</p>
+<p>Stage of compilation   Description</p>
+<pre class="q-code">
+            minimising a program’s execution time and
+            memory requirement
+</pre>
+<p>Lexical analysis</p>
+<pre class="q-code">
+            converting an intermediate representation of
+            source code into an executable form
+</pre>
+<p>Syntax analysis</p>
+<pre class="q-code">
+            converting a sequence of characters into a
+            sequence of tokens
+</pre>
+<p>Code generation</p>
+<pre class="q-code">
+            directly executing instructions written in a
+            scripting language
+</pre>
+<p>Optimisation</p>
+<pre class="q-code">
+            using parsing algorithms to interpret the
+            meaning of a sequence of tokens
+            [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_33_Q4" placeholder="Nhập bài làm của bạn cho 9618_w22_33_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">One mark for each correct line connecting one stage of compilation to a description<br>a b * b + d - 15 +</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="3">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 41</span>
+      <span class="q-src">9618_w22_33 • Q5 (October/November 2022 • P33)</span>
+      <span class="q-marks">[3 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_33.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Write the infix expression in Reverse Polish Notation (RPN).</p>
+<pre class="q-code">
+    a * b + b - d + 15
+</pre>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(b)</strong> (i) Write the RPN expression in infix form.</p>
+<pre class="q-code">
+        a b - c d + * a /
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> Evaluate your infix expression from part (b)(i) when a = 5, b = 10, c = 27 and d = 12.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_33_Q5" placeholder="Nhập bài làm của bạn cho 9618_w22_33_Q5 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–6 • 3 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">(a - b) * (c + d) / a</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans">–39</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2022" data-paper="P3" data-marks="4">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 42</span>
+      <span class="q-src">9618_w22_33 • Q8 (October/November 2022 • P33)</span>
+      <span class="q-marks">[4 marks]</span>
+      
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_33.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2022/9618_w22_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>Virtual memory, paging and segmentation are used in memory management.</p>
+<p><strong class="q-part">(a)</strong> Explain what is meant by virtual memory.</p>
+<p>______  <span class="q-marks-inline">[3]</span></p>
+<p><strong class="q-part">(b)</strong> State one difference between paging and segmentation in the way memory is divided.</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w22_33_Q8" placeholder="Nhập bài làm của bạn cho 9618_w22_33_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–8 • 4 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for each correct point (Max 3)<br>•<br>Disk / secondary storage is used to extend the RAM / memory available<br>•<br>… so the CPU appears to be able to access more memory space than the available RAM<br>•<br>Only the data in use needs to be in main memory so data can be swapped between RAM and virtual memory as<br>necessary<br>•<br>Virtual memory is created temporarily.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark for a correct statement about the difference between paging and segmentation e.g.<br>•<br>Paging allows the memory to be divided into fixed size blocks and<br>Segmentation divides the memory into variable sized blocks.<br>•<br>The operating system divides the memory into pages, the compiler is responsible for calculating the segment size.<br>•<br>Access times for paging is faster than for segmentation.</td><td class="ms-mk">1</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 43</span>
+      <span class="q-src">9618_s21_31 • Q3 (May/June 2021 • P31)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_31.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Draw one line to connect each Operating System (OS) term to the most appropriate</p>
+<p>description about it.</p>
+<p>OS term   Description</p>
+<pre class="q-code">
+            Using secondary storage to simulate
+            additional main memory
+</pre>
+<p>Multi-tasking</p>
+<pre class="q-code">
+            Managing the processes running on
+            the CPU
+</pre>
+<p>Paging</p>
+<pre class="q-code">
+            Managing the execution of many programs
+            that appear to run at the same time
+</pre>
+<p>Interrupt handling</p>
+<pre class="q-code">
+            Locating non-contiguous blocks of data and
+            relocating them
+</pre>
+<p>Scheduling</p>
+<pre class="q-code">
+            Transferring control to another routine when
+            a service is required
+</pre>
+<p>Virtual memory</p>
+<pre class="q-code">
+            Reading/writing same-size blocks of data
+            from/to secondary storage when required
+            [5]
+</pre>
+<p><strong class="q-part">(b)</strong>  Explain how an interpreter executes a program without producing a complete translated</p>
+<p>version of it.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_31_Q3" placeholder="Nhập bài làm của bạn cho 9618_s21_31_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark for each correct line from Operating System Term to Description<br>Managing the execution of many programs<br>that appear to run at the same time</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for each correct statement (Max 4)<br>•<br>An interpreter examines source code one statement at a time<br>•<br>Check each statement for errors<br>•<br>…If no error is found the statement is executed<br>•<br>…If an error is found this is reported and the interpreter halts<br>•<br>Interpretation is repeated for every iteration in repeated sections of<br>code/in loops<br>•<br>Interpretation has to be repeated every time the program is run</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 44</span>
+      <span class="q-src">9618_s21_31 • Q4 (May/June 2021 • P31)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_31.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong>  (i) Explain why Reverse Polish Notation (RPN) is used to carry out the evaluation of</p>
+<pre class="q-code">
+    expressions.
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong>  Identify, with reasons, a data structure that could be used to evaluate an expression</p>
+<pre class="q-code">
+    in RPN.
+     ______  [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Write the infix expression in RPN.</p>
+<p>(a – b) * (a + c) / 7</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Write the RPN expression as an infix expression.</p>
+<p>a b / 4 * a b + -</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(d)</strong> Evaluate the RPN expression:</p>
+<p>a b + c d / /</p>
+<p>where a = 17, b = 3, c = 48 and d = 12.</p>
+<p>Show your working.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_31_Q4" placeholder="Nhập bài làm của bạn cho 9618_s21_31_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)(i)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>Reverse Polish Notation provides an unambiguous method of<br>representing an expression<br>•<br>… reading from left to right<br>•<br>…without the need to use brackets<br>•<br>…with no need for rules of precedence / BODMAS</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(a)(ii)</td><td class="ms-ans">One mark for identification of the data structure,<br>One mark for a sensible reason<br>Either:<br>Structure: stack<br>The operands are popped from the stack in the reverse order to how they<br>were pushed<br>Or:<br>Structure: Binary tree<br>A (binary) tree allows both infix and postfix to be evaluated (tree traversal)<br>a b - a c + * 7 /</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">a / b * 4 – (a + b)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">1 mark for correct structure<br>1 mark for correct substitution<br>(a + b) / (c / d)<br>(17 + 3) / (48 / 12)</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 45</span>
+      <span class="q-src">9618_s21_32 • Q3 (May/June 2021 • P32)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_32.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Draw one line to connect each Operating System (OS) term to the most appropriate</p>
+<p>description about it.</p>
+<p>OS term   Description</p>
+<pre class="q-code">
+            Using secondary storage to simulate
+            additional main memory
+</pre>
+<p>Multi-tasking</p>
+<pre class="q-code">
+            Managing the processes running on
+            the CPU
+</pre>
+<p>Paging</p>
+<pre class="q-code">
+            Managing the execution of many programs
+            that appear to run at the same time
+</pre>
+<p>Interrupt handling</p>
+<pre class="q-code">
+            Locating non-contiguous blocks of data and
+            relocating them
+</pre>
+<p>Scheduling</p>
+<pre class="q-code">
+            Transferring control to another routine when
+            a service is required
+</pre>
+<p>Virtual memory</p>
+<pre class="q-code">
+            Reading/writing same-size blocks of data
+            from/to secondary storage when required
+            [5]
+</pre>
+<p><strong class="q-part">(b)</strong>  Explain how an interpreter executes a program without producing a complete translated</p>
+<p>version of it.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_32_Q3" placeholder="Nhập bài làm của bạn cho 9618_s21_32_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark for each correct line from Operating System Term to Description<br>Managing the execution of many programs<br>that appear to run at the same time</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for each correct statement (Max 4)<br>•<br>An interpreter examines source code one statement at a time<br>•<br>Check each statement for errors<br>•<br>…If no error is found the statement is executed<br>•<br>…If an error is found this is reported and the interpreter halts<br>•<br>Interpretation is repeated for every iteration in repeated sections of<br>code/in loops<br>•<br>Interpretation has to be repeated every time the program is run</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 46</span>
+      <span class="q-src">9618_s21_32 • Q4 (May/June 2021 • P32)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_32.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong>  (i) Explain why Reverse Polish Notation (RPN) is used to carry out the evaluation of</p>
+<pre class="q-code">
+    expressions.
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong>  Identify, with reasons, a data structure that could be used to evaluate an expression</p>
+<pre class="q-code">
+    in RPN.
+     ______  [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Write the infix expression in RPN.</p>
+<p>(a – b) * (a + c) / 7</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Write the RPN expression as an infix expression.</p>
+<p>a b / 4 * a b + -</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(d)</strong> Evaluate the RPN expression:</p>
+<p>a b + c d / /</p>
+<p>where a = 17, b = 3, c = 48 and d = 12.</p>
+<p>Show your working.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_32_Q4" placeholder="Nhập bài làm của bạn cho 9618_s21_32_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)(i)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>Reverse Polish Notation provides an unambiguous method of<br>representing an expression<br>•<br>… reading from left to right<br>•<br>…without the need to use brackets<br>•<br>…with no need for rules of precedence / BODMAS</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(a)(ii)</td><td class="ms-ans">One mark for identification of the data structure,<br>One mark for a sensible reason<br>Either:<br>Structure: stack<br>The operands are popped from the stack in the reverse order to how they<br>were pushed<br>Or:<br>Structure: Binary tree<br>A (binary) tree allows both infix and postfix to be evaluated (tree traversal)<br>a b - a c + * 7 /</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">a / b * 4 – (a + b)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">1 mark for correct structure<br>1 mark for correct substitution<br>(a + b) / (c / d)<br>(17 + 3) / (48 / 12)</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 47</span>
+      <span class="q-src">9618_s21_33 • Q3 (May/June 2021 • P33)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.5)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_33.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong> Draw one line to connect each Operating System (OS) term to the most appropriate</p>
+<p>description about it.</p>
+<p>OS term   Description</p>
+<pre class="q-code">
+            Using secondary storage to simulate
+            additional main memory
+</pre>
+<p>Multi-tasking</p>
+<pre class="q-code">
+            Managing the processes running on
+            the CPU
+</pre>
+<p>Paging</p>
+<pre class="q-code">
+            Managing the execution of many programs
+            that appear to run at the same time
+</pre>
+<p>Interrupt handling</p>
+<pre class="q-code">
+            Locating non-contiguous blocks of data and
+            relocating them
+</pre>
+<p>Scheduling</p>
+<pre class="q-code">
+            Transferring control to another routine when
+            a service is required
+</pre>
+<p>Virtual memory</p>
+<pre class="q-code">
+            Reading/writing same-size blocks of data
+            from/to secondary storage when required
+            [5]
+</pre>
+<p><strong class="q-part">(b)</strong>  Explain how an interpreter executes a program without producing a complete translated</p>
+<p>version of it.</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_33_Q3" placeholder="Nhập bài làm của bạn cho 9618_s21_33_Q3 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark for each correct line from Operating System Term to Description<br>Managing the execution of many programs<br>that appear to run at the same time</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for each correct statement (Max 4)<br>•<br>An interpreter examines source code one statement at a time<br>•<br>Check each statement for errors<br>•<br>…If no error is found the statement is executed<br>•<br>…If an error is found this is reported and the interpreter halts<br>•<br>Interpretation is repeated for every iteration in repeated sections of<br>code/in loops<br>•<br>Interpretation has to be repeated every time the program is run</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 48</span>
+      <span class="q-src">9618_s21_33 • Q4 (May/June 2021 • P33)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.6)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_33.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_s21_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p><strong class="q-part">(a)</strong>  (i) Explain why Reverse Polish Notation (RPN) is used to carry out the evaluation of</p>
+<pre class="q-code">
+    expressions.
+     ______  [2]
+</pre>
+<p><strong class="q-part">(ii)</strong>  Identify, with reasons, a data structure that could be used to evaluate an expression</p>
+<pre class="q-code">
+    in RPN.
+     ______  [2]
+</pre>
+<p><strong class="q-part">(b)</strong> Write the infix expression in RPN.</p>
+<p>(a – b) * (a + c) / 7</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Write the RPN expression as an infix expression.</p>
+<p>a b / 4 * a b + -</p>
+<p>______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(d)</strong> Evaluate the RPN expression:</p>
+<p>a b + c d / /</p>
+<p>where a = 17, b = 3, c = 48 and d = 12.</p>
+<p>Show your working.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s21_33_Q4" placeholder="Nhập bài làm của bạn cho 9618_s21_33_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)(i)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>Reverse Polish Notation provides an unambiguous method of<br>representing an expression<br>•<br>… reading from left to right<br>•<br>…without the need to use brackets<br>•<br>…with no need for rules of precedence / BODMAS</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(a)(ii)</td><td class="ms-ans">One mark for identification of the data structure,<br>One mark for a sensible reason<br>Either:<br>Structure: stack<br>The operands are popped from the stack in the reverse order to how they<br>were pushed<br>Or:<br>Structure: Binary tree<br>A (binary) tree allows both infix and postfix to be evaluated (tree traversal)<br>a b - a c + * 7 /</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">a / b * 4 – (a + b)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">1 mark for correct structure<br>1 mark for correct substitution<br>(a + b) / (c / d)<br>(17 + 3) / (48 / 12)</td><td class="ms-mk">2</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 49</span>
+      <span class="q-src">9618_w21_31 • Q4 (October/November 2021 • P31)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_31.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The following syntax diagrams for a particular programming language show the syntax of:</p>
+<p>•   a digit</p>
+<p>•   a capital letter</p>
+<p>•   a character.</p>
+<p>digit   capital letter</p>
+<pre class="q-code">
+            0   A
+            1   E
+            2   I
+            3   O
+            4   U
+            5   character
+            $
+            6
+            %
+            7
+            &amp;
+            8
+            *
+            9
+            #
+</pre>
+<p><strong class="q-part">(a)</strong> Write the Backus-Naur Form (BNF) notation of the syntax diagram for character.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> A password must begin with a character and be followed by one or more digits or capital</p>
+<p>letters.</p>
+<p><strong class="q-part">(i)</strong> State an example of a valid password.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> A valid password is represented by the syntax diagram:</p>
+<p>password</p>
+<pre class="q-code">
+          character   digit
+            capital letter
+</pre>
+<p>Write the BNF notation of the syntax diagram for password.</p>
+<pre class="q-code">
+     ______  [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_31_Q4" placeholder="Nhập bài làm của bạn cho 9618_w21_31_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark for each marking point (Max 2)<br>•<br>&lt;character&gt;::=<br>•<br>$|%|&amp;|*|#<br>Complete answer<br>&lt;character&gt;::= $|%|&amp;|*|#</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)(i)</td><td class="ms-ans">For example: $A9E3</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(b)(ii)</td><td class="ms-ans">One mark for each marking point (Max 4)<br>•<br>&lt;password&gt;::=&lt;character&gt; …<br>•<br>… &lt;code&gt;<br>•<br>&lt;code&gt;::= …<br>•<br>… &lt;digit&gt;|&lt;capital_letter&gt;<br>•<br>… |&lt;digit&gt;&lt;code&gt;|&lt;capital_letter&gt;&lt;code&gt;<br>Complete answer<br>&lt;password&gt;::=&lt;character&gt;&lt;code&gt;<br>&lt;code&gt;::=&lt;digit&gt;|&lt;capital_letter&gt;|&lt;digit&gt;&lt;code&gt;|&lt;capital_<br>letter&gt;&lt;code&gt;</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2021" data-paper="P3" data-marks="7">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 50</span>
+      <span class="q-src">9618_w21_32 • Q4 (October/November 2021 • P32)</span>
+      <span class="q-marks">[7 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.4)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_32.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2021/9618_w21_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>The following syntax diagrams for a particular programming language show the syntax of:</p>
+<p>•   a digit</p>
+<p>•   a capital letter</p>
+<p>•   a character.</p>
+<p>digit   capital letter</p>
+<pre class="q-code">
+            0   A
+            1   E
+            2   I
+            3   O
+            4   U
+            5   character
+            $
+            6
+            %
+            7
+            &amp;
+            8
+            *
+            9
+            #
+</pre>
+<p><strong class="q-part">(a)</strong> Write the Backus-Naur Form (BNF) notation of the syntax diagram for character.</p>
+<p>______  <span class="q-marks-inline">[2]</span></p>
+<p><strong class="q-part">(b)</strong> A password must begin with a character and be followed by one or more digits or capital</p>
+<p>letters.</p>
+<p><strong class="q-part">(i)</strong> State an example of a valid password.</p>
+<pre class="q-code">
+     ______  [1]
+</pre>
+<p><strong class="q-part">(ii)</strong> A valid password is represented by the syntax diagram:</p>
+<p>password</p>
+<pre class="q-code">
+          character   digit
+            capital letter
+</pre>
+<p>Write the BNF notation of the syntax diagram for password.</p>
+<pre class="q-code">
+     ______  [4]
+</pre>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w21_32_Q4" placeholder="Nhập bài làm của bạn cho 9618_w21_32_Q4 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 7 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark for each marking point (Max 2)<br>•<br>&lt;character&gt;::=<br>•<br>$|%|&amp;|*|#<br>Complete answer<br>&lt;character&gt;::= $|%|&amp;|*|#</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)(i)</td><td class="ms-ans">For example: $A9E3</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(b)(ii)</td><td class="ms-ans">One mark for each marking point (Max 4)<br>•<br>&lt;password&gt;::=&lt;character&gt; …<br>•<br>… &lt;code&gt;<br>•<br>&lt;code&gt;::= …<br>•<br>… &lt;digit&gt;|&lt;capital_letter&gt;<br>•<br>… |&lt;digit&gt;&lt;code&gt;|&lt;capital_letter&gt;&lt;code&gt;<br>Complete answer<br>&lt;password&gt;::=&lt;character&gt;&lt;code&gt;<br>&lt;code&gt;::=&lt;digit&gt;|&lt;capital_letter&gt;|&lt;digit&gt;&lt;code&gt;|&lt;capital_<br>letter&gt;&lt;code&gt;</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    btn.textContent = '▶ Tiếp tục';
+  } else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('examTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('examTimer').textContent = '00:00:00';
+  const btn = document.getElementById('timerToggleBtn');
+  if (btn) btn.textContent = '▶ Bấm giờ';
+}
+
+function toggleMs(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.q-drawer-wrap').forEach(() => {});
+  document.querySelectorAll('.ms-drawer').forEach(d => {
+    if (allMsVisible) d.classList.add('open');
+    else d.classList.remove('open');
+  });
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    b.textContent = allMsVisible ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Mark Scheme' : '👁️ Hiện toàn bộ Mark Scheme';
+}
+
+function filterQuestions() {
+  const yr = document.getElementById('yearFilter').value;
+  const pp = document.getElementById('paperFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  let shown = 0, totalShownMarks = 0;
+  const cards = document.querySelectorAll('.q-card');
+  cards.forEach(c => {
+    const cy = c.getAttribute('data-year');
+    const cp = c.getAttribute('data-paper');
+    const txt = c.textContent.toLowerCase();
+    const okY = (yr === 'ALL' || cy === yr);
+    const okP = (pp === 'ALL' || cp === pp);
+    const okK = (!kw || txt.includes(kw));
+    if (okY && okP && okK) {
+      c.style.display = '';
+      shown++;
+      totalShownMarks += parseInt(c.getAttribute('data-marks') || '0', 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} câu hỏi (${totalShownMarks} marks)`;
+}
+
+function setupAutosave(chNum) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = `cs9618_ch${chNum}_` + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => {
+      localStorage.setItem(key, ta.value);
+    });
+  });
+}
+
+function exportSubmission(chNum, chTitle) {
+  const lines = [
+    `CAMBRIDGE 9618 — CHAPTER ${String(chNum).padStart(2, '0')} EXAM SUBMISSION`,
+    `Topic: ${chTitle}`,
+    `Elapsed Time: ${document.getElementById('examTimer').textContent}`,
+    `Exported: ${new Date().toLocaleString()}`,
+    '='.repeat(68),
+    ''
+  ];
+  let answered = 0;
+  document.querySelectorAll('.q-card').forEach(c => {
+    const qid = c.querySelector('.q-textarea').getAttribute('data-qid');
+    const val = c.querySelector('.q-textarea').value.trim();
+    const mk = c.getAttribute('data-marks');
+    if (val) {
+      answered++;
+      lines.push(`[${qid}] (${mk} marks)`);
+      lines.push(val);
+      lines.push('-'.repeat(40));
+    }
+  });
+  if (answered === 0) {
+    alert('Bạn chưa nhập câu trả lời nào trong trang này.');
+    return;
+  }
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Chapter${String(chNum).padStart(2, '0')}_Submission.txt`;
+  a.click();
+}
+
+setupAutosave(20);
+</script>
+</body>
+</html>
