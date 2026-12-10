@@ -204,7 +204,7 @@
 >    *Bộ cẩm nang Master Revision tương tác 5 Tab cho Chapters 24 & 25: Blueprint Đệ quy & Mô hình lập trình, Ma trận so sánh Recursion vs Iteration và 4 Paradigms, Top 4 bẫy giám khảo Cambridge (điền ngược bảng truy vết khi unwind, quên Return Address trong Stack Frame, tách nhầm Procedural khỏi Imperative), và 8 thẻ Flashcards ôn tập miệng.*
 > *(Ghi chú: Đề thi Master Exam cho Chapters 24 & 25 sẽ được thực hiện tại conversation luyện đề chuyên biệt theo yêu cầu của học sinh).*
 
-> 📁 **HỆ THỐNG TÀI LIỆU REVIEW & REVISION CHAPTERS 26 & 27 (MỚI BÀN GIAO):**
+> 📁 **HỆ THỐNG TÀI LIỆU REVIEW & REVISION CHAPTERS 26 & 27:**
 > 1. 👉 [`chapter_reviews/Chapter26_Review_File_Processing_and_Exception_Handling.html`](file:///Users/admin/Desktop/ComputerScience/chapter_reviews/Chapter26_Review_File_Processing_and_Exception_Handling.html)
 >    *Review chuyên sâu Chapter 26: Kiểu dữ liệu bản ghi Records (`TYPE ... ENDTYPE` & mô phỏng Class-as-Record trong Python), Các chế độ & câu lệnh xử lý file (`OPENFILE FOR WRITE/APPEND/READ/RANDOM`, `PUTRECORD`, `GETRECORD`, `SEEK`, `EOF`), So sánh file Serial vs Sequential vs Random-Access, Xử lý file nhị phân trong Python với `pickle`, Địa chỉ byte-offset `(n-1)*RecordSize+1`, Cơ chế bắt ngoại lệ `TRY ... EXCEPT ... FINALLY` và các Exception chuẩn Python (`IOError`, `EOFError`, `ValueError`, `ZeroDivisionError`).*
 > 2. 👉 [`chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html`](file:///Users/admin/Desktop/ComputerScience/chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html)
@@ -213,14 +213,27 @@
 >    *Bộ cẩm nang Master Revision tương tác 5 Tab cho Chapters 26 & 27: Blueprint Xử lý File/Exception & OOP, 3 Ma trận so sánh (Serial/Sequential/Random, Inheritance IS-A vs Containment HAS-A, Record vs Class), Top 4 bẫy giám khảo Cambridge (quên bắt `EOFError` khi đọc `pickle`, vẽ ngược mũi tên kế thừa UML, lộ thuộc tính public hoặc tạo setter cho ID bất biến, nhầm Containment thành Inheritance), và 8 thẻ Flashcards ôn tập miệng.*
 > *(Ghi chú: Đề thi Master Exam cho Chapters 26 & 27 sẽ được thực hiện tại conversation luyện đề chuyên biệt theo yêu cầu của học sinh).*
 
+> ⚙️ **HỆ THỐNG TÀI LIỆU REVIEW & REVISION CHAPTERS 28 & 29 (MỚI BÀN GIAO — HOÀN TẤT 100% GIÁO TRÌNH 9618):**
+> 1. 👉 [`chapter_reviews/Chapter28_Review_Low_Level_Programming.html`](file:///Users/admin/Desktop/ComputerScience/chapter_reviews/Chapter28_Review_Low_Level_Programming.html)
+>    *Review chuyên sâu Chapter 28: Tập lệnh vi xử lý 9618 đầy đủ (`LDM`, `LDD`, `LDI`, `LDX`, `LDR`, `MOV`, `STO`, `ADD`, `SUB`, `INC`, `DEC`, `CMP`, `CMI`, `JPE`, `JPN`, `JMP`, `IN`, `OUT`, `AND`, `OR`, `XOR`, `LSL`, `LSR`, `END`), 5 chế độ định địa chỉ (Immediate, Direct, Indirect, Indexed, Relative `[BR]+offset`), Địa chỉ ký hiệu Symbolic vs Absolute, Dịch các cấu trúc bậc cao sang Assembly (Assignment, Bù 2 `XOR #&FF; INC ACC`, Selection, Loops), Kỹ thuật Bit Masking (`AND #B00001111`), và Bài toán nhập 2 chữ số ASCII sang Packed BCD.*
+> 2. 👉 [`chapter_reviews/Chapter29_Review_Declarative_Programming.html`](file:///Users/admin/Desktop/ComputerScience/chapter_reviews/Chapter29_Review_Declarative_Programming.html)
+>    *Review chuyên sâu Chapter 29: Lập trình khai báo Prolog, Knowledge Base (Facts & Rules `Head :- Body.`), 4 loại Term (Atom chữ thường, Number, Variable chữ HOA/`_`, Predicate & Arity `pred/N`), Kết nối logic (`:-`, `,`, `;`, `not()`, `A \= B` tránh tự khớp `sibling`), Phép gán giá trị Unification (`=`), Đánh giá số học (`is`), Truy vết Backtracking (`Call`, `creep`, `Exit`, `Redo`, `Fail`), Đệ quy trong Prolog (`ancestor/2`, `factorial/2`), và Xử lý danh sách `[H|T]` (`append/3`, `writeList/1`).*
+> 3. 👉 **Revision từng Chapter (4-Tab Unified Light — khớp Portal):**
+>    - [`revisions/by_chapter/Chapter28_Revision_Low_Level_Programming.html`](file:///Users/admin/Desktop/ComputerScience/revisions/by_chapter/Chapter28_Revision_Low_Level_Programming.html) *(12 Flashcards + Ma trận 5 Addressing Modes & Bitwise Operations)*
+>    - [`revisions/by_chapter/Chapter29_Revision_Declarative_Programming.html`](file:///Users/admin/Desktop/ComputerScience/revisions/by_chapter/Chapter29_Revision_Declarative_Programming.html) *(12 Flashcards + Ma trận Logic Prolog, Backtracking Lifecycle & `[H|T]`)*
+> 4. 👉 [`revisions/Master_Revision_Chapter28_29.html`](file:///Users/admin/Desktop/ComputerScience/revisions/Master_Revision_Chapter28_29.html) *(Bản gộp tham chiếu song song 2 chương)*
+> *(Ghi chú: Toàn bộ Đề Kho Câu Hỏi 2021–2026 cho cả 29 chương đã sẵn sàng tại [`exam/by_chapter/`](file:///Users/admin/Desktop/ComputerScience/exam/by_chapter/), trong đó gồm [`Chapter28_Exam_Low_Level_Programming.html`](file:///Users/admin/Desktop/ComputerScience/exam/by_chapter/Chapter28_Exam_Low_Level_Programming.html) và [`Chapter29_Exam_Declarative_Programming.html`](file:///Users/admin/Desktop/ComputerScience/exam/by_chapter/Chapter29_Exam_Declarative_Programming.html)).*
+
 | Chương SGK | Tên bài học (Cambridge Textbook & Syllabus 9618 Part 4) | Review SGK | Revision MS | Exam Test | Trạng thái |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | **Chapter 24** | Recursion (Base/General cases, Tracing/Unwinding, Call Stack frames, Recursion vs Iteration) | [x] | [x] | [x] | 🟢 **HOÀN THÀNH** |
 | **Chapter 25** | Programming Paradigms (Low-level, Imperative/Procedural, Object-Oriented, Declarative) | [x] | [x] | [x] | 🟢 **HOÀN THÀNH** |
-| **Chapter 26** | File Processing and Exception Handling (Text/Binary/Random files, Try/Except in Python) | [x] | [x] | *(Exam conv)* | 🟢 **HOÀN THÀNH (REV & MS)** |
-| **Chapter 27** | Object-Oriented Programming (OOP) (Classes, Encapsulation, Inheritance, Polymorphism, Containment) | [x] | [x] | *(Exam conv)* | 🟢 **HOÀN THÀNH (REV & MS)** |
-| **Chapter 28** | Low-Level Programming (Assembly language, Addressing modes, Bit manipulation) | [ ] | [ ] | [ ] | ⏳ *Kế hoạch kế tiếp* |
-| **Chapter 29** | Declarative Programming (Prolog facts, rules, goals, backtracking, lists, recursion) | [ ] | [ ] | [ ] | ⏳ *Kế hoạch kế tiếp* |
+| **Chapter 26** | File Processing and Exception Handling (Text/Binary/Random files, Try/Except in Python) | [x] | [x] | [x] (39 Qs Bank) | 🟢 **HOÀN THÀNH** |
+| **Chapter 27** | Object-Oriented Programming (OOP) (Classes, Encapsulation, Inheritance, Polymorphism, Containment) | [x] | [x] | [x] (47 Qs Bank) | 🟢 **HOÀN THÀNH** |
+| **Chapter 28** | Low-Level Programming (Assembly language, 5 Addressing modes, Bit manipulation, Shifts) | [x] | [x] | [x] (28 Qs Bank) | 🟢 **HOÀN THÀNH (FULL SGK)** |
+| **Chapter 29** | Declarative Programming (Prolog facts, rules, queries, backtracking, recursion, `[H|T]` lists) | [x] | [x] | [x] (7 P3 Qs Bank) | 🟢 **HOÀN THÀNH (FULL SGK)** |
+
+> 🏆 **CỘT MỐC LỊCH SỬ:** **ĐÃ HOÀN THÀNH 100% TOÀN BỘ 29 CHƯƠNG GIÁO TRÌNH CAMBRIDGE 9618 (CHAPTERS 1–29: AS + A LEVEL)** CHO CẢ BA HỆ THỐNG **CHAPTER REVIEWS**, **PER-CHAPTER REVISIONS (4-TAB)** VÀ **PER-CHAPTER EXAM BANKS (2021–2026)**! 🎉
 
 
 

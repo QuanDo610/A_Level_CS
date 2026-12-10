@@ -109,6 +109,14 @@ CHAPTERS = [
      "title": "Object-Oriented Programming (OOP)",
      "vi": "Encapsulation, UML Class Diagrams, Inheritance (IS-A), Polymorphism, Garbage Collection & Containment",
      "review": "chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html"},
+    {"num": 28, "paper": "P4", "level": "A Level", "slug": "Low_Level_Programming",
+     "title": "Low-Level Programming (Assembly)",
+     "vi": "Tập lệnh 9618, Symbolic vs Relative/Indirect/Indexed Addressing, Viết cấu trúc IF/Loop bằng Assembly & Bit Masking",
+     "review": "chapter_reviews/Chapter28_Review_Low_Level_Programming.html"},
+    {"num": 29, "paper": "P4", "level": "A Level", "slug": "Declarative_Programming",
+     "title": "Declarative Programming (Prolog)",
+     "vi": "Knowledge Base (Facts & Rules), Arity, Instantiation, Backtracking, Đệ quy Prolog, Danh sách [H|T] & Cut/Assert",
+     "review": "chapter_reviews/Chapter29_Review_Declarative_Programming.html"},
 ]
 
 def rev_filename(ch):

@@ -13,22 +13,22 @@
 | **Paper 2 — Problem-Solving & Programming** | Chapters 11 – 15 | 🟢 **ĐÃ PASS** | **67 / 75 Marks (89.3% • Grade A\*)** |
 | **Tổng kết AS Level (P1 + P2)** | Chapters 1 – 15 | 🏆 **GRADE A** | **119 / 150 Marks (79.3%)** |
 | **Paper 3 — Advanced Theory (A Level)** | Chapters 16 – 23 | 🟢 **ĐÃ THI & CHẤM** | Ch 16–17: **88% (A\*)** • Ch 18–19: **70% (B)** • Ch 20–21: **90.7% (A\*)** • Ch 22–23: **76% (A)** |
-| **Part 4 — Further Programming Skills** | Chapters 24 – 29 | 🚀 **ĐANG TRIỂN KHAI** | Ch 24–25: **76.0% (Grade A)** • Ch 26–27 (Files, Exceptions & OOP): **Đã bàn giao Review, Revision & Exam** |
+| **Part 4 — Further Programming Skills** | Chapters 24 – 29 | 🟢 **FULL SÁCH (29/29)** | Ch 24–25: **76.0% (Grade A)** • Ch 26–29 (Files/Exceptions, OOP, Low-Level & Prolog): **Hoàn thành đủ Review, Revision & Exam Bank** |
 
 ---
 
 ## 🗂️ Cấu Trúc Dự Án & Giao Diện Left Slidebar (`index.html`)
 
 1. **`index.html` — Dashboard với Left Slidebar Menu & Embedded Reader:**
-   - **Slidebar Menu bên trái** đóng/mở linh hoạt (hỗ trợ cả Desktop full-screen giảng dạy & Mobile drawer), phân cấp 6 khu vực rõ ràng: **Chapter Reviews (28)**, **Chapter Revisions (27 — P1–P4)**, **Bài Thi Exam (27 đề theo chương + 30 Mocks/Legacy)**, **Labs, Simulators & Bài Tập (15)**, **Báo Cáo Chấm Bài (20)**, **Kho Đề & Python**, kèm danh sách **Mở Nhanh Chương 1–27** (chuyển đổi tức thì 3 chế độ Review / Revision / Đề chương).
+   - **Slidebar Menu bên trái** đóng/mở linh hoạt (hỗ trợ cả Desktop full-screen giảng dạy & Mobile drawer), phân cấp 6 khu vực rõ ràng trọn bộ 29 chương: **Chapter Reviews (30)**, **Chapter Revisions (29 — P1–P4)**, **Bài Thi Exam (29 đề theo chương + 30 Mocks/Legacy)**, **Labs, Simulators & Bài Tập (15)**, **Báo Cáo Chấm Bài (20)**, **Kho Đề & Python**, kèm danh sách **Mở Nhanh Chương 1–29** (chuyển đổi tức thì 3 chế độ Review / Revision / Đề chương).
    - **Embedded Reader:** Mở bài giảng, Revision, Đề thi hoặc Báo cáo ngay cạnh thanh Slidebar với nút chuyển **Bài trước / Bài kế tiếp**.
    - Biểu đồ phong độ qua **20 đợt kiểm tra**, tìm kiếm tức thì (`/`), chế độ Sáng/Tối (Light/Dark Mode) và trình đọc Markdown/TXT tích hợp.
-2. **[`chapter_reviews/`](./chapter_reviews/) — Bài Giảng Chuyên Sâu Từng Chương (28 bài HTML):**
-   - Bao phủ toàn bộ từ **Chapter 1** đến **Chapter 27** theo sát SGK Cambridge 9618, chia đều theo **Paper 1–4**, chuẩn hóa font `Inter`/`JetBrains Mono`, độ tương phản WCAG, bảng cuộn ngang responsive và sơ đồ SVG rõ nét.
-3. **[`revisions/by_chapter/`](./revisions/by_chapter/) — Chapter Revisions Riêng Từng Chương (27 bộ 4-Tab Light Theme):**
-   - Tách toàn bộ từ **Chapter 01** đến **Chapter 27** (chia theo **Paper 1–4** y hệt Chapter Reviews), thống nhất 100% giao diện Sáng học thuật với 4 tab chuẩn: **Core Blueprint & Keywords**, **Matrices/Formulas/Visuals**, **Examiner Traps & Case Studies**, và **Oral Flashcards** tương tác. Các file gốc theo cặp chương cũ vẫn được giữ nguyên tại [`revisions/`](./revisions/).
-4. **[`exam/by_chapter/`](./exam/by_chapter/) & [`exam/`](./exam/) — Kho Đề Theo Từng Chương (27 đề) & Full Mocks (30 đề):**
-   - **27 Đề Kho Câu Hỏi Theo Chương (Ch 01–Ch 27):** Gom toàn bộ **886 câu hỏi Past Papers (2021–2026)** khớp **100% Mark Scheme chính thức**, tích hợp bộ lọc Năm/Paper, tìm kiếm từ khóa, bấm giờ, tự lưu bài làm, xuất `.txt` và mở trang QP/MS PDF gốc.
+2. **[`chapter_reviews/`](./chapter_reviews/) — Bài Giảng Chuyên Sâu Từng Chương (30 bài HTML):**
+   - Bao phủ **trọn bộ từ Chapter 1 đến Chapter 29** (hết SGK Hodder Cambridge 9618), chia đều theo **Paper 1–4**, chuẩn hóa font `Inter`/`JetBrains Mono`, độ tương phản WCAG, bảng cuộn ngang responsive và sơ đồ SVG rõ nét.
+3. **[`revisions/by_chapter/`](./revisions/by_chapter/) — Chapter Revisions Riêng Từng Chương (29 bộ 4-Tab Light Theme):**
+   - Tách toàn bộ từ **Chapter 01** đến **Chapter 29** (chia theo **Paper 1–4** y hệt Chapter Reviews), thống nhất 100% giao diện Sáng học thuật với 4 tab chuẩn: **Core Blueprint & Keywords**, **Matrices/Formulas/Visuals**, **Examiner Traps & Case Studies**, và **Oral Flashcards** tương tác. Các file gốc theo cặp chương cũ vẫn được giữ nguyên tại [`revisions/`](./revisions/).
+4. **[`exam/by_chapter/`](./exam/by_chapter/) & [`exam/`](./exam/) — Kho Đề Theo Từng Chương (29 đề) & Full Mocks (30 đề):**
+   - **29 Đề Kho Câu Hỏi Theo Chương (Ch 01–Ch 29):** Gom câu hỏi Past Papers (2021–2026) khớp **100% Mark Scheme chính thức**, tích hợp bộ lọc Năm/Paper, tìm kiếm từ khóa, bấm giờ, tự lưu bài làm, xuất `.txt` và mở trang QP/MS PDF gốc.
    - **30 Đề Thi Tổng Hợp & Cặp Chương Cũ (`exam/`):** 9 Daily & Homework Full Mocks (75 Marks), 7 Grand Master / Paper 3 2026 Series / Trace Workout, và 14 đề cặp chương đã chấm điểm.
 5. **[`practice/`](./practice/) — Labs, Simulators, Bài Tập & Playbooks (15 tài liệu):**
    - Tách riêng khỏi Revision: trình mô phỏng **SQL Sandbox**, **CPU/RAM Assembly Trace Simulator**, **Structure Charts Visualizer**, **Pseudocode vs Python Lab**, **10 SQL Drills**, **Thần Chú & Dàn Ý Ch 26–27** và **Flashcards Barem 9618**.

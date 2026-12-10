@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 29 Question Bank Exam: Declarative Programming (Prolog)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.exam-hero {
+  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
+}
+header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+/* CONTROL TOOLBAR */
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+/* QUESTION CARDS */
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
+}
+
+.q-work { margin-top: 12px; }
+.q-textarea {
+  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
+  resize: vertical;
+}
+.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
+table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
+table.ms-table tr:nth-child(even) { background: #f8fafc; }
+.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
+.ms-mk { text-align: center; font-weight: 800; color: #047857; }
+.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.exam-hero { padding: 18px; }
+  header.exam-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter29_Review_Declarative_Programming.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../revisions/by_chapter/Chapter29_Revision_Declarative_Programming.html">🧠 Chapter 29 Revision</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../exam/by_chapter/Chapter28_Exam_Low_Level_Programming.html">‹ Ch 28 Exam</a>
+      
+    </div>
+  </div>
+
+  <header class="exam-hero" style="background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);">
+    <h1>📝 Chapter 29 Question-Bank Exam: Declarative Programming (Prolog)</h1>
+    <div class="hero-sub">Knowledge Base (Facts &amp; Rules), Arity, Instantiation, Backtracking, Đệ quy Prolog, Danh sách [H|T] &amp; Cut/Assert</div>
+    <div class="hero-stats">
+      <span class="stat-tag">Cambridge 9618 (2021–2026)</span>
+      <span class="stat-tag">7 Câu Hỏi Chính Thức</span>
+      <span class="stat-tag">Tổng 58 Marks</span>
+      <span class="stat-tag">A Level • P4</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="yearFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả năm (2021–2026)</option><option value="2026">Năm 2026</option><option value="2024">Năm 2024</option><option value="2023">Năm 2023</option></select>
+      <select id="paperFilter" class="tb-select" onchange="filterQuestions()"><option value="ALL">Tất cả Papers</option><option value="P3">Paper 3</option></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc từ khóa trong chương..." oninput="filterQuestions()">
+    </div>
+    <div class="tb-group">
+      <span id="examTimer" class="timer-pill">00:00:00</span>
+      <button id="timerToggleBtn" class="tb-btn" onclick="toggleTimer(this)">▶ Bấm giờ</button>
+      <button class="tb-btn" onclick="resetTimer()">↺</button>
+      <button class="tb-btn" onclick="toggleAllMs(this)">👁️ Hiện toàn bộ Mark Scheme</button>
+      <button class="tb-btn export" onclick="exportSubmission(29, 'Declarative Programming (Prolog)')">📥 Xuất bài làm (.txt)</button>
+    </div>
+  </div>
+
+  <div class="filter-info" id="visibleStats">Đang hiển thị 7 / 7 câu hỏi (58 marks)</div>
+
+  <article class="q-card" data-year="2026" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 1</span>
+      <span class="q-src">9618_s26_31 • Q11 (May/June 2026 • P31)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.14)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_31.pdf#page=14" target="_blank">📄 QP PDF (p.14)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2026/9618_s26_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A declarative programming language is used to show which home cinema devices customers</p>
+<p>already have and which devices they want.</p>
+<p>01 device(projector).</p>
+<p>02 device(large_tv).</p>
+<p>03 device(medium_tv).</p>
+<p>04 device(bluray_player).</p>
+<p>05 device(amplifier).</p>
+<p>06 device(media_player).</p>
+<p>07 device(main_speakers).</p>
+<p>08 device(centre_speaker).</p>
+<p>09 device(surround_speakers).</p>
+<p>10 customer(petrov).</p>
+<p>11 customer(margaret).</p>
+<p>12 customer(steffan).</p>
+<p>13 customer(susan).</p>
+<p>14 customer(allan).</p>
+<p>15 customer(sammy).</p>
+<p>16 owns(projector, petrov).</p>
+<p>17 owns(media_player, petrov).</p>
+<p>18 owns(projector, susan).</p>
+<p>19 owns(projector, sammy).</p>
+<p>20 owns(media_player, allan).</p>
+<p>21 owns(bluray_player, steffan).</p>
+<p>22 wants(main_speakers, margaret).</p>
+<p>23 wants(surround_speakers, susan).</p>
+<p>24 wants(medium_tv, steffan).</p>
+<p>These facts (clauses) have the meanings:</p>
+<p>fact   meaning</p>
+<p>01   A projector is a device.</p>
+<p>10   Petrov is a customer.</p>
+<p>16   Petrov owns a projector.</p>
+<p>22   Margaret wants main speakers.</p>
+<p><strong class="q-part">(a)</strong> Betty is a customer who owns a large TV and wants a Blu‑ray player.</p>
+<p>Write additional facts to represent this information.</p>
+<p>25   ______</p>
+<p>26   ______</p>
+<p>27   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Using the variable Owner, the goal:</p>
+<p>owns(media_player, Owner)</p>
+<p>returns</p>
+<p>Owner = petrov, allan</p>
+<p>Write the result of using the goal:</p>
+<p>owns(projector, Owner)</p>
+<p>Owner =   ______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> D may be available for A to buy if D is a device and A is a customer and A does not own</p>
+<p>that device.</p>
+<p>Write this as a rule:</p>
+<p>may_buy_device(D, A)</p>
+<p>IF   ______</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s26_31_Q11" placeholder="Nhập bài làm của bạn cho 9618_s26_31_Q11 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 3)<br>3 Accept facts in any order.<br>The device names have been given in<br>(25) customer(betty).<br>clauses 02 and 04. Responses must<br>(26) owns(large_tv, betty).<br>match these.<br>(27) wants(bluray_player, betty).<br>(Owner =) petrov, susan, sammy</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans">1 Can be in any order</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">11(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>4 Allow MP1, MP2 and MP3 in any order.<br>MP1<br>device(D)<br>MP2<br>customer(A)<br>Accept \+ for NOT operator as Swish<br>MP3<br>owns(D, A).<br>Prolog.<br>MP4<br>All logic conditions / punctuation correct (accept , for AND)<br>Example answers<br>may_buy_device(D, A)<br>IF device(D) AND customer(A) AND NOT owns(D, A).<br>may_buy_device(D, A)<br>IF device(D), customer(A), NOT owns(D, A).</td><td class="ms-mk">—</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 2</span>
+      <span class="q-src">9618_s24_31 • Q8 (May/June 2024 • P31)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_31.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A declarative programming language is used to represent the features that are available and the</p>
+<p>features that are unavailable on different body styles of a car.</p>
+<p>01 feature(sunroof).</p>
+<p>02 feature(automatic_tailgate).</p>
+<p>03 feature(heated_seats).</p>
+<p>04 feature(extra_seats).</p>
+<p>05 feature(reversing_camera).</p>
+<p>06 feature(dashboard_camera).</p>
+<p>07 feature(air_conditioning).</p>
+<p>08 feature(heated_windscreen).</p>
+<p>09 feature(satnav).</p>
+<p>10 bodystyle(saloon).</p>
+<p>11 bodystyle(hatchback).</p>
+<p>12 bodystyle(estate).</p>
+<p>13 bodystyle(minivan).</p>
+<p>14 bodystyle(convertible).</p>
+<p>15 available(sunroof, hatchback).</p>
+<p>16 available(sunroof, minivan).</p>
+<p>17 available(reversing_camera, hatchback).</p>
+<p>18 available(extra_seats, minivan).</p>
+<p>19 available(reversing_camera, saloon).</p>
+<p>20 unavailable(sunroof, convertible).</p>
+<p>21 unavailable(automatic_tailgate, saloon).</p>
+<p>22 unavailable(extra_seats, hatchback).</p>
+<p>These clauses have the meanings:</p>
+<pre class="q-code">
+      Clause   Meaning
+        01   Sunroof is a feature.
+        10   Saloon is a body style.
+        15   Sunroof is available on a hatchback.
+        20   Sunroof is unavailable on a convertible.
+</pre>
+<p><strong class="q-part">(a)</strong> Sliding doors is a feature that is available on a minivan but unavailable on a hatchback.</p>
+<p>Write additional clauses to represent this information.</p>
+<p>23   ______</p>
+<p>24   ______</p>
+<p>25   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Using the variable Options, the goal:</p>
+<pre class="q-code">
+    available(Options, saloon)
+</pre>
+<p>returns</p>
+<pre class="q-code">
+    Options = reversing_camera
+</pre>
+<p>Write the result returned by the goal:</p>
+<pre class="q-code">
+    available(Options, hatchback)
+</pre>
+<p>Options =   ______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> F may be available for B if F is a feature and B is a body style and F is not unavailable for that</p>
+<p>body style.</p>
+<p>Write this as a rule:</p>
+<p>may_choose_option(F, B)</p>
+<p>IF   ______</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_31_Q8" placeholder="Nhập bài làm của bạn cho 9618_s24_31_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 3)<br>(23) feature(sliding_doors).<br>(24) available(sliding_doors, minivan).<br>(25) unavailable(sliding_doors, hatchback).<br>(Options =) sunroof, reversing_camera</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>feature(F)<br>MP2<br>bodystyle(B)<br>MP3<br>unavailable(F, B)<br>MP4<br>all correct Boolean operators and punctuation (allow , for AND) and no additional lines of code<br>Example answers<br>may_choose_option(F, B)<br>IF<br>feature(F) AND bodystyle(B) AND NOT unavailable(F, B).<br>feature(F), bodystyle(B), NOT unavailable(F, B).</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 3</span>
+      <span class="q-src">9618_s24_32 • Q10 (May/June 2024 • P32)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.11)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_32.pdf#page=11" target="_blank">📄 QP PDF (p.11)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A declarative programming language is used to allow clients to choose daily activities at the</p>
+<p>beach.</p>
+<p>01 activity(paddleboarding).</p>
+<p>02 activity(sailing).</p>
+<p>03 activity(rowing).</p>
+<p>04 activity(kayaking).</p>
+<p>05 activity(jetskiing).</p>
+<p>06 client(stevie).</p>
+<p>07 client(antonio).</p>
+<p>08 client(henry).</p>
+<p>09 client(eliza).</p>
+<p>10 client(rebeka).</p>
+<p>11 client(danny).</p>
+<p>12 client(erik).</p>
+<p>13 client(simone).</p>
+<p>14 client(petra).</p>
+<p>15 client(frankie).</p>
+<p>16 choice(petra, rowing).</p>
+<p>17 choice(frankie, sailing).</p>
+<p>18 choice(erik, sailing).</p>
+<p>19 choice(eliza, rowing).</p>
+<p>20 choice(stevie, jetskiing).</p>
+<p>21 choice(henry, sailing).</p>
+<p>22 done(henry, jetskiing).</p>
+<p>23 done(rebeka, jetskiing).</p>
+<p>24 done(antonio, kayaking).</p>
+<p>These clauses have the meanings:</p>
+<pre class="q-code">
+      Clause   Meaning
+        01   Paddle boarding is an activity.
+        06   Stevie is a client.
+        16   Petra has chosen rowing.
+        22   Henry has already done jet skiing.
+</pre>
+<p><strong class="q-part">(a)</strong> Jane is a client who would like to choose the activity surfing and she has already done sailing.</p>
+<p>Write additional clauses to represent this information.</p>
+<p>25   ______</p>
+<p>26   ______</p>
+<p>27   ______</p>
+<p>28   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Using the variable List, the goal:</p>
+<p>choice(List, rowing)</p>
+<p>returns</p>
+<p>List = petra, eliza</p>
+<p>Write the result returned by the goal:</p>
+<p>choice(List, sailing)</p>
+<p>List =   ______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> C is a client who would like to choose A if A is an activity and C has not already done A.</p>
+<p>Write this as a rule:</p>
+<p>may_choose_activity(C, A)</p>
+<p>IF   ______</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_32_Q10" placeholder="Nhập bài làm của bạn cho 9618_s24_32_Q10 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 4)<br>Example answer<br>(25) client(jane).<br>(26) activity(surfing).<br>(27) choice(jane, surfing).<br>(28) done(jane, sailing).<br>(List =) frankie, erik, henry</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">10(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">10(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>client(C)<br>MP2<br>activity(A)<br>MP3<br>done(C, A)<br>MP4<br>all correct Boolean operators and punctuation (allow , for AND).  There must be the correct number of terms and<br>no additional lines of code<br>Example answers<br>may_choose_activity(C, A)<br>IF<br>client(C) AND activity(A) AND NOT done(C, A).<br>client(C), activity(A), NOT (done(C, A)).</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2024" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 4</span>
+      <span class="q-src">9618_s24_33 • Q8 (May/June 2024 • P33)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.8)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_33.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2024/9618_s24_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A declarative programming language is used to represent the features that are available and the</p>
+<p>features that are unavailable on different body styles of a car.</p>
+<p>01 feature(sunroof).</p>
+<p>02 feature(automatic_tailgate).</p>
+<p>03 feature(heated_seats).</p>
+<p>04 feature(extra_seats).</p>
+<p>05 feature(reversing_camera).</p>
+<p>06 feature(dashboard_camera).</p>
+<p>07 feature(air_conditioning).</p>
+<p>08 feature(heated_windscreen).</p>
+<p>09 feature(satnav).</p>
+<p>10 bodystyle(saloon).</p>
+<p>11 bodystyle(hatchback).</p>
+<p>12 bodystyle(estate).</p>
+<p>13 bodystyle(minivan).</p>
+<p>14 bodystyle(convertible).</p>
+<p>15 available(sunroof, hatchback).</p>
+<p>16 available(sunroof, minivan).</p>
+<p>17 available(reversing_camera, hatchback).</p>
+<p>18 available(extra_seats, minivan).</p>
+<p>19 available(reversing_camera, saloon).</p>
+<p>20 unavailable(sunroof, convertible).</p>
+<p>21 unavailable(automatic_tailgate, saloon).</p>
+<p>22 unavailable(extra_seats, hatchback).</p>
+<p>These clauses have the meanings:</p>
+<pre class="q-code">
+      Clause   Meaning
+        01   Sunroof is a feature.
+        10   Saloon is a body style.
+        15   Sunroof is available on a hatchback.
+        20   Sunroof is unavailable on a convertible.
+</pre>
+<p><strong class="q-part">(a)</strong> Sliding doors is a feature that is available on a minivan but unavailable on a hatchback.</p>
+<p>Write additional clauses to represent this information.</p>
+<p>23   ______</p>
+<p>24   ______</p>
+<p>25   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Using the variable Options, the goal:</p>
+<pre class="q-code">
+    available(Options, saloon)
+</pre>
+<p>returns</p>
+<pre class="q-code">
+    Options = reversing_camera
+</pre>
+<p>Write the result returned by the goal:</p>
+<pre class="q-code">
+    available(Options, hatchback)
+</pre>
+<p>Options =   ______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> F may be available for B if F is a feature and B is a body style and F is not unavailable for that</p>
+<p>body style.</p>
+<p>Write this as a rule:</p>
+<p>may_choose_option(F, B)</p>
+<p>IF   ______</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_s24_33_Q8" placeholder="Nhập bài làm của bạn cho 9618_s24_33_Q8 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 3)<br>(23) feature(sliding_doors).<br>(24) available(sliding_doors, minivan).<br>(25) unavailable(sliding_doors, hatchback).<br>(Options =) sunroof, reversing_camera</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>feature(F)<br>MP2<br>bodystyle(B)<br>MP3<br>unavailable(F, B)<br>MP4<br>all correct Boolean operators and punctuation (allow , for AND) and no additional lines of code<br>Example answers<br>may_choose_option(F, B)<br>IF<br>feature(F) AND bodystyle(B) AND NOT unavailable(F, B).<br>feature(F), bodystyle(B), NOT unavailable(F, B).</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 5</span>
+      <span class="q-src">9618_w23_31 • Q11 (October/November 2023 • P31)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.12)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_31.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_31.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A declarative programming language is used to represent subjects that students can choose to</p>
+<p>study.</p>
+<p>Students must choose two subjects.</p>
+<p>01 subject(mathematics).</p>
+<p>02 subject(physics).</p>
+<p>03 subject(chemistry).</p>
+<p>04 subject(computer_science).</p>
+<p>05 subject(geography).</p>
+<p>06 subject(history).</p>
+<p>07 subject(english).</p>
+<p>08 subject(biology).</p>
+<p>09 student(tomaz).</p>
+<p>10 student(josephine).</p>
+<p>11 student(elspeth).</p>
+<p>12 student(nico).</p>
+<p>13 student(teresa).</p>
+<p>14 student(pietre).</p>
+<p>15 choice1(tomaz, mathematics).</p>
+<p>16 choice1(teresa, chemistry).</p>
+<p>17 choice1(pietre, mathematics).</p>
+<p>18 choice1(nico, mathematics).</p>
+<p>19 choice1(elspeth, chemistry).</p>
+<p>20 choice2(tomaz, computer_science).</p>
+<p>21 choice2(nico, geography).</p>
+<p>These clauses have the meanings:</p>
+<pre class="q-code">
+        Clause   Meaning
+        01   Mathematics is a subject.
+        09   Tomaz is a student.
+        15   Tomaz has chosen mathematics as his first choice.
+        20   Tomaz has chosen computer science as his second choice.
+</pre>
+<p><strong class="q-part">(a)</strong> Anthony is a student who would like to study history and geography.</p>
+<p>Write additional clauses to represent this information.</p>
+<p>22   ______</p>
+<p>23   ______</p>
+<p>24   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Using the variable X, the goal:</p>
+<pre class="q-code">
+    choice1(X, chemistry)
+</pre>
+<p>returns</p>
+<pre class="q-code">
+    X = teresa, elspeth
+</pre>
+<p>Write the result returned by the goal:</p>
+<pre class="q-code">
+    choice1(X, mathematics)
+</pre>
+<p>X =   ______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Students must choose two different subjects such that:</p>
+<p>N may choose S, if N is a student and S is a subject and N has not chosen S as the first</p>
+<p>choice.</p>
+<p>Write this as a rule.</p>
+<p>may_choose_subject(N, S)</p>
+<p>IF   ______</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_31_Q11" placeholder="Nhập bài làm của bạn cho 9618_w23_31_Q11 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–14 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 3)<br>(22) student(anthony).<br>(23) choice1(anthony, history).<br>(24) choice2(anthony, geography).<br>X = tomaz, pietre, nico</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">11(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>•<br>student(N)<br>•<br>subject(S)<br>•<br>choice1(N, S)<br>•<br>all logical operators correct with no additional code (see example<br>answers)<br>Example answers:<br>may_choose_subject(N, S)<br>IF student(N) AND subject(S) AND NOT choice1(N, S)<br>may_choose_subject(N, S)<br>IF NOT choice1(N, S), student(N), subject(S)</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="9">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 6</span>
+      <span class="q-src">9618_w23_32 • Q11 (October/November 2023 • P32)</span>
+      <span class="q-marks">[9 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.10)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_32.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_32.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A declarative programming language is used to represent some facts about people and their</p>
+<p>hobbies.</p>
+<p>01 hobby(music).</p>
+<p>02 hobby(caving).</p>
+<p>03 hobby(climbing).</p>
+<p>04 hobby(camping).</p>
+<p>05 hobby(baking).</p>
+<p>06 hobby(travelling).</p>
+<p>07 person(toby).</p>
+<p>08 person(natasha).</p>
+<p>09 person(fatima).</p>
+<p>10 person(joseph).</p>
+<p>11 person(elijah).</p>
+<p>12 person(nina).</p>
+<p>13 enjoys(natasha, travelling).</p>
+<p>14 enjoys(toby, climbing).</p>
+<p>15 enjoys(nina, climbing).</p>
+<p>16 enjoys(elijah, camping).</p>
+<p>17 enjoys(fatima, baking).</p>
+<p>18 enjoys(joseph, camping).</p>
+<p>19 dislikes(toby, caving).</p>
+<p>These clauses have the meanings:</p>
+<p>Clause   Meaning</p>
+<p>01   Music is a hobby</p>
+<p>07   Toby is a person</p>
+<p>13   Natasha enjoys travelling</p>
+<p>19   Toby dislikes caving</p>
+<p><strong class="q-part">(a)</strong> Carlos is a person who enjoys the hobby of cycling but does not like music.</p>
+<p>Write additional clauses to represent this information.</p>
+<p>20   ______</p>
+<p>21   ______</p>
+<p>22   ______</p>
+<p>23   ______</p>
+<pre class="q-code">
+            [4]
+</pre>
+<p><strong class="q-part">(b)</strong> Using the variable P, the goal:</p>
+<pre class="q-code">
+    enjoys(P, camping)
+</pre>
+<p>returns</p>
+<pre class="q-code">
+    P = elijah, joseph
+</pre>
+<p>Write the result returned by the goal:</p>
+<pre class="q-code">
+    enjoys(P, climbing)
+</pre>
+<p>P =   ______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> N is a person who might enjoy H if H is a hobby and N does not dislike H.</p>
+<p>Write this as a rule.</p>
+<p>might_enjoy(N, H)</p>
+<p>IF   ______</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_32_Q11" placeholder="Nhập bài làm của bạn cho 9618_w23_32_Q11 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 9 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 4)<br>20 person(carlos).<br>21 hobby(cycling).<br>22 enjoys(carlos, cycling).<br>23 dislikes(carlos, music).<br>P = toby, nina</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">11(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>•<br>person(N)<br>•<br>hobby(H)<br>•<br>dislikes(N, H)<br>•<br>all logical operators correct with no additional code (see example<br>answers)<br>Example answers:<br>might_enjoy(N, H)<br>IF person(N) AND hobby(H) AND NOT dislikes(N, H)<br>might_enjoy(N, H)<br>IF NOT dislikes(N, H), person(N), hobby(H)</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article><article class="q-card" data-year="2023" data-paper="P3" data-marks="8">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">Câu 7</span>
+      <span class="q-src">9618_w23_33 • Q11 (October/November 2023 • P33)</span>
+      <span class="q-marks">[8 marks]</span>
+      <span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.12)</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_33.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
+      <a class="pdf-link" href="../../question%20paper%20%26%20mark%20scheme/2023/9618_w23_ms_33.pdf" target="_blank">🔑 MS PDF</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <p>A declarative programming language is used to represent subjects that students can choose to</p>
+<p>study.</p>
+<p>Students must choose two subjects.</p>
+<p>01 subject(mathematics).</p>
+<p>02 subject(physics).</p>
+<p>03 subject(chemistry).</p>
+<p>04 subject(computer_science).</p>
+<p>05 subject(geography).</p>
+<p>06 subject(history).</p>
+<p>07 subject(english).</p>
+<p>08 subject(biology).</p>
+<p>09 student(tomaz).</p>
+<p>10 student(josephine).</p>
+<p>11 student(elspeth).</p>
+<p>12 student(nico).</p>
+<p>13 student(teresa).</p>
+<p>14 student(pietre).</p>
+<p>15 choice1(tomaz, mathematics).</p>
+<p>16 choice1(teresa, chemistry).</p>
+<p>17 choice1(pietre, mathematics).</p>
+<p>18 choice1(nico, mathematics).</p>
+<p>19 choice1(elspeth, chemistry).</p>
+<p>20 choice2(tomaz, computer_science).</p>
+<p>21 choice2(nico, geography).</p>
+<p>These clauses have the meanings:</p>
+<pre class="q-code">
+        Clause   Meaning
+        01   Mathematics is a subject.
+        09   Tomaz is a student.
+        15   Tomaz has chosen mathematics as his first choice.
+        20   Tomaz has chosen computer science as his second choice.
+</pre>
+<p><strong class="q-part">(a)</strong> Anthony is a student who would like to study history and geography.</p>
+<p>Write additional clauses to represent this information.</p>
+<p>22   ______</p>
+<p>23   ______</p>
+<p>24   ______</p>
+<pre class="q-code">
+            [3]
+</pre>
+<p><strong class="q-part">(b)</strong> Using the variable X, the goal:</p>
+<pre class="q-code">
+    choice1(X, chemistry)
+</pre>
+<p>returns</p>
+<pre class="q-code">
+    X = teresa, elspeth
+</pre>
+<p>Write the result returned by the goal:</p>
+<pre class="q-code">
+    choice1(X, mathematics)
+</pre>
+<p>X =   ______  <span class="q-marks-inline">[1]</span></p>
+<p><strong class="q-part">(c)</strong> Students must choose two different subjects such that:</p>
+<p>N may choose S, if N is a student and S is a subject and N has not chosen S as the first</p>
+<p>choice.</p>
+<p>Write this as a rule.</p>
+<p>may_choose_subject(N, S)</p>
+<p>IF   ______</p>
+<p>______  <span class="q-marks-inline">[4]</span></p>
+  </div>
+  <div class="q-work">
+    <textarea class="q-textarea" data-qid="9618_w23_33_Q11" placeholder="Nhập bài làm của bạn cho 9618_w23_33_Q11 (tự động lưu cục bộ)..."></textarea>
+  </div>
+  <div class="q-foot">
+    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <span style="font-size:12px;color:#64748b;">Trang QP 12–14 • 8 marks</span>
+  </div>
+  <div class="ms-drawer">
+    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 3)<br>(22) student(anthony).<br>(23) choice1(anthony, history).<br>(24) choice2(anthony, geography).<br>X = tomaz, pietre, nico</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">11(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>•<br>student(N)<br>•<br>subject(S)<br>•<br>choice1(N, S)<br>•<br>all logical operators correct with no additional code (see example<br>answers)<br>Example answers:<br>may_choose_subject(N, S)<br>IF student(N) AND subject(S) AND NOT choice1(N, S)<br>may_choose_subject(N, S)<br>IF NOT choice1(N, S), student(N), subject(S)</td><td class="ms-mk">4</td></tr></tbody></table></div>
+  </div>
+</article>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) {
+    clearInterval(timerHandle);
+    timerHandle = null;
+    btn.textContent = '▶ Tiếp tục';
+  } else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('examTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('examTimer').textContent = '00:00:00';
+  const btn = document.getElementById('timerToggleBtn');
+  if (btn) btn.textContent = '▶ Bấm giờ';
+}
+
+function toggleMs(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.q-drawer-wrap').forEach(() => {});
+  document.querySelectorAll('.ms-drawer').forEach(d => {
+    if (allMsVisible) d.classList.add('open');
+    else d.classList.remove('open');
+  });
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    b.textContent = allMsVisible ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Mark Scheme' : '👁️ Hiện toàn bộ Mark Scheme';
+}
+
+function filterQuestions() {
+  const yr = document.getElementById('yearFilter').value;
+  const pp = document.getElementById('paperFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  let shown = 0, totalShownMarks = 0;
+  const cards = document.querySelectorAll('.q-card');
+  cards.forEach(c => {
+    const cy = c.getAttribute('data-year');
+    const cp = c.getAttribute('data-paper');
+    const txt = c.textContent.toLowerCase();
+    const okY = (yr === 'ALL' || cy === yr);
+    const okP = (pp === 'ALL' || cp === pp);
+    const okK = (!kw || txt.includes(kw));
+    if (okY && okP && okK) {
+      c.style.display = '';
+      shown++;
+      totalShownMarks += parseInt(c.getAttribute('data-marks') || '0', 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} câu hỏi (${totalShownMarks} marks)`;
+}
+
+function setupAutosave(chNum) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = `cs9618_ch${chNum}_` + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => {
+      localStorage.setItem(key, ta.value);
+    });
+  });
+}
+
+function exportSubmission(chNum, chTitle) {
+  const lines = [
+    `CAMBRIDGE 9618 — CHAPTER ${String(chNum).padStart(2, '0')} EXAM SUBMISSION`,
+    `Topic: ${chTitle}`,
+    `Elapsed Time: ${document.getElementById('examTimer').textContent}`,
+    `Exported: ${new Date().toLocaleString()}`,
+    '='.repeat(68),
+    ''
+  ];
+  let answered = 0;
+  document.querySelectorAll('.q-card').forEach(c => {
+    const qid = c.querySelector('.q-textarea').getAttribute('data-qid');
+    const val = c.querySelector('.q-textarea').value.trim();
+    const mk = c.getAttribute('data-marks');
+    if (val) {
+      answered++;
+      lines.push(`[${qid}] (${mk} marks)`);
+      lines.push(val);
+      lines.push('-'.repeat(40));
+    }
+  });
+  if (answered === 0) {
+    alert('Bạn chưa nhập câu trả lời nào trong trang này.');
+    return;
+  }
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_Chapter${String(chNum).padStart(2, '0')}_Submission.txt`;
+  a.click();
+}
+
+setupAutosave(29);
+</script>
+</body>
+</html>

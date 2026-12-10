@@ -76,7 +76,9 @@ chapter_reviews = [
     {"ch": "Ch 24", "num": 24, "paper": "P4", "level": "A Level", "score": "76% (A)", "title": "Recursion (Đệ Quy)", "vi": "Base case, General case, Winding & Unwinding trên Call Stack (Stack Frames), Đệ quy đuôi (Tail Recursion) & Recursion vs Iteration", "href": url_for("chapter_reviews/Chapter24_Review_Recursion.html"), "pdf": url_for("book/chapter24.pdf")},
     {"ch": "Ch 25", "num": 25, "paper": "P4", "level": "A Level", "score": "76% (A)", "title": "Programming Paradigms", "vi": "Lập trình mệnh lệnh (Imperative), Hướng đối tượng OOP (Encapsulation, Inheritance, Polymorphism, Containment) & Khai báo (Prolog)", "href": url_for("chapter_reviews/Chapter25_Review_Programming_Paradigms.html"), "pdf": url_for("book/chapter25.pdf")},
     {"ch": "Ch 26", "num": 26, "paper": "P4", "level": "A Level", "score": "Mới bàn giao", "title": "File Processing & Exception Handling", "vi": "Records TYPE...ENDTYPE, Serial/Sequential/Random-Access Files (SEEK, GETRECORD, PUTRECORD), Python pickle & TRY...EXCEPT...FINALLY", "href": url_for("chapter_reviews/Chapter26_Review_File_Processing_and_Exception_Handling.html"), "pdf": url_for("book/chapter26.pdf")},
-    {"ch": "Ch 27", "num": 27, "paper": "P4", "level": "A Level", "score": "Mới bàn giao", "title": "Object-Oriented Programming (OOP)", "vi": "Encapsulation, UML Class Diagrams, Inheritance (IS-A), Polymorphism & Overriding, Garbage Collection & Containment (HAS-A)", "href": url_for("chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html"), "pdf": url_for("book/chapter27.pdf")},
+    {"ch": "Ch 27", "num": 27, "paper": "P4", "level": "A Level", "score": "Sẵn sàng", "title": "Object-Oriented Programming (OOP)", "vi": "Encapsulation, UML Class Diagrams, Inheritance (IS-A), Polymorphism & Overriding, Garbage Collection & Containment (HAS-A)", "href": url_for("chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html"), "pdf": url_for("book/chapter27.pdf")},
+    {"ch": "Ch 28", "num": 28, "paper": "P4", "level": "A Level", "score": "Mới hoàn thành", "title": "Low-Level Programming (Assembly Language)", "vi": "Tập lệnh 9618, Symbolic vs Relative/Indirect/Indexed Addressing, dịch IF/Loop sang Assembly, Hàng đợi/Stack & Bit Masking", "href": url_for("chapter_reviews/Chapter28_Review_Low_Level_Programming.html"), "pdf": url_for("book/chapter28.pdf")},
+    {"ch": "Ch 29", "num": 29, "paper": "P4", "level": "A Level", "score": "Mới hoàn thành", "title": "Declarative Programming (Logic & Prolog)", "vi": "Knowledge Base (Facts & Rules), Arity, Anonymous _, Instantiation, Backtracking (Call/Creep/Exit/Redo/Fail), Đệ quy & Lists [H|T]", "href": url_for("chapter_reviews/Chapter29_Review_Declarative_Programming.html"), "pdf": url_for("book/chapter29.pdf")},
 ]
 
 # Load per-chapter Question Bank stats
@@ -1459,14 +1461,14 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       <div class="sb-item-wrap expanded" id="sb-group-reviews">
         <button class="sb-btn" data-tab="reviews" onclick="toggleGroupAndTab('sb-group-reviews', 'reviews', 'ALL')">
           <span class="sb-btn-left"><span>📖</span><span>Chapter Reviews</span></span>
-          <span class="sb-btn-right"><span class="sb-count">28</span><span class="sb-caret">▶</span></span>
+          <span class="sb-btn-right"><span class="sb-count">30</span><span class="sb-caret">▶</span></span>
         </button>
         <div class="sb-submenu">
-          <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'ALL', this)">Tất cả 28 chương</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'ALL', this)">Tất cả 30 bài (Ch 1–29)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'P1', this)">AS Paper 1 (Ch 1–10)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'P2', this)">AS Paper 2 (Ch 11–15)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'P3', this)">A2 Paper 3 (Ch 16–23)</button>
-          <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'P4', this)">A2 Paper 4 (Ch 24–27)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'P4', this)">A2 Paper 4 (Ch 24–29)</button>
         </div>
       </div>
 
@@ -1474,14 +1476,14 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       <div class="sb-item-wrap" id="sb-group-revisions">
         <button class="sb-btn" data-tab="revisions" onclick="toggleGroupAndTab('sb-group-revisions', 'revisions', 'ALL')">
           <span class="sb-btn-left"><span>🧠</span><span>Chapter Revisions</span></span>
-          <span class="sb-btn-right"><span class="sb-count">27</span><span class="sb-caret">▶</span></span>
+          <span class="sb-btn-right"><span class="sb-count">29</span><span class="sb-caret">▶</span></span>
         </button>
         <div class="sb-submenu">
-          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'ALL', this)">Tất cả 27 chương</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'ALL', this)">Tất cả 29 chương (Ch 1–29)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'P1', this)">AS Paper 1 (Ch 1–10)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'P2', this)">AS Paper 2 (Ch 11–15)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'P3', this)">A2 Paper 3 (Ch 16–23)</button>
-          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'P4', this)">Part 4 Practical (Ch 24–27)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('revisions', 'P4', this)">Part 4 Practical (Ch 24–29)</button>
         </div>
       </div>
 
@@ -1489,14 +1491,14 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       <div class="sb-item-wrap" id="sb-group-exams">
         <button class="sb-btn" data-tab="exams" onclick="toggleGroupAndTab('sb-group-exams', 'exams', 'BY_CH_ALL')">
           <span class="sb-btn-left"><span>📝</span><span>Bài Thi Exam</span></span>
-          <span class="sb-btn-right"><span class="sb-count">57</span><span class="sb-caret">▶</span></span>
+          <span class="sb-btn-right"><span class="sb-count">59</span><span class="sb-caret">▶</span></span>
         </button>
         <div class="sb-submenu">
-          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_ALL', this)">Đề Theo Từng Chương (27)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_ALL', this)">Đề Theo Từng Chương (29)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_P1', this)">• Đề Ch 1–10 (Paper 1)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_P2', this)">• Đề Ch 11–15 (Paper 2)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_P3', this)">• Đề Ch 16–23 (Paper 3)</button>
-          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_P4', this)">• Đề Ch 24–27 (Part 4)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('exams', 'BY_CH_P4', this)">• Đề Ch 24–29 (Part 4)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('exams', 'MOCK_SPECIAL', this)">Full Mocks &amp; Grand Master (16)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('exams', 'PAIRED_LEGACY', this)">Đề Cặp Chương Đã Thi (14)</button>
         </div>
@@ -1546,7 +1548,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       <!-- QUICK CHAPTER JUMP (TEACHING MODE) -->
       <div class="sb-item-wrap expanded" id="sb-group-jump">
         <button class="sb-btn" onclick="document.getElementById('sb-group-jump').classList.toggle('expanded')" style="padding:7px 10px;font-size:12px;color:#94a3b8;">
-          <span class="sb-btn-left"><span>🎓</span><span>Mở Nhanh Chương 1–27</span></span>
+          <span class="sb-btn-left"><span>🎓</span><span>Mở Nhanh Chương 1–29</span></span>
           <span class="sb-caret">▶</span>
         </button>
         <div class="sb-submenu" style="margin-left:6px;padding-left:6px;border-left:none;">
@@ -1629,7 +1631,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <div>
               <div class="hero-pill">🎓 CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL COMPUTER SCIENCE (9618)</div>
               <h1>Hệ Thống Tài Liệu Giảng Dạy &amp; Theo Dõi Luyện Thi</h1>
-              <p>Slidebar bên trái tổ chức mạch lạc theo từng Paper &amp; Chương: <strong>28 Chapter Reviews</strong>, <strong>27 Chapter Revisions (4 Tab Sáng)</strong>, <strong>27 Đề Kho Câu Hỏi 2021–2026 + 30 Mocks</strong>, <strong>15 Labs &amp; Playbooks</strong> và <strong>20 Đợt báo cáo chấm điểm</strong>.</p>
+              <p>Slidebar bên trái tổ chức mạch lạc trọn bộ <strong>29 chương hết SGK</strong>: <strong>30 Chapter Reviews</strong>, <strong>29 Chapter Revisions (4 Tab Sáng)</strong>, <strong>29 Đề Kho Câu Hỏi 2021–2026 + 30 Mocks</strong>, <strong>15 Labs &amp; Playbooks</strong> và <strong>20 Đợt báo cáo chấm điểm</strong>.</p>
             </div>
             <div class="hero-milestone">
               <div class="hero-milestone-label">Thành tích AS Level (P1 + P2)</div>
@@ -1652,8 +1654,8 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
               <div class="roadmap-step-desc">Ch 20–21: 90.7% (A*) • Ch 22–23: 76.0% (Grade A)</div>
             </div>
             <div class="roadmap-step">
-              <div class="roadmap-step-head"><span>Part 4 • Further Skills</span><span class="roadmap-badge-active">CH 24–27 READY</span></div>
-              <div class="roadmap-step-desc">Ch 24–25: 76.0% (Grade A) • Ch 26–27 đã sẵn sàng</div>
+              <div class="roadmap-step-head"><span>Part 4 • Further Skills</span><span class="roadmap-badge-pass">FULL CH 24–29</span></div>
+              <div class="roadmap-step-desc">Ch 24–29 (gồm Assembly &amp; Prolog) • Trọn bộ 29 chương</div>
             </div>
           </div>
         </div>
@@ -1662,18 +1664,18 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         <div class="kpi-grid">
           <div class="kpi-card" onclick="switchTab('reviews')">
             <div class="kpi-top"><span class="kpi-label">Chapter Reviews</span><span class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);">📖</span></div>
-            <div class="kpi-val">28 Bài</div>
-            <div class="kpi-foot">Trọn bộ Ch 1 – Ch 27 + SGK PDF →</div>
+            <div class="kpi-val">30 Bài</div>
+            <div class="kpi-foot">Trọn bộ Ch 1 – Ch 29 + SGK PDF →</div>
           </div>
           <div class="kpi-card" onclick="switchTab('revisions')">
             <div class="kpi-top"><span class="kpi-label">Chapter Revisions</span><span class="kpi-icon" style="background:var(--purple-soft);color:var(--purple);">🧠</span></div>
-            <div class="kpi-val">27 Chương</div>
+            <div class="kpi-val">29 Chương</div>
             <div class="kpi-foot">4 Tab chuẩn hóa Sáng • P1–P4 →</div>
           </div>
           <div class="kpi-card" onclick="switchTab('exams')">
             <div class="kpi-top"><span class="kpi-label">Kho Đề Thi Exam</span><span class="kpi-icon" style="background:var(--warning-soft);color:var(--warning);">📝</span></div>
-            <div class="kpi-val">27 + 30</div>
-            <div class="kpi-foot">886 câu theo chương + Full Mocks →</div>
+            <div class="kpi-val">29 + 30</div>
+            <div class="kpi-foot">Đề theo 29 chương + Full Mocks →</div>
           </div>
           <div class="kpi-card" onclick="switchTab('labs')">
             <div class="kpi-top"><span class="kpi-label">Labs &amp; Bài Tập</span><span class="kpi-icon" style="background:#ecfdf5;color:#047857;">🛠️</span></div>
@@ -1702,20 +1704,20 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         <div class="hub-grid">
           <div class="hub-card" onclick="switchTab('reviews')">
             <span class="pill pill-p1" style="width:fit-content;">PHÂN HỆ 1 • COURSEBOOK</span>
-            <h3>📖 Chapter Reviews (Ch 1–27)</h3>
-            <p>Bài giảng chi tiết từng chương theo SGK Cambridge 9618, sơ đồ SVG sắc nét, công thức KaTeX và nút mở SGK PDF.</p>
-            <span class="hub-card-cta">Mở 28 bài Chapter Review →</span>
+            <h3>📖 Chapter Reviews (Ch 1–29)</h3>
+            <p>Bài giảng chi tiết trọn bộ 29 chương SGK Cambridge 9618, sơ đồ SVG sắc nét, công thức KaTeX và nút mở SGK PDF.</p>
+            <span class="hub-card-cta">Mở 30 bài Chapter Review →</span>
           </div>
           <div class="hub-card" onclick="switchTab('revisions')">
             <span class="pill pill-p2" style="width:fit-content;">PHÂN HỆ 2 • CHAPTER REVISIONS</span>
-            <h3>🧠 Chapter Revisions (27 Chương)</h3>
-            <p>Cấu trúc 4 tab đồng bộ chuẩn Sáng cho 27 chương riêng biệt: Blueprint, Matrices, Traps và Flashcards tự kiểm tra.</p>
-            <span class="hub-card-cta">Mở 27 Chapter Revisions (P1–P4) →</span>
+            <h3>🧠 Chapter Revisions (29 Chương)</h3>
+            <p>Cấu trúc 4 tab đồng bộ chuẩn Sáng cho đủ 29 chương: Blueprint, Matrices, Traps và Flashcards tự kiểm tra.</p>
+            <span class="hub-card-cta">Mở 29 Chapter Revisions (P1–P4) →</span>
           </div>
           <div class="hub-card" onclick="switchTab('exams')">
             <span class="pill pill-all" style="width:fit-content;">PHÂN HỆ 3 • KHO ĐỀ &amp; MOCK EXAMS</span>
-            <h3>📝 Bài Thi Theo Chương (886 Câu) &amp; Mocks</h3>
-            <p>27 bộ đề gom trọn bộ câu hỏi Past Paper 2021–2026 cho từng chương, kèm 16 Full Mocks và 14 đề cặp cũ.</p>
+            <h3>📝 Bài Thi Theo Chương (29 Đề) &amp; Mocks</h3>
+            <p>29 bộ đề gom câu hỏi Past Paper 2021–2026 cho từng chương (Ch 1–29), kèm 16 Full Mocks và 14 đề cặp cũ.</p>
             <span class="hub-card-cta">Vào phòng luyện đề →</span>
           </div>
           <div class="hub-card" onclick="switchTab('labs')">
@@ -1762,15 +1764,15 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         <div class="section-head">
           <div>
             <div class="section-title">📖 Hệ Thống Bài Giảng Chuyên Sâu (Chapter Reviews)</div>
-            <div class="section-sub">28 bài giảng từ Chapter 1 đến Chapter 27 — bấm "Xem ngay" để dạy/đọc trực tiếp cạnh Slidebar</div>
+            <div class="section-sub">30 bài giảng trọn bộ Chapter 1 đến Chapter 29 — bấm "Xem ngay" để dạy/đọc trực tiếp cạnh Slidebar</div>
           </div>
         </div>
         <div class="filter-bar" id="reviewFilters">
-          <button class="filter-btn active" data-filter="ALL" onclick="filterReviews('ALL', this)">Tất cả (28)</button>
+          <button class="filter-btn active" data-filter="ALL" onclick="filterReviews('ALL', this)">Tất cả (30)</button>
           <button class="filter-btn" data-filter="P1" onclick="filterReviews('P1', this)">Paper 1 • AS Theory (Ch 1–10)</button>
           <button class="filter-btn" data-filter="P2" onclick="filterReviews('P2', this)">Paper 2 • AS Prog (Ch 11–15)</button>
           <button class="filter-btn" data-filter="P3" onclick="filterReviews('P3', this)">Paper 3 • A2 Theory (Ch 16–23)</button>
-          <button class="filter-btn" data-filter="P4" onclick="filterReviews('P4', this)">Part 4 • Further Skills (Ch 24–27)</button>
+          <button class="filter-btn" data-filter="P4" onclick="filterReviews('P4', this)">Part 4 • Further Skills (Ch 24–29)</button>
         </div>
         <div class="cards-grid" id="reviewsGrid"></div>
       </section>
@@ -1780,15 +1782,15 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         <div class="section-head">
           <div>
             <div class="section-title">🧠 Hệ Thống Ôn Tập Từng Chương (Chapter Revisions)</div>
-            <div class="section-sub">27 bộ Revision tách riêng từng chương từ Ch 1 đến Ch 27 — chuẩn 4 Tab Sáng đồng bộ (Blueprint • Matrices • Traps • Flashcards)</div>
+            <div class="section-sub">29 bộ Revision tách riêng từng chương từ Ch 1 đến Ch 29 — chuẩn 4 Tab Sáng đồng bộ (Blueprint • Matrices • Traps • Flashcards)</div>
           </div>
         </div>
         <div class="filter-bar" id="revisionFilters">
-          <button class="filter-btn active" data-filter="ALL" onclick="filterRevisions('ALL', this)">Tất cả (27)</button>
+          <button class="filter-btn active" data-filter="ALL" onclick="filterRevisions('ALL', this)">Tất cả (29)</button>
           <button class="filter-btn" data-filter="P1" onclick="filterRevisions('P1', this)">Paper 1 • AS Theory (Ch 1–10)</button>
           <button class="filter-btn" data-filter="P2" onclick="filterRevisions('P2', this)">Paper 2 • AS Prog (Ch 11–15)</button>
           <button class="filter-btn" data-filter="P3" onclick="filterRevisions('P3', this)">Paper 3 • A2 Theory (Ch 16–23)</button>
-          <button class="filter-btn" data-filter="P4" onclick="filterRevisions('P4', this)">Part 4 • Further Skills (Ch 24–27)</button>
+          <button class="filter-btn" data-filter="P4" onclick="filterRevisions('P4', this)">Part 4 • Further Skills (Ch 24–29)</button>
         </div>
         <div class="cards-grid" id="revisionsGrid"></div>
       </section>
@@ -1798,15 +1800,15 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         <div class="section-head">
           <div>
             <div class="section-title">📝 Phòng Luyện Đề &amp; Kho Câu Hỏi Theo Chương</div>
-            <div class="section-sub">27 đề gom trọn 886 câu Past Papers (2021–2026) riêng từng chương kèm Mark Scheme chính thức + 30 đề Mocks/Legacy</div>
+            <div class="section-sub">29 đề gom trọn câu hỏi Past Papers (2021–2026) riêng từng chương kèm Mark Scheme chính thức + 30 đề Mocks/Legacy</div>
           </div>
         </div>
         <div class="filter-bar" id="examFilters">
-          <button class="filter-btn active" data-filter="BY_CH_ALL" onclick="filterExams('BY_CH_ALL', this)">Đề Theo Từng Chương (27)</button>
+          <button class="filter-btn active" data-filter="BY_CH_ALL" onclick="filterExams('BY_CH_ALL', this)">Đề Theo Từng Chương (29)</button>
           <button class="filter-btn" data-filter="BY_CH_P1" onclick="filterExams('BY_CH_P1', this)">Paper 1 (Ch 1–10)</button>
           <button class="filter-btn" data-filter="BY_CH_P2" onclick="filterExams('BY_CH_P2', this)">Paper 2 (Ch 11–15)</button>
           <button class="filter-btn" data-filter="BY_CH_P3" onclick="filterExams('BY_CH_P3', this)">Paper 3 (Ch 16–23)</button>
-          <button class="filter-btn" data-filter="BY_CH_P4" onclick="filterExams('BY_CH_P4', this)">Part 4 (Ch 24–27)</button>
+          <button class="filter-btn" data-filter="BY_CH_P4" onclick="filterExams('BY_CH_P4', this)">Part 4 (Ch 24–29)</button>
           <button class="filter-btn" data-filter="MOCK_SPECIAL" onclick="filterExams('MOCK_SPECIAL', this)">Full Mocks &amp; Grand Master (16)</button>
           <button class="filter-btn" data-filter="PAIRED_LEGACY" onclick="filterExams('PAIRED_LEGACY', this)">Đề Cặp Chương Đã Thi (14)</button>
         </div>
@@ -1937,9 +1939,9 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
 
   const TAB_BREADCRUMBS = {
     overview: '🏠 Tổng Quan Học Tập & Giảng Dạy',
-    reviews: '📖 Chapter Reviews (28 Bài • Ch 1–27)',
-    revisions: '🧠 Chapter Revisions (27 Chương • P1–P4)',
-    exams: '📝 Đề Thi Theo Chương (27) & Full Mocks',
+    reviews: '📖 Chapter Reviews (30 Bài • Ch 1–29)',
+    revisions: '🧠 Chapter Revisions (29 Chương • P1–P4)',
+    exams: '📝 Đề Thi Theo Chương (29) & Full Mocks',
     labs: '🛠️ Labs, Simulators & Bài Tập (15)',
     reports: '📊 Báo Cáo Chấm Bài & Tiến Độ',
     resources: '📚 Kho Đề Chính Thức (2021–2026) & Python Hub'

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Master Revision: Chapters 28 &amp; 29</title>
+</head>
+<body>
+<div class="container">
+  <div id="tab-ch28" class="tab-pane active">
+    <div class="card">
+      <div class="card-title">Chapter 28 Core Blueprint: Low-Level Programming</div>
+      <h3>1. 9618 Instruction Set &amp; Operand Notation</h3>
+      <p>Processing only operates on the <span class="ms-point">Accumulator (ACC)</span> (and Index Register <span class="ms-point">IX</span> for indexed arrays). Values from RAM must be loaded first via <code class="inline">LDM #n</code> (immediate denary), <code class="inline">LDD &lt;addr&gt;</code> (direct), <code class="inline">LDI &lt;addr&gt;</code> (indirect pointer), or <code class="inline">LDX &lt;addr&gt;</code> (indexed <code class="inline">addr + IX</code>), modified, and written back via <code class="inline">STO &lt;addr&gt;</code>. Prefixes: <code class="inline">#</code> denary, <code class="inline">B</code> binary, <code class="inline">&amp;</code> hexadecimal.</p>
+      <h3>2. High-Level Control Flow Patterns</h3>
+      <ul>
+        <li><strong>Two's Complement Negation (<code class="inline">A &lt;- -A</code>):</strong> Load <code class="inline">LDD A</code> → <code class="inline">XOR #&amp;FF</code> → <code class="inline">INC ACC</code> → <code class="inline">STO A</code> (or <code class="inline">LDM #0 / SUB A / STO A</code>).</li>
+        <li><strong>IF-THEN-ELSE:</strong> Evaluate condition in <code class="inline">ACC</code> → <code class="inline">CMP</code>/<code class="inline">CMI</code> → <code class="inline">JPN ELSE</code> → <code class="inline">THEN</code> block → mandatory <span class="kw-red"><code class="inline">JMP ENDIF</code></span> (to skip <code class="inline">ELSE</code>) → <code class="inline">ELSE:</code> block → <code class="inline">ENDIF:</code>.</li>
+        <li><strong>REPEAT Loop over String/Array:</strong> Initialize <code class="inline">LDR #0</code> → <code class="inline">LOOP: LDX STRING</code> → test sentinel (<code class="inline">CMP #33</code> / <code class="inline">CMP #13</code>) → <code class="inline">OUT</code> → <code class="inline">INC IX</code> → <code class="inline">JMP LOOP</code>.</li>
+      </ul>
+      <h3>3. Symbolic, Relative &amp; Indirect Addressing</h3>
+      <p><strong>Symbolic labels</strong> let the assembler relocate addresses when instructions are inserted/removed. <strong>Relative addressing</strong> (<code class="inline">[BR] + offset</code>) adds an offset to the Base Register so code can load at any RAM base address. <strong>Indirect addressing</strong> (<code class="inline">LDI PTR</code>, <code class="inline">CMI PTR</code>) supports dynamic pointers such as <code class="inline">HEADPTR</code> in a Queue. <em>Always terminate with <code class="inline">END</code> before data labels so the CPU returns control to the OS and never executes data as instructions!</em></p>
+    </div>
+  </div>
+
+  <div id="tab-ch29" class="tab-pane">
+    <div class="card">
+      <div class="card-title">Chapter 29 Core Blueprint: Declarative Programming (Prolog)</div>
+      <h3>1. Declarative Model &amp; Prolog Term Types</h3>
+      <p>Declarative programs state <span class="ms-point">WHAT</span> facts and relationships are true inside a <strong>knowledge base</strong> of clauses (<code class="inline">Head :- Body.</code>), letting the inference engine resolve <strong>queries (goals)</strong> via pattern matching and backtracking. Every clause MUST end with a <span class="kw-red">full stop (.)</span> and Prolog is <strong>case-sensitive</strong>:</p>
+      <ul>
+        <li><strong>Atom:</strong> starts with lowercase (<code class="inline">paris</code>, <code class="inline">aubergine</code>).</li>
+        <li><strong>Variable:</strong> starts with UPPERCASE or <code class="inline">_</code> (<code class="inline">Country</code>, <code class="inline">X</code>); <code class="inline">_</code> is the <strong>anonymous variable</strong> (matches any value without storing/displaying it).</li>
+        <li><strong>Predicate &amp; Arity:</strong> compound term name + number of arguments, e.g. <code class="inline">cityInCountry(paris, france)</code> has arity 2 (<code class="inline">cityInCountry/2</code>).</li>
+      </ul>
+      <h3>2. Backtracking Trace &amp; Recursion</h3>
+      <p>Notice <code class="inline">=</code> means <strong>instantiation</strong> (binding), not assignment. Typing <code class="inline">;</code> (<strong>OR</strong>) forces Prolog to backtrack for additional solutions. SWI-Prolog trace stages: <code class="inline">Call</code> → <code class="inline">creep</code> → <code class="inline">Exit</code> (success) / <code class="inline">Redo</code> (backtrack) → <code class="inline">Fail</code>. Recursive rules (e.g., <code class="inline">ancestor/2</code>, <code class="inline">factorial/2</code> using <code class="inline">is</code>) require a base case, general case, and finite convergence.</p>
+      <h3>3. Lists <code class="inline">[H|T]</code> &amp; Built-in Predicates</h3>
+      <p>The bar <code class="inline">|</code> splits a non-empty list into single first item <strong>Head (<code class="inline">H</code>)</strong> and remaining list <strong>Tail (<code class="inline">T</code>)</strong> (empty list <code class="inline">[]</code>). Key predicates: <code class="inline">append(A,B,C)</code>, <code class="inline">member(X,L)</code>, <code class="inline">not(A=B)</code>, <code class="inline">read/1</code>, <code class="inline">write/1</code>, <code class="inline">nl</code>, <code class="inline">assert/1</code>, and <code class="inline">retractall/1</code>.</p>
+    </div>
+  </div>
+
+  <div id="tab-compare" class="tab-pane">
+    <div class="card">
+      <h4>Chapter 28: Addressing Modes &amp; Bit Manipulation Matrix</h4>
+      <div class="table-scroll">
+        <table class="revision-table">
+          <tr><th>Mode / Operation</th><th>9618 Instruction</th><th>How Effective Address / Result is Computed</th></tr>
+          <tr><td><strong>Immediate</strong></td><td><code class="inline">LDM #34</code> / <code class="inline">LDR #0</code></td><td>Operand itself IS the literal denary constant.</td></tr>
+          <tr><td><strong>Direct</strong></td><td><code class="inline">LDD TOTAL</code></td><td>Operand is memory address storing the data directly.</td></tr>
+          <tr><td><strong>Indirect (Pointer)</strong></td><td><code class="inline">LDI HEADPTR</code> / <code class="inline">CMI PTR</code></td><td>Operand address holds a second address where the actual data resides.</td></tr>
+          <tr><td><strong>Indexed (Array/String)</strong></td><td><code class="inline">LDX STRING</code></td><td>Effective address = <code class="inline">STRING + IX</code> (Index Register offset).</td></tr>
+          <tr><td><strong>ASCII Digit → Binary</strong></td><td><code class="inline">AND #&amp;0F</code></td><td>Clears upper nibble <code class="inline">0011</code> so ASCII <code class="inline">'0'..'9'</code> becomes integer <code class="inline">0..9</code>.</td></tr>
+          <tr><td><strong>Lowercase ↔ Uppercase</strong></td><td><code class="inline">AND #&amp;DF</code> / <code class="inline">XOR #&amp;20</code></td><td>Clears or flips bit 5 (<code class="inline">32</code>) to switch ASCII case.</td></tr>
+        </table>
+      </div>
+      <h4>Chapter 29: Prolog Syntax vs Cambridge Pseudocode Notation</h4>
+      <div class="table-scroll">
+        <table class="revision-table">
+          <tr><th>Concept</th><th>SWI-Prolog Syntax</th><th>Cambridge Paper 3 Exam Notation</th></tr>
+          <tr><td><strong>Rule Condition (IF)</strong></td><td><code class="inline">Head :- Body.</code></td><td><code class="inline">Head IF Body</code></td></tr>
+          <tr><td><strong>Logical AND</strong></td><td>Comma <code class="inline">,</code></td><td>Keyword <code class="inline">AND</code></td></tr>
+          <tr><td><strong>Logical OR / More Answers</strong></td><td>Semicolon <code class="inline">;</code></td><td>Keyword <code class="inline">OR</code></td></tr>
+          <tr><td><strong>Negation</strong></td><td><code class="inline">not(Goal)</code></td><td><code class="inline">NOT(Goal)</code> / <code class="inline">NOT Goal</code></td></tr>
+          <tr><td><strong>Instantiation &amp; Arithmetic</strong></td><td><code class="inline">X = atom</code> / <code class="inline">M is N - 1</code></td><td>Binding via facts/rules (not assignment)</td></tr>
+          <tr><td><strong>List Head &amp; Tail</strong></td><td><code class="inline">[H|T]</code> on <code class="inline">[1]</code> → <code class="inline">H=1, T=[]</code></td><td>Head is element; Tail is ALWAYS a list</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-traps" class="tab-pane">
+    <div class="card">
+      <div class="callout exam-tip">
+        <div class="callout-title">Chapter 28 Trap 1: Using Hodder's STI / STX / Relative Addressing as 9618 Exam Opcodes</div>
+        Hodder Chapter 28 explicitly notes that <code class="inline">STI</code>, <code class="inline">STX</code>, and relative <code class="inline">[BR] + k</code> are <strong>not</strong> in the official 9618 processor instruction set! Never invent non-existent opcodes on the exam paper.
+      </div>
+      <div class="callout exam-tip">
+        <div class="callout-title">Chapter 28 Trap 2: Forgetting JMP ENDIF in IF-ELSE &amp; Omitting END</div>
+        Missing <code class="inline">JMP ENDIF</code> after the <code class="inline">THEN</code> block causes execution to fall straight into <code class="inline">ELSE</code>! Missing <code class="inline">END</code> before data labels causes the CPU to fetch stored data as opcodes and crash.
+      </div>
+      <div class="callout exam-tip">
+        <div class="callout-title">Chapter 29 Trap 1: Confusing Atoms vs Variables Case &amp; Missing Full Stop (.)</div>
+        Writing <code class="inline">capitalCity(Paris).</code> treats <code class="inline">Paris</code> as an uninstantiated <strong>Variable</strong> matching every capital! Atoms MUST start lowercase (<code class="inline">paris</code>), Variables UPPERCASE (<code class="inline">Paris</code>), and every Prolog clause MUST end with <code class="inline">.</code>.
+      </div>
+      <div class="callout exam-tip">
+        <div class="callout-title">Chapter 29 Trap 2: Saying '=' Assigns a Value or Leaving Out not(A=B)</div>
+        In Prolog <code class="inline">=</code> performs <strong>instantiation</strong>, not imperative assignment (arithmetic requires <code class="inline">is</code>). Also in <code class="inline">sibling(A, B)</code>, omitting <code class="inline">not(A=B)</code> causes Prolog to match someone as their own sibling!
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-flashcards" class="tab-pane">
+    <div class="card">
+      <div class="flashcard-grid">
+        <div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 28 • Addressing</div><div class="fc-q">Distinguish between LDD, LDI, and LDX instructions in Cambridge 9618 assembly.</div><div class="fc-ans"><strong>LDD</strong> (Direct): operand IS the address of the data. <strong>LDI</strong> (Indirect): operand holds an address pointing to a second location containing the data. <strong>LDX</strong> (Indexed): forms effective address by adding operand address + Index Register (IX).</div></div>
+        <div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 28 • Relocation</div><div class="fc-q">Why does omitting END cause a crash, and why do assemblers use relative addressing?</div><div class="fc-ans">Without <strong>END</strong>, control does not return to the OS so stored data bytes are fetched as opcodes (invalid instruction crash). <strong>Relative addressing</strong> ([BR] + offset) lets the OS load the program anywhere in RAM.</div></div>
+        <div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 28 • Bit Masking</div><div class="fc-q">How do you convert an ASCII numeric digit ('0'..'9') in ACC into binary and pack 2 digits into BCD?</div><div class="fc-ans">Apply <code class="inline">AND #&amp;0F</code> (strips upper <code class="inline">0011</code> nibble), <code class="inline">LSL #4</code> on the tens digit, save in <code class="inline">Result</code>, mask the second digit with <code class="inline">AND #&amp;0F</code>, and combine with <code class="inline">OR Result</code>.</div></div>
+        <div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 28 • Two's Comp</div><div class="fc-q">How do you negate an 8-bit number A in 9618 assembly using bitwise instructions?</div><div class="fc-ans"><code class="inline">LDD A</code> → <code class="inline">XOR #&amp;FF</code> (one's complement) → <code class="inline">INC ACC</code> (two's complement) → <code class="inline">STO A</code> (alternatively <code class="inline">LDM #0 / SUB A / STO A</code>).</div></div>
+        <div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 29 • Prolog Terms</div><div class="fc-q">What is the difference between an Atom, a Variable, and Arity in Prolog?</div><div class="fc-ans"><strong>Atom</strong>: lowercase identifier (<code class="inline">london</code>). <strong>Variable</strong>: UPPERCASE or <code class="inline">_</code> (<code class="inline">Country</code>). <strong>Arity</strong>: number of arguments a predicate takes (e.g. <code class="inline">cityIn/2</code>).</div></div>
+        <div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 29 • Execution</div><div class="fc-q">Explain what Backtracking is in Prolog and name the 5 trace events (SWI-Prolog).</div><div class="fc-ans">When a sub-goal fails, the inference engine returns to the previous goal, unbinds variables, and tries the next matching clause in the KB. Trace events: <strong>Call, creep, Exit, Redo, Fail</strong>.</div></div>
+        <div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 29 • Lists</div><div class="fc-q">What does matching [H|T] against the single-element list [42] instantiate H and T to?</div><div class="fc-ans"><code class="inline">H = 42</code> (single element) and <code class="inline">T = []</code> (Tail is ALWAYS a list — here the empty list).</div></div>
+        <div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 29 • Knowledge Base</div><div class="fc-q">What do the predicates _, not(A=B), assert/1, and retractall/1 do?</div><div class="fc-ans"><strong>_</strong>: anonymous variable matching any value without binding. <strong>not(A=B)</strong>: prevents self-match bugs. <strong>assert/1</strong> adds a dynamic clause to the KB; <strong>retractall/1</strong> removes matching clauses.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

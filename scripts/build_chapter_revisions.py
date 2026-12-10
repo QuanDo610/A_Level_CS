@@ -70,6 +70,8 @@ SOURCE_MAP = {
     25: ("Master_Revision_Chapter24_25.html", "tab-ch25", "tab-compare",     "tab-traps",    "tab-flashcards"),
     26: ("Master_Revision_Chapter26_27.html", "tab-ch26", "tab-compare",     "tab-traps",    "tab-flashcards"),
     27: ("Master_Revision_Chapter26_27.html", "tab-ch27", "tab-compare",     "tab-traps",    "tab-flashcards"),
+    28: ("Master_Revision_Chapter28_29.html", "tab-ch28", "tab-compare",     "tab-traps",    "tab-flashcards"),
+    29: ("Master_Revision_Chapter28_29.html", "tab-ch29", "tab-compare",     "tab-traps",    "tab-flashcards"),
 }
 
 # Topic keyword regexes used to accurately split shared Matrix / Traps / Q&A blocks between Ch A and Ch B
@@ -101,6 +103,8 @@ CH_KEYWORDS = {
     25: r"\b(paradigm|imperative|procedural|low-level|machine-dependent|declarative|prolog|fact|rule|goal|query|backtracking|object-oriented|oop.*paradigm)\b",
     26: r"\b(serial|sequential|random-access|random access|seek|getrecord|putrecord|openfile|closefile|pickle|eoferror|filenotfound|ioerror|exception|try|except|catch|finally|raising|record type|user-defined record|hashing.*file)\b",
     27: r"\b(encapsulation|private attribute|getter|setter|method|constructor|__init__|inheritance|superclass|subclass|super\(\)|is-a|polymorphism|overriding|overloading|containment|aggregation|has-a|uml|abstract class|garbage collection|destructor)\b",
+    28: r"\b(assembly|assembler|ldm|ldd|ldi|ldx|ldr|mov|sto|cmi|jpe|jpn|lsl|lsr|and #|xor #|or #|accumulator|\bacc\b|\bix\b|symbolic address|relative address|base register|indirect addressing|indexed addressing|bit manipulation|bit masking|bcd|two's complement.*xor)\b",
+    29: r"\b(declarative|prolog|swi-prolog|knowledge base|predicate|arity|atom|instantiat|backtracking|anonymous variable|\[h\|t\]|append|member|assert|retractall|writeList|ancestor|creep|redo|clause|full stop)\b",
 }
 
 

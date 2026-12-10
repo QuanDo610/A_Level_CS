@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge A Level 9618 - Chapter 28 Review: Low-Level Programming</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #312e81;
+  --primary-accent: #4338ca;
+  --accent-cyan: #0284c7;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-red: #dc2626;
+  --accent-purple: #7c3aed;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+html, body { overflow-x: clip; }
+body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.65; }
+.container { max-width: 1080px; margin: 0 auto; width: 100%; }
+
+header { background: linear-gradient(135deg, #1e1b4b, #4338ca, #0284c7); color: white; padding: 32px 28px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
+.meta-tag { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 6px; }
+
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list a { text-decoration: none; color: var(--primary-accent); background: #eef2ff; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #c7d2fe; transition: all 0.2s; }
+.toc-list a:hover { background: var(--primary-accent); color: white; }
+
+.section-card { background: white; border-radius: 12px; border: 1px solid var(--border); padding: 26px 28px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.section-title { font-size: 20px; font-weight: 700; color: var(--primary); border-bottom: 2px solid #e0e7ff; padding-bottom: 8px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #e0e7ff; color: var(--primary); font-weight: 700; text-transform: uppercase; }
+
+.callout { border-left: 4px solid var(--accent-cyan); background: #f0f9ff; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 16px 0; font-size: 14px; }
+.callout.exam-tip { border-left-color: var(--accent-red); background: #fef2f2; }
+.callout.concept { border-left-color: var(--accent-purple); background: #faf5ff; }
+.callout.success { border-left-color: var(--accent-green); background: #f0fdf4; }
+.callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+.table-scroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; }
+table.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; vertical-align: top; }
+table.data-table th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
+table.data-table tr:nth-child(even) { background: #f8fafc; }
+
+.code-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; margin: 14px 0; }
+.code-grid > * { min-width: 0; }
+.code-label { font-size: 12.5px; font-weight: 700; color: var(--primary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+.diagram-container { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; overflow-x: auto; max-width: 100%; }
+.diagram-caption { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+svg { max-width: 100%; height: auto; }
+
+.code-box {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 15px 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  margin: 8px 0 14px 0;
+  border: 1px solid #334155;
+}
+@media (max-width: 640px) {
+  body { padding: 14px 10px; }
+  header, .section-card, .toc-box { padding: 16px; }
+  h1 { font-size: 20px; }
+  .code-box { font-size: 11.5px; padding: 12px; }
+}
+.kw { color: #f43f5e; font-weight: 700; }
+.type { color: #38bdf8; }
+.str { color: #34d399; }
+.num { color: #fbbf24; }
+.com { color: #94a3b8; font-style: italic; }
+code.inline { background: #f1f5f9; color: #0f172a; padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; border: 1px solid #e2e8f0; }
+
+.q-box { border: 1px solid var(--border); border-radius: 8px; margin: 14px 0; overflow: hidden; }
+.q-header { background: #f8fafc; padding: 12px 18px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.q-header:hover { background: #f1f5f9; }
+.q-body { padding: 16px 18px; display: none; background: white; border-top: 1px solid var(--border); font-size: 13.5px; }
+.q-body.active { display: block; }
+.toggle-btn { font-size: 12px; background: var(--primary-accent); color: white; padding: 4px 10px; border-radius: 4px; flex-shrink: 0; margin-left: 12px; }
+ul, ol { padding-left: 22px; margin: 6px 0 10px; }
+li { margin-bottom: 4px; }
+</style>
+<script>
+function toggleAns(id) {
+  var el = document.getElementById(id);
+  if (el.classList.contains("active")) { el.classList.remove("active"); }
+  else { el.classList.add("active"); }
+}
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    });
+  }
+}
+</script>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>Chapter 28: Low-Level Programming (Assembly Language)</h1>
+  <div class="header-meta">
+    <span class="meta-tag">Cambridge International A Level CS (9618)</span>
+    <span class="meta-tag">Paper 3 &amp; Part 4 Problem-Solving</span>
+    <span class="meta-tag">Hodder Textbook Sections 28.01 – 28.05</span>
+  </div>
+</header>
+
+<div class="toc-box">
+  <div class="toc-title">Chapter Navigation</div>
+  <ul class="toc-list">
+    <li><a href="#sec-isa">1. 9618 Instruction Set</a></li>
+    <li><a href="#sec-sym">2. Symbolic vs Relative vs Absolute</a></li>
+    <li><a href="#sec-patterns">3. Assignment, IF &amp; Loops</a></li>
+    <li><a href="#sec-io-indirect">4. Indexed I/O &amp; Indirect Queues/Stacks</a></li>
+    <li><a href="#sec-bits">5. Bit Manipulation &amp; ASCII/BCD</a></li>
+    <li><a href="#sec-exam">6. Cambridge Exam Practice</a></li>
+  </ul>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section-card" id="sec-isa">
+  <div class="section-title"><span>1. The 9618 Processor Instruction Set &amp; Operand Notation</span> <span class="badge">28.01 • ISA Reference</span></div>
+  <p>Building directly on AS Chapter 6, Chapter 28 focuses on <strong>writing complete low-level algorithms</strong> using the processor's Accumulator (<code class="inline">ACC</code>) and Index Register (<code class="inline">IX</code>). Every value must be copied into <code class="inline">ACC</code> before arithmetic, comparison, or bitwise operations can occur.</p>
+
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 18%;">Group</th>
+          <th style="width: 24%;">Opcodes &amp; Operands</th>
+          <th style="width: 58%;">Cambridge 9618 Semantics &amp; Key Distinctions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Data Movement</strong></td>
+          <td><code class="inline">LDM #n</code>, <code class="inline">LDD &lt;addr&gt;</code>, <code class="inline">LDI &lt;addr&gt;</code>, <code class="inline">LDX &lt;addr&gt;</code>, <code class="inline">LDR #n</code>, <code class="inline">MOV &lt;reg&gt;</code>, <code class="inline">STO &lt;addr&gt;</code></td>
+          <td><code class="inline">LDM</code> loads literal denary <code class="inline">n</code> into <code class="inline">ACC</code>; <code class="inline">LDD</code> loads contents at direct address; <code class="inline">LDI</code> treats contents at <code class="inline">&lt;addr&gt;</code> as a <strong>pointer</strong> to a second address; <code class="inline">LDX</code> reads <code class="inline">[&lt;addr&gt; + IX]</code>; <code class="inline">LDR #n</code> loads literal into <code class="inline">IX</code>; <code class="inline">MOV IX</code> copies <code class="inline">ACC</code> into <code class="inline">IX</code>. <em>(Note: Hodder mentions <code class="inline">STI</code>/<code class="inline">STX</code>, which are <strong>not</strong> part of the official 9618 syllabus instruction set.)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Arithmetic</strong></td>
+          <td><code class="inline">ADD &lt;addr&gt;</code>, <code class="inline">ADD #n</code>, <code class="inline">SUB &lt;addr&gt;</code>, <code class="inline">SUB #n</code>, <code class="inline">INC &lt;reg&gt;</code>, <code class="inline">DEC &lt;reg&gt;</code></td>
+          <td><code class="inline">INC</code> and <code class="inline">DEC</code> add/subtract 1 from either <code class="inline">ACC</code> or <code class="inline">IX</code>. Subtraction can take either a memory location or an immediate denary value.</td>
+        </tr>
+        <tr>
+          <td><strong>Compare &amp; Jump</strong></td>
+          <td><code class="inline">JMP</code>, <code class="inline">CMP &lt;addr&gt;</code>, <code class="inline">CMP #n</code>, <code class="inline">CMI &lt;addr&gt;</code>, <code class="inline">JPE</code>, <code class="inline">JPN</code></td>
+          <td><code class="inline">CMI &lt;addr&gt;</code> compares <code class="inline">ACC</code> against the value stored at the address held inside <code class="inline">&lt;addr&gt;</code> (indirect compare). Follow <code class="inline">CMP</code>/<code class="inline">CMI</code> immediately with <code class="inline">JPE</code> (True) or <code class="inline">JPN</code> (False).</td>
+        </tr>
+        <tr>
+          <td><strong>Input / Output</strong></td>
+          <td><code class="inline">IN</code>, <code class="inline">OUT</code></td>
+          <td><code class="inline">IN</code> reads one character from the keyboard and stores its <strong>ASCII value</strong> in <code class="inline">ACC</code>. <code class="inline">OUT</code> displays the character matching the ASCII value in <code class="inline">ACC</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Bit Manipulation</strong></td>
+          <td><code class="inline">AND</code>, <code class="inline">OR</code>, <code class="inline">XOR</code> (with <code class="inline">#n</code> or <code class="inline">&lt;addr&gt;</code>), <code class="inline">LSL #n</code>, <code class="inline">LSR #n</code></td>
+          <td>Bitwise logic updates <code class="inline">ACC</code> bit-by-bit. Logical shifts introduce <code class="inline">0</code>s on the opposite end (<code class="inline">LSL #1</code> multiplies unsigned integer by 2; <code class="inline">LSR #1</code> divides by 2).</td>
+        </tr>
+        <tr>
+          <td><strong>Program End &amp; Prefixes</strong></td>
+          <td><code class="inline">END</code>, <code class="inline">#</code> (denary), <code class="inline">B</code> (binary), <code class="inline">&amp;</code> (hex)</td>
+          <td><code class="inline">END</code> returns control to the Operating System. Prefixes: <code class="inline">#123</code> (denary), <code class="inline">B01001010</code> (binary), <code class="inline">&amp;4A</code> (hexadecimal).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-card" id="sec-sym">
+  <div class="section-title"><span>2. Symbolic, Relative &amp; Absolute Addressing</span> <span class="badge">28.02 &amp; 28.04</span></div>
+  <p>Using <strong>symbolic addresses (labels)</strong> like <code class="inline">LOOP:</code> and <code class="inline">COUNT: 0</code> lets programmers write relocatable, readable low-level code instead of hardcoding fixed numeric addresses. During translation, the assembler converts symbolic addresses into either absolute addresses or relocatable <strong>relative addresses</strong> referenced via a Base Register (<code class="inline">BR</code>).</p>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 820 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">
+      <!-- Box 1: Direct -->
+      <rect x="12" y="20" width="184" height="170" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+      <text x="104" y="45" fill="#1e3a8a" font-size="13" font-weight="bold" text-anchor="middle">Direct (LDD 210)</text>
+      <text x="104" y="72" fill="#334155" font-size="11.5" text-anchor="middle">Operand = Address 210</text>
+      <rect x="34" y="92" width="140" height="36" rx="6" fill="#ffffff" stroke="#93c5fd" />
+      <text x="104" y="114" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">[210] holds Data: 42</text>
+      <text x="104" y="158" fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle">ACC gets 42 (1 lookup)</text>
+
+      <!-- Box 2: Indirect -->
+      <rect x="216" y="20" width="192" height="170" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" />
+      <text x="312" y="45" fill="#5b21b6" font-size="13" font-weight="bold" text-anchor="middle">Indirect (LDI PTR)</text>
+      <text x="312" y="72" fill="#334155" font-size="11.5" text-anchor="middle">[PTR] holds Address 305</text>
+      <rect x="236" y="92" width="152" height="36" rx="6" fill="#ffffff" stroke="#c4b5fd" />
+      <text x="312" y="114" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">[305] holds Data: 'K'</text>
+      <text x="312" y="158" fill="#6d28d9" font-size="12" font-weight="bold" text-anchor="middle">ACC gets 'K' (Pointer)</text>
+
+      <!-- Box 3: Indexed -->
+      <rect x="428" y="20" width="184" height="170" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+      <text x="520" y="45" fill="#065f46" font-size="13" font-weight="bold" text-anchor="middle">Indexed (LDX LIST)</text>
+      <text x="520" y="72" fill="#334155" font-size="11.5" text-anchor="middle">Addr = LIST + IX (e.g. +2)</text>
+      <rect x="448" y="92" width="144" height="36" rx="6" fill="#ffffff" stroke="#6ee7b7" />
+      <text x="520" y="114" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">[LIST+2] holds Element</text>
+      <text x="520" y="158" fill="#047857" font-size="12" font-weight="bold" text-anchor="middle">Array / String traversal</text>
+
+      <!-- Box 4: Relative -->
+      <rect x="632" y="20" width="176" height="170" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+      <text x="720" y="45" fill="#92400e" font-size="13" font-weight="bold" text-anchor="middle">Relative ([BR] + k)</text>
+      <text x="720" y="72" fill="#334155" font-size="11.5" text-anchor="middle">Base Reg BR = 200, k = 10</text>
+      <rect x="650" y="92" width="140" height="36" rx="6" fill="#ffffff" stroke="#fcd34d" />
+      <text x="720" y="114" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">Effective Addr = 210</text>
+      <text x="720" y="158" fill="#b45309" font-size="12" font-weight="bold" text-anchor="middle">Relocatable in RAM</text>
+    </svg>
+    <div class="diagram-caption">Figure 28.1: Direct, Indirect (Pointer), Indexed (Array), and Relative (Base Register Relocation) Addressing Modes</div>
+  </div>
+
+  <div class="callout exam-tip">
+    <div class="callout-title">Examiner Warning: Why <code class="inline">END</code> Must Never Be Omitted (Section 28.04)</div>
+    Always include <code class="inline">END</code> before data declarations! Without <code class="inline">END</code> to return control to the Operating System, the CPU continues fetching the binary pattern stored in the next memory location as an instruction; if that data value does not map to a valid opcode, the processor will crash. Note also that relative addressing (<code class="inline">[BR] + 10</code>) is conceptual in Hodder 28.04 and is <strong>not</strong> an opcode in the 9618 reference sheet.
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section-card" id="sec-patterns">
+  <div class="section-title"><span>3. Translating High-Level Constructs to Assembly</span> <span class="badge">28.03 • Problem-Solving Patterns</span></div>
+  <p>To solve algorithmic problems in Assembly, decompose pseudocode constructs (Assignment, Selection, Repetition) into Accumulator load-modify-store patterns (Tables 28.02–28.04).</p>
+
+  <div class="code-grid">
+    <div>
+      <div class="code-label">Pattern A: Negation &amp; Arithmetic (Table 28.02)</div>
+      <div class="code-box"><span class="com">// Pseudocode: B &lt;- B + 1</span>
+      <span class="kw">LDD</span> B
+      <span class="kw">INC</span> ACC
+      <span class="kw">STO</span> B
+
+<span class="com">// Pseudocode: A &lt;- -A (Two's Complement Method)</span>
+      <span class="kw">LDD</span> A
+      <span class="kw">XOR</span> #&amp;FF     <span class="com">// 1. Invert all 8 bits (1's comp)</span>
+      <span class="kw">INC</span> ACC      <span class="com">// 2. Add 1 (2's comp)</span>
+      <span class="kw">STO</span> A
+
+<span class="com">// Alternative: Subtract from 0</span>
+      <span class="kw">LDM</span> #0
+      <span class="kw">SUB</span> A
+      <span class="kw">STO</span> A</div>
+    </div>
+    <div>
+      <div class="code-label">Pattern B: IF-THEN-ELSE &amp; REPEAT Loop (Tables 28.03–04)</div>
+      <div class="code-box"><span class="com">// IF A = B THEN OUTPUT "Y" ELSE OUTPUT "N"</span>
+      <span class="kw">LDD</span> A
+      <span class="kw">SUB</span> B
+      <span class="kw">CMP</span> #0
+      <span class="kw">JPN</span> ELSE
+THEN: <span class="kw">LDM</span> #89      <span class="com">// ASCII 'Y'</span>
+      <span class="kw">OUT</span>
+      <span class="kw">JMP</span> ENDIF    <span class="com">// Must jump over ELSE!</span>
+ELSE: <span class="kw">LDM</span> #78      <span class="com">// ASCII 'N'</span>
+      <span class="kw">OUT</span>
+ENDIF: <span class="kw">END</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section-card" id="sec-io-indirect">
+  <div class="section-title"><span>4. Indexed String I/O &amp; Indirect Pointer Structures</span> <span class="badge">28.03 &amp; 28.05</span></div>
+  <p>Sequential strings stored in consecutive memory addresses starting at label <code class="inline">STRING</code> are traversed cleanly by setting <code class="inline">IX</code> to <code class="inline">0</code> (via <code class="inline">LDR #0</code> or <code class="inline">LDM #-1 / MOV IX / INC IX</code>) and calling <code class="inline">LDX STRING</code> in a loop until the sentinel character (e.g. Carriage Return <code class="inline">ASCII 13</code> or <code class="inline">'!' ASCII 33</code>) is detected.</p>
+
+  <div class="code-grid">
+    <div>
+      <div class="code-label">Worked Pattern: Output String Until Sentinel (Table 28.05)</div>
+      <div class="code-box">      <span class="kw">LDR</span> #0       <span class="com">// Initialise Index Register IX = 0</span>
+LOOP: <span class="kw">LDX</span> STRING   <span class="com">// ACC &lt;- Memory[STRING + IX]</span>
+      <span class="kw">CMP</span> #33      <span class="com">// Check for '!' sentinel (ASCII 33)</span>
+      <span class="kw">JPE</span> DONE
+      <span class="kw">OUT</span>          <span class="com">// Display character in ACC</span>
+      <span class="kw">INC</span> IX       <span class="com">// Advance to next memory location</span>
+      <span class="kw">JMP</span> LOOP
+DONE: <span class="kw">END</span></div>
+    </div>
+    <div>
+      <div class="code-label">Indirect Addressing for Queue Head Pointer (Worked Ex 28.01)</div>
+      <div class="code-box"><span class="com">// Dequeue item pointed to by HEADPTR</span>
+LEAVEQ: <span class="kw">LDI</span> HEADPTR   <span class="com">// Load char at address held in HEADPTR</span>
+        <span class="kw">OUT</span>
+        <span class="kw">LDD</span> HEADPTR   <span class="com">// Load pointer address itself</span>
+        <span class="kw">INC</span> ACC       <span class="com">// Advance pointer to next slot</span>
+        <span class="kw">STO</span> HEADPTR
+        <span class="kw">END</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-card" id="sec-bits">
+  <div class="section-title"><span>5. Bit Manipulation Masks &amp; Shifting</span> <span class="badge">Bitwise Patterns</span></div>
+  <p>Cambridge exam questions frequently test converting an ASCII numeric digit (<code class="inline">'0' = 0011 0000</code> .. <code class="inline">'9' = 0011 1001</code>) to its pure integer nibble, packing two digits into packed BCD, or toggling ASCII case (upper ↔ lower differs solely by bit 5 = <code class="inline">#32 = B00100000 = &amp;20</code>).</p>
+
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">Bitwise Goal</th>
+          <th style="width: 24%;">Instruction &amp; Mask</th>
+          <th style="width: 48%;">Why It Works (Binary Reasoning)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ASCII digit <code class="inline">'0'..'9'</code> → Integer</strong></td>
+          <td><code class="inline">AND #&amp;0F</code> (or <code class="inline">AND #B00001111</code>)</td>
+          <td>Clears the upper nibble <code class="inline">0011</code> while preserving the lower 4 bits representing <code class="inline">0..9</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Lowercase → Uppercase ASCII</strong></td>
+          <td><code class="inline">AND #B11011111</code> (<code class="inline">#&amp;DF</code>)</td>
+          <td>Clears bit 5 (weight 32): converts e.g. <code class="inline">'a' (97 = 0110 0001)</code> → <code class="inline">'A' (65 = 0100 0001)</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Toggle Bit 5 (Switch Case)</strong></td>
+          <td><code class="inline">XOR #B00100000</code> (<code class="inline">#&amp;20</code>)</td>
+          <td>Flips ONLY bit 5 while leaving all other bits intact.</td>
+        </tr>
+        <tr>
+          <td><strong>Shift Digit to Upper Nibble</strong></td>
+          <td><code class="inline">LSL #4</code></td>
+          <td>Moves lower 4 bits into bits 7..4 (equivalent to $\times 16$), ready to combine via <code class="inline">OR</code> for 2-digit packed BCD.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section-card" id="sec-exam">
+  <div class="section-title"><span>6. Cambridge Exam Practice &amp; Mark Schemes</span> <span class="badge">28.06 • Exam Workout</span></div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q1')">
+      <span>Q1 (Hodder 28 Q1): Explain <code class="inline">AND</code>, write an instruction converting an ASCII digit in <code class="inline">ACC</code> to binary, and complete the 9-instruction assembly program packing two keyed digits into BCD in <code class="inline">Result</code> using <code class="inline">Mask: &amp;0F</code>. [9 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q1">
+      <ul style="margin-bottom:8px;">
+        <li><strong>(a) Explain <code class="inline">AND</code> (1m):</strong> Performs a bitwise logical AND between each bit of <code class="inline">ACC</code> and the corresponding bit of the operand (both bits must be 1 for the result bit to be 1).</li>
+        <li><strong>(b) Single conversion instruction (1m):</strong> <code class="inline">AND #&amp;0F</code> (or <code class="inline">AND #B00001111</code> / <code class="inline">AND #15</code>).</li>
+      </ul>
+      <div class="code-box"><span class="com">// (c) Pack 2 keyboard ASCII digits into packed BCD in Result [7 marks]</span>
+      <span class="kw">IN</span>             <span class="com">// Input 1st digit (ASCII in ACC)</span>
+      <span class="kw">AND</span> MASK       <span class="com">// Clear upper nibble 0011 -> binary 0..9</span>
+      <span class="kw">LSL</span> #4         <span class="com">// Move digit into upper 4 bits (tens nibble)</span>
+      <span class="kw">STO</span> RESULT     <span class="com">// Save temporarily in RESULT</span>
+      <span class="kw">IN</span>             <span class="com">// Input 2nd digit</span>
+      <span class="kw">AND</span> MASK       <span class="com">// Convert ASCII to units nibble</span>
+      <span class="kw">OR</span> RESULT      <span class="com">// Combine upper nibble + lower nibble</span>
+      <span class="kw">STO</span> RESULT     <span class="com">// Store packed BCD result</span>
+      <span class="kw">END</span>
+MASK:   &amp;0F
+RESULT: &amp;00</div>
+    </div>
+  </div>
+
+  <div class="q-box">
+    <div class="q-header" onclick="toggleAns('q2')">
+      <span>Q2 (Paper 3 Style — 9618/31/O/N/25 Q11 pattern): Given two pointers stored at addresses <code class="inline">PTR1</code> and <code class="inline">PTR2</code>, write assembly instructions using <code class="inline">LDI</code>, <code class="inline">LDM</code>, <code class="inline">ADD</code>, <code class="inline">SUB</code>, and <code class="inline">STO</code> to compute <code class="inline">Answer = (*PTR1) + (*PTR2) - 5</code>. [5 marks]</span>
+      <span class="toggle-btn">Toggle Mark Scheme</span>
+    </div>
+    <div class="q-body" id="q2">
+      <div class="code-box">      <span class="kw">LDI</span> PTR1       <span class="com">// [1] Load value indirectly pointed to by PTR1</span>
+      <span class="kw">STO</span> TEMP       <span class="com">// [1] Save value 1 temporarily</span>
+      <span class="kw">LDI</span> PTR2       <span class="com">// [1] Load value indirectly pointed to by PTR2</span>
+      <span class="kw">ADD</span> TEMP       <span class="com">// [1] ACC &lt;- (*PTR1) + (*PTR2)</span>
+      <span class="kw">SUB</span> #5         <span class="com">// [1] Subtract denary literal 5</span>
+      <span class="kw">STO</span> ANSWER     <span class="com">// Store final result</span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

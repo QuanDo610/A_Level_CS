@@ -188,8 +188,8 @@ CLASSIFIER_RULES = {
         (r"\b(?:trace.*recursive|recursive function|recursive procedure)\b", 6),
     ],
     25: [
-        (r"\b(?:programming paradigm|imperative|procedural paradigm|declarative|prolog|predicate|clause|goal|query|backtracking|low-level paradigm)\b", 7),
-        (r"\b(?:low-level programming|high-level.*paradigm|fact.*rule)\b", 5),
+        (r"\b(?:programming paradigm|imperative|procedural paradigm|low-level paradigm)\b", 7),
+        (r"\b(?:low-level programming|high-level.*paradigm|imperative.*declarative)\b", 6),
     ],
     26: [
         (r"\b(?:exception|try\b|except\b|catch\b|finally\b|raise|eoferror|filenotfounderror|ioerror|runtime error handling)\b", 7),
@@ -201,12 +201,22 @@ CLASSIFIER_RULES = {
         (r"\b(?:constructor|__init__|getter|setter|method|superclass|subclass|derived class|base class|overrid|uml class diagram|private attribute|public method|abstract class|garbage collection)\b", 6),
         (r"\b(?:declare a class|class \w+)\b", 5),
     ],
+    28: [
+        (r"\b(?:assembly language|assembler|ldm\b|ldd\b|ldi\b|ldx\b|sto\b|cmi\b|jpe\b|jpn\b|lsl\b|lsr\b|accumulator)\b", 7),
+        (r"\b(?:indirect addressing|indexed addressing|relative addressing|symbolic address|bitmask|masking)\b", 6),
+    ],
+    29: [
+        (r"declarative programming language is used", 15),
+        (r"\b(?:prolog|knowledge base|predicate|arity|instantiat|backtracking|anonymous variable|capitalOf)\b", 7),
+        (r"(?:^|\n)01\s+[a-z]+\(", 10),
+        (r"\b(?:clause|fact.*rule|query|goal)\b", 4),
+    ],
 }
 
 PAPER_CANDIDATE_CHAPTERS = {
     1: list(range(1, 11)),
     2: list(range(11, 16)),
-    3: list(range(16, 28)),
+    3: list(range(16, 30)),
     4: [23, 24, 26, 27],
 }
 
@@ -955,6 +965,15 @@ def main():
                 "text": q["text"],
                 "ms_entries": ms_entries,
             })
+
+    # Cross-link Paper 1 Ch 06 Assembly coding / bit-manipulation / indirect-indexed questions into Ch 28 (Low-Level Programming)
+    seen_ch28 = {(q["paper_id"], q["qnum"]) for q in by_chapter[28]}
+    for q in by_chapter[6]:
+        if re.search(r"\b(?:ldi\b|ldx\b|cmi\b|and\s+#|xor\s+#|or\s+#|lsl\s+#|lsr\s+#|bit\s+manipulation|bitmask|write\s+(?:the\s+)?assembly)\b", q["text"], re.I):
+            key = (q["paper_id"], q["qnum"])
+            if key not in seen_ch28:
+                by_chapter[28].append(q)
+                seen_ch28.add(key)
 
     # Sort each chapter chronologically newest-first, then paper/qnum
     for ch_num in by_chapter:

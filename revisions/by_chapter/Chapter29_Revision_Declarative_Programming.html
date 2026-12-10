@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Chapter 29 Revision: Declarative Programming (Prolog)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --primary-accent: #2563eb;
+  --accent-red: #dc2626;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-cyan: #0284c7;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+body { padding: 20px 16px 48px; }
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* CROSS-NAV BAR */
+.top-nav {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 14px; font-size: 13px;
+}
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.nav-pill.primary { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+/* HEADER */
+header.rev-hero {
+  color: #ffffff; padding: 28px; border-radius: 14px; margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+header.rev-hero h1 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
+.meta-tag { background: rgba(255,255,255,0.18); padding: 4px 11px; border-radius: 6px; font-weight: 600; color: #ffffff; }
+
+/* 4-TAB NAVIGATION */
+.nav-tabs {
+  display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  position: sticky; top: 8px; z-index: 100;
+  background: rgba(248, 250, 252, 0.96); backdrop-filter: blur(8px);
+  padding: 8px 0; border-bottom: 1px solid #e2e8f0;
+}
+.tab-btn {
+  background: #ffffff; border: 1.5px solid #cbd5e1; padding: 10px 16px; border-radius: 9px;
+  font-weight: 700; cursor: pointer; transition: all 0.18s; color: #475569; font-size: 13.5px;
+}
+.tab-btn:hover { background: #f1f5f9; color: #0f172a; border-color: #94a3b8; }
+.tab-btn.active {
+  background: #2563eb; color: #ffffff; border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.2s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & TYPOGRAPHY */
+.card {
+  background: var(--card-bg); border-radius: 12px; padding: 22px 24px;
+  margin-bottom: 18px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.card-title, .card h2 {
+  font-size: 18.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 14px;
+  border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px;
+}
+h3 { font-size: 15.5px; font-weight: 700; color: #0f172a; margin: 16px 0 8px; }
+h4 { font-size: 14.5px; font-weight: 700; color: #0369a1; margin: 14px 0 6px; }
+p { margin: 8px 0; color: #1e293b; }
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin-bottom: 5px; color: #1e293b; }
+
+/* HIGHLIGHTS & CALLOUTS */
+.kw-red { color: #dc2626; font-weight: 800; }
+.kw-green { color: #047857; font-weight: 800; }
+.kw-blue { color: #1d4ed8; font-weight: 800; }
+.highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+.ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+
+.callout, .callout-rule, .callout-trap, .callout-warn, .callout-ms, .warn-box, .tip-box, .key-box, .case-card, .kc-box {
+  border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 14px; color: #0f172a;
+}
+.callout { background: #f0f9ff; border: 1px solid #bae6fd; border-left: 5px solid #0284c7; }
+.callout.concept { background: #faf5ff; border: 1px solid #ddd6fe; border-left: 5px solid #7c3aed; }
+.callout.exam-tip, .callout-trap, .callout-warn, .warn-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626; }
+.callout-rule, .key-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; }
+.callout-ms, .tip-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid #059669; }
+.callout-title { font-weight: 800; margin-bottom: 6px; color: #0f172a; display: flex; align-items: center; gap: 6px; }
+.case-card, .kc-box { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; }
+
+.score-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+.badge-0 { background: #fee2e2; color: #991b1b; }
+.badge-50 { background: #fef3c7; color: #92400e; }
+.badge-100 { background: #d1fae5; color: #065f46; }
+
+/* TABLES */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; border-radius: 8px; }
+table.revision-table, table.dark-table, table.data-table, table.review-table {
+  width: 100%; border-collapse: collapse; font-size: 13.5px; background: #ffffff;
+}
+table.revision-table th, table.dark-table th, table.data-table th, table.review-table th {
+  background: #1e293b; color: #ffffff; text-align: left; padding: 11px 13px; border: 1px solid #334155; font-weight: 700;
+}
+table.revision-table td, table.dark-table td, table.data-table td, table.review-table td {
+  padding: 10px 13px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a;
+}
+table.revision-table tr:nth-child(even), table.dark-table tr:nth-child(even), table.data-table tr:nth-child(even), table.review-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* CODE & INLINE */
+pre, .code-box, .code-block {
+  background: #0f172a !important; color: #f8fafc !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.8px; line-height: 1.55; padding: 14px 16px; border-radius: 8px;
+  overflow-x: auto; white-space: pre-wrap; margin: 10px 0; border: 1px solid #334155;
+}
+code, .inline {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  background: #f1f5f9; color: #0f172a; padding: 1px 6px; border-radius: 4px;
+  font-size: 12.5px; border: 1px solid #e2e8f0;
+}
+pre code, .code-box code { background: transparent; border: none; color: inherit; padding: 0; }
+
+/* SVGS & DIAGRAMS */
+.diagram-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin: 14px 0; overflow-x: auto; text-align: center; }
+svg { max-width: 100%; height: auto; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.gate-card, .sim-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; color: #0f172a; }
+.gate-name { font-weight: 800; color: #1e3a8a; font-size: 15px; margin-bottom: 4px; }
+.gate-formula { font-family: 'JetBrains Mono', monospace; background: #eff6ff; color: #1d4ed8; padding: 3px 8px; border-radius: 5px; display: inline-block; font-size: 12.5px; margin: 4px 0; }
+.gate-desc { font-size: 13px; color: #334155; }
+
+/* INTERACTIVE FLASHCARDS (TAB 4) */
+.fc-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.fc-btn { background: #ffffff; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.fc-btn:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin: 10px 0; }
+.flashcard {
+  background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 18px;
+  cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.flashcard:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(37,99,235,0.1); }
+.fc-tag { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #2563eb; }
+.fc-q { font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.45; }
+.fc-ans {
+  display: none; margin-top: 6px; padding: 12px 14px; border-radius: 8px;
+  background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; font-size: 13.5px; line-height: 1.55;
+}
+.flashcard.revealed { border-color: #059669; background: #f8fafc; }
+.flashcard.revealed .fc-ans { display: block; }
+.flashcard::after { content: "👆 Bấm để xem đáp án Mark Scheme"; font-size: 11.5px; color: #64748b; font-weight: 600; margin-top: auto; }
+.flashcard.revealed::after { content: "✅ Đã mở đáp án (bấm lại để ẩn)"; color: #059669; }
+
+@media print {
+  .top-nav, .nav-tabs, .fc-toolbar { display: none !important; }
+  .tab-content { display: block !important; page-break-after: always; }
+  .fc-ans { display: block !important; }
+}
+@media (max-width: 640px) {
+  body { padding: 12px 10px 32px; }
+  header.rev-hero { padding: 20px; }
+  header.rev-hero h1 { font-size: 20px; }
+  .card { padding: 16px; }
+  .flashcard-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../../index.html">🏠 Dashboard</a>
+      <a class="nav-pill" href="../../chapter_reviews/Chapter29_Review_Declarative_Programming.html">📖 Chapter Review</a>
+      <a class="nav-pill primary" href="../../exam/by_chapter/Chapter29_Exam_Declarative_Programming.html">📝 Chapter 29 Exam Bank</a>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="../../revisions/by_chapter/Chapter28_Revision_Low_Level_Programming.html">‹ Ch 28</a>
+      
+    </div>
+  </div>
+
+  <header class="rev-hero" style="background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);">
+    <h1>🧠 Chapter 29 Revision: Declarative Programming (Prolog)</h1>
+    <div class="hero-sub">Knowledge Base (Facts & Rules), Arity, Instantiation, Backtracking, Đệ quy Prolog, Danh sách [H|T] & Cut/Assert</div>
+    <div class="header-meta">
+      <span class="meta-tag">Cambridge 9618 (A Level)</span>
+      <span class="meta-tag">Part 4 • Further Problem-Solving &amp; OOP</span>
+      <span class="meta-tag">4-Tab Unified Light Revision</span>
+      <span class="meta-tag">12 Flashcards</span>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab('tab-blueprint', this)">📘 1. Core Blueprint &amp; Keywords</button>
+    <button class="tab-btn" onclick="showTab('tab-matrices', this)">📊 2. Matrices, Formulas &amp; Visuals</button>
+    <button class="tab-btn" onclick="showTab('tab-traps', this)">🚨 3. Examiner Traps &amp; Case Studies</button>
+    <button class="tab-btn" onclick="showTab('tab-flashcards', this)">⚡ 4. Oral Flashcards (12)</button>
+  </nav>
+
+  <section id="tab-blueprint" class="tab-content active">
+    
+    <div class="card">
+      <div class="card-title">Chapter 29 Core Blueprint: Declarative Programming (Prolog)</div>
+      <h3>1. Declarative Model &amp; Prolog Term Types</h3>
+      <p>Declarative programs state <span class="ms-point">WHAT</span> facts and relationships are true inside a <strong>knowledge base</strong> of clauses (<code class="inline">Head :- Body.</code>), letting the inference engine resolve <strong>queries (goals)</strong> via pattern matching and backtracking. Every clause MUST end with a <span class="kw-red">full stop (.)</span> and Prolog is <strong>case-sensitive</strong>:</p>
+      <ul>
+        <li><strong>Atom:</strong> starts with lowercase (<code class="inline">paris</code>, <code class="inline">aubergine</code>).</li>
+        <li><strong>Variable:</strong> starts with UPPERCASE or <code class="inline">_</code> (<code class="inline">Country</code>, <code class="inline">X</code>); <code class="inline">_</code> is the <strong>anonymous variable</strong> (matches any value without storing/displaying it).</li>
+        <li><strong>Predicate &amp; Arity:</strong> compound term name + number of arguments, e.g. <code class="inline">cityInCountry(paris, france)</code> has arity 2 (<code class="inline">cityInCountry/2</code>).</li>
+      </ul>
+      <h3>2. Backtracking Trace &amp; Recursion</h3>
+      <p>Notice <code class="inline">=</code> means <strong>instantiation</strong> (binding), not assignment. Typing <code class="inline">;</code> (<strong>OR</strong>) forces Prolog to backtrack for additional solutions. SWI-Prolog trace stages: <code class="inline">Call</code> → <code class="inline">creep</code> → <code class="inline">Exit</code> (success) / <code class="inline">Redo</code> (backtrack) → <code class="inline">Fail</code>. Recursive rules (e.g., <code class="inline">ancestor/2</code>, <code class="inline">factorial/2</code> using <code class="inline">is</code>) require a base case, general case, and finite convergence.</p>
+      <h3>3. Lists <code class="inline">[H|T]</code> &amp; Built-in Predicates</h3>
+      <p>The bar <code class="inline">|</code> splits a non-empty list into single first item <strong>Head (<code class="inline">H</code>)</strong> and remaining list <strong>Tail (<code class="inline">T</code>)</strong> (empty list <code class="inline">[]</code>). Key predicates: <code class="inline">append(A,B,C)</code>, <code class="inline">member(X,L)</code>, <code class="inline">not(A=B)</code>, <code class="inline">read/1</code>, <code class="inline">write/1</code>, <code class="inline">nl</code>, <code class="inline">assert/1</code>, and <code class="inline">retractall/1</code>.</p>
+    </div>
+  
+  </section>
+
+  <section id="tab-matrices" class="tab-content">
+    <div class="card"><h2>📊 Key Matrices, Formulas &amp; Visuals — Chapter 29</h2>
+<h4>Chapter 29: Prolog Syntax vs Cambridge Pseudocode Notation</h4>
+<div class="table-scroll"><table class="revision-table">
+<tr><th>Concept</th><th>SWI-Prolog Syntax</th><th>Cambridge Paper 3 Exam Notation</th></tr>
+<tr><td><strong>Instantiation &amp; Arithmetic</strong></td><td><code class="inline">X = atom</code> / <code class="inline">M is N - 1</code></td><td>Binding via facts/rules (not assignment)</td></tr>
+</table></div>
+</div>
+  </section>
+
+  <section id="tab-traps" class="tab-content">
+    <div class="card"><h2>🚨 Examiner Traps &amp; Marking Case Studies — Chapter 29</h2>
+<div class="callout exam-tip">
+        <div class="callout-title">Chapter 29 Trap 1: Confusing Atoms vs Variables Case &amp; Missing Full Stop (.)</div>
+        Writing <code class="inline">capitalCity(Paris).</code> treats <code class="inline">Paris</code> as an uninstantiated <strong>Variable</strong> matching every capital! Atoms MUST start lowercase (<code class="inline">paris</code>), Variables UPPERCASE (<code class="inline">Paris</code>), and every Prolog clause MUST end with <code class="inline">.</code>.
+      </div>
+<div class="callout exam-tip">
+        <div class="callout-title">Chapter 29 Trap 2: Saying '=' Assigns a Value or Leaving Out not(A=B)</div>
+        In Prolog <code class="inline">=</code> performs <strong>instantiation</strong>, not imperative assignment (arithmetic requires <code class="inline">is</code>). Also in <code class="inline">sibling(A, B)</code>, omitting <code class="inline">not(A=B)</code> causes Prolog to match someone as their own sibling!
+      </div>
+</div>
+  </section>
+
+  <section id="tab-flashcards" class="tab-content">
+    <div class="card">
+  <div class="fc-toolbar">
+    <div>
+      <h2 style="border:none;margin:0;padding:0;">⚡ Oral Flashcards &amp; Quick Drill (12 thẻ)</h2>
+      <div style="font-size:13px;color:#475569;">Bấm trực tiếp vào từng thẻ để tự kiểm tra phản xạ từ khóa Cambridge Mark Scheme.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="fc-btn" onclick="toggleAllFc(true)">👁️ Mở tất cả</button>
+      <button class="fc-btn" onclick="toggleAllFc(false)">🙈 Ẩn tất cả</button>
+    </div>
+  </div>
+  <div class="flashcard-grid">
+<div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 29 • Prolog Terms</div><div class="fc-q">What is the difference between an Atom, a Variable, and Arity in Prolog?</div><div class="fc-ans"><strong>Atom</strong>: lowercase identifier (<code class="inline">london</code>). <strong>Variable</strong>: UPPERCASE or <code class="inline">_</code> (<code class="inline">Country</code>). <strong>Arity</strong>: number of arguments a predicate takes (e.g. <code class="inline">cityIn/2</code>).</div></div>
+<div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 29 • Execution</div><div class="fc-q">Explain what Backtracking is in Prolog and name the 5 trace events (SWI-Prolog).</div><div class="fc-ans">When a sub-goal fails, the inference engine returns to the previous goal, unbinds variables, and tries the next matching clause in the KB. Trace events: <strong>Call, creep, Exit, Redo, Fail</strong>.</div></div>
+<div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 29 • Lists</div><div class="fc-q">What does matching [H|T] against the single-element list [42] instantiate H and T to?</div><div class="fc-ans"><code class="inline">H = 42</code> (single element) and <code class="inline">T = []</code> (Tail is ALWAYS a list — here the empty list).</div></div>
+<div class="flashcard" onclick="toggleFc(this)"><div class="fc-tag">Chapter 29 • Knowledge Base</div><div class="fc-q">What do the predicates _, not(A=B), assert/1, and retractall/1 do?</div><div class="fc-ans"><strong>_</strong>: anonymous variable matching any value without binding. <strong>not(A=B)</strong>: prevents self-match bugs. <strong>assert/1</strong> adds a dynamic clause to the KB; <strong>retractall/1</strong> removes matching clauses.</div></div>
+</div>
+<h3>Supplemental Quick-Check Cards</h3>
+<div class="flashcard-grid">
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 29 • Barem Keyword</div>
+  <div class="fc-q">Define / Explain Cambridge 9618 key concept: Instantiation &amp; Arithmetic</div>
+  <div class="fc-ans"><code class="inline">X = atom</code> / <code class="inline">M is N - 1</code> — Binding via facts/rules (not assignment)</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 29 • Past Paper Drill</div>
+  <div class="fc-q">Q1 (Hodder 29 Q2 — Backtracking Trace): Given minimumAge(car, 18) , age(mike, 17) , hasLicence(mike) , and allowedToDrive(X, V) IF hasLicence(X) AND minimumAge(V, L) AND age(X, A) AND A &gt;= L , trace the exact backtracking steps executed by the query allowedToDrive(mike, car) . [5 marks]</div>
+  <div class="fc-ans"><ol>
+        <li>Inference engine matches rule <code class="inline">15</code>, instantiating <code class="inline">X = mike, V = car</code>. [1]</li>
+        <li>Checks goal 1 <code class="inline">hasLicence(mike)</code> → matches clause <code class="inline">11</code> → returns <strong>TRUE</strong>. [1]</li>
+        <li>Checks goal 2 <code class="inline">minimumAge(car, L)</code> → matches clause <code class="inline">01</code> → instantiates <code class="inline">L = 18</code> → returns <strong>TRUE</strong>. [1]</li>
+        <li>Checks goal 3 <code class="inline">age(mike, A)</code> → matches clause <code class="inline">05</code> → instantiates <code class="inline">A = 17</code> → returns <strong>TRUE</strong>. [1]</li>
+        <li>Checks goal 4 <code class="inline">A &gt;= L</code> (<code class="inline">17 &gt;= 18</code>) → <strong>FALSE</strong>; inference engine <strong>backtracks</strong> to check for alternative matches; none exist → final result is <strong>FALSE</strong>. [1]</li>
+      </ol></div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 29 • Past Paper Drill</div>
+  <div class="fc-q">Q2 (Cambridge 9618 Paper 3 Pattern): Using clauses from Question 1, write: (i) a query to find all drivers passing theory test without a driving test, and (ii) a rule countriesIVisited(Country) given iVisited(City) and cityIn(City, Country) . [5 marks]</div>
+  <div class="fc-ans"><ul>
+        <li><strong>(i) Drivers passing theory but not driving test [3m]:</strong>
+          <div class="code-box">passedTheoryTest(X) AND NOT passedDrivingTest(X, Y).
+<span class="com">/* SWI-Prolog equivalent: passedTheoryTest(X), not(passedDrivingTest(X, _)). */</span></div>
+        </li>
+        <li><strong>(ii) <code class="inline">countriesIVisited</code> rule [2m]:</strong>
+          <div class="code-box">countriesIVisited(Country) IF iVisited(City) AND cityIn(City, Country).</div>
+        </li>
+      </ul></div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 29 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Atom</div>
+  <div class="fc-ans">Starts with a <strong>lowercase</strong> letter — <code class="inline">paris</code>, <code class="inline">aubergine</code>, <code class="inline">germany</code> &mdash; constant identifiers.</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 29 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Variable</div>
+  <div class="fc-ans">Starts with an <strong>UPPERCASE</strong> letter or <code class="inline">_</code> — <code class="inline">City</code>, <code class="inline">Country</code>, <code class="inline">X</code>, <code class="inline">_</code> (anonymous variable).</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 29 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Number</div>
+  <div class="fc-ans">Integer or float (real) — <code class="inline">250</code>, <code class="inline">18</code>, <code class="inline">3.14</code> &mdash; arithmetic uses <code class="inline">is</code> (<code class="inline">M is N - 1</code>).</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 29 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Compound Term (Predicate) &amp; Arity</div>
+  <div class="fc-ans">Atom + <code class="inline">N</code> arguments in parentheses <code class="inline">()</code> — <code class="inline">cityInCountry(paris, france).</code> has predicate <code class="inline">cityInCountry</code> with <strong>arity 2</strong> (<code class="inline">cityInCountry/2</code>).</div>
+</div>
+<div class="flashcard" onclick="toggleFc(this)">
+  <div class="fc-tag">Ch 29 • Chapter Review Concept</div>
+  <div class="fc-q">Key Concept / Truth or Rule: Clause Terminator</div>
+  <div class="fc-ans">Mandatory trailing full stop <code class="inline">.</code> — Every fact, rule, and query MUST end with <code class="inline">.</code> (<code class="inline">Head :- Body.</code>).</div>
+</div>
+</div>
+</div>
+  </section>
+</div>
+
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById(tabId);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+function toggleFc(card) {
+  card.classList.toggle('revealed');
+}
+function toggleAllFc(reveal) {
+  document.querySelectorAll('.flashcard').forEach(el => {
+    if (reveal) el.classList.add('revealed');
+    else el.classList.remove('revealed');
+  });
+}
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+</script>
+</body>
+</html>
