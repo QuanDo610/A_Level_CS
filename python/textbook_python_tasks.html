@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge 9618 — Bài Tập Thực Hành Code Python Theo Sách Giáo Khoa (Ch 14–27)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --purple: #6d28d9;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1120px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.py-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #047857 100%);
+  color: #ffffff; padding: 28px; border-radius: 14px; margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.16);
+}
+header.py-hero h1 { font-size: 25px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.16); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #34d399; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #064e3b; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-topic { background: #f3e8ff; color: #6d28d9; border: 1px solid #ddd6fe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-file { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid var(--border);
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code, pre.py-ms-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.55; padding: 13px 15px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre; border: 1px solid #334155;
+}
+pre.py-ms-code { color: #e2e8f0; border-left: 4px solid #10b981; }
+
+.q-work { margin-top: 12px; }
+.editor-label { font-size: 12px; font-weight: 700; color: #065f46; margin-bottom: 4px; display: flex; justify-content: space-between; }
+.q-textarea {
+  width: 100%; min-height: 130px; padding: 12px 14px; border: 1px solid #334155; border-radius: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.8px; line-height: 1.5;
+  color: #f8fafc; background: #0f172a; resize: vertical; tab-size: 4;
+}
+.q-textarea:focus { outline: 2px solid #10b981; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.ms-part-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #f8fafc; }
+.ms-part-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 800; color: #065f46; font-size: 13.5px; }
+.ms-crit { font-size: 13px; color: #1e293b; margin-bottom: 8px; padding-left: 14px; border-left: 3px solid #94a3b8; }
+
+.hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 22px; }
+.hub-card {
+  background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+  text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.04); transition: all 0.16s;
+}
+.hub-card:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(37,99,235,0.1); }
+.hub-card h3 { font-size: 17px; color: #1e3a8a; }
+.hub-card p { font-size: 13.5px; color: #475569; flex: 1; }
+.hub-cta { font-size: 13px; font-weight: 700; color: #2563eb; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.py-hero { padding: 18px; }
+  header.py-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../index.html">🏠 Dashboard</a>
+      <a class="nav-pill primary" href="index.html">🐍 Python Practical Hub</a>
+      <a class="nav-pill" href="paper4_practice_bank.html">🏆 Kho Đề Paper 4 (87 Câu)</a>
+      <a class="nav-pill" href="python_cheatsheet.html">⚡ Python Cheatsheet</a>
+    </div>
+  </div>
+
+  <header class="py-hero">
+    <h1>📘 Bài Tập Thực Hành Code Python Theo Sách Giáo Khoa Hodder 9618</h1>
+    <div class="hero-sub">Tổng hợp toàn bộ Programming TASKs &amp; End-of-Chapter Exam Questions dùng Python trong các chương lập trình trọng tâm (Ch 14, 23, 24, 26, 27).</div>
+    <div class="hero-stats">
+      <span class="stat-tag">39 Programming TASKs</span>
+      <span class="stat-tag">5 Bộ Exam-style SGK</span>
+      <span class="stat-tag">Chapters 14, 23, 24, 26, 27</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="chFilter" class="tb-select" onchange="filterBook()"><option value="ALL">Tất cả chương SGK Python</option><option value="14">Chapter 14</option><option value="23">Chapter 23</option><option value="24">Chapter 24</option><option value="26">Chapter 26</option><option value="27">Chapter 27</option></select>
+      <select id="kindFilter" class="tb-select" onchange="filterBook()"><option value="ALL">Tất cả (Tasks + Exam-style)</option><option value="TASK">Textbook Programming TASKs</option><option value="EXAM_STYLE">End-of-Chapter Exam Questions</option></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc theo từ khóa..." oninput="filterBook()">
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn export" onclick="exportPythonCode('Hodder Textbook Python Tasks')">📥 Xuất file .py</button>
+    </div>
+  </div>
+
+  <div class="filter-info" id="visibleStats">Đang hiển thị 44 / 44 mục thực hành SGK</div>
+
+  <article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#1</span>
+      <span class="q-src">TASK 14.01 (Ch 14 • p.10)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=10" target="_blank">📘 SGK PDF (p.10)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Use the IDE of your chosen programming language (in future just referred to as ‘your language’).</p>
+<p>Type the program statements equivalent to the following pseudocode (you may need to declare</p>
+<p>the variable YourName first):</p>
+<p>INPUT &quot;What is your name? &quot; YourName</p>
+<p>OUTPUT &quot;Have a nice day &quot;, YourName</p>
+<p>Save your program as Example1 and then run it. Is the output as you expected?</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.01)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.01" placeholder="# Code Python thực hành cho TASK 14.01..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#2</span>
+      <span class="q-src">TASK 14.02 (Ch 14 • p.12)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=12" target="_blank">📘 SGK PDF (p.12)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Look at the identifier tables in Chapter 12 (Tables 12.02 and 12.04 to 12.12). Decide which</p>
+<p>data type from your language is appropriate for each variable listed.</p>
+<p>Write program code to implement the pseudocode from Worked Example 12.01 in Chapter 12.</p>
+<p>1</p>
+<p>2</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.02)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.02" placeholder="# Code Python thực hành cho TASK 14.02..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#3</span>
+      <span class="q-src">TASK 14.03 (Ch 14 • p.14)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=14" target="_blank">📘 SGK PDF (p.14)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Write program code to implement the pseudocode from Worked Example 12.03 in Chapter 12.</p>
+<p>IF...THEN...ELSE statements</p>
+<p>In pseudocode, the IF...THEN...ELSE construct is written as:</p>
+<p>IF &lt;Boolean expression&gt;</p>
+<p>THEN</p>
+<p>&lt;statement(s)&gt;</p>
+<p>ELSE</p>
+<p>&lt;statement(s)&gt;</p>
+<p>ENDIF</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.03)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.03" placeholder="# Code Python thực hành cho TASK 14.03..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#4</span>
+      <span class="q-src">TASK 14.04 (Ch 14 • p.16)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=16" target="_blank">📘 SGK PDF (p.16)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Write program code to implement the pseudocode from Worked Example 12.02 in Chapter 12.</p>
+<p>CASE statements</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.04)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.04" placeholder="# Code Python thực hành cho TASK 14.04..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#5</span>
+      <span class="q-src">TASK 14.05 (Ch 14 • p.18)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=18" target="_blank">📘 SGK PDF (p.18)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>The problem to be solved: the user enters the number of the month and year. The output is the</p>
+<p>number of days in that month. The program has to check if the year is a leap year for February.</p>
+<p>The pseudocode solution is:</p>
+<p>INPUT MonthNumber</p>
+<p>INPUT Year</p>
+<p>Days ← 0</p>
+<p>CASE OF MonthNumber</p>
+<p>CASE 1,3,5,7,8,10,12 : Days ← 31</p>
+<p>CASE 4,6,9,11 : Days ← 30</p>
+<p>CASE 2 : Days ← 28</p>
+<p>If Year MOD 400 = 0</p>
+<p>THEN // it is a leap year</p>
+<p>Days ← 29</p>
+<p>ENDIF</p>
+<p>IF (Year MOD 4 = 0) AND (Year MOD 100 &gt; 0)</p>
+<p>THEN // it is a leap year</p>
+<p>Days ← 29</p>
+<p>ENDIF</p>
+<p>OTHERWISE OUTPUT &quot;Invalid month number&quot;</p>
+<p>ENDCASE</p>
+<p>OUTPUT Days</p>
+<p>Write program code to implement the pseudocode above.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.05)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.05" placeholder="# Code Python thực hành cho TASK 14.05..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#6</span>
+      <span class="q-src">TASK 14.06 (Ch 14 • p.20)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=20" target="_blank">📘 SGK PDF (p.20)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Post-condition loops</p>
+<p>A post-condition loop, as the name suggests, executes the statements within the loop at least once.</p>
+<p>When the condition is encountered, it is evaluated. As long as the condition evaluates to False, the</p>
+<p>statements within the loop are executed again. When the condition evaluates to True, execution will go</p>
+<p>to the next statement after the loop.</p>
+<p>When coding a post-condition loop, you must ensure that there is a statement within the loop that will</p>
+<p>at some point change the end condition to True. Otherwise the loop will execute forever.</p>
+<p>In pseudocode, the post-condition loop is written as:</p>
+<p>Write program code to implement the pseudocode from Worked Example 12.05 in Chapter 12.</p>
+<p>Write program code to implement the pseudocode from Worked Example 12.08 in Chapter 12.</p>
+<p>Write program code to implement the pseudocode from Worked Example 12.09 in Chapter 12.</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.06)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.06" placeholder="# Code Python thực hành cho TASK 14.06..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#7</span>
+      <span class="q-src">TASK 14.07 (Ch 14 • p.21)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=21" target="_blank">📘 SGK PDF (p.21)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Pre-condition loops</p>
+<p>Pre-condition loops, as the name suggests, evaluate the condition before the statements within the loop</p>
+<p>are executed. Pre-condition loops will execute the statements within the loop as long as the condition</p>
+<p>evaluates to True. When the condition evaluates to False, execution will go to the next statement after</p>
+<p>the loop. Note that any variable used in the condition must not be undefined when the loop structure is</p>
+<p>first encountered.</p>
+<p>When coding a pre-condition loop, you must ensure that there is a statement within the loop that will at</p>
+<p>some point change the value of the controlling condition. Otherwise the loop will execute forever.</p>
+<p>In pseudocode the pre-condition loop is written as:</p>
+<p>WHILE &lt;condition&gt; DO</p>
+<p>&lt;statement(s)&gt;</p>
+<p>ENDWHILE</p>
+<p>Syntax definitions</p>
+<p>Python</p>
+<p>while &lt;condition&gt;:</p>
+<p>&lt;statement(s)&gt;</p>
+<p>Note that statements within the loop</p>
+<p>must be indented by a set number of</p>
+<p>spaces. The first statement after the</p>
+<p>Write program code to implement the pseudocode from Worked Example 12.04 in Chapter 12.</p>
+<p>Write program code to implement the first algorithm from Worked Example 12.06 in Chapter</p>
+<p>12.</p>
+<p>1</p>
+<p>2</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.07)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.07" placeholder="# Code Python thực hành cho TASK 14.07..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#8</span>
+      <span class="q-src">TASK 14.08 (Ch 14 • p.22)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=22" target="_blank">📘 SGK PDF (p.22)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Write program code to implement the second algorithm from Worked Example 12.06 in Chapter</p>
+<p>12.</p>
+<p>Which loop structure to use?</p>
+<p>If you know how many times around the loop you need to go when the program execution gets to the</p>
+<p>loop statements, use a count-controlled loop. If the termination of the loop depends on some condition</p>
+<p>determined by what happens within the loop, then use a conditional loop. A pre-condition loop has the</p>
+<p>added benefit that the loop may not be entered at all, if the condition does not require it.</p>
+<p>TIP</p>
+<p>Computer Scientists like efficient code. Choosing the most suitable types of selection</p>
+<p>statements and loop structures is an important step along the way to design efficient</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.08)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.08" placeholder="# Code Python thực hành cho TASK 14.08..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#9</span>
+      <span class="q-src">TASK 14.09 (Ch 14 • p.26)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=26" target="_blank">📘 SGK PDF (p.26)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Discussion Point:</p>
+<p>What other useful functions can you find? Which module libraries have you searched?</p>
+<p>Write program code to generate 20 random numbers in the range 1 to 10 inclusive.</p>
+<p>Write program code to implement the pseudocode using a pre-condition loop from Worked</p>
+<p>Example 12.07 in Chapter 12.</p>
+<p>1</p>
+<p>2</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.09)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.09" placeholder="# Code Python thực hành cho TASK 14.09..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#10</span>
+      <span class="q-src">TASK 14.10 (Ch 14 • p.29)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=29" target="_blank">📘 SGK PDF (p.29)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Write program code to implement the pseudocode from Worked Example 12.11 in Chapter 12.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.10)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.10" placeholder="# Code Python thực hành cho TASK 14.10..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#11</span>
+      <span class="q-src">TASK 14.11 (Ch 14 • p.33)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=33" target="_blank">📘 SGK PDF (p.33)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Write program code to implement the pseudocode from Worked Example 13.05 in Chapter 13.</p>
+<p>Which variables are global and which are local?</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.11)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.11" placeholder="# Code Python thực hành cho TASK 14.11..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#12</span>
+      <span class="q-src">TASK 14.12 (Ch 14 • p.36)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=36" target="_blank">📘 SGK PDF (p.36)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Write a function to implement the following pseudocode:</p>
+<p>FUNCTION Factorial (Number : INTEGER) RETURNS INTEGER</p>
+<p>DECLARE Product : INTEGER</p>
+<p>Product ← 1</p>
+<p>FOR n ← 2 TO Number</p>
+<p>Product ← Product * n</p>
+<p>NEXT n</p>
+<p>RETURN Product</p>
+<p>ENDFUNCTION</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.12)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.12" placeholder="# Code Python thực hành cho TASK 14.12..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#13</span>
+      <span class="q-src">TASK 14.13 (Ch 14 • p.45)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=45" target="_blank">📘 SGK PDF (p.45)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Creating 2D arrays</p>
+<p>In pseudocode, a 2D array declaration is written as:</p>
+<p>DECLARE &lt;identifier&gt; : ARRAY[&lt;lBound1&gt;:&lt;uBound1&gt;,</p>
+<p>&lt;lBound2&gt;:&lt;uBound2&gt;] OF &lt;dataType&gt;</p>
+<p>Syntax definitions</p>
+<p>Python</p>
+<p>In Python, there are no arrays. The equivalent data structure is a list of lists.</p>
+<p>VB.NET</p>
+<p>Dim &lt;arrayIdentifier&gt;(&lt;uBound1, uBound2&gt;) As &lt;dataType&gt;</p>
+<p>Java</p>
+<p>&lt;dataType&gt; &lt;arrayIdentifier&gt;;</p>
+<p>&lt;arrayIdentifier&gt; = new &lt;datatype&gt;[&lt;uBound1&gt;][&lt;uBound2&gt;];</p>
+<p>To declare a 2D array to represent a game board of six rows and seven columns, the pseudocode</p>
+<p>statement is:</p>
+<p>DECLARE Board : ARRAY[1:6, 1:7] OF INTEGER</p>
+<p>Code examples</p>
+<p>Python</p>
+<p>Board = [[0, 0, 0, 0, 0, 0, 0],</p>
+<p>[0, 0, 0, 0, 0, 0, 0],</p>
+<p>[0, 0, 0, 0, 0, 0, 0],</p>
+<p>[0, 0, 0, 0, 0, 0, 0],</p>
+<p>[0, 0, 0, 0, 0, 0, 0],</p>
+<p>[0, 0, 0, 0, 0, 0, 0]]</p>
+<p>Board = [[0 for i in range(7)]</p>
+<p>for j in range(6)]</p>
+<p>Board = [<span class="q-marks-inline">[0]</span> * 7] * 6</p>
+<p>2D lists can be initialised in a similar way to 1D lists.</p>
+<p>Remember that elements are numbered from 0.</p>
+<p>These are alternative ways of initialising a 6 × 7 list. The</p>
+<p>rows are numbered 0 to 5 and the columns 0 to 6.</p>
+<p>The upper value of the range is not included.</p>
+<p>VB.NET</p>
+<p>Dim Board(6, 7) As Integer</p>
+<p>Elements are numbered from 0 to the given number. This</p>
+<p>declaration has one row and one column too many. However,</p>
+<p>the algorithm may be such that it is easier to convert to</p>
+<p>program code if row 0 and column 0 are ignored.</p>
+<p>Java</p>
+<p>int[][] board = {</p>
+<p>{0, 0, 0, 0, 0, 0, 0},</p>
+<p>2D arrays can be initialised in a similar way to 1D arrays.</p>
+<p>Remember that elements are numbered from 0.</p>
+<p>Write program code to implement the pseudocode from Worked Example 13.01 in Chapter 13.</p>
+<p>Write program code to implement the pseudocode from Worked Example 13.02 in Chapter 13.</p>
+<p>Write program code to implement the improved algorithm from Worked Example 13.03 in</p>
+<p>Chapter 13.</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.13)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.13" placeholder="# Code Python thực hành cho TASK 14.13..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#14</span>
+      <span class="q-src">TASK 14.14 (Ch 14 • p.46)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=46" target="_blank">📘 SGK PDF (p.46)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Write program code to implement the pseudocode from Worked Example 13.04 in Chapter 13;</p>
+<p>first initialise the table and then output its contents.</p>
+<p>Write program code to implement the pseudocode from Worked Example 13.05 in Chapter 13.</p>
+<p>1</p>
+<p>2</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.14)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.14" placeholder="# Code Python thực hành cho TASK 14.14..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#15</span>
+      <span class="q-src">TASK 14.15 (Ch 14 • p.49)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=49" target="_blank">📘 SGK PDF (p.49)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p>Fred surveys the students at his college to find out their favourite hobby. He wants to present the</p>
+<p>data as a tally chart.</p>
+<p>Fred plans to enter the data into the computer as he surveys the students. After data entry is</p>
+<p>complete, he wants to output the total for each hobby.</p>
+<p>1</p>
+<p>Reading books</p>
+<p>\\\</p>
+<p>2</p>
+<p>Play computer games</p>
+<p>\\\\\\\\</p>
+<p>3</p>
+<p>Sport</p>
+<p>\\\\\</p>
+<p>4</p>
+<p>Programming</p>
+<p>\\</p>
+<p>5</p>
+<p>Watching TV</p>
+<p>\\\\\\\\\\\</p>
+<p>He starts by writing an algorithm:</p>
+<p>Initialise Tally array</p>
+<p>REPEAT</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 14.15)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_TASK_14.15" placeholder="# Code Python thực hành cho TASK 14.15..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="14" data-kind="EXAM_STYLE">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#16</span>
+      <span class="q-src">Ch 14 End-of-Chapter Exam Questions (Ch 14 • p.52)</span>
+      <span class="q-marks">📝 End-of-Chapter Exam Qs</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter14.pdf#page=52" target="_blank">📘 SGK PDF (p.52)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter14_Review_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter14_Revision_Programming_and_Built_in_Functions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 14: Programming &amp; Data Representation (Python Foundations)</div>
+    <p><span class="q-marks-inline">[7]</span></p>
+<p><span class="q-marks-inline">[5]</span></p>
+<p><span class="q-marks-inline">[6]</span></p>
+<p><span class="q-marks-inline">[6]</span></p>
+<p><span class="q-marks-inline">[9]</span></p>
+<p><span class="q-marks-inline">[7]</span></p>
+<p>Preeti wants a program to output a conversion table for ounces to grams (1 ounce is 28.35 grams).</p>
+<p>She writes an algorithm using Structured English:</p>
+<p>OUTPUT &quot;Ounces Grams&quot;</p>
+<p>FOR Ounces FROM 1 TO 30</p>
+<p>SET Grams TO Rounded(Ounces * 28.35) // whole number of grams only</p>
+<p>OUTPUT Ounces and Grams</p>
+<p>Write pseudocode to implement the algorithm. Include formatting, so that the output is tabulated.</p>
+<p>Write pseudocode to accept an input string UserID. The pseudocode is to test the UserID format. A</p>
+<p>valid format UserID consists of three upper case letters and four digits. The program is to output a</p>
+<p>message whether UserID is valid or not.</p>
+<p>Write pseudocode for a procedure OutputTimesTable that takes one integer parameter, n, and outputs</p>
+<p>the times table for n. For example the procedure call OutputTimesTable(5) should produce:</p>
+<p>1 × 5 = 5</p>
+<p>2 × 5 = 10</p>
+<p>3 × 5 = 15</p>
+<p>4 × 5 = 20</p>
+<p>5 × 5 = 25</p>
+<p>6 × 5 = 30</p>
+<p>7 × 5 = 35</p>
+<p>8 × 5 = 40</p>
+<p>9 × 5 = 45</p>
+<p>10 × 5 = 50</p>
+<p>Write pseudocode for a function isDivisible() that takes two integer parameters, x and y. The</p>
+<p>function is to return the value True or False to indicate whether x is exactly divisible by y. For</p>
+<p>example, isDivisible(24, 6) should return True and isDivisible(24, 7) should return False.</p>
+<p>A poultry farm packs eggs into egg boxes. Each box takes six eggs. Boxes must not contain fewer</p>
+<p>than six eggs.</p>
+<p>Write pseudocode for a procedure EggsIntoBoxes that takes an integer parameter, NumberOfEggs. The</p>
+<p>procedure is to calculate how many egg boxes can be filled with the given number of eggs and how</p>
+<p>many eggs will be left over. The procedure is to return two values as parameters, NumberOfBoxes and</p>
+<p>EggsLeftOver.</p>
+<p>In a certain country, car registrations consist 7 alphanumerical characters. The format of a car</p>
+<p>registration is either</p>
+<p>LLNNLLL</p>
+<p>or</p>
+<p>LLLNNLL</p>
+<p>where L is any capital letter and N is any numeral 0 to 9.</p>
+<p>Use pseudocode to write a function that takes a string as parameter and returns TRUE if the format</p>
+<p>is valid and FALSE otherwise.</p>
+<p>The string-handling functions available are those listed in Table 14.06.</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (Ch 14 End-of-Chapter Exam Questions)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH14_Ch_14_End-of-Chapter_Exam_Questions" placeholder="# Code Python thực hành cho Ch 14 End-of-Chapter Exam Questions..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="23" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#17</span>
+      <span class="q-src">TASK 23.01 (Ch 23 • p.2)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter23.pdf#page=2" target="_blank">📘 SGK PDF (p.2)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter23_Review_Algorithms.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 23: Algorithms &amp; ADTs (Search, Sort, Stack, Queue, LinkedList, BST)</div>
+    <p>Write program code for the linear search algorithm. Assume that the items to be searched are</p>
+<p>stored in a 1D array with n elements.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 23.01)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH23_TASK_23.01" placeholder="# Code Python thực hành cho TASK 23.01..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="23" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#18</span>
+      <span class="q-src">TASK 23.02 (Ch 23 • p.3)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter23.pdf#page=3" target="_blank">📘 SGK PDF (p.3)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter23_Review_Algorithms.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 23: Algorithms &amp; ADTs (Search, Sort, Stack, Queue, LinkedList, BST)</div>
+    <p>Write program code for the most efficient bubble sort algorithm. Assume that the items to be</p>
+<p>sorted are stored in a 1D array with n elements.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 23.02)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH23_TASK_23.02" placeholder="# Code Python thực hành cho TASK 23.02..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="23" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#19</span>
+      <span class="q-src">TASK 23.03 (Ch 23 • p.4)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter23.pdf#page=4" target="_blank">📘 SGK PDF (p.4)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter23_Review_Algorithms.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 23: Algorithms &amp; ADTs (Search, Sort, Stack, Queue, LinkedList, BST)</div>
+    <p>Dry-run the insertion sort algorithm using a trace table. Assume the list consists of the</p>
+<p>following six items in the order given: 53, 21, 60, 18, 42, 19.</p>
+<p>Write program code for the insertion sort algorithm. Assume that the items to be sorted are</p>
+<p>1</p>
+<p>2</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 23.03)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH23_TASK_23.03" placeholder="# Code Python thực hành cho TASK 23.03..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="23" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#20</span>
+      <span class="q-src">TASK 23.04 (Ch 23 • p.6)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter23.pdf#page=6" target="_blank">📘 SGK PDF (p.6)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter23_Review_Algorithms.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 23: Algorithms &amp; ADTs (Search, Sort, Stack, Queue, LinkedList, BST)</div>
+    <p>Dry-run the binary search algorithm using a trace table. Assume the list consists of the</p>
+<p>following 20 items in the order given: 7, 12, 19, 23, 27, 33, 37, 41, 45, 56, 59, 60, 62, 71, 75,</p>
+<p>1</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 23.04)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH23_TASK_23.04" placeholder="# Code Python thực hành cho TASK 23.04..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="23" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#21</span>
+      <span class="q-src">TASK 23.05 (Ch 23 • p.11)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter23.pdf#page=11" target="_blank">📘 SGK PDF (p.11)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter23_Review_Algorithms.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 23: Algorithms &amp; ADTs (Search, Sort, Stack, Queue, LinkedList, BST)</div>
+    <p>Convert the pseudocode for the linked-list handling subroutines to program code. Incorporate the</p>
+<p>subroutines into a program and test them.</p>
+<p>Note that a stack ADT and a queue ADT can be treated as special cases of linked lists. The linked list</p>
+<p>stack only needs to add and remove nodes from the front of the linked list (see Section 23.08). The</p>
+<p>linked list queue only needs to add nodes to the end of the linked list and remove nodes from the front</p>
+<p>of the linked list (see Section 23.09).</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 23.05)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH23_TASK_23.05" placeholder="# Code Python thực hành cho TASK 23.05..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="23" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#22</span>
+      <span class="q-src">TASK 23.06 (Ch 23 • p.14)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter23.pdf#page=14" target="_blank">📘 SGK PDF (p.14)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter23_Review_Algorithms.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 23: Algorithms &amp; ADTs (Search, Sort, Stack, Queue, LinkedList, BST)</div>
+    <p>Write program code to implement a binary search tree.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 23.06)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH23_TASK_23.06" placeholder="# Code Python thực hành cho TASK 23.06..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="23" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#23</span>
+      <span class="q-src">TASK 23.07 (Ch 23 • p.16)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter23.pdf#page=16" target="_blank">📘 SGK PDF (p.16)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter23_Review_Algorithms.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 23: Algorithms &amp; ADTs (Search, Sort, Stack, Queue, LinkedList, BST)</div>
+    <p>Write a program to implement the above pseudocode subroutines. Add a menu to test the</p>
+<p>subroutines.</p>
+<p>Write a program to implement a stack as a linked list. Note that the adding and removing of</p>
+<p>nodes is much simpler than for an ordered linked list.</p>
+<p>1</p>
+<p>2</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 23.07)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH23_TASK_23.07" placeholder="# Code Python thực hành cho TASK 23.07..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="23" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#24</span>
+      <span class="q-src">TASK 23.08 (Ch 23 • p.18)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter23.pdf#page=18" target="_blank">📘 SGK PDF (p.18)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter23_Review_Algorithms.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 23: Algorithms &amp; ADTs (Search, Sort, Stack, Queue, LinkedList, BST)</div>
+    <p>Write a program to implement the above pseudocode subroutines. Add a menu to test the</p>
+<p>subroutines.</p>
+<p>Write program code to implement a queue as a linked list. You may find it helpful to introduce</p>
+<p>another pointer that always points to the end of the queue. You will need to update it when you</p>
+<p>add a new node to the queue.</p>
+<p>1</p>
+<p>2</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 23.08)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH23_TASK_23.08" placeholder="# Code Python thực hành cho TASK 23.08..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="23" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#25</span>
+      <span class="q-src">TASK 23.09 (Ch 23 • p.20)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter23.pdf#page=20" target="_blank">📘 SGK PDF (p.20)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter23_Review_Algorithms.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 23: Algorithms &amp; ADTs (Search, Sort, Stack, Queue, LinkedList, BST)</div>
+    <p>Draw the labelled edges for a directed graph of a road system where:</p>
+<p>A to B is 2 km, and it is a one-way system</p>
+<p>D to A is 1 km, and is one-way</p>
+<p>B to D is 3 km and is one-way</p>
+<p>B to C is 4 km</p>
+<p>C to E is 7 km</p>
+<p>D to E is 5 km.</p>
+<p>To implement a graph, we can use an adjacency matrix or an adjacency list.</p>
+<p>An adjacency matrix stores the relationship between every vertex to all other vertices. For an</p>
+<p>unweighted graph, a 1 represents an edge, a 0 no edge. When weights are to be recorded, the weight</p>
+<p>replaces the 1. Instead of a 0, we use the infinity symbol ∞.</p>
+<p>A</p>
+<p>B</p>
+<p>C</p>
+<p>D</p>
+<p>E</p>
+<p>F</p>
+<p>A</p>
+<p>0</p>
+<p>1</p>
+<p>0</p>
+<p>1</p>
+<p>0</p>
+<p>0</p>
+<p>B</p>
+<p>1</p>
+<p>0</p>
+<p>1</p>
+<p>1</p>
+<p>1</p>
+<p>0</p>
+<p>C</p>
+<p>0</p>
+<p>1</p>
+<p>0</p>
+<p>0</p>
+<p>0</p>
+<p>1</p>
+<p>D</p>
+<p>1</p>
+<p>1</p>
+<p>0</p>
+<p>0</p>
+<p>1</p>
+<p>0</p>
+<p>E</p>
+<p>0</p>
+<p>1</p>
+<p>0</p>
+<p>1</p>
+<p>0</p>
+<p>1</p>
+<p>F</p>
+<p>0</p>
+<p>0</p>
+<p>1</p>
+<p>0</p>
+<p>1</p>
+<p>0</p>
+<p>Table 23.01</p>
+<p>Adjacency matrix for Figure 23.09</p>
+<p>A</p>
+<p>B</p>
+<p>C</p>
+<p>D</p>
+<p>E</p>
+<p>F</p>
+<p>A</p>
+<p>∞</p>
+<p>3</p>
+<p>∞</p>
+<p>5</p>
+<p>∞</p>
+<p>∞</p>
+<p>B</p>
+<p>3</p>
+<p>∞</p>
+<p>3</p>
+<p>∞</p>
+<p>4</p>
+<p>∞</p>
+<p>C</p>
+<p>∞</p>
+<p>3</p>
+<p>∞</p>
+<p>∞</p>
+<p>∞</p>
+<p>2</p>
+<p>D</p>
+<p>5</p>
+<p>4</p>
+<p>∞</p>
+<p>∞</p>
+<p>2</p>
+<p>∞</p>
+<p>E</p>
+<p>∞</p>
+<p>4</p>
+<p>∞</p>
+<p>4</p>
+<p>∞</p>
+<p>2</p>
+<p>F</p>
+<p>∞</p>
+<p>∞</p>
+<p>3</p>
+<p>∞</p>
+<p>3</p>
+<p>∞</p>
+<p>Table 23.02</p>
+<p>Adjacency matrix for Figure 23.12</p>
+<p>An adjacency list stores the relationship between every vertex to all relevant vertices. An entry is made</p>
+<p>only when there is an edge between two vertices. For a weighted graph, the connection as well as the</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 23.09)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH23_TASK_23.09" placeholder="# Code Python thực hành cho TASK 23.09..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="23" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#26</span>
+      <span class="q-src">TASK 23.10 (Ch 23 • p.21)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter23.pdf#page=21" target="_blank">📘 SGK PDF (p.21)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter23_Review_Algorithms.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 23: Algorithms &amp; ADTs (Search, Sort, Stack, Queue, LinkedList, BST)</div>
+    <p>Construct an adjacency matrix and an adjacency list to represent your graph from Task 23.09.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 23.10)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH23_TASK_23.10" placeholder="# Code Python thực hành cho TASK 23.10..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="23" data-kind="EXAM_STYLE">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#27</span>
+      <span class="q-src">Ch 23 End-of-Chapter Exam Questions (Ch 23 • p.28)</span>
+      <span class="q-marks">📝 End-of-Chapter Exam Qs</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter23.pdf#page=28" target="_blank">📘 SGK PDF (p.28)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter23_Review_Algorithms.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter23_Revision_Algorithms_and_ADTs.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 23: Algorithms &amp; ADTs (Search, Sort, Stack, Queue, LinkedList, BST)</div>
+    <p><span class="q-marks-inline">[3]</span></p>
+<p><span class="q-marks-inline">[1]</span></p>
+<p><span class="q-marks-inline">[2]</span></p>
+<p><span class="q-marks-inline">[5]</span></p>
+<p>Complete the algorithm for a binary search function FindName.</p>
+<p>The data being searched is stored in the array Names[0 : 50].</p>
+<p>The name to be searched for is passed as a parameter.</p>
+<p>FUNCTION FindName(s : STRING) RETURNS INTEGER</p>
+<p>Index ← -1</p>
+<p>First ← 0</p>
+<p>Last ← 50</p>
+<p>WHILE (Last &gt;= First) AND                        DO</p>
+<p>Middle ← (First + Last) DIV 2</p>
+<p>IF Names[Middle] = s</p>
+<p>THEN</p>
+<p>Index ← Middle</p>
+<p>ELSE</p>
+<p>IF</p>
+<p>THEN</p>
+<p>Last ← Middle + 1</p>
+<p>ELSE</p>
+<p>ENDIF</p>
+<p>ENDIF</p>
+<p>ENDWHILE</p>
+<p>ENDFUNCTION</p>
+<p>The binary search does not work if the data in the array being searched is</p>
+<p>What does the function FindName return when:</p>
+<p>the name searched for exists in the array?</p>
+<p>the name searched for does not exist in the array?</p>
+<p>A queue Abstract Data Type (ADT) is to be implemented as a linked list of nodes. Each node is a</p>
+<p>record, consisting of a data field and a pointer field. The queue ADT also has a FrontOfQueue pointer</p>
+<p>and an EndOfQueue pointer associated with it. The possible queue operations are: JoinQueue and</p>
+<p>LeaveQueue.</p>
+<p>Add labels to the diagram to show the state of the queue after three data items have been</p>
+<p>added to the queue in the given order: Apple, Pear, Banana.</p>
+<p>Add labels to the diagram to show how the unused nodes are linked to form a list of free</p>
+<p>1</p>
+<p>a</p>
+<p>b</p>
+<p>c</p>
+<p>i</p>
+<p>ii</p>
+<p>2</p>
+<p>a</p>
+<p>i</p>
+<p>ii</p>
+<p><span class="q-marks-inline">[2]</span></p>
+<p><span class="q-marks-inline">[3]</span></p>
+<p><span class="q-marks-inline">[7]</span></p>
+<p><span class="q-marks-inline">[7]</span></p>
+<p><span class="q-marks-inline">[6]</span></p>
+<p><span class="q-marks-inline">[3]</span></p>
+<p>nodes. This list has a StartOfFreeList pointer associated with it.</p>
+<p>Write program code to declare the record type Node.</p>
+<p>Write program code to create an array Queue with 50 records of type Node. Your solution should</p>
+<p>link all nodes and initialise the pointers FrontOfQueue, EndOfQueue and StartOfFreeList.</p>
+<p>The pseudocode algorithm for the queue operation JoinQueue is written as a procedure with the</p>
+<p>header:</p>
+<p>PROCEDURE JoinQueue(NewItem)</p>
+<p>where NewItem is the new value to be added to the queue. The procedure uses the variables shown</p>
+<p>in the following identifier table:</p>
+<p>Identifier</p>
+<p>Data type</p>
+<p>Description</p>
+<p>NullPointer</p>
+<p>INTEGER</p>
+<p>Constant set to –1</p>
+<p>Array to store queue data</p>
+<p>STRING</p>
+<p>Value to be added</p>
+<p>Pointer to next free node in array</p>
+<p>Pointer to first node in queue</p>
+<p>Pointer to last node in queue</p>
+<p>Pointer to node to be added</p>
+<p>Complete the identifier table.</p>
+<p>Complete the pseudocode using the identifiers from the table in part (c) (i).</p>
+<p>PROCEDURE JoinQueue(NewItem : STRING)</p>
+<p>// Report error if no free nodes remaining</p>
+<p>IF StartOfFreeList = ..............................</p>
+<p>THEN</p>
+<p>Report Error</p>
+<p>ELSE</p>
+<p>// new data item placed in node at start of free list</p>
+<p>NewNodePointer ← StartOfFreeList</p>
+<p>Queue[NewNodePointer].Data ← NewItem</p>
+<p>// adjust free list pointer</p>
+<p>StartOfFreeList ← Queue[NewNodePointer].Pointer</p>
+<p>Queue[NewNodePointer].Pointer ← NullPointer</p>
+<p>// if first item in queue then adjust front of queue pointer</p>
+<p>IF FrontOfQueue = NullPointer</p>
+<p>THEN</p>
+<p>..............................</p>
+<p>..............................</p>
+<p>ENDIF</p>
+<p>// new node is new end of queue</p>
+<p>Queue[.....................].Pointer ← .....................</p>
+<p>EndOfQueue ← ...............................................</p>
+<p>ENDIF</p>
+<p>ENDPROCEDURE</p>
+<p>A program is required that sorts a list of words into alphabetical order. The list of words is supplied</p>
+<p>as a text file.</p>
+<p>Write a program to declare a string array, WordList, that can hold 500 elements. Initialise the array</p>
+<p>so all elements contain the empty string.</p>
+<p>b</p>
+<p>i</p>
+<p>ii</p>
+<p>c</p>
+<p>i</p>
+<p>ii</p>
+<p>3</p>
+<p>a</p>
+<p><span class="q-marks-inline">[3]</span></p>
+<p><span class="q-marks-inline">[7]</span></p>
+<p><span class="q-marks-inline">[7]</span></p>
+<p><span class="q-marks-inline">[3]</span></p>
+<p><span class="q-marks-inline">[2]</span></p>
+<p>Write a procedure, OutputList, to output all elements in index order.</p>
+<p>Write a procedure, LoadWords, that asks the user for a filename and reads the contents of the text</p>
+<p>file, storing each line of text (word) in a separate array element. The procedure should output a</p>
+<p>relevant error message if:</p>
+<p>the file doesn’t exist</p>
+<p>the array is full.</p>
+<p>Write a procedure, SortWords, to perform a bubble sort on all non-empty array elements, so that</p>
+<p>the words are in alphabetical order.</p>
+<p>Write program code to call LoadWords, then OutputList, followed by SortWords and then OutputList</p>
+<p>again.</p>
+<p>Test your program by running it first with a non-existing file, and then with a text file containing</p>
+<p>20 words in random order.</p>
+<p>Make screenshots of your test runs that show your code works correctly.</p>
+<p>b</p>
+<p>c</p>
+<p>d</p>
+<p>e</p>
+<p>f</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (Ch 23 End-of-Chapter Exam Questions)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH23_Ch_23_End-of-Chapter_Exam_Questions" placeholder="# Code Python thực hành cho Ch 23 End-of-Chapter Exam Questions..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="24" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#28</span>
+      <span class="q-src">TASK 24.01 (Ch 24 • p.3)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter24.pdf#page=3" target="_blank">📘 SGK PDF (p.3)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter24_Review_Recursion.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter24_Revision_Recursion.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 24: Recursion</div>
+    <p>Write program code to implement the recursive algorithm for the factorial function.</p>
+<p>Question 24.01</p>
+<p>What happens when the function is called with Factorial(-2)? Which rule is not satisfied?</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 24.01)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH24_TASK_24.01" placeholder="# Code Python thực hành cho TASK 24.01..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="24" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#29</span>
+      <span class="q-src">TASK 24.02 (Ch 24 • p.6)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter24.pdf#page=6" target="_blank">📘 SGK PDF (p.6)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter24_Review_Recursion.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter24_Revision_Recursion.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 24: Recursion</div>
+    <p>Consider the following recursive algorithm:</p>
+<p>PROCEDURE X(n : INTEGER)</p>
+<p>IF (n = 0) OR (n = 1)</p>
+<p>THEN</p>
+<p>OUTPUT n</p>
+<p>ELSE</p>
+<p>CALL X(n DIV 2)</p>
+<p>OUTPUT(n MOD 2)</p>
+<p>ENDIF</p>
+<p>ENDPROCEDURE</p>
+<p>Dry-run the procedure call X(19) by completing a trace table. What is the purpose of this</p>
+<p>algorithm?</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 24.02)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH24_TASK_24.02" placeholder="# Code Python thực hành cho TASK 24.02..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="24" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#30</span>
+      <span class="q-src">TASK 24.03 (Ch 24 • p.8)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter24.pdf#page=8" target="_blank">📘 SGK PDF (p.8)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter24_Review_Recursion.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter24_Revision_Recursion.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 24: Recursion</div>
+    <p>Use your program code from Task 24.01 and add the main program as shown in Worked Example</p>
+<p>24.03.</p>
+<p>Amend your code in the following ways (line numbers are relative to the pseudocode in Worked</p>
+<p>Example 24.03):</p>
+<p>Add a global integer variable CallNumber</p>
+<p>Initialise CallNumber to zero (line 155).</p>
+<p>Increment CallNumber (line 35).</p>
+<p>Add a statement to output the values of CallNumber and n (line 36).</p>
+<p>Add a statement to output the value of Result (line 95).</p>
+<p>Run the program and study the output.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 24.03)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH24_TASK_24.03" placeholder="# Code Python thực hành cho TASK 24.03..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="24" data-kind="EXAM_STYLE">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#31</span>
+      <span class="q-src">Ch 24 End-of-Chapter Exam Questions (Ch 24 • p.10)</span>
+      <span class="q-marks">📝 End-of-Chapter Exam Qs</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter24.pdf#page=10" target="_blank">📘 SGK PDF (p.10)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter24_Review_Recursion.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter24_Revision_Recursion.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 24: Recursion</div>
+    <p><span class="q-marks-inline">[2]</span></p>
+<p><span class="q-marks-inline">[2]</span></p>
+<p><span class="q-marks-inline">[1]</span></p>
+<p><span class="q-marks-inline">[6]</span></p>
+<p><span class="q-marks-inline">[3]</span></p>
+<p><span class="q-marks-inline">[6]</span></p>
+<p><span class="q-marks-inline">[1]</span></p>
+<p><span class="q-marks-inline">[1]</span></p>
+<p><span class="q-marks-inline">[1]</span></p>
+<p><span class="q-marks-inline">[1]</span></p>
+<p><span class="q-marks-inline">[7]</span></p>
+<p>Outline the differences between iteration and recursion.</p>
+<p>Give one advantage and one disadvantage of using recursive subroutines.</p>
+<p>The following is a recursively defined function which calculates the result of BaseExponent. For</p>
+<p>example, 23 is 8.</p>
+<p>FUNCTION Power(Base: INTEGER, Exponent : INTEGER) RETURNS INTEGER</p>
+<p>IF Exponent = 0</p>
+<p>THEN</p>
+<p>Result ← 1</p>
+<p>ELSE</p>
+<p>Result ← Base * Power(Base, Exponent – 1)</p>
+<p>ENDIF</p>
+<p>RETURN Result</p>
+<p>ENDFUNCTION</p>
+<p>What is meant by ‘recursively defined’?</p>
+<p>Trace the execution of the function call Power(2,4) showing for each re-entry into the Power</p>
+<p>function, the values passed to the function and the results returned.</p>
+<p>Explain the role of the stack in the execution of the Power function.</p>
+<p>Write a pseudocode non-recursive (iterative) version of the Power function.</p>
+<p>Give one reason why a non-recursive Power function may be preferred to a recursive one.</p>
+<p>Give one reason why a recursive Power function may be preferred to a non-recursive one.</p>
+<p>The following is a recursively defined function which calculates the nth integer in the sequence of</p>
+<p>Fibonacci numbers.</p>
+<p>01  FUNCTION Fibonacci(n : INTEGER) RETURNS INTEGER</p>
+<p>02      IF (n = 0) OR (n = 1)</p>
+<p>03        THEN</p>
+<p>04          Result ← 1</p>
+<p>05        ELSE</p>
+<p>06          Result ← Fibonacci(n – 1) + Fibonacci(n – 2)</p>
+<p>07      ENDIF</p>
+<p>08      RETURN Result</p>
+<p>09  ENDFUNCTION</p>
+<p>Which line is the base case?</p>
+<p>Which line is the general case?</p>
+<p>Dry-run the function call Fibonacci(4).</p>
+<p>1</p>
+<p>a</p>
+<p>b</p>
+<p>2</p>
+<p>a</p>
+<p>b</p>
+<p>c</p>
+<p>d</p>
+<p>e</p>
+<p>i</p>
+<p>ii</p>
+<p>3</p>
+<p>a</p>
+<p>i</p>
+<p>ii</p>
+<p>b</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (Ch 24 End-of-Chapter Exam Questions)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH24_Ch_24_End-of-Chapter_Exam_Questions" placeholder="# Code Python thực hành cho Ch 24 End-of-Chapter Exam Questions..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="26" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#32</span>
+      <span class="q-src">TASK 26.01 (Ch 26 • p.7)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter26.pdf#page=7" target="_blank">📘 SGK PDF (p.7)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter26_Review_File_Processing_and_Exception_Handling.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter26_Revision_File_Processing_and_Exceptions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 26: File Processing &amp; Exception Handling (Binary/Random/Try-Except)</div>
+    <p>Random-access file processing</p>
+<p>Instead of storing records in an array, we may want to store each record in a binary file as the record is</p>
+<p>created. We can then update the record in situ (read it, change it and save it back in the same place).</p>
+<p>Note that this only works for fixed-length records. We can use a hashing function to calculate an</p>
+<p>address from the record key and store the record at the calculated address in the file (this is similar to</p>
+<p>using a hash table, see Chapter 23, Section 23.11). Just as with a hash table, collisions may occur and</p>
+<p>records need to be stored in the next free record space.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 26.01)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH26_TASK_26.01" placeholder="# Code Python thực hành cho TASK 26.01..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="26" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#33</span>
+      <span class="q-src">TASK 26.02 (Ch 26 • p.9)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter26.pdf#page=9" target="_blank">📘 SGK PDF (p.9)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter26_Review_File_Processing_and_Exception_Handling.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter26_Revision_File_Processing_and_Exceptions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 26: File Processing &amp; Exception Handling (Binary/Random/Try-Except)</div>
+    <p>Write a complete program to save several car records to a random-access file. Write another</p>
+<p>program to find a record in the random-access file using the record key. Display the record data</p>
+<p>on screen.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 26.02)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH26_TASK_26.02" placeholder="# Code Python thực hành cho TASK 26.02..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="26" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#34</span>
+      <span class="q-src">TASK 26.03 (Ch 26 • p.11)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter26.pdf#page=11" target="_blank">📘 SGK PDF (p.11)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter26_Review_File_Processing_and_Exception_Handling.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter26_Revision_File_Processing_and_Exceptions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 26: File Processing &amp; Exception Handling (Binary/Random/Try-Except)</div>
+    <p>Add exception-handling code to your programs for Task 26.01 or Task 26.02. Test your code</p>
+<p>handles exceptions without the program crashing.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 26.03)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH26_TASK_26.03" placeholder="# Code Python thực hành cho TASK 26.03..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="26" data-kind="EXAM_STYLE">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#35</span>
+      <span class="q-src">Ch 26 End-of-Chapter Exam Questions (Ch 26 • p.12)</span>
+      <span class="q-marks">📝 End-of-Chapter Exam Qs</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter26.pdf#page=12" target="_blank">📘 SGK PDF (p.12)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter26_Review_File_Processing_and_Exception_Handling.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter26_Revision_File_Processing_and_Exceptions.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 26: File Processing &amp; Exception Handling (Binary/Random/Try-Except)</div>
+    <p><span class="q-marks-inline">[6]</span></p>
+<p><span class="q-marks-inline">[3]</span></p>
+<p><span class="q-marks-inline">[7]</span></p>
+<p><span class="q-marks-inline">[7]</span></p>
+<p><span class="q-marks-inline">[6]</span></p>
+<p><span class="q-marks-inline">[6]</span></p>
+<p><span class="q-marks-inline">[2]</span></p>
+<p><span class="q-marks-inline">[5]</span></p>
+<p>A company stores details about their customers in a binary file of records.</p>
+<p>The key field of a customer record is the customer ID (a number between 100001 and 999999).</p>
+<p>The name of the customer is stored in a 30-character field.</p>
+<p>The customer’s telephone number is stored in a 14-character field.</p>
+<p>The total value of orders so far is stored in a currency (decimal) field.</p>
+<p>Write the declaration statement for the record data type CustomerRecord required to store the</p>
+<p>data. Write program code.</p>
+<p>Write the declaration statement for an array CustomerData[0 : 999] to store customer records.</p>
+<p>The array CustomerData is to be used as a hash table to store customer records. The function Hash</p>
+<p>is used to calculate the address where a record is to be stored.</p>
+<p>FUNCTION Hash(CustomerID : INTEGER) RETURNS INTEGER</p>
+<p>Address ← CustomerID MOD 1000</p>
+<p>RETURN Address</p>
+<p>ENDFUNCTION</p>
+<p>Write program code to implement the function Hash.</p>
+<p>Write a procedure AddRecord(Customer : CustomerRecord) to add a customer record to the hash</p>
+<p>table CustomerData. Your solution should handle collisions by using the next available slot in the</p>
+<p>hash table.</p>
+<p>Write a function FindRecord(CustomerID : INTEGER) that returns the index of the hash table slot</p>
+<p>where the record for the customer with CustomerID is stored.</p>
+<p>Before the program stops, the hash table records must be stored in a sequential file, so that the</p>
+<p>records can be restored to the array when the program is re-entered.</p>
+<p>Write program code to store the records of the array CustomerData sequentially into a binary file</p>
+<p>CustomerData.DAT</p>
+<p>Instead of using a hash table, the company decide they want to store customer records in a direct-</p>
+<p>access binary file.</p>
+<p>Explain what changes need to be made to your program to do this.</p>
+<p>A program allows a user to enter a filename for accessing a data file. If the user types in a filename</p>
+<p>that does not exist, the program crashes. Write program code that includes exception handling to</p>
+<p>replace the following pseudocode:</p>
+<p>OUTPUT &quot;Which file do you want to use? &quot;</p>
+<p>INPUT FileName</p>
+<p>OPENFILE FileName FOR RANDOM</p>
+<p>1</p>
+<p>a</p>
+<p>i</p>
+<p>ii</p>
+<p>b</p>
+<p>i</p>
+<p>ii</p>
+<p>iii</p>
+<p>c</p>
+<p>d</p>
+<p>2</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (Ch 26 End-of-Chapter Exam Questions)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH26_Ch_26_End-of-Chapter_Exam_Questions" placeholder="# Code Python thực hành cho Ch 26 End-of-Chapter Exam Questions..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="27" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#36</span>
+      <span class="q-src">TASK 27.01 (Ch 27 • p.9)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter27.pdf#page=9" target="_blank">📘 SGK PDF (p.9)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter27_Revision_Object_Oriented_Programming.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 27: Object-Oriented Programming (Classes, Inheritance, Containment)</div>
+    <p>Copy the Car class definition into your program editor and write a simple program to test that</p>
+<p>each method works.</p>
+<p>A business wants to store data about companies they supply. The data to be stored includes:</p>
+<p>company name, email address, date of last contact.</p>
+<p>Design a class Company and draw a class diagram.</p>
+<p>Write program code to declare the class. Company name and email address are to be set by</p>
+<p>the constructor and will never be changed.</p>
+<p>Instantiate one object of this class and test your class code works.</p>
+<p>1</p>
+<p>2</p>
+<p>a</p>
+<p>b</p>
+<p>c</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 27.01)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH27_TASK_27.01" placeholder="# Code Python thực hành cho TASK 27.01..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="27" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#37</span>
+      <span class="q-src">TASK 27.02 (Ch 27 • p.16)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter27.pdf#page=16" target="_blank">📘 SGK PDF (p.16)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter27_Revision_Object_Oriented_Programming.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 27: Object-Oriented Programming (Classes, Inheritance, Containment)</div>
+    <p>Copy the class definitions for LibraryItem, Book and CD into your program editor. Write the</p>
+<p>additional get methods. Write a simple program to test that each method works.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 27.02)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH27_TASK_27.02" placeholder="# Code Python thực hành cho TASK 27.02..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="27" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#38</span>
+      <span class="q-src">TASK 27.03 (Ch 27 • p.16)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter27.pdf#page=16" target="_blank">📘 SGK PDF (p.16)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter27_Revision_Object_Oriented_Programming.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 27: Object-Oriented Programming (Classes, Inheritance, Containment)</div>
+    <p>Write code to define a Borrower class as shown in the class diagram in Figure 27.05.</p>
+<p>Borrower</p>
+<p>BorrowerName  : STRING</p>
+<p>EmailAddress  : STRING</p>
+<p>BorrowerID    : INTEGER</p>
+<p>ItemsOnLoan   : INTEGER</p>
+<p>Constructor()</p>
+<p>GetBorrowerName()</p>
+<p>GetEmailAddress()</p>
+<p>GetBorrowerID()</p>
+<p>GetItemsOnLoan()</p>
+<p>UpdateItemsOnLoan()</p>
+<p>PrintDetails()</p>
+<p>Figure 27.05 Borrower class diagram</p>
+<p>The constructor should initialise ItemsOnLoan to 0.</p>
+<p>UpdateItemsOnLoan() should increment ItemsOnLoan by an integer passed as parameter.</p>
+<p>Write a simple program to test the methods.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 27.03)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH27_TASK_27.03" placeholder="# Code Python thực hành cho TASK 27.03..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="27" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#39</span>
+      <span class="q-src">TASK 27.04 (Ch 27 • p.17)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter27.pdf#page=17" target="_blank">📘 SGK PDF (p.17)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter27_Revision_Object_Oriented_Programming.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 27: Object-Oriented Programming (Classes, Inheritance, Containment)</div>
+    <p>Use your program code from Task 27.02. Re-define the PrintDetail methods for the Book class and</p>
+<p>the CD class. Test your code.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 27.04)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH27_TASK_27.04" placeholder="# Code Python thực hành cho TASK 27.04..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="27" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#40</span>
+      <span class="q-src">TASK 27.05 (Ch 27 • p.17)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter27.pdf#page=17" target="_blank">📘 SGK PDF (p.17)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter27_Revision_Object_Oriented_Programming.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 27: Object-Oriented Programming (Classes, Inheritance, Containment)</div>
+    <p>Use your program code from Task 27.03. Add another attribute, BorrowerID, to the LibraryItem class</p>
+<p>so that the item being loaned can have the borrower recorded.</p>
+<p>Change the LibraryItem.Borrowing and LibraryItem.Returning methods, so that LoanItem.BorrowerID and</p>
+<p>Borrower.ItemsOnLoan are updated when a library item is borrowed or returned.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 27.05)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH27_TASK_27.05" placeholder="# Code Python thực hành cho TASK 27.05..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="27" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#41</span>
+      <span class="q-src">TASK 27.06 (Ch 27 • p.17)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter27.pdf#page=17" target="_blank">📘 SGK PDF (p.17)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter27_Revision_Object_Oriented_Programming.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 27: Object-Oriented Programming (Classes, Inheritance, Containment)</div>
+    <p>Use your code from Task 27.02 or Task 27.04. Add another attribute, RequestedBy, to the Book class</p>
+<p>so that the borrower making the request can be recorded.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 27.06)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH27_TASK_27.06" placeholder="# Code Python thực hành cho TASK 27.06..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="27" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#42</span>
+      <span class="q-src">TASK 27.07 (Ch 27 • p.18)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter27.pdf#page=18" target="_blank">📘 SGK PDF (p.18)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter27_Revision_Object_Oriented_Programming.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 27: Object-Oriented Programming (Classes, Inheritance, Containment)</div>
+    <p>Use your code from Task 27.06 to write the complete program to implement a simplified library</p>
+<p>system.</p>
+<p>Write code to provide the user with a menu to choose an option. An example of a menu that would</p>
+<p>be suitable is shown in Figure 27.06.</p>
+<p>1 – Add a new borrower</p>
+<p>2 – Add a new book</p>
+<p>3 – Add a new CD</p>
+<p>4 – Borrow a book</p>
+<p>5 – Return a book</p>
+<p>6 – Borrow a CD</p>
+<p>7 – Return a CD</p>
+<p>8 – Request book</p>
+<p>9 – Print all details</p>
+<p>99 – Exit program</p>
+<p>Enter your menu choice:</p>
+<p>Figure 27.06 Library system menu</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 27.07)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH27_TASK_27.07" placeholder="# Code Python thực hành cho TASK 27.07..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="27" data-kind="TASK">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#43</span>
+      <span class="q-src">TASK 27.08 (Ch 27 • p.23)</span>
+      <span class="q-topic">📘 Programming TASK</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter27.pdf#page=23" target="_blank">📘 SGK PDF (p.23)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter27_Revision_Object_Oriented_Programming.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 27: Object-Oriented Programming (Classes, Inheritance, Containment)</div>
+    <p>Write the code required for the Lesson and Assessment classes. Add the code for the Course class and</p>
+<p>test your program with the appropriate simple program from Worked Example 27.03.</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (TASK 27.08)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH27_TASK_27.08" placeholder="# Code Python thực hành cho TASK 27.08..."></textarea>
+  </div>
+</article><article class="q-card" data-ch="27" data-kind="EXAM_STYLE">
+  <div class="q-head">
+    <div class="q-badges">
+      <span class="q-num">#44</span>
+      <span class="q-src">Ch 27 End-of-Chapter Exam Questions (Ch 27 • p.24)</span>
+      <span class="q-marks">📝 End-of-Chapter Exam Qs</span>
+    </div>
+    <div class="q-pdf-links">
+      <a class="pdf-link" href="../book/chapter27.pdf#page=24" target="_blank">📘 SGK PDF (p.24)</a>
+      <a class="pdf-link" href="../chapter_reviews/Chapter27_Review_Object_Oriented_Programming.html" target="_blank">📖 Review</a>
+      <a class="pdf-link" href="../revisions/by_chapter/Chapter27_Revision_Object_Oriented_Programming.html" target="_blank">🧠 Revision</a>
+    </div>
+  </div>
+  <div class="q-body">
+    <div style="font-size:12.5px;color:#475569;font-weight:700;margin-bottom:6px;">Chapter 27: Object-Oriented Programming (Classes, Inheritance, Containment)</div>
+    <p><span class="q-marks-inline">[3]</span></p>
+<p><span class="q-marks-inline">[5]</span></p>
+<p><span class="q-marks-inline">[4]</span></p>
+<p><span class="q-marks-inline">[4]</span></p>
+<p><span class="q-marks-inline">[1]</span></p>
+<p><span class="q-marks-inline">[7]</span></p>
+<p>A program is to be written using an object-oriented programming language. A bank account class is</p>
+<p>designed. Two subclasses have been identified:</p>
+<p>Personal Account: the account holder pays a monthly fee and may overdraw the account up to</p>
+<p>an agreed overdraft limit.</p>
+<p>Savings Account: the account holder must maintain a positive balance and gets paid interest on</p>
+<p>the balance at an agreed interest rate.</p>
+<p>Draw an inheritance diagram for these classes.</p>
+<p>The design for the BankAccount class consists of:</p>
+<p>attributes:</p>
+<p>AccountHolderName</p>
+<p>IBAN: International Bank Account Number</p>
+<p>methods:</p>
+<p>CreateNewAccount</p>
+<p>SetAccountHolderName</p>
+<p>GetAccountHolderName</p>
+<p>GetIBAN</p>
+<p>Write program code for the class definition of the superclass BankAccount.</p>
+<p>State the attributes and/or methods required for the subclass PersonalAccount.</p>
+<p>State the attributes and/or methods required for the subclass SavingsAccount.</p>
+<p>Identify the feature of object-oriented program design that combines the attributes and</p>
+<p>methods into a class.</p>
+<p>A bus company in a town has two types of season ticket for their regular customers: pay-as-you go</p>
+<p>and contract. All season ticket holders have their name and email address recorded.</p>
+<p>A pay-as-you-go ticket holder pays a chosen amount into their account. Each time the ticket holder</p>
+<p>makes a journey on the bus, the price of the fare is deducted from the amount held in the account.</p>
+<p>They can top up the amount at any time.</p>
+<p>A contract ticket holder pays a fixed fee per month. They can then make unlimited journeys on the</p>
+<p>bus.</p>
+<p>The bus company wants a program to process the season ticket data. The program will be written</p>
+<p>using an object-oriented programming language.</p>
+<p>Complete the class diagram showing the appropriate attributes and methods.</p>
+<p>SeasonTicketHolder</p>
+<p>PRIVATE</p>
+<p>TicketHolderName: STRING</p>
+<p>PUBLIC</p>
+<p>Constructor ()</p>
+<p>1</p>
+<p>a</p>
+<p>b</p>
+<p>c</p>
+<p>i</p>
+<p>ii</p>
+<p>iii</p>
+<p>2</p>
+<p>a</p>
+<p><span class="q-marks-inline">[2]</span></p>
+<p><span class="q-marks-inline">[2]</span></p>
+<p><span class="q-marks-inline">[3]</span></p>
+<p><span class="q-marks-inline">[1]</span></p>
+<p><span class="q-marks-inline">[10]</span></p>
+<p>Pay–As–You–Go–TicketHolder</p>
+<p>ContractTicketHolder</p>
+<p>Constructor (Name: STRING,</p>
+<p>email : STRING, Fee : CURRENCY)</p>
+<p>Attributes and methods can be declared as either public or private.</p>
+<p>Explain why the SeasonTicketHolder attributes are declared as private.</p>
+<p>Explain why the SeasonTicketHolder methods have been declared as public.</p>
+<p>Write program code to create a new instance of ContractTicketHolder with:</p>
+<p>Identifier: NewCustomer</p>
+<p>name: A. Smith</p>
+<p>email address: xyz@abc.xx</p>
+<p>monthly fee: $10</p>
+<p>A queue abstract data type (ADT) is to be implemented using object-oriented programming. Two</p>
+<p>classes have been identified: Queue and Node. The class diagrams are as follows:</p>
+<p>QueueClass</p>
+<p>Queue : ARRAY[0 : 50] OF NodeClass</p>
+<p>Head  : INTEGER</p>
+<p>Tail  : INTEGER</p>
+<p>Constructor()</p>
+<p>JoinQueue(NewItem : NodeClass)</p>
+<p>LeaveQueue() : STRING</p>
+<p>NodeClass</p>
+<p>Data    : STRING</p>
+<p>Pointer : INTEGER</p>
+<p>Constructor()</p>
+<p>SetData(d : STRING)</p>
+<p>SetPointer(x : INTEGER)</p>
+<p>GetData()    : STRING</p>
+<p>GetPointer() : INTEGER</p>
+<p>State the relationship between these two classes.</p>
+<p>The NodeClass constructor is to:</p>
+<p>create a new node</p>
+<p>initialise the Data attribute to the empty string</p>
+<p>initialise the Pointer attribute to -1.</p>
+<p>Write program code to define NodeClass, including the get and set methods.</p>
+<p>The QueueClass constructor is to:</p>
+<p>create a new queue</p>
+<p>initialise the Head and Tail attributes to -1.</p>
+<p>b</p>
+<p>i</p>
+<p>ii</p>
+<p>c</p>
+<p>3</p>
+<p>a</p>
+<p>b</p>
+<p>c</p>
+<p><span class="q-marks-inline">[3]</span></p>
+<p><span class="q-marks-inline">[5]</span></p>
+<p>Write program code to define the constructor for QueueClass.</p>
+<p>The JoinQueue method is to:</p>
+<p>create a new object, Node, of NodeClass</p>
+<p>assign the value passed as parameter to the Data attribute of Node</p>
+<p>assign Node to the end of Queue.</p>
+<p>Write program code to define the JoinQueue method.</p>
+<p>d</p>
+  </div>
+  <div class="q-work">
+    <div class="editor-label"><span>🐍 Viết &amp; lưu code Python thử nghiệm (Ch 27 End-of-Chapter Exam Questions)</span></div>
+    <textarea class="q-textarea" data-qid="BK_CH27_Ch_27_End-of-Chapter_Exam_Questions" placeholder="# Code Python thực hành cho Ch 27 End-of-Chapter Exam Questions..."></textarea>
+  </div>
+</article>
+</div>
+<script>
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    });
+  }
+}
+
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; btn.textContent = '▶ Tiếp tục'; }
+  else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('pyTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('pyTimer').textContent = '00:00:00';
+  const btn = document.getElementById('timerToggleBtn');
+  if (btn) btn.textContent = '▶ Bấm giờ';
+}
+function toggleMs(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Python Mark Scheme' : '🐍 Xem Đáp Án & Python Mark Scheme';
+}
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.ms-drawer').forEach(d => {
+    if (allMsVisible) d.classList.add('open'); else d.classList.remove('open');
+  });
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    b.textContent = allMsVisible ? '🙈 Ẩn Python Mark Scheme' : '🐍 Xem Đáp Án & Python Mark Scheme';
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Đáp Án' : '🐍 Hiện toàn bộ Python MS';
+}
+function setupPythonEditors(prefix) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = prefix + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => localStorage.setItem(key, ta.value));
+    ta.addEventListener('keydown', e => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = ta.selectionStart, end = ta.selectionEnd;
+        ta.value = ta.value.substring(0, start) + '    ' + ta.value.substring(end);
+        ta.selectionStart = ta.selectionEnd = start + 4;
+        localStorage.setItem(key, ta.value);
+      }
+    });
+  });
+}
+function exportPythonCode(title) {
+  const out = [`# ${title}`, `# Exported: ${new Date().toLocaleString()}`, ''];
+  let cnt = 0;
+  document.querySelectorAll('.q-card').forEach(c => {
+    const ta = c.querySelector('.q-textarea');
+    const val = ta.value.trim();
+    if (val) {
+      cnt++;
+      out.push(`# === ${ta.getAttribute('data-qid')} ===`);
+      out.push(val);
+      out.push('');
+    }
+  });
+  if (!cnt) { alert('Bạn chưa viết đoạn code Python nào.'); return; }
+  const blob = new Blob([out.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Cambridge_9618_Python_Practice_Solutions.py';
+  a.click();
+}
+
+
+function filterBook() {
+  const ch = document.getElementById('chFilter').value;
+  const kd = document.getElementById('kindFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  let shown = 0;
+  const cards = document.querySelectorAll('.q-card');
+  cards.forEach(c => {
+    const okC = (ch === 'ALL' || c.getAttribute('data-ch') === ch);
+    const okK = (kd === 'ALL' || c.getAttribute('data-kind') === kd);
+    const okS = (!kw || c.textContent.toLowerCase().includes(kw));
+    if (okC && okK && okS) { c.style.display = ''; shown++; }
+    else { c.style.display = 'none'; }
+  });
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} bài thực hành Python theo SGK`;
+}
+
+setupPythonEditors('cs9618_bkpy_');
+</script>
+</body>
+</html>

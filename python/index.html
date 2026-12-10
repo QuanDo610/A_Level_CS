@@ -1,142 +1,240 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Python Learning Hub - Computer Science 9618</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5rem 1.5rem;
-    }
-    .hub-container {
-      max-width: 1050px;
-      width: 100%;
-      text-align: center;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(59, 130, 246, 0.2);
-      color: #60a5fa;
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 0.35rem 0.85rem;
-      border-radius: 9999px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 1rem;
-    }
-    h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      margin-bottom: 0.75rem;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    p.subtitle {
-      color: #94a3b8;
-      margin-bottom: 2.5rem;
-      font-size: 1.05rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.25rem;
-    }
-    .card-link {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 1.5rem 1.15rem;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: all 0.2s ease;
-      position: relative;
-    }
-    .card-link:hover {
-      transform: translateY(-4px);
-      border-color: #38bdf8;
-      box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.25);
-    }
-    .card-icon {
-      font-size: 2.5rem;
-      margin-bottom: 0.75rem;
-    }
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-      color: #ffffff;
-    }
-    .card-desc {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      line-height: 1.4;
-      flex: 1;
-    }
-    .card-tag {
-      margin-top: 0.85rem;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.2rem 0.6rem;
-      border-radius: 9999px;
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge CS 9618 — Trung Tâm Thực Hành Code Python (Full 2021–2026 &amp; SGK)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --success: #059669;
+  --warning: #d97706;
+  --purple: #6d28d9;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.62;
+}
+body { padding: 18px 16px 60px; }
+.container { max-width: 1120px; margin: 0 auto; }
+
+.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 12.5px;
+  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
+}
+.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.nav-pill.primary:hover { background: #1d4ed8; }
+
+header.py-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #047857 100%);
+  color: #ffffff; padding: 28px; border-radius: 14px; margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.16);
+}
+header.py-hero h1 { font-size: 25px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-tag { background: rgba(255,255,255,0.16); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+
+.toolbar {
+  position: sticky; top: 8px; z-index: 90;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tb-select, .tb-input {
+  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+}
+.tb-input { min-width: 190px; }
+.tb-btn {
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
+.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
+.tb-btn.export:hover { background: #047857; }
+.timer-pill {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  background: #0f172a; color: #34d399; padding: 6px 12px; border-radius: 8px;
+}
+
+.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+.q-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+}
+.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.q-num { background: #064e3b; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
+.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-topic { background: #f3e8ff; color: #6d28d9; border: 1px solid #ddd6fe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.q-file { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pdf-link {
+  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
+  background: #f1f5f9; color: #0f172a; border: 1px solid var(--border);
+}
+.pdf-link:hover { background: #e2e8f0; }
+
+.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
+.q-part { color: #1e3a8a; }
+.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
+pre.q-code, pre.py-ms-code {
+  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.55; padding: 13px 15px; border-radius: 8px;
+  overflow-x: auto; margin: 10px 0; white-space: pre; border: 1px solid #334155;
+}
+pre.py-ms-code { color: #e2e8f0; border-left: 4px solid #10b981; }
+
+.q-work { margin-top: 12px; }
+.editor-label { font-size: 12px; font-weight: 700; color: #065f46; margin-bottom: 4px; display: flex; justify-content: space-between; }
+.q-textarea {
+  width: 100%; min-height: 130px; padding: 12px 14px; border: 1px solid #334155; border-radius: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.8px; line-height: 1.5;
+  color: #f8fafc; background: #0f172a; resize: vertical; tab-size: 4;
+}
+.q-textarea:focus { outline: 2px solid #10b981; }
+
+.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ms-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
+  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.ms-toggle-btn:hover { background: #d1fae5; }
+.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.ms-drawer.open { display: block; }
+
+.ms-part-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #f8fafc; }
+.ms-part-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 800; color: #065f46; font-size: 13.5px; }
+.ms-crit { font-size: 13px; color: #1e293b; margin-bottom: 8px; padding-left: 14px; border-left: 3px solid #94a3b8; }
+
+.hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 22px; }
+.hub-card {
+  background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+  text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.04); transition: all 0.16s;
+}
+.hub-card:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(37,99,235,0.1); }
+.hub-card h3 { font-size: 17px; color: #1e3a8a; }
+.hub-card p { font-size: 13.5px; color: #475569; flex: 1; }
+.hub-cta { font-size: 13px; font-weight: 700; color: #2563eb; }
+
+@media (max-width: 640px) {
+  body { padding: 12px 10px 40px; }
+  header.py-hero { padding: 18px; }
+  header.py-hero h1 { font-size: 20px; }
+  .q-card { padding: 15px; }
+  .tb-input { min-width: 140px; flex: 1; }
+}
+</style>
 </head>
 <body>
-  <div class="hub-container">
-    <div class="badge">Cambridge CS 9618 • Python Hub</div>
-    <h1>Tài Liệu & Luyện Đề Thi Python Thực Hành</h1>
-    <p class="subtitle">Kho tài liệu tra cứu cú pháp và đề thi mẫu chính thức trích từ Question Paper & Mark Scheme:</p>
-
-    <div class="grid">
-      <!-- Card 1: Cheatsheet -->
-      <a href="python_cheatsheet.html" class="card-link">
-        <div class="card-icon">⚡</div>
-        <div class="card-title">Python Cheatsheet</div>
-        <div class="card-desc">Cẩm nang tra cứu cú pháp trọn vẹn 29 Chapters, Big O, OOP, ADT và mã giả Cambridge.</div>
-        <span class="card-tag">Tra cứu 29 Chapters</span>
-      </a>
-
-      <!-- Card 2: Cambridge Past Paper Q1 (Easy - No OOP) -->
-      <a href="cambridge_q1_starter.py" class="card-link" download>
-        <div class="card-icon">📄</div>
-        <div class="card-title">Đề Thi 1: File & Bubble Sort</div>
-        <div class="card-desc">Trích đề chính thức 9618/41/O/N/22 Q1: Đọc IntegerData.txt, đếm số lần xuất hiện, Bubble Sort.</div>
-        <span class="card-tag" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">20 phút • Không OOP</span>
-      </a>
-
-      <!-- Card 3: Cambridge Past Paper Q2 (Easy - No OOP) -->
-      <a href="cambridge_q2_starter.py" class="card-link" download>
-        <div class="card-icon">🔁</div>
-        <div class="card-title">Đề Thi 2: Đệ Quy vs Vòng Lặp</div>
-        <div class="card-desc">Trích đề chính thức 9618/41/O/N/21 Q1: Chuyển đổi hàm đệ quy Unknown() sang hàm lặp IterativeUnknown().</div>
-        <span class="card-tag" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">15 phút • Không OOP</span>
-      </a>
-
-      <!-- Card 4: Day 1 Exercises -->
-      <a href="day_1_exercises.html" class="card-link">
-        <div class="card-icon">📝</div>
-        <div class="card-title">Bài Tập Day 1</div>
-        <div class="card-desc">3 cấp độ bài tập nền tảng có thanh tiến độ, tương tác trực tiếp và đáp án chi tiết.</div>
-        <span class="card-tag">Khởi động 3 Levels</span>
-      </a>
+<div class="container">
+  <div class="top-nav">
+    <div class="nav-links">
+      <a class="nav-pill" href="../index.html">🏠 Quay lại Dashboard Chính</a>
+      <a class="nav-pill primary" href="paper4_practice_bank.html">🏆 Mở Kho 87 Câu Paper 4</a>
+      <a class="nav-pill" href="textbook_python_tasks.html">📘 Bài Tập SGK Python</a>
     </div>
   </div>
+
+  <header class="py-hero">
+    <h1>🐍 Trung Tâm Thực Hành Code Python Cambridge 9618 (Paper 4 &amp; SGK)</h1>
+    <div class="hero-sub">Tách riêng toàn bộ đề thi thực hành code Python chính thức 2021–2026, bài tập lập trình trong SGK Hodder và bộ file code mẫu `.py`.</div>
+    <div class="hero-stats">
+      <span class="stat-tag">29 Đề Paper 4 (2021–2026)</span>
+      <span class="stat-tag">87 Câu Code Thực Chiến (2187 Marks)</span>
+      <span class="stat-tag">44 Bài Tập SGK (Ch 14–27)</span>
+    </div>
+  </header>
+
+  <h2 style="font-size:18px;color:#1e3a8a;margin-bottom:12px;">1. Hai Kho Luyện Code Python Chính (Full Coverage)</h2>
+  <div class="hub-grid">
+    <a class="hub-card" href="paper4_practice_bank.html" style="border-left:5px solid #059669;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="q-num">2021–2026</span><span class="q-marks">87 Câu • 2187 Marks</span></div>
+      <h3>🏆 Kho Đề Thi Thực Hành Paper 4 (29 Đề Chính Thức)</h3>
+      <p>Gom đủ 100% đề 9618/41–42–43 từ 2021 đến 2026: <strong>OOP (38)</strong>, <strong>ADTs (15)</strong>, <strong>Files &amp; Exceptions (9)</strong>, <strong>Arrays/Sort/Search (10)</strong>, <strong>Recursion (15)</strong> — kèm Python Mark Scheme thụt lề chuẩn.</p>
+      <span class="hub-cta">Vào làm 87 bài Paper 4 →</span>
+    </a>
+
+    <a class="hub-card" href="textbook_python_tasks.html" style="border-left:5px solid #2563eb;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="q-src">Hodder Textbook</span><span class="q-topic">44 Bài SGK</span></div>
+      <h3>📘 Bài Tập Thực Hành Code Python Theo SGK (Ch 14–27)</h3>
+      <p>Toàn bộ 40 Programming TASKs &amp; 5 bộ End-of-Chapter Exam Questions cho Ch 14 (Python Basics), Ch 23 (Algorithms &amp; ADTs), Ch 24 (Recursion), Ch 26 (Binary/Random Files &amp; Exceptions), Ch 27 (OOP).</p>
+      <span class="hub-cta">Mở bài tập SGK Python →</span>
+    </a>
+  </div>
+
+  <h2 style="font-size:18px;color:#1e3a8a;margin-bottom:12px;">2. Cẩm Nang Cú Pháp &amp; Đề Mẫu Có Sẵn File Starter/Solution (.py)</h2>
+  <div class="hub-grid">
+    <a class="hub-card" href="python_cheatsheet.html">
+      <h3>⚡ Python Cheatsheet Trọn Bộ 29 Chapters</h3>
+      <p>Tra cứu nhanh mọi cấu trúc Python tương đương Pseudocode Cambridge 9618, Big O, OOP và ADT.</p>
+      <span class="hub-cta">Mở Cheatsheet →</span>
+    </a>
+    <a class="hub-card" href="day_1_exercises.html">
+      <h3>🔥 30 Days of Python — Bài Tập Nền Tảng Day 1</h3>
+      <p>Chuỗi bài tập khởi động luyện tư duy biến, vòng lặp, danh sách và xử lý chuỗi Python.</p>
+      <span class="hub-cta">Mở Day 1 Exercises →</span>
+    </a>
+    <div class="hub-card">
+      <h3>📄 9618/41/O/N/22 Q1 — File &amp; Bubble Sort</h3>
+      <p>Đọc <code style="font-family:monospace;">IntegerData.txt</code>, đếm số lần xuất hiện và sắp xếp Bubble Sort chuẩn Paper 4.</p>
+      <div class="nav-links" style="margin-top:4px;">
+        <a class="pdf-link" href="cambridge_q1_starter.py" download>📥 Starter .py</a>
+        <a class="pdf-link" href="cambridge_q1_solution.py" target="_blank">✅ Solution .py</a>
+        <a class="pdf-link" href="IntegerData.txt" target="_blank">📄 Data .txt</a>
+      </div>
+    </div>
+    <div class="hub-card">
+      <h3>🧬 9618/41/O/N/22 Q2 — OOP Character Class</h3>
+      <p>Thiết kế Class Character, phương thức Getter/Setter, đổi tọa độ &amp; vòng lặp kiểm tra hợp lệ.</p>
+      <div class="nav-links" style="margin-top:4px;">
+        <a class="pdf-link" href="cambridge_q2_starter.py" download>📥 Starter .py</a>
+        <a class="pdf-link" href="cambridge_q2_solution.py" target="_blank">✅ Solution .py</a>
+      </div>
+    </div>
+    <div class="hub-card">
+      <h3>🛡️ Đề Thực Hành Log Analyzer &amp; Security</h3>
+      <p>Bài tập File I/O &amp; Dictionary phân tích <code style="font-family:monospace;">server_logs.txt</code> xuất báo cáo bảo mật.</p>
+      <div class="nav-links" style="margin-top:4px;">
+        <a class="pdf-link" href="procedural_starter.py" download>📥 Starter .py</a>
+        <a class="pdf-link" href="procedural_solution.py" target="_blank">✅ Solution .py</a>
+        <a class="pdf-link" href="server_logs.txt" target="_blank">📄 Logs .txt</a>
+      </div>
+    </div>
+    <div class="hub-card">
+      <h3>🏗️ OOP Fleet Management Capstone</h3>
+      <p>Dự án tổng hợp Encapsulation, Inheritance, <code style="font-family:monospace;">vehicles_input.txt</code> &amp; báo cáo kiểm định.</p>
+      <div class="nav-links" style="margin-top:4px;">
+        <a class="pdf-link" href="capstone_starter.py" download>📥 Starter .py</a>
+        <a class="pdf-link" href="capstone_solution.py" target="_blank">✅ Solution .py</a>
+        <a class="pdf-link" href="vehicles_input.txt" target="_blank">📄 Input .txt</a>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
