@@ -21,9 +21,20 @@ WORKSPACE = os.path.dirname(SCRIPT_DIR)
 sys.path.insert(0, SCRIPT_DIR)
 
 from chapters_meta import CHAPTERS, rev_filename, exam_filename
+from generate_p4_source_files import generate_all as generate_p4_sources
+from build_python_practice_hub import (
+    extract_p4_ms_with_indent,
+    classify_p4_topic,
+    extract_textbook_python_tasks,
+    build_txt_drawer_html,
+    format_p4_ms_html,
+    build_unified_skill_shell,
+)
 
 MASTER_JSON = os.path.join(WORKSPACE, "question_bank", "json", "question_bank_master.json")
 OUT_JSON = os.path.join(WORKSPACE, "question_bank", "json", "questions_by_chapter.json")
+SKILL_JS = os.path.join(WORKSPACE, "question_bank", "skill_bank_data.js")
+SKILL_META_JSON = os.path.join(WORKSPACE, "question_bank", "json", "python_practice_index.json")
 OUT_DIR = os.path.join(WORKSPACE, "exam", "by_chapter")
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -522,143 +533,6 @@ def format_ms_html(ms_entries: list) -> str:
     return '<div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>"
 
 
-EXAM_CSS = r'''
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-'''
-
 EXAM_JS = r'''
 let allMsVisible = false;
 let timerSec = 0;
@@ -696,6 +570,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {
@@ -789,7 +670,7 @@ def paper_gradient(paper: str) -> str:
     }[paper]
 
 
-def build_exam_html(idx: int, q_list: list):
+def build_exam_html(idx: int, q_list: list, txt_manifest: dict):
     ch = CHAPTERS[idx]
     cnum = ch["num"]
     total_q = len(q_list)
@@ -818,14 +699,20 @@ def build_exam_html(idx: int, q_list: list):
         ms_href = "../../" + url_for_root(q["ms_pdf"])
         diag_badge = f'<span class="q-diag">🖼️ Có bảng/sơ đồ gốc (p.{q["start_page"]})</span>' if q["has_diagram"] else ''
         q_body_html = format_q_text_html(q["text"])
-        ms_html = format_ms_html(q["ms_entries"])
+        ms_html = format_p4_ms_html(q["p4_ms_parts"]) if q["paper"] == 4 and q.get("p4_ms_parts") else format_ms_html(q["ms_entries"])
+        txt_badges, txt_drawer = ("", "")
+        txt_btn = ""
+        if q.get("txt_files"):
+            txt_badges, txt_drawer = build_txt_drawer_html(q["paper_id"], q["txt_files"], txt_manifest, path_prefix="../../python/")
+            txt_btn = f'<button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt ({len(q["txt_files"])})</button>'
+        ta_cls = "q-textarea code-dark" if q["paper"] == 4 else "q-textarea"
         cards_html.append(f'''<article class="q-card" data-year="{q['year']}" data-paper="P{q['paper']}" data-marks="{q['marks']}">
   <div class="q-head">
     <div class="q-badges">
       <span class="q-num">Câu {n}</span>
       <span class="q-src">{html_lib.escape(q['paper_id'])} • Q{q['qnum']} ({q['season_name']} {q['year']} • P{q['paper']}{q['variant']})</span>
       <span class="q-marks">[{q['marks']} marks]</span>
-      {diag_badge}
+      {diag_badge}{txt_badges}
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="{qp_href}" target="_blank">📄 QP PDF (p.{q['start_page']})</a>
@@ -836,12 +723,16 @@ def build_exam_html(idx: int, q_list: list):
     {q_body_html}
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="{html_lib.escape(qid)}" placeholder="Nhập bài làm của bạn cho {html_lib.escape(qid)} (tự động lưu cục bộ)..."></textarea>
+    <textarea class="{ta_cls}" data-qid="{html_lib.escape(qid)}" placeholder="Nhập bài làm của bạn cho {html_lib.escape(qid)} (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      {txt_btn}
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP {q['start_page']}–{q['end_page']} • {q['marks']} marks</span>
   </div>
+  {txt_drawer}
   <div class="ms-drawer">
     {ms_html}
   </div>
@@ -856,10 +747,8 @@ def build_exam_html(idx: int, q_list: list):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 {KATEX_HEAD}
-<style>
-{EXAM_CSS}
-</style>
 </head>
 <body>
 <div class="container">
@@ -920,10 +809,121 @@ setupAutosave({cnum});
     return out_path
 
 
+def export_skill_bank_and_hub(by_chapter: dict, txt_manifest: dict):
+    """Slice SQL, Pseudocode, and Python Paper 4 questions directly from by_chapter (zero duplicate PDF reads)."""
+    p4_list = []
+    for ch_num in (23, 24, 26, 27):
+        for q in by_chapter[ch_num]:
+            if q["paper"] == 4:
+                py_joined = "\n".join("\n".join(pt["python_code"]) for pt in q.get("p4_ms_parts", []))
+                p4_list.append({
+                    "paper_id": q["paper_id"],
+                    "year": q["year"],
+                    "season_name": q["season_name"],
+                    "paper": q["paper"],
+                    "variant": q["variant"],
+                    "qnum": q["qnum"],
+                    "start_page": q["start_page"],
+                    "end_page": q["end_page"],
+                    "marks": q["marks"],
+                    "topic": classify_p4_topic(q["text"], py_joined),
+                    "txt_files": q.get("txt_files", []),
+                    "qp_pdf": url_for_root(q["qp_pdf"]),
+                    "ms_pdf": url_for_root(q["ms_pdf"]),
+                    "text": q["text"],
+                    "ms_parts": q.get("p4_ms_parts", []),
+                })
+    p4_list.sort(key=lambda x: (-x["year"], x["paper_id"], x["qnum"]))
+
+    book_items = extract_textbook_python_tasks()
+    for it in book_items:
+        it["pdf_rel"] = url_for_root(it["pdf_rel"])
+        it["review_href"] = url_for_root(it["review_href"])
+        it["revision_href"] = url_for_root(it["revision_href"])
+
+    sql_list = []
+    for q in by_chapter[10]:
+        ms_txt = " ".join(" ".join(p["lines"]) for p in q["ms_entries"])
+        comb = q["text"] + "\n" + ms_txt
+        if re.search(r"\b(?:sql|select\s|create\s+table|insert\s+into|alter\s+table|update\s+\w+\s+set|delete\s+from|inner\s+join|group\s+by|order\s+by|ddl\b|dml\b)\b", comb, re.I):
+            has_ddl = bool(re.search(r"\b(?:create\s+table|alter\s+table|primary\s+key|foreign\s+key|create\s+database|ddl\b)\b", comb, re.I))
+            has_dml = bool(re.search(r"\b(?:select\b|insert\s+into|update\b|delete\b|inner\s+join|group\s+by|sum\(|count\(|dml\b)\b", comb, re.I))
+            skind = "BOTH" if (has_ddl and has_dml) else ("DDL" if has_ddl else "DML")
+            sql_list.append({
+                "paper_id": q["paper_id"],
+                "year": q["year"],
+                "season_name": q["season_name"],
+                "paper": q["paper"],
+                "variant": q["variant"],
+                "qnum": q["qnum"],
+                "start_page": q["start_page"],
+                "end_page": q["end_page"],
+                "marks": q["marks"],
+                "sql_kind": skind,
+                "qp_pdf": url_for_root(q["qp_pdf"]),
+                "ms_pdf": url_for_root(q["ms_pdf"]),
+                "text": q["text"],
+                "ms_entries": q["ms_entries"],
+            })
+
+    pseudo_list = []
+    for ch_num in (11, 12, 13, 14):
+        for q in by_chapter[ch_num]:
+            if q["paper"] == 2 and re.search(r"\b(?:pseudocode|algorithm|procedure|function|write\s+(?:the\s+|program\s+)?code|complete\s+the\s+pseudocode)\b", q["text"], re.I):
+                pseudo_list.append({
+                    "ch": ch_num,
+                    "paper_id": q["paper_id"],
+                    "year": q["year"],
+                    "season_name": q["season_name"],
+                    "paper": q["paper"],
+                    "variant": q["variant"],
+                    "qnum": q["qnum"],
+                    "start_page": q["start_page"],
+                    "end_page": q["end_page"],
+                    "marks": q["marks"],
+                    "qp_pdf": url_for_root(q["qp_pdf"]),
+                    "ms_pdf": url_for_root(q["ms_pdf"]),
+                    "text": q["text"],
+                    "ms_entries": q["ms_entries"],
+                })
+    pseudo_list.sort(key=lambda x: (-x["year"], x["ch"], x["paper_id"], x["qnum"]))
+
+    payload = {
+        "python_p4": p4_list,
+        "python_sgk": book_items,
+        "sql": sql_list,
+        "pseudocode": pseudo_list,
+        "txt_manifest": txt_manifest,
+    }
+    with open(SKILL_JS, "w", encoding="utf-8") as f:
+        f.write("window.SKILL_BANK_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n")
+
+    topic_counts = {}
+    for q in p4_list:
+        topic_counts[q["topic"]] = topic_counts.get(q["topic"], 0) + 1
+
+    summary = {
+        "python_p4_count": len(p4_list),
+        "python_p4_marks": sum(q["marks"] for q in p4_list),
+        "python_sgk_count": len(book_items),
+        "sql_count": len(sql_list),
+        "pseudocode_count": len(pseudo_list),
+        "source_txt_count": len(txt_manifest.get("files", {})),
+        "topic_counts": topic_counts,
+    }
+    with open(SKILL_META_JSON, "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2)
+
+    build_unified_skill_shell(summary)
+    print(f"Exported skill_bank_data.js & python/index.html: P4={len(p4_list)}, SGK={len(book_items)}, SQL={len(sql_list)}, Pseudo={len(pseudo_list)}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--stats-only", action="store_true", help="Parse, classify, and print stats without writing HTML files")
     args = parser.parse_args()
+
+    txt_manifest = generate_p4_sources()
 
     with open(MASTER_JSON, encoding="utf-8") as f:
         papers = json.load(f)
@@ -938,6 +938,7 @@ def main():
         qs = extract_qp_questions(qp_pdf)
         max_qn = max((q["qnum"] for q in qs), default=12)
         ms_map = extract_ms_questions(ms_pdf, max_qn)
+        p4_ms_map = extract_p4_ms_with_indent(ms_pdf, max_qn) if p["paper"] == 4 else {}
 
         for q in qs:
             total_q += 1
@@ -945,10 +946,10 @@ def main():
             if ms_entries:
                 matched_ms += 1
             if q["marks"] == 0 and ms_entries:
-                # fallback sum marks from ms
                 ms_mks = sum(int(x) for e in ms_entries for x in re.findall(r"\d+", e["marks"]))
                 q["marks"] = ms_mks
             ch_num = classify_question(p["paper"], q["text"], ms_entries)
+            txt_files = sorted(set(re.findall(r"\b[A-Za-z0-9_-]+\.txt\b", q["text"]))) if p["paper"] == 4 else []
             by_chapter[ch_num].append({
                 "paper_id": p["id"],
                 "year": p["year"],
@@ -964,6 +965,8 @@ def main():
                 "ms_pdf": p["ms_pdf"],
                 "text": q["text"],
                 "ms_entries": ms_entries,
+                "p4_ms_parts": p4_ms_map.get(q["qnum"], []),
+                "txt_files": txt_files,
             })
 
     # Cross-link Paper 1 Ch 06 Assembly coding / bit-manipulation / indirect-indexed questions into Ch 28 (Low-Level Programming)
@@ -1007,8 +1010,10 @@ def main():
     print(f"\nSaved chapter stats index to {os.path.relpath(OUT_JSON, WORKSPACE)}")
 
     for idx in range(len(CHAPTERS)):
-        build_exam_html(idx, by_chapter[CHAPTERS[idx]["num"]])
+        build_exam_html(idx, by_chapter[CHAPTERS[idx]["num"]], txt_manifest)
     print(f"Built {len(CHAPTERS)} Question-Bank Chapter Exams in exam/by_chapter/.")
+
+    export_skill_bank_and_hub(by_chapter, txt_manifest)
 
 
 if __name__ == "__main__":

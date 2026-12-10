@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -222,9 +85,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_31_Q8" placeholder="Nhập bài làm của bạn cho 9618_s26_31_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)(i)</td><td class="ms-ans">Text encrypted from plain text using an encryption algorithm // The result of<br>putting plain text through an encryption algorithm.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(a)(ii)</td><td class="ms-ans">A cryptographic/encryption key that can be obtained/used by anyone to send<br>encrypted messages. // A key that is part of a matched pair // An encryption key<br>known to all users // A decryption key obtained/used by anyone to decrypt<br>sender’s digital signature</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>4 The correct sequence of steps that is<br>MP1<br>The organisation generates a matched pair of encryption keys<br>important.<br>MP2<br>The organisation makes its public key available to the individual<br>MP3<br>The individual uses the public key to encrypt their message<br>MP4<br>… and sends this message to the organisation<br>MP5<br>The organisation decrypts the message using their private key<br>Alternative answer<br>One mark per mark point (Max 4)<br>MP6<br>The individual generates a matched pair of encryption keys<br>MP7<br>The individual sends their public key to the organisation<br>MP8<br>The individual uses their private key to encrypt their message<br>MP9<br>… and sends this message to the organisation<br>MP10<br>The organisation decrypts the message using the individual’s public key</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -252,9 +119,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_32_Q8" placeholder="Nhập bài làm của bạn cho 9618_s26_32_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–8 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>3 Candidates are asked to describe the<br>MP1 Symmetric key encryption uses only one key but asymmetric encryption<br>difference, so both key types need to be<br>uses two keys // Asymmetric public and private keys are a<br>included for each mark, where<br>mathematically linked pair, whereas symmetric uses the same key.<br>applicable.<br>MP2 Asymmetric key encryption uses one key to encrypt and the other key to<br>decrypt, whereas symmetric key encryption uses the same key for both.<br>MP3 Symmetric key encryption suffers from the key distribution problem,<br>which the matched pair of keys for asymmetric has resolved.<br>MP4 Asymmetric keys must be much larger/longer to achieve the same level<br>of security as symmetric key encryption.<br>MP5 Asymmetric key encryption allows verification of the sender, which<br>symmetric key encryption does not.</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>4 The correct sequence of steps that is<br>MP1 The organisation generates a matched pair of encryption keys<br>important.<br>MP2 The organisation makes its public key available to the group of people /<br>via its website<br>MP3 The organisation encrypts its message using its private key<br>MP4 … and sends it to the group of people<br>MP5 Anyone receiving the message can decrypt it using the organisation’s<br>public key<br>MP6 Therefore, verifying the sender // Providing non-repudiation.<br>Guidance</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -287,9 +158,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_33_Q8" placeholder="Nhập bài làm của bạn cho 9618_s26_33_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–9 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark per mark point for the purpose (Max 2)<br>MP1<br>To provide a more secure method of cryptography/encryption than<br>current methods // To provide a virtually unbreakable method of<br>encryption // To detect eavesdropping.<br>MP2<br>… using the laws of quantum physics rather than mathematical<br>formulae to generate keys.<br>MP3<br>To provide encryption that can be guaranteed for a longer period of<br>time than current methods.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark per benefit (Max 2)<br>MP1<br>Better security for internet communication<br>MP2<br>Can detect eavesdropping, enabling the receiver to request another<br>key<br>MP3<br>Virtually unhackable due to rapidly changing quantum states<br>MP4<br>Keys are non-duplicable // No-cloning theorem<br>One mark per drawback (Max 2)<br>MP5<br>Currently can only be used over relatively short distances<br>MP6<br>Very expensive to implement initially due to costs of installation /<br>hardware / implementation // Requires a dedicated line and specialist<br>hardware<br>MP7<br>The technology to fully implement quantum cryptography is not<br>currently/readily available<br>MP8<br>Photon polarization might be impacted in the travelling medium // It is<br>possible for the polarisation of the light to be altered while travelling<br>down fibre optic cables<br>MP9<br>Due to the inherent security system generated by quantum<br>cryptography, terrorists and other criminals can use the technology to<br>hide their activities from government law enforcement</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -325,9 +200,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_31_Q9" placeholder="Nhập bài làm của bạn cho 9618_s25_31_Q9 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>MP1<br>Ensure security/privacy when using the internet<br>MP2<br>Data encryption<br>MP3<br>Identification / authentication of client and server</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark for each mark point (Max 2)<br>MP1<br>When transmitting authentication data e.g. passwords, session cookies<br>MP2<br>When transmitting data that must be protected from modification on its way to or from a server e.g. user input, or<br>results from the server<br>MP3<br>When transmitting data classified as non-public.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -359,9 +238,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_32_Q10" placeholder="Nhập bài làm của bạn cho 9618_s25_32_Q10 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10</td><td class="ms-ans">One mark for identifying a protocol and one mark for stating its purpose<br>MP1<br>Handshake protocol<br>MP2<br>To establish a secure and reliable connection between two devices,<br>systems or networks // Permits the web server and client to authenticate each<br>other to make use of encryption algorithms<br>MP3<br>Record protocol<br>MP4<br>Provides a secure and reliable way to send and receive data over a<br>network // To exchange records between the client and server // Responsible<br>for securing application data end ensuring its integrity and authenticity during<br>transmission // Encrypts and authenticates data exchanged between a client<br>and a server // Deals with the format for data transmission.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -387,9 +270,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_33_Q7" placeholder="Nhập bài làm của bạn cho 9618_s25_33_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–8 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7</td><td class="ms-ans">One mark for each correct marking point (Max 4)<br>MP1<br>An SSL/TLS connection is initiated by an application/client.<br>MP2<br>Every new session begins with a handshake as defined by the SSL/TLS protocols.<br>MP3<br>The client requests the digital certificate from the server // The server sends the digital certificate to the client.<br>MP4<br>The client verifies the server’s digital certificate<br>MP5<br>… and obtains the server’s public key.<br>MP6<br>The encryption algorithms are agreed. // The symmetric session keys are generated/defined.<br>MP7<br>A secure session is established between client and server.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -420,9 +307,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_31_Q5" placeholder="Nhập bài làm của bạn cho 9618_w25_31_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">Two from:<br>•<br>Name of certificate holder // Subject<br>•<br>Serial number<br>•<br>Version number<br>•<br>Expiration date // Start date // Validity (not before/not after)<br>•<br>Certificate holder’s public key // Subject public key<br>•<br>Subject digital signature<br>•<br>Certificate Issuer // Digital signature of CA</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>A digital certificate provides a public key<br>MP2<br>… which validates the private key used to create the digital signature<br>MP3<br>It makes a digital signature virtually impossible to spoof // Provides evidence of<br>signer identity that the document was not altered and the signatures are valid<br>MP4<br>Non repudiation.<br>Guidance<br>One mark for working, (all four columns P, Q, R and S)</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -452,9 +343,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_32_Q7" placeholder="Nhập bài làm của bạn cho 9618_w25_32_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One from<br>Symmetric (cryptography / encryption)<br>Quantum (cryptography)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>The two keys held by the organisation are a private key and a public key<br>MP2<br>The organisation makes the public key available to anyone who wishes to send them secure transmissions // The<br>sender obtains the organisation’s public key<br>MP3<br>The sender uses the organisation’s public key to encrypt the message / plain text // The sender uses the<br>organisation’s public key to turn the message into cipher text<br>MP4<br>The organisation uses its private key to decrypt the message.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -480,9 +375,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_33_Q9" placeholder="Nhập bài làm của bạn cho 9618_w25_33_Q9 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–8 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>the company generates a public and private key pair locally using a<br>web browser and an RSA key generator tool, which may be part of<br>the CA’s web page<br>MP2<br>the company requests a digital certificate from a Certificate<br>Authority (CA)<br>MP3<br>the CA responds with its public key and digital certificate,<br>MP4<br>… signed with its private key<br>MP5<br>the company gathers authentication information e.g. its public key<br>MP6<br>… and sends it to the CA signed with the company’s private key and<br>encrypted with the CA’s public key<br>MP7<br>the CA verifies the received information and generates/issues the<br>digital certificate.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -509,9 +408,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_31_Q7" placeholder="Nhập bài làm của bạn cho 9618_s24_31_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark per point (max 3)<br>MP1<br>A digital certificate is an electronic/online document.<br>MP2<br>used to authenticate/prove the identity of a website/the online identity of an individual/organisation<br>MP3<br>typically issued by a CA<br>MP4<br>For example: it contains information identifying a website owner/individual and a public key</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark per point (max 2)<br>MP1<br>The digital certificate provides the public key<br>MP2<br>… that can be used to validate the private key associated with the organisation/website/digital signature</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -538,9 +441,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_32_Q4" placeholder="Nhập bài làm của bạn cho 9618_s24_32_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>Sheila’s computer uses an algorithm to generate a matching pair of keys private and public<br>MP2<br>Sheila’s computer sends Fred’s computer Sheila’s public key // Fred‘s computer acquires Sheila’s public key<br>MP3<br>Fred’s computer encrypts the document/plain text using Sheila’s public key to create cipher text<br>MP4<br>Fred’s computer sends the cipher text to Sheila’s computer The cipher text can only be decrypted using Sheila’s<br>private key // Sheila’s computer uses Sheila’s private key to decrypt the cipher text.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -567,9 +474,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_33_Q7" placeholder="Nhập bài làm của bạn cho 9618_s24_33_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark per point (max 3)<br>MP1<br>A digital certificate is an electronic/online document.<br>MP2<br>used to authenticate/prove the identity of a website/the online identity of an individual/organisation<br>MP3<br>typically issued by a CA<br>MP4<br>For example: it contains information identifying a website owner/individual and a public key</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark per point (max 2)<br>MP1<br>The digital certificate provides the public key<br>MP2<br>… that can be used to validate the private key associated with the organisation/website/digital signature</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -608,9 +519,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_31_Q3" placeholder="Nhập bài làm của bạn cho 9618_s23_31_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark for each correct hash value (Max 2)<br>Record key<br>Hash value<br>1030<br>1<br>1050<br>0<br>1025<br>2</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1 A collision occurs when the record key doesn’t match the stored record<br>key<br>MP2 … this means the determined storage location has already been used<br>for another record.<br>If the record is to be stored<br>MP3 Search the file linearly<br>MP4 … to find the next available storage space (closed hash)<br>MP5 Search the overflow area linearly<br>MP6 … to find next available storage space (open hash)<br>If the record is to be found<br>MP7 … search the overflow area linearly (open hash) until the matching<br>record key is found<br>MP8 … search linearly from where you are (closed hash) until the matching<br>record key is found<br>MP9 If not found record is not in file</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -644,9 +559,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_31_Q9" placeholder="Nhập bài làm của bạn cho 9618_s23_31_Q9 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 To provide better security<br>MP2 … by using two different keys / a public key and a private key<br>MP3 One of the keys is used to encrypt the message<br>MP4 … the matching key is used to decrypt the message.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark per benefit (Max 2)<br>MP1 Provides security based on laws of physics rather than mathematical<br>algorithms, so more secure.<br>MP2 To protect the security of data transmitted over fibre optic cables.<br>MP3 Virtually unhackable.<br>MP4 The performance of quantum cryptography is continuously improved,<br>making it suitable for most valuable government/industrial secrets.<br>MP5 Longer keys can be used<br>MP6 Eavesdropping can be detected<br>One mark per drawback (Max 2)<br>MP1 Lacks many vital features such as digital signature, certified mail, etc.<br>MP2 High cost of purchasing / maintaining equipment required.<br>MP3 Currently only works over relatively short distances.<br>MP4 Error rates are relatively high as technology is still being developed.<br>MP5 Polarisation of light can change during transmission.<br>MP6 Allows criminals and terrorists to hide their communications.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -683,9 +602,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_32_Q2" placeholder="Nhập bài làm của bạn cho 9618_s23_32_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>records are stored in a particular order<br>MP2<br>the order is determined based on the value in a key field<br>MP3<br>records are accessed one after the other<br>MP4<br>records can be found by searching from the beginning of the file,<br>record by record,<br>MP5<br>… until the required record is found or key field value is exceeded.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark for each correct hash value (Max 2)<br>Record key<br>Hash value<br>3003<br>3<br>1029<br>4<br>7630<br>0</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -714,9 +637,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_32_Q5" placeholder="Nhập bài làm của bạn cho 9618_s23_32_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>to produce a virtually unbreakable encryption system / send<br>virtually un-hackable secure messages …<br>MP2<br>…using the laws / principles of quantum mechanics / properties of<br>photons<br>MP3<br>detects eavesdropping …<br>MP4<br>…because the properties of photons change<br>MP5<br>to protect security of data transmitted over fibre optic cables<br>MP6<br>to enable the use of longer keys.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Symmetric cryptography uses a single key to encrypt and decrypt<br>messages, Asymmetric cryptography uses two.<br>MP2<br>The symmetric key is shared, whereas with asymmetric, only the<br>public key is shared (and the private key isn’t).<br>MP3<br>… the risk of compromise is higher with symmetric encryption and<br>asymmetric encryption is more secure.<br>MP4<br>Symmetric cryptography is a simple process that can be carried out<br>quickly, but asymmetric is much more complex, so slower.<br>MP5<br>The length of the keys in symmetric encryption are (usually) shorter<br>than those for asymmetric (128/256 bits v 2048 bits).</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -755,9 +682,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_33_Q3" placeholder="Nhập bài làm của bạn cho 9618_s23_33_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark for each correct hash value (Max 2)<br>Record key<br>Hash value<br>1030<br>1<br>1050<br>0<br>1025<br>2</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1 A collision occurs when the record key doesn’t match the stored record<br>key<br>MP2 … this means the determined storage location has already been used<br>for another record.<br>If the record is to be stored<br>MP3 Search the file linearly<br>MP4 … to find the next available storage space (closed hash)<br>MP5 Search the overflow area linearly<br>MP6 … to find next available storage space (open hash)<br>If the record is to be found<br>MP7 … search the overflow area linearly (open hash) until the matching<br>record key is found<br>MP8 … search linearly from where you are (closed hash) until the matching<br>record key is found<br>MP9 If not found record is not in file</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -791,9 +722,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_33_Q9" placeholder="Nhập bài làm của bạn cho 9618_s23_33_Q9 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 To provide better security<br>MP2 … by using two different keys / a public key and a private key<br>MP3 One of the keys is used to encrypt the message<br>MP4 … the matching key is used to decrypt the message.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark per benefit (Max 2)<br>MP1 Provides security based on laws of physics rather than mathematical<br>algorithms, so more secure.<br>MP2 To protect the security of data transmitted over fibre optic cables.<br>MP3 Virtually unhackable.<br>MP4 The performance of quantum cryptography is continuously improved,<br>making it suitable for most valuable government/industrial secrets.<br>MP5 Longer keys can be used<br>MP6 Eavesdropping can be detected<br>One mark per drawback (Max 2)<br>MP1 Lacks many vital features such as digital signature, certified mail, etc.<br>MP2 High cost of purchasing / maintaining equipment required.<br>MP3 Currently only works over relatively short distances.<br>MP4 Error rates are relatively high as technology is still being developed.<br>MP5 Polarisation of light can change during transmission.<br>MP6 Allows criminals and terrorists to hide their communications.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -823,9 +758,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_31_Q6" placeholder="Nhập bài làm của bạn cho 9618_w22_31_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for each correct point (Max 2)<br>•<br>A private key is the unpublished/secret key/never transmitted anywhere.<br>•<br>It has a matching public key<br>•<br>It is used to decrypt data that was encrypted with its matching public key.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for each correct point (Max 2)<br>•<br>The message to be sent is encrypted using the recipient’s public key. // The message to be sent is encrypted using<br>the sender’s private key.<br>•<br>The message is decrypted using the recipient’s private key. // The message is decrypted using the sender’s public<br>key.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">One mark for each correct point (Max 4)<br>•<br>The message together with the digital signature is decrypted using the receiver’s private key<br>•<br>The digital signature received is decrypted with the sender’s public key to recover the message digest sent<br>•<br>The decrypted message received is hashed with the agreed hashing algorithm to reproduce the message digest of the<br>message received<br>•<br>The two message digests are compared<br>•<br>… if both digests are the same the message has not been altered // if they are different the message has been<br>altered.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -852,9 +791,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_32_Q6" placeholder="Nhập bài làm của bạn cho 9618_w22_32_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–6 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for each point<br>•<br>Symmetric encryption uses a single key and asymmetric encryption uses a pair of keys.<br>•<br>The symmetric single key is used by all, whereas only one of the keys for asymmetric encryption is available to<br>everyone / one of the asymmetric encryption keys needs to be kept secret.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for each point (Max 4)<br>•<br>The organisation requests a certificate from a Certificate Authority (CA)<br>•<br>The organisation may send their public key to CA<br>•<br>The organisation gathers all the information required by the CA in order to obtain their certificate, which includes<br>information to prove their identity<br>•<br>The CA verifies the organisation’s identity<br>•<br>The CA generates / issues the certificate including the organisation’s public key (and other information).</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -884,9 +827,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_33_Q6" placeholder="Nhập bài làm của bạn cho 9618_w22_33_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for each correct point (Max 2)<br>•<br>A private key is the unpublished/secret key/never transmitted anywhere.<br>•<br>It has a matching public key<br>•<br>It is used to decrypt data that was encrypted with its matching public key.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for each correct point (Max 2)<br>•<br>The message to be sent is encrypted using the recipient’s public key. // The message to be sent is encrypted using<br>the sender’s private key.<br>•<br>The message is decrypted using the recipient’s private key. // The message is decrypted using the sender’s public<br>key.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">One mark for each correct point (Max 4)<br>•<br>The message together with the digital signature is decrypted using the receiver’s private key<br>•<br>The digital signature received is decrypted with the sender’s public key to recover the message digest sent<br>•<br>The decrypted message received is hashed with the agreed hashing algorithm to reproduce the message digest of the<br>message received<br>•<br>The two message digests are compared<br>•<br>… if both digests are the same the message has not been altered // if they are different the message has been<br>altered.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -914,9 +861,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_31_Q8" placeholder="Nhập bài làm của bạn cho 9618_w21_31_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>The SSL and TLS protocols provide communications security over the<br>internet / network<br>•<br>… they provide encryption<br>•<br>They enable two parties to identify and authenticate each other<br>•<br>… and communicate with confidentiality and integrity.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark for each correct marking point (Max 4)<br>•<br>An SSL/TLS connection is initiated by an application<br>•<br>… which becomes the client<br>•<br>The application which receives the connection becomes the server<br>•<br>Every new session begins with a handshake (as defined by the<br>(SSL/TLS) protocols)<br>•<br>The client requests the digital certificate from the server // the server<br>sends the digital certificate to the client<br>•<br>The client verifies the server’s digital certificate<br>•<br>…and obtains the server’s public key<br>•<br>The encryption algorithms are agreed<br>•<br>The symmetric<br>•<br>… session keys are generated / defined</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -944,9 +895,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_32_Q8" placeholder="Nhập bài làm của bạn cho 9618_w21_32_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>The SSL and TLS protocols provide communications security over the<br>internet / network<br>•<br>… they provide encryption<br>•<br>They enable two parties to identify and authenticate each other<br>•<br>… and communicate with confidentiality and integrity.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">One mark for each correct marking point (Max 4)<br>•<br>An SSL/TLS connection is initiated by an application<br>•<br>… which becomes the client<br>•<br>The application which receives the connection becomes the server<br>•<br>Every new session begins with a handshake (as defined by the<br>(SSL/TLS) protocols)<br>•<br>The client requests the digital certificate from the server // the server<br>sends the digital certificate to the client<br>•<br>The client verifies the server’s digital certificate<br>•<br>…and obtains the server’s public key<br>•<br>The encryption algorithms are agreed<br>•<br>The symmetric<br>•<br>… session keys are generated / defined</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1004,6 +959,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

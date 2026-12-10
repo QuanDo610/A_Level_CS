@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -350,14 +213,68 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_s26_43_Q3" placeholder="Nhập bài làm của bạn cho 9618_s26_43_Q3 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_s26_43_Q3" placeholder="Nhập bài làm của bạn cho 9618_s26_43_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–16 • 25 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark each<br>•<br>Global array with space for 100  3 elements …<br>•<br>… all initialised to –1<br>•<br>TreeRootPointer to –1 and FirstFreeNodePointer initialised to 0<br>Example program code<br>Python<br>for x in range(100):<br>BinaryTree.append([-1,-1,-1])<br>TreeRootPointer = -1<br>FirstFreeNodePointer = 0<br>VB.NET<br>Dim BinaryTree(100, 3) As Integer<br>Dim FirstFreeNodePointer As Integer<br>Dim TreeRootPointer As Integer<br>Sub Main()<br>For x = 0 To 99<br>BinaryTree(x, 0) = -1<br>BinaryTree(x, 1) = -1<br>BinaryTree(x, 2) = -1<br>Next<br>TreeRootPointer = -1<br>FirstFreeNodePointer = 0<br>End Sub<br>Java<br>for(Integer x = 0; x &lt; 100; x++){<br>BinaryTree[x][0] = -1;<br>BinaryTree[x][1] = -1;<br>BinaryTree[x][2] = -1;<br>}<br>TreeRootPointer = -1;<br>FirstFreeNodePointer = 0;</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark each to max 7<br>•<br>Procedure header (and end) take integer parameter and incrementing FirstFreeNodePointer<br>•<br>Checking if tree is empty, storing in first element and updating root pointer<br>•<br>Checking if the tree is full and outputting message<br>•<br>(if not full) stores the data in FirstFreeNodePointer with parameter (and pointers –1)<br>•<br>Comparing to root pointer …<br>•<br>… repeating with left pointer if less than<br>•<br>… repeating with right pointer if greater than<br>•<br>… repeating until leaf node found …<br>•<br>… updating correct parent node pointer to new node<br>Example program code<br>Python<br>def AddNode(NodeData):<br>global FirstFreeNodePointer<br>global TreeRootPointer<br>if FirstFreeNodePointer &lt;= 99:<br>BinaryTree[FirstFreeNodePointer][0] = -1<br>BinaryTree[FirstFreeNodePointer][1] = NodeData<br>BinaryTree[FirstFreeNodePointer][2] = -1<br>if TreeRootPointer == -1:<br>TreeRootPointer = 0<br>else:<br>Placed = False<br>CurrentNode = TreeRootPointer<br>while Placed == False:<br>if NodeData &lt; BinaryTree[CurrentNode][1]:<br>if BinaryTree[CurrentNode][0] == -1:<br>BinaryTree[CurrentNode][0] = FirstFreeNodePointer<br>Placed = True<br>else:<br>CurrentNode = BinaryTree[CurrentNode][0]<br>else:<br>if BinaryTree[CurrentNode][2] == -1:<br>BinaryTree[CurrentNode][2] = FirstFreeNodePointer<br>Placed = True<br>else:<br>CurrentNode = BinaryTree[CurrentNode][2]<br>FirstFreeNodePointer = FirstFreeNodePointer + 1<br>else:<br>print(&quot;The tree is full&quot;)<br>VB.NET<br>Sub AddNode(NodeData)<br>If FirstFreeNodePointer &lt;= 99 Then<br>BinaryTree(FirstFreeNodePointer, 0) = -1<br>BinaryTree(FirstFreeNodePointer, 1) = NodeData<br>BinaryTree(FirstFreeNodePointer, 2) = -1<br>If (TreeRootPointer = -1) Then<br>TreeRootPointer = 0<br>Else<br>Dim Placed As Boolean = False<br>Dim CurrentNode As Integer = TreeRootPointer<br>While (Placed = False)<br>If (NodeData &lt; BinaryTree(CurrentNode, 1)) Then<br>If (BinaryTree(CurrentNode, 0) = -1) Then<br>BinaryTree(CurrentNode, 0) = FirstFreeNodePointer<br>Placed = True<br>Else<br>CurrentNode = BinaryTree(CurrentNode, 0)<br>End If<br>Else<br>If (BinaryTree(CurrentNode, 2) = -1) Then<br>BinaryTree(CurrentNode, 2) = FirstFreeNodePointer<br>Placed = True<br>Else<br>CurrentNode = BinaryTree(CurrentNode, 2)<br>End If<br>End If<br>End While<br>End If<br>FirstFreeNodePointer = FirstFreeNodePointer + 1<br>Else<br>Console.WriteLine(&quot;The tree is full&quot;)<br>End If<br>End Sub<br>Java<br>public static void AddNode(Integer NodeData){<br>if(FirstFreeNodePointer &lt;= 99){<br>BinaryTree[FirstFreeNodePointer][0] = -1;<br>BinaryTree[FirstFreeNodePointer][1] = NodeData;<br>BinaryTree[FirstFreeNodePointer][2] = -1;<br>if(TreeRootPointer == -1){<br>TreeRootPointer = 0;<br>}else{<br>boolean Placed = false;<br>Integer CurrentNode = TreeRootPointer;<br>while(Placed == false){<br>if(NodeData &lt; BinaryTree[CurrentNode][1]){<br>if(BinaryTree[CurrentNode][0] == -1){<br>BinaryTree[CurrentNode][0] = FirstFreeNodePointer;<br>Placed = true;<br>}else{<br>CurrentNode = BinaryTree[CurrentNode][0];<br>}<br>}else{<br>if(BinaryTree[CurrentNode][2] == -1){<br>BinaryTree[CurrentNode][2] = FirstFreeNodePointer;<br>Placed = true;<br>}else{<br>CurrentNode = BinaryTree[CurrentNode][2];<br>}<br>}<br>}<br>}<br>FirstFreeNodePointer= FirstFreeNodePointer + 1;<br>}else{<br>System.out.println(&quot;The tree is full&quot;);<br>}<br>}</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark each<br>•<br>Procedure header (and end) looping 10 times<br>•<br>Outputting array data in correct format<br>Example program code<br>Python<br>def OutputArray():<br>for x in range(10):<br>print(BinaryTree[x][0], &quot;    &quot;, BinaryTree[x][1], &quot;    &quot;, BinaryTree[x][2])<br>VB.NET<br>Sub OutputArray()<br>For x = 0 To 9<br>Console.WriteLine(BinaryTree(x, 0) &amp; &quot;    &quot; &amp; BinaryTree(x, 1) &amp; &quot;    &quot; &amp; BinaryTree(x, 2))<br>Next<br>End Sub<br>Java<br>public static void OutputArray(){<br>for(Integer x = 0; x &lt; 10; x++){<br>System.out.println(BinaryTree[x][0] + &quot;    &quot; + BinaryTree[x][1] + &quot;    &quot; + BinaryTree[x][2]);<br>}<br>}</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(d)(i)</td><td class="ms-ans">1 mark each<br>•<br>Taking 10 numbers as input  …<br>•<br>… calling AddNode() with each value<br>•<br>Calling OutputArray()<br>Example program code<br>Python<br>for x in range(10):<br>AddNode(int(input(&quot;Enter a number &quot;)))<br>OutputArray()<br>VB.NET<br>For x = 0 To 9<br>Console.WriteLine(&quot;Enter a number&quot;)<br>AddNode(Console.ReadLine())<br>Next<br>OutputArray()<br>Java<br>for(Integer x = 0; x &lt; 10; x++){<br>System.out.println(&quot;Enter a number &quot;);<br>AddNode(Integer.parseInt(scanner.nextLine()));<br>}<br>OutputArray();</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(d)(ii)</td><td class="ms-ans">1 mark for screenshot show array contents<br>e.g.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(e)(i)</td><td class="ms-ans">1 mark each<br>•<br>Recursive procedure InOrder() header and end with parameter<br>•<br>Checking if left pointer is null …<br>•<br>… if not, recursive call with left pointer<br>•<br>Outputting data at parameter<br>•<br>Checking if right pointer is null …<br>•<br>… if not, recursive call with right pointer<br>•<br>Correct order<br>Example program code<br>Python<br>def InOrder(TheRoot):<br>if(BinaryTree[TheRoot][0] != -1):<br>InOrder(BinaryTree[TheRoot][0])<br>print(BinaryTree[TheRoot][1])<br>if(BinaryTree[TheRoot][2] != -1):<br>InOrder(BinaryTree[TheRoot][2])<br>VB.NET<br>Sub InOrder(TheRoot)<br>If (BinaryTree(TheRoot, 0) &lt;&gt; -1) Then<br>InOrder(BinaryTree(TheRoot, 0))<br>End If<br>Console.WriteLine(BinaryTree(TheRoot, 1))<br>If (BinaryTree(TheRoot, 2) &lt;&gt; -1) Then<br>InOrder(BinaryTree(TheRoot, 2))<br>End If<br>End Sub<br>Java<br>public static void InOrder(Integer TheRoot){<br>if(BinaryTree[TheRoot][0] != -1){<br>InOrder(BinaryTree[TheRoot][0]);<br>}<br>System.out.println(BinaryTree[TheRoot][1]);<br>if(BinaryTree[TheRoot][2] != -1){<br>InOrder(BinaryTree[TheRoot][2]);<br>}<br>}</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">3(e)(ii)</td><td class="ms-ans">1 mark for calling InOrder() with root pointer<br>Example program code<br>Python<br>InOrder(TreeRootPointer)<br>VB.NET<br>InOrder(TreeRootPointer)<br>Java<br>InOrder(TreeRootPointer);</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(e)(iii)</td><td class="ms-ans">1 mark for screenshot showing data input and output in correct order<br>e.g.</td><td class="ms-mk">1</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 3(a)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Global array with space for 100  3 elements …<br>•<br>… all initialised to –1<br>•<br>TreeRootPointer to –1 and FirstFreeNodePointer initialised to 0<br>Example program code</div><pre class="py-ms-code">for x in range(100):
+    BinaryTree.append([-1,-1,-1])
+TreeRootPointer = -1
+FirstFreeNodePointer = 0</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)</span><span>[7 marks]</span></div><div class="ms-crit">1 mark each to max 7<br>•<br>Procedure header (and end) take integer parameter and incrementing FirstFreeNodePointer<br>•<br>Checking if tree is empty, storing in first element and updating root pointer<br>•<br>Checking if the tree is full and outputting message<br>•<br>(if not full) stores the data in FirstFreeNodePointer with parameter (and pointers –1)<br>•<br>Comparing to root pointer …<br>•<br>… repeating with left pointer if less than<br>•<br>… repeating with right pointer if greater than<br>•<br>… repeating until leaf node found …<br>•<br>… updating correct parent node pointer to new node<br>Question<br>Answer<br>Marks<br>Guidance<br>Example program code</div><pre class="py-ms-code">def AddNode(NodeData):
+    global FirstFreeNodePointer
+    global TreeRootPointer
+    if FirstFreeNodePointer &lt;= 99:
+        BinaryTree[FirstFreeNodePointer][0] = -1
+        BinaryTree[FirstFreeNodePointer][1] = NodeData
+        BinaryTree[FirstFreeNodePointer][2] = -1
+        if TreeRootPointer == -1:
+            TreeRootPointer = 0
+        else:
+            Placed = False
+            CurrentNode = TreeRootPointer
+            while Placed == False:
+                if NodeData &lt; BinaryTree[CurrentNode][1]:
+                    if BinaryTree[CurrentNode][0] == -1:
+                        BinaryTree[CurrentNode][0] = FirstFreeNodePointer
+                        Placed = True
+                    else:
+                        CurrentNode = BinaryTree[CurrentNode][0]
+                else:
+                    if BinaryTree[CurrentNode][2] == -1:
+                        BinaryTree[CurrentNode][2] = FirstFreeNodePointer
+                        Placed = True
+                    else:
+                        CurrentNode = BinaryTree[CurrentNode][2]
+        FirstFreeNodePointer = FirstFreeNodePointer + 1
+    else:
+        print(&quot;The tree is full&quot;)
+Question
+                        Answer
+                        Marks
+                        Guidance</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(c)</span><span>[2 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Procedure header (and end) looping 10 times<br>•<br>Outputting array data in correct format<br>Example program code</div><pre class="py-ms-code">def OutputArray():
+    for x in range(10):
+        print(BinaryTree[x][0], &quot;    &quot;, BinaryTree[x][1], &quot;    &quot;, BinaryTree[x][2])</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(d)(i)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Taking 10 numbers as input  …<br>•<br>… calling AddNode() with each value<br>•<br>Calling OutputArray()<br>Example program code</div><pre class="py-ms-code">for x in range(10):
+    AddNode(int(input(&quot;Enter a number &quot;)))
+OutputArray()</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(d)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for screenshot show array contents<br>e.g.<br>Question<br>Answer<br>Marks<br>Guidance</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(e)(i)</span><span>[7 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Recursive procedure InOrder() header and end with parameter<br>•<br>Checking if left pointer is null …<br>•<br>… if not, recursive call with left pointer<br>•<br>Outputting data at parameter<br>•<br>Checking if right pointer is null …<br>•<br>… if not, recursive call with right pointer<br>•<br>Correct order<br>Question<br>Answer<br>Marks<br>Guidance<br>Example program code</div><pre class="py-ms-code">def InOrder(TheRoot):
+    if(BinaryTree[TheRoot][0] != -1):
+        InOrder(BinaryTree[TheRoot][0])
+    print(BinaryTree[TheRoot][1])
+    if(BinaryTree[TheRoot][2] != -1):
+        InOrder(BinaryTree[TheRoot][2])</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(e)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for calling InOrder() with root pointer<br>Example program code</div><pre class="py-ms-code">InOrder(TreeRootPointer)</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(e)(iii)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for screenshot showing data input and output in correct order<br>e.g.</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article><article class="q-card" data-year="2025" data-paper="P3" data-marks="7">
   <div class="q-head">
@@ -402,9 +319,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_31_Q4" placeholder="Nhập bài làm của bạn cho 9618_s25_31_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark per mark point<br>MP1<br>Any two nodes added correctly with correct data (6, 15, 41, 66) and arrows<br>MP2<br>Remaining two nodes added with correct data (6, 15, 41, 66) and all nodes with connecting arrows starting from<br>pointer boxes<br>MP3<br>Correct null pointers (-1) added throughout<br>MP4<br>… with no entries in other pointer boxes and all nodes correctly positioned and connected<br>Root pointer<br>Left pointer    Data   Right pointer<br>36<br>-1<br>40<br>12<br>-1<br>3<br>-1<br>15<br>-1<br>-1<br>41<br>-1<br>6<br>-1<br>-1<br>66<br>-1</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark per mark point<br>MP1<br>A technique used to solve problems using a function/procedure/subroutine that calls itself (general case)<br>MP2<br>… until the terminating condition / base case is achieved, when no further recursive calls are made</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">One mark<br>•<br>Stack</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -453,9 +374,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_32_Q11" placeholder="Nhập bài làm của bạn cho 9618_s25_32_Q11 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark per mark point<br>MP1<br>Any two nodes added correctly with correct data (Aa, Mm, Ss, Xx)<br>MP2<br>Remaining two nodes added with correct data (Aa, Mm, Ss, Xx) and<br>all nodes with connecting arrows starting from correct pointer boxes<br>MP3<br>Correct null pointers (0) added throughout<br>MP4<br>… with no entries in other pointer boxes and all nodes correctly<br>positioned and connected.<br>Root pointer<br>Pp<br>Gg<br>0<br>Rr<br>0<br>Ss<br>0<br>Kk<br>0<br>Aa<br>0<br>0<br>Mm<br>0<br>0<br>Xx<br>0</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans">One mark for feature and one mark for example (Max 2)<br>•<br>Recursion is beneficial for algorithms when a problem naturally breaks<br>down into smaller versions of itself.<br>•<br>… such as calculating a factorial / mathematical series / Fibonacci /<br>compound interest / tree traversal / evaluation of RPN expressions.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -508,9 +433,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_s25_33_Q13" placeholder="Nhập bài làm của bạn cho 9618_s25_33_Q13 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 16–16 • 114 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">13</td><td class="ms-ans">One mark for each marking point<br>MP1<br>Correct Index and Target columns<br>MP2<br>Correct Numbers[5] column<br>MP3<br>Correct Numbers[6] and Numbers[7] columns<br>MP4<br>Correct Numbers[8] column and no incorrect data added to any other of columns [1, 2, 3, 4, 9, 10]<br>Numbers<br>Index<br>Target<br>[1]<br>[2]<br>[3]<br>[4]<br>[5]<br>[6]<br>[7]<br>[8]<br>[9]<br>[10]<br>1<br>15<br>2<br>3<br>7<br>11<br>15<br>17<br>19<br>23<br>0<br>0<br>2<br>3<br>4<br>5<br>17<br>6<br>19<br>7<br>23<br>8<br>0<br>9</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -591,9 +520,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_w25_31_Q9" placeholder="Nhập bài làm của bạn cho 9618_w25_31_Q9 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)(i)</td><td class="ms-ans">One mark for each correctly completed line (Max 5)<br>FUNCTION Pop() RETURNS STRING<br>DECLARE DataItem : STRING<br>DataItem  &quot;&quot;<br>IF Top &gt; –1 // Top &gt;= Base THEN<br>DataItem  StackArray[Top]<br>Top  Top – 1<br>ELSE<br>DataItem  &quot;You cannot remove data; the stack is empty&quot;<br>ENDIF<br>RETURN DataItem // StackArray[Top + 1]<br>ENDFUNCTION</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">9(a)(ii)</td><td class="ms-ans">OUTPUT &quot;The data removed from the stack is &quot;, Pop()</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>A recursive algorithm must call itself / have a general case<br>MP2<br>It must have a base case / have a stopping condition<br>MP3<br>It must change its state and move towards the base case<br>Guidance</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -661,9 +594,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_w25_32_Q12" placeholder="Nhập bài làm của bạn cho 9618_w25_32_Q12 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">12(a)(i)</td><td class="ms-ans">One mark for each correctly completed line (Max 4)<br>PROCEDURE Push(NewData : STRING)<br>IF Top &lt; Max – 1 THEN<br>Top  Top + 1<br>StackArray[Top]  NewData<br>ELSE<br>OUTPUT &quot;Stack full; new data cannot be added&quot;<br>ENDIF<br>ENDPROCEDURE</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">12(a)(ii)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Input with variable, with or without prompt<br>MP2<br>Procedure call for Push with parameter used matching input variable<br>Example answer<br>INPUT MyData<br>CALL Push(MyData)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">12(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Stacks store data in Last In First Out (LIFO) / First In Last Out (FILO) order<br>MP2<br>Each time a recursive algorithm calls itself data is pushed onto the stack<br>MP3<br>When the recursive algorithm reaches its base case / starts to unwind<br>MP4<br>… data is popped from the stack in the reverse order to which it was pushed onto it.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -692,9 +629,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_w25_33_Q11" placeholder="Nhập bài làm của bạn cho 9618_w25_33_Q11 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–9 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Recursion is beneficial for problems that can be broken down into<br>smaller, repetitive problems<br>MP2<br>… especially for problems that have many possible branches / are<br>too complex for an iterative approach<br>MP3<br>An example e.g. solving mathematical series, sorting a pile of<br>documents, etc.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -807,14 +748,72 @@ ENDPROCEDURE
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_s25_43_Q2" placeholder="Nhập bài làm của bạn cho 9618_s25_43_Q2 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_s25_43_Q2" placeholder="Nhập bài làm của bạn cho 9618_s25_43_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–7 • 20 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for array declared with data values: 0  3  4  56  67  44  43  32  31  345  45  6  54  1<br>Example program code:<br>Python<br>DataArray = [0, 3, 4, 56, 67, 44, 43, 32, 31, 345, 45, 6, 54, 1]<br>Java<br>Integer[] DataArray = {0,3,4,56,67,44,43,32,31,345,45,6,54,1};<br>VB.NET<br>Dim DataArray() As Integer = {0, 3, 4, 56, 67, 44, 43, 32, 31, 345, 45, 6, 54, 1}</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark each<br>•<br>InsertionSort() header (and close) taking array as a parameter and returning (attempt at) sorted array<br>•<br>Looping through/for each element<br>•<br>Extracting element and comparing to sorted list …<br>•<br>… moving elements in sorted list<br>•<br>… and inserting element in correct position (ascending order)<br>Example program code:<br>Python<br>def InsertionSort(DataArray):<br>if (len(DataArray)) &lt;= 1:<br>return DataArray<br>for X in range(1, len(DataArray)):<br>CurrentValue = DataArray[X]<br>Y = X-1<br>while Y &gt;=0 and CurrentValue &lt; DataArray[Y]:<br>DataArray[Y+1] = DataArray[Y]<br>Y = Y -1<br>DataArray[Y+1] = CurrentValue<br>return DataArray<br>Java<br>public static Integer[] InsertionSort(Integer[] DataArray){<br>Integer CurrentValue = 0;<br>Integer Y = 0;<br>if(DataArray.length &lt;= 1){<br>return DataArray;<br>}<br>for(Integer X = 1; X &lt;= DataArray.length -1; X++){<br>CurrentValue = DataArray[X];<br>Y = X -1;<br>while(Y &gt;= 0 &amp;&amp; CurrentValue &lt; DataArray[Y]){<br>DataArray[Y + 1] = DataArray[Y];<br>Y--;<br>}<br>DataArray[Y+1] = CurrentValue;<br>}<br>return DataArray;<br>}<br>VB.NET<br>Function InsertionSort(DataArray)<br>Dim CurrentValue As Integer<br>Dim Y As Integer<br>If (DataArray.length()) &lt;= 1 Then<br>Return DataArray<br>End If<br>For X = 1 To DataArray.length() - 1<br>CurrentValue = DataArray(X)<br>Y = X - 1<br>While Y &gt;= 0 AndAlso CurrentValue &lt; DataArray(Y)<br>DataArray(Y + 1) = DataArray(Y)<br>Y = Y - 1<br>End While<br>DataArray(Y + 1) = CurrentValue<br>Next X<br>Return DataArray<br>End Function</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark each<br>•<br>OutputArray() header (and close) taking an array parameter and outputting the array contents …<br>•<br>… in correct format<br>Example program code:<br>Python<br>def OutputArray(DataArray):<br>Output = &quot;&quot;<br>for Item in DataArray:<br>Output = Output + str(Item) + &quot; &quot;<br>print(Output)<br>Java<br>public static void OutputArray(Integer[] DataArray){<br>String Output = &quot;&quot;;<br>Integer X = 0;<br>while(X &lt; DataArray.length){<br>if(DataArray[X] != -1){<br>Output = Output + DataArray[X] + &quot; &quot;;<br>}<br>X = X + 1;<br>}<br>System.out.println(Output);<br>}<br>VB.NET<br>Sub OutputArray(DataArray)<br>Dim Output As String = &quot;&quot;<br>Dim X As Integer = 0<br>While X &lt; DataArray.length<br>If DataArray(X) &lt;&gt; -1 Then<br>Output = Output &amp; DataArray(X) &amp; &quot; &quot;<br>End If<br>X = X + 1<br>End While<br>Console.WriteLine(Output)<br>End Sub</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(d)(i)</td><td class="ms-ans">1 mark each<br>•<br>Calling InsertionSort() with array parameter and storing/using return array<br>•<br>… calling OutputArray() with array parameter before and after InsertionSort()<br>Example program code<br>Python<br>OutputArray(DataArray)<br>DataArray = InsertionSort(DataArray)<br>OutputArray(DataArray)<br>Java<br>OutputArray(DataArray);<br>DataArray = InsertionSort(DataArray);<br>OutputArray(DataArray);<br>VB.NET<br>OutputArray(DataArray)<br>DataArray = InsertionSort(DataArray)<br>OutputArray(DataArray)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(d)(ii)</td><td class="ms-ans">1 mark for output showing unsorted then sorted array<br>e.g.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(e)</td><td class="ms-ans">1 mark each<br>•<br>Search() header (and close) taking array and integer as parameters<br>•<br>Looping/recursive calls until no elements left/Low&lt;=High and returning –1 if not found<br>•<br>… calculating middle index and accessing this value<br>•<br>… comparison of array at middle value to integer parameter<br>•<br>… if they are equal return mid<br>•<br>… if array[mid] &lt; parameter update low to middle + 1, if array[mid] &gt; parameter update high to middle – 1 // recursive<br>call with updated low and updated high<br>Example program code:<br>Python<br>def Search(DataArray, ItemToFind):<br>Low = 0<br>High = len(DataArray) - 1<br>Middle = 0<br>while Low &lt;= High:<br>Middle = (High + Low) // 2<br>if DataArray[Middle] &lt; ItemToFind:<br>Low = Middle + 1<br>elif DataArray[Middle] &gt; ItemToFind:<br>High = Middle - 1<br>else:<br>return Middle<br>return -1<br>Java<br>public static Integer Search(Integer[] DataArray, Integer ItemToFind){<br>Integer Low = 0;<br>Integer High = DataArray.length - 1;<br>Integer Middle = 0;<br>while(Low &lt;= High){<br>Middle = (High + Low) / 2;<br>if(DataArray[Middle] &lt; ItemToFind){<br>Low = Middle + 1;<br>}else if(DataArray[Middle] &gt; ItemToFind){<br>High = Middle - 1;<br>}else{<br>return Middle;<br>}<br>}<br>return -1;<br>}<br>VB.NET<br>Function Search(DataArray, ItemToFind)<br>Dim Low As Integer = 0<br>Dim High As Integer = DataArray.length() - 1<br>Dim Middle As Integer = 0<br>While Low &lt;= High<br>Middle = (High + Low) \ 2<br>If DataArray(Middle) &lt; ItemToFind Then<br>Low = Middle + 1<br>ElseIf DataArray(Middle) &gt; ItemToFind Then<br>High = Middle - 1<br>Else<br>Return Middle<br>End If<br>End While<br>Return -1<br>End Function</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">2(f)(i)</td><td class="ms-ans">1 mark each<br>•<br>Calling Search() with all four sets of values 0 345 67 2<br>•<br>… outputting &#x27;not found&#x27; or index in appropriate message each time<br>Example program code:<br>Python<br>Location = Search(DataArray, 0)<br>if Location == -1:<br>print(&quot;Data not found&quot;)<br>else:<br>print(&quot;Data found at&quot;, Location)<br>Location = Search(DataArray, 345)<br>if Location == -1:<br>print(&quot;Data not found&quot;)<br>else:<br>print(&quot;Data found at&quot;, Location)<br>Location = Search(DataArray, 67)<br>if Location == -1:<br>print(&quot;Data not found&quot;)<br>else:<br>print(&quot;Data found at&quot;, Location)<br>Location = Search(DataArray, 2)<br>if Location == -1:<br>print(&quot;Data not found&quot;)<br>else:<br>print(&quot;Data found at&quot;, Location)<br>Java<br>Integer Location = Search(DataArray,0);<br>if(Location == -1){<br>System.out.println(&quot;Data not found&quot;);<br>}else{<br>System.out.println(&quot;Data found at &quot; + Location);<br>}<br>Location = Search(DataArray,345);<br>if(Location == -1){<br>System.out.println(&quot;Data not found&quot;);<br>}else{<br>System.out.println(&quot;Data found at &quot; + Location);<br>}<br>Location = Search(DataArray,67);<br>if(Location == -1){<br>System.out.println(&quot;Data not found&quot;);<br>}else{<br>System.out.println(&quot;Data found at &quot; + Location);<br>}<br>Location = Search(DataArray,2);<br>if(Location == -1){<br>System.out.println(&quot;Data not found&quot;);<br>}else{<br>System.out.println(&quot;Data found at &quot; + Location);<br>}<br>VB.NET<br>Dim Location As Integer = Search(DataArray, 0)<br>If Location = -1 Then<br>Console.WriteLine(&quot;Data not found&quot;)<br>Else<br>Console.WriteLine(&quot;Data found at &quot; &amp; Location)<br>End If<br>Location = Search(DataArray, 345)<br>If Location = -1 Then<br>Console.WriteLine(&quot;Data not found&quot;)<br>Else<br>Console.WriteLine(&quot;Data found at &quot; &amp; Location)<br>End If<br>Location = Search(DataArray, 67)<br>If Location = -1 Then<br>Console.WriteLine(&quot;Data not found&quot;)<br>Else<br>Console.WriteLine(&quot;Data found at &quot; &amp; Location)<br>End If<br>Location = Search(DataArray, 2)<br>If Location = -1 Then<br>Console.WriteLine(&quot;Data not found&quot;)<br>Else<br>Console.WriteLine(&quot;Data found at &quot; &amp; Location)<br>End If<br>1 mark for output showing locations for first 3 and not found for 4th</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(f)(ii)</td><td class="ms-ans">e.g.</td><td class="ms-mk">1</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 2(a)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for array declared with data values: 0  3  4  56  67  44  43  32  31  345  45  6  54  1<br>Example program code:</div><pre class="py-ms-code">DataArray = [0, 3, 4, 56, 67, 44, 43, 32, 31, 345, 45, 6, 54, 1]</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(b)</span><span>[5 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>InsertionSort() header (and close) taking array as a parameter and returning (attempt at) sorted array<br>•<br>Looping through/for each element<br>•<br>Extracting element and comparing to sorted list …<br>•<br>… moving elements in sorted list<br>•<br>… and inserting element in correct position (ascending order)<br>Question<br>Answer<br>Marks<br>Example program code:</div><pre class="py-ms-code">def InsertionSort(DataArray):
+    if (len(DataArray)) &lt;= 1:
+        return DataArray
+    for X in range(1, len(DataArray)):
+        CurrentValue = DataArray[X]
+        Y = X-1
+        while Y &gt;=0 and CurrentValue &lt; DataArray[Y]:
+            DataArray[Y+1] = DataArray[Y]
+            Y = Y -1
+        DataArray[Y+1] = CurrentValue
+    return DataArray</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(c)</span><span>[2 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>OutputArray() header (and close) taking an array parameter and outputting the array contents …<br>•<br>… in correct format<br>Question<br>Answer<br>Marks<br>Example program code:</div><pre class="py-ms-code">def OutputArray(DataArray):
+    Output = &quot;&quot;
+    for Item in DataArray:
+        Output = Output + str(Item) + &quot; &quot;
+    print(Output)</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(d)(i)</span><span>[2 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Calling InsertionSort() with array parameter and storing/using return array<br>•<br>… calling OutputArray() with array parameter before and after InsertionSort()<br>Example program code</div><pre class="py-ms-code">OutputArray(DataArray)
+DataArray = InsertionSort(DataArray)
+OutputArray(DataArray)</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(d)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for output showing unsorted then sorted array<br>e.g.<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(e)</span><span>[6 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Search() header (and close) taking array and integer as parameters<br>•<br>Looping/recursive calls until no elements left/Low&lt;=High and returning –1 if not found<br>•<br>… calculating middle index and accessing this value<br>•<br>… comparison of array at middle value to integer parameter<br>•<br>… if they are equal return mid<br>•<br>… if array[mid] &lt; parameter update low to middle + 1, if array[mid] &gt; parameter update high to middle – 1 // recursive<br>call with updated low and updated high<br>Question<br>Answer<br>Marks<br>Example program code:</div><pre class="py-ms-code">def Search(DataArray, ItemToFind):
+    Low = 0
+    High = len(DataArray) - 1
+    Middle = 0
+    while Low &lt;= High:
+        Middle = (High + Low) // 2
+        if DataArray[Middle] &lt; ItemToFind:
+            Low = Middle + 1
+        elif DataArray[Middle] &gt; ItemToFind:
+            High = Middle - 1
+        else:
+            return Middle
+    return -1</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(f)(i)</span><span>[2 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Calling Search() with all four sets of values 0 345 67 2<br>•<br>… outputting &#x27;not found&#x27; or index in appropriate message each time<br>Question<br>Answer<br>Marks<br>Example program code:<br>1 mark for output showing locations for first 3 and not found for 4th</div><pre class="py-ms-code">Location = Search(DataArray, 0)
+if Location == -1:
+    print(&quot;Data not found&quot;)
+else:
+    print(&quot;Data found at&quot;, Location)
+Location = Search(DataArray, 345)
+if Location == -1:
+    print(&quot;Data not found&quot;)
+else:
+    print(&quot;Data found at&quot;, Location)
+Location = Search(DataArray, 67)
+if Location == -1:
+    print(&quot;Data not found&quot;)
+else:
+    print(&quot;Data found at&quot;, Location)
+Location = Search(DataArray, 2)
+if Location == -1:
+    print(&quot;Data not found&quot;)
+else:
+    print(&quot;Data found at&quot;, Location)</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(f)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">e.g.<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article><article class="q-card" data-year="2025" data-paper="P4" data-marks="26">
   <div class="q-head">
@@ -920,14 +919,71 @@ ENDPROCEDURE
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_w25_42_Q2" placeholder="Nhập bài làm của bạn cho 9618_w25_42_Q2 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_w25_42_Q2" placeholder="Nhập bài làm của bạn cho 9618_w25_42_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–10 • 26 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark each<br>•<br>Creation of 1D array …<br>•<br>… with 20 generated random integers between 0 and 100 (inclusive) …<br>•<br>… all 20 random integers are unique<br>Example program code<br>Java<br>public static void main(String args[]){<br>Integer[] TheArray = new Integer[20];<br>Integer Generated;<br>Integer X = 0;<br>Random RandomNumber = new Random();<br>while(X &lt; 20){<br>Generated = RandomNumber.nextInt(101);<br>if(Arrays.asList(TheArray).indexOf(Generated) &lt; 0){<br>TheArray[X] = Generated;<br>X++;<br>}<br>}<br>}<br>VB.NET<br>Dim RandomNumber As Random = New Random()<br>Dim TheArray(19) As Integer<br>Dim Generated As Integer<br>Dim X As Integer = 0<br>While X &lt; 20<br>Generated = RandomNumber.Next(0, 100)<br>If Array.IndexOf(TheArray, Generated) &lt; 0 Then<br>TheArray(X) = Generated<br>X = X + 1<br>End If<br>End While</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(a)</td><td class="ms-ans">Python<br>TheArray = []<br>TheArray = random.sample(range(0,101),20)</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark each<br>•<br>Procedure header (and close) taking (array) as parameter<br>•<br>Outputting array contents once …<br>•<br>… on one line with a space between each integer<br>Example program code<br>Java<br>public static void PrintArray(Integer[] DataArray){<br>String Output = &quot;&quot;;<br>for(Integer X = 0; X &lt; 20; X++){<br>Output += Integer.toString(DataArray[X]) + &quot; &quot;;<br>}<br>System.out.println(Output);<br>}<br>VB.NET<br>Sub PrintArray(DataArray() As Integer)<br>Dim Output As String = &quot;&quot;<br>For X = 0 To 19<br>Output = Output + Str(DataArray(X)) + &quot; &quot;<br>Next X<br>Console.WriteLine(Output)<br>End Sub<br>Python<br>def PrintArray(DataArray):<br>Output = &quot;&quot;<br>for Item in DataArray:<br>Output = Output + str(Item) + &quot; &quot;<br>print(Output)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark each<br>•<br>Function header (and end) taking (array) parameter and returning a sorted array after sorting<br>•<br>Outer loop …<br>•<br>… inner loop ...<br>•<br>… comparing elements and swapping into ascending order<br>•<br>Sort must work for array of any length i.e. loops for length of parameter array<br>Example program code<br>Java<br>public static Integer[] BubbleSort(Integer[] DataArray){<br>Boolean Swap = true;<br>Integer Temp;<br>while(Swap){<br>Swap = false;<br>for(Integer X = 0; X &lt; DataArray.length - 1; X++){<br>if(DataArray[X] &gt; DataArray[X+1]){<br>Temp = DataArray[X];<br>DataArray[X] = DataArray[X + 1];<br>DataArray[X + 1] = Temp;<br>Swap = true;<br>}<br>}<br>}<br>return DataArray;<br>}</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">VB.NET<br>Function BubbleSort(DataArray() As Integer)<br>Dim Swap As Boolean = True<br>Dim Temp As Integer<br>While Swap = True<br>Swap = False<br>For X = 0 To DataArray.Length - 2<br>If DataArray(X) &gt; DataArray(X + 1) Then<br>Temp = DataArray(X)<br>DataArray(X) = DataArray(X + 1)<br>DataArray(X + 1) = Temp<br>Swap = True<br>End If<br>Next X<br>End While<br>Return DataArray<br>End Function<br>Python<br>def BubbleSort(DataArray):<br>Swap = True<br>while Swap  == True:<br>Swap = False<br>for y in range(0, len(DataArray)-1):<br>if DataArray[y] &gt; DataArray[y+1]:<br>DataArray[y], DataArray[y+1] = DataArray[y+1], DataArray[y]<br>Swap = True<br>return DataArray</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(d)(i)</td><td class="ms-ans">1 mark each<br>•<br>Calling PrintArray() with array as argument<br>•<br>Calling BubbleSort() with array as argument and storing/using return value<br>•<br>Outputting &quot;Sorted&quot; and calling PrintArray() with (returned) array as argument<br>Example program code<br>Java<br>PrintArray(TheArray);<br>Integer[] SortedArray = new Integer[20];<br>SortedArray = BubbleSort(TheArray);<br>System.out.println(&quot;Sorted&quot;);<br>PrintArray(SortedArray);<br>VB.NET<br>PrintArray(TheArray)<br>Dim SortedArray(19) As Integer<br>SortedArray = BubbleSort(TheArray)<br>Console.WriteLine(&quot;Sorted&quot;)<br>PrintArray(SortedArray)<br>Python<br>PrintArray(TheArray)<br>SortedArray = BubbleSort(TheArray)<br>print(&quot;Sorted&quot;)<br>PrintArray(SortedArray)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(d)(ii)</td><td class="ms-ans">1 mark<br>•<br>Output shows unsorted array of 20 integers between 0 and 100 inclusive before sorting,<br>“Sorted” output,<br>array of the same integers sorting into ascending order.<br>All screenshots will be unique to the candidate</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(e)</td><td class="ms-ans">1 mark each<br>•<br>Function header (and end) taking four parameters and recursive function written<br>•<br>Calculating middle value<br>•<br>Comparing middle value to data parameter and returning index if equal<br>•<br>If middle is greater than, recursive call with middle –1 for upper<br>•<br>If middle is less than, recursive call with middle + 1 for lower<br>•<br>Checking if not found and returning –1<br>Example program code<br>Java<br>public static Integer RecursiveBinarySearch(Integer[] DataArray, Integer Lower, Integer<br>Upper, Integer DataToFind){<br>Integer Middle;<br>if(Upper &gt;= Lower){<br>Middle = Lower + (Upper - Lower) / 2;<br>if(DataArray[Middle] == DataToFind){<br>return Middle;<br>}else if(DataArray[Middle] &gt; DataToFind){<br>return RecursiveBinarySearch(DataArray, Lower, Middle - 1, DataToFind);<br>}else{<br>return RecursiveBinarySearch(DataArray, Middle + 1, Upper, DataToFind);<br>}<br>}else{<br>return -1;<br>}<br>}</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">2(e)</td><td class="ms-ans">VB.NET<br>Function RecursiveBinarySearch(DataArray() As Integer, Lower As Integer, Upper As Integer,<br>DataToFind As Integer)<br>Dim Middle As Integer<br>If Upper &gt;= Lower Then<br>Middle = Lower + (Upper - Lower) \ 2<br>If DataArray(Middle) = DataToFind Then<br>Return Middle<br>ElseIf DataArray(Middle) &gt; DataToFind Then<br>Return RecursiveBinarySearch(DataArray, Lower, Middle - 1, DataToFind)<br>Else<br>Return RecursiveBinarySearch(DataArray, Middle + 1, Upper, DataToFind)<br>End If<br>Else<br>Return -1<br>End If<br>End Function<br>Python<br>def RecursiveBinarySearch(DataArray, Lower, Upper, DataToFind):<br>if Upper &gt;= Lower:<br>Middle = Lower + (Upper - Lower) // 2<br>if DataArray[Middle] == DataToFind:<br>return Middle<br>elif DataArray[Middle] &gt; DataToFind:<br>return RecursiveBinarySearch(DataArray, Lower, Middle - 1, DataToFind)<br>else:<br>return RecursiveBinarySearch(DataArray, Middle + 1, Upper, DataToFind)<br>else:<br>return -1</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(f)(i)</td><td class="ms-ans">1 mark each<br>•<br>Prompt and input of integer<br>•<br>Call of RecursiveBinarySearch(SortedArray, 0, 19, input) and storing/using return value<br>•<br>Output of &quot;Not found&quot; if –1 returned and output &quot;Found at position&quot; with index returned if found<br>Example program code<br>Java<br>System.out.println(&quot;Enter the number to find&quot;);<br>Scanner scanner = new Scanner(System.in);<br>Integer DataToFind = Integer.parseInt(scanner.nextLine());<br>Integer Location = RecursiveBinarySearch(SortedArray, 0, 19, DataToFind);<br>if(Location == -1){<br>System.out.println(&quot;Not found&quot;);<br>}else{<br>System.out.println(&quot;Found at position &quot; + Location);<br>}<br>VB.NET<br>Console.WriteLine(&quot;Enter the number to find &quot;)<br>Dim DataToFind As Integer = Console.ReadLine()<br>Dim Location As Integer = RecursiveBinarySearch(SortedArray, 0, 19, DataToFind)<br>If Location = -1 Then<br>Console.WriteLine(&quot;Not found&quot;)<br>Else<br>Console.WriteLine(&quot;Found at position &quot; &amp; Location)<br>End If<br>Python<br>DataToFind = int(input(&quot;Enter the number to find &quot;))<br>Location = RecursiveBinarySearch(SortedArray, 0, 19, DataToFind)<br>if Location == -1:<br>print(&quot;Not found&quot;)<br>else:<br>print(&quot;Found at position&quot;, Location)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(f)(ii)</td><td class="ms-ans">1 mark each<br>•<br>screenshot showing smallest number in array input and found message with index 0 and screenshot showing highest<br>number in array input and found message with index 19<br>•<br>screenshot showing a number not in the array input and an output of &quot;Not found&quot;<br>All screenshots will be unique to the candidate</td><td class="ms-mk">2</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 2(a)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Creation of 1D array …<br>•<br>… with 20 generated random integers between 0 and 100 (inclusive) …<br>•<br>… all 20 random integers are unique<br>Example program code</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(a)</span><span>[— marks]</span></div><pre class="py-ms-code">TheArray = []
+TheArray = random.sample(range(0,101),20)</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(b)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Procedure header (and close) taking (array) as parameter<br>•<br>Outputting array contents once …<br>•<br>… on one line with a space between each integer<br>Example program code</div><pre class="py-ms-code">def PrintArray(DataArray):
+    Output = &quot;&quot;
+    for Item in DataArray:
+        Output = Output + str(Item) + &quot; &quot;
+    print(Output)
+Question
+                        Answer
+                        Marks</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(c)</span><span>[5 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Function header (and end) taking (array) parameter and returning a sorted array after sorting<br>•<br>Outer loop …<br>•<br>… inner loop ...<br>•<br>… comparing elements and swapping into ascending order<br>•<br>Sort must work for array of any length i.e. loops for length of parameter array<br>Example program code</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(c)</span><span>[— marks]</span></div><pre class="py-ms-code">def BubbleSort(DataArray):
+    Swap = True
+    while Swap  == True:
+        Swap = False
+        for y in range(0, len(DataArray)-1):
+            if DataArray[y] &gt; DataArray[y+1]:
+                DataArray[y], DataArray[y+1] = DataArray[y+1], DataArray[y]
+                Swap = True
+    return DataArray
+Question
+                        Answer
+                        Marks</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(d)(i)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Calling PrintArray() with array as argument<br>•<br>Calling BubbleSort() with array as argument and storing/using return value<br>•<br>Outputting &quot;Sorted&quot; and calling PrintArray() with (returned) array as argument<br>Example program code</div><pre class="py-ms-code">PrintArray(TheArray)
+SortedArray = BubbleSort(TheArray)
+print(&quot;Sorted&quot;)
+PrintArray(SortedArray)</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(d)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark<br>•<br>Output shows unsorted array of 20 integers between 0 and 100 inclusive before sorting,<br>“Sorted” output,<br>array of the same integers sorting into ascending order.<br>All screenshots will be unique to the candidate<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(e)</span><span>[6 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Function header (and end) taking four parameters and recursive function written<br>•<br>Calculating middle value<br>•<br>Comparing middle value to data parameter and returning index if equal<br>•<br>If middle is greater than, recursive call with middle –1 for upper<br>•<br>If middle is less than, recursive call with middle + 1 for lower<br>•<br>Checking if not found and returning –1<br>Example program code</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(e)</span><span>[— marks]</span></div><pre class="py-ms-code">def RecursiveBinarySearch(DataArray, Lower, Upper, DataToFind):
+    if Upper &gt;= Lower:
+        Middle = Lower + (Upper - Lower) // 2
+        if DataArray[Middle] == DataToFind:
+            return Middle
+        elif DataArray[Middle] &gt; DataToFind:
+            return RecursiveBinarySearch(DataArray, Lower, Middle - 1, DataToFind)
+        else:
+            return RecursiveBinarySearch(DataArray, Middle + 1, Upper, DataToFind)
+    else:
+        return -1
+Question
+                        Answer
+                        Marks</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(f)(i)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Prompt and input of integer<br>•<br>Call of RecursiveBinarySearch(SortedArray, 0, 19, input) and storing/using return value<br>•<br>Output of &quot;Not found&quot; if –1 returned and output &quot;Found at position&quot; with index returned if found<br>Example program code</div><pre class="py-ms-code">DataToFind = int(input(&quot;Enter the number to find &quot;))
+Location = RecursiveBinarySearch(SortedArray, 0, 19, DataToFind)
+if Location == -1:
+    print(&quot;Not found&quot;)
+else:
+    print(&quot;Found at position&quot;, Location)
+Question
+                        Answer
+                        Marks</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(f)(ii)</span><span>[2 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>screenshot showing smallest number in array input and found message with index 0 and screenshot showing highest<br>number in array input and found message with index 19<br>•<br>screenshot showing a number not in the array input and an output of &quot;Not found&quot;<br>All screenshots will be unique to the candidate<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article><article class="q-card" data-year="2025" data-paper="P4" data-marks="20">
   <div class="q-head">
@@ -1033,14 +1089,66 @@ ENDPROCEDURE
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_w25_43_Q3" placeholder="Nhập bài làm của bạn cho 9618_w25_43_Q3 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_w25_43_Q3" placeholder="Nhập bài làm của bạn cho 9618_w25_43_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 20 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)(i)</td><td class="ms-ans">1 mark each<br>•<br>Function header (and end) taking three parameters<br>•<br>Checking number of elements for 0 and returning 0 (e.g. ArrayCopy = [] // len(ArrayCopy) == 0)<br>•<br>(otherwise) comparing first array element to parameter DataToFind …<br>•<br>… if match return recursive call adding 1<br>•<br>… if no match return recursive call without adding 1<br>•<br>… all recursive calls have array without first element, NumberElements-1 and DataToFind<br>Example program code<br>Java<br>public static Integer RecursiveCount(Integer DataToFind, Integer[] ArrayCopy, Integer<br>NumberElements){<br>if(NumberElements &gt; 0){<br>Integer[] NewArray = new Integer[NumberElements-1];<br>for(Integer x = 1; x &lt; NumberElements; x++){<br>NewArray[x-1]= ArrayCopy[x];<br>}<br>if(ArrayCopy[0] == DataToFind){<br>return 1 + RecursiveCount(DataToFind, NewArray, NumberElements - 1);<br>}else{<br>return RecursiveCount(DataToFind, NewArray, NumberElements - 1);<br>}<br>}else{<br>return 0;<br>}<br>}</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">3(a)(i)</td><td class="ms-ans">VB.NET<br>Function RecursiveCount(DataToFind As Integer, ArrayCopy() As Integer, NumberElements As<br>Integer)<br>If NumberElements &gt; 0 Then<br>Dim NewArray(NumberElements - 1) As Integer<br>For x = 1 To NumberElements - 1<br>NewArray(x - 1) = ArrayCopy(x)<br>Next x<br>If ArrayCopy(0) = DataToFind Then<br>Return 1 + RecursiveCount(DataToFind, NewArray, NumberElements - 1)<br>Else<br>Return RecursiveCount(DataToFind, NewArray, NumberElements - 1)<br>End If<br>Else<br>Return 0<br>End If<br>End Function<br>Python<br>def RecursiveCount(DataToFind, ArrayCopy, NumberElements):<br>if NumberElements &gt; 0:<br>NewArray = ArrayCopy[1:]<br>if ArrayCopy[0] == DataToFind:<br>return 1 + RecursiveCount(DataToFind, NewArray, NumberElements - 1)<br>else:<br>return RecursiveCount(DataToFind, NewArray, NumberElements - 1)<br>else:<br>return 0</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(a)(ii)</td><td class="ms-ans">1 mark each<br>•<br>Storing the correct data in an array<br>•<br>Calling RecursiveCount() with the correct parameters<br>•<br>Outputting the return value<br>Example program code<br>Java<br>Integer[] MyArray = new Integer[]{0, 5, 1, 2, 5, 9, 9, 6, 5, 0};<br>System.out.println(RecursiveCount(0, MyArray, 10));<br>VB.NET<br>Dim MyArray() As Integer = {0, 5, 1, 2, 5, 9, 9, 6, 5, 0}<br>Console.WriteLine(RecursiveCount(0, MyArray, 10))<br>Python<br>MyArray = [0,5,1,2,5,9,9,6,5,0]<br>print(RecursiveCount(0, MyArray, 10))</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(a)(iii)</td><td class="ms-ans">1 mark for screenshot showing correct output of 2<br>Example</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">1 mark for storing the string in a variable<br>Example program code<br>Java<br>String Code = &quot;x=0;y=1;x=x+y;y++;&quot;;<br>VB.NET<br>Dim Code As String = &quot;x=0;y=1;x=x+y;y++;&quot;<br>Python<br>Code = &quot;x=0;y=1;x=x+y;y++;&quot;</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">1 mark each<br>•<br>Function header, taking one string parameter<br>•<br>Loop e.g. four times/through each character in parameter<br>•<br>Comparing character from parameter to &#x27;;&#x27; …<br>•<br>… concatenate current character to a string until &#x27;;&#x27; is found<br>•<br>… when &#x27;;&#x27; found storing string in array<br>•<br>Returning string array without semicolons<br>Example program code<br>Java<br>public static String[] SplitData(String DataString){<br>String[] SplitDataArray = new String[10];<br>Integer Count = 0;<br>String TempString = &quot;&quot;;<br>String Character = &quot;&quot;;<br>Integer LastElement = 0;<br>for(Integer x = 0; x &lt; 4; x++){<br>TempString = &quot;&quot;;<br>try{<br>Character = String.valueOf(DataString.charAt(Count));<br>while(Character.equals(&quot;;&quot;) == false){<br>TempString = TempString + Character;<br>Count++;<br>Character = String.valueOf(DataString.charAt(Count));<br>}<br>SplitDataArray[LastElement] = TempString;<br>LastElement++;<br>}finally{}<br>Count++;<br>}<br>return SplitDataArray;<br>}</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">VB.NET<br>Function SplitData(DataString)<br>Dim SplitDataArray(10) As String<br>Dim Count As Integer = 0<br>Dim TempString As String = &quot;&quot;<br>Dim Character As String = &quot;&quot;<br>Dim LastElement As Integer = 0<br>For x = 0 To 3<br>TempString = &quot;&quot;<br>Try<br>Character = DataString(Count)<br>While Character &lt;&gt; &quot;;&quot;<br>TempString = TempString + Character<br>Count = Count + 1<br>Character = DataString(Count)<br>End While<br>SplitDataArray(LastElement) = TempString<br>LastElement = LastElement + 1<br>Catch<br>Console.WriteLine(&quot;No more character&quot;)<br>End Try<br>Count = Count + 1<br>Next<br>Return SplitDataArray<br>End Function</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">Python<br>def SplitData(DataString):<br>SplitDataArray = []<br>Count = 0<br>for x in range(4):<br>TempString = &quot;&quot;<br>try:<br>Character = DataString[Count]<br>while Character != &quot;;&quot;:<br>TempString = TempString + (Character)<br>Count += 1<br>Character = DataString[Count]<br>SplitDataArray.append(TempString)<br>except:<br>print(&quot;No more characters&quot;)<br>Count += 1<br>return SplitDataArray</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(b)(iii)</td><td class="ms-ans">1 mark each<br>•<br>Calling SplitData() with array as argument and storing/using return value<br>•<br>Outputting each element of the returned array on a new line<br>Example program code<br>Java<br>String Code = &quot;x=0;y=1;x=x+y;y++;&quot;;<br>String[] SplitDataArray = new String[10];<br>SplitDataArray = SplitData(Code);<br>for(Integer x = 0; x &lt; 4; x++){<br>System.out.println(SplitDataArray[x]);<br>}<br>VB.NET<br>Dim Code As String = &quot;x=0;y=1;x=x+y;y++;&quot;<br>Dim SplitDataArray() As String = SplitData(Code)<br>For x = 0 To 3<br>Console.WriteLine(SplitDataArray(x))<br>Next<br>Python<br>Code = &quot;x=0;y=1;x=x+y;y++;&quot;<br>SplitDataArray = SplitData(Code)<br>for x in range(4):<br>print(SplitDataArray[x])</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)(iv)</td><td class="ms-ans">1 mark for output<br>x=0<br>y=1<br>x=x+y<br>y++<br>Example</td><td class="ms-mk">1</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 3(a)(i)</span><span>[6 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Function header (and end) taking three parameters<br>•<br>Checking number of elements for 0 and returning 0 (e.g. ArrayCopy = [] // len(ArrayCopy) == 0)<br>•<br>(otherwise) comparing first array element to parameter DataToFind …<br>•<br>… if match return recursive call adding 1<br>•<br>… if no match return recursive call without adding 1<br>•<br>… all recursive calls have array without first element, NumberElements-1 and DataToFind<br>Example program code</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(a)(i)</span><span>[— marks]</span></div><pre class="py-ms-code">def RecursiveCount(DataToFind, ArrayCopy, NumberElements):
+    if NumberElements &gt; 0:
+        NewArray = ArrayCopy[1:]
+        if ArrayCopy[0] == DataToFind:
+            return 1 + RecursiveCount(DataToFind, NewArray, NumberElements - 1)
+        else:
+            return RecursiveCount(DataToFind, NewArray, NumberElements - 1)
+    else:
+        return 0
+Question
+                        Answer
+                        Marks</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(a)(ii)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Storing the correct data in an array<br>•<br>Calling RecursiveCount() with the correct parameters<br>•<br>Outputting the return value<br>Example program code</div><pre class="py-ms-code">MyArray = [0,5,1,2,5,9,9,6,5,0]
+print(RecursiveCount(0, MyArray, 10))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(a)(iii)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for screenshot showing correct output of 2<br>Example</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)(i)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for storing the string in a variable<br>Example program code</div><pre class="py-ms-code">Code = &quot;x=0;y=1;x=x+y;y++;&quot;
+Question
+                        Answer
+                        Marks</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)(ii)</span><span>[6 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Function header, taking one string parameter<br>•<br>Loop e.g. four times/through each character in parameter<br>•<br>Comparing character from parameter to &#x27;;&#x27; …<br>•<br>… concatenate current character to a string until &#x27;;&#x27; is found<br>•<br>… when &#x27;;&#x27; found storing string in array<br>•<br>Returning string array without semicolons<br>Example program code</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)(ii)</span><span>[— marks]</span></div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)(ii)</span><span>[— marks]</span></div><pre class="py-ms-code">def SplitData(DataString):
+    SplitDataArray = []
+    Count = 0
+    for x in range(4):
+        TempString = &quot;&quot;
+        try:
+            Character = DataString[Count]
+            while Character != &quot;;&quot;:
+                TempString = TempString + (Character)
+                Count += 1
+                Character = DataString[Count]
+            SplitDataArray.append(TempString)
+        except:
+            print(&quot;No more characters&quot;)
+        Count += 1
+    return SplitDataArray
+Question
+                        Answer
+                        Marks</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)(iii)</span><span>[2 marks]</span></div><div class="ms-crit">1 mark each<br>•<br>Calling SplitData() with array as argument and storing/using return value<br>•<br>Outputting each element of the returned array on a new line<br>Example program code</div><pre class="py-ms-code">Code = &quot;x=0;y=1;x=x+y;y++;&quot;
+SplitDataArray = SplitData(Code)
+for x in range(4):
+    print(SplitDataArray[x])
+Question
+                        Answer
+                        Marks</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)(iv)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for output<br>x=0<br>y=1<br>x=x+y<br>y++<br>Example</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article><article class="q-card" data-year="2024" data-paper="P4" data-marks="23">
   <div class="q-head">
@@ -1209,12 +1317,16 @@ ENDPROCEDURE
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_s24_42_Q3" placeholder="Nhập bài làm của bạn cho 9618_s24_42_Q3 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_s24_42_Q3" placeholder="Nhập bài làm của bạn cho 9618_s24_42_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–16 • 23 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark each<br>•<br>NumberArray declared (in main) with the 7 correct values in order (integer) 100 85 644 22 15 8 1<br>e.g.<br>Java<br>public static void main(String args[]){<br>Integer[] NumberArray = new Integer[7];<br>NumberArray[0] = 100;<br>NumberArray[1] = 85;<br>NumberArray[2] = 644;<br>NumberArray[3] = 22;<br>NumberArray[4] = 15;<br>NumberArray[5] = 8;<br>NumberArray[6] = 1;<br>}<br>VB.NET<br>Sub Main(args As String())<br>Dim NumberArray(7) As Integer<br>NumberArray(0) = 100<br>NumberArray(1) = 85<br>NumberArray(2) = 644<br>NumberArray(3) = 22<br>NumberArray(4) = 15<br>NumberArray(5) = 8<br>NumberArray(6) = 1<br>EndSub<br>Python<br>NumberArray = [100, 85, 644, 22, 15, 8, 1]</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">1 mark each<br>•<br>Recursive function written with recursive call<br>•<br>Correct base case and return<br>•<br>Correct while loop control and internal<br>•<br>All correct and structure followed<br>e.g.<br>Java<br>public static Integer[] RecursiveInsertion(Integer[] IntegerArray, Integer NumberElements){<br>Integer LastItem;<br>Integer CheckItem;<br>if(NumberElements &lt;= 1){<br>return IntegerArray;<br>}else{<br>RecursiveInsertion(IntegerArray, NumberElements - 1);<br>LastItem = IntegerArray[NumberElements - 1];<br>CheckItem = NumberElements - 2;<br>}<br>Boolean LoopAgain = true;<br>if(CheckItem &lt; 0){<br>LoopAgain = false;<br>}else if(IntegerArray[CheckItem] &lt; LastItem){<br>LoopAgain = false;<br>}<br>while(LoopAgain){<br>IntegerArray[CheckItem + 1] = IntegerArray[CheckItem];<br>CheckItem = CheckItem - 1;<br>if(CheckItem &lt; 0){<br>LoopAgain = false;<br>}else if(IntegerArray[CheckItem] &lt;= LastItem){</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">LoopAgain = false;<br>}<br>}<br>IntegerArray[CheckItem + 1] = LastItem;<br>return IntegerArray;<br>}<br>VB.NET<br>Function RecursiveInsertion(IntegerArray, NumberElements)<br>Dim LastItem, CheckItem As Integer<br>If NumberElements &lt;= 1 Then<br>Return IntegerArray<br>Else<br>RecursiveInsertion(IntegerArray, NumberElements - 1)<br>LastItem = IntegerArray(NumberElements - 1)<br>CheckItem = NumberElements - 2<br>End If<br>Dim LoopAgain As Boolean = True<br>If CheckItem &lt; 0 Then<br>LoopAgain = False<br>ElseIf IntegerArray(CheckItem) &lt;= LastItem Then<br>LoopAgain = False<br>End If<br>While LoopAgain<br>IntegerArray(CheckItem + 1) = IntegerArray(CheckItem)<br>CheckItem = CheckItem - 1<br>If CheckItem &lt; 0 Then<br>LoopAgain = False<br>ElseIf IntegerArray(CheckItem) &lt;= LastItem Then<br>LoopAgain = False</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">End If<br>End While<br>IntegerArray(CheckItem + 1) = LastItem<br>Return IntegerArray<br>End Function<br>Python<br>def RecursiveInsertion(IntegerArray, NumberElements):<br>if NumberElements &lt;= 1:<br>return IntegerArray<br>RecursiveInsertion(IntegerArray,NumberElements - 1)<br>LastItem = IntegerArray[NumberElements - 1]<br>CheckItem = NumberElements - 2<br>LoopAgain = True<br>if CheckItem &lt; 0:<br>LoopAgain = False<br>elif IntegerArray[CheckItem] &lt;= LastItem:<br>LoopAgain = False<br>while (LoopAgain):<br>IntegerArray[CheckItem + 1] = IntegerArray[CheckItem]<br>CheckItem = CheckItem - 1<br>if CheckItem &lt; 0:<br>LoopAgain = False<br>elif IntegerArray[CheckItem] &lt;= LastItem:<br>LoopAgain = False<br>IntegerArray[CheckItem + 1] = LastItem return IntegerArray</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">1 mark each<br>•<br>Calling RecursiveInsertion() with array and number of elements (7 or length)<br>•<br>Outputting ‘recursive’ and then each element in returned array<br>e.g.<br>Java<br>Integer[] SortedArray = new Integer[7];<br>SortedArray = RecursiveInsertion(NumberArray, 7);<br>System.out.println(&quot;Recursive&quot;);<br>for(Integer x = 0; x &lt; 7; x++){<br>System.out.println(SortedArray[x]);<br>}<br>VB.NET<br>SortedArray = RecursiveInsertion(NumberArray, 7)<br>Console.WriteLine(&quot;Recursive&quot;)<br>For x = 0 To 6<br>Console.WriteLine(SortedArray(x))<br>Next x<br>Python<br>SortedArray = RecursiveInsertion(NumberArray, len(NumberArray))<br>print(&quot;Recursive&quot;, SortedArray)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)(iii)</td><td class="ms-ans">1 mark for screenshot with:<br>Recursive<br>1<br>8<br>15<br>22<br>85<br>100<br>644</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)(i)</td><td class="ms-ans">1 mark each<br>•<br>Insertion algorithm written with correct identifier – no recursion<br>•<br>External loop while there are still elements left (e.g. NumberElements &gt; 0)<br>•<br>Internal loop and selection accurate<br>•<br>Nothing additional added / logic changed<br>e.g.<br>Java<br>public static Integer[] IterativeInsertion(Integer[] IntegerArray, Integer NumberElements){<br>Integer LastItem;<br>Integer CheckItem;<br>while(NumberElements &gt; 0){<br>LastItem = IntegerArray[NumberElements - 1];<br>CheckItem = NumberElements - 2;<br>Boolean LoopAgain = true;<br>if(CheckItem &lt; 0){<br>LoopAgain = false;<br>}else if(IntegerArray[CheckItem] &lt; LastItem){<br>LoopAgain = false;<br>}<br>while(LoopAgain){<br>IntegerArray[CheckItem + 1] = IntegerArray[CheckItem];<br>CheckItem = CheckItem - 1;<br>if(CheckItem &lt; 0){<br>LoopAgain = false;<br>}else if(IntegerArray[CheckItem] &lt;= LastItem){<br>LoopAgain = false;<br>}<br>}<br>IntegerArray[CheckItem + 1] = LastItem;</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(c)(i)</td><td class="ms-ans">NumberElements = NumberElements - 1;<br>}<br>return IntegerArray;<br>}<br>VB.NET<br>Function IterativeInsertion(IntegerArray, NumberElements)<br>Dim LastItem, CheckItem As Integer<br>While NumberElements &gt; 0<br>LastItem = IntegerArray(NumberElements - 1)<br>CheckItem = NumberElements - 2<br>Dim LoopAgain As Boolean = True<br>If CheckItem &lt; 0 Then<br>LoopAgain = False<br>ElseIf IntegerArray(CheckItem) &lt;= LastItem Then<br>LoopAgain = False<br>End If<br>While LoopAgain<br>IntegerArray(CheckItem + 1) = IntegerArray(CheckItem)<br>CheckItem = CheckItem - 1<br>If CheckItem &lt; 0 Then<br>LoopAgain = False<br>ElseIf IntegerArray(CheckItem) &lt;= LastItem Then<br>LoopAgain = False<br>End If<br>End While<br>IntegerArray(CheckItem + 1) = LastItem<br>NumberElements = NumberElements - 1<br>End While<br>Return IntegerArray<br>End Function</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(c)(i)</td><td class="ms-ans">Python<br>def IterativeInsertion(IntegerArray, NumberElements):<br>while NumberElements &gt; 0:<br>LastItem = IntegerArray[NumberElements - 1]<br>CheckItem = NumberElements - 2<br>LoopAgain = True<br>if CheckItem &lt; 0:<br>LoopAgain = False<br>elif IntegerArray[CheckItem] &lt;= LastItem:<br>LoopAgain = False<br>while(LoopAgain):<br>IntegerArray[CheckItem + 1] = IntegerArray[CheckItem]<br>CheckItem = CheckItem - 1<br>if CheckItem &lt; 0:<br>LoopAgain = False<br>elif IntegerArray[CheckItem] &lt;= LastItem:<br>LoopAgain = False<br>IntegerArray[CheckItem + 1] = LastItem<br>NumberElements = NumberElements - 1<br>return IntegerArray</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(c)(ii)</td><td class="ms-ans">1 mark each<br>•<br>Calling IterativeInsertion() with original unsorted array and outputting ‘iterative’ and the content of the returned<br>array<br>e.g.<br>Java<br>Integer[] Sorted2Array = new Integer[7];<br>Sorted2Array = IterativeInsertion(NumberArray, 7);<br>System.out.println(&quot;iterative&quot;);<br>for(Integer x = 0; x &lt; 7; x++){<br>System.out.println(Sorted2Array[x]);<br>}<br>VB.NET<br>Sorted2Array = IterativeInsertion(NumberArray, 7)<br>Console.WriteLine(&quot;iterative&quot;)<br>For x = 0 To 6<br>Console.WriteLine(Sorted2Array(x))<br>Next x<br>Python<br>Sorted2Array = IterativeInsertion(NumberArray, len(NumberArray))<br>print(&quot;iterative&quot;, Sorted2Array)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)(iii)</td><td class="ms-ans">1 mark for Recursive<br>1 8 15 22 85 100 644<br>Iterative<br>1 8 15 22 85 100 644</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(d)(i)</td><td class="ms-ans">1 mark each to max 6<br>•<br>Recursive function BinarySearch taking the 4 indicated parameters<br>•<br>Suitable base case (e.g. First &gt; Last) …<br>•<br>… returning –1<br>•<br>Calculating middle element<br>•<br>Comparing ToFind with middle and returning Middle if found<br>•<br>If ToFind less than middle, recursive call with Last as Middle – 1<br>•<br>If ToFind more than middle, recursive call with First as Middle + 1<br>e.g.<br>Java<br>public static Integer BinarySearch(Integer[] IntegerArray, Integer First, Integer Last,<br>Integer ToFind){<br>Integer Middle;<br>if(First &gt; Last){;<br>return -1;<br>}else{<br>Middle = (Last + First) / 2;<br>if(IntegerArray[Middle].equals(ToFind)){<br>return Middle;<br>}else if(IntegerArray[Middle] &gt; ToFind){<br>return BinarySearch(IntegerArray, First, Middle - 1, ToFind);<br>}else{<br>return BinarySearch(IntegerArray, Middle + 1, Last, ToFind);<br>}<br>}<br>}<br>VB.NET<br>Function BinarySearch(IntegerArray, First, Last, ToFind)<br>Dim Middle As Integer<br>If First &gt; Last Then<br>Return -1</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">3(d)(i)</td><td class="ms-ans">Else<br>Middle = (Last + First) \ 2<br>If IntegerArray(Middle) = ToFind Then<br>Return Middle<br>ElseIf IntegerArray(Middle) &gt; ToFind Then<br>Return BinarySearch(IntegerArray, First, Middle - 1, ToFind)<br>Else<br>Return BinarySearch(IntegerArray, Middle + 1, Last, ToFind)<br>End If<br>End If<br>End Function<br>Python<br>def BinarySearch(IntegerArray, First, Last, ToFind):<br>if First &gt; Last:<br>return -1<br>else:<br>Middle = int((Last + First) / 2)<br>if IntegerArray[Middle] == ToFind:<br>return Middle<br>elif IntegerArray[Middle] &gt; ToFind:<br>return BinarySearch(IntegerArray, First, Middle - 1, ToFind)<br>else:<br>return BinarySearch(IntegerArray, Middle + 1, Last, ToFind)</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(d)(ii)</td><td class="ms-ans">1 mark each<br>•<br>Calling BinarySearch function with sorted array, 0, 6/len(array)–1, 644 as parameters<br>•<br>Checking return value and outputting ‘Not found’ if –1 and index otherwise<br>e.g.<br>Java<br>Position = BinarySearch(Sorted2Array, 0, 6, 644);<br>if(Position == -1){<br>System.out.println(&quot;Not found&quot;);<br>}else{<br>System.out.println(Position);<br>}<br>VB.NET<br>Position = BinarySearch(Sorted2Array, 0, 6, 644)<br>If Position = -1 Then<br>Console.WriteLine(&quot;Not found&quot;)<br>Else<br>Console.WriteLine(Position)<br>End If<br>Python<br>Position = BinarySearch(Sorted2Array, 0, len(NumberArray)-1, 644)<br>if Position == -1:<br>print(&quot;Not found&quot;)<br>else:<br>print(Position)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(d)(iii)</td><td class="ms-ans">1 mark for screenshot showing found in index 6 e.g.</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1261,9 +1373,13 @@ ENDFUNCTION
     <textarea class="q-textarea" data-qid="9618_s23_31_Q12" placeholder="Nhập bài làm của bạn cho 9618_s23_31_Q12 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">12(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>A process using a function or procedure defined in terms of itself / calls<br>itself.<br>•<br>A recursive process must have a base case (which is a way to return<br>without making a recursive call) // terminating solution // concept of<br>unwinding described<br>•<br>There must (also) be a general case where the recursive call takes place.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">12(b)</td><td class="ms-ans">One mark per mark point (Max 5)<br>•<br>Call number column correct<br>•<br>Function call and Number columns correct<br>•<br>Result column down to base case (Winding) rows 1–6 correct<br>•<br>Result column down from base case (Unwinding) rows 7–10 correct<br>•<br>Return value column correct<br>Function call Number<br>Result<br>Call<br>Return<br>number<br>value<br>1<br>Fib(5)<br>5<br>Fib(4) + Fib(3)<br>2<br>Fib(4)<br>4<br>Fib(3) + Fib(2)<br>3<br>Fib(3)<br>3<br>Fib(2) + Fib(1)<br>4<br>Fib(2)<br>2<br>Fib(1) + Fib(0)<br>5<br>Fib(1)<br>1<br>1<br>1<br>6<br>Fib(0)<br>0<br>0<br>0<br>(4)<br>Fib(2)<br>2<br>1 + 0<br>1<br>(3)<br>Fib(3)<br>3<br>1 + 1<br>2<br>(2)<br>Fib(4)<br>4<br>2 + 1<br>3<br>(1)<br>Fib(5)<br>5<br>3 + 2<br>5</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -1310,9 +1426,13 @@ ENDFUNCTION
     <textarea class="q-textarea" data-qid="9618_s23_33_Q12" placeholder="Nhập bài làm của bạn cho 9618_s23_33_Q12 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">12(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>A process using a function or procedure defined in terms of itself / calls<br>itself.<br>•<br>A recursive process must have a base case (which is a way to return<br>without making a recursive call) // terminating solution // concept of<br>unwinding described<br>•<br>There must (also) be a general case where the recursive call takes place.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">12(b)</td><td class="ms-ans">One mark per mark point (Max 5)<br>•<br>Call number column correct<br>•<br>Function call and Number columns correct<br>•<br>Result column down to base case (Winding) rows 1–6 correct<br>•<br>Result column down from base case (Unwinding) rows 7–10 correct<br>•<br>Return value column correct<br>Function call Number<br>Result<br>Call<br>Return<br>number<br>value<br>1<br>Fib(5)<br>5<br>Fib(4) + Fib(3)<br>2<br>Fib(4)<br>4<br>Fib(3) + Fib(2)<br>3<br>Fib(3)<br>3<br>Fib(2) + Fib(1)<br>4<br>Fib(2)<br>2<br>Fib(1) + Fib(0)<br>5<br>Fib(1)<br>1<br>1<br>1<br>6<br>Fib(0)<br>0<br>0<br>0<br>(4)<br>Fib(2)<br>2<br>1 + 0<br>1<br>(3)<br>Fib(3)<br>3<br>1 + 1<br>2<br>(2)<br>Fib(4)<br>4<br>2 + 1<br>3<br>(1)<br>Fib(5)<br>5<br>3 + 2<br>5</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -1411,14 +1531,40 @@ ENDFUNCTION
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_w23_41_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_41_Q1 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_w23_41_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_41_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">One mark each to max 5<br>•<br>Function header (and end where appropriate) taking one string parameter<br>•<br>Calculating length of parameter string<br>•<br>Looping correct number of times<br>•<br>Checking the first character against all vowels<br>•<br>Accessing the remainder of the string<br>•<br>Remainder of function correct with nothing extra i.e. totalling, must match structure of given algorithm<br>Example program code:<br>Java<br>public static Integer IterativeVowels(String Value){<br>Integer Total = 0;<br>Integer LengthString = Value.length();<br>char FirstCharacter;<br>for(Integer X = 0; X &lt; LengthString; X++){<br>FirstCharacter = Value.charAt(0);<br>if(FirstCharacter == &#x27;a&#x27; || FirstCharacter == &#x27;e&#x27; || FirstCharacter ==&#x27;i&#x27; || FirstCharacter == &#x27;o&#x27;<br>|| FirstCharacter == &#x27;u&#x27;){<br>Total++;<br>}<br>Value = Value.substring(1, Value.length());<br>}<br>return Total;<br>}<br>VB.NET<br>Function IterativeVowels(Value)<br>Dim Total As Integer = 0<br>Dim FirstCharacter As Char<br>For x = 0 To Len(Value) - 1<br>FirstCharacter = Left(Value, 1)<br>If FirstCharacter = &quot;a&quot; Or FirstCharacter = &quot;e&quot; Or FirstCharacter = &quot;i&quot; Or FirstCharacter = &quot;o&quot; Or<br>FirstCharacter = &quot;u&quot; Then<br>Total = Total + 1<br>End If<br>Value = Right(Value, Len(Value) - 1)<br>Next<br>Return Total<br>End Function<br>Python<br>def IterativeVowels(Value):<br>Total = 0<br>for X in range(0, len(Value)):<br>FirstCharacter = Value[0]<br>if FirstCharacter == &#x27;a&#x27; or FirstCharacter == &#x27;e&#x27; or FirstCharacter == &#x27;i&#x27; or FirstCharacter == &#x27;o&#x27;<br>or FirstCharacter == &#x27;u&#x27;:<br>Total = Total + 1<br>Value = Value[1:len(Value)]<br>return Total</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">One mark each<br>•<br>Calling the function with &quot;house&quot;<br>•<br>Outputting the return value<br>Example program code:<br>Java<br>System.out.println(IterativeVowels(&quot;house&quot;));<br>VB.NET<br>Console.WriteLine(IterativeVowels(&quot;house&quot;))<br>Python<br>print(IterativeVowels(&quot;house&quot;))</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(a)(iii)</td><td class="ms-ans">One mark for screenshot outputting 3</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">One mark each<br>•<br>Recursive call<br>•<br>Function header (and end where appropriate) taking string parameter (returning integer where given)<br>•<br>Base case checking (length is 0) and returning 0<br>•<br>Extracting first character and checking if a vowel …<br>•<br>… if it is a vowel, returning 1 + recursive call with 1 less character<br>•<br>… if not a vowel, return recursive call with 1 less character<br>Example program code:<br>Java<br>public static Integer RecursiveVowels(String Value){<br>char FirstCharacter;<br>if(Value.length() == 0){<br>return 0;<br>}else{<br>FirstCharacter = Value.charAt(0);<br>if(FirstCharacter == &#x27;a&#x27; || FirstCharacter == &#x27;e&#x27; || FirstCharacter ==&#x27;i&#x27; || FirstCharacter == &#x27;o&#x27;<br>|| FirstCharacter == &#x27;u&#x27;){<br>return 1 + RecursiveVowels(Value.substring(1, Value.length()));<br>}else{<br>return RecursiveVowels(Value.substring(1, Value.length()));<br>}<br>}<br>}<br>VB.NET<br>Function RecursiveVowels(Value)<br>Dim firstCharacter As Char<br>If Len(Value) = 0 Then<br>Return 0<br>Else<br>firstCharacter = Left(Value, 1)<br>If firstCharacter = &quot;a&quot; Or firstCharacter = &quot;e&quot; Or firstCharacter = &quot;i&quot; Or firstCharacter = &quot;o&quot; Or<br>firstCharacter = &quot;u&quot; Then<br>Return 1 + RecursiveVowels(Right(Value, Len(Value) - 1))<br>Else<br>Return RecursiveVowels(Right(Value, Len(Value) - 1))<br>End If<br>End If<br>End Function<br>Python<br>def RecursiveVowels(Value):<br>if len(Value) == 0:<br>return 0<br>else:<br>FirstCharacter = Value[0]<br>if FirstCharacter == &#x27;a&#x27; or FirstCharacter == &#x27;e&#x27; or FirstCharacter == &#x27;i&#x27; or FirstCharacter == &#x27;o&#x27; or<br>FirstCharacter == &#x27;u&#x27;:<br>return 1 + RecursiveVowels(Value[1:len(Value)])<br>else:<br>return RecursiveVowels(Value[1:len(Value)])</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">One mark for calling recursive function with &quot;imagine&quot; and outputting return value<br>Example program code:<br>Java<br>System.out.println(RecursiveVowels(&quot;imagine&quot;));<br>VB.NET<br>Console.WriteLine(RecursiveVowels(&quot;imagine&quot;))<br>Python<br>print(RecursiveVowels(&quot;imagine&quot;))</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)(iii)</td><td class="ms-ans">One mark for screenshot showing 4</td><td class="ms-mk">1</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 1(a)(i)</span><span>[5 marks]</span></div><div class="ms-crit">One mark each to max 5<br>•<br>Function header (and end where appropriate) taking one string parameter<br>•<br>Calculating length of parameter string<br>•<br>Looping correct number of times<br>•<br>Checking the first character against all vowels<br>•<br>Accessing the remainder of the string<br>•<br>Remainder of function correct with nothing extra i.e. totalling, must match structure of given algorithm<br>Question<br>Answer<br>Marks<br>Example program code:</div><pre class="py-ms-code">def IterativeVowels(Value):
+    Total = 0
+    for X in range(0, len(Value)):
+        FirstCharacter = Value[0]
+        if FirstCharacter == &#x27;a&#x27; or FirstCharacter == &#x27;e&#x27; or FirstCharacter == &#x27;i&#x27; or FirstCharacter == &#x27;o&#x27;
+or FirstCharacter == &#x27;u&#x27;:
+            Total = Total + 1
+        Value = Value[1:len(Value)]
+    return Total</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(a)(ii)</span><span>[2 marks]</span></div><div class="ms-crit">One mark each<br>•<br>Calling the function with &quot;house&quot;<br>•<br>Outputting the return value<br>Example program code:</div><pre class="py-ms-code">print(IterativeVowels(&quot;house&quot;))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(a)(iii)</span><span>[1 marks]</span></div><div class="ms-crit">One mark for screenshot outputting 3</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(b)(i)</span><span>[6 marks]</span></div><div class="ms-crit">One mark each<br>•<br>Recursive call<br>•<br>Function header (and end where appropriate) taking string parameter (returning integer where given)<br>•<br>Base case checking (length is 0) and returning 0<br>•<br>Extracting first character and checking if a vowel …<br>•<br>… if it is a vowel, returning 1 + recursive call with 1 less character<br>•<br>… if not a vowel, return recursive call with 1 less character<br>Question<br>Answer<br>Marks<br>Example program code:</div><pre class="py-ms-code">def RecursiveVowels(Value):
+    if len(Value) == 0:
+        return 0
+    else:
+        FirstCharacter = Value[0]
+    if FirstCharacter == &#x27;a&#x27; or FirstCharacter == &#x27;e&#x27; or FirstCharacter == &#x27;i&#x27; or FirstCharacter == &#x27;o&#x27; or
+FirstCharacter == &#x27;u&#x27;:
+        return 1 + RecursiveVowels(Value[1:len(Value)])
+    else:
+        return RecursiveVowels(Value[1:len(Value)])</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(b)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">One mark for calling recursive function with &quot;imagine&quot; and outputting return value<br>Example program code:</div><pre class="py-ms-code">print(RecursiveVowels(&quot;imagine&quot;))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(b)(iii)</span><span>[1 marks]</span></div><div class="ms-crit">One mark for screenshot showing 4<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article><article class="q-card" data-year="2023" data-paper="P4" data-marks="17">
   <div class="q-head">
@@ -1529,14 +1675,42 @@ ENDFUNCTION
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_w23_42_Q2" placeholder="Nhập bài làm của bạn cho 9618_w23_42_Q2 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_w23_42_Q2" placeholder="Nhập bài làm của bạn cho 9618_w23_42_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–10 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)(i)</td><td class="ms-ans">One mark each<br>•<br>Function header with parameter<br>•<br>Correct loop<br>•<br>Modulus calculation<br>•<br>Return of correct value at correct place<br>•<br>Remainder of function correct<br>Example program code:<br>Java<br>public static Integer IterativeCalculate(Integer Number){<br>Integer ToFind = Number;<br>Integer Total = 0;<br>while(Number != 0){<br>if(ToFind % Number == 0){<br>Total += Number;<br>}<br>Number--;<br>}<br>return Total;<br>}<br>VB.NET<br>Function IterativeCalculate(Number As Integer)<br>Dim total As Integer = 0<br>Dim ToFind As Integer = Number<br>While Number &lt;&gt; 0<br>If ToFind Mod Number = 0 Then<br>total = total + Number<br>End If<br>Number = Number - 1<br>End While<br>Return total<br>End Function</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">2(a)(i)</td><td class="ms-ans">Python<br>def IterativeCalculate(Number):<br>Total = 0<br>ToFind = Number<br>while Number != 0:<br>if ToFind % Number == 0:<br>Total = Total + Number<br>Number = Number - 1<br>return Total</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(a)(ii)</td><td class="ms-ans">One mark each<br>•<br>Calling IterativeCalculate(10)<br>•<br>Outputting return value<br>Example program code:<br>Java<br>System.out.println(IterativeCalculate(10));<br>VB.NET<br>Sub Main(args As String())<br>Console.WriteLine(IterativeCalculate(10))<br>End Sub<br>Python<br>print(IterativeCalculate(10))</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(a)(iii)</td><td class="ms-ans">One mark for screenshot showing 18</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">One mark for each gap (5)<br>One mark for recursive calls both accurate and in correct places<br>One mark for remainder of function with nothing superfluous<br>FUNCTION RecursiveValue(Number : Integer, ToFind : Integer) RETURNS INTEGER<br>IF Number = 0 THEN<br>RETURN 0<br>ELSE<br>IF ToFind MODULUS Number = 0 THEN<br>RETURN Number + RecursiveValue(Number - 1, ToFind)<br>ELSE<br>RETURN RecursiveValue(Number - 1, ToFind)<br>ENDIF<br>ENDIF<br>ENDFUNCTION<br>Example program code:<br>Java<br>public static Integer RecursiveValue(Integer Number, Integer ToFind){<br>if(Number == 0){<br>return 0;<br>}else{<br>if(ToFind % Number == 0){<br>return Number + RecursiveValue(Number - 1, ToFind);<br>}else{<br>return RecursiveValue(Number - 1, ToFind);<br>}<br>}<br>}</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">VB.NET<br>Function RecursiveValue(Number As Integer, ToFind As Integer)<br>If Number = 0 Then<br>Return 0<br>Else<br>If ToFind Mod Number = 0 Then<br>Return Number + RecursiveValue(Number - 1, ToFind)<br>Else<br>Return RecursiveValue(Number - 1, ToFind)<br>End If<br>End If<br>End Function<br>Python<br>def RecursiveValue(Number, ToFind):<br>if Number == 0:<br>return 0<br>else:<br>if ToFind % Number == 0:<br>return Number + RecursiveValue(Number - 1, ToFind)<br>else:<br>return RecursiveValue(Number - 1, ToFind)</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">One mark for calling RecursiveValue(50,50)and outputting return value<br>Example program code:<br>Java<br>System.out.println(RecursiveValue(50,50));<br>VB.NET<br>Console.WriteLine(RecursiveValue(50,50))<br>Python<br>print(RecursiveValue(50,50))</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(b)(iii)</td><td class="ms-ans">One mark for screenshot showing 93</td><td class="ms-mk">1</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 2(a)(i)</span><span>[5 marks]</span></div><div class="ms-crit">One mark each<br>•<br>Function header with parameter<br>•<br>Correct loop<br>•<br>Modulus calculation<br>•<br>Return of correct value at correct place<br>•<br>Remainder of function correct<br>Example program code:</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(a)(i)</span><span>[— marks]</span></div><pre class="py-ms-code">def IterativeCalculate(Number):
+    Total = 0
+    ToFind = Number
+    while Number != 0:
+        if ToFind % Number == 0:
+            Total = Total + Number
+        Number = Number - 1
+    return Total</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(a)(ii)</span><span>[2 marks]</span></div><div class="ms-crit">One mark each<br>•<br>Calling IterativeCalculate(10)<br>•<br>Outputting return value<br>Example program code:</div><pre class="py-ms-code">print(IterativeCalculate(10))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(a)(iii)</span><span>[1 marks]</span></div><div class="ms-crit">One mark for screenshot showing 18<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(b)(i)</span><span>[7 marks]</span></div><div class="ms-crit">One mark for each gap (5)<br>One mark for recursive calls both accurate and in correct places<br>One mark for remainder of function with nothing superfluous<br>FUNCTION RecursiveValue(Number : Integer, ToFind : Integer) RETURNS INTEGER<br>IF Number = 0 THEN<br>RETURN 0<br>ELSE<br>IF ToFind MODULUS Number = 0 THEN<br>RETURN Number + RecursiveValue(Number - 1, ToFind)<br>ELSE<br>RETURN RecursiveValue(Number - 1, ToFind)<br>ENDIF<br>ENDIF<br>ENDFUNCTION<br>Example program code:</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(b)(i)</span><span>[— marks]</span></div><pre class="py-ms-code">def RecursiveValue(Number, ToFind):
+    if Number == 0:
+        return 0
+    else:
+        if ToFind % Number == 0:
+            return Number + RecursiveValue(Number - 1, ToFind)
+        else:
+            return RecursiveValue(Number - 1, ToFind)
+Question
+                        Answer
+                        Marks</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(b)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">One mark for calling RecursiveValue(50,50)and outputting return value<br>Example program code:</div><pre class="py-ms-code">print(RecursiveValue(50,50))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 2(b)(iii)</span><span>[1 marks]</span></div><div class="ms-crit">One mark for screenshot showing 93<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article><article class="q-card" data-year="2023" data-paper="P4" data-marks="16">
   <div class="q-head">
@@ -1633,14 +1807,40 @@ ENDFUNCTION
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_w23_43_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_43_Q1 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_w23_43_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_43_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">One mark each to max 5<br>•<br>Function header (and end where appropriate) taking one string parameter<br>•<br>Calculating length of parameter string<br>•<br>Looping correct number of times<br>•<br>Checking the first character against all vowels<br>•<br>Accessing the remainder of the string<br>•<br>Remainder of function correct with nothing extra i.e. totalling, must match structure of given algorithm<br>Example program code:<br>Java<br>public static Integer IterativeVowels(String Value){<br>Integer Total = 0;<br>Integer LengthString = Value.length();<br>char FirstCharacter;<br>for(Integer X = 0; X &lt; LengthString; X++){<br>FirstCharacter = Value.charAt(0);<br>if(FirstCharacter == &#x27;a&#x27; || FirstCharacter == &#x27;e&#x27; || FirstCharacter ==&#x27;i&#x27; || FirstCharacter == &#x27;o&#x27;<br>|| FirstCharacter == &#x27;u&#x27;){<br>Total++;<br>}<br>Value = Value.substring(1, Value.length());<br>}<br>return Total;<br>}<br>VB.NET<br>Function IterativeVowels(Value)<br>Dim Total As Integer = 0<br>Dim FirstCharacter As Char<br>For x = 0 To Len(Value) - 1<br>FirstCharacter = Left(Value, 1)<br>If FirstCharacter = &quot;a&quot; Or FirstCharacter = &quot;e&quot; Or FirstCharacter = &quot;i&quot; Or FirstCharacter = &quot;o&quot; Or<br>FirstCharacter = &quot;u&quot; Then<br>Total = Total + 1<br>End If<br>Value = Right(Value, Len(Value) - 1)<br>Next<br>Return Total<br>End Function<br>Python<br>def IterativeVowels(Value):<br>Total = 0<br>for X in range(0, len(Value)):<br>FirstCharacter = Value[0]<br>if FirstCharacter == &#x27;a&#x27; or FirstCharacter == &#x27;e&#x27; or FirstCharacter == &#x27;i&#x27; or FirstCharacter == &#x27;o&#x27;<br>or FirstCharacter == &#x27;u&#x27;:<br>Total = Total + 1<br>Value = Value[1:len(Value)]<br>return Total</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">One mark each<br>•<br>Calling the function with &quot;house&quot;<br>•<br>Outputting the return value<br>Example program code:<br>Java<br>System.out.println(IterativeVowels(&quot;house&quot;));<br>VB.NET<br>Console.WriteLine(IterativeVowels(&quot;house&quot;))<br>Python<br>print(IterativeVowels(&quot;house&quot;))</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(a)(iii)</td><td class="ms-ans">One mark for screenshot outputting 3</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">One mark each<br>•<br>Recursive call<br>•<br>Function header (and end where appropriate) taking string parameter (returning integer where given)<br>•<br>Base case checking (length is 0) and returning 0<br>•<br>Extracting first character and checking if a vowel …<br>•<br>… if it is a vowel, returning 1 + recursive call with 1 less character<br>•<br>… if not a vowel, return recursive call with 1 less character<br>Example program code:<br>Java<br>public static Integer RecursiveVowels(String Value){<br>char FirstCharacter;<br>if(Value.length() == 0){<br>return 0;<br>}else{<br>FirstCharacter = Value.charAt(0);<br>if(FirstCharacter == &#x27;a&#x27; || FirstCharacter == &#x27;e&#x27; || FirstCharacter ==&#x27;i&#x27; || FirstCharacter == &#x27;o&#x27;<br>|| FirstCharacter == &#x27;u&#x27;){<br>return 1 + RecursiveVowels(Value.substring(1, Value.length()));<br>}else{<br>return RecursiveVowels(Value.substring(1, Value.length()));<br>}<br>}<br>}<br>VB.NET<br>Function RecursiveVowels(Value)<br>Dim firstCharacter As Char<br>If Len(Value) = 0 Then<br>Return 0<br>Else<br>firstCharacter = Left(Value, 1)<br>If firstCharacter = &quot;a&quot; Or firstCharacter = &quot;e&quot; Or firstCharacter = &quot;i&quot; Or firstCharacter = &quot;o&quot; Or<br>firstCharacter = &quot;u&quot; Then<br>Return 1 + RecursiveVowels(Right(Value, Len(Value) - 1))<br>Else<br>Return RecursiveVowels(Right(Value, Len(Value) - 1))<br>End If<br>End If<br>End Function<br>Python<br>def RecursiveVowels(Value):<br>if len(Value) == 0:<br>return 0<br>else:<br>FirstCharacter = Value[0]<br>if FirstCharacter == &#x27;a&#x27; or FirstCharacter == &#x27;e&#x27; or FirstCharacter == &#x27;i&#x27; or FirstCharacter == &#x27;o&#x27; or<br>FirstCharacter == &#x27;u&#x27;:<br>return 1 + RecursiveVowels(Value[1:len(Value)])<br>else:<br>return RecursiveVowels(Value[1:len(Value)])</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">One mark for calling recursive function with &quot;imagine&quot; and outputting return value<br>Example program code:<br>Java<br>System.out.println(RecursiveVowels(&quot;imagine&quot;));<br>VB.NET<br>Console.WriteLine(RecursiveVowels(&quot;imagine&quot;))<br>Python<br>print(RecursiveVowels(&quot;imagine&quot;))</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)(iii)</td><td class="ms-ans">One mark for screenshot showing 4</td><td class="ms-mk">1</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 1(a)(i)</span><span>[5 marks]</span></div><div class="ms-crit">One mark each to max 5<br>•<br>Function header (and end where appropriate) taking one string parameter<br>•<br>Calculating length of parameter string<br>•<br>Looping correct number of times<br>•<br>Checking the first character against all vowels<br>•<br>Accessing the remainder of the string<br>•<br>Remainder of function correct with nothing extra i.e. totalling, must match structure of given algorithm<br>Question<br>Answer<br>Marks<br>Example program code:</div><pre class="py-ms-code">def IterativeVowels(Value):
+    Total = 0
+    for X in range(0, len(Value)):
+        FirstCharacter = Value[0]
+        if FirstCharacter == &#x27;a&#x27; or FirstCharacter == &#x27;e&#x27; or FirstCharacter == &#x27;i&#x27; or FirstCharacter == &#x27;o&#x27;
+or FirstCharacter == &#x27;u&#x27;:
+            Total = Total + 1
+        Value = Value[1:len(Value)]
+    return Total</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(a)(ii)</span><span>[2 marks]</span></div><div class="ms-crit">One mark each<br>•<br>Calling the function with &quot;house&quot;<br>•<br>Outputting the return value<br>Example program code:</div><pre class="py-ms-code">print(IterativeVowels(&quot;house&quot;))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(a)(iii)</span><span>[1 marks]</span></div><div class="ms-crit">One mark for screenshot outputting 3</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(b)(i)</span><span>[6 marks]</span></div><div class="ms-crit">One mark each<br>•<br>Recursive call<br>•<br>Function header (and end where appropriate) taking string parameter (returning integer where given)<br>•<br>Base case checking (length is 0) and returning 0<br>•<br>Extracting first character and checking if a vowel …<br>•<br>… if it is a vowel, returning 1 + recursive call with 1 less character<br>•<br>… if not a vowel, return recursive call with 1 less character<br>Question<br>Answer<br>Marks<br>Example program code:</div><pre class="py-ms-code">def RecursiveVowels(Value):
+    if len(Value) == 0:
+        return 0
+    else:
+        FirstCharacter = Value[0]
+    if FirstCharacter == &#x27;a&#x27; or FirstCharacter == &#x27;e&#x27; or FirstCharacter == &#x27;i&#x27; or FirstCharacter == &#x27;o&#x27; or
+FirstCharacter == &#x27;u&#x27;:
+        return 1 + RecursiveVowels(Value[1:len(Value)])
+    else:
+        return RecursiveVowels(Value[1:len(Value)])</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(b)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">One mark for calling recursive function with &quot;imagine&quot; and outputting return value<br>Example program code:</div><pre class="py-ms-code">print(RecursiveVowels(&quot;imagine&quot;))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(b)(iii)</span><span>[1 marks]</span></div><div class="ms-crit">One mark for screenshot showing 4<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article><article class="q-card" data-year="2022" data-paper="P4" data-marks="21">
   <div class="q-head">
@@ -1771,14 +1971,54 @@ ENDFUNCTION
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_w22_41_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_41_Q3 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_w22_41_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_41_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 21 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark per point:<br>•<br>Declaring (global) 2D array ArrayNodes<br>•<br>looping through all 20  3 elements of array  …<br>•<br>…. storing −1 in each element<br>Example program code:<br>Java<br>public static Integer[][] ArrayNodes = new<br>Integer[20][3];<br>for(Integer X = 0; X&lt;20; X++){<br>for(Integer Y = 0; Y&lt;3; Y++){<br>ArrayNodes[X][Y] = -1<br>}}<br>Python<br>ArrayNodes = []<br>for x in range(0, 20):<br>ArrayNodes.append([-1, -1, -1])<br>VB.NET<br>Dim ArrayNodes(19, 2) As Integer<br>Sub main()<br>For X = 0 To 19<br>For Y = 0 To 2<br>ArrayNodes(X, Y) = -1<br>Next<br>Next<br>End Sub</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark per point:<br>•<br>initialising each of the first 6 array elements correctly<br>•<br>declaring and initialising FreeNode to 6 and RootPointer to 0<br>Example program code:<br>Python<br>ArrayNodes = [[1,20,5],[2,15,-1],[-1,3,3],[-1,9,4],[-<br>1,10,-1],[-1,58,-1]]<br>FreeNodes = 6<br>RootPointer = 0<br>Java<br>ArrayNodes[0][0] = 1;<br>ArrayNodes[0][1] = 20;<br>ArrayNodes[0][2] = 5;<br>ArrayNodes[1][0] = 2;<br>ArrayNodes[1][1] = 15;<br>ArrayNodes[1][2] = -1;<br>ArrayNodes[2][0] = -1;<br>ArrayNodes[2][1] = 3;<br>ArrayNodes[2][2] = 3;<br>ArrayNodes[3][0] = -1;<br>ArrayNodes[3][1] = 9;<br>ArrayNodes[3][2] = 4;<br>ArrayNodes[4][0] = -1;<br>ArrayNodes[4][1] = 10;<br>ArrayNodes[4][2] = -1;<br>ArrayNodes[5][0] = -1;<br>ArrayNodes[5][1] = 58;<br>ArrayNodes[5][2] = -1;<br>Integer FreeNode = 6;<br>Integer RootPointer = 0;</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">VB.NET<br>ArrayNodes(0, 0) = 1<br>ArrayNodes(0, 1) = 20<br>ArrayNodes(0, 2) = 5<br>ArrayNodes(1, 0) = 2<br>ArrayNodes(1, 1) = 15<br>ArrayNodes(1, 2) = -1<br>ArrayNodes(2, 0) = -1<br>ArrayNodes(2, 1) = 3<br>ArrayNodes(2, 2) = 3<br>ArrayNodes(3, 0) = -1<br>ArrayNodes(3, 1) = 9<br>ArrayNodes(3, 2) = 4<br>ArrayNodes(4, 0) = -1<br>ArrayNodes(4, 1) = 10<br>ArrayNodes(4, 2) = -1<br>ArrayNodes(5, 0) = -1<br>ArrayNodes(5, 1) = 58<br>ArrayNodes(5, 2) = -1<br>Dim FreeNode As Integer = 6<br>Dim RootPointer As Integer = 0</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark for each completed statement (4)<br>1 mark for remainder of function correct<br>Pseudocode:<br>FUNCTION SearchValue(BYVAL Root : INTEGER, ValueToFind :<br>INTEGER)<br>IF Root = -1 THEN<br>RETURN -1<br>ELSE<br>IF ArrayNodes[Root,1] = ValueToFind THEN<br>RETURN Root<br>ELSE<br>IF ArrayNodes[Root, 1] = -1 THEN<br>RETURN -1<br>ENDIF<br>ENDIF<br>ENDIF<br>IF ArrayNodes[Root,1] &gt; ValueToFind THEN<br>RETURN SearchValue(ArrayNodes[Root,0], ValueToFind)<br>ENDIF<br>IF ArrayNodes[Root,1] &lt; ValueToFind THEN<br>RETURN SearchValue(ArrayNodes[Root,2], ValueToFind)<br>ENDIF<br>ENDFUNCTION<br>Example program code:<br>Python<br>def SearchValue(Root, ValueToFind):<br>global ArrayNodes<br>if Root == -1:<br>return -1<br>elif ArrayNodes[Root][1] == ValueToFind:<br>return Root<br>elif ArrayNodes[Root][1] == -1:<br>return -1<br>if(ArrayNodes[Root][1] &gt; ValueToFind):<br>return SearchValue(ArrayNodes[Root][0], ValueToFind)<br>if(ArrayNodes[Root][1] &lt; ValueToFind):<br>return SearchValue(ArrayNodes[Root][2], ValueToFind)</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">Java<br>public static Integer SearchValue(Integer Root, Integer<br>ValueToFind){<br>if(Root == -1){<br>return -1;<br>}else if(ArrayNodes[Root][1] == ValueToFind){;<br>return Root;<br>}else if(ArrayNodes[Root][1] == -1){<br>return -1;<br>}<br>if(ArrayNodes[Root][1] &gt; ValueToFind){<br>return(SearchValue(ArrayNodes[Root][0],<br>ValueToFind));<br>}<br>if(ArrayNodes[Root][1] &lt; ValueToFind){<br>return(SearchValue(ArrayNodes[Root][2],<br>ValueToFind));<br>}<br>return -1;<br>}<br>VB.NET<br>Function SearchValue(ByVal Root, ByVal ValueToFind)<br>If ArrayNodes(Root, 1) = ValueToFind Then<br>Return Root<br>ElseIf ArrayNodes(Root, 1) = -1 Then<br>Return -1<br>End If<br>If ArrayNodes(Root, 1) &gt; ValueToFind Then<br>Return SearchValue(ArrayNodes(Root, 0), ValueToFind)<br>End If<br>If ArrayNodes(Root, 1) &lt; ValueToFind Then<br>Return SearchValue(ArrayNodes(Root, 2), ValueToFind)<br>End If<br>Return -1<br>End Function</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(d)</td><td class="ms-ans">1 mark per point (Max 7):<br>•<br>(procedure) header (and end where appropriate) with one parameter<br>(root node or index of root node) and at least one recursive call<br>•<br>checking if left node is −1 …<br>•<br>… if not recursive call with parameter as ArrayNodes[RootNode[0]]<br>•<br>checking if right node is −1 …<br>•<br>…if not recursive call with parameter as ArrayNodes[RootNode[2]]<br>•<br>outputting the element at the parameter RootNode[]<br>•<br>all 3 in the correct order<br>Example program code:<br>Python<br>def PostOrder(RootNode):<br>if RootNode[0] != -1:<br>PostOrder(ArrayNodes[RootNode[0]])<br>if RootNode[2] != -1:<br>PostOrder(ArrayNodes[RootNode[2]])<br>print(str(RootNode[1]))<br>Java<br>public static void PostOrder(Integer[] RootNode){<br>if(RootNode[0] != -1){<br>PostOrder(ArrayNodes[RootNode[0]]);<br>}<br>if(RootNode[2] != -1){<br>PostOrder(ArrayNodes[RootNode[2]]);<br>}<br>System.out.println(RootNode[1]);<br>}<br>VB.NET<br>Sub PostOrder(RootNode() As Integer)<br>Dim TempArray(2) As Integer<br>If RootNode(0) &lt;&gt; -1 Then<br>TempArray(0) = ArrayNodes(RootNode(0), 0)<br>TempArray(1) = ArrayNodes(RootNode(0), 1)<br>TempArray(2) = ArrayNodes(RootNode(0), 2)<br>PostOrder(TempArray)<br>End If<br>If RootNode(2) &lt;&gt; -1 Then<br>TempArray(0) = ArrayNodes(RootNode(2), 0)<br>TempArray(1) = ArrayNodes(RootNode(2), 1)<br>TempArray(2) = ArrayNodes(RootNode(2), 2)<br>PostOrder(TempArray)<br>End If<br>Console.WriteLine(RootNode(1))<br>End Sub</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">3(e)(i)</td><td class="ms-ans">1 mark per point:<br>•<br>calling SearchValue() with 15 and rootPointer  as a parameter …<br>•<br>… if return value &gt; -1 output returned index and<br>if return value = -1 output not found<br>Both as appropriate messages<br>•<br>Calling PostOrder() with ArrayNodes[RootPointer] as a<br>parameter<br>Example program code:<br>Python<br>ReturnValue = SearchValue(RootPointer, 15)<br>if ReturnValue == -1:<br>print(&quot;Not found&quot;)<br>else:<br>print(&quot;Found at &quot; + str(ReturnValue))<br>PostOrder(ArrayNodes[RootPointer])<br>Java<br>Integer ReturnValue = SearchValue(RootPointer, 15);<br>if(ReturnValue == -1){<br>System.out.println(&quot;Not found&quot;);<br>} else {<br>System.out.println(&quot;Found at &quot; + ReturnValue);<br>}<br>PostOrder(ArrayNodes[RootPointer]);<br>VB.NET<br>Dim returnvalue As Integer = SearchValue(RootPointer, 15)<br>If returnvalue = -1 Then<br>Console.WriteLine(&quot;Not found&quot;)<br>Else<br>Console.WriteLine(&quot;Found at &quot; &amp; returnvalue)<br>End If<br>Console.WriteLine(&quot;Post order&quot;)<br>Dim TempArray(2) As Integer<br>TempArray(0) = ArrayNodes(RootPointer, 0)<br>TempArray(1) = ArrayNodes(RootPointer, 1)<br>TempArray(2) = ArrayNodes(RootPointer, 2)<br>PostOrder(TempArray)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(e)(ii)</td><td class="ms-ans">Screenshot with result as shown, for example:</td><td class="ms-mk">1</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 3(a)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark per point:<br>•<br>Declaring (global) 2D array ArrayNodes<br>•<br>looping through all 20  3 elements of array  …<br>•<br>…. storing −1 in each element<br>Example program code:</div><pre class="py-ms-code">ArrayNodes = []
+for x in range(0, 20):
+    ArrayNodes.append([-1, -1, -1])</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)</span><span>[2 marks]</span></div><div class="ms-crit">1 mark per point:<br>•<br>initialising each of the first 6 array elements correctly<br>•<br>declaring and initialising FreeNode to 6 and RootPointer to 0<br>Example program code:</div><pre class="py-ms-code">ArrayNodes = [[1,20,5],[2,15,-1],[-1,3,3],[-1,9,4],[-
+1,10,-1],[-1,58,-1]]
+FreeNodes = 6
+RootPointer = 0</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)</span><span>[— marks]</span></div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(c)</span><span>[5 marks]</span></div><div class="ms-crit">1 mark for each completed statement (4)<br>1 mark for remainder of function correct<br>Pseudocode:<br>FUNCTION SearchValue(BYVAL Root : INTEGER, ValueToFind :<br>INTEGER)<br>IF Root = -1 THEN<br>RETURN -1<br>ELSE<br>IF ArrayNodes[Root,1] = ValueToFind THEN<br>RETURN Root<br>ELSE<br>IF ArrayNodes[Root, 1] = -1 THEN<br>RETURN -1<br>ENDIF<br>ENDIF<br>ENDIF<br>IF ArrayNodes[Root,1] &gt; ValueToFind THEN<br>RETURN SearchValue(ArrayNodes[Root,0], ValueToFind)<br>ENDIF<br>IF ArrayNodes[Root,1] &lt; ValueToFind THEN<br>RETURN SearchValue(ArrayNodes[Root,2], ValueToFind)<br>ENDIF<br>ENDFUNCTION<br>Example program code:</div><pre class="py-ms-code">def SearchValue(Root, ValueToFind):
+  global ArrayNodes
+  if Root == -1:
+   return -1
+  elif ArrayNodes[Root][1] == ValueToFind:
+    return Root
+  elif ArrayNodes[Root][1] == -1:
+    return -1
+  if(ArrayNodes[Root][1] &gt; ValueToFind):
+    return SearchValue(ArrayNodes[Root][0], ValueToFind)
+  if(ArrayNodes[Root][1] &lt; ValueToFind):
+    return SearchValue(ArrayNodes[Root][2], ValueToFind)
+Question
+                        Answer
+                        Marks</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(c)</span><span>[— marks]</span></div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(d)</span><span>[7 marks]</span></div><div class="ms-crit">1 mark per point (Max 7):<br>•<br>(procedure) header (and end where appropriate) with one parameter<br>(root node or index of root node) and at least one recursive call<br>•<br>checking if left node is −1 …<br>•<br>… if not recursive call with parameter as ArrayNodes[RootNode[0]]<br>•<br>checking if right node is −1 …<br>•<br>…if not recursive call with parameter as ArrayNodes[RootNode[2]]<br>•<br>outputting the element at the parameter RootNode[]<br>•<br>all 3 in the correct order<br>Example program code:</div><pre class="py-ms-code">def PostOrder(RootNode):
+    if RootNode[0] != -1:
+        PostOrder(ArrayNodes[RootNode[0]])
+    if RootNode[2] != -1:
+        PostOrder(ArrayNodes[RootNode[2]])
+    print(str(RootNode[1]))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(e)(i)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark per point:<br>•<br>calling SearchValue() with 15 and rootPointer  as a parameter …<br>•<br>… if return value &gt; -1 output returned index and<br>if return value = -1 output not found<br>Both as appropriate messages<br>•<br>Calling PostOrder() with ArrayNodes[RootPointer] as a<br>parameter<br>Example program code:</div><pre class="py-ms-code">ReturnValue = SearchValue(RootPointer, 15)
+if ReturnValue == -1:
+    print(&quot;Not found&quot;)
+else:
+    print(&quot;Found at &quot; + str(ReturnValue))
+PostOrder(ArrayNodes[RootPointer])</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(e)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">Screenshot with result as shown, for example:</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article><article class="q-card" data-year="2022" data-paper="P4" data-marks="21">
   <div class="q-head">
@@ -1856,14 +2096,44 @@ ENDFUNCTION
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_w22_42_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_42_Q3 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_w22_42_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_42_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 21 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark per point:<br>•<br>1D array with 100 (Integer) spaces<br>•<br>head pointer declared initialised to appropriate value e.g. −1<br>•<br>tail pointer declared initialised to 0<br>Example program code:<br>Java<br>public Integer[] queue = new Integer[100];<br>public Integer HeadPointer = -1;<br>public Integer TailPointer = 0;<br>Python<br>Queue = [-1 for I in range(100)] #Integer<br>HeadPointer = -1<br>TailPointer = 0<br>VB.NET<br>Dim Queue(0 To 99) As Integer<br>Dim HeadPointer As Integer = -1<br>Dim TailPointer As Integer = 0</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark per point:<br>•<br>Function header (and close where appropriate) with integer parameter<br>•<br>Checking if queue full and returning false<br>•<br>If not full adding parameter to queue at tail pointer …<br>•<br>… incrementing tail pointer (after adding to queue)<br>•<br>… and returning true<br>•<br>Changing head pointer to 0 if this is the first element in array<br>Example program code:<br>Java<br>public Boolean Enqueue(Integer Data){<br>if(TailPointer &lt; 100){<br>if(HeadPointer == -1){<br>HeadPointer = 0;<br>}<br>Queue[TailPointer] = Data;<br>TailPointer = TailPointer + 1;<br>return true;<br>}<br>return false;<br>}<br>Python<br>def Enqueue(Data):<br>global Queue<br>global TailPointer<br>if(TailPointer &lt; 100):<br>if HeadPointer == -1:<br>HeadPointer = 0<br>Queue[TailPointer] = Data<br>TailPointer = TailPointer + 1<br>return True<br>return False<br>VB.NET<br>Function Enqueue(Data)<br>If TailPointer &lt; 100 Then<br>If HeadPointer = -1 Then<br>HeadPointer = 0<br>End If<br>Queue(TailPointer) = data<br>TailPointer = TailPointer + 1<br>Return True<br>End If<br>Return False<br>End Function</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark per point:<br>•<br>Looping 20 times<br>•<br>… using Enqueue() with each number 1 to 20 in ascending numerical<br>order…<br>•<br>… and storing/using the return value<br>•<br>… based on return value, outputting &quot;Successful&quot; and &quot;Unsuccessful&quot; if<br>all numbers are added<br>Example program code:<br>Java<br>public static void main(String[] args){<br>Boolean success = false;<br>for(Integer count = 1; count &lt;= 20; count++){<br>success = enqueue(count);<br>}<br>if(success == false){<br>System.Out.Println(&quot;Unsuccessful &quot;)<br>else{<br>System.Out.Println(&quot;Successful &quot;)<br>}<br>}<br>Python<br>Success = False<br>for Count in range(1, 21):<br>Success = Enqueue(Count)<br>if(Success == False):<br>print(&quot;Unsuccessful&quot;)<br>else:<br>print(&quot;Successful&quot;)<br>VB.NET<br>Dim Success As Boolean<br>For Count = 1 To 20<br>Success = Enqueue(Count)<br>Next<br>If Success = False THEN<br>Console.WriteLine(&quot;Unsuccessful&quot;)<br>ELSE<br>Console.WriteLine(&quot;Successful&quot;)<br>ENDIF</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(d)</td><td class="ms-ans">1 mark per point:<br>•<br>function call (and end where appropriate) taking a parameter<br>•<br>checking if at start of queue//20 …<br>•<br>…returning the last value in the queue<br>•<br>(otherwise) adding return value to a total // adding value in queue before<br>recursive call and using this in the recursive call  …<br>•<br>recursive call with Start/pointer −1<br>•<br>returning the final total<br>Example program code:<br>Java<br>public static Integer RecursiveOutput(Integer Start){<br>if(Start == 0){<br>return Queue[Start];<br>}else{<br>return Queue[Start] + RecursiveOutput(Start -1);<br>}}<br>Python<br>def RecursiveOutput(Start):<br>if(Start == 0):<br>return Queue[Start]<br>else:<br>return Queue[Start] + RecursiveOutput(Start - 1)<br>VB.NET<br>Function RecursiveOutput(ByVal Start)<br>If (Start = 0) Then<br>Return Queue(Start)<br>Else<br>Return Queue(Start) + RecursiveOutput(Start - 1)<br>End If<br>End Function</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">3(e)(i)</td><td class="ms-ans">1 mark for calling function and outputting return value.<br>Example program code:<br>Java<br>System.out.println(RecursiveOutput(TailPointer-1));<br>Python<br>print(str(RecursiveOutput(TailPointer - 1)))<br>VB.NET<br>Console.WriteLine(RecursiveOutput(TailPointer - 1))</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(e)(ii)</td><td class="ms-ans">1 mark for screenshot showing 210, for example:</td><td class="ms-mk">1</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 3(a)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark per point:<br>•<br>1D array with 100 (Integer) spaces<br>•<br>head pointer declared initialised to appropriate value e.g. −1<br>•<br>tail pointer declared initialised to 0<br>Example program code:</div><pre class="py-ms-code">Queue = [-1 for I in range(100)] #Integer
+HeadPointer = -1
+TailPointer = 0</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)</span><span>[6 marks]</span></div><div class="ms-crit">1 mark per point:<br>•<br>Function header (and close where appropriate) with integer parameter<br>•<br>Checking if queue full and returning false<br>•<br>If not full adding parameter to queue at tail pointer …<br>•<br>… incrementing tail pointer (after adding to queue)<br>•<br>… and returning true<br>•<br>Changing head pointer to 0 if this is the first element in array<br>Example program code:</div><pre class="py-ms-code">def Enqueue(Data):
+    global Queue
+    global TailPointer
+    if(TailPointer &lt; 100):
+      if HeadPointer == -1:
+        HeadPointer = 0
+      Queue[TailPointer] = Data
+      TailPointer = TailPointer + 1
+      return True
+    return False</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(c)</span><span>[4 marks]</span></div><div class="ms-crit">1 mark per point:<br>•<br>Looping 20 times<br>•<br>… using Enqueue() with each number 1 to 20 in ascending numerical<br>order…<br>•<br>… and storing/using the return value<br>•<br>… based on return value, outputting &quot;Successful&quot; and &quot;Unsuccessful&quot; if<br>all numbers are added<br>Example program code:</div><pre class="py-ms-code">Success = False
+for Count in range(1, 21):
+    Success = Enqueue(Count)
+if(Success == False):
+  print(&quot;Unsuccessful&quot;)
+else:
+  print(&quot;Successful&quot;)</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(d)</span><span>[6 marks]</span></div><div class="ms-crit">1 mark per point:<br>•<br>function call (and end where appropriate) taking a parameter<br>•<br>checking if at start of queue//20 …<br>•<br>…returning the last value in the queue<br>•<br>(otherwise) adding return value to a total // adding value in queue before<br>recursive call and using this in the recursive call  …<br>•<br>recursive call with Start/pointer −1<br>•<br>returning the final total<br>Example program code:</div><pre class="py-ms-code">def RecursiveOutput(Start):
+    if(Start == 0):
+        return Queue[Start]
+    else:
+        return Queue[Start] + RecursiveOutput(Start - 1)</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(e)(i)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for calling function and outputting return value.<br>Example program code:</div><pre class="py-ms-code">print(str(RecursiveOutput(TailPointer - 1)))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(e)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for screenshot showing 210, for example:</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article><article class="q-card" data-year="2022" data-paper="P4" data-marks="21">
   <div class="q-head">
@@ -1994,14 +2264,54 @@ ENDFUNCTION
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_w22_43_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_43_Q3 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_w22_43_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_43_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 21 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark per point:<br>•<br>Declaring (global) 2D array ArrayNodes<br>•<br>looping through all 20  3 elements of array  …<br>•<br>…. storing −1 in each element<br>Example program code:<br>Java<br>public static Integer[][] ArrayNodes = new<br>Integer[20][3];<br>for(Integer X = 0; X&lt;20; X++){<br>for(Integer Y = 0; Y&lt;3; Y++){<br>ArrayNodes[X][Y] = -1<br>}}<br>Python<br>ArrayNodes = []<br>for x in range(0, 20):<br>ArrayNodes.append([-1, -1, -1])<br>VB.NET<br>Dim ArrayNodes(19, 2) As Integer<br>Sub main()<br>For X = 0 To 19<br>For Y = 0 To 2<br>ArrayNodes(X, Y) = -1<br>Next<br>Next<br>End Sub</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark per point:<br>•<br>initialising each of the first 6 array elements correctly<br>•<br>declaring and initialising FreeNode to 6 and RootPointer to 0<br>Example program code:<br>Python<br>ArrayNodes = [[1,20,5],[2,15,-1],[-1,3,3],[-1,9,4],[-<br>1,10,-1],[-1,58,-1]]<br>FreeNodes = 6<br>RootPointer = 0<br>Java<br>ArrayNodes[0][0] = 1;<br>ArrayNodes[0][1] = 20;<br>ArrayNodes[0][2] = 5;<br>ArrayNodes[1][0] = 2;<br>ArrayNodes[1][1] = 15;<br>ArrayNodes[1][2] = -1;<br>ArrayNodes[2][0] = -1;<br>ArrayNodes[2][1] = 3;<br>ArrayNodes[2][2] = 3;<br>ArrayNodes[3][0] = -1;<br>ArrayNodes[3][1] = 9;<br>ArrayNodes[3][2] = 4;<br>ArrayNodes[4][0] = -1;<br>ArrayNodes[4][1] = 10;<br>ArrayNodes[4][2] = -1;<br>ArrayNodes[5][0] = -1;<br>ArrayNodes[5][1] = 58;<br>ArrayNodes[5][2] = -1;<br>Integer FreeNode = 6;<br>Integer RootPointer = 0;</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">VB.NET<br>ArrayNodes(0, 0) = 1<br>ArrayNodes(0, 1) = 20<br>ArrayNodes(0, 2) = 5<br>ArrayNodes(1, 0) = 2<br>ArrayNodes(1, 1) = 15<br>ArrayNodes(1, 2) = -1<br>ArrayNodes(2, 0) = -1<br>ArrayNodes(2, 1) = 3<br>ArrayNodes(2, 2) = 3<br>ArrayNodes(3, 0) = -1<br>ArrayNodes(3, 1) = 9<br>ArrayNodes(3, 2) = 4<br>ArrayNodes(4, 0) = -1<br>ArrayNodes(4, 1) = 10<br>ArrayNodes(4, 2) = -1<br>ArrayNodes(5, 0) = -1<br>ArrayNodes(5, 1) = 58<br>ArrayNodes(5, 2) = -1<br>Dim FreeNode As Integer = 6<br>Dim RootPointer As Integer = 0</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark for each completed statement (4)<br>1 mark for remainder of function correct<br>Pseudocode:<br>FUNCTION SearchValue(BYVAL Root : INTEGER, ValueToFind :<br>INTEGER)<br>IF Root = -1 THEN<br>RETURN -1<br>ELSE<br>IF ArrayNodes[Root,1] = ValueToFind THEN<br>RETURN Root<br>ELSE<br>IF ArrayNodes[Root, 1] = -1 THEN<br>RETURN -1<br>ENDIF<br>ENDIF<br>ENDIF<br>IF ArrayNodes[Root,1] &gt; ValueToFind THEN<br>RETURN SearchValue(ArrayNodes[Root,0], ValueToFind)<br>ENDIF<br>IF ArrayNodes[Root,1] &lt; ValueToFind THEN<br>RETURN SearchValue(ArrayNodes[Root,2], ValueToFind)<br>ENDIF<br>ENDFUNCTION<br>Example program code:<br>Python<br>def SearchValue(Root, ValueToFind):<br>global ArrayNodes<br>if Root == -1:<br>return -1<br>elif ArrayNodes[Root][1] == ValueToFind:<br>return Root<br>elif ArrayNodes[Root][1] == -1:<br>return -1<br>if(ArrayNodes[Root][1] &gt; ValueToFind):<br>return SearchValue(ArrayNodes[Root][0], ValueToFind)<br>if(ArrayNodes[Root][1] &lt; ValueToFind):<br>return SearchValue(ArrayNodes[Root][2], ValueToFind)</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">Java<br>public static Integer SearchValue(Integer Root, Integer<br>ValueToFind){<br>if(Root == -1){<br>return -1;<br>}else if(ArrayNodes[Root][1] == ValueToFind){;<br>return Root;<br>}else if(ArrayNodes[Root][1] == -1){<br>return -1;<br>}<br>if(ArrayNodes[Root][1] &gt; ValueToFind){<br>return(SearchValue(ArrayNodes[Root][0],<br>ValueToFind));<br>}<br>if(ArrayNodes[Root][1] &lt; ValueToFind){<br>return(SearchValue(ArrayNodes[Root][2],<br>ValueToFind));<br>}<br>return -1;<br>}<br>VB.NET<br>Function SearchValue(ByVal Root, ByVal ValueToFind)<br>If ArrayNodes(Root, 1) = ValueToFind Then<br>Return Root<br>ElseIf ArrayNodes(Root, 1) = -1 Then<br>Return -1<br>End If<br>If ArrayNodes(Root, 1) &gt; ValueToFind Then<br>Return SearchValue(ArrayNodes(Root, 0), ValueToFind)<br>End If<br>If ArrayNodes(Root, 1) &lt; ValueToFind Then<br>Return SearchValue(ArrayNodes(Root, 2), ValueToFind)<br>End If<br>Return -1<br>End Function</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(d)</td><td class="ms-ans">1 mark per point (Max 7):<br>•<br>(procedure) header (and end where appropriate) with one parameter<br>(root node or index of root node) and at least one recursive call<br>•<br>checking if left node is −1 …<br>•<br>… if not recursive call with parameter as ArrayNodes[RootNode[0]]<br>•<br>checking if right node is −1 …<br>•<br>…if not recursive call with parameter as ArrayNodes[RootNode[2]]<br>•<br>outputting the element at the parameter RootNode[]<br>•<br>all 3 in the correct order<br>Example program code:<br>Python<br>def PostOrder(RootNode):<br>if RootNode[0] != -1:<br>PostOrder(ArrayNodes[RootNode[0]])<br>if RootNode[2] != -1:<br>PostOrder(ArrayNodes[RootNode[2]])<br>print(str(RootNode[1]))<br>Java<br>public static void PostOrder(Integer[] RootNode){<br>if(RootNode[0] != -1){<br>PostOrder(ArrayNodes[RootNode[0]]);<br>}<br>if(RootNode[2] != -1){<br>PostOrder(ArrayNodes[RootNode[2]]);<br>}<br>System.out.println(RootNode[1]);<br>}<br>VB.NET<br>Sub PostOrder(RootNode() As Integer)<br>Dim TempArray(2) As Integer<br>If RootNode(0) &lt;&gt; -1 Then<br>TempArray(0) = ArrayNodes(RootNode(0), 0)<br>TempArray(1) = ArrayNodes(RootNode(0), 1)<br>TempArray(2) = ArrayNodes(RootNode(0), 2)<br>PostOrder(TempArray)<br>End If<br>If RootNode(2) &lt;&gt; -1 Then<br>TempArray(0) = ArrayNodes(RootNode(2), 0)<br>TempArray(1) = ArrayNodes(RootNode(2), 1)<br>TempArray(2) = ArrayNodes(RootNode(2), 2)<br>PostOrder(TempArray)<br>End If<br>Console.WriteLine(RootNode(1))<br>End Sub</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">3(e)(i)</td><td class="ms-ans">1 mark per point:<br>•<br>calling SearchValue() with 15 and rootPointer  as a parameter …<br>•<br>… if return value &gt; -1 output returned index and<br>if return value = -1 output not found<br>Both as appropriate messages<br>•<br>Calling PostOrder() with ArrayNodes[RootPointer] as a<br>parameter<br>Example program code:<br>Python<br>ReturnValue = SearchValue(RootPointer, 15)<br>if ReturnValue == -1:<br>print(&quot;Not found&quot;)<br>else:<br>print(&quot;Found at &quot; + str(ReturnValue))<br>PostOrder(ArrayNodes[RootPointer])<br>Java<br>Integer ReturnValue = SearchValue(RootPointer, 15);<br>if(ReturnValue == -1){<br>System.out.println(&quot;Not found&quot;);<br>} else {<br>System.out.println(&quot;Found at &quot; + ReturnValue);<br>}<br>PostOrder(ArrayNodes[RootPointer]);<br>VB.NET<br>Dim returnvalue As Integer = SearchValue(RootPointer, 15)<br>If returnvalue = -1 Then<br>Console.WriteLine(&quot;Not found&quot;)<br>Else<br>Console.WriteLine(&quot;Found at &quot; &amp; returnvalue)<br>End If<br>Console.WriteLine(&quot;Post order&quot;)<br>Dim TempArray(2) As Integer<br>TempArray(0) = ArrayNodes(RootPointer, 0)<br>TempArray(1) = ArrayNodes(RootPointer, 1)<br>TempArray(2) = ArrayNodes(RootPointer, 2)<br>PostOrder(TempArray)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(e)(ii)</td><td class="ms-ans">Screenshot with result as shown, for example:</td><td class="ms-mk">1</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 3(a)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark per point:<br>•<br>Declaring (global) 2D array ArrayNodes<br>•<br>looping through all 20  3 elements of array  …<br>•<br>…. storing −1 in each element<br>Example program code:</div><pre class="py-ms-code">ArrayNodes = []
+for x in range(0, 20):
+    ArrayNodes.append([-1, -1, -1])</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)</span><span>[2 marks]</span></div><div class="ms-crit">1 mark per point:<br>•<br>initialising each of the first 6 array elements correctly<br>•<br>declaring and initialising FreeNode to 6 and RootPointer to 0<br>Example program code:</div><pre class="py-ms-code">ArrayNodes = [[1,20,5],[2,15,-1],[-1,3,3],[-1,9,4],[-
+1,10,-1],[-1,58,-1]]
+FreeNodes = 6
+RootPointer = 0</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(b)</span><span>[— marks]</span></div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(c)</span><span>[5 marks]</span></div><div class="ms-crit">1 mark for each completed statement (4)<br>1 mark for remainder of function correct<br>Pseudocode:<br>FUNCTION SearchValue(BYVAL Root : INTEGER, ValueToFind :<br>INTEGER)<br>IF Root = -1 THEN<br>RETURN -1<br>ELSE<br>IF ArrayNodes[Root,1] = ValueToFind THEN<br>RETURN Root<br>ELSE<br>IF ArrayNodes[Root, 1] = -1 THEN<br>RETURN -1<br>ENDIF<br>ENDIF<br>ENDIF<br>IF ArrayNodes[Root,1] &gt; ValueToFind THEN<br>RETURN SearchValue(ArrayNodes[Root,0], ValueToFind)<br>ENDIF<br>IF ArrayNodes[Root,1] &lt; ValueToFind THEN<br>RETURN SearchValue(ArrayNodes[Root,2], ValueToFind)<br>ENDIF<br>ENDFUNCTION<br>Example program code:</div><pre class="py-ms-code">def SearchValue(Root, ValueToFind):
+  global ArrayNodes
+  if Root == -1:
+   return -1
+  elif ArrayNodes[Root][1] == ValueToFind:
+    return Root
+  elif ArrayNodes[Root][1] == -1:
+    return -1
+  if(ArrayNodes[Root][1] &gt; ValueToFind):
+    return SearchValue(ArrayNodes[Root][0], ValueToFind)
+  if(ArrayNodes[Root][1] &lt; ValueToFind):
+    return SearchValue(ArrayNodes[Root][2], ValueToFind)
+Question
+                        Answer
+                        Marks</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(c)</span><span>[— marks]</span></div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(d)</span><span>[7 marks]</span></div><div class="ms-crit">1 mark per point (Max 7):<br>•<br>(procedure) header (and end where appropriate) with one parameter<br>(root node or index of root node) and at least one recursive call<br>•<br>checking if left node is −1 …<br>•<br>… if not recursive call with parameter as ArrayNodes[RootNode[0]]<br>•<br>checking if right node is −1 …<br>•<br>…if not recursive call with parameter as ArrayNodes[RootNode[2]]<br>•<br>outputting the element at the parameter RootNode[]<br>•<br>all 3 in the correct order<br>Example program code:</div><pre class="py-ms-code">def PostOrder(RootNode):
+    if RootNode[0] != -1:
+        PostOrder(ArrayNodes[RootNode[0]])
+    if RootNode[2] != -1:
+        PostOrder(ArrayNodes[RootNode[2]])
+    print(str(RootNode[1]))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(e)(i)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark per point:<br>•<br>calling SearchValue() with 15 and rootPointer  as a parameter …<br>•<br>… if return value &gt; -1 output returned index and<br>if return value = -1 output not found<br>Both as appropriate messages<br>•<br>Calling PostOrder() with ArrayNodes[RootPointer] as a<br>parameter<br>Example program code:</div><pre class="py-ms-code">ReturnValue = SearchValue(RootPointer, 15)
+if ReturnValue == -1:
+    print(&quot;Not found&quot;)
+else:
+    print(&quot;Found at &quot; + str(ReturnValue))
+PostOrder(ArrayNodes[RootPointer])</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 3(e)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">Screenshot with result as shown, for example:</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article><article class="q-card" data-year="2021" data-paper="P3" data-marks="13">
   <div class="q-head">
@@ -2060,9 +2370,13 @@ ENDFUNCTION
     <textarea class="q-textarea" data-qid="9618_w21_31_Q10" placeholder="Nhập bài làm của bạn cho 9618_w21_31_Q10 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–16 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>Must have a base case/stopping condition<br>•<br>Must have a general case<br>•<br>… which calls itself (recursively) // Defined in terms of itself<br>•<br>… which changes its state and moves towards the base case<br>Unwinding can occur once the base case is reached.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">10(b)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>A stack is a LIFO data structure<br>•<br>Each recursive call is pushed onto the stack<br>•<br>…. and is then popped as the function ends<br>•<br>Enables backtracking/unwinding<br>… to maintain the required order.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">10(c)</td><td class="ms-ans">One mark for each marking point (Max 2)<br>•<br>Linked List<br>•<br>Queue<br>Binary Tree</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">10(d)</td><td class="ms-ans">One mark for each marking point (Max 5)<br>•<br>Checking if stack is full / empty using IF … THEN … (ELSE) … ENDIF<br>•<br>… correctly using StackFull() function<br>•<br>RETURN suitable message if stack is full<br>•<br>RETURN message if space available on stack<br>•<br>Incrementing TopOfStack pointer if space available<br>•<br>Assigning new data using correct NewInteger variable<br>•<br>… to correct the array element in  ArrayStack[] array.<br>Example algorithm<br>FUNCTION AddInteger(NewInteger : INTEGER) RETURNS STRING<br>IF StackFull() THEN<br>RETURN &quot;The stack is full&quot;<br>ELSE<br>TopOfStack ← TopOfStack + 1<br>ArrayStack[TopOfStack] ← NewInteger<br>RETURN &quot;Item added&quot;<br>ENDIF<br>ENDFUNCTION</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -2123,9 +2437,13 @@ ENDFUNCTION
     <textarea class="q-textarea" data-qid="9618_w21_32_Q10" placeholder="Nhập bài làm của bạn cho 9618_w21_32_Q10 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–16 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>Must have a base case/stopping condition<br>•<br>Must have a general case<br>•<br>… which calls itself (recursively) // Defined in terms of itself<br>•<br>… which changes its state and moves towards the base case<br>Unwinding can occur once the base case is reached.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">10(b)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>A stack is a LIFO data structure<br>•<br>Each recursive call is pushed onto the stack<br>•<br>…. and is then popped as the function ends<br>•<br>Enables backtracking/unwinding<br>… to maintain the required order.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">10(c)</td><td class="ms-ans">One mark for each marking point (Max 2)<br>•<br>Linked List<br>•<br>Queue<br>Binary Tree</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">10(d)</td><td class="ms-ans">One mark for each marking point (Max 5)<br>•<br>Checking if stack is full / empty using IF … THEN … (ELSE) … ENDIF<br>•<br>… correctly using StackFull() function<br>•<br>RETURN suitable message if stack is full<br>•<br>RETURN message if space available on stack<br>•<br>Incrementing TopOfStack pointer if space available<br>•<br>Assigning new data using correct NewInteger variable<br>•<br>… to correct the array element in  ArrayStack[] array.<br>Example algorithm<br>FUNCTION AddInteger(NewInteger : INTEGER) RETURNS STRING<br>IF StackFull() THEN<br>RETURN &quot;The stack is full&quot;<br>ELSE<br>TopOfStack ← TopOfStack + 1<br>ArrayStack[TopOfStack] ← NewInteger<br>RETURN &quot;Item added&quot;<br>ENDIF<br>ENDFUNCTION</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -2219,14 +2537,52 @@ ENDFUNCTION
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_w21_41_Q1" placeholder="Nhập bài làm của bạn cho 9618_w21_41_Q1 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_w21_41_Q1" placeholder="Nhập bài làm của bạn cho 9618_w21_41_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark per bullet point<br>•<br>function with correct name and parameters<br>•<br>correct Div operator (or equivalent) used<br>•<br>code matches pseudocode<br>Example program code:<br>Python<br>def Unknown(X, Y):<br>if X &lt; Y:<br>print(str(X + Y))<br>return Unknown(X + 1, Y) * 2<br>elif X == Y:<br>return 1<br>else:<br>print(str(X + Y))<br>return int(Unknown(X - 1, Y) / 2)<br>VB.NET<br>Function Unknown(X, Y)<br>If X &lt; Y Then<br>Console.WriteLine(X + Y)<br>Return Unknown(X + 1, Y) * 2<br>ElseIf X = Y Then<br>Return 1<br>Else<br>Console.WriteLine(X + Y)<br>Return Unknown(X - 1, Y) \ 2<br>End If<br>End Function<br>Java<br>public static Integer Unknown(Integer X, Integer Y){<br>if(X &lt; Y){<br>System.out.println(X+Y);<br>return Unknown(X + 1, Y) * 2;<br>}else if(X == Y){<br>return 1;<br>}else{<br>System.out.println(X + Y);<br>Integer ReturnValue = Unknown(X-1,Y) / 2;<br>return ReturnValue;<br>}<br>}</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Suitable output identifying parameters for each call<br>•<br>All three correct function calls …<br>•<br>…outputting the return value for each call<br>Example program code:<br>Python<br>print(&quot;10 and 15&quot;)<br>print(str(Unknown(10, 15)))<br>print(&quot;10 and 10&quot;)<br>print(str(Unknown(10, 10)))<br>print(&quot;15 and 10&quot;)<br>print(str(Unknown(15, 10)))<br>VB.NET<br>Console.WriteLine(&quot;10 and 15&quot;)<br>Console.WriteLine(Unknown(10, 15))<br>Console.WriteLine(&quot;10, 10&quot;)<br>Console.WriteLine(Unknown(10, 10))<br>Console.WriteLine(&quot;15, 10&quot;)<br>Console.WriteLine(Unknown(15, 10))<br>Java<br>public static void main(String[] args){<br>System.out.println(&quot;10 and 15&quot;);<br>System.out.println(Unknown(10,15));<br>System.out.println(&quot;10 and 10&quot;);<br>System.out.println(Unknown(10, 10));<br>System.out.println(&quot;15 and 10&quot;);<br>System.out.println(Unknown(15, 10));<br>}</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">1 mark for 1 function with correct output<br>1 mark for remaining 2 function calls with correct output<br>For example:<br>10 and 15<br>25<br>26<br>27<br>28<br>29<br>32<br>10 and 10<br>1<br>15 and 10<br>25<br>24<br>23<br>22<br>21<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Iterative function, taking 2 parameters<br>•<br>Starting with return value (Total) as 1<br>•<br>Looping while X &lt;&gt; Y // might be 1 loop or two separate // returning when X =<br>Y // looping until X==Y<br>•<br>Within each loop, outputting (X+Y) correctly when X&lt;Y and Y&lt;X<br>•<br>Each time X &lt; Y, Total * 2 and X++<br>•<br>Each time Y &lt; X Total  DIV 2  and X--<br>•<br>Returning the Total after correct calculations<br>Example program code:<br>Python<br>def IterativeUnknown(X,Y):<br>Total = 1<br>while X != Y:<br>print(str(X + Y))<br>if X &lt; Y:<br>X = X + 1<br>Total = Total * 2<br>else:<br>X = X - 1<br>Total = int(Total / 2)<br>return Total<br>VB.NET<br>Function IterativeUnknown(X, Y)<br>Dim Total As Integer = 1<br>While X &lt;&gt; Y<br>Console.WriteLine(X + Y)<br>If X &lt; Y Then<br>X = X + 1<br>Total = Total * 2<br>Else<br>X = X - 1<br>Total = Total \ 2<br>End If<br>End While<br>Return Total<br>End Function</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">Java<br>public static Integer IterativeUnknown(Integer X, Integer<br>Y){<br>Integer Total = 1;<br>while (X != Y){<br>System.out.println(X+Y);<br>if(X&lt;Y){<br>X = X + 1;<br>Total = Total * 2;<br>}else{<br>X = X - 1;<br>Total = Total / 2;<br>}<br>}<br>return Total;<br>}</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(d)(i)</td><td class="ms-ans">Calling function 3 times with correct Data and outputting<br>Example program code:<br>Python<br>print(&quot;10 and 15&quot;)<br>print(str(IterativeUnknown(10, 15)))<br>print(&quot;10 and 10&quot;)<br>print(str(IterativeUnknown(10, 10)))<br>print(&quot;15 and 10&quot;)<br>print(str(IterativeUnknown(15, 10)))<br>VB.NET<br>Console.WriteLine(&quot;10 and 15&quot;)<br>Console.WriteLine(IterativeUnknown(10, 15))<br>Console.WriteLine(&quot;10, 10&quot;)<br>Console.WriteLine(IterativeUnknown(10, 10))<br>Console.WriteLine(&quot;15, 10&quot;)<br>Console.WriteLine(IterativeUnknown(15, 10))<br>Java<br>System.out.println(&quot;10 and 15&quot;);<br>System.out.println(IterativeUnknown(10, 15));<br>System.out.println(&quot;10 and 10&quot;);<br>System.out.println(IterativeUnknown(10, 10));<br>System.out.println(&quot;15 and 10&quot;);<br>System.out.println(IterativeUnknown(15, 10));</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(d)(ii)</td><td class="ms-ans">1 mark for screenshot showing correct output for both functions</td><td class="ms-mk">1</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 1(a)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark per bullet point<br>•<br>function with correct name and parameters<br>•<br>correct Div operator (or equivalent) used<br>•<br>code matches pseudocode<br>Example program code:</div><pre class="py-ms-code">def Unknown(X, Y):
+    if X &lt; Y:
+        print(str(X + Y))
+        return Unknown(X + 1, Y) * 2
+    elif X == Y:
+        return 1
+    else:
+        print(str(X + Y))
+        return int(Unknown(X - 1, Y) / 2)</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(b)(i)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark per bullet point<br>•<br>Suitable output identifying parameters for each call<br>•<br>All three correct function calls …<br>•<br>…outputting the return value for each call<br>Example program code:</div><pre class="py-ms-code">print(&quot;10 and 15&quot;)
+print(str(Unknown(10, 15)))
+print(&quot;10 and 10&quot;)
+print(str(Unknown(10, 10)))
+print(&quot;15 and 10&quot;)
+print(str(Unknown(15, 10)))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(b)(ii)</span><span>[2 marks]</span></div><div class="ms-crit">1 mark for 1 function with correct output<br>1 mark for remaining 2 function calls with correct output<br>For example:<br>10 and 15<br>25<br>26<br>27<br>28<br>29<br>32<br>10 and 10<br>1<br>15 and 10<br>25<br>24<br>23<br>22<br>21<br>0<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(c)</span><span>[7 marks]</span></div><div class="ms-crit">1 mark per bullet point<br>•<br>Iterative function, taking 2 parameters<br>•<br>Starting with return value (Total) as 1<br>•<br>Looping while X &lt;&gt; Y // might be 1 loop or two separate // returning when X =<br>Y // looping until X==Y<br>•<br>Within each loop, outputting (X+Y) correctly when X&lt;Y and Y&lt;X<br>•<br>Each time X &lt; Y, Total * 2 and X++<br>•<br>Each time Y &lt; X Total  DIV 2  and X--<br>•<br>Returning the Total after correct calculations<br>Example program code:</div><pre class="py-ms-code">def IterativeUnknown(X,Y):
+    Total = 1
+    while X != Y:
+        print(str(X + Y))
+        if X &lt; Y:
+            X = X + 1
+            Total = Total * 2
+        else:
+            X = X - 1
+            Total = int(Total / 2)
+    return Total</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(c)</span><span>[— marks]</span></div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(d)(i)</span><span>[1 marks]</span></div><div class="ms-crit">Calling function 3 times with correct Data and outputting<br>Example program code:</div><pre class="py-ms-code">print(&quot;10 and 15&quot;)
+print(str(IterativeUnknown(10, 15)))
+print(&quot;10 and 10&quot;)
+print(str(IterativeUnknown(10, 10)))
+print(&quot;15 and 10&quot;)
+print(str(IterativeUnknown(15, 10)))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(d)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for screenshot showing correct output for both functions<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article><article class="q-card" data-year="2021" data-paper="P4" data-marks="17">
   <div class="q-head">
@@ -2318,14 +2674,52 @@ ENDFUNCTION
 </pre>
   </div>
   <div class="q-work">
-    <textarea class="q-textarea" data-qid="9618_w21_42_Q1" placeholder="Nhập bài làm của bạn cho 9618_w21_42_Q1 (tự động lưu cục bộ)..."></textarea>
+    <textarea class="q-textarea code-dark" data-qid="9618_w21_42_Q1" placeholder="Nhập bài làm của bạn cho 9618_w21_42_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
-    <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark per bullet point<br>•<br>function with correct name and parameters<br>•<br>correct Div operator (or equivalent) used<br>•<br>code matches pseudocode<br>Example program code:<br>Python<br>def Unknown(X, Y):<br>if X &lt; Y:<br>print(str(X + Y))<br>return Unknown(X + 1, Y) * 2<br>elif X == Y:<br>return 1<br>else:<br>print(str(X + Y))<br>return int(Unknown(X - 1, Y) / 2)<br>VB.NET<br>Function Unknown(X, Y)<br>If X &lt; Y Then<br>Console.WriteLine(X + Y)<br>Return Unknown(X + 1, Y) * 2<br>ElseIf X = Y Then<br>Return 1<br>Else<br>Console.WriteLine(X + Y)<br>Return Unknown(X - 1, Y) \ 2<br>End If<br>End Function<br>Java<br>public static Integer Unknown(Integer X, Integer Y){<br>if(X &lt; Y){<br>System.out.println(X+Y);<br>return Unknown(X + 1, Y) * 2;<br>}else if(X == Y){<br>return 1;<br>}else{<br>System.out.println(X + Y);<br>Integer ReturnValue = Unknown(X-1,Y) / 2;<br>return ReturnValue;<br>}<br>}</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Suitable output identifying parameters for each call<br>•<br>All three correct function calls …<br>•<br>…outputting the return value for each call<br>Example program code:<br>Python<br>print(&quot;10 and 15&quot;)<br>print(str(Unknown(10, 15)))<br>print(&quot;10 and 10&quot;)<br>print(str(Unknown(10, 10)))<br>print(&quot;15 and 10&quot;)<br>print(str(Unknown(15, 10)))<br>VB.NET<br>Console.WriteLine(&quot;10 and 15&quot;)<br>Console.WriteLine(Unknown(10, 15))<br>Console.WriteLine(&quot;10, 10&quot;)<br>Console.WriteLine(Unknown(10, 10))<br>Console.WriteLine(&quot;15, 10&quot;)<br>Console.WriteLine(Unknown(15, 10))<br>Java<br>public static void main(String[] args){<br>System.out.println(&quot;10 and 15&quot;);<br>System.out.println(Unknown(10,15));<br>System.out.println(&quot;10 and 10&quot;);<br>System.out.println(Unknown(10, 10));<br>System.out.println(&quot;15 and 10&quot;);<br>System.out.println(Unknown(15, 10));<br>}</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">1 mark for 1 function with correct output<br>1 mark for remaining 2 function calls with correct output<br>For example:<br>10 and 15<br>25<br>26<br>27<br>28<br>29<br>32<br>10 and 10<br>1<br>15 and 10<br>25<br>24<br>23<br>22<br>21<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Iterative function, taking 2 parameters<br>•<br>Starting with return value (Total) as 1<br>•<br>Looping while X &lt;&gt; Y // might be 1 loop or two separate // returning when X =<br>Y // looping until X==Y<br>•<br>Within each loop, outputting (X+Y) correctly when X&lt;Y and Y&lt;X<br>•<br>Each time X &lt; Y, Total * 2 and X++<br>•<br>Each time Y &lt; X Total  DIV 2  and X--<br>•<br>Returning the Total after correct calculations<br>Example program code:<br>Python<br>def IterativeUnknown(X,Y):<br>Total = 1<br>while X != Y:<br>print(str(X + Y))<br>if X &lt; Y:<br>X = X + 1<br>Total = Total * 2<br>else:<br>X = X - 1<br>Total = int(Total / 2)<br>return Total<br>VB.NET<br>Function IterativeUnknown(X, Y)<br>Dim Total As Integer = 1<br>While X &lt;&gt; Y<br>Console.WriteLine(X + Y)<br>If X &lt; Y Then<br>X = X + 1<br>Total = Total * 2<br>Else<br>X = X - 1<br>Total = Total \ 2<br>End If<br>End While<br>Return Total<br>End Function</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">Java<br>public static Integer IterativeUnknown(Integer X, Integer<br>Y){<br>Integer Total = 1;<br>while (X != Y){<br>System.out.println(X+Y);<br>if(X&lt;Y){<br>X = X + 1;<br>Total = Total * 2;<br>}else{<br>X = X - 1;<br>Total = Total / 2;<br>}<br>}<br>return Total;<br>}</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(d)(i)</td><td class="ms-ans">Calling function 3 times with correct Data and outputting<br>Example program code:<br>Python<br>print(&quot;10 and 15&quot;)<br>print(str(IterativeUnknown(10, 15)))<br>print(&quot;10 and 10&quot;)<br>print(str(IterativeUnknown(10, 10)))<br>print(&quot;15 and 10&quot;)<br>print(str(IterativeUnknown(15, 10)))<br>VB.NET<br>Console.WriteLine(&quot;10 and 15&quot;)<br>Console.WriteLine(IterativeUnknown(10, 15))<br>Console.WriteLine(&quot;10, 10&quot;)<br>Console.WriteLine(IterativeUnknown(10, 10))<br>Console.WriteLine(&quot;15, 10&quot;)<br>Console.WriteLine(IterativeUnknown(15, 10))<br>Java<br>System.out.println(&quot;10 and 15&quot;);<br>System.out.println(IterativeUnknown(10, 15));<br>System.out.println(&quot;10 and 10&quot;);<br>System.out.println(IterativeUnknown(10, 10));<br>System.out.println(&quot;15 and 10&quot;);<br>System.out.println(IterativeUnknown(15, 10));</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(d)(ii)</td><td class="ms-ans">1 mark for screenshot showing correct output for both functions</td><td class="ms-mk">1</td></tr></tbody></table></div>
+    <div class="ms-part-box"><div class="ms-part-head"><span>Part 1(a)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark per bullet point<br>•<br>function with correct name and parameters<br>•<br>correct Div operator (or equivalent) used<br>•<br>code matches pseudocode<br>Example program code:</div><pre class="py-ms-code">def Unknown(X, Y):
+    if X &lt; Y:
+        print(str(X + Y))
+        return Unknown(X + 1, Y) * 2
+    elif X == Y:
+        return 1
+    else:
+        print(str(X + Y))
+        return int(Unknown(X - 1, Y) / 2)</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(b)(i)</span><span>[3 marks]</span></div><div class="ms-crit">1 mark per bullet point<br>•<br>Suitable output identifying parameters for each call<br>•<br>All three correct function calls …<br>•<br>…outputting the return value for each call<br>Example program code:</div><pre class="py-ms-code">print(&quot;10 and 15&quot;)
+print(str(Unknown(10, 15)))
+print(&quot;10 and 10&quot;)
+print(str(Unknown(10, 10)))
+print(&quot;15 and 10&quot;)
+print(str(Unknown(15, 10)))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(b)(ii)</span><span>[2 marks]</span></div><div class="ms-crit">1 mark for 1 function with correct output<br>1 mark for remaining 2 function calls with correct output<br>For example:<br>10 and 15<br>25<br>26<br>27<br>28<br>29<br>32<br>10 and 10<br>1<br>15 and 10<br>25<br>24<br>23<br>22<br>21<br>0<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(c)</span><span>[7 marks]</span></div><div class="ms-crit">1 mark per bullet point<br>•<br>Iterative function, taking 2 parameters<br>•<br>Starting with return value (Total) as 1<br>•<br>Looping while X &lt;&gt; Y // might be 1 loop or two separate // returning when X =<br>Y // looping until X==Y<br>•<br>Within each loop, outputting (X+Y) correctly when X&lt;Y and Y&lt;X<br>•<br>Each time X &lt; Y, Total * 2 and X++<br>•<br>Each time Y &lt; X Total  DIV 2  and X--<br>•<br>Returning the Total after correct calculations<br>Example program code:</div><pre class="py-ms-code">def IterativeUnknown(X,Y):
+    Total = 1
+    while X != Y:
+        print(str(X + Y))
+        if X &lt; Y:
+            X = X + 1
+            Total = Total * 2
+        else:
+            X = X - 1
+            Total = int(Total / 2)
+    return Total</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(c)</span><span>[— marks]</span></div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(d)(i)</span><span>[1 marks]</span></div><div class="ms-crit">Calling function 3 times with correct Data and outputting<br>Example program code:</div><pre class="py-ms-code">print(&quot;10 and 15&quot;)
+print(str(IterativeUnknown(10, 15)))
+print(&quot;10 and 10&quot;)
+print(str(IterativeUnknown(10, 10)))
+print(&quot;15 and 10&quot;)
+print(str(IterativeUnknown(15, 10)))</pre></div>
+<div class="ms-part-box"><div class="ms-part-head"><span>Part 1(d)(ii)</span><span>[1 marks]</span></div><div class="ms-crit">1 mark for screenshot showing correct output for both functions<br>Question<br>Answer<br>Marks</div><div style="font-size:12.5px;color:#475569;"><em>(Phần này là ảnh chụp kết quả test / đáp án mô tả — xem MS PDF gốc)</em></div></div>
   </div>
 </article>
 </div>
@@ -2381,6 +2775,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

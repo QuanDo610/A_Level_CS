@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -240,9 +103,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_31_Q4" placeholder="Nhập bài làm của bạn cho 9618_s26_31_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–5 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">One mark for each correct line connecting a TCP/IP layer to its description<br>(Max 4).<br>TCP/IP layer<br>description<br>ensures packets arrive in sequence without<br>errors<br>Application<br>provides remote access to files on a host<br>server to access and manage files stored in a<br>remote location<br>Transport<br>interconnects nodes or hosts in a network,<br>encapsulates IP packets into frames and<br>ensures correct protocols are followed<br>Internet<br>identifies the intended network and host.<br>Link<br>contains all the programs that exchange data<br>and includes protocols: HTTP, FTP and<br>POP3</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -278,9 +145,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_32_Q2" placeholder="Nhập bài làm của bạn cho 9618_s26_32_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2</td><td class="ms-ans">One mark for each correct word in the correct place (Max 4)<br>four<br>packets<br>link<br>interconnects<br>The TCP/IP protocol suite consists of four layers which can be thought of as a<br>stack. It is designed to send packets of data across the internet. It is also used<br>as a communications protocol to ensure accurate delivery of data over private<br>networks. The lowest layer of the stack is the link layer. This is the layer that<br>interconnects nodes in the network.<br>Guidance</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -312,9 +183,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_31_Q3" placeholder="Nhập bài làm của bạn cho 9618_s25_31_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per mark point (Max 5)<br>One mark per mark point for purpose of Application Layer (Max 3)<br>MP1<br>To provide services / interface with the user // access to applications, for example login, file transfer, network file<br>access, email, etc<br>MP2<br>To provide mechanisms for securing communication e.g. encryption/authentication<br>MP3<br>To define/provide protocols used to allow the exchange of data/communication // to contain programs that<br>exchange data<br>MP4<br>Error detection and recovery mechanisms to handle application specific errors<br>One mark per mark point for purpose of Transport Layer (Max 3)<br>MP5<br>To provide logical communication between applications running on different hosts // To ensure that data is<br>delivered to the correct application process on the destination machine<br>MP6<br>To ensure error-free, end-to-end delivery of data between a source and a destination, in sequence // to provide<br>error recovery techniques such as error detection codes and automatic repeat request<br>MP7<br>To break data into segments when sent and to reconstruct when received // To reassemble segments at<br>destination<br>MP8<br>To regulate network connections // to provide flow control mechanisms to prevent data loss.</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>Data are broken into equal sized packets<br>MP2<br>Data packets have headers containing information such as the IP addresses of the sender and receiver<br>MP3<br>Each packet of data is sent independently to the destination // Packets don’t necessarily follow the same route<br>MP4<br>Each packet is sent via the most optimum path available<br>MP5<br>Packets don’t necessarily arrive in the order they were sent // Packets are reconstructed at the destination in the<br>correct order<br>MP6<br>Missing / damaged packets are re-sent</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -343,9 +218,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_32_Q3" placeholder="Nhập bài làm của bạn cho 9618_s25_32_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–4 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">Two from<br>•<br>Application Layer<br>•<br>Transport Layer<br>•<br>Internet Layer<br>•<br>Link Layer</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>The TCP/IP suite can be viewed as layers within a stack<br>MP2<br>Each layer can only accept input from the next higher or the next<br>lower layer/adjacent layer<br>MP3<br>The user/sender/computer interfaces with the top layer/application<br>layer to send/receive a message<br>MP4<br>The message when sent passes from the top layer/application layer<br>to the bottom layer/link layer<br>MP5<br>The message when received passes from bottom layer/link layer to<br>the top layer/application layer<br>MP6<br>The link layer interfaces directly with the network and sends/receives<br>the message.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -377,9 +256,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_32_Q4" placeholder="Nhập bài làm của bạn cho 9618_s25_32_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">One mark for each benefit (Max 2)<br>MP1<br>Suitable for long continuous transmission once the connection is<br>made, it is available until the end of the transmission<br>MP2<br>No time lost in resending/rearranging packets as no loss of packets<br>or out of order packets<br>MP3<br>Steady/high rate of transmission because the whole of the bandwidth<br>is available<br>MP4<br>Data loss unlikely as all data follows the same path<br>One mark for each drawback (Max 2)<br>MP5<br>Delays due to dedicated connection required to be set up/established<br>before transmission can begin<br>MP6<br>The dedicated connection cannot be used to transmit any other data<br>MP7<br>System resources may be underutilised/inefficient/not very flexible<br>because the bandwidth can’t be shared/high bandwidth is required //<br>Bandwidth may be wasted // May send empty frames // the circuit is always<br>there whether or not used<br>MP8<br>There are no alternative routes if there is a failure or fault on the line<br>MP9<br>Reduced security due to use of single path<br>MP10<br>Scalability is difficult</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -411,9 +294,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_33_Q4" placeholder="Nhập bài làm của bạn cho 9618_s25_33_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark per mark point (Max 5)<br>One mark per mark point for purpose of Internet Layer (Max 3)<br>MP1<br>To identify the intended network and host.<br>MP2<br>To add header containing IP addresses. // To address packets with their source and destination IP Addresses.<br>MP3<br>To prepare packets for delivery by formatting them into datagrams.<br>MP4<br>To route datagrams through the optimum route over a network.<br>One mark per mark point for purpose of Link Layer (Max 3)<br>MP5<br>To prepare the next hop by managing the link between two directly connected devices. // To identify and move<br>traffic across local segments.<br>MP6<br>To format datagrams into frames for transmission.<br>MP7<br>To identify network protocols in the packet header. // To ensure correct network protocols are/is followed.<br>MP8<br>To deliver frames to the receiving network. // To receive frames from the sending network. // To map IP addresses<br>to MAC physical addresses.<br>MP9<br>To provide error checking/error correction/recovery/reconstruction<br>MP10<br>including resend requests.</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark for each correct marking point (Max 4)<br>MP1<br>The router reads the IP address of the destination from the packet header.<br>MP2<br>A router uses a routing table to find information …<br>MP3<br>… about e.g., available hops / netmask / gateway used / adjacent routers / the status of the routers along the<br>route.<br>MP4<br>The router determines the next hop / optimum route. // The router sends the packet on its next hop.<br>MP5<br>The router manages the hop counter // The hop counter is reduced by 1 every time the packet passes a router.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -455,9 +342,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_31_Q3" placeholder="Nhập bài làm của bạn cho 9618_w25_31_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Protocols set a standard for communication // Protocols establish a standard set<br>of rules for communication<br>MP2<br>Protocols enable compatibility between devices from different<br>manufacturers/platforms<br>MP3<br>Two devices wouldn’t be able to communicate/send messages to each other if<br>they were using different protocols</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for a protocol and one mark for a description (Max 4)<br>Example answers:<br>SMTP [1] a protocol used to send emails between mail servers // a protocol used to<br>send emails from a computer to a mail server [1]<br>IMAP [1] allows users to access/read their emails from any device without removing<br>the message from the mail server // synchronises emails on any device [1]</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">Two marks for each description mark as 2 x 2 (Max 4)<br>Example answers:<br>Packets checked at receiving end / on arrival [1]<br>… if packets arrive damaged or don’t arrive at all, a re-send request is sent [1]<br>Packets routed through different paths / sent individually [1]<br>… if a route is blocked, the packet is sent through a different route to ensure it arrives [1]<br>If the packet’s hop count is exceeded [1]<br>… the packet will be retired, which can generate a re-send request [1]<br>Guidance</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -490,9 +381,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_32_Q3" placeholder="Nhập bài làm của bạn cho 9618_w25_32_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–4 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>HTTP to send and receive / transfer web pages / hypertext / images / videos<br>•<br>IMAP allows users to access/read their emails from any device without removing the message from the mail server<br>// synchronises emails on any device</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>Files are shared over a peer-to-peer network<br>MP2<br>A small file, a torrent (descriptor file), is initially created by a peer<br>MP3<br>The torrent (descriptor file) contains metadata about the file to be shared<br>MP4<br>The whole file must initially be located on at least one peer<br>MP5<br>The file is broken into equal sized pieces<br>MP6<br>Other peers who wish to download the file first obtain the torrent (descriptor file) and connect to a tracker<br>MP7<br>A tracker acts like a server that holds all the data about all the computers connected to it / the swarm<br>MP8<br>Each peer downloads parts of the file from other peers until the entire file has been downloaded<br>MP9<br>As each peer receives a piece of the file, they become a source for that piece of the file<br>MP10 A peer who has a complete file and is sharing it is a seed // Once a peer has completely downloaded the file<br>and made the file available to others in the swarm, they become a seed.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -527,9 +422,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_32_Q4" placeholder="Nhập bài làm của bạn cho 9618_w25_32_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark for a benefit of circuit switching (Max 1)<br>MP1<br>Once the connection is made, it is available until the end of the transmission (suitable for long continuous<br>transmission)<br>MP2<br>The dedicated path ensures a steady rate of data transmission, once connection has been made (because the<br>whole bandwidth is available)<br>MP3<br>The dedicated path ensures data is less likely to be lost.<br>MP4<br>No intermediate delays once the circuit is established, enables real time transmission<br>MP5<br>No additional time/delay to reorder needed because data arrives in the order it was sent / data sent as a<br>continuous stream<br>One mark for a benefit of packet switching (Max 1)<br>MP6<br>No need to tie up a communication line // path available to multiple users // bandwidth can be shared by multiple<br>users<br>MP7<br>Possible to overcome failed / faulty / busy lines by re-routing packets<br>MP8<br>Individual packets can be resent if lost/damaged<br>MP9<br>Users only charged for the duration of connectivity<br>MP10 High rate of data transmission possible<br>MP11 Always uses digital networks so data is transmitted directly to the destination<br>MP12 Good security because all packets can take different routes // A more secure method because all packets can take<br>different routes</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark per difference (Max 2)<br>MP1<br>Circuit switching requires a dedicated line to be connected before the data transfer takes place, in packet<br>switching, data transfer commences directly/ straight away<br>MP2<br>In circuit switching, each data unit knows the entire path address, but in packet switching, each data unit only<br>knows the final address (routers decide intermediate paths)<br>MP3<br>Circuit switching uses the whole bandwidth of the transmission path, but packet switching shares it with other users<br>// circuit switching uses a constant high bandwidth. Packet switching has variable bandwidth<br>MP4<br>In circuit switching each data unit follows the same route, but in packet switching, packets can follow any route<br>MP5<br>In circuit switching data arrives in the correct order but in packet switching it has to be reordered<br>MP6<br>Data remains intact / a continuous stream in circuit switching but is segmented in packet switching<br>MP7<br>Lost data in circuit switching requires the whole transmission to be resent, but individual packets can be<br>resent in packet switching<br>MP8<br>Circuit switching doesn’t suffer data loss but packets can be lost in packet switching.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -555,9 +454,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_33_Q3" placeholder="Nhập bài làm của bạn cho 9618_w25_33_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>the message is divided into small chunks called packets<br>MP2<br>each packet is given a header with important data including source<br>and destination IP addresses<br>MP3<br>each packet is sent independently // packets can be sent through<br>different routes<br>MP4<br>packets are sent through the optimum route // packets can be re-<br>routed if a route is unavailable<br>MP5<br>packets are reassembled at the destination into the whole message</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -591,9 +494,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_33_Q4" placeholder="Nhập bài làm của bạn cho 9618_w25_33_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–4 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">One mark for a correct protocol and one mark for a correct corresponding<br>description (Max 6)<br>Three from:<br>HTTP/S [1] a protocol/secure protocol used to transfer hypermedia<br>documents / web pages / (data) files between networked devices [1]<br>FTP [1] a protocol to download, upload and transfer files from one location to<br>another on a network [1]<br>POP3 [1] a protocol used to retrieve/receive emails from a mail server to a<br>computer [1]<br>IMAP [1] allows users to access/read their emails from any device without<br>removing the message from the mail server // synchronises emails on any<br>device [1]<br>SMTP [1] a protocol used to send emails between mail servers // a protocol<br>used to send emails from a computer to a mail server [1]<br>BitTorrent [1] a communication protocol used for peer-to-peer file sharing [1]<br>Guidance</td><td class="ms-mk">6</td></tr></tbody></table></div>
   </div>
@@ -626,9 +533,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_31_Q2" placeholder="Nhập bài làm của bạn cho 9618_s24_31_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">Two marks for all protocols in correct position<br>One mark for at least two protocols in correct position<br>Application<br>Transport<br>Internet<br>Link</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>The transport layer is responsible for delivery of data from the source host to the destination host<br>MP2<br>It is where data is broken up into packets and sent to the internet layer<br>MP3<br>Adds the sequence number to the packet header<br>MP4<br>It establishes end to end contact<br>MP5<br>It ensures data arrives error free // It retransmits packets if lost.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">One mark for name of protocol and one mark for expansion (Max 2)<br>HTTP(S) – responsible for correct transfer of files / hypertext documents that make up web pages on the world wide web<br>FTP – used when transferring files from a server to a client on a network<br>POP3 – handles the receiving of emails<br>IMAP – handles the receiving of emails<br>SMTP – handles the sending of emails<br>BitTorrent – provides peer-to-peer file sharing</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -663,9 +574,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_32_Q2" placeholder="Nhập bài làm của bạn cho 9618_s24_32_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Protocols provide a standard set of rules that enables successful data transfer between devices.<br>MP2<br>Allows communication between devices on different platforms.<br>MP3<br>Makes communications independent of software and hardware.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point<br>MP1<br>Sending - SMTP<br>MP2<br>Receiving – POP3 // IMAP // Post Office Protocol 3</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>BitTorrent allows the sharing of files between thousands of users who are connected together over the internet.<br>MP2<br>It allows more users to share files with each other than would be the case with a peer-to-peer network.<br>MP3<br>Users share files directly with each other // the users’ computers are acting as peers<br>MP4<br>… no web server / central device is used // all users are of equal status.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -698,9 +613,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_33_Q2" placeholder="Nhập bài làm của bạn cho 9618_s24_33_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">Two marks for all protocols in correct position<br>One mark for at least two protocols in correct position<br>Application<br>Transport<br>Internet<br>Link</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>The transport layer is responsible for delivery of data from the source host to the destination host<br>MP2<br>It is where data is broken up into packets and sent to the internet layer<br>MP3<br>Adds the sequence number to the packet header<br>MP4<br>It establishes end to end contact<br>MP5<br>It ensures data arrives error free // It retransmits packets if lost.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">One mark for name of protocol and one mark for expansion (Max 2)<br>HTTP(S) – responsible for correct transfer of files / hypertext documents that make up web pages on the world wide web<br>FTP – used when transferring files from a server to a client on a network<br>POP3 – handles the receiving of emails<br>IMAP – handles the receiving of emails<br>SMTP – handles the sending of emails<br>BitTorrent – provides peer-to-peer file sharing</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -731,9 +650,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_31_Q3" placeholder="Nhập bài làm của bạn cho 9618_w24_31_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 A dedicated circuit / channel is required<br>MP2 The circuit is established before the transmission begins<br>MP3 The circuit lasts for the whole of the transmission // The circuit is closed at the end of the transmission<br>MP4 Data travels in a continuous stream along the same route<br>MP5 Transmission is usually bidirectional.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for a benefit (Max 1)<br>MP1 No need for data to be reassembled // data / frames arrive in the same order in which they were sent<br>MP2 Suitable for real time transmission // fast data transfer rate<br>MP3 The whole of the bandwidth is available<br>One mark for a drawback (Max 1)<br>MP4 No other transmission can use the same circuit when it is in use // Bandwidth can be wasted as it cannot be used by<br>other messages<br>MP5 Not secure // Can be intercepted as all data travelling along the same route<br>MP6 If there is a problem with the route the transmission ends // No other route is available without first doing the setup<br>MP7 The circuit is always there whether or not it’s being used<br>MP8 Can take time to set up before transmission starts.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -760,9 +683,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_31_Q4" placeholder="Nhập bài làm của bạn cho 9618_w24_31_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–4 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1 Each layer can only accept input from the next higher layer or the next lower layer<br>MP2 There is an interface between the adjacent layers which is the only interaction between layers<br>MP3 Data is added to the headers as the frames/packets pass through the layers<br>MP4 The interactions are carried out by installed software<br>MP5 User interaction takes place at the highest/Application layer of the stack through protocols associated with that layer<br>of the stack<br>MP6 Direct access to hardware takes place at the lowest/Link layer of the stack.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -796,9 +723,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_32_Q1" placeholder="Nhập bài làm của bạn cho 9618_w24_32_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–2 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 The data to be transmitted is divided into equal sized packets<br>MP2 A packet header is attached to each packet containing key information<br>MP3 … such as source/destination IP addresses, packet number, etc<br>MP4 Packets are transmitted independently<br>MP5 … and may travel though different routes/paths to the destination<br>MP6 Routes are determined using a routing table//Packets take the optimum route depending on congestion<br>MP7 The packets usually arrive out of order<br>MP8 The packets are reassembled in the correct order at the destination // The packets are re-ordered using the<br>sequence number/the header<br>MP9 If packets are missing/corrupted a re-transmission request is sent / packets are re-sent.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for each benefit (Max 2)<br>MP1 Packets are more likely to arrive because they can be re-routed if a problem occurs with one of the routes//Packets<br>are more likely to arrive because if a packet is lost, it can be re-transmitted<br>MP2 Bandwidth can be shared allowing packets from different messages to share the same path<br>MP3 Considered secure as the packets generally travel via different routes<br>MP4 High data transmission rate is possible<br>One mark for each drawback (Max 2)<br>MP5 Time delay because packets need to be re-ordered/reassembled at the destination//Time delay caused by missing<br>packets needing to be re-sent//Time delay because it has to share the bandwidth of the circuit / channel with<br>other packets<br>MP6 Requires a complex algorithm to function<br>MP7 Needs lots of RAM to handle large amounts of data.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -831,9 +762,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_32_Q5" placeholder="Nhập bài làm của bạn cho 9618_w24_32_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark for each correct name (Max 2)<br>One mark for each correct corresponding expansion (Max 2)<br>MP1 HTTP/HTTPS<br>MP2 For sending and receiving / transferring web pages / hypertext<br>MP3 FTP<br>MP4 For sending and receiving files over a network / between devices<br>MP5 POP3<br>MP6 Pull protocol / for receiving / downloading emails<br>MP7 IMAP<br>MP8 Pull protocol / for receiving / downloading emails<br>MP9 SMTP<br>MP10 Push protocol / for sending / uploading emails<br>MP11 BitTorrent<br>MP12 Peer-to-peer file sharing over a network</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 The application layer provides access to all the programs that exchange data // Interacts directly with user.<br>MP2 … used by, for example, web browsers, server software.<br>MP3 Communicates/enables data transfer to/from Transport layer // It allows applications to access the services used in<br>other TCP/IP layers.<br>MP4 It defines the protocols that any application uses to allow the exchange of data.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -864,9 +799,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_33_Q3" placeholder="Nhập bài làm của bạn cho 9618_w24_33_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 A dedicated circuit / channel is required<br>MP2 The circuit is established before the transmission begins<br>MP3 The circuit lasts for the whole of the transmission // The circuit is closed at the end of the transmission<br>MP4 Data travels in a continuous stream along the same route<br>MP5 Transmission is usually bidirectional.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for a benefit (Max 1)<br>MP1 No need for data to be reassembled // data / frames arrive in the same order in which they were sent<br>MP2 Suitable for real time transmission // fast data transfer rate<br>MP3 The whole of the bandwidth is available<br>One mark for a drawback (Max 1)<br>MP4 No other transmission can use the same circuit when it is in use // Bandwidth can be wasted as it cannot be used by<br>other messages<br>MP5 Not secure // Can be intercepted as all data travelling along the same route<br>MP6 If there is a problem with the route the transmission ends // No other route is available without first doing the setup<br>MP7 The circuit is always there whether or not it’s being used<br>MP8 Can take time to set up before transmission starts.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -893,9 +832,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_33_Q4" placeholder="Nhập bài làm của bạn cho 9618_w24_33_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–4 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1 Each layer can only accept input from the next higher layer or the next lower layer<br>MP2 There is an interface between the adjacent layers which is the only interaction between layers<br>MP3 Data is added to the headers as the frames/packets pass through the layers<br>MP4 The interactions are carried out by installed software<br>MP5 User interaction takes place at the highest/Application layer of the stack through protocols associated with that layer<br>of the stack<br>MP6 Direct access to hardware takes place at the lowest/Link layer of the stack.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -928,9 +871,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_31_Q5" placeholder="Nhập bài làm của bạn cho 9618_s23_31_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>Circuit switching is used where a dedicated path needs to be sustained<br>throughout the call / communication // where the whole bandwidth is<br>required // where a real time communication is used.<br>•<br>A typical application is standard voice communications / video streaming /<br>private data networks</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per benefit (Max 2)<br>MP1 Whole of bandwidth is available<br>MP2 Dedicated communication channel increases the quality of transmission<br>MP3 Data is transmitted with a fixed data rate<br>MP4 No waiting time at switches<br>MP5 Suitable for long continuous communication<br>MP6 Fast method of data transfer<br>MP7 Data arrives in the same order as it was sent<br>MP8 Data can’t get lost<br>MP9 Data all follows the same path / route<br>MP10 Better for real-time<br>MP11 Simple method of data transfer.<br>One mark per drawback (Max 2)<br>MP1 A dedicated connection makes it impossible to transmit other data even<br>if the channel is free<br>MP2 Not very flexible<br>MP3 No alternative route in case of failure<br>MP4 The time required to establish the physical link between the two stations<br>can be too long<br>MP5 The need to establish a dedicated path for each connection can have<br>cost implications<br>MP6 Dedicated channels require the whole bandwidth / bandwidth can’t be<br>shared</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -963,9 +910,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_32_Q7" placeholder="Nhập bài làm của bạn cho 9618_s23_32_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Packet switching is most commonly used on data networks such as<br>the internet to send large data files that don’t need to be live streamed<br>MP2<br>Packet switching is used when it is necessary to be able to overcome<br>failed/faulty lines by rerouting.<br>MP3<br>Packet switching is used when it is necessary for the communication<br>to be more secure.<br>MP4<br>Packet switching is used for high volume data transmission.<br>MP5<br>Packet switching is used when it isn’t necessary to use all the<br>bandwidth.<br>MP6<br>Specific examples e.g. email, text messages, documents, VOIP etc.<br>(up to two marks).</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>Circuit switching uses a dedicated channel to make communication,<br>whereas packet switching forms data into packets to transmit over a<br>digital network.<br>MP2<br>The dedicated path for circuit switching must be established before<br>the transfer of data can commence, which is not the case with packet<br>switching (as it doesn’t require a dedicated path).<br>MP3<br>Data in packet switching is split into packets, in circuit switching the<br>message remains intact.<br>MP4<br>All of the transmission in circuit switching follows the same path<br>whereas different packets in packet switching can take different<br>routes.<br>MP5<br>The message is received in the same order in which it is sent with<br>circuit switching, but with packet switching, the packets can be<br>received out of order (for assembly at the destination).<br>MP6<br>Circuit switching is implemented at the physical layer while packet<br>switching is implemented at the network layer.<br>MP7<br>Circuit switching uses the whole bandwidth of the channel used,<br>packet switching can share bandwidth.<br>MP8<br>Circuit switching communication ends with an error but packet<br>switching allows packets to be re-sent.<br>MP9<br>Circuit switching is a simpler process than packet switching.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -998,9 +949,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_33_Q5" placeholder="Nhập bài làm của bạn cho 9618_s23_33_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>Circuit switching is used where a dedicated path needs to be sustained<br>throughout the call / communication // where the whole bandwidth is<br>required // where a real time communication is used.<br>•<br>A typical application is standard voice communications / video streaming /<br>private data networks</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per benefit (Max 2)<br>MP1 Whole of bandwidth is available<br>MP2 Dedicated communication channel increases the quality of transmission<br>MP3 Data is transmitted with a fixed data rate<br>MP4 No waiting time at switches<br>MP5 Suitable for long continuous communication<br>MP6 Fast method of data transfer<br>MP7 Data arrives in the same order as it was sent<br>MP8 Data can’t get lost<br>MP9 Data all follows the same path / route<br>MP10 Better for real-time<br>MP11 Simple method of data transfer.<br>One mark per drawback (Max 2)<br>MP1 A dedicated connection makes it impossible to transmit other data even<br>if the channel is free<br>MP2 Not very flexible<br>MP3 No alternative route in case of failure<br>MP4 The time required to establish the physical link between the two stations<br>can be too long<br>MP5 The need to establish a dedicated path for each connection can have<br>cost implications<br>MP6 Dedicated channels require the whole bandwidth / bandwidth can’t be<br>shared</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1041,9 +996,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_31_Q2" placeholder="Nhập bài làm của bạn cho 9618_w23_31_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark for each correct line connecting a protocol to its most appropriate<br>description (Max 4).<br>Protocol                                                          Use<br>to provide peer-to-peer file sharing<br>HTTP<br>when retrieving email messages from a<br>mail server over a TCP/IP connection<br>BitTorrent<br>when transmitting hypertext<br>documents<br>SMTP<br>to map MAC addresses onto IP<br>addresses<br>IMAP<br>when sending email messages<br>towards the intended destination</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>To ensure correct network protocols are followed<br>MP2<br>To enable the upper layers to access the physical medium //<br>enables connection/ communication with the internet / network layer<br>MP3<br>To be responsible for transporting data within the network/local<br>segments<br>MP4<br>To format the data into frames for transmission<br>MP5<br>Maps IP addresses to MAC/Physical addresses.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1076,9 +1035,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_32_Q4" placeholder="Nhập bài làm của bạn cho 9618_w23_32_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–4 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">One mark for each correct word (Max 3)<br>The protocols in a stack determine the interconnectivity rules for a layered<br>network model such as the TCP/IP model.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1119,9 +1082,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_33_Q2" placeholder="Nhập bài làm của bạn cho 9618_w23_33_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark for each correct line connecting a protocol to its most appropriate<br>description (Max 4).<br>Protocol                                                          Use<br>to provide peer-to-peer file sharing<br>HTTP<br>when retrieving email messages from a<br>mail server over a TCP/IP connection<br>BitTorrent<br>when transmitting hypertext<br>documents<br>SMTP<br>to map MAC addresses onto IP<br>addresses<br>IMAP<br>when sending email messages<br>towards the intended destination</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>To ensure correct network protocols are followed<br>MP2<br>To enable the upper layers to access the physical medium //<br>enables connection/ communication with the internet / network layer<br>MP3<br>To be responsible for transporting data within the network/local<br>segments<br>MP4<br>To format the data into frames for transmission<br>MP5<br>Maps IP addresses to MAC/Physical addresses.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1150,9 +1117,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_31_Q2" placeholder="Nhập bài làm của bạn cho 9618_w22_31_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2</td><td class="ms-ans">One mark for each point (Max 3)<br>MP1<br>The Transport Layer breaks data into manageable packets / performs segmentation<br>MP2<br>It sequences the packets // adds data to the packet header // adds a packet header<br>MP3<br>It sends the packets to the Internet / Network Layer // It receives data from the Application Layer<br>MP4<br>It controls the flow of packets<br>MP5<br>It handles packet loss/corruption // Acknowledges receipt of complete error free packets<br>One mark for each point (Max 3)<br>MP6<br>The Internet Layer identifies the intended network and host<br>MP7<br>It transmits packets to the (Data) Link / Physical Layer<br>MP8<br>It routes the packets independently through the optimum route<br>MP9<br>It addresses packets with their source and destination IP addresses<br>MP10 It then uses an IP address and port number to form a socket.</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -1186,9 +1157,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_32_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_32_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per point (Max 2)<br>•<br>Protocols set a standard for communication<br>•<br>Protocols enable communication/compatibility between devices from different manufacturers/platforms<br>•<br>If two devices were sending messages to each other but using different protocols, they would not be able to<br>communicate properly</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for each correct answer<br>Application (Layer)<br>Transport<br>Internet/Network (Layer)<br>Link</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">One mark per point (Max 2)<br>•<br>used by email clients to retrieve email messages // a pull protocol<br>•<br>from a mail server (over a TCP/IP connection)<br>•<br>keeps the server and client in sync (by not deleting the original email). // allows a copy of the email to be downloaded<br>from the mail server.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1217,9 +1192,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_33_Q2" placeholder="Nhập bài làm của bạn cho 9618_w22_33_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2</td><td class="ms-ans">One mark for each point (Max 3)<br>MP1<br>The Transport Layer breaks data into manageable packets / performs segmentation<br>MP2<br>It sequences the packets // adds data to the packet header // adds a packet header<br>MP3<br>It sends the packets to the Internet / Network Layer // It receives data from the Application Layer<br>MP4<br>It controls the flow of packets<br>MP5<br>It handles packet loss/corruption // Acknowledges receipt of complete error free packets<br>One mark for each point (Max 3)<br>MP6<br>The Internet Layer identifies the intended network and host<br>MP7<br>It transmits packets to the (Data) Link / Physical Layer<br>MP8<br>It routes the packets independently through the optimum route<br>MP9<br>It addresses packets with their source and destination IP addresses<br>MP10 It then uses an IP address and port number to form a socket.</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -1250,9 +1229,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_31_Q6" placeholder="Nhập bài làm của bạn cho 9618_s21_31_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6</td><td class="ms-ans">One mark for each correct benefit (Max 2)<br>•<br>Accuracy – Ensures accurate delivery of the message<br>•<br>Completeness – Missing packets can be easily detected and a re-send<br>request sent so the message arrives complete<br>•<br>Resilience – if a network changes the router can detect this and send<br>the data another way to ensure it arrives<br>•<br>Path also available to other users // Doesn’t use whole bandwidth //<br>allows simultaneous use of channel by multiple users<br>•<br>Better security as packets hashed and sent by different routes.<br>One mark for each correct drawback (Max 2)<br>•<br>Time delays to correct errors // Network problems may introduce errors<br>in packets<br>•<br>Requires complex protocols for delivery<br>•<br>Unsuitable for real time transmission applications</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1283,9 +1266,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_32_Q6" placeholder="Nhập bài làm của bạn cho 9618_s21_32_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6</td><td class="ms-ans">One mark for each correct benefit (Max 2)<br>•<br>Accuracy – Ensures accurate delivery of the message<br>•<br>Completeness – Missing packets can be easily detected and a re-send<br>request sent so the message arrives complete<br>•<br>Resilience – if a network changes the router can detect this and send<br>the data another way to ensure it arrives<br>•<br>Path also available to other users // Doesn’t use whole bandwidth //<br>allows simultaneous use of channel by multiple users<br>•<br>Better security as packets hashed and sent by different routes.<br>One mark for each correct drawback (Max 2)<br>•<br>Time delays to correct errors // Network problems may introduce errors<br>in packets<br>•<br>Requires complex protocols for delivery<br>•<br>Unsuitable for real time transmission applications</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1316,9 +1303,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_33_Q6" placeholder="Nhập bài làm của bạn cho 9618_s21_33_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6</td><td class="ms-ans">One mark for each correct benefit (Max 2)<br>•<br>Accuracy – Ensures accurate delivery of the message<br>•<br>Completeness – Missing packets can be easily detected and a re-send<br>request sent so the message arrives complete<br>•<br>Resilience – if a network changes the router can detect this and send<br>the data another way to ensure it arrives<br>•<br>Path also available to other users // Doesn’t use whole bandwidth //<br>allows simultaneous use of channel by multiple users<br>•<br>Better security as packets hashed and sent by different routes.<br>One mark for each correct drawback (Max 2)<br>•<br>Time delays to correct errors // Network problems may introduce errors<br>in packets<br>•<br>Requires complex protocols for delivery<br>•<br>Unsuitable for real time transmission applications</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1345,9 +1336,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_31_Q6" placeholder="Nhập bài làm của bạn cho 9618_w21_31_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for each correct marking point (Max 5)<br>•<br>A large message is divided up into a group of smaller chunks of the same<br>size called packets<br>•<br>The packet has a header and a payload<br>•<br>The header contains a source IP address, destination IP address (and<br>sequence number)<br>•<br>Each packet is dispatched independently<br>•<br>… and may travel along different routes / paths<br>•<br>The packets may arrive out of order<br>•<br>… and are reassembled into the original message at the destination<br>•<br>If packets are missing / corrupted a re-transmission request is sent.</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>The router examines the packet’s header<br>•<br>It reads the IP address of the destination (from the packet header)<br>•<br>A router has access to a routing table<br>•<br>…containing information about, e.g., available hops / netmask / gateway<br>used<br>•<br>… and the status of the routes along the route<br>•<br>… the router decides on the next hop / best route<br>•<br>… and sends the packet on its next hop.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1374,9 +1369,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_32_Q6" placeholder="Nhập bài làm của bạn cho 9618_w21_32_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for each correct marking point (Max 5)<br>•<br>A large message is divided up into a group of smaller chunks of the same<br>size called packets<br>•<br>The packet has a header and a payload<br>•<br>The header contains a source IP address, destination IP address (and<br>sequence number)<br>•<br>Each packet is dispatched independently<br>•<br>… and may travel along different routes / paths<br>•<br>The packets may arrive out of order<br>•<br>… and are reassembled into the original message at the destination<br>•<br>If packets are missing / corrupted a re-transmission request is sent.</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>The router examines the packet’s header<br>•<br>It reads the IP address of the destination (from the packet header)<br>•<br>A router has access to a routing table<br>•<br>…containing information about, e.g., available hops / netmask / gateway<br>used<br>•<br>… and the status of the routes along the route<br>•<br>… the router decides on the next hop / best route<br>•<br>… and sends the packet on its next hop.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1434,6 +1433,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -244,9 +107,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_12_Q7" placeholder="Nhập bài làm của bạn cho 9618_s26_12_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–14 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)(i)</td><td class="ms-ans">1 mark for each correct point to max 2<br>2 Do not accept allows multi-programming<br>– that is a benefit not a task<br>•<br>resource management is NE<br>Efficient allocation of resources to processes<br>•<br>Moving processes between states<br>•<br>Allocating time slices to processes<br>Accept checking priorities as scheduling<br>•<br>Scheduling processes // An example of a scheduling algorithm<br>Take care that answers do not refer to<br>•<br>Resolution of conflicts when two processes require the same resource<br>tasks done by the kernel or by memory<br>•<br>Allows communication between processes<br>management.</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">7(a)(ii)</td><td class="ms-ans">1 mark for each correct point to max 2<br>2 Accept software or applications for<br>processes in first mark point<br>•<br>Dynamically allocates RAM to processes<br>Take care that answers do not refer to<br>•<br>Frees up memory when the process closes<br>tasks done by process management or by<br>•<br>Makes sure two processes do not access the same memory<br>file management<br>•<br>Accesses data from RAM when needed</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">7(a)(iii)</td><td class="ms-ans">1<br>mark for each correct point to max 3<br>3 Note: The question asks how<br>defragmentation improves computer<br>•<br>performance.  So just a description of the<br>With continued use files can be split and stored in different locations on<br>process is NE<br>the disk so time is spent by the disk head moving between locations to<br>access all parts of file<br>•<br>Defragmentation software moves split files into contiguous blocks //<br>defragmentation software collects all the free space into a<br>•<br>contiguous block<br>•<br>… which means that the disk head does not need to move as much to<br>access the next part of the file // … which means that the disk head does<br>not need to move as much when writing a file<br>•<br>After defragmentation data access/read/write takes less time, so<br>performance is improved</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">1 mark for each correct point to max 4, mark in pairs<br>4 Take care that the answer says how the<br>student uses the tools and doesn’t just<br>•<br>describe each tool<br>(Single) Stepping<br>•<br>…the student runs one line of code at a time and looks at the<br>Award a maximum of two marks for<br>output/results/flow before moving to run the next line<br>names of debugging tools with no further<br>suitable explanation<br>•<br>Breakpoints<br>•<br>…These are inserted in the code to stop the code at a specific point so<br>Just check for errors is not enough for an<br>that the student can check the flow/values / test sub-sections of the code<br>explanation, that is what debugging<br>means<br>•<br>(Variable) Watch window<br>•<br>…the student can view how/when the variables change during execution</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">1 mark for each correct point to max 2<br>2 Note: Candidate responses need to<br>answer the question why?<br>•<br>Partially compiled programs can be used on different platforms as they are<br>interpreted when run<br>•<br>The code is optimised for the CPU as machine code is generated at run<br>time<br>•<br>It is more efficient to run as the source code does not need recompiling</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -304,9 +171,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_13_Q5" placeholder="Nhập bài làm của bạn cho 9618_s26_13_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)(i)</td><td class="ms-ans">1 mark each to max 2<br>e.g.<br>•<br>Transfer data between peripheral devices<br>•<br>Translate data from I/O/peripheral devices<br>•<br>Loading and installation of device drivers<br>•<br>Hardware abstraction — hiding hardware differences from applications<br>•<br>Power management — sleep states, CPU throttling, battery control</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(a)(ii)</td><td class="ms-ans">1 mark each to max 2<br>e.g.<br>•<br>Memory management<br>•<br>Process management<br>•<br>File management<br>•<br>Security management // managing user accounts<br>•<br>Provide platform for running applications</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans">1 mark for:<br>•<br>Perform housekeeping/maintenance tasks // improving/optimising overall<br>performance</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans">1 mark each to max 2<br>e.g.<br>•<br>Prepared a disk for future use by // initialising<br>•<br>…changing/setting file system // by example // directory structure // allocation tables<br>•<br>… naming the disk (volume label)<br>•<br>… creating a boot sector<br>•<br>…erasing all data<br>•<br>…creating partitions</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)(i)</td><td class="ms-ans">1 mark for:<br>•<br>Set of pre-written / pre-compiled / pre-tested routines</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(c)(ii)</td><td class="ms-ans">1 mark for benefit 1 for expansion<br>e.g.<br>•<br>Maintenance not needed to be done by the programmer<br>•<br>... because the DLL is separate from program // maintained by library creator<br>•<br>The calling program does not need recompilation by the programmer when a DLL<br>file changes<br>•<br>... because the DLL file can be updated independently of the calling program<br>•<br>… updates will apply to all programs that use the DLL file<br>•<br>(Executable) file is smaller<br>•<br>... because it does not contain (all) the library routines // code only linked at<br>execution<br>•<br>(Main) memory requirements for program is reduced<br>•<br>… because the DLL files are only loaded into memory when required<br>•<br>... one DLL file can be used by several running programs</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -358,9 +229,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_11_Q5" placeholder="Nhập bài làm của bạn cho 9618_w25_11_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)(i)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>Installs driver software for devices connected to external ports<br>•<br>Manages communication between devices<br>•<br>Manages hardware interrupts</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(a)(ii)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>Prevents unauthorised access<br>•<br>... by providing authentication // by validating users and processes<br>•<br>Implements access rights and permissions<br>•<br>Makes provision for recovery of lost data<br>•<br>Carries out Operating System security updates as available<br>•<br>Carries out auditing and keeps logs of activity</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans">One mark for benefit, one mark for appropriate matching expansion<br>e.g.<br>•<br>Less code needs to be developed as code is pre-written<br>•<br>… thereby reducing the time to write a program<br>•<br>The library routine will be pre-tested and documented<br>•<br>... reducing the time taken to test a program // giving confidence that the<br>routine works as it should<br>•<br>The code for the library routine can written in a different programming<br>language<br>•<br>… which allows the use of special features of that language<br>•<br>The user’s source code is more readable<br>•<br>... as the library routine is simply called in the source code rather than<br>being written out in full<br>•<br>The library could contain the code for complex routines<br>•<br>... thus allowing the programmer to include modules they might not be<br>able to code</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans">1 mark for drawback, 1 mark for appropriate matching expansion<br>e.g.<br>•<br>Compatibility issues<br>•<br>… the library routine may not work with current program<br>•<br>Not guaranteed to be thoroughly tested<br>•<br>... there could be unexpected problems (bugs/virus)<br>•<br>The library routine may not match needs exactly // The library routine may<br>give unexpected results<br>•<br>… so it will need to be edited and tested<br>•<br>If the library routine is later edited or changed (by someone else)<br>•<br>… there could be unexpected errors or results</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>Prettyprint<br>•<br>Expanding and collapsing code blocks<br>•<br>Automatic / smart indentation / formatting</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -397,9 +272,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_12_Q10" placeholder="Nhập bài làm của bạn cho 9618_w25_12_Q10 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 15–16 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">1 mark per bullet point, max 4 marks<br>Max 2 from each section.<br>Interpreter:<br>•<br>Use an interpreter while writing/coding the program<br>•<br>… to test / debug the partially completed program<br>•<br>… because errors can be corrected and processing continue from where<br>the execution stopped // errors can be corrected in real time // errors are<br>identified one at a time<br>Compiler:<br>•<br>Use the compiler after the program is complete<br>•<br>… to create an executable file so source code not seen<br>•<br>Use the compiler to repeatedly test the same completed section without<br>having to re-interpret every time</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">10(b)</td><td class="ms-ans">1 mark per bullet point, max 2<br>•<br>The software is free of restrictions<br>•<br>The software is not necessarily free of charge<br>•<br>The source code comes with the program // A user can edit the source<br>code to add functionality / suit their needs<br>•<br>Users can share the software with others</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">10(c)</td><td class="ms-ans">1 mark for a correct answer<br>•<br>Digital Signature</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -449,9 +328,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_13_Q8" placeholder="Nhập bài làm của bạn cho 9618_w25_13_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 15–16 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark per bullet point, max 2<br>•<br>Large amounts of source code take time to compile<br>•<br>It can be slower to produce the object code than an interpreter<br>•<br>The code must be recompiled when it is changed<br>•<br>The program cannot run if there are errors<br>•<br>It is not possible to correct errors in real-time<br>•<br>One error can cause false reporting of multiple further errors<br>•<br>Sections of code / unfinished code cannot easily be tested</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark per bullet point, max 3 marks<br>•<br>Programming time is saved as code does not have to written from scratch<br>•<br>Testing time is saved as code is already tested / documented<br>•<br>A library routine is more likely to work, as code is already tested<br>•<br>Library routines automatically update if they are changed / improved<br>•<br>The programmer can use library routines to perform complex functions /<br>procedures that they may not be able to write themselves</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>Open Source (Initiative)<br>•<br>Free Software (Foundation)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(d)</td><td class="ms-ans">1 mark for each bullet point, max 3 marks<br>•<br>File management<br>•<br>Security management<br>•<br>Hardware / peripheral management // input / output management<br>•<br>Process management</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -485,9 +368,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_11_Q3" placeholder="Nhập bài làm của bạn cho 9618_s24_11_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>The interpreter will stop when an error is found<br>•<br>... so the error can be corrected in real-time, and the result of changes<br>seen immediately<br>•<br>Only one error is displayed at a time<br>•<br>… so fewer errors to correct simultaneously and no dependent errors</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark each to max 3:<br>•<br>Program can be distributed without source code<br>•<br>... so it cannot be edited/stolen/plagiarised<br>•<br>Users do not require the translator to run the program<br>•<br>… so time is not spent retranslating by user</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -514,9 +401,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_12_Q6" placeholder="Nhập bài làm của bạn cho 9618_s24_12_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–14 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6</td><td class="ms-ans">1 mark each to max 4<br>Max 3 marks for each management task:<br>Memory management: Max 3 marks<br>•<br>Stores data from all currently running programs concurrently in RAM<br>•<br>Stops the data from overwriting each other in RAM/primary storage<br>•<br>Decides which processes should be in main memory<br>•<br>Makes efficient use of memory<br>Process management: Max 3 marks<br>•<br>Allows one process to be paused whilst another process can be actioned<br>•<br>Decides which process is to be run next<br>•<br>Switches between processes to allow them to share the use of the<br>processor<br>•<br>Identification/description of scheduling</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -569,9 +460,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_12_Q8" placeholder="Nhập bài làm của bạn cho 9618_s24_12_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 15–16 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Creates an executable file<br>•<br>… so the code can be tested multiple times without having to recompile<br>•<br>… so repeated testing takes less time</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark for identification of each feature and 1 mark for matching description:<br>e.g.<br>For coding:<br>IDE feature<br>Description<br>Context-sensitive<br>Gives suggestions for code as the user<br>prompts<br>types instead of having to write/remember<br>the code<br>Auto-correct<br>Corrects spelling mistakes so that user has<br>fewer errors to correct<br>For presentation:<br>IDE feature<br>Description<br>Pretty-printing<br>Colour code keywords so the user can<br>identify any errors<br>Expand/collapse (code)<br>The user can hide code that they are not<br>blocks<br>currently working on<br>For debugging:<br>IDE feature<br>Description<br>Single stepping<br>Run the code one line at a time // shows<br>the effect of each line of code<br>Breakpoints<br>Stop the code running at a set point to<br>check the flow/variable contents</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Saves programming/testing time as code does not have to be written/re-<br>written from scratch // code does not have to be tested<br>•<br>Code is already tested so it is more robust/likely to work<br>•<br>The programmer does not need to maintain the library // library routines<br>are updated automatically<br>•<br>Can perform complex calculations that the programmer may be unable to<br>do<br>•<br>Makes code more easily readable</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -631,9 +526,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_11_Q4" placeholder="Nhập bài làm của bạn cho 9618_w24_11_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–11 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)(i)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>e.g.<br>•<br>Secondary storage space is divided into file allocation units<br>•<br>Space on secondary storage is allocated to particular files<br>•<br>Maintains/creates directory structures<br>•<br>Specifies the logical method of file storage e.g. FAT or NTFS<br>•<br>Provides file naming conventions<br>•<br>Controls user access // implements access rights //implements password<br>protection // Makes file sharing possible<br>•<br>Controls access to the file by other software<br>•<br>Specifies tasks that can be performed on a file e.g. open, close, delete,<br>copy, create, move, etc<br>•<br>Allows searching for a file</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(a)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>To allow data to be retrieved / restored when lost<br>•<br>To automatically make a duplicate copy of data…<br>•<br>…so the user does not have to remember to backup data<br>•<br>To  make regular duplicate copies of data</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)(i)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>e.g.<br>•<br>Less of the teacher’s storage space is used<br>•<br>... so more student work can be stored<br>•<br>Transmission time is reduced<br>•<br>… so the teacher does not have to wait as long for it to arrive<br>•<br>Bandwidth usage is reduced<br>•<br>… so other transmissions are not adversely affected<br>•<br>Less data allowance is used on the teacher’s email system</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(b)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>•<br>Run-Length Encoding // RLE<br>•<br>Repeated sequences of the same characters are replaced by<br>•<br>... a single copy of the character<br>•<br>... and a count of the number of characters</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>e.g.<br>•<br>It saves development time for the student<br>•<br>… by using pre-written code<br>•<br>There is less testing to do // the routines are more likely to work correctly<br>•<br>… because they have already been tested and are error-free<br>•<br>It results in a more robust program<br>•<br>Subroutines can be used that they do not have the skill to write<br>•<br>… which enables a more complex program to be written</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(d)(i)</td><td class="ms-ans">1 mark for correct name, 1 mark for matching description<br>•<br>Expand/collapse code blocks…<br>•<br>… sections of source code that are part of the same block can be<br>expanded to see the content or collapsed so that the overall code is seen<br>•<br>Auto-indentation // auto-formatting...<br>•<br>... automatically indents/formats code as the user types so that the<br>structure is clear // aids readability</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(d)(ii)</td><td class="ms-ans">1 mark for correct name, 1 mark for matching description<br>•<br>Breakpoints …<br>•<br>… stops the code running on a set line to view the current status/variable<br>contents/program flow<br>•<br>Report window // variable watch window …<br>•<br>… shows the values in variables/data structures and how they change<br>when each line is run</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -673,9 +572,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_12_Q4" placeholder="Nhập bài làm của bạn cho 9618_w24_12_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for each bullet point (max 4)<br>e.g.<br>•<br>Single stepping<br>•<br>Run the program one line at a time<br>•<br>… and check the variable contents / program flow // show the effect of<br>each line of code<br>•<br>Set breakpoints<br>•<br>… run the code up to a set line<br>•<br>... and then check the status<br>•<br>Variable/report watch window<br>•<br>… view how the data changes as the program is running</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>e.g.<br>•<br>Subroutines can be shared / reused<br>•<br>… between team members who are working independently<br>•<br>… without having to rewrite/re-test them which saves the<br>programmers’ time<br>•<br>A program library provides continuity between programs/programmers<br>•<br>Individual programmers can contribute their specialisms to the library //<br>Individual programmers can use the specialisms of others</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">1 mark for the security method. 2 marks for explanation<br>Security method:<br>Encryption<br>Explanation<br>•<br>File contents are converted to cipher text<br>•<br>If intercepted the data cannot be understood without the decryption key</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -732,9 +635,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_12_Q7" placeholder="Nhập bài làm của bạn cho 9618_s23_12_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–16 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)(i)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Set of pre-written / pre-compiled / pre-tested subroutines<br>•<br>... which can be called in other programs<br>•<br>... by installing/importing the library</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(a)(ii)</td><td class="ms-ans">1 mark for each bullet point. Mark in pairs; 1 mark for a benefit and 1 mark for<br>an appropriate expansion<br>•<br>(main) memory requirements for program is reduced<br>•<br>... as dynamic link library is loaded only once / when required<br>•<br>the executable file size of the program using the DLL will be smaller<br>•<br>... because the executable does not contain (all) the library routines<br>•<br>maintenance not needed to be done by the programmer<br>•<br>... because the DLL is separate from program<br>•<br>no need to recompile the main program when changes are made to DLL<br>•<br>... because changes / improvements/ error correction to the DLL file code<br>are done independently of the main program<br>•<br>A single DLL file can be made available to several application programs<br>•<br>... Saving space in memory / easing the pressure on memory</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">No mark for choice.  1 mark each to max 3 for justification<br>Interpreter<br>•<br>Allows the developer to make real-time changes<br>•<br>… so the program can be debugged at each stage<br>•<br>... the effect of any changes made by the developer can be seen<br>immediately<br>•<br>The developer can test when incomplete<br>•<br>… so small parts can be tested without having to test the rest of the<br>program<br>•<br>… if one section does not work others can still be tested<br>•<br>To avoid dependent errors<br>Compiler<br>•<br>The developer can debug multiple errors simultaneously<br>•<br>Produces an executable file<br>•<br>… so that the developer can test the program multiple times without<br>recompiling<br>1 mark each</td><td class="ms-mk">3+4</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">Breakpoints:<br>•<br>Stop the code at a specific line to check the current progress / values<br>Dynamic syntax checks:<br>•<br>Highlight / underline / colour syntax errors as the code is entered<br>Context-sensitive prompts:<br>•<br>Suggest the code to add // automatically complete statements<br>Single stepping:<br>•<br>Run the code one line at a time so the values can be checked<br>1 mark each to max 3</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(d)</td><td class="ms-ans">•<br>Uses speech recognition<br>•<br>... which identifies key phrases / words spoken<br>•<br>… and matches these to a database<br>•<br>... and generates the most likely sentence / command / word</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -779,9 +686,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_12_Q8" placeholder="Nhập bài làm của bạn cho 9618_w23_12_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–14 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark for each bullet point (max 1)<br>•<br>To hide the complexities of the hardware from the user<br>•<br>To provide a platform for software to run<br>•<br>To provide a user interface</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark for the name of the utility software<br>2 marks for the explanation<br>•<br>Defragmentation software<br>•<br>… because over time saving and deleting of small files fragments the disk<br>•<br>... the software makes (individual) files contiguous<br>•<br>… so access time to the files is improved<br>•<br>… because head movement is reduced<br>•<br>Disk contents analysis/disk repair software<br>•<br>… to identify and mark bad sectors<br>•<br>... to restore corrupted files<br>•<br>... to recover lost data (due to hardware failure)<br>•<br>File compression<br>•<br>… to reduce the size of files<br>•<br>... which saves storage and memory space // by example<br>•<br>... and reduces transmission time // by example<br>•<br>Disk formatter<br>•<br>… to prepare a disk for use // set up the file system<br>•<br>... to partition the disc<br>•<br>... to delete all the data from the disc</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(c)(i)</td><td class="ms-ans">1 mark for each bullet point (max 1)<br>•<br>USB / Universal Serial Bus<br>•<br>HDMI</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(c)(ii)</td><td class="ms-ans">1 mark for each component (max 3)<br>Buffers<br>•<br>A buffer temporarily holds data until it is ready to be transmitted to the<br>device<br>Address Bus<br>•<br>The address of the data to be written to the device (in RAM) is carried<br>on the address bus<br>Data Bus<br>•<br>All data to be written to the device / buffer is carried on the data bus</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -823,9 +734,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_13_Q5" placeholder="Nhập bài làm của bạn cho 9618_w23_13_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each bullet point (max 2 for each feature).<br>Context-sensitive prompts:<br>•<br>As the code is being written<br>•<br>…the options to complete the statement are shown<br>Single stepping:<br>•<br>allows the programmer to execute the program one line at a time<br>•<br>…so that the effects of each statement can be seen</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans">1 mark for each bullet point (max 2).<br>•<br>To reduce the time it takes to download the program files from the web<br>server // to upload them to the server in the first place<br>•<br>To reduce the amount of storage space used on the web server // user’s<br>device</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 3).<br>•<br>Disk needs to be prepared for initial use<br>•<br>Disk needs to be checked for errors<br>•<br>A new file system needs to be generated on the disk<br>•<br>The file allocation table needs to be set up</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -873,9 +788,13 @@ for each of these peripherals.
     <textarea class="q-textarea" data-qid="9618_w22_11_Q7" placeholder="Nhập bài làm của bạn cho 9618_w22_11_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 18–19 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for each benefit (max 2):<br>•<br>(main) memory requirements for program are reduced as dynamic link<br>library is loaded only once / when required<br>•<br>the executable file size is smaller because the executable does not<br>contain all the library routines<br>•<br>maintenance not needed to be done by the programmer because the DLL<br>is separate from program<br>•<br>no need to recompile the main program when changes are made to DLL<br>because changes / improvements/ error correction to the DLL file code<br>are done independently of the main program</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>RAM is assigned into blocks<br>•<br>dynamic allocation of RAM to programs / processes<br>•<br>reclaims unused blocks of RAM<br>•<br>prevents two programs / processes occupying the same area of RAM at<br>the same time<br>•<br>moves data from secondary storage when needed // manages paging,<br>segmentation and virtual memory</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark for each bullet point (max 3):<br>•<br>lossless compression<br>•<br>Run Length Encoding<br>•<br>repeated sequences of characters are replaced by<br>•<br>... a single copy of the character<br>•<br>... and a counter of the number of characters</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(d)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>cache is fast access memory (close to the CPU)<br>•<br>cache stores frequently used instructions / data<br>•<br>... more cache means more instructions / data can be transferred faster<br>•<br>... less swapping between RAM and cache<br>•<br>prevents the CPU idling while waiting for data</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(e)</td><td class="ms-ans">1 mark for each device.<br>•<br>3D printer: USB port / COM port<br>•<br>Monitor: HDMI / VGA / USB / DisplayPort</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -931,9 +850,13 @@ for each of these peripherals.
     <textarea class="q-textarea" data-qid="9618_w22_12_Q1" placeholder="Nhập bài làm của bạn cho 9618_w22_12_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for each correct line.<br>Utility software<br>Purpose<br>to reorganise files so<br>virus checker<br>they are contiguous<br>to scan for malicious<br>program code<br>disk formatter<br>to decrease the file size<br>backup<br>to initialise a disk<br>to create copies of files<br>disk repair<br>in case the original is<br>lost<br>to check for and fix<br>defragmentation<br>inconsistencies on a<br>disk</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>larger amounts of source code take time to compile<br>•<br>slower to produce the object code than an interpreter<br>•<br>code cannot be changed without recompilation<br>•<br>the program will not run if there are any errors<br>•<br>errors cannot be corrected in real-time<br>•<br>one error may result in other false errors being reported<br>•<br>cannot easily test specific sections of the source code // cannot easily test<br>unfinished source code</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>partially compiled programs can be used on different platforms as they<br>are interpreted when run<br>•<br>code is optimised for the CPU as machine code is generated at run time</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -984,9 +907,13 @@ for each of these peripherals.
     <textarea class="q-textarea" data-qid="9618_w22_13_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_13_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3</td><td class="ms-ans">1 mark for each correct line:<br>OS Management task<br>Description<br>dynamically allocates<br>memory to processes<br>hardware<br>management<br>marks unallocated file<br>storage<br>for availability<br>security management<br>installs programs for<br>devices connected to<br>external ports<br>memory management<br>validates user and<br>process authenticity<br>process management<br>allows processes to transfer<br>data to and from each other</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1036,9 +963,13 @@ for each of these peripherals.
     <textarea class="q-textarea" data-qid="9618_s21_11_Q2" placeholder="Nhập bài làm của bạn cho 9618_s21_11_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each correct line</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark per bullet point to max 4<br>•<br>memory management<br>•<br>file management<br>•<br>security management<br>•<br>hardware / device / peripheral / resources management<br>•<br>input/output management<br>•<br>process management<br>•<br>error checking and recovery<br>•<br>provision of a platform for software<br>•<br>provision of a user interface</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1081,9 +1012,13 @@ for each of these peripherals.
     <textarea class="q-textarea" data-qid="9618_s21_12_Q7" placeholder="Nhập bài làm của bạn cho 9618_s21_12_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–14 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark per bullet point to max 2<br>•<br>Program libraries store pre-written functions and routines<br>•<br>The program library can be referenced/imported<br>•<br>the functions/routines can be called in her own program</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">1 mark per bullet point to max 4; max 3 from each section<br>Interpreter:<br>•<br>Use an interpreter while writing the program<br>•<br>… to test/debug the partially completed program<br>•<br>… because errors can be corrected and processing continue from where<br>the execution stopped // errors can be corrected in real time // errors are<br>identified one at a time<br>Compiler:<br>•<br>Use the compiler after the program is complete<br>•<br>… to create an executable file<br>•<br>Use the compiler to repeatedly test the same (completed) section<br>•<br>… without having to re-interpret every time // compiler not needed at run-<br>time</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">1 mark per correct tool to max 2<br>e.g.<br>•<br>Breakpoints<br>•<br>Single stepping<br>•<br>Report windows</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1133,9 +1068,13 @@ for each of these peripherals.
     <textarea class="q-textarea" data-qid="9618_s21_13_Q2" placeholder="Nhập bài làm của bạn cho 9618_s21_13_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each correct line</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark per bullet point to max 4<br>•<br>memory management<br>•<br>file management<br>•<br>security management<br>•<br>hardware / device / peripheral / resources management<br>•<br>input/output management<br>•<br>process management<br>•<br>error checking and recovery<br>•<br>provision of a platform for software<br>•<br>provision of a user interface</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1183,9 +1122,13 @@ for each of these peripherals.
     <textarea class="q-textarea" data-qid="9618_w21_12_Q7" placeholder="Nhập bài làm của bạn cho 9618_w21_12_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–13 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark per pair of rows (shaded &amp; unshaded)<br>Event<br>Hardware<br>Software<br>Interrupt<br>Interrupt<br><br>Buffer full<br>1<br><br>Printer is out of paper<br><br>User has pressed a key on the keyboard<br>1<br><br>Division by zero<br><br>Power failure<br>1<br><br>Stack overflow</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark for each bullet point to max 4<br>•<br>Storage space is divided into file allocation units<br>•<br>Space is allocated to particular files<br>•<br>Maintains / creates directory structures<br>•<br>Specifies the logical method of file storage (e.g. FAT or NTFS)<br>•<br>Provides file naming conventions<br>•<br>Controls access // implements access rights // implements password<br>protection // Makes file sharing possible<br>•<br>Specifies tasks that can be performed on a file (e.g. open, close, delete,<br>copy, create, move etc.)</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark for identifying program 1 mark for description, max 2 per program<br>e.g.<br>•<br>Defragmentation<br>•<br>Less time is taken to access files because each one is contiguous so<br>there is less head movement<br>•<br>Virus checker<br>•<br>makes more RAM available for programs to run<br>•<br>... because it removes software that might be taking up memory /<br>replicating<br>•<br>Disk repair / Disk contents analysis<br>•<br>preventing bad sectors being used because it identifies / marks them<br>•<br>reduces access times by optimising storage<br>•<br>Disk/system clean up<br>•<br>releases storage by removing unwanted / temporary files</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1243,6 +1186,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

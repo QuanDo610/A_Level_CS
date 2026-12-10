@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -263,9 +126,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_31_Q11" placeholder="Nhập bài làm của bạn cho 9618_s26_31_Q11 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 3)<br>3 Accept facts in any order.<br>The device names have been given in<br>(25) customer(betty).<br>clauses 02 and 04. Responses must<br>(26) owns(large_tv, betty).<br>match these.<br>(27) wants(bluray_player, betty).<br>(Owner =) petrov, susan, sammy</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans">1 Can be in any order</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">11(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>4 Allow MP1, MP2 and MP3 in any order.<br>MP1<br>device(D)<br>MP2<br>customer(A)<br>Accept \+ for NOT operator as Swish<br>MP3<br>owns(D, A).<br>Prolog.<br>MP4<br>All logic conditions / punctuation correct (accept , for AND)<br>Example answers<br>may_buy_device(D, A)<br>IF device(D) AND customer(A) AND NOT owns(D, A).<br>may_buy_device(D, A)<br>IF device(D), customer(A), NOT owns(D, A).</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -347,9 +214,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_31_Q8" placeholder="Nhập bài làm của bạn cho 9618_s24_31_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 3)<br>(23) feature(sliding_doors).<br>(24) available(sliding_doors, minivan).<br>(25) unavailable(sliding_doors, hatchback).<br>(Options =) sunroof, reversing_camera</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>feature(F)<br>MP2<br>bodystyle(B)<br>MP3<br>unavailable(F, B)<br>MP4<br>all correct Boolean operators and punctuation (allow , for AND) and no additional lines of code<br>Example answers<br>may_choose_option(F, B)<br>IF<br>feature(F) AND bodystyle(B) AND NOT unavailable(F, B).<br>feature(F), bodystyle(B), NOT unavailable(F, B).</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -427,9 +298,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_32_Q10" placeholder="Nhập bài làm của bạn cho 9618_s24_32_Q10 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 4)<br>Example answer<br>(25) client(jane).<br>(26) activity(surfing).<br>(27) choice(jane, surfing).<br>(28) done(jane, sailing).<br>(List =) frankie, erik, henry</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">10(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">10(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>client(C)<br>MP2<br>activity(A)<br>MP3<br>done(C, A)<br>MP4<br>all correct Boolean operators and punctuation (allow , for AND).  There must be the correct number of terms and<br>no additional lines of code<br>Example answers<br>may_choose_activity(C, A)<br>IF<br>client(C) AND activity(A) AND NOT done(C, A).<br>client(C), activity(A), NOT (done(C, A)).</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -511,9 +386,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_33_Q8" placeholder="Nhập bài làm của bạn cho 9618_s24_33_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 3)<br>(23) feature(sliding_doors).<br>(24) available(sliding_doors, minivan).<br>(25) unavailable(sliding_doors, hatchback).<br>(Options =) sunroof, reversing_camera</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>feature(F)<br>MP2<br>bodystyle(B)<br>MP3<br>unavailable(F, B)<br>MP4<br>all correct Boolean operators and punctuation (allow , for AND) and no additional lines of code<br>Example answers<br>may_choose_option(F, B)<br>IF<br>feature(F) AND bodystyle(B) AND NOT unavailable(F, B).<br>feature(F), bodystyle(B), NOT unavailable(F, B).</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -596,9 +475,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_31_Q11" placeholder="Nhập bài làm của bạn cho 9618_w23_31_Q11 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–14 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 3)<br>(22) student(anthony).<br>(23) choice1(anthony, history).<br>(24) choice2(anthony, geography).<br>X = tomaz, pietre, nico</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">11(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>•<br>student(N)<br>•<br>subject(S)<br>•<br>choice1(N, S)<br>•<br>all logical operators correct with no additional code (see example<br>answers)<br>Example answers:<br>may_choose_subject(N, S)<br>IF student(N) AND subject(S) AND NOT choice1(N, S)<br>may_choose_subject(N, S)<br>IF NOT choice1(N, S), student(N), subject(S)</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -675,9 +558,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_32_Q11" placeholder="Nhập bài làm của bạn cho 9618_w23_32_Q11 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 4)<br>20 person(carlos).<br>21 hobby(cycling).<br>22 enjoys(carlos, cycling).<br>23 dislikes(carlos, music).<br>P = toby, nina</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">11(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>•<br>person(N)<br>•<br>hobby(H)<br>•<br>dislikes(N, H)<br>•<br>all logical operators correct with no additional code (see example<br>answers)<br>Example answers:<br>might_enjoy(N, H)<br>IF person(N) AND hobby(H) AND NOT dislikes(N, H)<br>might_enjoy(N, H)<br>IF NOT dislikes(N, H), person(N), hobby(H)</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -760,9 +647,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_33_Q11" placeholder="Nhập bài làm của bạn cho 9618_w23_33_Q11 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–14 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark for each correctly completed clause (Max 3)<br>(22) student(anthony).<br>(23) choice1(anthony, history).<br>(24) choice2(anthony, geography).<br>X = tomaz, pietre, nico</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">11(c)</td><td class="ms-ans">One mark per mark point (Max 4)<br>•<br>student(N)<br>•<br>subject(S)<br>•<br>choice1(N, S)<br>•<br>all logical operators correct with no additional code (see example<br>answers)<br>Example answers:<br>may_choose_subject(N, S)<br>IF student(N) AND subject(S) AND NOT choice1(N, S)<br>may_choose_subject(N, S)<br>IF NOT choice1(N, S), student(N), subject(S)</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -820,6 +711,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

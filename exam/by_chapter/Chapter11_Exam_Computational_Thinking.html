@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -227,9 +90,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_21_Q4" placeholder="Nhập bài làm của bạn cho 9618_s26_21_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">Example solution:<br>Initialise Count to zero<br>REPEAT<br>INPUT integer number<br>IF integer number &gt;  0 then increment the count<br>UNTIL integer number equals 0<br>OUTPUT Count<br>Mark as follows:<br>MP1<br>Initialise Count to zero and later evidence of use of counter<br>MP2<br>Conditional loop and terminated when 0 is input<br>MP3<br>Test for number &gt; 0 and increment count  inside the loop<br>MP4<br>Output the count (either ‘sum’ or ‘count’)<br>Max 4</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -304,9 +171,13 @@ CASE OF Option
     <textarea class="q-textarea" data-qid="9618_s25_21_Q1" placeholder="Nhập bài làm của bạn cho 9618_s25_21_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">Example<br>Explanation<br>Variable name<br>Data type<br>value<br>&quot;Fruit&quot;<br>Category<br>STRING<br>a category of stock that is<br>sold in the shop<br>20/02/2025 when an item was sold<br>DateSold<br>DATE<br>12.67<br>(Item)Cost/Price<br>REAL<br>the cost of an item<br>TRUE<br>(Item)InStock<br>BOOLEAN<br>to indicate if an item is in<br>stock<br>Mark as follows:<br>1 mark per row for each variable name and data type</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">Pseudocode extract<br>Assignment<br>Selection<br>Iteration<br>Result  CalculateTotal()<br>✓<br>WHILE IsClosed<br>✓<br>REPEAT<br>✓<br>✓<br>INPUT Value<br>UNTIL Sales[4] &gt; Value<br>IF Sales[Current] &lt;= 150 THEN<br>✓<br>✓<br>Discount  TRUE<br>ENDIF<br>CASE OF Option<br>✓<br>Mark as follows:<br>One mark for each correct row</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">Decomposition involves:<br>MP1<br>Breaking down a problem into sub problems<br>MP2<br>In order to explain / understand the process/task of how a (stock control)<br>can be managed in more detail<br>MP3<br>Leading to the concept of the program designed as a series of modules<br>/ procedures / functions<br>// or by example of different stock control modules<br>MP4<br>Makes the program easier to test / debug<br>Max 3<br>Max 2 if no mention of stock control</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -350,9 +221,13 @@ CASE OF Option
     <textarea class="q-textarea" data-qid="9618_s24_21_Q2" placeholder="Nhập bài làm của bạn cho 9618_s24_21_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark per outlined region:<br>1<br>Initialise both counts<br>2<br>Increment Tries every time a pair is input<br>3<br>Compare A &gt; B and increment Count if TRUE<br>4<br>Test for Count = 10 (10th time A &gt; B) – MUST include Yes / No labels<br>5<br>If so output Tries, otherwise loop</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per point:<br>1<br>A (variable of type) string will be input // by example e.g. “67,72”<br>2<br>A special / identified character would need to be used to separate each<br>numeric value // all numbers are fixed length</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -409,9 +284,13 @@ INPUT Numl,  Num2, Num3
     <textarea class="q-textarea" data-qid="9618_s24_22_Q2" placeholder="Nhập bài làm của bạn cho 9618_s24_22_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–7 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">Mark points<br>1<br>Condition for selecting one of the input numbers as largest value<br>2<br>… and assign to Ans<br>3<br>Condition for selecting largest number for all three number input and<br>assigning to Ans<br>4<br>Average calculated using Num1, Num2 and Num3 and stored in a variable.<br>Reject use of DIV<br>5<br>Output of Ans and average in output symbol / parallelogram</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">Example solutions:<br>Flag  GetStat()<br>WHILE Flag &lt;&gt; TRUE<br>FOR Port  1 TO 3<br>CALL Reset(Port)<br>NEXT Port<br>Flag  GetStat()<br>ENDWHILE<br>Alternative:<br>REPEAT<br>Flag  GetStat()<br>IF Flag &lt;&gt; TRUE THEN<br>FOR Port  1 TO 3<br>CALL Reset(Port)<br>NEXT Port<br>ENDIF<br>UNTIL Flag = TRUE<br>One mark per point:<br>1<br>(Outer) conditional loop testing Flag<br>2<br>Correct assignment of Flag from GetStat() in a loop<br>3<br>(Inner) loop checking / counting port // Check if Port is different to 4<br>4<br>… loop for 3 iterations<br>5<br>a call to Reset()in a loop</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -491,9 +370,13 @@ INPUT Numl,  Num2, Num3
     <textarea class="q-textarea" data-qid="9618_s24_22_Q7" placeholder="Nhập bài làm của bạn cho 9618_s24_22_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 16–18 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">Examples include:<br>Module: IdentifyMember()<br>Use: Identifies a club member who has expressed an interest in a given class<br>Module: GetMemberPhoneNumber()<br>Use: Gets the mobile phone number of a member<br>Module: CreateMessage()<br>Use: Generates a text message to a member<br>Module: SendMessage()<br>Use: Sends a text message to a member in the waiting list<br>One mark for name and use<br>Note: max 3 marks</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">Input<br>Output<br>Next state<br>S1<br>Input-A<br>none<br>S3<br>Input-A<br>Output-W<br>S3<br>Input-B<br>none<br>S2<br>Input-B<br>none<br>S5<br>Input-A<br>none<br>S2<br>Input-A<br>Output-X<br>S4<br>One mark per row 3 to 7</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">Input-B, Input-A</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -559,9 +442,13 @@ INPUT Numl,  Num2, Num3
     <textarea class="q-textarea" data-qid="9618_w24_22_Q7" placeholder="Nhập bài làm của bạn cho 9618_w24_22_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 15–18 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">Customer ID – to reference the other customer details<br>•<br>Email address – to send the email<br>•<br>Name – to personalise the email<br>•<br>Date of last visit – to select which customers should receive an email<br>•<br>Unique voucher code (or method of code generation) – to include in the<br>email<br>Mark as follows:<br>One mark per item and justification<br>Max 3 marks</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Abstraction</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">MP1 Data structures // data dictionary // identifier table(s) // validation rules<br>MP2 Data-flow diagram // state-transition diagram<br>MP3 User interface // Format for the email<br>MP4 Testing method / Test plan / Test data / Trace tables<br>MP5 Choice of email protocol to be used // Programming language to be<br>used // Development environment<br>MP6 Use of library routines // program to send the email<br>Max 3 marks</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(d)</td><td class="ms-ans">MP1<br>Three boxes correctly labelled and correct hierarchy<br>MP2<br>Parameter and return values<br>MP3<br>Iteration arrow</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -614,9 +501,13 @@ INPUT Numl,  Num2, Num3
     <textarea class="q-textarea" data-qid="9618_w24_23_Q7" placeholder="Nhập bài làm của bạn cho 9618_w24_23_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–14 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark per answer:<br>MP1 Analysis<br>MP2 Named document, examples include:<br>•<br>A requirement specification<br>•<br>Definition of System Objectives<br>•<br>List of problems with existing system<br>•<br>Survey results<br>•<br>Feasibility study<br>•<br>Interview notes<br>Max 2 marks</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">One mark for name and use<br>Mark as follows:<br>Examples include:<br>Sub-module: ScanCard()/ GetID()<br>Use: Read the barcode from the loyalty card / Get the customer ID from the<br>barcode<br>Sub-module: GetPoints()<br>Use: Get the number of points the customer has<br>Sub-module: ExchangePoints() / UpdateCard()<br>Use: Reduce the number of loyalty points<br>Sub-module: GetDiscount() / CalculateDiscount()<br>Use: Calculate the discount<br>Sub-module: CalculatePoints()<br>Use: Calculate points (following a purchase)<br>Sub-module: UpdatePoints()<br>Use: Update total points a customer has (following a purchase)<br>Sub-module: ShowDiscount()<br>Use: Display the discount<br>Max 4 marks</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -660,9 +551,13 @@ INPUT Numl,  Num2, Num3
     <textarea class="q-textarea" data-qid="9618_s23_21_Q2" placeholder="Nhập bài làm của bạn cho 9618_s23_21_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark per point:<br>1<br>Both prompts<br>2<br>Both inputs using correct identifiers as given in question, MyChar and<br>MyCount<br>3<br>Initialise MyString to empty string and subsequent output after loop<br>4<br>Loop MyCount iterations including decrement MyCount<br>5 Use of Concatenate or equivalent pseudocode statement inside loop<br>Max 4 Marks</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark for declaration:<br>DECLARE StartDate : DATE<br>One mark for each underlined part of assignment:<br>StartDate   SETDATE (15, 11, 2005)</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -720,9 +615,13 @@ ENDIF
     <textarea class="q-textarea" data-qid="9618_s23_22_Q1" placeholder="Nhập bài làm của bạn cho 9618_s23_22_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">Use of constants</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">One mark per bullet point (or equivalent to max 3):<br>1<br>Postal rates are entered once only<br>2<br>Avoids input error / changing the cost accidentally // avoids different<br>values for postal rates at different points in the program<br>3<br>When required, the constant representing the postal rate value is<br>changed once only // easier to maintain the program when the postal<br>rates change<br>4<br>Makes the program easier to understand<br>Note: Max 3 marks</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per bullet point:<br>•<br>Indentation<br>•<br>White space<br>•<br>Comments<br>•<br>Sensible / meaningful variable names // use of Camel Case<br>•<br>Capitalised keywords<br>Note: Max 3 marks</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">One mark per bullet point:<br>•<br>BOOLEAN<br>•<br>REAL<br>•<br>STRING<br>MyDOB  SETDATE(17, 11, 2007)</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -763,9 +662,13 @@ ENDIF
     <textarea class="q-textarea" data-qid="9618_w23_22_Q2" placeholder="Nhập bài làm của bạn cho 9618_w23_22_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">Example Solution<br>One mark per point:<br>1<br>Initialise Total to zero<br>2<br>Check for only first input of 27 in a loop then attempt to sum values<br>3<br>Loop until 0 input<br>4<br>Sum values input (after input of first 27) in a loop<br>5<br>Output Total after a reasonable attempt</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per point:<br>1<br>Name: (pre / post) conditional loop<br>2<br>Justification: the number of iterations is not known // loop ends following a<br>specific input (in the loop)</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -807,9 +710,13 @@ ENDIF
     <textarea class="q-textarea" data-qid="9618_w22_21_Q2" placeholder="Nhập bài làm của bạn cho 9618_w22_21_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark for Explanation:<br>•<br>Abstraction is used to filter out information / data that is not necessary<br>for the task<br>Or the opposite:<br>•<br>To keep only information / data that is necessary for the task<br>One mark for each TWO data items (not dependent on &#x27;Explanation&#x27;):<br>Items include:<br>•<br>Car details: ID, Car Registration, car type etc<br>•<br>Customer details: ID, name, address, licence details etc<br>•<br>Start date (of hire)<br>•<br>Return date / Number of days (of hire)<br>•<br>Cost of hire</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark for each (Max 2)<br>Examples include:<br>1<br>Input customer details<br>2<br>Input car details<br>3<br>Input payment details<br>4<br>Create hire / start hire<br>5<br>Return car / end hire<br>6<br>Change / check car status (hired / available / written-off)<br>7<br>Cancel hire<br>8<br>Process payment / calculate hire cost</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -864,9 +771,13 @@ ENDIF
     <textarea class="q-textarea" data-qid="9618_w22_22_Q4" placeholder="Nhập bài làm của bạn cho 9618_w22_22_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark per point:<br>1<br>Input UserID and use of GetAverage()and assignment<br>2<br>Initialisation of Total to zero and Index to 4<br>3<br>Conditional loop with Index from 4 to 6<br>4<br>Assignment of Last from element SameMonth[Index] in a loop<br>5<br>Structure: IF...THEN...ELSE...ENDIF in a loop<br>6<br>Correct assignments and final call to Update()after the loop<br>INPUT UserID<br>Average  GetAverage(UserID)<br>Total  0<br>Index  4<br>WHILE Index &lt; 7 // REPEAT<br>Last  SameMonth[Index]<br>IF Average &gt; Last THEN<br>Total  Total + Average<br>ELSE<br>Total  Total + Last<br>ENDIF<br>Index  Index + 1<br>ENDWHILE // UNTIL Index = 7<br>CALL Update(UserID, Total)<br>Alternative solution using FOR loop:<br>One mark per point FOR loop solution:<br>1<br>Input UserID and use of GetAverage()and assignment<br>2<br>Initialisation of Total to zero<br>3<br>loop Index from 4 to 6<br>4<br>Assignment of Last from array SameMonth in a loop<br>5<br>Comparison IF...THEN...ELSE...ENDIF in a loop<br>6<br>Appropriate assignments in a loop AND final call to Update()after<br>the loop<br>INPUT UserID<br>Average  GetAverage(UserID)<br>Total  0<br>FOR Index  4 TO 6<br>Last  SameMonth[Index]<br>IF Average &gt; Last THEN<br>Total  Total + Average<br>ELSE<br>Total  Total + Last<br>ENDIF<br>NEXT Index<br>CALL Update(UserID, Total)</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">Pre-condition (loop) / count-controlled (loop)</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -926,9 +837,13 @@ ENDIF
     <textarea class="q-textarea" data-qid="9618_w22_22_Q5" placeholder="Nhập bài làm của bạn cho 9618_w22_22_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5</td><td class="ms-ans">One mark per IF...THEN...ENDIF clause:<br>1  IF A AND B AND C THEN<br>CALL Sub1()<br>ENDIF<br>2  IF (A AND B) AND NOT C THEN<br>CALL Sub2()<br>ENDIF<br>3  IF (NOT A) AND (NOT C) THEN<br>CALL Sub3()<br>ENDIF<br>4  IF (NOT A) AND C THEN<br>CALL Sub4()<br>ENDIF</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -964,9 +879,13 @@ ENDIF
     <textarea class="q-textarea" data-qid="9618_w22_23_Q2" placeholder="Nhập bài làm của bạn cho 9618_w22_23_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2</td><td class="ms-ans">One mark for name and two marks for use (Max 3 in total):<br>Examples include:<br>Module: SelectCharity()<br>Use: Allows the user to choose a particular charity<br>Module: SpecifyAmountAndType()<br>Use: Allows the user to specify a single or regular payment<br>Module: MakePayment()<br>Use: Make payment to the charity<br>Module: ValidatePayment()<br>Use: Validate payment details (by accessing bank computer)<br>Module: AddBankAccountDetails() / AddPaymentDetails()<br>Use: Allows the user to add bank account information that donation to be<br>taken from<br>Module: AddDonorDetails()<br>Use: Allows user to add details such as name and contact details</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -998,9 +917,13 @@ ENDIF
     <textarea class="q-textarea" data-qid="9618_w22_23_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_23_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3</td><td class="ms-ans">One mark per point, for example:<br>1<br>Declare two (REAL)variables for the two sum values AND initialise both<br>to zero<br>2<br>Prompt AND Input a number<br>3<br>If number greater than zero add to positive sum and If number less<br>than zero add to negative sum<br>4<br>Repeat from step 2 if number not zero<br>5<br>After loop the Output SumPos and SumNeg</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -1080,9 +1003,13 @@ ENDIF
     <textarea class="q-textarea" data-qid="9618_s21_22_Q2" placeholder="Nhập bài làm của bạn cho 9618_s21_22_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–5 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)(i)</td><td class="ms-ans">The number of transitions that result in a different state<br>3<br>The number of transitions with associated outputs<br>2<br>The label that should replace ‘X’<br>Start<br>The final or halting state<br>S3<br>One mark per row</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(a)(ii)</td><td class="ms-ans">Number of outputs: 1<br>Current state: S2</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">Answers include:<br>•<br>User ID / Username<br>•<br>Book ID<br>•<br>Date of loan / return date<br>One mark for 1 correct<br>Two marks for all 3 correct<br>Note: Max 2 marks</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">Many examples but must be data that is NOT required for a loan, but which<br>COULD be required somewhere by the library system.<br>Note: must be data relating to users, books or loans<br>Answers include:<br>•<br>Users name / address / phone number / DOB<br>•<br>Book title / author / publisher / library rack number / ISBN number /<br>price<br>•<br>Date of loan / return date (if not already given in part (i))<br>•<br>The length of the loan (assumed to be the same for all books)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(b)(iii)</td><td class="ms-ans">Many examples including:<br>•<br>Create loan / borrow book<br>•<br>Return book<br>•<br>Send letter / email / contact a user ref an overdue book<br>•<br>View the loan history for a given book<br>•<br>View the loan history for a given user<br>One mark for each<br>Note: Max 2 marks</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1110,9 +1037,13 @@ ENDIF
     <textarea class="q-textarea" data-qid="9618_s21_22_Q4" placeholder="Nhập bài làm của bạn cho 9618_s21_22_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">Marks awarded for a description of each of the following steps of the<br>algorithm:<br>1<br>Reference variables for Count of students and Total marks<br>2<br>Loop through all students (Count)<br>3<br>Input individual mark (in loop)<br>4<br>Compare mark with threshold / boundary values to determine grade<br>(in loop)<br>5<br>Output the grade for a student (in loop)<br>6<br>Maintain a Total (and Count if required) (in loop)<br>7<br>Calculate average by dividing Total by Count and Output (after loop)<br>Note: Max 6 marks</td><td class="ms-mk">6</td></tr></tbody></table></div>
   </div>
@@ -1189,9 +1120,13 @@ ENDIF
     <textarea class="q-textarea" data-qid="9618_w21_22_Q1" placeholder="Nhập bài làm của bạn cho 9618_w21_22_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">The process involves:<br>1<br>Breaking down a problem / task into sub problems / steps / smaller parts<br>2<br>In order to explain / understand // easier to solve the problem<br>3<br>Leading to the concept of program modules // assigning problem parts to<br>teams<br>Max 2</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">The number of dimensions of ThisArray<br>1<br>The technical terms for minimum and<br>Lower bound, upper bound<br>maximum values that variable n may take<br>The technical term for the variable n in the<br>Index / Subscript<br>pseudocode expression.<br>One mark per row</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">Expression<br>Evaluates to<br>ASC(&#x27;C&#x27;)<br>67<br>2 * STR_TO_NUM (&quot;27&quot;)<br>54<br>INT(27 / 2)<br>13<br>&quot;Sub&quot; &amp; MID(&quot;Abstraction&quot; , 4 , 5)<br>&quot;Subtract&quot;<br>One mark per row<br>Function names must be exactly as shown</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(d)</td><td class="ms-ans">Expression<br>Evaluates to<br>FALSE<br>PressureOK AND HiFlow<br>TRUE<br>PumpOn OR PressureOK<br>TRUE<br>NOT PumpOn OR (PressureOK AND NOT HiFlow)<br>FALSE<br>NOT (PumpOn OR PressureOK) AND NOT HiFlow<br>1 mark for any two rows correct<br>2 marks for all rows correct.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1249,6 +1184,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

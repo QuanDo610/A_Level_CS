@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -241,9 +104,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_11_Q1" placeholder="Nhập bài làm của bạn cho 9618_s26_11_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 12 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">1 mark for each correct value<br>4 Correct answers only<br>Character<br>Denary<br>Binary<br>Hexadecimal<br>҉<br>489<br>0001 1110 1001<br>1E9<br>@<br>64<br>0100 0000<br>40<br>Ώ<br>911<br>0011 1000 1111<br>38F<br>ᗖ<br>5590<br>0001 0101 1101 0110<br>15D6</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">1 mark for the identification<br>3 Accept extended ASCII, or<br>any other valid character<br>•<br>set.<br>ASCII<br>1 mark for each difference to max 2<br>•<br>There are fewer bits per character // ASCII has 7/8 bits per character, UNICODE has<br>many more<br>•<br>Fewer different characters can be represented // ASCII only represents the Latin<br>English Language BOD<br>alphabet<br>•<br>ASCII Cannot be expanded indefinitely</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">107<br>1 Correct answer only</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark for correct working<br>2 No marks for converting to<br>•<br>denary and back<br>showing/working binary subtraction<br>Method 1:<br>1 mark for correct answer<br>Direct subtraction<br>Needs to show the carries<br>•<br>0100 1101<br>for the working mark<br>Method 1: Change +30 to -30 and add<br>Method 2: Direct Subtraction<br>Method 2:<br>Change +30 to –30 and<br>30 in binary:   0001 1110<br>0110 1011<br>add<br>–0001 1110<br>Needs to show the<br>Flip bits:           1110 0001<br>0100 1101<br>conversion and the<br>+0000 0001<br>11 1<br>Carries<br>addition<br>Add the 1:       1110 0010<br>Add –30:         0110 1011<br>1110 0010<br>(1)  0100 1101</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(d)</td><td class="ms-ans">1 mark each<br>2 Do not allow:<br>Decimal uses the digits<br>•<br>0,1,2,3,4,5,6,7,8,9 binary<br>Binary is in powers of 2 whilst decimal is in powers of 10<br>only uses the digits 0 and<br>•<br>Any example of values e.g. Kibibyte is 1024 bytes whilst Kilobyte is 1000 bytes<br>The question asks about<br>binary and denary<br>prefixes<br>MP2: Binary is mebibyte,<br>denary is megabyte is ok,<br>binary is mebibyte, denary<br>is kilobyte is not</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -290,9 +157,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_11_Q5" placeholder="Nhập bài làm của bạn cho 9618_s26_11_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–13 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each point to max 3<br>•<br>The image is made of pixels<br>•<br>Each pixel has one colour<br>•<br>Each colour has a unique binary code<br>•<br>The code for the colour of each pixel is stored in sequence / order</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for each correct term<br>•<br>drawing object<br>•<br>property<br>•<br>drawing list<br>A drawing object is an individual element of an image, for example: a line, a square.<br>A property is an attribute of one part of the image, for example: a line colour, the width of a<br>line.<br>A drawing list is all of the elements that are included in the vector graphic.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">No mark for the choice.<br>3 Justification must match<br>1 mark for each point for a matching justification to max 3<br>the candidate’s choice.  No<br>mix and match.<br>Bitmap image:<br>•<br>Accept any sensible<br>The logo might include something like a photograph<br>justification of their choice<br>•<br>Bitmaps can be more detailed/precise/high quality<br>•<br>which may be more attractive/appealing on documents<br>Accept other examples<br>•<br>Bitmaps can be edited more precisely<br>such as tee shirts for<br>•<br>in case changes need to be made to the logo in future<br>documents in MP3 and<br>MP8<br>Vector graphic:<br>•<br>A logo should be made of simple shapes which are calculated mathematically<br>•<br>A vector graphic logo can be resized without pixelation<br>•<br>so, it could be used on different documents without losing quality<br>•<br>The file size is smaller than a bitmap image<br>•<br>so, the logo will not use excessive file storage if used in many documents</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -345,9 +216,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_12_Q1" placeholder="Nhập bài làm của bạn cho 9618_s26_12_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for a correct tick<br>1 Correct answer only<br>•<br>The smallest element of an image that can be one colour</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for each correct answer<br>2 Accept horizontal and/or vertical for wide<br>and/or high<br>•<br>Image resolution is the number of pixels wide by pixels high that form the<br>Just number of pixels for either or both is<br>image and screen resolution is the number of pixels wide by pixels high<br>NE<br>that can be displayed on a screen.<br>Do not accept bits or characters for pixels<br>•<br>If screen resolution is not as high as image resolution the quality of the<br>image is worsened. // Image resolution can be changed, but screen<br>resolution has a physical limit</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark for a correct answer<br>1 Mark the first answer given<br>For example:<br>Do not accept resolution or colour depth,<br>•<br>they are given in the question<br>File size<br>•<br>File type<br>Do not accept a description of a file<br>•<br>Dimensions of the image // image size<br>header or metadata<br>•<br>Compression type<br>•<br>Data offset – bytes from the beginning of the file to the actual pixel data<br>Accept height and/or width for dimensions<br>BOD</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(d)(i)</td><td class="ms-ans">1 mark for:<br>1 Correct answer only<br>•<br>Two // 2</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(d)(ii)</td><td class="ms-ans">1 mark for each correct point to max 2<br>3 Take care that the answers are<br>compressing pixels not anything else<br>•<br>Run Length Encoding (RLE) can be used<br>Do not accept bits or characters or<br>•<br>A series of consecutive pixels of the same colour // a sequence of the<br>elements etc. for pixels<br>same colour pixel is stored as a single copy of the colour and the number of<br>consecutive occurrences<br>If no reference to the diagram included in<br>the answer, please check the diagram for<br>1 mark for a suitable reference to the given image<br>annotations<br>•<br>RLE: e.g. R2 // W4 // 2R4W // R2W4<br>Guidance</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -379,9 +254,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_12_Q4" placeholder="Nhập bài làm của bạn cho 9618_s26_12_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for:<br>1 Accept appropriate alternative words for<br>measured including ‘sampled’<br>•<br>The sound wave is measured 44100 times each second // 44100 samples<br>Accept 44.1 thousand instead of 44100<br>are taken every second</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark each to max 3<br>3 Must be clear which resolution is being<br>described<br>•<br>The resolution of 2 bytes (16 bits) will have more bits per sample<br>Allow reverse arguments e.g.<br>•<br>… which will result in a larger file size<br>The resolution of 8 bits will have fewer bits<br>•<br>…  but the digital sound will be more accurate to original<br>per sample<br>•<br>… because a greater range/more exact amplitudes can be recorded<br>… which will result in a smaller file size<br>•<br>… with smaller quantisation errors<br>etc.<br>Guidance</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -429,9 +308,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_12_Q5" placeholder="Nhập bài làm của bạn cho 9618_s26_12_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each correctly completed value<br>Binary Coded Decimal<br>denary<br>unsigned binary<br>hexadecimal<br>(BCD)<br>160<br>10100000<br>A0<br>0001 0110 0000<br>289<br>100100001<br>121<br>001010001001<br>2486<br>1001 1011 0110<br>9B6<br>0010010010000110<br>35123<br>1000100100110011<br>8933<br>00110101000100100011</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for each correct answer<br>3 Note: The first answer must be 12 bits<br>and a binary value<br>statement<br>answer<br>Note: The second answer must be in<br>denary.<br>The smallest 12-bit two&#x27;s complement binary<br>1000 0000 0000<br>number<br>The denary value represented by the 8-bit<br>24<br>unsigned binary number 01100010 after a<br>logical right shift of 2 places has been applied.<br>The binary value after a cyclic left shift of 4<br>0101 1001<br>places has been applied to the binary number<br>10010101<br>Guidance</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -494,9 +377,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_13_Q3" placeholder="Nhập bài làm của bạn cho 9618_s26_13_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for:<br>Accept 2 bytes Or any<br>Each sample is stored as a 16-bit binary number // there are 2^16 / 65536 different<br>equivalent.<br>amplitudes that can be recorded</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">1 mark each to max 3<br>•<br>Image is a series of pixels<br>•<br>… where each pixel has one colour<br>•<br>Each colour has a unique binary number<br>•<br>The binary number/code of the colour of each pixel is stored in sequence</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">1 mark for working 1 mark for answer<br>•<br>2048 * 1536 * 2 * 8 / 1024 / 1024<br>•<br>48 MiB</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(c)(i)</td><td class="ms-ans">1 mark each<br>4 Accept RLE for sound but do not<br>max 2 for image and max 2 for sound<br>allow for both parts<br>Image e.g.<br>•<br>Run-length encoding / RLE<br>•<br>Store each colour and the number of times it appears consecutively<br>Sound e.g.<br>•<br>Reduce amplitude values (dynamic range) to only those sounds used in the actual<br>recording …<br>•<br>… reducing sampling resolution without impacting the sound<br>•<br>Record changes in amplitudes instead of each individual amplitude …<br>•<br>…each change requires less bits than a new amplitude</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(c)(ii)</td><td class="ms-ans">1 mark for:<br>Not commercial sites<br>•<br>Storage located on a remote server that anyone can sign up to and use</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)(iii)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Animator can access anywhere that has internet access // animator can work on the<br>animation in different locations as long as they have internet<br>•<br>Animator can access from any device // animator can work on different devices<br>•<br>Animator can give authentication/access to selected people without having to<br>transfer the files/animation individually // Online collaboration with colleagues<br>•<br>Storing data in the cloud reduces the need for large amounts of internal storage on<br>the local devices<br>•<br>The cloud company manages backups etc.<br>•<br>The Animator not responsible for security<br>•<br>More storage capacity readily available if needed</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -558,9 +445,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_13_Q6" placeholder="Nhập bài làm của bạn cho 9618_s26_13_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–13 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for each set of lines from each denary number<br>Denary number<br>Equivalent unsigned value<br>Hexadecimal:<br>121<br>BCD:<br>3120<br>00010101100001010001<br>Binary:<br>289<br>110000110000<br>Hexadecimal:<br>22516<br>57F4<br>Binary:<br>15851<br>11110111101011<br>BCD:<br>0011000100100000</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark for working<br>2 No marks for answer if no<br>1 mark for answer.<br>evidence of using binary<br>addition.<br>1101 0100 1111<br>1111 1100 1111<br>1 1101 0001 1110<br>1111 1  1 111</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">1 mark for correct answer<br>1713</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(d)</td><td class="ms-ans">1 mark for correct answer<br>1 Last answer<br>1000000000000000</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -611,9 +502,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_11_Q2" placeholder="Nhập bài làm của bạn cho 9618_s25_11_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark each to max 4<br>•<br>Video is transmitted continuously<br>•<br>as a series of bits<br>•<br>The video is uploaded to a media server<br>•<br>The users download from the media server<br>•<br>On download, the media server sends the data to a buffer on the user&#x27;s<br>device<br>•<br>buffer is used when there is a difference in speed between transmission<br>and receipt<br>•<br>Buffer stores data from server until recipient can receive it<br>•<br>Recipient views bit stream from the buffer</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">1 mark each to max 4<br>e.g.<br>•<br>Video is data-intensive<br>•<br>The file size needs reducing in order to<br>•<br>reduce the amount of bandwidth used<br>•<br>and reduce buffering<br>•<br>This means people are not behind in the conversation<br>•<br>and people with lower bandwidth can still take part</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">No mark for choice but lossy is most appropriate<br>1 mark each to max 3<br>e.g.<br>•<br>Reduces file size more than lossless<br>•<br>so significantly less bandwidth / data is needed<br>•<br>so buffering is reduced even more than with lossless<br>•<br>Data can be removed which cannot be seen<br>•<br>reducing quality without impacting experience<br>•<br>for example, because resolution of video can be reduced // sample rate of<br>audio can be reduced</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark each<br>modems:<br>•<br>Converts digital data into analogue for transmission down phone lines //<br>Converts analogue data into digital after transmission down phone lines<br>dedicated lines:<br>•<br>Used to provide a direct / private connection which therefore provides<br>faster transmission</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -673,9 +568,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_11_Q3" placeholder="Nhập bài làm của bạn cho 9618_s25_11_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each correct answer<br>Statement<br>The term for the smallest element that<br>pixel<br>makes up an image.<br>256 // 28<br>The largest number of different colours that<br>can be represented with a bit depth of 8 bits.<br>The term for the dots per inch (dpi) when an<br>Screen resolution<br>image is displayed.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">1 mark each to max 2<br>•<br>A wider range of characters can be represented<br>•<br>so characters from more languages can be represented<br>•<br>and symbols such as emojis can be used</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">1 mark for:<br>10,094</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)(iii)</td><td class="ms-ans">1 mark for:<br>8,512</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -721,9 +620,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_12_Q2" placeholder="Nhập bài làm của bạn cho 9618_s25_12_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for:<br>0010 0010 1110<br>1 mark for:<br>22E</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">1 mark for:<br>-30</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">1 mark for smallest, 1 mark for largest<br>Smallest: 1000 0000<br>Largest: 0111 1111</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark for application and 1 mark for corresponding justification<br>e.g.<br>•<br>an application that performs financial / banking calculations<br>•<br>because financial transactions use only two decimal places and must be<br>accurate, no accumulating / rounding errors and it is difficult to represent<br>decimal values exactly in normal binary.<br>Or<br>•<br>electronic displays<br>•<br>because visual displays only need to show individual digits<br>•<br>because conversion between denary and BCD is straightforward<br>Or<br>•<br>The storage of the date and time in the BIOS of a PC<br>•<br>because conversion between denary and BCD is more straightforward<br>Or<br>•<br>Barcode systems<br>•<br>because conversion between denary and BCD can be accurately<br>completed</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -799,9 +702,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_13_Q1" placeholder="Nhập bài làm của bạn cho 9618_s25_13_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">1 mark for correct working:<br>e.g.<br>2000000 * 16 / (8 * 1000 * 1000)<br>1 mark for answer:<br>4MB</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">1 mark each<br>Image:<br>•<br>There will be fewer shades of colour available<br>•<br>so the image does not match the original as detail is lost<br>Image file:<br>•<br>Fewer bits are used to store each pixel<br>•<br>so less data is stored, therefore the file size is reduced</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for each correct term:<br>Description<br>Sound term<br>the number of times the amplitude is measured<br>Sampling rate<br>per time interval<br>the number of bits used to store each<br>Sampling resolution<br>amplitude measurement<br>the type of sound wave before it is recorded by<br>Analogue<br>a computer</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">1 mark each to max 2<br>•<br>8 / 16 / 32 / bits per character<br>•<br>Represents 28 / 216 / etc. characters<br>•<br>Represents every language and other characters such as emojis</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans">1 mark for each correctly completed space<br>Character<br>Denary<br>8–bit Binary<br>Hexadecimal<br>!<br>33<br>0010 0001<br>21<br>L<br>76<br>0100 1100<br>4C<br>ü<br>252<br>1111 1100<br>FC</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -846,9 +753,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_13_Q7" placeholder="Nhập bài làm của bạn cho 9618_s25_13_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 17–20 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)(i)</td><td class="ms-ans">1 mark for<br>0010 1000</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(a)(ii)</td><td class="ms-ans">1 mark for<br>1111 0011</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark for<br>1  1   1  1  0  1  0  1<br>+1 11 01 11 1  0  0  01 1<br>(1) 1  0   1  0  0  1  1  0<br>Answer: (1) 1010 0110</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark for showing binary subtraction (any method)<br>Direct subtraction:<br>0  1  1 10 10 11 10  0<br>-0  0  01 11 11 11 1  0<br>0  1  0   0  0  1  1  0<br>Adding the two’s complement:<br>0  1   1  0  0  1  0  0<br>+1 11 11 1  0  0  0  1  0<br>(1) 0  1  0  0  0  1  1  0<br>1 mark for answer 0100 0110</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -900,9 +811,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_11_Q1" placeholder="Nhập bài làm của bạn cho 9618_w25_11_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">B3A</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">0001 0000 1000</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(a)(iii)</td><td class="ms-ans">1 mark for the working<br>1 mark for the correct denary value<br>Working:<br>Method 1:<br>1111 1011 1100<br>Flip the bits   0000 0100 0011<br>Add 1<br>0000 0000 0001 +<br>0000 0100 0100<br>Method 2:<br>-2048 + 1024 + 512 + 256 + 128 + 32 + 16 + 8 + 4<br>// -128 + 32 + 16 + 8 + 4<br>Denary value:<br>-68</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">(1) 00101011</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>An overflow error occurs<br>•<br>The answer cannot be represented in the number of bits available // The<br>answer is larger than the maximum positive number that can be stored in<br>the register // The answer is smaller than the most negative number that<br>can be stored in the register</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -985,9 +900,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_12_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_12_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for correct answer<br>Type of compression: lossy<br>Justification: There will be fewer samples per second, so data will be<br>permanently lost<br>// There will be fewer samples per second, so the original sound cannot be re-<br>created</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark for correct words in the correct order<br>Binary Value<br>0011 1000<br>0011 1100<br>0011 1110<br>Word<br>Science<br>is<br>Amazing!</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(c)(i)</td><td class="ms-ans">1 mark for correct answer<br>parity<br>bit<br>↓<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(c)(ii)</td><td class="ms-ans">1 mark for correct answer<br>parity<br>bit<br>↓<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>0<br>parity byte→<br>1<br>0<br>1<br>0<br>0<br>0<br>0<br>0<br>[1]</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(d)</td><td class="ms-ans">1 mark for the working<br>1 mark for the correct answer<br>Working:<br>(1000 * 2000 * 16) / (8 * 1000 * 1000)<br>// (1000 * 2000 * 2 / (1000 * 1000)<br>Answer: 4 megabytes</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1029,9 +948,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_12_Q7" placeholder="Nhập bài làm của bạn cho 9618_w25_12_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–13 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for the correct answer<br>1100 0000</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark for the correct answer<br>8 // 16 // 32 // 64</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)(i)</td><td class="ms-ans">1 mark for the correct answer<br>0001 0000 0100</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)(ii)</td><td class="ms-ans">1 mark for the correct answer<br>68</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1086,9 +1009,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_13_Q1" placeholder="Nhập bài làm của bạn cho 9618_w25_13_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for each correctly connected change box, max 3 marks<br>the file size gets<br>bigger<br>increase the duration<br>of the recording<br>no change in the file<br>size<br>the file size gets<br>smaller<br>increase the sampling<br>rate<br>the accuracy of the<br>sound file improves<br>no change to the<br>accuracy of the sound<br>file<br>decrease the<br>sampling resolution<br>the accuracy of the<br>sound file worsens</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>Each character has a unique code<br>•<br>Each character in the text is replaced sequentially / in order by its code</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>ASCII uses 7 / 8 bits Unicode can use many more / up to 32 bits<br>•<br>Unicode can represent a wider range of characters including different<br>languages</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1118,9 +1045,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_11_Q7" placeholder="Nhập bài làm của bạn cho 9618_s24_11_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 15–16 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7</td><td class="ms-ans">1 mark each:<br>•<br>Working – carried values clearly indicted<br>•<br>Correct answer 0001 1000<br>•<br>Overflow clearly indicated as overflow<br>Example:<br>1 0 0 1 1 1 1 0<br>0 1 1 0 0 0 0 1<br>+    0 0 0 1 1 0 0 1<br>(1) 0 0 0 1 1 0 0 0<br>1 1 1 1 1 1 1........................(carries)</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1166,9 +1097,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_12_Q7" placeholder="Nhập bài làm của bạn cho 9618_s24_12_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–15 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for:<br>3300 kibibytes</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark each:<br>•<br>Converting 100 to binary 0110 0100 and 10 to binary 0000 1010<br>•<br>Subtraction method - converting 10 to – 10 and adding // direct<br>subtraction …<br>•<br>… correct answer 0101 1010<br>Method 1: Converting to -10 and adding:<br>Binary for +10 is 0000 1010<br>Binary for –10 is 1111 0110<br>Binary for 100 is 0110 0100<br>100 + (-10):<br>0 1 1 0 0 1 0 0<br>+1 1 1 1 0 1 1 0<br>(1) 0 1 0 1 1 0 1 0<br>Carries: 1 1 0 0 1 0 0 0<br>Method 2: Direct Subtraction<br>Borrows:<br>0 0 0 1 1 0 1 0<br>0 1 1 0 0 1 0 0<br>– 0 0 0 0 1 0 1 0<br>0 1 0 1 1 0 1 0</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark for working:<br>1100 0000 1111 // 2048 + 1024 + 8 + 4 + 2 + 1<br>// (12 * 162) + 15 // (12 * 16 * 16) + 15 // 3072 + 15<br>1 mark for correct answer:<br>3087</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1217,9 +1152,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_13_Q1" placeholder="Nhập bài làm của bạn cho 9618_s24_13_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for each correct answer:<br>•<br>binary<br>•<br>3072<br>•<br>denary/decimal<br>•<br>2000<br>A kibibyte has a binary prefix. Three kibibytes is the same as 3072 bytes.<br>A megabyte has a decimal/denary prefix. Two terabytes is the same as 2000<br>gigabytes.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for correct answer:<br>F1</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark for a correct answer:<br>The answer is too long to be represented in the same number of bits as the<br>binary numbers being added</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(d)(i)</td><td class="ms-ans">1 mark for all 3 answers correct:<br>Character set<br>Number of bits<br>ASCII<br>7<br>extended ASCII<br>8<br>Unicode<br>16/32</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(d)(ii)</td><td class="ms-ans">1 mark each:<br>•<br>Each character has a unique binary code<br>•<br>The binary code for each character is stored in sequence</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1271,9 +1210,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_13_Q2" placeholder="Nhập bài làm của bạn cho 9618_s24_13_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for working:<br>•<br>4000 * 3000 * 4<br>1 mark for correct answer:<br>•<br>48MB</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">1 mark each to max 3:<br>•<br>The file takes less storage space on the web server than if lossless<br>compression was used<br>•<br>The file is faster to upload/download to/from the server than if lossless<br>compression was used<br>•<br>The file uses less bandwidth to transmit than if lossless compression was<br>used<br>•<br>The file consumes less data allowance than if lossless compression was<br>used</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">1 mark each:<br>•<br>Identifies consecutive repeating pixels of the same colour<br>•<br>Stores the colour /pattern and the number of times it repeats</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Colour/bit depth<br>•<br>Image resolution</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1323,9 +1266,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_11_Q1" placeholder="Nhập bài làm của bạn cho 9618_w24_11_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for:<br>•<br>A tebibyte = 1024 gibibytes / 1 048 576 kibibytes / 240 bytes whereas a<br>gigabyte = 1000 megabytes / 1 000 000 kilobytes / 109 bytes<br>•<br>Tebi is binary prefix giga is denary prefix</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">1 mark for:<br>C67</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">1 mark for:<br>−1641</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)(iii)</td><td class="ms-ans">1 mark for:<br>573</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark for working 1 mark for answer.<br>Working<br>Using the two’s complement and adding:<br>23 in binary = 00010111 so minus 23 is 11101001<br>0100 1010<br>+ 1110 1001<br>(1)0011 0011<br>Direct subtraction:<br>0100 1010<br>– 0001 0111<br>0011 0011<br>Answer: 0011 0011</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(d)</td><td class="ms-ans">1 mark from:<br>•<br>The answer cannot be represented in the number of bits available<br>•<br>The answer is larger than the maximum positive number that can be<br>stored in the register<br>•<br>The answer is smaller than the most negative number that can be stored<br>in the register</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1374,9 +1321,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_12_Q7" placeholder="Nhập bài làm của bạn cho 9618_w24_12_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)(i)</td><td class="ms-ans">1 mark for each correct definition<br>Colour depth:<br>•<br>the number of bits used to represent a colour // the number of colours that<br>can be represented in an image<br>File header:<br>•<br>stores data about the image file / metadata</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(a)(ii)</td><td class="ms-ans">1 mark for each correct explanation<br>Image quality:<br>•<br>Decreasing resolution means details within the image are lost because<br>there are fewer pixels // Increasing resolution means the image is more<br>detailed because there are more pixels<br>File size:<br>•<br>Decreasing the resolution will decrease the file size because there are<br>fewer pixels therefore less data // Increasing the resolution will increase<br>the file size because there are more pixels therefore more data</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(a)(iii)</td><td class="ms-ans">1 mark for correct method<br>For example:<br>•<br>Run-Length Encoding</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark for each correct definition<br>Property:<br>•<br>an attribute of a drawing object // data about a shape // defines one<br>aspect of the appearance of a drawing object<br>Drawing list:<br>•<br>all the drawing objects/shapes in an image // stores the<br>commands/descriptions / mathematical equations required to draw<br>each object</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1430,9 +1381,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_13_Q6" placeholder="Nhập bài làm của bạn cho 9618_w24_13_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for identification 1 mark for matching description<br>e.g.<br>•<br>ASCII<br>•<br>7/8 bits per character // represents 128/256 characters // represents all<br>characters from Latin alphabet<br>•<br>UNICODE<br>•<br>8/16/32 bits per character // represents 256/65536+ characters //<br>represents all characters in all languages</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">1 mark for:<br>256 // 28</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">1 mark for:<br>Increased file size</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(iii)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>e.g.<br>•<br>The change may not be noticeable // Data removed is usually not noticed<br>by the human eye<br>•<br>… for example, changes in shade/detail<br>•<br>It produces a larger decrease in file size compared to lossless // Lossy<br>decreases file size considerably</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(i)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>Value/magnitude/size of the analogue sound wave is measured a set<br>number of times each second/time / at set intervals<br>•<br>Each sample/reading/measurement is given the binary number and<br>stored in sequence</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(ii)</td><td class="ms-ans">1 mark for each correct point and 1 mark for matching expansion<br>e.g.<br>•<br>Decrease sample rate<br>•<br>… fewer samples/readings/measurements stored per second // fewer bits<br>per second stored<br>•<br>Decrease sample resolution<br>•<br>… fewer bits per sample/reading/measurement // each sample has<br>fewer  bits<br>•<br>Sound outside of set/human hearing range is removed<br>•<br>… fewer measurements are stored / decreases the number of possible<br>binary values so fewer bits are stored</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1467,9 +1422,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_13_Q8" placeholder="Nhập bài làm của bạn cho 9618_w24_13_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 15–16 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark for:<br>Denary value: 8107</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark for each bullet point for the method (max 2)<br>e.g.<br>•<br>Flip each bit then add 1 …<br>•<br>… method of converting the new binary number into denary<br>•<br>Most significant 1 bit is treated as the corresponding negative<br>denary  value …<br>•<br>… add the other positive corresponding denary values<br>1 mark for correct conversion<br>Denary value: −97</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">1 mark each:<br>•<br>A logical shift moves all bits to the right and inserts zeros in the<br>appropriate leftmost bits<br>•<br>An arithmetic shift moves all bits to the right but copies the sign bit into<br>the Most Significant Bit (MSB)</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1532,9 +1491,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_11_Q1" placeholder="Nhập bài làm của bạn cho 9618_s23_11_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for each correct definition<br>Term<br>Definition<br>Drawing list<br>All the drawing objects in an image // a list<br>that stores the commands required to draw<br>each object<br>Pixel<br>The smallest part of the image // one square<br>/ dot of one colour<br>Colour depth<br>The number of bits per pixel // determines<br>the number of colours that can be<br>represented in the image</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">1 mark each<br>Examples:<br>•<br>Confirmation that it is a bitmap // file type<br>•<br>Compression type<br>•<br>Location/offset of data within the file<br>•<br>Dimensions e.g.100  100 pixels</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">1 mark for working;  1 mark for answer<br>•<br>Working: (1500 * 3000 * 8) / 1000 / 1000<br>•<br>Answer: 36 MB</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">1 mark each<br>Examples:<br>•<br>The customers will be able to download the photographs in less time<br>•<br>…and they will take less of the customer&#x27;s bandwidth<br>•<br>The photographs will take up less space on the customer&#x27;s storage<br>medium<br>•<br>…therefore the customers can store more images<br>•<br>…and will have more space for other files</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans">1 mark each to max 2 for explanation; 1 mark for an image related example<br>•<br>RLE stores a colour and the number of times it occurs consecutively<br>•<br>An image may not have many sequences of the same colour<br>•<br>It would need to store each colour and then the count/number 1 which<br>adds data<br>Example:<br>•<br>Red-Green-Blue would become Red 1 Green 1 Blue 1</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1602,9 +1565,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_11_Q3" placeholder="Nhập bài làm của bạn cho 9618_s23_11_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark each to max 4<br>Examples:<br>•<br>Installs device drivers<br>•<br>… to allow communication between peripherals and computer<br>•<br>Sends data and receives data to and from peripherals<br>•<br>… such as to an output device and from an input device/by example<br>•<br>Handles buffers for transfer of data<br>•<br>… to ensure smooth transfer between devices that transmit and receive<br>at different speeds<br>•<br>Manages interrupts / signals from the device</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Memory management<br>•<br>File management<br>•<br>Security management<br>•<br>Process management<br>•<br>Error checking and recovery</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark each to max 3<br>•<br>Rearranges blocks of individual files (on the HDD) so they are<br>contiguous // moves the free space together<br>•<br>Accessing each file is faster<br>•<br>…because there is no need to search for the next fragment / block of<br>the file<br>•<br>…so less head movement is needed</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(d)(i)</td><td class="ms-ans">1 mark from<br>•<br>Kibibyte is 1024 bytes and kilobyte is 1000 bytes<br>•<br>Kibibyte is binary prefix and kilobyte is denary prefix</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(d)(ii)</td><td class="ms-ans">1001 0110 0100</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(d)(iii)</td><td class="ms-ans">F2</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(d)(iv)</td><td class="ms-ans">Smallest: 10000000<br>Largest: 01111111</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(d)(v)</td><td class="ms-ans">1 mark for working<br>1 mark for answer<br>1 0 1 1 0 0 0 0<br>+ 0 0 0 1 1 0 1 1<br>1 1 0 0 1 0 1 1<br>1 1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(d)(vi)</td><td class="ms-ans">00011001</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1649,9 +1616,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_12_Q4" placeholder="Nhập bài làm của bạn cho 9618_s23_12_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">216 // 65536</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for working; 1 mark for answer<br>•<br>Working: +120 = 0111 1000<br>•<br>Answer: 1000 0111</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">1 mark for working; 1 mark for answer<br>•<br>Working: A04 = (10 * 162) + 4<br>// A04 = (10 * 256) + 4<br>// A04 = 1010 0000 0100<br>•<br>Answer: 2564</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">0011 1100</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1703,9 +1674,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_13_Q3" placeholder="Nhập bài làm của bạn cho 9618_s23_13_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–7 • 15 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each term<br>•<br>Resistive<br>•<br>Circuit<br>•<br>Capacitive<br>•<br>Change<br>•<br>Coordinates<br>A resistive touchscreen has two layers.  When the user touches the screen,<br>the layers touch and a circuit is completed.<br>A capacitive touchscreen has several layers.  When the top layer is<br>touched there is a change/increase/decrease in the electric current.<br>A microprocessor identifies the coordinates of the touch.</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark each to max 3<br>Examples:<br>•<br>Scans the scene in real time<br>•<br>Identifies if there are faces in the image<br>•<br>Uses facial recognition<br>•<br>... uses image recognition<br>•<br>... takes each frame individually<br>•<br>... analyses the pixels<br>•<br>... stores pattern for a face<br>•<br>... looks for patterns that match/come close to the pattern for a face<br>•<br>Camera focuses on the pattern identified</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(c)(i)</td><td class="ms-ans">1 mark each<br>•<br>The amplitude is recorded a set number of times a second<br>•<br>Each (instance of an) amplitude is given a corresponding binary<br>number<br>•<br>The binary number (of each amplitude) is saved in sequence</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(c)(ii)</td><td class="ms-ans">1 mark each; max 2 for rate and max 2 for resolution<br>Sampling rate<br>•<br>There are smaller &#x27;gaps&#x27; in the sound wave // sound is recorded more<br>often<br>•<br>Digital waveform is closer to the analogue waveform<br>•<br>The quantisation errors are smaller<br>Sampling resolution<br>•<br>There are more bits per sample // a wider range of amplitudes can be<br>stored<br>•<br>Each binary amplitude/note (in the digital recording) is closer to the<br>analogue amplitude/note<br>•<br>Digital waveform is closer to the analogue waveform<br>•<br>The quantisation errors are smaller</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1751,9 +1726,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_11_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_11_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">2 marks for all 3 lines correct<br>1 mark for 1 line correct<br>Description<br>Term<br>a component created<br>drawing list<br>using a formula<br>defines one characteristic<br>drawing object<br>of a component<br>data required to create all<br>property<br>components in the<br>graphic</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for the definition<br>•<br>The number of bits used to represent each colour<br>1 mark for each bullet point for the explanation<br>•<br>Increase in bit depth means the image has a greater range of colours //<br>Decrease in bit depth means the image has a smaller range of colours<br>•<br>Increase in bit depth makes the image closer to the original / more<br>realistic // Decrease in bit depth makes the image less like the original /<br>less realistic</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>Reduced bandwidth usage when transmitting the message<br>•<br>Reduced transmission time from email client to email server<br>•<br>Reduced storage space on the email<br>•<br>Email accounts often have a maximum size for an attachment</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1799,9 +1778,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_12_Q3" placeholder="Nhập bài làm của bạn cho 9618_w23_12_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–7 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for:<br>Either<br>•<br>kibibyte = 1,024 bytes // 210 bytes and<br>megabyte = 1000 kilobytes //1 000 000 bytes // 103 kilobytes // 106 bytes<br>Or<br>•<br>kibi is binary prefix and mega is denary prefix</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">1111 0011 1100</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">865</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)(iii)</td><td class="ms-ans">470</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark for a correct application<br>1 mark for a corresponding justification<br>•<br>An application that performs financial / banking calculations<br>•<br>... because it is difficult to represent decimal values exactly in normal<br>binary and financial transactions use only two decimal places and must<br>be accurate, no accumulating errors<br>Or<br>•<br>Electronic displays, e.g. calculators, digital clocks<br>•<br>... because visual displays only need to show individual digits<br>•<br>... because conversion between denary and BCD is easier<br>Or<br>•<br>The storage of the date and time in the BIOS of a PC<br>•<br>... because conversion with denary is easier</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1841,9 +1824,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_12_Q6" placeholder="Nhập bài làm của bạn cho 9618_w23_12_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>Lossy compression (ticked)<br>•<br>Loss of quality will not be noticed<br>•<br>Needs to be viewed in real time so less bandwidth needed if file size<br>smaller<br>•<br>Smaller file sizes will reduce buffering so the video will play more<br>smoothly<br>•<br>Viewers may watch on different devices, so may not need high quality<br>resolution<br>Lossless compression (ticked)<br>•<br>Original recording may not have been made in high resolution<br>•<br>Could be streaming to high bandwidth devices<br>•<br>The reduction in the file size is sufficient for the receiving device<br>•<br>Viewers do not want any loss of quality</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>Increase sampling resolution<br>•<br>… the number of bits used for each sample is increased<br>•<br>… there will be more values available to represent each sample // more<br>amplitudes can be represented<br>•<br>... each binary amplitude/note in the digital recording is closer to the<br>analogue amplitude/note<br>•<br>… quantisation errors are reduced<br>•<br>… the digital soundwave is closer to the original analogue soundwave<br>Decrease sampling resolution<br>•<br>… the number of bits used for each sample is decreased<br>•<br>… there will be fewer values available to represent each sample // fewer<br>amplitudes can be stored<br>•<br>... each binary amplitude/note in the digital recording is further from the<br>analogue amplitude/note<br>•<br>… quantisation errors are increased<br>•<br>… the digital soundwave is less like the original analogue soundwave</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">1 mark for answer, 1 mark for working<br>Answer: 2.5 mebibytes<br>Working:<br>(2048  1024  10) / (8  1024  1024)</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1882,9 +1869,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_13_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_13_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for:<br>•<br>data values that are continuously changing // variable // any value</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for 1 correct line<br>2 marks for 3 correct lines<br>Description<br>Term<br>the number of samples<br>sampling<br>taken per second<br>taking measurements at<br>sampling rate<br>regular intervals and storing<br>the values<br>the number of bits used to<br>sampling resolution<br>store each sample</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1918,9 +1909,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_13_Q2" placeholder="Nhập bài làm của bạn cho 9618_w23_13_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>more pixels can be stored / are available<br>•<br>the image is sharper / less pixelated</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark for answer. 1 mark for working<br>Answer: 4096 kibibytes<br>Working:<br>File size = (2048  1024  16) / (8  1024)</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1981,9 +1976,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_11_Q1" placeholder="Nhập bài làm của bạn cho 9618_w22_11_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">39</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">27<br>−25</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(a)(iii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for working, 1 mark for answer (0011 1110)<br>Working using borrowing:<br>1<br>10<br>10<br>1<br>0<br>10<br>0<br>0<br>10 10<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>-<br>0<br>0<br>1<br>1<br>1<br>1<br>1<br>0<br>Working using two’s complement:<br>1 0 1 1<br>0 0 1 1<br>1 0 0 0<br>1 0 1 1 +<br>Two’s complement<br>(1) 0 0 1 1<br>1 1 1 0<br>1 1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark for similarity, 2 marks for differences<br>Similarity (max 1):<br>•<br>both can use 8 bits<br>•<br>both represent each character using a unique code<br>•<br>Unicode will contain all the characters that ASCII contains // ASCII is a<br>subset of Unicode<br>Differences (max 2):<br>•<br>Unicode can go up to 32 bits per character whereas ASCII is 7 or 8 bits<br>Unicode can represent a wider range of characters than ASCII<br>•<br>different languages are represented using Unicode, ASCII is only for one<br>language</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(d)(i)</td><td class="ms-ans">the number of samples taken per unit time / per second</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(d)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>increases the number of bits per sample // larger range of values<br>•<br>which means that the file size increases<br>•<br>makes the sound file more accurate //digital waveform closer to original<br>(analogue) waveform<br>•<br>smaller quantisation errors</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2032,9 +2031,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_12_Q2" placeholder="Nhập bài làm của bạn cho 9618_w22_12_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)(i)</td><td class="ms-ans">–106</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(a)(ii)</td><td class="ms-ans">96</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(a)(iii)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>149 decimal<br>•<br>0001 0100 1001</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1101 0010</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -2076,9 +2079,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_12_Q6" placeholder="Nhập bài làm của bạn cho 9618_w22_12_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)(i)</td><td class="ms-ans">1 mark for each method of ensuring authenticity (max 2):<br>•<br>(email) message put through hashing algorithm to produce a digest<br>•<br>Digest encrypted with sender’s private key (to create the digital signature)<br>•<br>the (digital) signature can only be decrypted with matching sender’s<br>public key</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(a)(ii)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>monitors incoming and outgoing packets / traffic<br>•<br>checks against an allow list / deny list of IP addresses // checks against<br>a set of rules for acceptable data / ports etc.<br>•<br>blocks transmissions that do not meet criteria / rules // allows through is<br>satisfies the criteria /rules</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>improves the accuracy of the sound file<br>•<br>... because (digital) waveform more closely resembles the analogue<br>waveform<br>•<br>quantization errors are reduced<br>•<br>increases the amount of detail stored</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>decreases the file size of the sound file<br>•<br>... because fewer bits are used to store each sample</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2143,9 +2150,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_12_Q8" placeholder="Nhập bài làm của bạn cho 9618_w22_12_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 15–16 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark one or two correct row(s). 2 marks for all three correct rows.<br>Increases<br>Decreases<br>No change to<br>Action<br>the file size<br>the file size<br>the file size<br>Change the colour depth of<br>✓<br>the image file to 16 bits per<br>pixel.<br>Change the screen resolution<br>✓<br>to 1366  768 pixels.<br>Change the colour of the<br>✓<br>rectangle from black to red.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark for each bullet point (max 2).<br>For example:<br>•<br>can be enlarged without pixelation / loss of quality<br>•<br>individual components of the image can be edited<br>•<br>generally a smaller file size</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(c)(i)</td><td class="ms-ans">1 mark for each correct underlined part:<br>Uncompressed sound<br>RLE compressed sound<br>EA F1 F1 F2 F2 F2 EA<br>1EA 2F1 3F2 1EA<br>AB AB FF FF 1D 67<br>2AB 2FF 11D 167<br>32 32 80 81 81<br>232 180 281</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(c)(ii)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>all the data is required // no data can be lost<br>•<br>... otherwise text file will be corrupted / not make sense</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2198,9 +2209,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_13_Q1" placeholder="Nhập bài làm của bạn cho 9618_w22_13_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for one or two correct ticks, 2 marks for three correct ticks.<br>Accuracy<br>Accuracy<br>Accuracy<br>Action<br>increases<br>decreases<br>does not<br>change<br>Change the sampling rate from<br>✓<br>40 kHz to 60 kHz.<br>Change the duration of the<br>✓<br>recording from 20 minutes to 40<br>minutes.<br>Change the sampling resolution<br>✓<br>from 24 bits to 16 bits.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for answer; 1 mark for working.<br>Working:<br>= 50KHz * (20  60) * 16 bits<br>Size<br>=   50 000 * 1200 * 16 bits // 50 000 *1200 * 2 bytes<br>= 960 000 000 bits<br>= 120 000 000 bytes<br>= 120 000 kilobytes<br>= 120 megabytes<br>Answer = 120 megabytes</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark for purpose (max 2):<br>Purpose:<br>•<br>to act as temporary storage // to store (downloaded) data<br>•<br>... before it is used by the receiving device<br>•<br>... to allow processes / devices to operate at different speeds //<br>independently of each other<br>1 mark for each example (max 1):<br>Examples:<br>•<br>printer buffer used when data is transferred from a computer to a printer<br>•<br>video buffer when streaming videos<br>•<br>keyboard buffer when performing data entry</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2239,9 +2254,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_13_Q9" placeholder="Nhập bài làm của bạn cho 9618_w22_13_Q9 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 17–18 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)(i)</td><td class="ms-ans">93</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(a)(ii)</td><td class="ms-ans">147</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">1 mark for each correct benefit (max 2)<br>Examples:<br>•<br>straightforward to convert to / from BCD and denary<br>•<br>... so it is less complex to encode and decode for programmers<br>•<br>easier for digital equipment use BCD to display output information<br>•<br>can represent monetary values exactly</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2329,9 +2348,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_11_Q1" placeholder="Nhập bài làm của bạn cho 9618_s21_11_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–5 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">1 mark for each description<br>Pixel:<br>•<br>A single square of one colour<br>•<br>The smallest addressable element in an image<br>File header:<br>•<br>Data about the bitmap image (e.g. number of colours)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">1 mark per bullet point for working, 1 mark for answer<br>Working:<br>•<br>1024 × 512 = 524 288 pixels/bytes<br>•<br>524288 / 1024 / 1024<br>Answer:<br>0.50 mebibytes</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for naming method, 1 mark per description to max 2<br>•<br>Run-length encoding<br>•<br>Replace sequences of the same colour pixel<br>•<br>… with colour code and number of identical pixels</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">252</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Converting 15 to binary 0000 1111<br>•<br>Method for addition<br>•<br>Final answer<br>0010 0011<br>+ 0000 1111<br>0011 0010<br>1  111</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)(iii)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Converting −10 to two&#x27;s complement binary 1111 0110<br>•<br>Adding values<br>•<br>Final answer 0001 1001<br>10 = 0000 1010<br>–10 = 1111 0110<br>0010 0011<br>+ 1111 0110<br>0001 1001<br>11   11</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(d)</td><td class="ms-ans">1 mark per bullet point to max 2<br>•<br>The formal and legal rights to ownership // intellectual property rights<br>•<br>Protects against unauthorised reproduction of work<br>•<br>Provides for legal right of redress</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2374,9 +2397,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_12_Q6" placeholder="Nhập bài làm của bạn cho 9618_s21_12_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–13 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for each correct answer<br>ASCII = 128 // 27<br>Extended ASCII = 256 // 28</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark per bullet point to max 2<br>•<br>Each character has its own unique code<br>•<br>Each character in the word is replaced by its code<br>•<br>The codes are stored in the order in the word</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(i)</td><td class="ms-ans">31</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(c)(ii)</td><td class="ms-ans">53</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -2464,9 +2491,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_13_Q1" placeholder="Nhập bài làm của bạn cho 9618_s21_13_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–5 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">1 mark for each description<br>Pixel:<br>•<br>A single square of one colour<br>•<br>The smallest addressable element in an image<br>File header:<br>•<br>Data about the bitmap image (e.g. number of colours)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">1 mark per bullet point for working, 1 mark for answer<br>Working:<br>•<br>1024 × 512 = 524 288 pixels/bytes<br>•<br>524288 / 1024 / 1024<br>Answer:<br>0.50 mebibytes</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for naming method, 1 mark per description to max 2<br>•<br>Run-length encoding<br>•<br>Replace sequences of the same colour pixel<br>•<br>… with colour code and number of identical pixels</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">252</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Converting 15 to binary 0000 1111<br>•<br>Method for addition<br>•<br>Final answer<br>0010 0011<br>+ 0000 1111<br>0011 0010<br>1  111</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)(iii)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Converting −10 to two&#x27;s complement binary 1111 0110<br>•<br>Adding values<br>•<br>Final answer 0001 1001<br>10 = 0000 1010<br>–10 = 1111 0110<br>0010 0011<br>+ 1111 0110<br>0001 1001<br>11   11</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(d)</td><td class="ms-ans">1 mark per bullet point to max 2<br>•<br>The formal and legal rights to ownership // intellectual property rights<br>•<br>Protects against unauthorised reproduction of work<br>•<br>Provides for legal right of redress</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2522,9 +2553,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_11_Q1" placeholder="Nhập bài làm của bạn cho 9618_w21_11_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for each correct line<br>1 kibibyte<br>8 bits<br>1 gigabyte<br>8000 bits<br>1 byte<br>1000<br>kilobytes<br>1 kilobyte<br>1024<br>mebibytes<br>1 gibibyte<br>8192 bits<br>1 megabyte<br>1 mebibyte</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">1 mark for answer<br>1 mark for working<br>e.g.<br>1010 1010<br>0011 0111<br>1110 0001<br>1 1 1  1 1 1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">The result is a larger number than can be stored in the given number of bits.<br>// The result is greater than 255</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">240</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -2570,9 +2605,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_11_Q7" placeholder="Nhập bài làm của bạn cho 9618_w21_11_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–15 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)(i)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Smaller time gaps between the samples<br>•<br>Makes the digital sound wave more accurate<br>•<br>Smaller quantisation errors</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(a)(ii)</td><td class="ms-ans">1 mark per bullet point<br>•<br>More samples/data are taken/recorded<br>•<br>… so more bits are stored altogether</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Reduces the file size<br>•<br>Faster to transmit/download<br>•<br>Original file is too large for email storage/attachment</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">1 mark per bullet point to max 2<br>e.g.<br>•<br>Reduce amplitude to only the range used<br>•<br>… limited amplitudes mean fewer bits per sample<br>•<br>Run-length-encoding<br>•<br>… Where consecutive sounds are the same record the binary value of the<br>sound and number of times it repeats<br>•<br>Record the changes instead of the actual sounds</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2626,9 +2665,13 @@ for this logo.
     <textarea class="q-textarea" data-qid="9618_w21_12_Q5" placeholder="Nhập bài làm của bạn cho 9618_w21_12_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 12 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each description,1 mark for each valid example<br>Term<br>Description<br>Example from logo<br>data about the shapes<br>e.g.<br>// defines one aspect of the<br>black line // white fill // black fill<br>Property<br>appearance of the drawing<br>//solid (line) // font of letter //<br>object<br>colour of triangle<br>the list of shapes involved in<br>e.g.<br>an image<br>triangle // capital letter R //<br>Drawing<br>// a list that stores the<br>rectangle // line<br>list<br>command/description required<br>to draw each object</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans">1 mark for each bullet point to max 2 for each difference<br>•<br>Bitmap made up of pixels // bitmap is made of colours stored for<br>individual pixels<br>•<br>Vector graphic store a set of instructions about how to draw the shape<br>•<br>When bitmap is enlarged the pixels get bigger and it pixelates<br>•<br>When vector is enlarged it is recalculated and does not pixelate<br>•<br>Bitmap files are usually bigger than vector graphics files because of the<br>need to store data about each pixel<br>•<br>Vector graphics have smaller file size because they contain just the<br>instructions to create the shapes<br>•<br>Bitmap images can be compressed with significant reduction in file size<br>•<br>Vector graphic images do not compress well because of little redundant<br>data</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans">1 mark for each bullet point to max 2 for each method<br>•<br>Reduce bit depth<br>•<br>... reduces the number of bits per colour / pixel which means each pixel<br>has fewer bits<br>•<br>Reduce colour palette // reduce number of colours<br>•<br>... fewer colours mean fewer bits needed to store each colour<br>•<br>Reduce image resolution<br>•<br>... fewer pixels per unit measurement means less binary to store</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -2684,9 +2727,13 @@ for this logo.
     <textarea class="q-textarea" data-qid="9618_w21_13_Q1" placeholder="Nhập bài làm của bạn cho 9618_w21_13_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for each correct line<br>1 kibibyte<br>8 bits<br>1 gigabyte<br>8000 bits<br>1 byte<br>1000<br>kilobytes<br>1 kilobyte<br>1024<br>mebibytes<br>1 gibibyte<br>8192 bits<br>1 megabyte<br>1 mebibyte</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">1 mark for answer<br>1 mark for working<br>e.g.<br>1010 1010<br>0011 0111<br>1110 0001<br>1 1 1  1 1 1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">The result is a larger number than can be stored in the given number of bits.<br>// The result is greater than 255</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">240</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -2732,9 +2779,13 @@ for this logo.
     <textarea class="q-textarea" data-qid="9618_w21_13_Q7" placeholder="Nhập bài làm của bạn cho 9618_w21_13_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–15 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)(i)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Smaller time gaps between the samples<br>•<br>Makes the digital sound wave more accurate<br>•<br>Smaller quantisation errors</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(a)(ii)</td><td class="ms-ans">1 mark per bullet point<br>•<br>More samples/data are taken/recorded<br>•<br>… so more bits are stored altogether</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Reduces the file size<br>•<br>Faster to transmit/download<br>•<br>Original file is too large for email storage/attachment</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">1 mark per bullet point to max 2<br>e.g.<br>•<br>Reduce amplitude to only the range used<br>•<br>… limited amplitudes mean fewer bits per sample<br>•<br>Run-length-encoding<br>•<br>… Where consecutive sounds are the same record the binary value of the<br>sound and number of times it repeats<br>•<br>Record the changes instead of the actual sounds</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2792,6 +2843,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

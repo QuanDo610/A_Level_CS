@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -237,9 +100,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_11_Q2" placeholder="Nhập bài làm của bạn cho 9618_s26_11_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark each to max 2<br>2 Accept human language<br>for HLL in MP2<br>•<br>To convert a high-level language to a low-level language/assembly/machine code<br>MP3: Read is NE<br>•<br>Computers use machine code and programmers use high-level languages<br>•<br>To allow the computer to process the coded statements<br>1 mark for each benefit and 1 mark for an appropriate expansion to max 4 (2  2)</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">For example:<br>•<br>Amend the code or debug in real time<br>•<br>and see the changes immediately instead of having to recompile<br>•<br>Stops as soon as an error is encountered<br>•<br>so the position of the error can be easily seen<br>•<br>Only one error is displayed at a time // no dependent errors generated<br>•<br>individual errors are easier to identify/debug/fix<br>•<br>Incomplete code can be tested/run<br>•<br>so the program does not need to be complete to see if it works/see the output</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark for a correct answer<br>1 Correct answer only<br>Assembler</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(d)</td><td class="ms-ans">1 mark for each correct licence<br>3 Do not accept copyleft for<br>open source<br>Software licence<br>Description<br>Do not accept freeware for<br>open source<br>Shareware<br>The software is released on a trial period. After the trial<br>period ends, a fee may be required to continue using the<br>software.<br>Commercial // proprietary<br>The software is purchased for a fee. There is no access to<br>the source code.<br>Open source initiative //<br>The software is released with the source code. The<br>free software<br>software can be changed and distributed with the changes<br>under the same licence restrictions.</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -285,9 +152,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_12_Q3" placeholder="Nhập bài làm của bạn cho 9618_s25_12_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 12 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark each to max 4<br>e.g.<br>•<br>Uses image recognition // optical character recognition<br>•<br>to analyse a photograph/pixels to identify the location of characters within<br>an image<br>•<br>in order to convert the pattern of pixels into individual characters<br>•<br>Uses natural language<br>•<br>to combine the characters into words<br>•<br>and compare the words to database to identify a match in the language of<br>the writing<br>•<br>it may also predict what is missing / incomplete / from what has been<br>read<br>•<br>then compare the words to a database of the user’s chosen language to<br>find a match and translate<br>•<br>Uses text-to-speech<br>•<br>to generate the audio waveforms corresponding to the words</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark each to max 2<br>e.g.<br>•<br>It can help people with visual impairment to identify which products to<br>purchase<br>•<br>It can help people who cannot understand the language<br>•<br>It can help to overcome learning / reading difficulties</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(c)(i)</td><td class="ms-ans">1 mark each to max 3<br>•<br>The program is usually sold for a fee<br>•<br>Users have no access to source code<br>•<br>It protects the intellectual rights of the programmer / developer<br>•<br>Users cannot legally alter or share the program<br>•<br>There are limitations on the use of the software e.g. number of times it<br>can be installed<br>•<br>Support and maintenance is usually provided e.g. updates, bug fixes etc.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(c)(ii)</td><td class="ms-ans">1 mark each to max 3<br>e.g.<br>•<br>The source code would be accessible therefore it could be changed<br>•<br>which might lead to the program outputting an incorrect response<br>•<br>so people could purchase the wrong item<br>•<br>which might have serious consequences // by example e.g. allergies</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -322,9 +193,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_12_Q2" placeholder="Nhập bài làm của bạn cho 9618_w25_12_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each correct row, max 4 marks<br>Term<br>Description<br>Copyright<br>Gives the holder the legal right of ownership of<br>intellectual property<br>Open Source<br>Software can be freely copied, distributed or<br>(Initiative)<br>adapted<br>Shareware<br>Gives the user a trial period / limited functionality<br>before a payment/sign up may be required<br>Software<br>A (legal) agreement that defines the rights and<br>Licence<br>terms of usage for the software</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>e.g.<br>•<br>to create a safe, respectable and professional working environment for all<br>employees<br>•<br>to ensure that employees understand the expectations<br>•<br>... and the consequences of their actions<br>•<br>to provide a clear outline of what is considered good practice<br>•<br>so there are clear rules to follow in certain situations<br>•<br>to protect the reputation of the organisation // maintain public trust</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -360,9 +235,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_11_Q7" placeholder="Nhập bài làm của bạn cho 9618_w24_11_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–14 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>The user can test/trial the program before purchasing to see whether it<br>meets needs<br>•<br>There is no initial cost<br>•<br>Users who try the software may spread the word so the developer gets<br>more custom<br>•<br>The developer can get feedback to improve the program</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>The owner/developer can earn a fee<br>•<br>Comprehensive support is usually offered so problems can be easily<br>solved<br>•<br>The software is usually well tested so few bugs</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -407,9 +286,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_12_Q5" placeholder="Nhập bài làm của bạn cho 9618_w24_12_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each bullet point max 2 for public max 2 for colleagues<br>e.g.<br>Colleagues:<br>The programmer should:<br>•<br>Treat colleagues fairly and avoid acts of discrimination<br>•<br>Be prepared to accept / offer critique<br>•<br>… so that technical work can be improved<br>•<br>Credit the contributions of colleagues<br>•<br>… so that they feel valued / respected<br>•<br>Help / train colleagues<br>etc.<br>e.g.<br>The public:<br>The programmer should:<br>•<br>Maintain the health, safety and welfare of the public<br>•<br>… so as not to endanger anyone<br>•<br>Be honest / realistic in making claims about the software<br>•<br>… so that public trust is maintained<br>•<br>Maintain the security of the public&#x27;s data<br>etc.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans">Type of software licence<br>1 mark for<br>•<br>Open Source Initiative // Free Software Foundation<br>Reason for choice:<br>1 mark for each bullet point (max 2)<br>•<br>Allows program source code to be examined<br>•<br>… so that the business can adapt/modify the program to meet their needs<br>•<br>Allows the programmer to earn money for the software and updates</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>To identify themselves as the owner/author // To gain formal recognition<br>of ownership<br>•<br>To allow for legal consequences if anyone steals/copies it<br>•<br>To restrict competition</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -452,9 +335,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_13_Q5" placeholder="Nhập bài làm của bạn cho 9618_w24_13_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each correct licence<br>Statement<br>Software Licence<br>A fee is charged for the software. The source code<br>Commercial<br>cannot be accessed. Users do not get a free trial.<br>Users can try the software before buying it. Users<br>Shareware<br>may not be able to access all features during the trial.<br>Software is usually free of charge. Users can access<br>Open Source //<br>the source code and alter the program to their needs.<br>Free software</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>e.g.<br>•<br>The professional ethical body has ethical guidelines to follow<br>•<br>… so clients/other staff know the standards being applied<br>•<br>… so the computer programmer does not have to decide what is ethical<br>it&#x27;s written down<br>•<br>Clients/staff know the computer programmer is reputable<br>•<br>… there may be a test/requirement for entry<br>•<br>… giving recognition of the computer programmer&#x27;s skills/knowledge<br>•<br>The professional ethical body provides help and support<br>•<br>… for example, if the computer programmer needs legal advice<br>•<br>The professional ethical body runs training courses<br>•<br>… to keep the computer programmer&#x27;s skills up to date</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -498,9 +385,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_13_Q5" placeholder="Nhập bài làm của bạn cho 9618_s23_13_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)(i)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Programmer can test sections of the code without every part working /<br>being written<br>•<br>Programmer can debug in real time<br>•<br>… so that errors can be fixed and the program continued from that point<br>•<br>The effect of any changes made by the programmer can be seen<br>immediately<br>•<br>To avoid dependent errors</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(a)(ii)</td><td class="ms-ans">1 mark each to max 3<br>•<br>The compiler produces an executable file<br>•<br>... so the user cannot access / edit / sell the code<br>•<br>... and users do not need the translator to run the game<br>•<br>The game can be compiled for different hardware specifications<br>•<br>... and then used to generate more income for the programmer<br>•<br>The program can be tested multiple times without having to retranslate<br>each time</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for appropriate licence; 1 mark for each point to max 3<br>•<br>Commercial software licence<br>•<br>User has to pay for the product so the programmer can gain an income<br>•<br>Enables the program to be copyrighted<br>•<br>... so the user cannot legally edit the program // the programmer retains<br>control over product<br>•<br>… and can take legal action against people who attempt to illegally<br>copy it /sell it on<br>•<br>Shareware licence<br>•<br>Enables the program to be copyrighted<br>•<br>The user cannot legally edit the program so the developer retains<br>control over product<br>•<br>User can try the program for free and then pay for the full game which<br>allows the programmer to gain an income<br>•<br>so more people can experience it and therefore be more likely to buy it</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -531,9 +422,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_13_Q6" placeholder="Nhập bài làm của bạn cho 9618_w23_13_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–10 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for each bullet point (max 2).<br>•<br>Users are able to trial the program and may offer the programmer<br>constructive feedback<br>•<br>More people might try the program because the trial is free of charge<br>•<br>Allows bugs to be found and corrected on a wide range of computer<br>system configurations improving the programmer’s original program<br>•<br>Users that find the trial useful will buy the program so programmer gets<br>income<br>•<br>Allows the program to be copyrighted and so protects the programmer’s<br>intellectual property rights // no illegal modification allowed</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark for each bullet point (max 4).<br>•<br>The programmer has ethical guidelines to follow<br>•<br>…so purchasers of programs know the standards being applied<br>•<br>…so programmer does not have to decide what is ethical or not<br>•<br>Clients know programmer is reputable<br>•<br>…recognition of programmer’s skills/knowledge<br>•<br>There may be an entry requirement / exam<br>•<br>… so clients know that the programmer is competent<br>•<br>Professional ethical body provides help and support<br>•<br>Such as legal advice // by appropriate example<br>•<br>Enables programmer to attend the ethical body’s training courses<br>•<br>…to keep skills up to date // to develop skills</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -569,9 +464,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_13_Q8" placeholder="Nhập bài làm của bạn cho 9618_w22_13_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 16–17 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)(i)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>to allow users to customise the code<br>•<br>to allow errors to be reported / identified / fixed by users<br>•<br>to allow additional features to be added to the code<br>•<br>to allow for collaboration</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(a)(ii)</td><td class="ms-ans">1 mark for each correct point (max 2)<br>Example:<br>•<br>enables the program to be copyrighted<br>•<br>prevents illegal changes to the program / protects the source code<br>•<br>prevents illegal copies of the program being made<br>•<br>a fee can be charged for the program</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark for a correct economic impact and 1 mark for corresponding<br>description<br>Example:<br>•<br>reduce costs to the garage<br>•<br>... because less time taken for diagnosis<br>•<br>increase profits for the garage<br>•<br>... as technicians spend more time repairing, so completing more jobs in a<br>day<br>•<br>decrease costs passed to customer<br>•<br>... so garage may gain customers<br>•<br>profit margins can be reduced<br>•<br>... because program may be expensive to buy / maintain / update</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -619,9 +518,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_12_Q2" placeholder="Nhập bài làm của bạn cho 9618_s21_12_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark per bullet point to max 2<br>•<br>To make sure the team members feel valued<br>•<br>To get the best work out of the team<br>•<br>To enable them to work well together<br>•<br>To enable them to create the best product for the client</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark per bullet point to max 3<br>•<br>The rules / past moves / decision making algorithms of the game will be<br>stored<br>•<br>The AI program is trained, by playing many times<br>•<br>AI will look (ahead) at possible moves<br>•<br>... and/or analyse the pattern of past choices<br>•<br>… and choose the move most likely to be successful<br>•<br>Computer could learn how to improve // learn from previous mistakes<br>•<br>… by storing the positive/negative result of choices<br>•<br>... and changing its future choices</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark for each correct column<br>Free<br>Open<br>Shareware Commercial<br>Statement<br>Software<br>Source<br>Software<br>Foundation<br>Initiative<br>The user can edit<br><br><br>the source code<br>The user must<br>always pay before<br><br>being able to use<br>the software<br>The user can<br><br><br><br>redistribute the<br>software<br>The user always<br><br>gets a trial period</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -679,6 +582,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

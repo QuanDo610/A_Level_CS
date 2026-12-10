@@ -127,12 +127,10 @@ labs = [
     {"cat": "sim", "paper": "P2", "tag": "Structure Charts", "title": "Structure Charts Master Guide & Vector Visualizer", "desc": "Chuẩn hóa 5 ký hiệu Structure Chart (Open/Solid Circle, Selection diamond, Loop arc) và chuyển đổi sang code.", "href": url_for("practice/Cambridge_9618_Structure_Charts_Master_Guide.html"), "format": "Interactive Sim"},
     {"cat": "sim", "paper": "P2", "tag": "Pseudocode vs Python", "title": "Pseudocode Master Syntax Guide & Live Drills", "desc": "Đối chiếu song song cú pháp Cambridge Pseudocode và Python, phân tích bẫy cú pháp và bài tập tương tác.", "href": url_for("practice/Cambridge_9618_Pseudocode_Master_Syntax_Guide.html"), "format": "Interactive Lab"},
 
-    # Homework & Targeted Drills (5)
-    {"cat": "homework", "paper": "P4", "tag": "Paper 4 • 29 Đề", "title": "Kho Đề Code Python Paper 4 (29 Đề • 87 Câu 2021–2026)", "desc": "Toàn bộ 29 đề thi lập trình Python Cambridge 9618 Paper 4 (87 câu OOP, ADTs, Recursion, Files, Search/Sort) kèm editor viết code và 100% đáp án Python Mark Scheme.", "href": url_for("python/paper4_practice_bank.html"), "format": "Paper 4 Practical"},
-    {"cat": "homework", "paper": "P4", "tag": "SGK Ch 14–27", "title": "Bài Tập Code Python Theo SGK (44 Mục Ch 14–27)", "desc": "Toàn bộ 44 bài thực hành & Exam-style Questions lập trình Python trích từ SGK Hodder (Ch 14, 23, 24, 26, 27) kèm link PDF SGK, Review & IDE trực tiếp.", "href": url_for("python/textbook_python_tasks.html"), "format": "Textbook Coding"},
+    # Homework & Targeted Drills (3)
+    {"cat": "homework", "paper": "P4", "tag": "Skill Hub (P4•SQL•Pseudo)", "title": "Trung Tâm Luyện Skill Code (87 Python P4 • 44 SGK • 27 SQL • 188 Pseudo)", "desc": "Giao diện tái sử dụng dùng chung tách kỹ năng từ kho đề: 29 đề Python Paper 4 (kèm 44 file .txt tải về), 44 bài Python SGK, 27 câu SQL Paper 1 và 188 câu Pseudocode Paper 2.", "href": url_for("python/index.html"), "format": "Unified Skill Hub"},
     {"cat": "homework", "paper": "P1", "tag": "10 SQL Drills", "title": "10 Bài Luyện SQL Thực Chiến (5 DDL & 5 DML)", "desc": "10 bài tập viết câu lệnh SQL chấm tự động theo từng keyword của đáp án Cambridge Mark Scheme.", "href": url_for("practice/Cambridge_9618_SQL_10_Master_Drills.html"), "format": "Practice Drills"},
     {"cat": "homework", "paper": "P1", "tag": "Assembly Workout", "title": "Special Thematic Workout: Assembly & Trace Tables", "desc": "Bài tập chuyên đề Assembly Language & Trace Table 60 Marks (kèm báo cáo chấm chi tiết 32.5/60).", "href": url_for("exam/Master_Exam_Assembly_and_Trace_Tables_Special_Workout.html"), "format": "Thematic Homework"},
-    {"cat": "homework", "paper": "P4", "tag": "Python Hub", "title": "Python Practical Learning Hub (Full Paper 4 & SGK)", "desc": "Cổng tổng hợp thực hành Python Paper 4 & SGK: kết nối Kho 29 đề 9618/4x, 44 bài SGK, Cheatsheet, Day 1 & starter/solution .py.", "href": url_for("python/index.html"), "format": "Python Coding Hub"},
 
     # Flashcards & Barem Rules (3)
     {"cat": "flashcard", "paper": "ALL", "tag": "Keywords Quiz", "title": "Master Flashcard & Mark Scheme Quiz System", "desc": "Hệ thống thẻ lật thông minh rèn phản xạ từ khóa ăn điểm tuyệt đối theo barem chấm thi Cambridge.", "href": url_for("CAMBRIDGE_9618_FLASHCARD_QUIZ_SYSTEM.html"), "format": "Flashcard App"},
@@ -425,8 +423,6 @@ graded_sessions = [
 
 extra_resources = {
     "python_hub": url_for("python/index.html"),
-    "python_paper4": url_for("python/paper4_practice_bank.html"),
-    "python_textbook": url_for("python/textbook_python_tasks.html"),
     "python_cheatsheet": url_for("python/python_cheatsheet.html"),
     "python_day1": url_for("python/day_1_exercises.html"),
     "pseudocode_pdf": url_for("697401-2026-pseudocode-guide-for-teachers.pdf"),
@@ -510,40 +506,6 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       --shadow-md: 0 8px 22px -4px rgba(15, 23, 42, 0.1);
       --shadow-lg: 0 18px 38px -8px rgba(15, 23, 42, 0.16);
       --radius: 14px;
-    }
-
-    [data-theme="dark"] {
-      --bg-page: #0b1120;
-      --bg-surface: #111827;
-      --bg-subtle: #1e293b;
-      --bg-hover: #263349;
-      --sidebar-bg: #090d16;
-      --sidebar-surface: #131c2e;
-      --sidebar-border: rgba(148, 163, 184, 0.14);
-      --sidebar-text: #f1f5f9;
-      --sidebar-muted: #94a3b8;
-      --text-main: #f8fafc;
-      --text-secondary: #e2e8f0;
-      --text-muted: #cbd5e1;
-      --border: #1e293b;
-      --border-strong: #334155;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.18);
-      --primary-border: rgba(96, 165, 250, 0.35);
-      --success: #34d399;
-      --success-soft: rgba(16, 185, 129, 0.16);
-      --warning: #fbbf24;
-      --warning-soft: rgba(245, 158, 11, 0.16);
-      --danger: #f87171;
-      --danger-soft: rgba(239, 68, 68, 0.16);
-      --purple: #c4b5fd;
-      --purple-soft: rgba(167, 139, 250, 0.16);
-      --teal: #2dd4bf;
-      --teal-soft: rgba(45, 212, 191, 0.16);
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.5);
-      --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.7);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1511,12 +1473,12 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       <div class="sb-item-wrap" id="sb-group-labs">
         <button class="sb-btn" data-tab="labs" onclick="toggleGroupAndTab('sb-group-labs', 'labs', 'ALL')">
           <span class="sb-btn-left"><span>🛠️</span><span>Labs &amp; Bài Tập</span></span>
-          <span class="sb-btn-right"><span class="sb-count">17</span><span class="sb-caret">▶</span></span>
+          <span class="sb-btn-right"><span class="sb-count">15</span><span class="sb-caret">▶</span></span>
         </button>
         <div class="sb-submenu">
-          <button class="sb-sub-btn" onclick="jumpFilter('labs', 'ALL', this)">Tất cả Labs &amp; Guides (17)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('labs', 'ALL', this)">Tất cả Labs &amp; Guides (15)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('labs', 'sim', this)">Simulators Tương Tác (4)</button>
-          <button class="sb-sub-btn" onclick="jumpFilter('labs', 'homework', this)">Bài Tập &amp; Python Code (5)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('labs', 'homework', this)">Skill Hub &amp; Bài Tập (3)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('labs', 'flashcard', this)">Flashcards &amp; Barem (3)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('labs', 'guide', this)">Cẩm Nang &amp; Playbook (5)</button>
         </div>
@@ -1566,11 +1528,8 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     </div>
 
     <div class="sb-footer">
-      <button class="sb-foot-btn" onclick="toggleTheme()" title="Đổi giao diện Sáng/Tối">
-        <span id="themeIcon">🌙</span> <span id="themeLabel">Tối</span>
-      </button>
       <a class="sb-foot-btn" href="https://github.com/QuanDo610/A_Level_CS" target="_blank" rel="noopener">
-        GitHub ↗
+        GitHub Repository ↗
       </a>
     </div>
   </aside>
@@ -1634,7 +1593,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <div>
               <div class="hero-pill">🎓 CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL COMPUTER SCIENCE (9618)</div>
               <h1>Hệ Thống Tài Liệu Giảng Dạy &amp; Theo Dõi Luyện Thi</h1>
-              <p>Slidebar bên trái tổ chức mạch lạc trọn bộ <strong>29 chương hết SGK</strong>: <strong>29 Chapter Reviews</strong>, <strong>29 Chapter Revisions (4 Tab Sáng)</strong>, <strong>29 Đề Kho Câu Hỏi 2021–2026 + 30 Mocks</strong>, <strong>17 Labs &amp; Python Coding (87 câu Paper 4 + 44 bài SGK)</strong> và <strong>20 Đợt báo cáo chấm điểm</strong>.</p>
+              <p>Slidebar bên trái tổ chức mạch lạc trọn bộ <strong>29 chương hết SGK</strong>: <strong>29 Chapter Reviews</strong>, <strong>29 Chapter Revisions (4 Tab Sáng)</strong>, <strong>29 Đề Kho Câu Hỏi 2021–2026 + 30 Mocks</strong>, <strong>15 Labs &amp; Skill Coding Hub (Python/SQL/Pseudocode)</strong> và <strong>20 Đợt báo cáo chấm điểm</strong>.</p>
             </div>
             <div class="hero-milestone">
               <div class="hero-milestone-label">Thành tích AS Level (P1 + P2)</div>
@@ -1681,9 +1640,9 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <div class="kpi-foot">Đề theo 29 chương + Full Mocks →</div>
           </div>
           <div class="kpi-card" onclick="switchTab('labs')">
-            <div class="kpi-top"><span class="kpi-label">Labs &amp; Bài Tập</span><span class="kpi-icon" style="background:#ecfdf5;color:#047857;">🛠️</span></div>
-            <div class="kpi-val">17 Bộ</div>
-            <div class="kpi-foot">Python P4 (87 câu), SGK &amp; Sim →</div>
+            <div class="kpi-top"><span class="kpi-label">Labs &amp; Skill Hub</span><span class="kpi-icon" style="background:#ecfdf5;color:#047857;">🛠️</span></div>
+            <div class="kpi-val">15 Bộ</div>
+            <div class="kpi-foot">Python, SQL, Pseudo &amp; Sim →</div>
           </div>
           <div class="kpi-card" onclick="switchTab('reports')">
             <div class="kpi-top"><span class="kpi-label">Báo Cáo Chấm Bài</span><span class="kpi-icon" style="background:var(--success-soft);color:var(--success);">📊</span></div>
@@ -1724,10 +1683,10 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <span class="hub-card-cta">Vào phòng luyện đề →</span>
           </div>
           <div class="hub-card" onclick="switchTab('labs')">
-            <span class="pill pill-p4" style="width:fit-content;">PHÂN HỆ 4 • LABS &amp; PYTHON CODE</span>
-            <h3>🛠️ Labs, Python Practical &amp; Playbooks</h3>
-            <p>Kho thực hành SQL Sandbox, CPU Simulator, trọn bộ 29 đề Python Paper 4 (87 câu), 44 bài SGK và Thần Chú Ch 26–27.</p>
-            <span class="hub-card-cta">Mở 17 Labs &amp; Python Coding →</span>
+            <span class="pill pill-p4" style="width:fit-content;">PHÂN HỆ 4 • LABS &amp; SKILL HUB</span>
+            <h3>🛠️ Labs, Skill Code &amp; Playbooks</h3>
+            <p>SQL Sandbox, CPU Simulator, Trung tâm Luyện Skill (87 Python P4 + 44 SGK + 27 SQL + 188 Pseudocode) và Playbook.</p>
+            <span class="hub-card-cta">Mở 15 Labs &amp; Skill Hub →</span>
           </div>
           <div class="hub-card" onclick="switchTab('reports')">
             <span class="pill pill-p3" style="width:fit-content;">PHÂN HỆ 5 • GRADED REPORTS</span>
@@ -1827,9 +1786,9 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
           </div>
         </div>
         <div class="filter-bar" id="labFilters">
-          <button class="filter-btn active" data-filter="ALL" onclick="filterLabs('ALL', this)">Tất cả (17)</button>
+          <button class="filter-btn active" data-filter="ALL" onclick="filterLabs('ALL', this)">Tất cả (15)</button>
           <button class="filter-btn" data-filter="sim" onclick="filterLabs('sim', this)">Simulators Tương Tác (4)</button>
-          <button class="filter-btn" data-filter="homework" onclick="filterLabs('homework', this)">Bài Tập &amp; Python Code (5)</button>
+          <button class="filter-btn" data-filter="homework" onclick="filterLabs('homework', this)">Skill Hub &amp; Bài Tập (3)</button>
           <button class="filter-btn" data-filter="flashcard" onclick="filterLabs('flashcard', this)">Flashcards &amp; Barem (3)</button>
           <button class="filter-btn" data-filter="guide" onclick="filterLabs('guide', this)">Cẩm Nang &amp; Playbook (5)</button>
         </div>
@@ -1945,7 +1904,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     reviews: '📖 Chapter Reviews (29 Chương • Ch 1–29)',
     revisions: '🧠 Chapter Revisions (29 Chương • P1–P4)',
     exams: '📝 Đề Thi Theo Chương (29) & Full Mocks',
-    labs: '🛠️ Labs, Simulators & Python Code (17)',
+    labs: '🛠️ Labs, Simulators & Skill Code (15)',
     reports: '📊 Báo Cáo Chấm Bài & Tiến Độ',
     resources: '📚 Kho Đề Chính Thức (2021–2026) & Python Hub'
   };
@@ -2409,11 +2368,11 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
 
     document.getElementById('resourceHubCards').innerHTML = [
       {
-        tag: 'Paper 4 • Python Hub', cls: 'pill-p4',
-        title: 'Python Practical Hub (29 Đề Paper 4 + 44 Bài SGK)',
-        desc: 'Tách riêng toàn bộ 29 đề code Python Paper 4 2021–2026 (87 câu + đáp án MS chuẩn 4-space) và 44 bài thực hành SGK (Ch 14–27), kèm code starter & cheatsheet.',
-        btn1: `<button onclick="openInReader('${R.python_paper4}', 'Kho Đề Code Python Paper 4 (29 Đề • 87 Câu)', 'Paper 4')" class="btn btn-primary">🐍 Kho 29 Đề P4 (87 Câu)</button>`,
-        btn2: `<button onclick="openInReader('${R.python_textbook}', 'Bài Tập Code Python Theo SGK (44 Mục)', 'SGK Ch 14–27')" class="btn btn-outline">📘 44 Bài SGK</button> <button onclick="openInReader('${R.python_hub}', 'Python Practical Learning Hub', 'Python Hub')" class="btn btn-outline">🏠 Hub</button> <button onclick="openInReader('${R.python_cheatsheet}', 'Python Cheatsheet 29 Chapters', 'Cheatsheet')" class="btn btn-outline">⚡ Cheatsheet</button>`
+        tag: 'Skill Bank • Tái Sử Dụng', cls: 'pill-p4',
+        title: 'Trung Tâm Luyện Skill Code (Python • SQL • Pseudocode)',
+        desc: '1 trang duy nhất tái sử dụng dữ liệu từ kho đề: 87 câu Python Paper 4 (kèm 44 file .txt tải về), 44 bài Python SGK, 27 câu SQL Paper 1 và 188 câu Pseudocode Paper 2.',
+        btn1: `<button onclick="openInReader('${R.python_hub}#python_p4', 'Skill Hub: Python Paper 4 (87 Câu)', 'Python P4')" class="btn btn-primary">🐍 Python P4 (87)</button>`,
+        btn2: `<button onclick="openInReader('${R.python_hub}#python_sgk', 'Skill Hub: Python SGK (44 Bài)', 'SGK Ch 14–27')" class="btn btn-outline">📘 SGK (44)</button> <button onclick="openInReader('${R.python_hub}#sql', 'Skill Hub: SQL Paper 1 (27 Câu)', 'SQL Ch 10')" class="btn btn-outline">🗄️ SQL (27)</button> <button onclick="openInReader('${R.python_hub}#pseudocode', 'Skill Hub: Pseudocode Paper 2 (188 Câu)', 'Pseudocode')" class="btn btn-outline">📐 Pseudo (188)</button> <button onclick="openInReader('${R.python_cheatsheet}', 'Python Cheatsheet 29 Chapters', 'Cheatsheet')" class="btn btn-outline">⚡ Cheatsheet</button>`
       },
       {
         tag: 'Official Cambridge 2026', cls: 'pill-p2',
@@ -2582,9 +2541,8 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     const labels = chrono.map(s => s.date.slice(0, 5) + ' (' + s.paper + ')');
     const scores = chrono.map(s => s.pct);
 
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const gridColor = isDark ? 'rgba(148,163,184,0.16)' : 'rgba(148,163,184,0.25)';
-    const tickColor = isDark ? '#cbd5e1' : '#334155';
+    const gridColor = 'rgba(148,163,184,0.25)';
+    const tickColor = '#334155';
 
     if (trajectoryChart) trajectoryChart.destroy();
     trajectoryChart = new Chart(document.getElementById('scoreTrajectoryChart'), {
@@ -2677,25 +2635,9 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
     });
   }
 
-  // THEME TOGGLE
-  function toggleTheme() {
-    const cur = document.documentElement.getAttribute('data-theme');
-    const next = cur === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('cs9618_theme', next);
-    document.getElementById('themeIcon').textContent = next === 'dark' ? '☀️' : '🌙';
-    document.getElementById('themeLabel').textContent = next === 'dark' ? 'Sáng' : 'Tối';
-    initCharts();
-  }
-
-  // INIT
+  // INIT (Light Mode Only)
   document.addEventListener('DOMContentLoaded', () => {
-    const savedTheme = localStorage.getItem('cs9618_theme');
-    if (savedTheme === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      document.getElementById('themeIcon').textContent = '☀️';
-      document.getElementById('themeLabel').textContent = 'Sáng';
-    }
+    try { localStorage.removeItem('cs9618_theme'); } catch (_) {}
 
     renderSidebarQuickJump();
     renderReviews();

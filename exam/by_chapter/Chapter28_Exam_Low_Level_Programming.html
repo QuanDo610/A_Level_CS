@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -359,9 +222,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_11_Q3" placeholder="Nhập bài làm của bạn cho 9618_s26_11_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–10 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each correct row<br>3 Correct answers only<br>accumulator current<br>set of instructions<br>new accumulator data<br>data<br>B11001010<br>ADD B00000010<br>B11001101<br>INC ACC<br>#100<br>LDM #200<br>#301<br>ADD 200<br>#103<br>LDD 103<br>#48<br>DEC ACC<br>DEC ACC</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">1 mark for AND<br>2 Accept correct shift<br>1 mark for #0 // &amp;0 // B00000000<br>instructions<br>Answer: AND B00000000 // AND &amp;0 // AND #0<br>Bit manipulation so no load<br>commands</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">1 mark for the correct answer<br>1 Correct answer only<br>0000 0110</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark for a correct name<br>3 Do not accept Immediate,<br>1 mark for a matching description<br>relative, direct, absolute,<br>1 mark for a reasonable example<br>symbolic.<br>•<br>Indirect<br>•<br>the operand stores the address where the data is found // the data is held in the address<br>stored in the given address<br>•<br>example: LDI 23 loads the data in the address stored in address 23<br>•<br>Indexed<br>•<br>the address is calculated by adding the operand to the contents of the index register<br>•<br>example: LDX 20 adds 20 to the contents of the index register to calculate the address</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -406,9 +273,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_13_Q7" placeholder="Nhập bài làm của bạn cho 9618_s26_13_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–14 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for each correct answer<br>4 No mnemonics / opcodes<br>Mode of<br>Description<br>addressing<br>Direct<br>The operand is an address where the data is stored.<br>Indirect<br>The operand is an address that stores the address where the data<br>is stored.<br>Indexed<br>The operand is an address. The address where the data is stored<br>is calculated by adding the operand to the content of the index<br>register.<br>Immediate<br>The operand is the data to be used.</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark each to max 3<br>•<br>Bit manipulation allows a change/evaluation of the state/value of a bit // masking<br>Monitoring:<br>•<br>When monitoring, bit manipulation can be used to establish the state of a device<br>(read inputs)<br>•<br>… by testing/observing the state of an individual bit<br>Controlling:<br>•<br>When controlling bit manipulation can be used to change the state of a device<br>(control output)<br>•<br>… by setting/clearing/toggling a single bit<br>•<br>… or by clearing a byte</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark for similarity:<br>2 For difference, must have both<br>sides<br>•<br>Both lose the Least Significant Bit(s) (LSB) // // both lose bit(s) from the right of the<br>number<br>1 mark for difference:<br>•<br>Arithmetic retains sign/MSB while logical does not retain sign/MSB<br>•<br>MSBs are filled with 0 for logical and copies of the sign bit for arithmetic.</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -489,9 +360,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_33_Q11" placeholder="Nhập bài làm của bạn cho 9618_s26_33_Q11 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark per mark point (Max 5)<br>MP1<br>LDM #325 and STO A<br>MP2<br>LDD 232 and STO B<br>MP3<br>SUB #50 and STO 875 (ignore LDD B)<br>MP4<br>LDD A and ADD 580 // LDD 580 and ADD A<br>MP5<br>SUB 875<br>MP6<br>STO Final<br>Opcode<br>Operand<br>LDM<br>#325<br>STO<br>A<br>LDD<br>232<br>STO<br>B<br>SUB<br>#50<br>STO<br>875<br>LDD<br>A<br>ADD<br>580<br>SUB<br>875<br>STO<br>Final</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans">one mark for each correct contents value (Max 3)<br>3 Accept denary values with leading #<br>Shaded parts given in question.<br>Label<br>Contents<br>A:<br>325<br>B:<br>120<br>Final:<br>281</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -650,9 +525,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_11_Q8" placeholder="Nhập bài làm của bạn cho 9618_s25_11_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–20 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark for each shaded section<br>Instruction<br>Memory address<br>address<br>ACC<br>80<br>81<br>82<br>83<br>10<br>8<br>80<br>81<br>200<br>8<br>201<br>9<br>202<br>9<br>203<br>10<br>204<br>206<br>9<br>207<br>19<br>208<br>210<br>19</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">8(b)(i)</td><td class="ms-ans">1 mark for:<br>OR B0000 0001 // OR #1 // OR &amp;1</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(b)(ii)</td><td class="ms-ans">1 mark for:<br>1010 1011</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(b)(iii)</td><td class="ms-ans">1 mark for:<br>0000 0011</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -800,9 +679,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_12_Q7" placeholder="Nhập bài làm của bạn cho 9618_s25_12_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)(i)</td><td class="ms-ans">1 mark for each shaded section<br>Instruction<br>Memory address<br>address<br>ACC<br>10<br>11<br>12<br>13<br>14<br>12<br>11<br>10<br>22<br>22<br>100<br>12<br>101<br>22<br>102<br>22<br>103<br>104<br>107<br>22</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(a)(ii)</td><td class="ms-ans">1 mark from:<br>•<br>The number 10 will be loaded into the ACC instead of 12 / contents of<br>address 10<br>•<br>The addition will give 20 not 22 so the comparison will fail and result in an<br>infinite loop</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(a)(iii)</td><td class="ms-ans">1 mark for name of mode, 1 mark for matching description<br>e.g.<br>•<br>Indirect<br>•<br>The operand points to the memory location that contains the address of<br>the data<br>•<br>Indexed<br>•<br>The address of the data is formed by adding the contents of the Index<br>Register (IX) to the operand<br>•<br>Relative<br>•<br>The address is calculated using its distance from a base address</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">1 mark for:<br>1111 1111</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">1 mark for:<br>0000 0011</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -931,9 +814,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_13_Q5" placeholder="Nhập bài làm của bạn cho 9618_s25_13_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–14 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)(i)</td><td class="ms-ans">1 mark for each shaded section<br>Instruction<br>Memory address<br>address<br>ACC<br>50<br>51<br>52<br>53<br>47<br>48<br>49<br>50<br>500<br>50<br>501<br>49<br>502<br>504<br>501<br>48<br>502<br>503<br>505<br>48<br>506<br>38<br>507<br>38</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(a)(ii)</td><td class="ms-ans">1 mark for addressing mode, 1 mark for matching description<br>•<br>Direct<br>•<br>The operand is the address of the data<br>•<br>Indirect<br>•<br>The operand points to the memory location which is the address of the<br>data<br>•<br>Indexed<br>•<br>The address of the data is formed by adding the contents of the Index<br>Register (IX) to the operand</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for each correct instruction<br>e.g.<br>AND B00000000 / #0 / &amp;0<br>OR B10000000 / #128 / &amp;80</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1047,9 +934,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_11_Q4" placeholder="Nhập bài làm của bạn cho 9618_w25_11_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for:<br>LSL #2</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1<br>1<br>1<br>1<br>0<br>0<br>0<br>1</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">0<br>0<br>1<br>0<br>0<br>0<br>1<br>1</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">1<br>1<br>1<br>1<br>0<br>0<br>1<br>1</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1149,9 +1040,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_12_Q3" placeholder="Nhập bài làm của bạn cho 9618_w25_12_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–6 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)(i)</td><td class="ms-ans">1 mark<br>•<br>The value of the operand is an offset value which is added to another<br>base value to give the address from which the contents are loaded to the<br>accumulator</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(a)(ii)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>Program counter (PC)<br>•<br>Memory Data Register (MDR)<br>•<br>Memory Address Register (MAR)<br>•<br>Current Instruction Register (CIR)<br>•<br>Status Register</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for each correct value, max 3 marks<br>Instruction<br>Value in ACC<br>LDM #98<br>98<br>LDI 101<br>8<br>LDX 100<br>32</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark per bullet point, max 2 marks for each<br>Clock Speed:<br>•<br>Processor can perform more F-E cycles per second<br>•<br>... so more instructions / data can be processed each second<br>Cache Memory:<br>•<br>Can store more of the most frequently used instructions<br>•<br>… which reduces the need to access slower RAM</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1249,9 +1144,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_13_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_13_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for each correct row<br>Current contents<br>Instruction<br>Contents of the ACC<br>of the ACC<br>after the execution of<br>the instruction<br>0000 1111<br>AND 101<br>0000 1110<br>0000 0000<br>LDM #100<br>0110 0100<br>0000 0001<br>XOR &amp;F1<br>1111 0000<br>0001 0001<br>CMP 101<br>0001 0001</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark for each bullet point, max 4 marks<br>•<br>MAR stores the address of the next instruction / data to be read from /<br>or written to memory<br>•<br>The address is received from the Program Counter (PC)<br>•<br>The MDR stores the data / instruction in the address stored in the MAR<br>which has been read / written<br>•<br>The instruction passes to the CIR for decoding and executing</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">1 mark for each bullet point, max 3 marks<br>•<br>Data movement<br>•<br>Arithmetic operations<br>•<br>Conditional and unconditional (jump) instructions</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1317,9 +1216,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_31_Q11" placeholder="Nhập bài làm của bạn cho 9618_w25_31_Q11 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11(a)</td><td class="ms-ans">One mark per mark point (Max 6)<br>MP1<br>LDM #100 seen<br>MP2<br>Correct use of STO with labelled address (constant or answer)<br>MP3<br>Correct use of LDD 632<br>MP4<br>Correct use of SUB with labelled address (constant)<br>Opcode<br>Operand<br>LDM #100<br>STO Constant<br>LDD 632<br>SUB Constant<br>STO Answer<br>MP5<br>Storing 100 at a labelled address away from the code<br>MP6<br>Labelling both addresses away from the code.<br>Label<br>Contents<br>Constant: 100<br>Answer:</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">11(b)</td><td class="ms-ans">–55</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1394,9 +1297,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_32_Q11" placeholder="Nhập bài làm của bạn cho 9618_w25_32_Q11 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">11</td><td class="ms-ans">One mark per mark point (Max 7)<br>MP1<br>LDD 300 seen<br>MP2<br>Correct use of STO seen (at least once)<br>MP3<br>Correct use of LDD 420 seen<br>MP4<br>Correct use of LDI B<br>MP5<br>Correct use of ADD A<br>Opcode<br>Operand<br>LDD 300<br>STO A<br>LDD 420<br>STO B<br>LDI B<br>ADD A<br>STO Answer<br>MP6<br>Correct labelling of three addresses A:, B: and Answer:<br>MP7<br>Correct contents in A: and B:<br>MP8<br>Correct value in Answer:<br>Label<br>Contents<br>A: 86<br>B: 150<br>Answer: 112</td><td class="ms-mk">7</td></tr></tbody></table></div>
   </div>
@@ -1471,9 +1378,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_33_Q13" placeholder="Nhập bài làm của bạn cho 9618_w25_33_Q13 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">13</td><td class="ms-ans">One mark per mark point (Max 7)<br>MP1<br>LDM #250 seen<br>MP2<br>Correct use of LDD 563<br>MP3<br>Correct use of ADD with labelled address X<br>MP4<br>Correct use of SUB with address 899<br>MP5<br>At least one correct use of STO<br>Opcode<br>Operand<br>LDM #250<br>STO X<br>LDD 563<br>STO Y<br>ADD X<br>SUB 899<br>STO Total</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">13</td><td class="ms-ans">MP6<br>Correct setting up of at least one labelled address and its value<br>MP7<br>Correct setting up of remaining two labelled addresses and their<br>values<br>Label<br>Contents<br>X: 250<br>Y: 125<br>Total: 312</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -1624,9 +1535,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_11_Q4" placeholder="Nhập bài làm của bạn cho 9618_s24_11_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–11 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for each correct answer:<br>Program<br>Code<br>ACC<br>Number<br>Content<br>LDD 20<br>1<br>4<br>ADD #2<br>LDX 22<br>2<br>5<br>LDI 25<br>3<br>1<br>INC ACC<br>SUB 22<br>LDD 19<br>4<br>25<br>LDM #5<br>LDM #25</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for each correct answer:<br>Program<br>Code<br>ACC Content<br>Number<br>AND 31<br>1<br>1001 1010<br>XOR B01001111<br>2<br>1101 0101<br>OR #30<br>3<br>1001 1110</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1792,9 +1707,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_12_Q5" placeholder="Nhập bài làm của bạn cho 9618_s24_12_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–13 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each correct answer:<br>Program<br>Code<br>ACC Content<br>Number<br>1<br>LDI 15<br>11<br>SUB #1<br>2<br>LDD 14<br>13<br>ADD 11<br>3<br>LDM #11<br>2<br>ADD #3<br>SUB 16<br>4<br>LDR #2<br>14<br>LDX 14<br>ADD #2</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for each correct answer:<br>Program<br>Code<br>ACC Content<br>Number<br>1<br>XOR 29<br>0100 1001<br>2<br>AND #29<br>0000 0100<br>3<br>OR B11111111<br>1111 1111</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1996,9 +1915,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_13_Q3" placeholder="Nhập bài làm của bạn cho 9618_s24_13_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each correct answer:<br>Program<br>Code<br>ACC<br>Number<br>Content<br>LDM #50<br>1<br>50<br>INC ACC<br>SUB #1<br>LDI 51<br>2<br>97<br>ADD 52<br>LDR #2<br>3<br>48<br>LDX 50<br>DEC ACC<br>LDD 52<br>4<br>44<br>SUB 54<br>INC ACC</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for each correct answer:<br>Instruction<br>Instruction<br>ACC Content<br>Number<br>LSL #2<br>1<br>1111 1100<br>XOR 100<br>2<br>1111 0010<br>AND 103<br>3<br>0011 0111</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2143,9 +2066,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_12_Q8" placeholder="Nhập bài làm của bạn cho 9618_w24_12_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark for each correct content of the ACC (4)<br>1 mark for correct IX column<br>Instructions<br>ACC content<br>IX content<br>LDM #19<br>1<br>18<br>20<br>DEC ACC<br>LDD 23<br>2<br>40<br>20<br>ADD 19<br>LDI 25<br>3<br>5<br>20<br>INC ACC<br>LDR #21<br>4<br>15<br>21<br>LDX 2</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">8(b)(i)</td><td class="ms-ans">1 mark each correct content of ACC<br>Instructions<br>ACC content<br>LSL #2<br>1<br>0110 1000<br>ADD #5<br>2<br>0001 1110<br>AND #30<br>OR B11110010<br>3<br>1111 1011<br>INC ACC</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(b)(ii)</td><td class="ms-ans">1 mark each to max 2 for explanation<br>•<br>An odd binary number will have a 1 in the Least Significant Bit (LSB)<br>•<br>A bit manipulation operation is required to access/mask only the LSB and<br>clear all the others<br>•<br>Compare the result of the masking with denary 1<br>•<br>… the result of the comparison will be true if the number is odd<br>1 mark for correct instruction<br>•<br>AND B00000001 // AND #1 // AND &amp;01</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2272,9 +2199,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_13_Q7" placeholder="Nhập bài làm của bạn cho 9618_w24_13_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–15 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark each:<br>Instructions<br>ACC content<br>LDD 50<br>ADD #4<br>1<br>158<br>ADD 54<br>LDI 53<br>DEC ACC<br>2<br>99<br>ADD 56<br>LDM #55<br>3<br>50<br>SUB #5</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark for each bullet point for the explanation<br>1 mark for correct instruction<br>•<br>A bit manipulation operation is required to set all the bits to zero<br>•<br>Compare the result of the masking with 0<br>•<br>… the result of comparison will be true if the register is cleared<br>•<br>AND B00000000 / #00 / &amp;00</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2379,9 +2310,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_11_Q8" placeholder="Nhập bài làm của bạn cho 9618_w23_11_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–16 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark for:<br>•<br>To create a symbol table</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(b)(i)</td><td class="ms-ans">1 mark for each bullet point<br>•<br>Data movement: e.g. LDR #50 // STO 201<br>•<br>Arithmetic operation: e.g. ADD 100 // INC IX<br>•<br>Conditional instruction: e.g. JPE 96</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(b)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>Similarity:<br>•<br>both load the contents of an address into the Accumulator<br>Difference:<br>•<br>direct accesses the address given by the operand whereas indexed adds<br>the contents of IX to the operand and accesses the data at that calculated<br>address</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)(iii)</td><td class="ms-ans">1 mark for<br>•<br>Indirect (addressing)<br>•<br>Relative (addressing)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(c)(i)</td><td class="ms-ans">0000 0101</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(c)(ii)</td><td class="ms-ans">0000 0010</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(c)(iii)</td><td class="ms-ans">1101 0010</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -2551,9 +2486,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_12_Q9" placeholder="Nhập bài làm của bạn cho 9618_w23_12_Q9 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">1 mark for each bullet point<br>•<br>IN - Input and output of data<br>•<br>ADD - Arithmetic operations<br>•<br>JPE - Unconditional and conditional instructions<br>•<br>CMI - Compare instructions</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">1 mark for each set of shaded rows<br>Memory address<br>Output<br>Instruction<br>ACC<br>IX<br>address<br>100<br>101<br>110<br>111<br>0<br>0<br>51<br>65<br>10<br>0<br>11<br>49<br>12<br>49<br>13<br>51<br>14<br>15<br>16<br>49<br>17<br>65<br>18<br>1<br>19<br>65<br>20<br>13<br>65<br>14<br>15<br>21<br>A<br>22</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -2758,9 +2697,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_11_Q6" placeholder="Nhập bài làm của bạn cho 9618_w22_11_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–18 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)(i)</td><td class="ms-ans">1 mark for each set of highlighted rows.<br>Memory address<br>Instructio<br>ACC<br>IX<br>Output<br>n address<br>100 101 110 111 112<br>0<br>0<br>66<br>65<br>35<br>77<br>0<br>78<br>66<br>79<br>80<br>81<br>82<br>66<br>83<br>1<br>84<br>85<br>1<br>86<br>1<br>87<br>65<br>88<br>89<br>81<br>66<br>82<br>83<br>1<br>84<br>2<br>85<br>2<br>86<br>2<br>87<br>35<br>88<br>89<br>90<br>2<br>91<br>50<br>92<br>2<br>93</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(a)(ii)</td><td class="ms-ans">swaps the contents of memory address 100 and 101<br>1000 1100</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">1001 0000</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">1101 1111</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(iii)</td><td class="ms-ans">0010 0100</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(iv)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">1 mark for each pair of highlighted rows<br>Task<br>First pass<br>Second pass<br>✓<br>Remove comments.<br>Read the assembly language program one<br>✓<br>✓<br>line at a time.<br>✓<br>Generate the object code.<br>✓<br>Check the opcode is in the instruction set.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -3009,9 +2952,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_12_Q7" placeholder="Nhập bài làm của bạn cho 9618_w22_12_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–15 • 12 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for each set of highlighted rows.<br>Memory address<br>Instruction<br>IX<br>ACC<br>address<br>100 101 102 103 110 111 112<br>0<br>0<br>112<br>4<br>1<br>4<br>0<br>75<br>0<br>76<br>1<br>77<br>78<br>79<br>80<br>84<br>2<br>85<br>2<br>86<br>0<br>87<br>1<br>88<br>1<br>89<br>1<br>90<br>76<br>4<br>77<br>78<br>79<br>80<br>81<br>6<br>82<br>6<br>83<br>86<br>1<br>87<br>2<br>88<br>2<br>89<br>2<br>90<br>0100 1100</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">0100 0001</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">1001 1000</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)(iii)</td><td class="ms-ans">1101 1111</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)(iv)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark for each correct row:<br>Description<br>Register transfer notation<br>Copy the address of the next instruction into<br>MAR  [PC]<br>the Memory Address Register.<br>Increment the Program Counter.<br>PC  [PC] + 1<br>Copy the contents of the Memory Data<br>CIR  [MDR]<br>Register into the Current Instruction Register.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -3265,9 +3212,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_13_Q6" placeholder="Nhập bài làm của bạn cho 9618_w22_13_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–14 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)(i)</td><td class="ms-ans">1 mark for each set of highlighted rows:<br>Memory address<br>Output<br>Instruction<br>ACC<br>IX<br>address<br>100 101 110 111 112<br>1<br>0<br>97<br>98<br>97<br>75<br>0<br>76<br>1<br>77<br>78<br>79<br>97<br>80<br>65<br>81<br>82<br>83<br>1<br>84<br>85<br>1<br>86<br>87<br>2<br>88<br>2<br>89<br>1<br>90<br>76<br>77<br>78<br>91<br>1<br>92<br>49<br>93<br>1<br>94</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(a)(ii)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>To allow for re-locatable code<br>•<br>... because all (target) addresses can be specified by the base address +<br>offset<br>0000 0100</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">1101 1111</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">0010 0111</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(iii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">1 mark for a correct name:<br>•<br>input and output of data<br>•<br>arithmetic operations<br>•<br>unconditional and conditional instructions<br>•<br>compare instructions</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -3400,9 +3351,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_11_Q3" placeholder="Nhập bài làm của bạn cho 9618_s21_11_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–11 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each completed statement<br>The Program Counter holds the address of the next instruction to be loaded.<br>This address is sent to the Memory Address Register.<br>The Memory Data Register holds the data fetched from this address.  This<br>data is sent to the Current Instruction Register and the Control Unit<br>decodes the instruction’s opcode.<br>The Program Counter is incremented.</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for each shaded set of values<br>Memory address<br>Instruction<br>ACC<br>IX<br>Output<br>address<br>365<br>366<br>367<br>368<br>1<br>3<br>65<br>66<br>0<br>200<br>1<br>201<br>202<br>203<br>2<br>204<br>2<br>205<br>2<br>206<br>65<br>207<br>A<br>208<br>200<br>2<br>201<br>202<br>203<br>3<br>204<br>3<br>205<br>3<br>206<br>66<br>207<br>B<br>208<br>200<br>3<br>201<br>202<br>209</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">3(c)(i)</td><td class="ms-ans">1<br>1<br>0<br>1<br>0<br>1<br>0<br>0</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)(ii)</td><td class="ms-ans">1 mark for correct answer<br>The number is divided by 8 (and only whole number retained)</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -3529,9 +3484,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_12_Q4" placeholder="Nhập bài làm của bạn cho 9618_s21_12_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–9 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for each shaded section / bullet point<br>•<br>Load 65 into ACC<br>•<br>Load 100 into ACC, increment and store in 102<br>•<br>Load 68 into ACC<br>•<br>Load 101 into ACC, decrement and store in 102<br>Memory address<br>Instruction<br>ACC<br>address<br>100<br>101<br>102<br>68<br>65<br>100<br>70<br>65<br>71<br>72<br>73<br>74<br>76<br>100<br>77<br>101<br>78<br>101<br>79<br>70<br>68<br>71<br>72<br>80<br>101<br>81<br>100<br>82<br>100<br>83<br>(70)</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(b)(i)</td><td class="ms-ans">102</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(b)(ii)</td><td class="ms-ans">AND</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(b)(iii)</td><td class="ms-ans">1 mark for AND, 1 mark for #15<br>AND #15</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -3664,9 +3623,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_13_Q3" placeholder="Nhập bài làm của bạn cho 9618_s21_13_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–11 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each completed statement<br>The Program Counter holds the address of the next instruction to be loaded.<br>This address is sent to the Memory Address Register.<br>The Memory Data Register holds the data fetched from this address.  This<br>data is sent to the Current Instruction Register and the Control Unit<br>decodes the instruction’s opcode.<br>The Program Counter is incremented.</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for each shaded set of values<br>Memory address<br>Instruction<br>ACC<br>IX<br>Output<br>address<br>365<br>366<br>367<br>368<br>1<br>3<br>65<br>66<br>0<br>200<br>1<br>201<br>202<br>203<br>2<br>204<br>2<br>205<br>2<br>206<br>65<br>207<br>A<br>208<br>200<br>2<br>201<br>202<br>203<br>3<br>204<br>3<br>205<br>3<br>206<br>66<br>207<br>B<br>208<br>200<br>3<br>201<br>202<br>209</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">3(c)(i)</td><td class="ms-ans">1<br>1<br>0<br>1<br>0<br>1<br>0<br>0</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)(ii)</td><td class="ms-ans">1 mark for correct answer<br>The number is divided by 8 (and only whole number retained)</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -3766,9 +3729,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_11_Q6" placeholder="Nhập bài làm của bạn cho 9618_w21_11_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–14 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for identification of line and description of error<br>1 mark for the correct statement<br>Line<br>Description of the error<br>Correct statement<br>number<br>2<br>Program Counter should be incremented,<br>PC ← [PC] + 1<br>not decremented<br>3<br>It should be the contents of the address in<br>MDR ← [[MAR]]<br>the MAR</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark for each correct row<br>Current contents of the ACC<br>Instruction<br>New contents of the ACC<br>11111111<br>11111111<br>OR 101<br>00001111<br>00000000<br>XOR #15<br>00101010<br>10101010<br>LSR #2<br>00000000<br>01010101<br>AND 104</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -3894,9 +3861,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_12_Q8" placeholder="Nhập bài làm của bạn cho 9618_w21_12_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–16 • 15 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)(i)</td><td class="ms-ans">1 mark for each bullet point to max 2 for each register<br>MAR<br>•<br>Stores the next address to be fetched<br>•<br>... held in the Program Counter (PC)<br>•<br>The data at this address is then fetched<br>MDR<br>•<br>Stores the data from the address pointed to by the MAR<br>•<br>The data in it is copied to the Current Instruction Register (CIR)</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">8(a)(ii)</td><td class="ms-ans">1 mark for a correct register<br>e.g.<br>Program Counter (PC)<br>Current Instruction Register (CIR)<br>Status register<br>Interrupt register</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(b)(i)</td><td class="ms-ans">1 mark for each correct answer<br>Current contents of<br>New contents of<br>Instruction<br>the ACC<br>the ACC<br>1010 0101<br>01010101<br>XOR 101<br>1111 0000<br>11110000<br>AND 104<br>1111 0000<br>00001111<br>LSL #4<br>1111 1111<br>11111111<br>OR 102</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">8(b)(ii)</td><td class="ms-ans">1 mark for each correct instruction<br>Instruction Group<br>Instruction<br>Data movement<br>LDM #2<br>Input and output of data<br>IN / OUT<br>Arithmetic Operations<br>INC ACC / INC IX<br>Unconditional and conditional instructions<br>JPN 100 / JMP 100<br>Compare instructions<br>CMP 100</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">8(b)(iii)</td><td class="ms-ans">1 mark for name, 1 mark for description<br>•<br>Indirect addressing<br>•<br>the address to be used is at the given address<br>•<br>Relative addressing<br>•<br>the address to be used is an offset number of locations away, relative to<br>the address of the current instruction<br>•<br>Indexed addressing<br>•<br>form the address from the given address plus the contents of the index<br>register</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -3996,9 +3967,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_13_Q6" placeholder="Nhập bài làm của bạn cho 9618_w21_13_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–14 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for identification of line and description of error<br>1 mark for the correct statement<br>Line<br>Description of the error<br>Correct statement<br>number<br>2<br>Program Counter should be incremented,<br>PC ← [PC] + 1<br>not decremented<br>3<br>It should be the contents of the address in<br>MDR ← [[MAR]]<br>the MAR</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark for each correct row<br>Current contents of the ACC<br>Instruction<br>New contents of the ACC<br>11111111<br>11111111<br>OR 101<br>00001111<br>00000000<br>XOR #15<br>00101010<br>10101010<br>LSR #2<br>00000000<br>01010101<br>AND 104</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -4056,6 +4031,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

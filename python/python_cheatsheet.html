@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -56,19 +56,6 @@
       --radius-lg: 16px;
       --sidebar-width: 290px;
       --header-height: 70px;
-    }
-
-    [data-theme="dark"] {
-      --bg-body: #090d16;
-      --bg-card: #111827;
-      --bg-sidebar: #0f172a;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --border-color: #1e293b;
-      --primary-light: rgba(37, 99, 235, 0.15);
-      --code-bg: #030712;
-      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
     }
 
     * {
@@ -583,10 +570,6 @@
       font-weight: 600;
     }
 
-    [data-theme="dark"] code.inline-code {
-      color: #93c5fd;
-    }
-
     /* Complexity Tags */
     .badge-o {
       font-family: 'Fira Code', monospace;
@@ -617,29 +600,17 @@
       border-color: #3b82f6;
       color: #1e40af;
     }
-    [data-theme="dark"] .alert-box.info {
-      background: rgba(30, 58, 138, 0.3);
-      color: #bfdbfe;
-    }
 
     .alert-box.warn {
       background: #fffbeb;
       border-color: #f59e0b;
       color: #92400e;
     }
-    [data-theme="dark"] .alert-box.warn {
-      background: rgba(120, 53, 15, 0.3);
-      color: #fde68a;
-    }
 
     .alert-box.cs-tip {
       background: #faf5ff;
       border-color: #8b5cf6;
       color: #5b21b6;
-    }
-    [data-theme="dark"] .alert-box.cs-tip {
-      background: rgba(88, 28, 135, 0.3);
-      color: #e9d5ff;
     }
 
     /* Floating Back to Top Button */
@@ -753,10 +724,6 @@
       </div>
 
       <!-- Quick Action Buttons -->
-      <button class="btn-action" id="themeToggle" title="Chuyển chế độ sáng/tối">
-        <span id="themeIcon">🌙</span> <span class="hide-mobile">Giao diện</span>
-      </button>
-
       <button class="btn-action" onclick="window.print()" title="In ra giấy / Lưu PDF">
         🖨️ <span class="hide-mobile">In / PDF</span>
       </button>
@@ -2783,31 +2750,7 @@
   <button id="btnTop" class="btn-floating-top" title="Lên đầu trang">⬆️</button>
 
   <script>
-    // 1. Dark / Light Theme Toggle with LocalStorage
-    const themeToggleBtn = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const htmlElement = document.documentElement;
-
-    function applyTheme(theme) {
-      htmlElement.setAttribute('data-theme', theme);
-      if (theme === 'dark') {
-        themeIcon.textContent = '☀️';
-      } else {
-        themeIcon.textContent = '🌙';
-      }
-      localStorage.setItem('py_cheat_theme', theme);
-    }
-
-    const savedTheme = localStorage.getItem('py_cheat_theme') || 
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(savedTheme);
-
-    themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = htmlElement.getAttribute('data-theme');
-      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-    });
-
-    // 2. Copy Code Snippet Button
+    // 1. Copy Code Snippet Button
     document.querySelectorAll('.btn-copy').forEach(btn => {
       btn.addEventListener('click', () => {
         const pre = btn.closest('.code-block-wrapper').querySelector('pre.code-block');

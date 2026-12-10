@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -244,9 +107,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_11_Q7" placeholder="Nhập bài làm của bạn cho 9618_s26_11_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for each point to max 2<br>•<br>Data is not stored on the client computer // all data is stored on the server<br>•<br>The client computer is reliant on access to server<br>•<br>The client computer is heavily reliant on the network connection<br>•<br>The client computer requires few local resources, for example, memory / processing<br>power / storage<br>•<br>The client computer performs minimal functions / processes</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">1 mark for each point to max 5<br>5 Award a maximum of 4<br>marks if only Ethernet<br>Bus:<br>referenced<br>•<br>Both nodes are connected to a bus/cable<br>•<br>Data is broadcast on the cable<br>•<br>but is only accepted by the intended recipient<br>Ethernet:<br>•<br>Uses the IP/MAC addresses of the two nodes<br>•<br>Ethernet transmits data as frames<br>•<br>Ethernet uses Carrier Sense Multi-Access / Collision Detection / CSMA/CD<br>•<br>The transmitting node listens to see if the line is free and only submits data when the line<br>is free<br>•<br>The node waits a random time if a collision is detected and then tries to send again</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">1 mark for each point to max 2<br>2 The answer spaces are<br>numbered, so mark the<br>•<br>first answer in each space<br>Bus networks are inefficient with a large number of nodes<br>•<br>because only one transmission can be on the line at once<br>•<br>Bus networks are inefficient with large numbers of simultaneous data transmissions<br>•<br>because of the need for nodes to wait for the line to be free<br>•<br>Bus networks are not easily scalable<br>•<br>If the bus/cable goes down the whole/part of the network is unusable<br>•<br>Transmissions are broadcast to all nodes, so could be privacy/confidentiality/security<br>issues</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">7(c)(i)</td><td class="ms-ans">1 mark for a complete answer<br>1 The answer needs both<br>static and private<br>•<br>It does not change and it is only visible/accessible within the network/LAN</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">7(c)(ii)</td><td class="ms-ans">1 mark for each point to max 3<br>3 Accept any sensible<br>benefit.<br>For example:<br>•<br>Subnetting splits a larger network into smaller/more manageable parts<br>•<br>The network has increased efficiency<br>– just faster is NE<br>•<br>Congestion is reduced // fewer collisions happen<br>•<br>Security is improved<br>•<br>It can be more straightforward to isolate faults<br>•<br>Easier to scale a network with subnets</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -304,9 +171,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_12_Q6" placeholder="Nhập bài làm của bạn cho 9618_s25_12_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–14 • 19 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark each to max 2<br>•<br>In a WAN devices can connect over a larger geographical area in a LAN<br>devices connect over a smaller geographical area<br>•<br>A WAN may use non-dedicated hardware the hardware in a LAN is<br>usually dedicated<br>•<br>A WAN uses external / not company owned transmission media // the<br>transmission media for a LAN is usually company owned</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark each to max 4<br>e.g.<br>•<br>Land is split into cells designed for maximum line of sight<br>•<br>Each cell has a tower with an antenna which receives and transmits data<br>•<br>Data is transmitted between the tower and the phone<br>•<br>Data transmission is wireless using low power radio signals/frequencies<br>•<br>Multiple devices can communicate simultaneously with the same tower</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">1 mark for each correct word<br>•<br>full stops<br>•<br>hexadecimal<br>•<br>zeros<br>•<br>128<br>•<br>dynamic<br>•<br>private<br>IPv4 is made of four groups of 8-bit numbers separated by full stops. Each<br>IPv4 address is 32 bits.<br>IPv6 is made of eight groups of 4 hexadecimal numbers separated by colons.<br>Multiple consecutive groups of zeros can be replaced with a double colon.<br>Each IPv6 address is 128 bits.<br>A dynamic IP address can change each time the computer connects to a<br>network.<br>A private IP address can only be accessed by other devices in the same LAN<br>and is assigned by the router within the LAN.</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">6(d)</td><td class="ms-ans">1 mark each<br>•<br>Server directly connected to the switch<br>•<br>Four labelled computers all connected directly to the switch<br>•<br>Two printers each directly connected to the switch / server / a computer<br>•<br>Router / modem directly connected to the switch / server for internet<br>access<br>e.g. Example only</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(e)</td><td class="ms-ans">1 mark each to max 3<br>e.g.<br>•<br>To store the MAC addresses of devices connected to it<br>•<br>To receive packets from devices<br>•<br>To forward packets directly to the intended recipient<br>•<br>To provide a central point of connection for the network<br>•<br>to enable connected devices to communicate</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -368,9 +239,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_11_Q7" placeholder="Nhập bài làm của bạn cho 9618_w25_11_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–14 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for each correct description, max 2 marks<br>Type of IP<br>Description<br>address<br>IP address that does not change each time a device<br>Static<br>connects to the network<br>IP address assigned to a device on a network to allow the<br>Public<br>device to be visible on the internet</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark per bullet point for justification, max 2 marks<br>Choice: Invalid (no mark for the choice)<br>Justification:<br>•<br>It is not IPv4 because the maximum denary value should be 255, this<br>uses 256<br>•<br>It is not IPv6 because it uses a full stop to separate sections and not<br>colon // It is not IPv6 because there are not enough groups</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark per bullet point, max 4 marks<br>•<br>The browser checks its cache for the URL<br>•<br>The browser parses the URL and splits it into its component parts<br>•<br>The browser finds the IP address for the domain name by querying a<br>DNS server<br>•<br>The browser receives the matching IP address from the DNS server<br>•<br>The browser creates connection with the web server with the matching IP<br>address<br>•<br>A request for the resource is sent to the web server with that IP address<br>•<br>The browser renders and displays the result<br>•<br>The IP address is stored in the browser cache for future use</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(d)(i)</td><td class="ms-ans">1 mark for the working<br>1 mark for the correct answer<br>Working:<br>(512 * 2048 * 8) / (8 * 1024 ) // (512 * 2048) / 1024<br>// (29 * 211 * 23) / (23 * 210) // (29 * 211) / 210<br>Answer: 1024 kibibytes // 210 kibibytes</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(d)(ii)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>The file will contain metadata<br>•<br>The file will have a header</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(d)(iii)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>Sequences of consecutive identical colours / pixels<br>•<br>... are stored as the colour value and the number of times it occurs<br>consecutively</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -415,9 +290,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_12_Q5" placeholder="Nhập bài làm của bạn cho 9618_w25_12_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>Covers a small geographical area<br>•<br>Normally privately owned / dedicated infrastructure<br>•<br>Can use wired or wireless communication</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>All computers directly connected to switch and no other connections<br>•<br>Switch connected directly to server</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">1 mark per bullet point, max 3 marks<br>•<br>The sending device sends the packets to the switch<br>•<br>The switch checks the destination address on each packet<br>•<br>… and sends them only to the intended receiver</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(d)</td><td class="ms-ans">1 mark per bullet point, max 3 marks<br>•<br>The use of CSMA/CD // Carrier Sense Multiple Access with Collision<br>Detection<br>•<br>The workstations listen to the communication channel<br>•<br>... and send data only when there is no data being transmitted / the line is<br>idle<br>•<br>If a collision is detected, transmission is aborted<br>•<br>…and a jamming signal is sent<br>•<br>The workstation calculates a random wait time before trying to re-transmit<br>•<br>The random time is increased if there are multiple collisions</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(e)</td><td class="ms-ans">1 mark for correct threat<br>1 mark corresponding description<br>1 mark for correct method of prevention<br>Threat<br>Description<br>Prevention<br>Malware /<br>Malicious code that can<br>Anti-virus // Anti-<br>Virus<br>alter/delete files<br>malware // Firewall<br>Spyware<br>Records keystrokes which are<br>Anti-spyware //<br>sent to third party<br>Firewall // Anti-<br>malware<br>Hacking<br>Gaining unauthorised access to<br>Authentication //<br>a computer network / device<br>Firewall<br>Phishing<br>Emails supposedly from<br>Use a spam filter //<br>reputable companies are sent to<br>Do not open emails<br>trick people into revealing<br>from unknown<br>personal information<br>sources<br>Pharming<br>Users are directed to a bogus<br>Use a VPN // Anti-<br>website that looks legitimate to<br>malware// Do not<br>obtain personal information<br>open links or<br>download<br>attachments</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -471,9 +350,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_13_Q2" placeholder="Nhập bài làm của bạn cho 9618_w25_13_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">3 marks for 6 correct ticks<br>2 mark for 4 or 5 correct ticks<br>1 mark for 2 or 3 correct ticks<br>Example of data<br>Number of bits<br>4<br>8<br>16<br>24<br>32<br>64<br>128<br>✓<br>the hexadecimal<br>value F139<br>16 000 000 unique<br>✓<br>amplitude values<br>✓<br>an IPv4 address<br>256 unique colours<br>✓<br>✓<br>an IPv6 address<br>the denary value<br>✓<br>65 000</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark<br>1111 1001 0100</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark<br>1111 0010</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(d)</td><td class="ms-ans">1 mark<br>E33B</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -527,9 +410,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_11_Q8" placeholder="Nhập bài làm của bạn cho 9618_s24_11_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 16–16 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark for each correct row:<br>Statement<br>Bus<br>Star<br>Mesh<br><br>all devices connect to one central device<br><br>all devices connect to a central cable<br><br>multiple paths for the packets to travel<br><br><br>robust against damage because if any line fails,<br>the rest of the network retains full functionality<br><br>most likely to lose data through collisions</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">8(b)(i)</td><td class="ms-ans">1 mark for:<br>to be visible to and accessible by other devices on the internet</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">8(b)(ii)</td><td class="ms-ans">1 mark each:<br>•<br>IPv4 has 4 groups of digits whilst IPv6 has 8 groups<br>•<br>IPv4 is usually represented in denary whilst IPv6 is usually represented<br>in hexadecimal<br>•<br>IPv4 groups are between 0 and 255 whilst IPv6 is between 0 and FFFF<br>•<br>IPv4 is 32 bits whilst IPv6 is 128 bits</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -583,9 +470,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_13_Q5" placeholder="Nhập bài làm của bạn cho 9618_s24_13_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)(i)</td><td class="ms-ans">1 mark for:<br>Dedicated/bespoke services/storage on a remote server only available to<br>company</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(a)(ii)</td><td class="ms-ans">1 mark each to max 3:<br>e.g.<br>•<br>Not reliant on a third party<br>•<br>… gives greater control over security/privacy<br>•<br>… gives greater control over backup<br>•<br>Storage can be tailored/scalable to company requirements// an example<br>e.g. the amount of storage accessible/ facilitating the sharing of files</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark each:<br>•<br>Sending computer transmits packets directly to switch/router/central<br>device<br>•<br>Switch/router/central device checks destination address of packet and<br>forwards directly to that device</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)(i)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Jamming signal is transmitted by the sending device<br>•<br>Transmission is aborted<br>•<br>The sending device waits a random time before trying to send data<br>again ...<br>•<br>... if further collisions occur the wait time is increased</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)(ii)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Random time increased each time so can be infinite waiting<br>•<br>May be constant jamming signal so nothing ever sends<br>•<br>Certain nodes cannot be prioritised<br>•<br>High power consumption<br>•<br>Only suitable for short distance network // limited distance<br>•<br>Not scalable // more nodes means exponentially longer waiting times</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(d)</td><td class="ms-ans">1 mark for:<br>Static means the IP for that device does not change and Private means it can<br>only be accessed/seen/used within the LAN</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -635,9 +526,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_13_Q9" placeholder="Nhập bài làm của bạn cho 9618_w24_13_Q9 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 16–20 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>A WAN covers a large geographical area<br>•<br>External/public infrastructure is used<br>•<br>Non-dedicated hardware</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">1 mark for correct media 1 mark for matching description e.g.<br>•<br>Fibre optic<br>•<br>Transmits data as pulses of light<br>•<br>Radio waves / microwaves<br>•<br>Transmits electromagnetic waves on different frequencies</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">9(c)</td><td class="ms-ans">1 mark for each bullet point (max 4)<br>•<br>Data is compressed before transmitting<br>•<br>The video and audio are transmitted continuously as a series of bits<br>•<br>The video is uploaded to a media server<br>•<br>On download, the media server sends the data to a buffer<br>•<br>The buffer stores data from server until the receiving device can<br>process it<br>•<br>The receiving device receives the bit stream from the buffer</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">9(d)(i)</td><td class="ms-ans">1 mark for public IP address and 1 mark for private IP address:<br>Public IP address:<br>•<br>So that the router is visible to the Internet/external network/WAN<br>Private IP address:<br>•<br>So that the router is identified to computers within the LAN</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(d)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>It allows the network to be divided into smaller networks<br>•<br>… which reduces traffic in some parts of the network // reduces<br>congestion<br>•<br>… because traffic only travels through the parts necessary<br>•<br>… which hides the complexity of network<br>•<br>… and allows for easier maintenance of the network</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -684,9 +579,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_12_Q1" placeholder="Nhập bài làm của bạn cho 9618_s23_12_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–5 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Allows the sharing of files/data // Allows communication between the<br>devices<br>•<br>Allows the sharing of resources e.g. hardware / software (applications)<br>•<br>Allows central management // by example, backup, security, etc.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Covers a small geographical area<br>•<br>The infrastructure is privately owned // not controlled by external<br>organisations</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Each computer directly connected only to the server ...<br>•<br>... all components correctly labelled<br>Computer<br>Computer 4<br>1<br>Server<br>Computer<br>Computer</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(d)</td><td class="ms-ans">1 mark each to max 3<br>•<br>A protocol (suite)<br>•<br>For data transmission over standard / universal wired / cabled network<br>connections<br>•<br>Uses Carrier Sense Multiple Access / Collision Detection (CSMA/CD)<br>•<br>Data is transmitted in frames<br>•<br>… each frame has a source and destination (IP/MAC) address<br>•<br>... and error checking data (so damaged frames can be resent)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(e)</td><td class="ms-ans">1 mark each<br>•<br>The server performs minimal / some processing for the client<br>•<br>The clients also do most of their own processing/work independently //<br>most of the resources are installed locally</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -741,9 +640,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_13_Q2" placeholder="Nhập bài làm của bạn cho 9618_s23_13_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–5 • 15 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark each to max 2<br>•<br>WAN covers a large geographical area and LAN covers a small<br>geographical area<br>•<br>LAN connections between devices are usually physical, whereas the<br>WAN connections are often virtual<br>•<br>A LAN has a high data transfer rate, whereas a WAN has a low data<br>transfer rate<br>•<br>The ownership of a LAN is private; the ownership of a WAN can be<br>private or public<br>•<br>LAN is usually more secure than a WAN because protection is easier<br>to implement</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">1 mark each to max 2<br>•<br>All computers are connected to at least one other device<br>•<br>There are multiple routes between devices<br>•<br>The computers can act as relays, passing packets on towards the final<br>destination</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">1 mark each to max 2<br>•<br>If one line goes down there are more routes available<br>•<br>Improved security as not using one main line<br>•<br>No/fewer collisions<br>•<br>New nodes can be added without interruption or interfering with other<br>nodes<br>•<br>More secure because data is sent over a dedicated connection</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Server performs all processes required by the task and/or data storage<br>•<br>Clients only sends requests to the server and displays the returned<br>results</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(d)</td><td class="ms-ans">1 mark each to max 4<br>Examples:<br>•<br>Some students might only have one sort of connection on their device<br>•<br>Wired provides better performance for the student&#x27;s device<br>•<br>... for example, enabling faster access to university databases<br>•<br>There will be less interference if students connect via a cable<br>•<br>Students can transmit private/confidential data/work securely<br>•<br>... for example, their final dissertation<br>•<br>Wireless connection means that the students can use their devices in<br>different rooms/sites/outside/anywhere more freely // student devices<br>can be portable<br>•<br>Wireless connection enables the students to bring multiple devices //<br>bring their own devices // change devices</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(e)</td><td class="ms-ans">1 mark for identification<br>•<br>IP address is made up of a network ID and a host ID<br>1 mark each to max 2 for description<br>•<br>Each device in a subnetwork has the same network ID // Each<br>subnetwork has a different network ID<br>•<br>Every device in each subnetwork has a different host ID but the same<br>network ID // the host ID uniquely identifies the device within the<br>subnetwork</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -793,9 +696,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_11_Q2" placeholder="Nhập bài làm của bạn cho 9618_w23_11_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>•<br>Receives packets from internet / external network<br>•<br>Implements a firewall<br>•<br>Analyses the destination IP address of each packet<br>•<br>Forwards the packet towards its destination // send packets onto local<br>network or external network<br>•<br>...using the routing table<br>•<br>Maintains / updates the routing<br>•<br>Allocates private IP addresses<br>•<br>Finds the most efficient route to the destination<br>•<br>Changes the packet format for transmission over the next network //<br>•<br>Network Address Translation (NAT):NAT is a technique used by routers<br>to allow multiple devices in a private local area network (LAN) to share a<br>single public IP address.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">Switch: 1 mark for each bullet point (max 1)<br>•<br>To allow two or more devices to communicate with one another<br>•<br>To connect individual devices to each other<br>•<br>To receive transmissions and forward them to their destination<br>Wireless Access Point (WAP): 1 mark for each bullet point (max 1)<br>•<br>To allow connection of devices (to the central device) using radio<br>signals / Wi-Fi<br>•<br>To allow the central device to send / receive radio signals / Wi-Fi signals<br>•<br>To allow wireless enabled devices to connect to a wired network<br>Bridge:1 mark for each bullet point (max 1)<br>•<br>To connect two LANs / segments with the same protocol<br>•<br>To transmit data between two networks with the same protocol</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>The students cannot access their files without a reliable internet<br>connection<br>•<br>The amount of space for no payment may be limited so students will have<br>to purchase more space if needed<br>•<br>The students do not have control over the backup (or security) of their<br>work // the students are dependent on a third party for the (security and)<br>backing up of their work</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(d)</td><td class="ms-ans">1 mark for each advantage and 1 mark for valid corresponding expansion<br>•<br>Star topology is more resilient to faults<br>• …because there is no single cable and leads to less disruption to teaching<br>•<br>Higher performance as fewer collisions<br>•<br>...because each device in the classroom is only connected to the switch<br>•<br>Easier to add new nodes<br>•<br>…because each device in the classroom connects directly to the switch<br>•<br>Easier to fault find compared to bus topology</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -861,9 +768,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_12_Q7" placeholder="Nhập bài làm của bạn cho 9618_w23_12_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–13 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>Only has four groups of digits // IPv6 has eight groups<br>•<br>Uses dotted notation instead of colons<br>•<br>Because it is a 32 bit / 4 byte address // IPv6 is 128 bits / 16 bytes</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">1 mark for server only connected to router<br>1 mark for two laptop computers connected only to router</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>•<br>The data from the sending laptop is transmitted to the router<br>•<br>The data has address of recipient<br>•<br>The router determines recipient’s destination address<br>•<br>... by using a routing table<br>•<br>The router transmits data directly / only to recipient</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(iii)</td><td class="ms-ans">1 mark for each use (max 2) and<br>1 mark for corresponding expansion (max 2)<br>•<br>To improve the security of the LAN<br>•<br>… so that devices do not receive unintended data<br>•<br>… so that a compromised device does not expose the whole network<br>•<br>... so not all devices can access all segments<br>•<br>To make the network management easier<br>•<br>… because faults can be isolated more efficiently<br>•<br>... by appropriate example<br>•<br>To make the network easier to expand // For better control of network<br>growth<br>•<br>… by allowing for greater range of IP addresses to be available<br>•<br>To improve network performance<br>•<br>To reduce network congestion<br>•<br>… by localising network communications  // by dividing data between<br>segments<br>•<br>… so that devices are not flooded with data<br>•<br>… because data sent between devices on the same subnet stays within<br>the subnet</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>•<br>To monitor the communications channel<br>•<br>To send data only when there is no data being transmitted / the line is<br>quiet / idle<br>•<br>To detect a collision and then stop transmissions of further data //<br>transmit a jamming signal<br>•<br>To calculate a random wait time / back-off time<br>•<br>... then retransmit the data after that random wait time<br>•<br>Increase random time if multiple collisions</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(d)</td><td class="ms-ans">1 mark for each highlighted area<br>Type of IP address<br>Description<br>an IP address that is assigned to a device<br>public IP address<br>to allow direct access on the internet<br>an IP address that is fixed / doesn’t<br>static IP address<br>change each time a device re-joins a LAN<br>/ network<br>an IP address used for internal LAN<br>private IP address<br>communication only<br>an IP address that may be refreshed /<br>dynamic IP address<br>changed each time a device re-joins a<br>LAN / network</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -890,9 +801,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_11_Q8" placeholder="Nhập bài làm của bạn cho 9618_w22_11_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 19–19 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8</td><td class="ms-ans">1 mark for bullet point (max 4):<br>•<br>CSMA/CD is a protocol used to detect and prevent collisions in a bus<br>topology<br>•<br>before transmitting, a device checks if the channel is busy<br>•<br>If the channel is busy the device waits // if the channel is free the data is<br>sent<br>•<br>because there is more than one computer connected to the same<br>transmission medium<br>•<br>... two workstations can start to transmit at the same time, causing a<br>collision<br>•<br>If a collision is detected by the device, transmission is aborted / a<br>jamming signal is transmitted<br>•<br>both devices wait a (different) random time and then try again</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -937,9 +852,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_12_Q10" placeholder="Nhập bài làm của bạn cho 9618_w22_12_Q10 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 17–20 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">10(a)</td><td class="ms-ans">all four computers directly connected to the switch and no other connections.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">10(b)(i)</td><td class="ms-ans">1 mark for the device. 1 mark for corresponding reason.<br>•<br>Device: Server<br>•<br>Reason: Server processes the requests and authorises traffic // firewall<br>software on the server authorises traffic // server acts as the proxy<br>•<br>Device: Switch<br>•<br>Reason: Switch is connected to all the computers // to share access to<br>the router on the network</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">10(b)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 3):<br>•<br>receive packets from devices / internet<br>•<br>find destination of packets using the IP address<br>•<br>forward packets to the destination<br>•<br>assign private IP addresses to devices on LAN<br>•<br>store/update/maintain a routing table<br>•<br>find most efficient path to destination<br>•<br>maintain table of MAC and IP addresses<br>•<br>provides the LAN with a public IP address<br>•<br>acts as a gateway<br>•<br>performs protocol conversion<br>•<br>acts as a firewall</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1013,9 +932,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_13_Q7" placeholder="Nhập bài làm của bạn cho 9618_w22_13_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark for each correct answer:<br>The name of device A that allows<br>Router<br>the laptop to connect to the internet<br>A type of cloud, X<br>Public (cloud)<br>An example of an application, B,<br>Email / Graphics / Word processor /<br>that can run on the cloud,<br>Spreadsheet / Game / Database, etc.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">1 mark for a correct advantage:<br>•<br>not fixed to a single location<br>•<br>allows access in remote / rural areas<br>1 mark for each correct disadvantage (max 2):<br>•<br>high latency / lag / slow to connect<br>•<br>more expensive than wired methods, as need extra equipment<br>•<br>signal is affected by bad weather<br>•<br>the transmission speed is slower than fixed line broadband<br>•<br>direct line of sight needed</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(c)(i)</td><td class="ms-ans">1 mark for each bullet point (max 2)<br>Examples:<br>•<br>improves security<br>•<br>reduces congestion<br>•<br>allows extension of the network / devices attached<br>•<br>aids day-to-day management<br>•<br>improves performance</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(c)(ii)</td><td class="ms-ans">1 mark for each correct answer:<br>•<br>network ID = 10<br>•<br>host ID = 4</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1074,9 +997,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_11_Q4" placeholder="Nhập bài làm của bạn cho 9618_s21_11_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–13 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark per bullet point to max 2<br>•<br>All computers are of equal status<br>•<br>Each computer provides access to resources and data // data is<br>distributed<br>•<br>Computers can communicate and share resources<br>•<br>Each computer is responsible for its own security</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark per bullet point to max 2 per drawback<br>•<br>Reduced security // no central management of security<br>•<br>… only as secure as the weakest computer on the network<br>•<br>… each computer is at risk from viruses from other computers<br>•<br>No central management of backup<br>•<br>... if the data from one computer is not backed up it is lost to all of them<br>•<br>No central management of files/software<br>•<br>… consistency may be difficult to maintain<br>•<br>… each computer may have different software from the others<br>•<br>Individual computers may respond slower<br>•<br>… because they are being accessed by other computers<br>•<br>In order to share files etc. all the computers involved need to be switched<br>on<br>•<br>... so the files etc. may not be always available</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">1 mark for first 2 ticks, 1 mark for last 2 (shaded)<br>Performed<br>Not performed<br>Task<br>by router<br>by router<br><br>Receives packets from devices<br><br>Finds the IP address of a Uniform<br>Resource Locator (URL)<br><br>Directs each packet to all devices<br>attached to it<br><br>Stores the IP and/or MAC address of all<br>devices attached to it</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">1 mark per bullet point for justification up to max 3<br>No mark for identification of wired/wireless<br>Wired<br>•<br>Faster connection // higher bandwidth<br>•<br>…. needed as she is downloading/streaming large files<br>•<br>… less time waiting / less latency / fewer delays<br>•<br>More reliable / stable connection<br>•<br>… is less susceptible to issues with distance/walls/interference<br>•<br>More secure<br>Wireless<br>•<br>Freedom of movement<br>•<br>… can move between different rooms with a mobile device and still<br>receive/transmit data<br>•<br>… no need of a physical connection<br>•<br>Easily expanded if friends want to access the same network<br>•<br>Less cabling / expertise is needed<br>•<br>... making the initial setup less expensive</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">1 mark for identifying that she is using both.<br>1 mark per bullet point for justification<br>•<br>using internet because sending data on the infrastructure<br>•<br>using WWW because accessing a website (that is stored on a web<br>server operated by the webmail) that is part of the WWW</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1159,9 +1086,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_12_Q5" placeholder="Nhập bài làm của bạn cho 9618_s21_12_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–12 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each term correctly inserted<br>The control unit/bus transmits the signals to coordinate events based on the<br>pulses of the (system) clock.<br>The data bus carries data to components, while the address bus carries the<br>address where data is being written to or read from.<br>The arithmetic logic unit/ALU performs mathematical operations and logical<br>comparisons.</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark per bullet point to max 3 per factor. max 4 overall.<br>Number of cores:<br>•<br>Each core processes one instruction per clock pulse<br>•<br>More/multiple cores mean that sequences of instructions can be split<br>between them<br>•<br>… and so more than one instruction is executed per clock pulse // more<br>sequences of instructions can be run at the same time<br>•<br>More cores decreases the time taken to complete task<br>Clock speed:<br>•<br>Each instruction is executed on a clock pulse // one F-E cycle is run on<br>each clock pulse<br>•<br>... so the clock speed dictates the number of instructions that can be run<br>per second<br>•<br>The faster the clock speed the more instructions can be run per second</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(c)(i)</td><td class="ms-ans">1 mark per bullet point to max 2<br>•<br>Cloud storage can be free (for small quantities )<br>•<br>No need for separate (high capacity) storage devices // saves storage on<br>existing devices<br>•<br>Can access data from any computer with internet access<br>•<br>Most cloud data services will have in-built backup/disaster recovery<br>•<br>Security could be better<br>•<br>Can easily increase capacity<br>•<br>Data can be easily shared</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)(ii)</td><td class="ms-ans">1 mark per bullet point to max 2:<br>•<br>Can only access (the cloud) with internet access<br>•<br>Security may not be strong // no control over security<br>•<br>There may not be any backups // no control over backups<br>•<br>It can take a long time to upload/download the data<br>•<br>It can be more expensive in the long term<br>•<br>There could be a limit to the amount of storage unless paid for<br>•<br>There could be compatibility/access issues<br>•<br>There could be issues with the company offering cloud services</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(d)</td><td class="ms-ans">1 mark for each correct line</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1220,9 +1151,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_13_Q4" placeholder="Nhập bài làm của bạn cho 9618_s21_13_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–13 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark per bullet point to max 2<br>•<br>All computers are of equal status<br>•<br>Each computer provides access to resources and data // data is<br>distributed<br>•<br>Computers can communicate and share resources<br>•<br>Each computer is responsible for its own security</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark per bullet point to max 2 per drawback<br>•<br>Reduced security // no central management of security<br>•<br>… only as secure as the weakest computer on the network<br>•<br>… each computer is at risk from viruses from other computers<br>•<br>No central management of backup<br>•<br>... if the data from one computer is not backed up it is lost to all of them<br>•<br>No central management of files/software<br>•<br>… consistency may be difficult to maintain<br>•<br>… each computer may have different software from the others<br>•<br>Individual computers may respond slower<br>•<br>… because they are being accessed by other computers<br>•<br>In order to share files etc. all the computers involved need to be switched<br>on<br>•<br>... so the files etc. may not be always available</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">1 mark for first 2 ticks, 1 mark for last 2 (shaded)<br>Performed<br>Not performed<br>Task<br>by router<br>by router<br><br>Receives packets from devices<br><br>Finds the IP address of a Uniform<br>Resource Locator (URL)<br><br>Directs each packet to all devices<br>attached to it<br><br>Stores the IP and/or MAC address of all<br>devices attached to it</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">1 mark per bullet point for justification up to max 3<br>No mark for identification of wired/wireless<br>Wired<br>•<br>Faster connection // higher bandwidth<br>•<br>…. needed as she is downloading/streaming large files<br>•<br>… less time waiting / less latency / fewer delays<br>•<br>More reliable / stable connection<br>•<br>… is less susceptible to issues with distance/walls/interference<br>•<br>More secure<br>Wireless<br>•<br>Freedom of movement<br>•<br>… can move between different rooms with a mobile device and still<br>receive/transmit data<br>•<br>… no need of a physical connection<br>•<br>Easily expanded if friends want to access the same network<br>•<br>Less cabling / expertise is needed<br>•<br>... making the initial setup less expensive</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">1 mark for identifying that she is using both.<br>1 mark per bullet point for justification<br>•<br>using internet because sending data on the infrastructure<br>•<br>using WWW because accessing a website (that is stored on a web<br>server operated by the webmail) that is part of the WWW</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1261,9 +1196,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_11_Q8" placeholder="Nhập bài làm của bạn cho 9618_w21_11_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 15–16 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark per bullet point<br>•<br>LAN<br>•<br>Small geographical area<br>•<br>No leasing external infrastructure / transmission media // does not use<br>internet to transmit within the building</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark per item<br>•<br>router<br>•<br>switch<br>•<br>hub</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">1 mark per bullet point to max 4<br>•<br>Provide interface to wireless network<br>•<br>… as an antenna<br>•<br>Receives analogue radio waves<br>•<br>… convert them to digital / binary<br>•<br>Checks incoming transmissions for correct MAC / IP address<br>•<br>… ignore transmissions not intended for it<br>•<br>Encrypts / encodes the data<br>•<br>Decrypts / decodes the data<br>•<br>Takes digital/binary input and converts to analogue waves<br>•<br>… sends the radio waves via the antenna</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1307,9 +1246,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_12_Q3" placeholder="Nhập bài làm của bạn cho 9618_w21_12_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each bullet point to max 3<br>•<br>The microphone has a diaphragm / ribbon<br>•<br>The incoming sound waves cause vibrations of the diaphragm<br>•<br>… causing a coil to move past a magnet // causing a magnet to move<br>past a coil (dynamic microphone) // changing the capacitance (condenser<br>microphone) // deforms the crystal (crystal microphone)<br>•<br>An electrical signal is produced</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">1 mark for identification of star topology<br>1 mark for justification<br>Devices are connected directly to the router independently<br>// all devices are only connected to the router</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">1 mark for each correct function to max 3<br>•<br>To receive packets from devices or the Internet<br>•<br>To forward / route packets to the destination<br>•<br>To find the destination of the packet<br>•<br>To assign / allocate private IP addresses to devices on LAN<br>•<br>To store / update / maintain a routing table<br>•<br>To find the most efficient path to the destination<br>•<br>To maintain a table of MAC and IP addresses</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1348,9 +1291,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_13_Q8" placeholder="Nhập bài làm của bạn cho 9618_w21_13_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 15–16 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark per bullet point<br>•<br>LAN<br>•<br>Small geographical area<br>•<br>No leasing external infrastructure / transmission media // does not use<br>internet to transmit within the building</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark per item<br>•<br>router<br>•<br>switch<br>•<br>hub</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">1 mark per bullet point to max 4<br>•<br>Provide interface to wireless network<br>•<br>… as an antenna<br>•<br>Receives analogue radio waves<br>•<br>… convert them to digital / binary<br>•<br>Checks incoming transmissions for correct MAC / IP address<br>•<br>… ignore transmissions not intended for it<br>•<br>Encrypts / encodes the data<br>•<br>Decrypts / decodes the data<br>•<br>Takes digital/binary input and converts to analogue waves<br>•<br>… sends the radio waves via the antenna</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1408,6 +1355,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

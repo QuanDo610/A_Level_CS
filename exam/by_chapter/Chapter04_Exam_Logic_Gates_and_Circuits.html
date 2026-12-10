@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -230,9 +93,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_11_Q6" placeholder="Nhập bài làm của bạn cho 9618_s26_11_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–14 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for each correct answer<br>2 Accept any recognized<br>notation<br>Y = NOT (B OR NOT C)<br>Accept Y = B NOR NOT C<br>Z = E NOR (NOT C XOR D)</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark for drawing a truth table with correct inputs<br>2 Ignore extra columns for<br>1 mark for the correct outputs in the NAND column<br>working<br>Input 1<br>Input 2<br>NAND<br>0<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>0</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -294,9 +161,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_12_Q8" placeholder="Nhập bài làm của bạn cho 9618_s26_12_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">1 mark for A column and 1 mark for B column<br>X<br>Y<br>Z<br>Working space<br>A<br>B<br>0<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">1 mark for a correct answer<br>1 Accept any correct Boolean notation<br>•<br>For example:<br>NOT (A XOR B)<br>•<br>𝐴̄. 𝐵̄. 𝐶̄ + 𝐴̄. 𝐵̄. 𝐶+ 𝐴. 𝐵. 𝐶̄ + 𝐴. 𝐵. 𝐶<br>NOT A XOR B // NOT B XOR A<br>Or<br>•<br>NOT (A OR B) OR (A AND B) // (NOT A AND NOT B) OR (A AND B)<br>A’B’C’ + A’B’C + ABC’ + ABC<br>•<br>(NOT A AND NOT B AND NOT C) OR (NOT A AND NOT B AND C) OR (A<br>AND B AND NOT C) OR (A AND B AND C)<br>•<br>A AND B OR (A NOR B)</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -346,9 +217,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_13_Q2" placeholder="Nhập bài làm của bạn cho 9618_s26_13_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each correct column<br>X<br>Y<br>Z<br>Working space<br>A<br>B<br>0<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark for two correct<br>1 Both are needed.<br>NAND and OR</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -401,9 +276,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_11_Q1" placeholder="Nhập bài làm của bạn cho 9618_s25_11_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark each:<br>X = Q AND (NOT P OR R)<br>Y = S XOR (Q NOR R)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for first 4 rows, 1 mark for second 4 rows<br>A<br>B<br>C<br>Working space<br>X<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -458,9 +337,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_12_Q4" placeholder="Nhập bài làm của bạn cho 9618_s25_12_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark each:<br>•<br>X = (R NOR S) XOR T<br>•<br>Y = (T AND U) OR U</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for first four rows, 1 mark for second four rows<br>A<br>B<br>C<br>Working space<br>X<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -512,9 +395,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_13_Q4" placeholder="Nhập bài làm của bạn cho 9618_s25_13_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for each correct statement<br>X = B NOR (A NOR C)<br>Y = (B AND C) XOR NOT D</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for 1st 4 rows<br>1 mark for 2nd 4 rows<br>A<br>B<br>C<br>Working space<br>X<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -560,9 +447,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_11_Q3" placeholder="Nhập bài làm của bạn cho 9618_w25_11_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per bullet point, max 2 marks<br>•<br>(A NAND B) and (NOT A OR NOT C)<br>•<br>XOR and NOT</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>One correct term: (R AND S AND NOT T)<br>// (NOT R AND NOT S AND T)<br>•<br>Second correct term plus the OR in correct place<br>Answer:<br>Q = (R AND S AND NOT T) OR (NOT R AND NOT S AND T)</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -618,9 +509,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_12_Q9" placeholder="Nhập bài làm của bạn cho 9618_w25_12_Q9 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–15 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">9(a)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>NOT (A XOR B)<br>•<br>NAND ((B AND C) OR A)<br>X = (NOT (A XOR B)) NAND ((B AND C) OR A)<br>// X = ((B AND C) OR A)  NAND (NOT (A XOR B))</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">9(b)</td><td class="ms-ans">1 mark for 1 or 2 row numbers correct, 2 marks all three correct<br>Row 2<br>Row 4<br>Row 7</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -674,9 +569,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_13_Q3" placeholder="Nhập bài làm của bạn cho 9618_w25_13_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark per shaded area, max 2 marks<br>A<br>B<br>C<br>X<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>A AND B OR C<br>•<br>C NOR D and final two gates</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -729,9 +628,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_11_Q1" placeholder="Nhập bài làm của bạn cho 9618_s24_11_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for:<br>(A XOR B) NOR C</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for NOT B XOR C<br>1 mark for NOT A and final AND plus NOT</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -776,9 +679,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_12_Q1" placeholder="Nhập bài làm của bạn cho 9618_s24_12_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for each correct answer:<br>NAND<br>•<br>The output is 0 when both inputs are 1, otherwise the output is 1<br>NOR<br>•<br>The output is 1 when both inputs are 0, otherwise the output is 0<br>XOR<br>•<br>The output is 1 when one of the inputs is 1 and the other input is 0,<br>otherwise the output is 0<br>OR<br>•<br>The output is 0 when both inputs are 0, otherwise the output is 1</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for both AND gates with correct inputs<br>1 mark for correct OR and NOT gates with correct inputs and no superfluous<br>gates:</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -848,9 +755,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_13_Q6" placeholder="Nhập bài làm của bạn cho 9618_s24_13_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–13 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6</td><td class="ms-ans">1 mark for each correct line:</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -898,9 +809,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_12_Q1" placeholder="Nhập bài làm của bạn cho 9618_w24_12_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for each shaded part.<br>A<br>B<br>C<br>X<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for (P XOR Q) and (Q OR NOT R)<br>1 mark for second XOR gate and final NAND gate with appropriate inputs</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -944,9 +859,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_13_Q1" placeholder="Nhập bài làm của bạn cho 9618_w24_13_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for:<br>Output is only 1 if one input is 1 and the other is 0 // Output is only 1 if both<br>inputs are different // Output is only 0 if both inputs are the same</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark each:<br>•<br>((A NOR B) AND (A OR B))<br>•<br>NAND (B AND C)<br>X = ((A NOR B) AND (A OR B)) NAND (B AND C)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">1 mark for NOT gate, 2 correct AND gates and the NAND gate<br>1 mark for OR gate and the final AND gate</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -989,9 +908,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_11_Q5" placeholder="Nhập bài làm của bạn cho 9618_s23_11_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–13 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for 2 gates<br>2 marks for all 4 gates</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark each<br>NAND<br>0 is only output when both inputs are 1 // 1 is only output when none, or<br>(either) one of the inputs is 1<br>NOR<br>1 is only output when both inputs are 0 // 0 is only output when (either) one<br>or both inputs are 1</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1045,9 +968,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_12_Q6" placeholder="Nhập bài làm của bạn cho 9618_s23_12_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–13 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for correct XOR and AND gates, with correct inputs<br>1 mark for correct NOT and NOR gates with correct inputs</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark for first 4 rows<br>1 mark for last 4 rows<br>P<br>Q<br>R<br>Working space<br>Z<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1102,9 +1029,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_13_Q1" placeholder="Nhập bài làm của bạn cho 9618_s23_13_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">NOT B</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark for first 4 rows correct; 1 mark for second 4 rows correct<br>A<br>B<br>C<br>X<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1155,9 +1086,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_11_Q4" placeholder="Nhập bài làm của bạn cho 9618_w23_11_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for each set of 4 rows (shaded)<br>A<br>B<br>C<br>X<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for both AND gates<br>1 mark for NOT gate and OR gate and NOR gate</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1203,9 +1138,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_12_Q4" placeholder="Nhập bài làm của bạn cho 9618_w23_12_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for each bullet point<br>•<br>A NAND B<br>•<br>NOT(B XOR C)<br>•<br>Final NAND<br>X = A NAND B NAND (NOT(B XOR C))</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for each set of rows (shaded)<br>A<br>B<br>C<br>X<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1258,9 +1197,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_13_Q4" placeholder="Nhập bài làm của bạn cho 9618_w23_13_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for each set of highlighted rows<br>P<br>Q<br>R<br>Y<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for P AND Q and NOT Q OR R<br>1 mark for NOT gate and AND gate and XOR gate</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1308,9 +1251,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_11_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_11_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>NOT A AND NOT B and NOT B AND NOT C // A NOR B and B NOR C<br>•<br>final OR and NOT gates (with correct inputs) // NOR gate (with correct<br>inputs)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for each set of rows as highlighted:<br>A<br>B<br>C<br>X<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1383,9 +1330,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_12_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_12_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for T AND NOT W<br>1 mark for NOT R OR NOT M<br>1 mark for final AND<br>X</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for each set of rows as highlighted:<br>A<br>B<br>C<br>X<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>to store data that does not change<br>•<br>data must be stored even when device is without power<br>•<br>to store boot up instructions / system software / firmware / BIOS</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1434,9 +1385,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_13_Q5" placeholder="Nhập bài làm của bạn cho 9618_w22_13_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>NOT (A AND B)<br>•<br>NOT (B AND C)<br>•<br>NOT(NOT(A AND B) OR NOT(B AND C))</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for each set of highlighted rows.<br>P<br>Q<br>R<br>Y<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>0</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1469,9 +1424,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_11_Q8" placeholder="Nhập bài làm của bạn cho 9618_s21_11_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 16–16 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8</td><td class="ms-ans">1 mark per correct row<br>Statement<br>AND<br>NAND<br>NOR<br>XOR<br>OR<br>The output is 1 only when<br><br>both inputs are 1<br>The output is 1 only when<br><br>both inputs are different<br>The output is 1 only when<br><br>both inputs are 0</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1520,9 +1479,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_12_Q3" placeholder="Nhập bài làm của bạn cho 9618_s21_12_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each correct gate, with correct inputs</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for each half (shaded)<br>A<br>B<br>C<br>Working space<br>S<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>1</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1555,9 +1518,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_13_Q8" placeholder="Nhập bài làm của bạn cho 9618_s21_13_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 16–16 • 3 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8</td><td class="ms-ans">1 mark per correct row<br>Statement<br>AND<br>NAND<br>NOR<br>XOR<br>OR<br>The output is 1 only when<br><br>both inputs are 1<br>The output is 1 only when<br><br>both inputs are different<br>The output is 1 only when<br><br>both inputs are 0</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1616,9 +1583,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_11_Q3" placeholder="Nhập bài làm của bạn cho 9618_w21_11_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark per bullet point<br>•<br>A AND B …<br>•<br>… XOR C …<br>•<br>… OR NOT B<br>((A AND B) XOR C) OR NOT B</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for each set of 4 rows (shaded)<br>A<br>B<br>C<br>Working space<br>X<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark for gate, 1 mark for matching symbol, 1 mark for matching truth table<br>NOR<br>A<br>B<br>OUTPUT<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>NAND<br>A<br>B<br>OUTPUT<br>0<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>0</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1674,9 +1645,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_12_Q2" placeholder="Nhập bài làm của bạn cho 9618_w21_12_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each completely correct truth table<br>NOR<br>A<br>B<br>Output<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>NAND<br>A<br>B<br>Output<br>0<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark for each correct bullet point<br>•<br>NOT (A AND B) // A NAND B<br>•<br>NOT the result AND C // the result NAND C<br>OR</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1735,9 +1710,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_13_Q3" placeholder="Nhập bài làm của bạn cho 9618_w21_13_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark per bullet point<br>•<br>A AND B …<br>•<br>… XOR C …<br>•<br>… OR NOT B<br>((A AND B) XOR C) OR NOT B</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for each set of 4 rows (shaded)<br>A<br>B<br>C<br>Working space<br>X<br>0<br>0<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark for gate, 1 mark for matching symbol, 1 mark for matching truth table<br>NOR<br>A<br>B<br>OUTPUT<br>0<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>NAND<br>A<br>B<br>OUTPUT<br>0<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>0</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1795,6 +1774,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

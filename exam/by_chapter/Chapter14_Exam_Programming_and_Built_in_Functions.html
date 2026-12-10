@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -243,9 +106,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_21_Q6" placeholder="Nhập bài làm của bạn cho 9618_s26_21_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 12 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">MP1 LEFT(DataPacket, 3) // MID(DataPacket, 1, 3)<br>MP2 MID(DataPacket, 5, 1)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Example solution:<br>FUNCTION RejectDescription(ThisReject : STRING)<br>RETURNS STRING<br>DECLARE Description : STRING<br>Description  MID(ThisReject, 7,<br>Part 1<br>LENGTH(ThisReject) - 6)<br>Part 2<br>OR:<br>Description  RIGHT(ThisReject, LENGTH(ThisReject) - 6)<br>Part 1                                      Part 2<br>RETURN Description<br>ENDFUNCTION<br>Mark as follows:<br>MP1<br>Function header and end function (and string parameter)<br>MP2<br>Calculation for description expression (part 1)<br>using MID/RIGHT<br>MP3<br>Calculation for description expression (part 2)<br>using the LENGTH function<br>MP4<br>Return of a calculated value and RETURN STRING in the header</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">Example solution:<br>DECLARE ThisPacket : STRING<br>DECLARE ThisLength : STRING<br>DECLARE ThisMachine : CHAR<br>DECLARE ThisDescription : STRING<br>OPENFILE &quot;Rejects.txt&quot; FOR READ<br>WHILE NOT EOF(&quot;Rejects.txt&quot;)<br>READFILE &quot;Rejects.txt&quot;, ThisPacket<br>ThisLength  LEFT(ThisPacket, 3)<br>ThisMachine  MID(ThisPacket, 5, 1)<br>ThisDescription  RejectDescription(ThisPacket)<br>IF STR_TO_NUM(ThisLength) &gt; 560 AND<br>(ThisMachine = &#x27;B&#x27; OR ThisMachine = &#x27;C&#x27;) THEN<br>OUTPUT ThisDescription<br>ENDIF<br>ENDWHILE<br>CLOSEFILE &quot;Rejects.txt&quot;<br>Mark as follows:<br>MP1<br>OPENFILE in READ mode and CLOSEFILE<br>MP2<br>Conditional loop -  terminates when EOF(&quot;Rejects.txt&quot;)<br>MP3<br>READFILE –  with correct syntax<br>MP4<br>‘Attempted’ isolation of length and machine data<br>MP5<br>IF STR_TO_NUM(ThisLength) &gt; 560 AND<br>(ThisMachine = ‘B‘ OR ThisMachine = ‘C‘)<br>MP6<br>OUTPUT of return value from RejectDescription() inside the<br>loop</td><td class="ms-mk">6</td></tr></tbody></table></div>
   </div>
@@ -400,9 +267,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_22_Q1" placeholder="Nhập bài làm của bạn cho 9618_s26_22_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 27 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">IF LENGTH(Pass) &lt; 6 OR LENGTH(Pass) &gt; 8 / &gt;= 9</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">THEN<br>Mark as follows:<br>1 Mark: Use of LENGTH function twice<br>1 Mark: Number 8 used in second condition</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(a)(iii)</td><td class="ms-ans">Mark as follows:<br>1<br>DECLARE LetterFlag, DigitFlag: BOOLEAN<br>1 mark for BOOLEAN<br>LetterFlag  FALSE<br>2<br>1 mark for FALSE<br>FOR Index  1 TO LENGTH(Pass)<br>3<br>1 mark for LENGTH<br>Character  MID(Pass, Index, 1)<br>4<br>1 mark for MID, Index and 1<br>5<br>IF IS_NUM(Character) = TRUE THEN<br>1 mark for IS_NUM<br>DigitFlag  TRUE<br>6<br>ELSE<br>LetterFlag  TRUE<br>1 mark for both variables being set to TRUE<br>7<br>IF NOT(LetterFlag AND DigitFlag) THEN<br>1 mark for NOT</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">One mark per state<br>Example answers:<br>1<br>Sensor activated (mode) / / Intruder/movement detected<br>(mode) // Alert Mode<br>2<br>Alarm sounding // Light flashing (mode) // Alarm activated<br>3<br>Error mode // Power loss detected (mode)  // Battery too<br>low mode<br>4<br>Tamper detected (mode)  // Lockdown (mode)<br>5<br>Disarm Mode // Maintenance Mode // Password Change<br>Mode // Service Mode<br>Max 2</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">One mark per event<br>3 Do not accept<br>repeating<br>Example answers:<br>examples in stem.<br>1<br>Movement / pressure (detected)<br>Reject Turning<br>2<br>Window opened / broken (detected)<br>system on. Reject<br>3<br>Door open (detected)<br>reference to<br>4<br>Entering wrong password (repeatedly)<br>creating password.<br>5<br>Entering password  to enter / exit maintenance mode /<br>silence alarm<br>6<br>Tampering / damaging alarm (system)<br>7<br>Time delay // Time passed after alarm triggered / before<br>alarm activated<br>8<br>Battery charge too low<br>9<br>Pressing panic button</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">Example Solution<br>3 Do not accept<br>once if lower-case<br>letters or<br>rule being<br>example of test<br>reason for invalid test<br>characters that are<br>tested<br>data<br>data<br>not letters or digits<br>used.<br>rule 1<br>1A<br>password is too short<br>rule 1<br>PHRASE345678<br>Password too long<br>rule 2<br>ABCDEF<br>Does not contain a digit<br>rule 2<br>1234567<br>Does not contain a letter<br>rule 3<br>PASSWRD2<br>letters are repeated<br>rule 3<br>ABCDEF11<br>Digits / Numbers are<br>repeated<br>rule 3<br>AAA111<br>Both digits and letters are<br>repeated<br>Accept Characters<br>repeated<br>Mark as follows:<br>Rule 1 test:<br>1 mark for one example of test data for rule 1 and appropriate<br>reason<br>Test data<br>A string of more than 8 characters that<br>contains both letters and digits.<br>Reject if test data<br>breaks Rule 2<br>The letters must be upper case<br>or/and Rule 3<br>Each character only occurs once<br>Reason<br>Password is too long</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">Rule 2 test (1 mark):<br>1 mark for two examples of test data that only breaks rule 2<br>and appropriate reasons.<br>Test data<br>A string between 6 and 8 characters long<br>Reject if letters<br>that contains no digits<br>repeated<br>Reason<br>Does not contain a digit<br>Test data<br>A string between 6 and 8 characters long<br>that contains no letters<br>Reject if digits<br>Reason<br>Does not contain a letter<br>repeated<br>Rule 3:<br>1 mark for two examples of test data for rule 3 and appropriate<br>Reject characters<br>reasons<br>repeated<br>Test data<br>A string between 6 and 8 characters long<br>where only digits are repeated<br>Reason<br>Digits are repeated<br>Test data<br>A string between 6 and 8 characters long<br>Reject if letters<br>where both characters and digits are<br>repeated<br>repeated<br>Reject if no letters<br>Reason<br>Both digits and letters are repeated</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(d)</td><td class="ms-ans">One mark per example<br>Example answers:<br>1<br>Structure chart // Problem / Program broken into modules //<br>Reject<br>Modular Diagram<br>‘Decomposition’ by<br>itself<br>2<br>Flowchart<br>Reject Module<br>3<br>Data Flow Diagram<br>Overview by itself<br>4<br>Identifier / Variable table // Data structure / Record structure<br>(designs)<br>5<br>File structure // Database Design<br>6<br>E-R Diagram<br>7<br>HCI Design // Report Design<br>8<br>Class Diagram // UML Diagram<br>9<br>Programming language to use<br>Max 3</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(e)</td><td class="ms-ans">One mark per stage<br>1<br>Analysis<br>2<br>Coding // Implementation<br>NE Development /<br>Programming<br>3<br>Maintenance<br>Max 2 marks</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(f)(i)</td><td class="ms-ans">Integration</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(f)(ii)</td><td class="ms-ans">One mark for the name, one for the description<br>Method:<br>Stub (testing)<br>Description:<br>1<br>A simple / dummy module is written to replace the module<br>Do not mark<br>(that is not working)<br>description if<br>2<br>The simple / dummy module will return an expected value /<br>method incorrect<br>will output a message (to show the module has been<br>called)<br>Guidance</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -494,9 +365,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_22_Q6" placeholder="Nhập bài làm của bạn cho 9618_s26_22_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–20 • 18 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">Mark Schme One – loop used to form return string<br>(See MS Two for solutions using LEFT()/MID() to form<br>return string)<br>Example solution<br>FUNCTION AddPadding() RETURNS STRING<br>CONSTANT Space = &#x27; &#x27;<br>DECLARE Plaintext : STRING<br>DECLARE LenOfPlaintext : INTEGER<br>DECLARE Index : INTEGER<br>REPEAT<br>OUTPUT &quot;Enter plaintext&quot;<br>INPUT Plaintext<br>LenOfPlaintext  LENGTH(Plaintext)<br>UNTIL LenOfPlaintext &gt;= 1 AND LenOfPlaintext<br>&lt;= 25<br>FOR Index  LenOfPlaintext + 1 TO 25<br>Plaintext  Plaintext &amp; Space<br>NEXT Index<br>// Alternative way to append spaces using<br>while loop<br>WHILE LENGTH(Plaintext) &lt;&gt; 25<br>Plaintext  Plaintext &amp; Space<br>ENDWHILE<br>//Alternative way to append spaces<br>DECLARE SpaceString : STRING<br>SpaceString  &quot;&quot;<br>FOR Index  LenOfPlaintext + 1 TO 25<br>SpaceString  SpaceString &amp; Space<br>NEXT Index<br>Plaintext  Plaintext &amp; SpaceString<br>RETURN Plaintext<br>ENDFUNCTION<br>Mark points<br>1<br>Function heading, return type and ending<br>MP 4 Must be a<br>2<br>Prompt for and input of plaintext<br>conditional loop<br>3<br>Conditional loop that checks one of the boundary values<br>If no loop used<br>4<br>Conditional loop that correctly checks both boundaries of<br>then MP3, MP4<br>plaintext<br>and MP5 can not<br>5<br>…Re-input of plaintext in a loop<br>be given<br>6<br>Loop that iterates for number of spaces to add to end of<br>plaintext<br>7<br>…Spaces appended to plaintext // Spaces appended to an<br>empty string<br>8<br>Correctly padded plaintext returned following a reasonable<br>attempt at MP7</td><td class="ms-mk">8</td></tr><tr><td class="ms-part">6(a)</td><td class="ms-ans">Mark Scheme Two - No Loop used to form return string –<br>use of LEFT()/MID() Function<br>Example Solution:<br>FUNCTION AddPadding() RETURNS STRING<br>CONSTANT Fill = &quot;                    &quot; //24<br>Spaces<br>DECLARE Plaintext : STRING<br>DECLARE LenOfPlaintext : INTEGER<br>DECLARE Index : INTEGER<br>REPEAT<br>OUTPUT &quot;Enter plaintext&quot;<br>INPUT Plaintext<br>LenOfPlaintext  LENGTH(Plaintext)<br>UNTIL LenOfPlaintext &gt;= 1 AND LenOfPlaintext<br>&lt;= 25<br>Plaintext  LEFT(Plaintext &amp; Fill, 25)<br>RETURN Plaintext<br>ENDFUNCTION<br>Mark points<br>1<br>Function heading, return type and ending<br>2<br>Prompt for and input of plaintext<br>3<br>Conditional loop that checks one of the boundary values<br>Conditional loop that correctly checks for length of plaintext<br>4<br>…Re-input of plaintext in a loop<br>5<br>Use of  string of at least 24 spaces<br>Correct use of LEFT() /  MID() function and &amp; to append<br>padding characters<br>Do not accept use<br>of language<br>6<br>Correctly padded plaintext returned following a reasonable<br>specific string<br>attempt at<br>manipulation<br>MP 6 and MP 7<br>which is not the<br>compatible with<br>the  pseudocode<br>used for the<br>syllabus</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">Solutions:<br>•<br>Grid : ARRAY[1 : 5, 1 : 5] OF CHAR<br>•<br>Grid : ARRAY[0 : 4, 0 : 4] OF CHAR<br>1 mark for boundaries of both array dimensions:<br>•<br>[1 : 5, 1 : 5]<br>Reject use of<br>•<br>[0 : 4, 0 : 4]<br>different brackets<br>eg ( )<br>1 mark for all other parts of declaration<br>Reject<br>CHARACTER<br>instead of CHAR<br>Reject STRING<br>instead of CHAR<br>Must be as exactly<br>as above but<br>accept use of<br>lowercase</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">Solution One : Using nested loop and output of each row in a<br>loop following nested loop<br>Example Solution<br>PROCEDURE PopulateGrid(Plaintext : STRING)<br>DECLARE Row, Column, Index : INTEGER<br>Index  1<br>FOR Row  1 TO 5<br>FOR Column  1 TO 5<br>Grid[Row, Column]  MID(Plaintext,<br>Index, 1)<br>Index  Index + 1<br>NEXT Column<br>Next Row<br>FOR Row  1 TO 5<br>OUTPUT Grid[Row, 1], Grid[Row, 2],<br>Grid[Row, 3],_<br>Grid[Row, 4],<br>Grid[Row, 5]<br>NEXT Row<br>ENDPROCEDURE<br>Mark Points<br>1<br>Generate Index, 1 to 25, used to extract all characters<br>from Plaintext<br>2<br>Generate both Row and Col in a loop<br>3<br>Extract an individual character from Plaintext in a loop<br>Syntax for MID()<br>4<br>Attempt to assign the extracted character to Grid in a<br>function must use<br>loop<br>parameters of<br>correct type –<br>5<br>Extraction and assignment of all 25 characters in<br>allow other string<br>Plaintext to Grid in a loop<br>handling function<br>combinations if<br>they work.<br>6<br>Attempt to identify / isolate 5 characters comprising at least<br>one row<br>Max 7 if Procedure<br>heading/parameter<br>7<br>Identify / isolate all 5 characters for all 5 rows<br>type incorrect<br>Penalise incorrect<br>8<br>Output all five rows of GRID, each on a separate line<br>syntax for indexes<br>i.e. [Row][Col]<br>instead once.</td><td class="ms-mk">8</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">Solution Two: Using nested loop and output of each string in a<br>loop following nested loop -<br>Example Solution<br>PROCEDURE PopulateGrid(Plaintext : STRING)<br>DECLARE Row, Column, Index : INTEGER<br>DECLARE RowString : STRING<br>FOR Row  1 TO 5<br>FOR Column  1 TO 5<br>Index  (Row – 1) * 5 + Column<br>Grid[Row, Column]  MID(Plaintext,<br>Index, 1)<br>NEXT Column<br>NEXT Row<br>FOR Row  1 TO 5<br>RowString &quot;&quot;<br>For Col  1 TO 5<br>RowString  RowString &amp; Grid[Row,<br>Column]<br>Next Col<br>OUTPUT RowString<br>NEXT Row<br>ENDPROCEDURE<br>Solution Three: Using nested loop where output string is<br>formed in the inner loop and output in string in the outer loop –<br>complex use of Index. No additional loop after nested loop<br>Example Solution<br>PROCEDURE PopulateGrid(Plaintext : STRING)<br>DECLARE Row, Column, Index : INTEGER<br>DECLARE RowString : STRING<br>FOR Row  1 TO 5<br>RowString  &quot;&quot;<br>FOR Column  1 TO 5<br>Index  (Row – 1) * 5 + Column<br>Grid[Row, Column]  MID(Plaintext,<br>Index, 1)<br>RowString  RowString &amp;<br>MID(Plaintext, Index, 1)<br>NEXT Column<br>OUTPUT RowString<br>NEXT Row<br>ENDPROCEDURE</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">Solution Four: No nested loop<br>Example Soution<br>PROCEDURE PopulateGrid(Plaintext : STRING)<br>DECLARE Row, Column, Index : INTEGER<br>Row  1<br>Col  0<br>FOR Index  1 TO 25<br>IF Index MOD 5 = 0 THEN<br>Row  Row + 1<br>Col  0<br>ENDIF<br>Col  Col + 1<br>Grid[Row, Column]  MID(Plaintext,<br>Index, 1)<br>NEXT Index<br>FOR Row  1 TO 5<br>OUTPUT Grid[Row, 1], Grid[Row, 2],_<br>Grid[Row, 3], Grid[Row, 4],<br>Grid[Row, 5]<br>NEXT Row<br>ENDPROCEDURE</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -570,9 +445,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_s26_23_Q5" placeholder="Nhập bài làm của bạn cho 9618_s26_23_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">RETURNS STRING<br>DECLARE Summary : STRING<br>Summary  MID(ThisApplicant, 8,<br>MP2<br>LENGTH(ThisApplicant)- 7)<br>MP3<br>Or:<br>Summary RIGHT(ThisApplicant, LENGTH(ThisApplicant) – 7)<br>MP2                                           MP3<br>RETURN Summary<br>ENDFUNCTION<br>Mark as follows:<br>MP1<br>Function identifier and function ending and parameter<br>Do not<br>MP2<br>Calculation for summary expression (part 1) – using MID or RIGHT<br>accept a<br>MP3<br>Calculation for summary expression (part 2) – using LENGTH<br>final<br>MP4<br>Return of the calculated STRING value (earlier declaration optional)<br>missing<br>and RETURNS STRING in the header  –<br>close<br>bracket (for<br>the MID or<br>RIGHT<br>function).<br>PROCEDURE Search(Initial : CHAR, ShortSurname : STRING)</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">DECLARE ThisApplicant, ThisSurname : STRING<br>DECLARE ThisInitial : CHAR<br>DECLARE Found : BOOLEAN<br>OPENFILE &quot;JobApps.txt&quot; (FOR) READ<br>Found  FALSE<br>REPEAT<br>READFILE &quot;JobApps.txt&quot;, ThisApplicant<br>ThisInitial  LEFT(ThisApplicant, 1)<br>ThisSurname  MID(ThisApplicant, 2, 5)<br>IF ThisSurname = ShortSurname<br>AND ThisInitial = Initial THEN<br>Found  TRUE<br>OUTPUT &quot;Name found&quot;<br>ENDIF<br>UNTIL Found = TRUE OR EOF(&quot;JobApps.txt&quot;)<br>IF Found = FALSE THEN<br>OUTPUT &quot;Name not Found&quot;<br>ENDIF<br>CLOSE(FILE) &quot;JobApps.txt&quot;<br>ENDPROCEDURE<br>Mark as follows:<br>1 mark per gap</td><td class="ms-mk">7</td></tr></tbody></table></div>
   </div>
@@ -617,9 +496,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_s25_23_Q5" placeholder="Nhập bài làm của bạn cho 9618_s25_23_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5</td><td class="ms-ans">Example solution:<br>FUNCTION Parity(BitString : STRING) RETURNS STRING<br>DECLARE Index, Count: INTEGER<br>Count  0<br>FOR Index  1 TO LENGTH(BitString)<br>IF MID(BitString, Index, 1) = &#x27;1&#x27; THEN<br>Count  Count + 1<br>ENDIF<br>NEXT Index<br>IF Count MOD 2 = 1 THEN<br>BitString  BitString &amp; &#x27;1&#x27;<br>ELSE<br>BitString  BitString &amp; &#x27;0&#x27;<br>ENDIF<br>RETURN BitString<br>ENDFUNCTION<br>MP1<br>Function heading and ending and parameter (STRING) and return<br>type STRING<br>MP2<br>Loop for length of BitString<br>MP3<br>Extract current character<br>in a loop<br>MP4<br>Compare current character to &#x27;1&#x27; or &#x27;0&#x27; in a loop<br>MP5<br>Increment count and was Initialised earlier in a loop<br>MP6<br>Check if even/odd number of 1s<br>MP7<br>Append &#x27;1&#x27; or &#x27;0&#x27; as appropriate<br>MP8<br>Return amended BitString</td><td class="ms-mk">8</td></tr></tbody></table></div>
   </div>
@@ -673,9 +556,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_w25_21_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_21_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">Number:          Any number where the first two digits sum to 5 / 15 and the<br>last three digits are 623<br>Explanation:<br>The remainder is the same / 3 //<br>The sum of the (first four) digits is the same / 13</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Example solution – conversion of Number to a string<br>FUNCTION Generate(Number : INTEGER) RETURNS INTEGER<br>DECLARE Total, Index, CheckDigit : INTEGER<br>DECLARE NumString : STRING<br>Total  0<br>NumString  NUM_TO_STR(Number)<br>FOR Index  1 TO LENGTH(NumString)<br>Total  Total + STR_TO_NUM(MID(NumString, Index,<br>1))<br>NEXT Index<br>CheckDigit  Total MOD 10<br>Number  Number * 10 + CheckDigit<br>// NumString  Numstring &amp; NUM_TO_STR(CheckDigit)<br>RETURN Number // STR_TO_NUM(NumString)<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Function heading, parameters return type and ending<br>2<br>Initialise Total<br>3<br>Convert Number to a string and loop for length of converted Number<br>4<br>attempt to form sum of digits in a loop<br>5<br>completely correct sum of digits in a loop<br>6<br>Calculate CheckDigit<br>7<br>Add CheckDigit to original number multiplied by 10 and return number<br>//<br>Convert CheckDigit to a character and appended to NumString and<br>then convert to a number and return</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Example Solution – no conversion to string<br>FUNCTION Generate(Number : INTEGER) RETURNS INTEGER<br>DECLARE Total, CheckDigit, Remainder, Num: INTEGER<br>Num  Number<br>Total  0<br>WHILE Num &gt; 0<br>Remainder  Num MOD 10<br>Num  Num DIV 10<br>Total  Total + Remainder<br>ENDWHILE<br>CheckDigit  Total MOD 10<br>Number  Number * 10 + CheckDigit<br>RETURN Number<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Function heading, parameters return type and ending<br>2<br>Initialise Total<br>3<br>Loop while Num &gt; 0<br>4<br>attempt to use MOD and DIV to sum successive digits in Number<br>5<br>completely correct sum of digits<br>6<br>Calculate CheckDigit<br>7<br>Add CheckDigit to original number and return number</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -784,9 +671,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_w25_22_Q3" placeholder="Nhập bài làm của bạn cho 9618_w25_22_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">Mark as follows:<br>MP1<br>1<br>open the file OldFile.txt in read (mode)<br>MP2<br>2<br>open the file NewFile.txt in write (mode)<br>3<br>read a line from OldFile.txt and store in LineX<br>MP3<br>4<br>read a line from OldFile.txt and store in LineY<br>read a line from OldFile.txt and store in LineZ<br>5<br>MP4<br>6<br>set NewString to<br>LineX &amp; &#x27;\&#x27; &amp; LineY &amp; &#x27;\&#x27; &amp; LineZ<br>MP5<br>7<br>write NewString to NewFile.txt<br>MP6<br>8<br>repeat from step 3 until end of OldFile.txt<br>9<br>close both files</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">It does not appear in (any of) the data items<br>// it does not appear in the ID and Name</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">MP1<br>Add a (single) new separator at the end of the third (original) item<br>MP2<br>Calculate the length of both new data items<br>MP3<br>Store / append the length (of the new each items)<br>MP4<br>as a fixed length / separated digit string // by example<br>Max 3</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -857,9 +748,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_w25_22_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_22_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6</td><td class="ms-ans">Example solution:<br>FUNCTION Compare(String1, String2 : STRING, __<br>CaseMatters : BOOLEAN, Position : CHAR) RETURNS<br>BOOLEAN<br>DECLARE S1Length : INTEGER<br>S1Length  LENGTH(String1)<br>IF LENGTH(String2) &lt; S1Length THEN<br>RETURN FALSE // String2 is shorter than String1<br>ENDIF<br>IF CaseMatters = FALSE THEN<br>String1  TO_UPPER(String1)<br>String2  TO_UPPER(String2)<br>ENDIF<br>CASE Position<br>&#x27;e&#x27;  : String2  RIGHT(String2, S1Length)<br>&#x27;s&#x27;  : String2  LEFT(String2, S1Length)<br>ENDCASE<br>IF String1 = String2 THEN<br>RETURN TRUE<br>ELSE<br>RETURN FALSE<br>ENDIF<br>ENDFUNCTION<br>Mark as follows:<br>MP1<br>Function heading and parameters and ending and return type<br>MP2<br>Calculate length of String1<br>MP3<br>if String2 is shorter than String1, return FALSE<br>MP4<br>Compare (modified) strings<br>MP5<br>Test CaseMatters - if FALSE and convert two string(s) to same<br>case<br>MP6<br>Test for the value of ‘s’/’e’ and form modified string(s) in one or both<br>cases<br>MP7<br>Return appropriate BOOLEAN value in all cases</td><td class="ms-mk">7</td></tr></tbody></table></div>
   </div>
@@ -900,9 +795,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_w25_23_Q4" placeholder="Nhập bài làm của bạn cho 9618_w25_23_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">Example solution:<br>PROCEDURE Store()<br>DECLARE Index, StartPos, ThisNum : INTEGER<br>DECLARE ThisString : STRING<br>Index  1<br>StartPos  1<br>WHILE StartPos &lt; LENGTH(NumString) AND Index &lt; 21<br>ThisString  MID(NumString, StartPos, 3)<br>ThisNum  STR_TO_NUM(ThisString)<br>Data[Index]  ThisNum<br>Index  Index + 1<br>StartPos  StartPos + 4<br>ENDWHILE<br>ENDPROCEDURE<br>Mark as follows:<br>1<br>Declare all local variables used<br>2<br>Conditional loop while end of string not reached<br>3<br>... and array not full<br>4 Attempted use of MID() // Attempted use of Right() and Left()<br>5<br>Correct extraction and use next three letter substring from NumString in<br>a loop<br>6<br>Convert to integer and assign value to array element in a loop<br>7<br>Correct increment of array index by 1 and start position of substring by 4<br>Max 6<br>Alternative FOR loop solution:<br>PROCEDURE Store()<br>DECLARE Index, StartPos, ThisNum : INTEGER<br>DECLARE ThisString : STRING<br>StartPos  1<br>FOR Index  1 TO 20<br>ThisString  MID(NumString, StartPos, 3)<br>ThisNum  STR_TO_NUM(ThisString)<br>Data[Index]  ThisNum<br>StartPos  StartPos + 4<br>IF StartPos &gt; LENGTH(NumString) THEN<br>Break<br>ENDIF<br>NEXT Index<br>ENDPROCEDURE</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">4</td><td class="ms-ans">Alternative where number of 3-digit substrings calculated<br>StartPos  1<br>NumOfSubStrings  ((LENGTH(NumString) + 1)DIV 4))<br>FOR Index  1 TO NumOfSubString<br>ThisString  MID(NumString, StartPos, 3)<br>ThisNum  STR_TO_NUM(ThisString)<br>Data[Index]  ThisNum<br>StartPos  StartPos + 4<br>IF Index = 20 THEN<br>Break<br>ENDIF<br>NEXT Index<br>Mark as follows:<br>1<br>Declare all variables used<br>2<br>Loop for 20 iterations // number of 3-digit numbers in the NumString<br>3<br>Attempted use of MID()// Attempted use of Right() and Left()<br>4<br>Correct extraction and use next three letter substring from NumString in<br>a loop<br>5<br>Convert to integer and assign value to array element in a loop<br>6<br>Increment StartPos by 4 in a loop<br>7<br>Test for end of NumString and Break // Test for end of array and<br>Break<br>Max 6</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">4</td><td class="ms-ans">Alternative Solution extracting one character at a time and testing for comma<br>PROCEDURE Store()<br>DECLARE Index, Position : INTEGER<br>DECLARE SubString : STRING<br>Decalre ThisCharacter : CHAR<br>Index  1<br>Position  0<br>SubString  &quot;&quot;<br>WHILE Index &lt;= 20 AND Position &lt;= LENGTH(NumString)<br>Charcter  MID(NumString, Position, 1)<br>IF Character = &#x27;,&#x27;<br>Data[Index]  STR_TO_NUM(SubString)<br>Index  Index + 1<br>SubString  &quot;&quot;<br>ELSE<br>SubString  SubString &amp; Character<br>ENDIF<br>Position  Position + 1<br>ENDWHILE<br>Data[Index]  STR_TO_NUM(SubString) //last 3 digit<br>string<br>ENDPROCEDURE<br>Mark as follows:<br>1<br>Declare all variables used<br>2<br>Conditional loop while end of string not reached<br>3<br>... and array not full<br>4<br>Correct extraction and use of a character from NumString in a loop<br>5<br>Test for comma in a loop<br>6<br>If true convert substring to number<br>… and store in Data array and set SubString to &quot;&quot; and increment<br>Index<br>7<br>Otherwise concatenate next character from NumString to end of<br>Substring<br>Max 6</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -949,9 +848,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_w25_23_Q6" placeholder="Nhập bài làm của bạn cho 9618_w25_23_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–16 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark per point:<br>1<br>Create a list of numbers that should generate all of the possible check<br>digit values<br>2<br>and check that each / the / a generated value is as expected</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Note 2 different solutions with different mark scheme<br>Example solution – conversion to string and using a loop<br>FUNCTION CheckNumber(Number : INTEGER) RETURNS BOOLEAN<br>DECLARE Total, Index, CheckDigit : INTEGER<br>DECLARE NumString : STRING<br>Total  0<br>NumString  NUM_TO_STR(Number)<br>CheckDigit  STR_TO_NUM(RIGHT(NumString, 1))<br>// CheckDigit  Number MOD 10<br>FOR Index  1 TO LENGTH(NumString) – 1<br>// 1 TO LENGTH(NUM_TO_STR(Number DIV 10))<br>Total  Total + STR_TO_NUM(MID(NumString, Index,<br>1))<br>ENDFOR<br>IF Total MOD 10 &lt;&gt; CheckDigit THEN<br>RETURN FALSE<br>ENDIF<br>RETURN TRUE<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Function Header including Identifier, parameters and return type<br>2 Use of Num_TO_STR to convert parameter<br>// Use of Num_TO_STR to convert parameter excluding least significant<br>digit to a string<br>3<br>Extract CheckDigit from NumString<br>// Extract least significant digit from parameter<br>4<br>Loop for length of NumString – 1 following correct convesrion to string<br>5<br>attempt to form sum of digits in a loop<br>6<br>completely correct sum of digits in a loop and of sum initialised before<br>loop<br>7<br>Calculate check digit from sum<br>8<br>Compare sum with final digit of parameter and return appropriate<br>Boolean value<br>Max 7</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Example solution – numeric version<br>FUNCTION CheckNumber(Number : INTEGER) RETURNS BOOLEAN<br>DECLARE Sum, CheckDigit, Remainder: INTEGER<br>Remainder  Number MOD 10<br>Number  Number DIV 10<br>CheckDigit  Remainder<br>Sum  0<br>WHILE Nummer &gt; 0<br>Remainder  Number MOD 10<br>Number  Number DIV 10<br>Total  Total + Remainder<br>ENDWHILE<br>IF Total MOD 10 &lt;&gt; CheckDigit THEN<br>RETURN FALSE<br>ENDIF<br>RETURN TRUE<br>ENDFUNCTION<br>1<br>Function Header including Identifier, parameters and return type<br>2<br>Initialise Sum<br>3<br>Set CheckDigit to least significant digit in Number<br>4<br>Loop while Number &gt; 0<br>5<br>attempt to use MOD and DIV to sum successive digits in Number in loop<br>6<br>completely correct sum of all digits in Number apart from least significant<br>digit in loop<br>7<br>Calculate check digit from sum<br>8<br>Compare with CheckDigit and return appropriate Boolean value<br>Max 7</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -1020,9 +923,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_s24_21_Q1" placeholder="Nhập bài làm của bạn cho 9618_s24_21_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">Assignment statement<br>Data type<br>A  LEFT(MyName, 1)<br>CHAR / STRING<br>B  Total * 2<br>INTEGER / REAL<br>C  INT(ItemCost) / 3<br>REAL<br>D  &quot;Odd OR Even&quot;<br>STRING<br>One mark per row</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">Expression<br>Evaluates to<br>Tries &lt; 10 AND NOT Sorted<br>TRUE<br>Tries MOD 4<br>1<br>TO_LOWER(MID(ID, 3, 1))<br>&#x27;a&#x27; // &quot;a&quot;<br>LENGTH(ID &amp; &quot;xx&quot;) &gt;= Tries<br>TRUE<br>One mark per row</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">The names do not reflect / indicate the purpose of the variable // the names<br>are not meaningful</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans">They make the program more difficult to understand / debug / maintain</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)(iii)</td><td class="ms-ans">One mark from:<br>•<br>Indentation / use of white space<br>•<br>Capitalisation of keywords<br>•<br>Use of comments<br>•<br>Use of modular programming<br>•<br>Use of local variables<br>Note: max 1 mark</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1097,9 +1004,13 @@ CALL Process(&quot;X3Y2W4&quot;)
     <textarea class="q-textarea" data-qid="9618_s24_21_Q5" placeholder="Nhập bài làm của bạn cho 9618_s24_21_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 20 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per zone.<br>OTHERWISE : CALL Error(C)</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">5(b)(i)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(b)(ii)</td><td class="ms-ans">After the &#x27;Z&#x27; clause in the CASE construct // before the ENDCASE<br>FUNCTION IsRA(x1, y1, x2, y2, x3, y3 : INTEGER) RETURNS</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1168,9 +1079,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_s24_22_Q5" placeholder="Nhập bài làm của bạn cho 9618_s24_22_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)(i)</td><td class="ms-ans">One mark per error:<br>Syntax:<br>1. NEXT Index (should be ENDWHILE)<br>2. &#x27;&amp;&#x27; used to concatenate an integer (in OUTPUT statement)<br>Other:<br>3.<br>Accesses element outside range // Accesses element 0</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(a)(ii)</td><td class="ms-ans">One mark per point:<br>Statement:<br>•<br>The OTHERWISE statement<br>Explanation:<br>•<br>The result of MOD 2 can only be 0 or 1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">Run-time</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1263,9 +1178,13 @@ ENDPROCEDURE
     <textarea class="q-textarea" data-qid="9618_s24_22_Q6" placeholder="Nhập bài làm của bạn cho 9618_s24_22_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">Example solution:<br>Function Trim(Name : STRING) RETURNS STRING<br>CONSTANT Dots = &quot;...&quot;<br>CONSTANT Space = &quot; &quot;<br>IF LENGTH(Name) &lt;= 16 THEN<br>RETURN Name<br>ENDIF<br>// Otherwise it has to be trimmed<br>WHILE LENGTH(Name) &gt; 13<br>REPEAT<br>Name  LEFT(Name, LENGTH(Name) - 1) // strip<br>last char<br>UNTIL RIGHT(Name, 1) = Space // back to SPACE<br>ENDWHILE<br>Name  LEFT(Name, LENGTH(Name) - 1) // remove the<br>space<br>Name  Name &amp; Dots<br>RETURN Name<br>ENDFUNCTION<br>Mark as follows:<br>1. Function heading, ending, parameter and return type<br>2. If length of original string &lt;= 16 then return original string<br>3. Any Conditional loop...<br>4.     until string is short enough<br>5.     Inner conditional loop / second condition to identify word(s) to<br>remove from the end of string // Check to identify word(s) to remove<br>from the end of string<br>6. Attempt to strip characters back to space<br>7. Correct removal of word/words from end of string and remove final<br>space<br>8. Concatenate Dots and return result<br>Max 7 marks</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">A (very) large file is created // redundant zeroes are stored in the file</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">One mark for:<br>•<br>Values are delimited by a special character / a separator character<br>•<br>First character indicates sample length<br>Max 1 mark</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(iii)</td><td class="ms-ans">The algorithm to store / extract / separate the individual values is more<br>complex / takes longer to execute / run / process<br>NE Algorithm is more complicated</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1345,9 +1264,13 @@ ENDFUNCTION   [6]
     <textarea class="q-textarea" data-qid="9618_s24_22_Q8" placeholder="Nhập bài làm của bạn cho 9618_s24_22_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 18–24 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">One mark for reason, one for benefit<br>Reason: (Program is) easier to design / implement / test / debug / modify<br>Benefit: Easier to check that each stage works as expected</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">Example algorithm based on finding position of first non-space character and<br>then using substring function:<br>FUNCTION DeleteSpaces(Line : STRING) RETURNS STRING<br>DECLARE NewLine : STRING<br>DECLARE EndOfLeading : BOOLEAN<br>DECLARE Count, NumSpaces : INTEGER<br>DECLARE NextChar : CHAR<br>CONSTANT Space = &quot; &quot;<br>NumSpaces  0<br>EndOfLeading  FALSE<br>FOR Count  1 TO LENGTH(Line)<br>NextChar  MID(Line, Count, 1)<br>IF NextChar &lt;&gt; Space AND EndOfLeading = FALSE<br>THEN<br>NumSpaces  Count - 1 // the number to trim<br>EndOfLeading = TRUE<br>ENDIF<br>NEXT Count<br>NewLine  RIGHT(Line, LENGTH(Line) - NumSpaces)<br>RETURN NewLine<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Loop to length of parameter // Loop until first non-space<br>character in Line<br>2<br>Extract a character in a loop<br>3<br>Identify first non-space character in a loop<br>4<br>Attempt at removing leading spaces in Line<br>5<br>Leading spaces removed from Line / / Create new string without leading<br>space<br>6<br>Return a string following a reasonable attempt at removing leading spaces<br>in Line</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">8(c)</td><td class="ms-ans">Example:<br>PROCEDURE Stage_2(F1, F2 : STRING)<br>DECLARE Line : STRING<br>DECLARE Count : INTEGER<br>Count  0<br>OPEN F1 FOR READ<br>OPEN F2 FOR APPEND<br>WHILE NOT EOF(F1)<br>READFILE F1, Line<br>Line  DeleteSpaces(Line)<br>Line  DeleteComment(Line)<br>IF Line &lt;&gt; &quot;&quot; THEN<br>WRITEFILE F2, Line  // skip blank lines<br>ELSE<br>Count  Count + 1<br>ENDIF<br>ENDWHILE<br>CLOSEFILE F1<br>CLOSEFILE F2<br>OUTPUT Count, &quot; blank lines were removed&quot;<br>ENDPROCEDURE<br>Mark as follows:<br>1<br>Procedure heading, parameters, ending<br>2<br>Open both files in correct modes and subsequently close<br>3<br>Loop to EOF(F1)<br>4<br>Read a line from F1 in a loop<br>5<br>Assign return values from DeleteComment() and DeleteSpaces()<br>in a loop<br>6<br>Check return value following both MP5 function calls is not an empty<br>string and if so write to F2 in a loop<br>7<br>Count the blank lines in a loop<br>8<br>Output number of blank lines removed following a reasonable attempt<br>after the loop</td><td class="ms-mk">8</td></tr></tbody></table></div>
   </div>
@@ -1406,9 +1329,13 @@ ENDFUNCTION   [6]
     <textarea class="q-textarea" data-qid="9618_w24_22_Q2" placeholder="Nhập bài làm của bạn cho 9618_w24_22_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">Example ‘loop solution’:<br>FUNCTION Conceal(CardNumber : STRING) RETURNS STRING<br>DECLARE MaskedString : STRING<br>DECLARE Count : INTEGER<br>CONSTANT Asterisk = &#x27;*&#x27;<br>MaskedString  RIGHT(CardNumber, 4)<br>FOR Count  1 TO LENGTH(CardNumber) - 4<br>MaskedString  Asterisk &amp; MaskedString<br>NEXT Count<br>RETURN MaskedString<br>ENDFUNCTION<br>Mark as follows:<br>MP1 Function heading and parameter and ending and return type<br>MP2 Declaration of all local variables used - including the loop counter<br>MP3 Calculate number of digits to mask / number of asterisks required<br>MP4 use of a ‘relevant’ Loop<br>MP5 Correct number of iterations<br>MP6 Concatenate asterisk to start/end of MaskedString in a loop<br>MP7 Assign last four characters to MaskedString // Concatenate the<br>retained original last four digits<br>MP8 Return masked string<br>Max 6 marks<br>ALTERNATIVE ‘non loop’ solution:<br>FUNCTION Conceal(CardNumber : STRING) RETURNS STRING<br>DECLARE MaskedString : STRING<br>DECLARE Count : INTEGER<br>CONSTANT Asterisks = &quot;********************&quot; //20<br>asterisks<br>Count  LENGTH(CardNumber) - 4<br>MaskedString  LEFT(Asterisks, Count) &amp;<br>RIGHT(CardNumber, 4)<br>RETURN MaskedString<br>ENDFUNCTION<br>Mark as follows:<br>MP1 Function heading and parameter and ending and return type<br>MP2 Declaration of all local variables used<br>MP3 Calculate number of digits to mask / number of asterisks required</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">2(a)</td><td class="ms-ans">MP4 Trim asterisk string to number calculated in MP3<br>MP5 Extract the last four characters<br>MP6 Concatenate trimmed asterisk string with last four characters of<br>CardNumber<br>MP7 Return masked string<br>Max 6 marks<br>DECLARE CardNumber : ARRAY [1:100, 1:2] OF STRING</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">MP1<br>Correct dimensions<br>MP2<br>All other parts of the statement correct</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">Any reference to BYREF // ‘by reference’</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1475,9 +1402,13 @@ RETURN RetVal
     <textarea class="q-textarea" data-qid="9618_w24_22_Q5" placeholder="Nhập bài làm của bạn cho 9618_w24_22_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">MP1<br>Number could be zero (giving a divide by zero)<br>Index  Data[Number]<br>MP2<br>Potential error: Value Number could be outside the range of array indices<br>ReturnValue  TO_UPPER(RIGHT(Label, Count))<br>MP3<br>Potential Error: Number to extract may be too big / negative / out of range for<br>use in the RIGHT function // Label has insufficient characters<br>MP4<br>RETURN RetVal<br>Potential Error: There is no value to be returned // there is no variable named<br>RetVal<br>Mark as follows:<br>1 mark for each statement and description<br>Max 3 marks</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">MP1<br>Construct: A (pre/post) conditional loop<br>MP2<br>Explanation: The terminating condition is never satisfied</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">Example solution:<br>IF Index Mod 2 = 0 THEN<br>ReturnValue  TO_UPPER(RIGHT(Label, Count))<br>ELSE<br>ReturnValue  &quot;****&quot;<br>ENDIF<br>Mark as follows:<br>MP1<br>IF...THEN...ELSE...ENDIF<br>MP2<br>Both correct assignments and the correct test/logic</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1541,9 +1472,13 @@ RETURN RetVal
     <textarea class="q-textarea" data-qid="9618_s23_21_Q1" placeholder="Nhập bài làm của bạn cho 9618_s23_21_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">For example:<br>Could set a breakpoint to stop the program at a particular point / instruction<br>then the value of variables could be checked using a report/watch window<br>while single stepping can be used to execute one statement/line at a time.<br>Marks available as follows:<br>•<br>One mark for each underlined term<br>•<br>One mark for an explanation of each term<br>Note: max 4 marks</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for correct description of:<br>Error 1: Brackets mismatch // 2/value should be added after<br>brackets/function  // Addition between a string and a number is not valid //<br>STR_TO_NUM / the function needs to be passed a string / not an integer<br>Error 2: No Error<br>Error 3: MONTH() returns an integer and this is being compared with a<br>character/string // Integer cannot be compared to a string // 6 should not be<br>in quotes</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">Expression<br>Evaluation<br>(Points &gt; 99) OR Active<br>1<br>TRUE<br>(Points MOD 2 = 0) OR Exempt<br>2<br>FALSE<br>(Points &lt;= 75) AND (Active OR Exempt)<br>3<br>TRUE<br>(Active OR NOT Active) AND NOT Exempt<br>4<br>TRUE<br>One mark for any two rows correct<br>Two marks for all rows correct<br>NOT Exempt</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1576,9 +1511,13 @@ RETURN RetVal
     <textarea class="q-textarea" data-qid="9618_s23_21_Q4" placeholder="Nhập bài làm của bạn cho 9618_s23_21_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">CHAR) __ RETURNS : STRING<br>DECLARE NewString : STRING<br>DECLARE ThisChar : CHAR<br>DECLARE Index : INTEGER<br>NewString  &quot;&quot;<br>FOR Index  1 TO LENGTH(OldString)<br>ThisChar  MID(OldString, Index, 1)<br>IF ThisChar = Char1 THEN<br>ThisChar  Char2<br>ENDIF<br>NewString  NewString &amp; ThisChar<br>NEXT Index<br>RETURN NewString<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Function heading and ending, including parameters and return type<br>2<br>Declaration of local variables used including loop counter<br>3<br>Loop for length of OldString<br>4<br>Extract char and test in a loop<br>5<br>Use of concatenate to build NewString replace char if necessary,<br>in a loop<br>6<br>Return NewString after reasonable attempt</td><td class="ms-mk">6</td></tr></tbody></table></div>
   </div>
@@ -1609,9 +1548,13 @@ RETURN RetVal
     <textarea class="q-textarea" data-qid="9618_s23_22_Q4" placeholder="Nhập bài làm của bạn cho 9618_s23_22_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4</td><td class="ms-ans">RETURNS INTEGER<br>DECLARE Index, Count : INTEGER<br>Count  0<br>FOR Index  1 TO LENGTH(ThisString)<br>IF MID(ThisString, Index, 1) = ThisChar THEN<br>Count  Count + 1<br>ENDIF<br>NEXT Index<br>RETURN Count<br>ENDFUNCTION<br>Mark as follows:<br>1<br>Function heading and end, including parameters and return type<br>2<br>Declare local Integers for Index and Count<br>3<br>Loop for length of ThisString<br>4<br>Extract a character and compare with parameter in a loop<br>5<br>Increment Count if match in a loop<br>6<br>Return Count after loop</td><td class="ms-mk">6</td></tr></tbody></table></div>
   </div>
@@ -1655,9 +1598,13 @@ RETURN RetVal
     <textarea class="q-textarea" data-qid="9618_s23_23_Q6" placeholder="Nhập bài làm của bạn cho 9618_s23_23_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">Max 7 marks<br>PROCEDURE Select(Start, End : INTEGER)<br>DECLARE ThisNum, Total: INTEGER<br>DECLARE ThisString : STRING<br>DECLARE Char1, Char2 : CHAR<br>FOR ThisNum  Start+1 TO End-1<br>ThisString  NUM_TO_STR(ThisNum)<br>Char1  RIGHT(ThisString, 1)<br>Char2  LEFT(RIGHT(ThisString, 2), 1)<br>Total  STR_TO_NUM(Char1) + STR_TO_NUM(Char2)<br>IF Total = 6 THEN<br>OUTPUT ThisString<br>ENDIF<br>NEXT ThisNum<br>ENDPROCEDURE<br>MP1<br>Procedure heading and ending<br>MP2<br>(Count-controlled) Loop<br>MP3<br>…. with correct range from Start+1 to End-1<br>MP4<br>Convert ThisNum (loop counter) to a string<br>MP5<br>Extract the last two/first/second ’character digit(s)’ required in a<br>loop<br>MP6<br>Extract the second individual ‘character digit’ required in a loop<br>MP7<br>Calculate the sum of the last two digits<br>MP8<br>If sum = 6 then OUTPUT the number (either string or integer) in a<br>loop</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">Max 4 marks<br>MP1<br>The function will take two integer parameters - the number and the<br>(required) total<br>MP2<br>… and return a Boolean<br>OR:<br>CheckNum(Number,Total : INTEGER)       RETURNS BOOLEAN<br>MP1                                                             MP2<br>Two marks for the advantages:<br>MP3<br>CheckNum()can be called repeatedly as and when required<br>MP4<br>CheckNum()is designed and tested once (then used repeatedly)<br>MP5<br>Any subsequent change to CheckNum() needs to be made once<br>only // is easier to maintain/modify<br>•</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1721,9 +1668,13 @@ ENDCASE
     <textarea class="q-textarea" data-qid="9618_w23_21_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_21_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per row:<br>The value assigned to Level when ThisValue is 40<br>&quot;Medium&quot;<br>The value assigned to Check when ThisValue is 36<br>12<br>The value assigned to Level when ThisValue is 18<br>&quot;Low&quot;<br>The number of elements in array Data that may be<br>11<br>incremented</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for identifying assignment:<br>MP1 Level   &quot;Very Low&quot; // the level is assigned value “very low”<br>Explanation points:<br>MP2 because CASE clauses are checked in sequence // because of the order<br>of the clauses<br>MP3 a value &lt; 30 satisfies the first clause // Clause &#x27;&lt; 20&#x27; will never be tested</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">MP1 all of the possible values are addressed via all / four / three / the other<br>clauses // there are no other possible values to map to OTHERWISE</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(d)</td><td class="ms-ans">One mark per point:<br>•<br>ThisValue:  INTEGER<br>•<br>Check:<br>REAL<br>•<br>Level:<br>STRING</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1888,9 +1839,13 @@ ENDCASE
     <textarea class="q-textarea" data-qid="9618_w23_21_Q8" placeholder="Nhập bài làm của bạn cho 9618_w23_21_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–20 • 19 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">INTEGER)<br>DECLARE FileData : STRING<br>CONSTANT STX = CHR(02)<br>CONSTANT ETX = CHR(03)<br>OPENFILE FileName FOR READ<br>WHILE NOT EOF(FileName)<br>READFILE FileName, FileData<br>FileData  STX &amp; DestID &amp; MyID &amp; FileData &amp; ETX<br>CALL Transmit(FileData, Port)<br>ENDWHILE<br>CLOSEFILE FileName<br>CALL Transmit(STX &amp; DestID &amp; MyID &amp; &quot;****&quot; &amp; ETX,<br>Port)<br>ENDPROCEDURE<br>Mark as follows:<br>MP1 OPEN file in READ mode – using parameter - and subsequently CLOSE<br>MP2 Conditional loop to EOF()<br>MP3 Use of READFILE to get a line from the file<br>MP4 ‘Attempt’ to form a message (minimum is DestID, MyID, FileData)<br>MP5 Message formed is completely correct<br>MP6 Call Transmit() with correct MP4 string in a loop<br>MP7 Transmit the &quot;****&quot; message (all parts present) after the loop</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">Max 2 marks<br>MP1 Indicates that all the lines of the file have been sent // it is the end of the<br>transmission / file transfer<br>MP2 So that the receiving program can stop waiting for further data<br>MP3 The file can be closed / saved</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(c)(i)</td><td class="ms-ans">MP1 A message cannot contain a zero-length data field<br>MP2 … so a blank line cannot be sent // there is no way to send a blank line</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(c)(ii)</td><td class="ms-ans">MP1 Append a (special) character to the start of the message text<br>MP2 interpret the new field data as a blank line<br>ALTERNATIVE<br>MP1 Change the message protocol and use an additional field to act as an<br>indicator<br>MP2 Interpret the new field data<br>FUNCTION GetField(Msg : STRING, FieldNo : INTEGER)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">8(d)</td><td class="ms-ans">RETURNS STRING<br>DECLARE RetString : STRING<br>CASE OF FieldNo<br>1 : RetString  MID(Msg, 2, 3)<br>2 : RetString  MID(Msg, 5, 3)<br>3 : RetString  MID(Msg, 8, LENGTH(Msg) - 8)<br>OTHERWISE : RetString  &quot;&quot;<br>ENDCASE<br>RETURN RetString<br>ENDFUNCTION<br>MP1 Use of CASE ... ENDCASE or IF ... THEN ... ENDIF<br>MP2 Field 1 and Field 2 extracted correctly<br>MP3 Calculate a length of field 3<br>MP4 Field 3 extracted correctly<br>MP5 Return empty string in case of invalid parameter (via OTHERWISE or<br>initialisation)<br>MP6 Final RETURN, after a reasonable attempt</td><td class="ms-mk">6</td></tr></tbody></table></div>
   </div>
@@ -1963,9 +1918,13 @@ IF NOT (Dots &gt;= 1 AND Ats = 1 AND Others &gt; 8) THEN
     <textarea class="q-textarea" data-qid="9618_w22_21_Q6" placeholder="Nhập bài làm của bạn cho 9618_w22_21_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark for any part correct (accept equivalent wording) (Max 1):<br>•<br>Condition evaluates to TRUE if bracket contents evaluate to FALSE:<br>•<br>Bracket contents evaluate to FALSE if:<br>•<br>Dots:<br>zero / less than one<br>or<br>•<br>Ats: not equal to one<br>or<br>•<br>Others: less than nine</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">One mark for each area as outlined:<br>Ats<br>Index NextChar Dots<br>Others Valid<br>0<br>0<br>0<br>TRUE<br>1<br>&#x27;L&#x27;<br>1<br>2<br>&#x27;i&#x27;<br>2<br>3<br>&#x27;z&#x27;<br>3<br>4<br>&#x27;.&#x27;<br>1<br>5<br>&#x27;1&#x27;<br>4<br>6<br>&#x27;2&#x27;<br>5<br>7<br>&#x27;3&#x27;<br>6<br>8<br>&#x27;@&#x27;<br>1<br>9<br>&#x27;b&#x27;<br>7<br>10<br>&#x27;i&#x27;<br>8<br>11<br>&#x27;g&#x27;<br>9<br>12<br>&#x27;@&#x27;<br>2<br>FALSE</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">FALSE</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -2023,9 +1982,13 @@ IF NOT (Dots &gt;= 1 AND Ats = 1 AND Others &gt; 8) THEN
     <textarea class="q-textarea" data-qid="9618_w22_21_Q7" placeholder="Nhập bài làm của bạn cho 9618_w22_21_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–14 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)(i)</td><td class="ms-ans">One mark per point (Max 7) as follows:<br>1<br>Declaration of local variables for Par1 Par2 and Par3<br>2<br>Loop to end of (parameter) string // until operator is found<br>3<br>Extract a character in a loop...<br>4<br>Attempt at extraction of three parts of expression using substring<br>functions<br>5<br>Completely correct extraction of all three parts of expression<br>6.<br>Convert string to Integer using STR_TO_NUM(&lt;something<br>sensible&gt;)<br>7<br>Attempt to interpret at least two operators (Par2): + - * /<br>8<br>Corresponding correct calculation (all operators) and final Output of<br>result<br>PROCEDURE Calculate(Expression : STRING)<br>DECLARE Val1, Val2, Index : INTEGER<br>DECLARE Result : REAL<br>DECLARE Par1, Par2, Par3 : STRING<br>CONSTANT PLUS = &#x27;+&#x27;<br>CONSTANT MINUS = &#x27;-&#x27;<br>CONSTANT MULTIPLY = &#x27;*&#x27;<br>CONSTANT DIVIDE = &#x27;/&#x27;<br>FOR Index  1 TO LENGTH(Expression) //search for<br>operator<br>ThisChar  MID(Expression, Index, 1)<br>IF IS_NUM(ThisChar) = FALSE THEN<br>Par1  LEFT(Expression, Index – 1)<br>Par2  ThisChar<br>Par3  RIGHT(Expression, LENGTH(Expression) –<br>Index)<br>ENDIF<br>NEXT Index<br>Val1  STR_TO_NUM(Par1)<br>Val2  STR_TO_NUM(Par3)<br>CASE OF Par2<br>PLUS     : Result  Val1 + Val2<br>MINUS    : Result  Val1 - Val2<br>MULTIPLY : Result  Val1 * Val2<br>DIVIDE   : Result  Val1 / Val2<br>ENDCASE<br>OUTPUT Result<br>ENDPROCEDURE<br>FUNCTION Calculate(Expression : STRING) RETURNS REAL</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">7(a)(ii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Example string: &quot;23/0&quot; (Any divide by zero example)<br>Reason: The result is infinity / cannot be represented / is undefined // will<br>cause the program to crash</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2116,9 +2079,13 @@ IF NOT (Dots &gt;= 1 AND Ats = 1 AND Others &gt; 8) THEN
     <textarea class="q-textarea" data-qid="9618_s21_21_Q4" placeholder="Nhập bài làm của bạn cho 9618_s21_21_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–14 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">Name<br>Flag<br>Index<br>NewName<br>ThisChar<br>&quot;∇in∇a∇∇Cup&quot;<br>TRUE<br>1<br>&quot;&quot;<br>&#x27;∇&#x27;<br>&quot;∇&quot;<br>2<br>&#x27;i&#x27;<br>FALSE<br>&quot;∇I&quot;<br>3<br>&#x27;n&#x27;<br>&quot;∇In&quot;<br>4<br>&#x27;∇&#x27;<br>TRUE<br>&quot;∇In∇&quot;<br>5<br>&#x27;a&#x27;<br>FALSE<br>&quot;∇In∇A&quot;<br>6<br>&#x27;∇&#x27;<br>TRUE<br>&quot;∇In∇A∇&quot;<br>7<br>&#x27;∇&#x27;<br>&quot;∇In∇A∇∇&quot;<br>8<br>&#x27;C&#x27;<br>FALSE<br>&quot;∇In∇A∇∇C&quot;<br>9<br>&#x27;u&#x27;<br>&quot;∇In∇A∇∇Cu&quot;<br>10<br>&#x27;p&#x27;<br>&quot;∇In∇A∇∇Cup&quot;<br>FALSE<br>11<br>&#x27;p&#x27;<br>&quot;∇In∇A∇∇Cup&quot;<br>Mark as follows:<br>•<br>One mark for each of columns 2 to 5 (condone missing final 11)<br>•<br>One mark for final row all correct (including final 11)</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">Loop structure: A count-controlled loop<br>Justification: The number of iterations is known<br>One mark per point</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">A couple of solutions:<br>24   ThisChar ← LCASE(MID(Name, Index, 1)<br>ALTERNATIVE:<br>31    NewName ← NewName &amp; LCASE(ThisChar)<br>Ignore line number</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">One mark for each:<br>Line number:  26<br>New position: Move to after line 27 / line 28</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2211,9 +2178,13 @@ IF NOT (Dots &gt;= 1 AND Ats = 1 AND Others &gt; 8) THEN
     <textarea class="q-textarea" data-qid="9618_s21_21_Q7" placeholder="Nhập bài làm của bạn cho 9618_s21_21_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 18–24 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">FUNCTION GetStart (WordNum : INTEGER) RETURNS INTEGER<br>DECLARE Index, ThisPos, NumFound : INTEGER<br>DECLARE ThisChar : Char<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>Index ← -1<br>Numfound ← 0<br>ThisPos ← 1<br>IF WordNum = 1 THEN  // if looking for word 1...<br>Index ← 1        // Word 1 always starts at index<br>// position 1<br>ELSE<br>// Otherwise start counting spaces...<br>WHILE ThisPos &lt;= LENGTH(FNString) AND Index = -1<br>ThisChar ← MID(FNString, ThisPos, 1)<br>IF ThisChar = SPACECHAR THEN<br>NumFound ← NumFound + 1<br>IF NumFound = WordNum - 1 THEN<br>Index ← ThisPos + 1 // the start of the<br>// required word<br>ENDIF<br>ENDIF<br>ThisPos ← ThisPos + 1<br>ENDWHILE<br>ENDIF<br>RETURN Index<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Function heading, including return type and function end<br>2<br>Loop counting spaces until word found or end of FNString<br>3<br>extract a character from FNString in a loop<br>4<br>compare with SPACECHAR and increment count if equal in a loop<br>5<br>compare count with WordNum - 1 (depending on initialisation<br>value) in a loop<br>6<br>if equal then set flag or Index to ThisPos + 1 in a loop<br>7<br>Return Index (correctly in all cases / following a reasonable attempt)<br>8<br>Works for special case when looking for word 1<br>Note: Max 7 marks</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Marks awarded for any reference to each of the following steps of the algorithm:<br>1<br>Mention of variable for use as array index<br>2<br>Use of a loop (to check through the array)<br>3<br>If word is the same as the current array element then return FALSE /<br>set flag<br>4<br>If word not already in array, loop to find unused element (second loop)<br>5<br>Store word in unused element and return TRUE, otherwise return<br>FALSE<br>VARIATION:<br>1<br>Mention of variable for use as array index<br>2<br>Use of a loop (to check through the array)<br>3<br>Save index of (first) unused element found<br>4<br>If word is the same as the current array element then return FALSE /<br>set flag<br>5 If word not already in array and unused element available, store word in<br>unused element and return TRUE otherwise return FALSE<br>Note: Max 4 marks</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">FUNCTION GetWord (Index : INTEGER) RETURNS STRING<br>DECLARE NextWord : STRING<br>DECLARE Done : BOOLEAN<br>DECLARE ThisChar : CHAR<br>DECLARE Index : INTEGER<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>NextWord ← &quot;&quot;<br>Done ← FALSE<br>REPEAT<br>ThisChar ← MID(FNString, Index, 1)<br>IF ThisChar &lt;&gt; SPACECHAR THEN<br>NextWord ← NextWord &amp; ThisChar // build up NextWord<br>ENDIF<br>IF ThisChar = SPACECHAR OR Index = LENGTH(FNString) THEN<br>Done ← TRUE<br>ENDIF<br>Index ← Index + 1<br>UNTIL Done = TRUE<br>RETURN NextWord<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Conditional loop<br>2<br>Extract char from FNString and compare with SPACECHAR in a<br>loop<br>3<br>Concatenate with NextWord if not SPACECHAR in a loop<br>4<br>Exit loop when SPACECHAR encountered or when end of FNString<br>reached<br>5 Return NextWord (after reasonable attempt at forming, and must have<br>been initialised)</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">The ‘length and substring’ solution:<br>FUNCTION GetWord (Index : INTEGER) RETURNS STRING<br>DECLARE Done : BOOLEAN<br>DECLARE ThisChar : CHAR<br>DECLARE Index, NextPos : INTEGER<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>Done ← FALSE<br>NextPos ← Index // must be at least one character in<br>// the required word<br>REPEAT<br>ThisChar ← MID(FNString, NextPos, 1)<br>IF ThisChar = SPACECHAR OR NextPos =<br>LENGTH(FNString) THEN<br>Done ← TRUE<br>ELSE<br>NextPos ← NextPos + 1<br>ENDIF<br>UNTIL Done = TRUE<br>IF NextPos = LENGTH(FNString) THEN<br>NextPos ← NextPos - 1  // special case when last word<br>ENDIF<br>RETURN MID(FNString, Index, NextPos - Index)<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Conditional loop<br>2<br>...extract char from FNString and compare with SPACECHAR in a<br>loop<br>3<br>.. increment count if word continues<br>4<br>Exit loop when SPACECHAR encountered or when end of FNString<br>reached<br>5 Apply substring function and Return</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -2246,9 +2217,13 @@ IF NOT (Dots &gt;= 1 AND Ats = 1 AND Others &gt; 8) THEN
     <textarea class="q-textarea" data-qid="9618_s21_22_Q6" placeholder="Nhập bài làm của bạn cho 9618_s21_22_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–11 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6</td><td class="ms-ans">PROCEDURE CountVowels(ThisString : STRING)<br>DECLARE Index : INTEGER<br>DECLARE ThisChar : CHAR<br>FOR Index ← 1 to 6<br>CharCount[Index] ← 0 //initialise elements<br>NEXT Index<br>Index ← 1<br>FOR Index ← 1 TO LENGTH(ThisString)<br>ThisChar ← LCASE(MID(ThisString, Index, 1))<br>CASE OF ThisChar<br>&#x27;a&#x27;     : CharCount[1] ← CharCount[1] + 1<br>&#x27;e&#x27;     : CharCount[2] ← CharCount[2] + 1<br>&#x27;i&#x27;     : CharCount[3] ← CharCount[3] + 1<br>&#x27;o&#x27;     : CharCount[4] ← CharCount[4] + 1<br>&#x27;u&#x27;     : CharCount[5] ← CharCount[5] + 1<br>&#x27;a&#x27; TO &#x27;z&#x27;: CharCount[6] ← CharCount[6] + 1<br>ENDCASE<br>NEXT Index<br>FOR Index ← 1 to 6<br>OUTPUT CharCount[Index] //output results<br>NEXT Index<br>ENDPROCEDURE<br>1 mark for each of the following:<br>1<br>Procedure heading (with parameter) and ending<br>2<br>Declare local variable for Index as loop counter but not CharCount<br>array<br>3<br>Initialise elements of CharCount array to zero<br>4<br>Loop through all characters in ThisString<br>5<br>Use of MID() to extract single character<br>6<br>Test for each vowel and increment associated count<br>7<br>Test for consonants and increment associated count<br>8<br>Output the results (supporting text not necessary) after the loop<br>Note: Max 7 if CharCount not used to store count</td><td class="ms-mk">8</td></tr></tbody></table></div>
   </div>
@@ -2324,9 +2299,13 @@ IF NOT (Dots &gt;= 1 AND Ats = 1 AND Others &gt; 8) THEN
     <textarea class="q-textarea" data-qid="9618_s21_22_Q8" placeholder="Nhập bài làm của bạn cho 9618_s21_22_Q8 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">8(a)</td><td class="ms-ans">FUNCTION IgnoreWord (ThisWord : STRING) RETURNS BOOLEAN<br>DECLARE Found : BOOLEAN<br>DECLARE Index : INTEGER<br>Found ← False<br>Index ← 1<br>ThisWord ← TO_LOWER(ThisWord)<br>REPEAT<br>IF TO_LOWER(IgnoreList[Index]) = ThisWord THEN<br>Found ← TRUE<br>ENDIF<br>Index ← Index + 1<br>UNTIL Found = TRUE OR Index &gt; 10<br>RETURN Found<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Loop through array elements<br>2<br>Convert both strings to same case<br>3<br>Compare array element with parameter in a loop<br>4<br>Set a flag (or similar) if match found (after reasonable attempt at<br>MP3) in a loop<br>5<br>Return TRUE or FALSE in all cases<br>Note: Max 4 if function declaration incorrect</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">8(b)</td><td class="ms-ans">Procedure GetInitials()<br>DECLARE NewString, NextWord : STRING<br>DECLARE ThisWordNum, Index : INTEGER<br>ThisWordNum ← 0<br>NewString ← &quot;&quot;<br>REPEAT<br>ThisWordNum ← ThisWordNum + 1<br>Index ← GetStart(ThisWordNum)<br>IF Index &lt;&gt; -1 THEN //if there is ThisWordNum<br>NextWord  ← GetWord(Index)<br>IF IgnoreWord(NextWord) = FALSE THEN<br>NewString ← NewString &amp; UCASE(LEFT(NextWord, 1))<br>ENDIF<br>ENDIF<br>UNTIL Index = -1<br>OUTPUT NewString<br>ENDPROCEDURE<br>1 mark for each of the following:<br>1<br>Declare NewString and initialise to empty string<br>2<br>Conditional loop to pick out all words from FNString<br>3<br>Evaluate result of GetStart() in a loop<br>4<br>Test result &lt;&gt; -1 and if not:<br>5<br>Assign result of GetWord()to a variable in a loop<br>6<br>Test result of IgnoreWord()in a loop<br>7<br>If not ignored, add the next initial letter to NewString in a<br>loop<br>8<br>Increment ThisWordNum (must have been initialised) in a loop<br>9<br>Output NewString (must be all upper case) outside loop<br>Note: Max 8 marks</td><td class="ms-mk">8</td></tr></tbody></table></div>
   </div>
@@ -2417,9 +2396,13 @@ IF NOT (Dots &gt;= 1 AND Ats = 1 AND Others &gt; 8) THEN
     <textarea class="q-textarea" data-qid="9618_s21_23_Q4" placeholder="Nhập bài làm của bạn cho 9618_s21_23_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–14 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">Name<br>Flag<br>Index<br>NewName<br>ThisChar<br>&quot;∇in∇a∇∇Cup&quot;<br>TRUE<br>1<br>&quot;&quot;<br>&#x27;∇&#x27;<br>&quot;∇&quot;<br>2<br>&#x27;i&#x27;<br>FALSE<br>&quot;∇I&quot;<br>3<br>&#x27;n&#x27;<br>&quot;∇In&quot;<br>4<br>&#x27;∇&#x27;<br>TRUE<br>&quot;∇In∇&quot;<br>5<br>&#x27;a&#x27;<br>FALSE<br>&quot;∇In∇A&quot;<br>6<br>&#x27;∇&#x27;<br>TRUE<br>&quot;∇In∇A∇&quot;<br>7<br>&#x27;∇&#x27;<br>&quot;∇In∇A∇∇&quot;<br>8<br>&#x27;C&#x27;<br>FALSE<br>&quot;∇In∇A∇∇C&quot;<br>9<br>&#x27;u&#x27;<br>&quot;∇In∇A∇∇Cu&quot;<br>10<br>&#x27;p&#x27;<br>&quot;∇In∇A∇∇Cup&quot;<br>FALSE<br>11<br>&#x27;p&#x27;<br>&quot;∇In∇A∇∇Cup&quot;<br>Mark as follows:<br>•<br>One mark for each of columns 2 to 5 (condone missing final 11)<br>•<br>One mark for final row all correct (including final 11)</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">Loop structure: A count-controlled loop<br>Justification: The number of iterations is known<br>One mark per point</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">A couple of solutions:<br>24   ThisChar ← LCASE(MID(Name, Index, 1)<br>ALTERNATIVE:<br>31    NewName ← NewName &amp; LCASE(ThisChar)<br>Ignore line number</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">One mark for each:<br>Line number:  26<br>New position: Move to after line 27 / line 28</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2512,9 +2495,13 @@ IF NOT (Dots &gt;= 1 AND Ats = 1 AND Others &gt; 8) THEN
     <textarea class="q-textarea" data-qid="9618_s21_23_Q7" placeholder="Nhập bài làm của bạn cho 9618_s21_23_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 18–24 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">FUNCTION GetStart (WordNum : INTEGER) RETURNS INTEGER<br>DECLARE Index, ThisPos, NumFound : INTEGER<br>DECLARE ThisChar : Char<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>Index ← -1<br>Numfound ← 0<br>ThisPos ← 1<br>IF WordNum = 1 THEN  // if looking for word 1...<br>Index ← 1        // Word 1 always starts at index<br>// position 1<br>ELSE<br>// Otherwise start counting spaces...<br>WHILE ThisPos &lt;= LENGTH(FNString) AND Index = -1<br>ThisChar ← MID(FNString, ThisPos, 1)<br>IF ThisChar = SPACECHAR THEN<br>NumFound ← NumFound + 1<br>IF NumFound = WordNum - 1 THEN<br>Index ← ThisPos + 1 // the start of the<br>// required word<br>ENDIF<br>ENDIF<br>ThisPos ← ThisPos + 1<br>ENDWHILE<br>ENDIF<br>RETURN Index<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Function heading, including return type and function end<br>2<br>Loop counting spaces until word found or end of FNString<br>3<br>extract a character from FNString in a loop<br>4<br>compare with SPACECHAR and increment count if equal in a loop<br>5<br>compare count with WordNum - 1 (depending on initialisation<br>value) in a loop<br>6<br>if equal then set flag or Index to ThisPos + 1 in a loop<br>7<br>Return Index (correctly in all cases / following a reasonable attempt)<br>8<br>Works for special case when looking for word 1<br>Note: Max 7 marks</td><td class="ms-mk">7</td></tr><tr><td class="ms-part">7(b)</td><td class="ms-ans">Marks awarded for any reference to each of the following steps of the algorithm:<br>1<br>Mention of variable for use as array index<br>2<br>Use of a loop (to check through the array)<br>3<br>If word is the same as the current array element then return FALSE /<br>set flag<br>4<br>If word not already in array, loop to find unused element (second loop)<br>5<br>Store word in unused element and return TRUE, otherwise return<br>FALSE<br>VARIATION:<br>1<br>Mention of variable for use as array index<br>2<br>Use of a loop (to check through the array)<br>3<br>Save index of (first) unused element found<br>4<br>If word is the same as the current array element then return FALSE /<br>set flag<br>5 If word not already in array and unused element available, store word in<br>unused element and return TRUE otherwise return FALSE<br>Note: Max 4 marks</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">FUNCTION GetWord (Index : INTEGER) RETURNS STRING<br>DECLARE NextWord : STRING<br>DECLARE Done : BOOLEAN<br>DECLARE ThisChar : CHAR<br>DECLARE Index : INTEGER<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>NextWord ← &quot;&quot;<br>Done ← FALSE<br>REPEAT<br>ThisChar ← MID(FNString, Index, 1)<br>IF ThisChar &lt;&gt; SPACECHAR THEN<br>NextWord ← NextWord &amp; ThisChar // build up NextWord<br>ENDIF<br>IF ThisChar = SPACECHAR OR Index = LENGTH(FNString) THEN<br>Done ← TRUE<br>ENDIF<br>Index ← Index + 1<br>UNTIL Done = TRUE<br>RETURN NextWord<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Conditional loop<br>2<br>Extract char from FNString and compare with SPACECHAR in a<br>loop<br>3<br>Concatenate with NextWord if not SPACECHAR in a loop<br>4<br>Exit loop when SPACECHAR encountered or when end of FNString<br>reached<br>5 Return NextWord (after reasonable attempt at forming, and must have<br>been initialised)</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">The ‘length and substring’ solution:<br>FUNCTION GetWord (Index : INTEGER) RETURNS STRING<br>DECLARE Done : BOOLEAN<br>DECLARE ThisChar : CHAR<br>DECLARE Index, NextPos : INTEGER<br>CONSTANT SPACECHAR = &#x27; &#x27;<br>Done ← FALSE<br>NextPos ← Index // must be at least one character in<br>// the required word<br>REPEAT<br>ThisChar ← MID(FNString, NextPos, 1)<br>IF ThisChar = SPACECHAR OR NextPos =<br>LENGTH(FNString) THEN<br>Done ← TRUE<br>ELSE<br>NextPos ← NextPos + 1<br>ENDIF<br>UNTIL Done = TRUE<br>IF NextPos = LENGTH(FNString) THEN<br>NextPos ← NextPos - 1  // special case when last word<br>ENDIF<br>RETURN MID(FNString, Index, NextPos - Index)<br>ENDFUNCTION<br>1 mark for each of the following:<br>1<br>Conditional loop<br>2<br>...extract char from FNString and compare with SPACECHAR in a<br>loop<br>3<br>.. increment count if word continues<br>4<br>Exit loop when SPACECHAR encountered or when end of FNString<br>reached<br>5 Apply substring function and Return</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -2600,9 +2587,13 @@ IF NOT (Dots &gt;= 1 AND Ats = 1 AND Others &gt; 8) THEN
     <textarea class="q-textarea" data-qid="9618_w21_22_Q4" placeholder="Nhập bài làm của bạn cho 9618_w21_22_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">A line number containing a variable being incremented<br>19 / 21 / 23<br>The type of loop structure<br>pre-condition<br>The number of functions used<br>3<br>The number of parameters passed to function<br>1<br>STR_TO_NUM()<br>The name of a procedure other than Check()<br>Result</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark per point:<br>•<br>Meaningful variable names<br>•<br>Indentation / white space / blank lines<br>•<br>Capitalisation of keywords</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">One mark per point:<br>Structure: A count-controlled loop<br>Justification: The number of iterations is known // repeats for the length of<br>InString</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">15, 23<br>One mark for both line numbers</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -2660,6 +2651,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

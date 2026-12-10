@@ -3,267 +3,458 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cambridge CS 9618 — Trung Tâm Thực Hành Code Python (Full 2021–2026 &amp; SGK)</title>
+<title>Cambridge CS 9618 — Trung Tâm Luyện Skill Code (Python • SQL • Pseudocode)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --purple: #6d28d9;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1120px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.py-hero {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #047857 100%);
-  color: #ffffff; padding: 28px; border-radius: 14px; margin-bottom: 20px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.16);
-}
-header.py-hero h1 { font-size: 25px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.16); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700; cursor: pointer;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #34d399; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #064e3b; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-topic { background: #f3e8ff; color: #6d28d9; border: 1px solid #ddd6fe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-file-dl {
-  display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
-  background: #ecfdf5; color: #065f46; border: 1px solid #10b981;
-  padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
-  font-family: 'JetBrains Mono', monospace; transition: all 0.14s; max-width: 100%;
-}
-.q-file-dl:hover { background: #d1fae5; border-color: #059669; color: #064e3b; transform: translateY(-1px); }
-.q-file-out {
-  display: inline-flex; align-items: center; gap: 4px;
-  background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;
-  padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
-  font-family: 'JetBrains Mono', monospace; max-width: 100%;
-}
-.q-foot-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.txt-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #2563eb; background: #eff6ff;
-  color: #1e40af; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.txt-toggle-btn:hover { background: #dbeafe; }
-.txt-drawer { display: none; margin-top: 12px; border-top: 2px dashed #bfdbfe; padding-top: 12px; }
-.txt-drawer.open { display: block; }
-.txt-item { border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #f8fafc; }
-.txt-item-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
-.txt-item-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #1e3a8a; }
-pre.txt-pre {
-  background: #0f172a; color: #e2e8f0; font-family: 'JetBrains Mono', monospace;
-  font-size: 12px; line-height: 1.5; padding: 10px 13px; border-radius: 8px;
-  overflow-x: auto; margin: 0; white-space: pre; border: 1px solid #334155;
-}
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid var(--border);
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code, pre.py-ms-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.55; padding: 13px 15px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre; border: 1px solid #334155;
-}
-pre.py-ms-code { color: #e2e8f0; border-left: 4px solid #10b981; }
-
-.q-work { margin-top: 12px; }
-.editor-label { font-size: 12px; font-weight: 700; color: #065f46; margin-bottom: 4px; display: flex; justify-content: space-between; }
-.q-textarea {
-  width: 100%; min-height: 130px; padding: 12px 14px; border: 1px solid #334155; border-radius: 8px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.8px; line-height: 1.5;
-  color: #f8fafc; background: #0f172a; resize: vertical; tab-size: 4;
-}
-.q-textarea:focus { outline: 2px solid #10b981; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.ms-part-box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #f8fafc; }
-.ms-part-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 800; color: #065f46; font-size: 13.5px; }
-.ms-crit { font-size: 13px; color: #1e293b; margin-bottom: 8px; padding-left: 14px; border-left: 3px solid #94a3b8; }
-
-.hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 22px; }
-.hub-card {
-  background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 20px;
-  text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px;
-  box-shadow: 0 2px 8px rgba(15,23,42,0.04); transition: all 0.16s;
-}
-.hub-card:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(37,99,235,0.1); }
-.hub-card h3 { font-size: 17px; color: #1e3a8a; }
-.hub-card p { font-size: 13.5px; color: #475569; flex: 1; }
-.hub-cta { font-size: 13px; font-weight: 700; color: #2563eb; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.py-hero { padding: 18px; }
-  header.py-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-</style>
+<link rel="stylesheet" href="../assets/exam_shared.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
 </head>
 <body>
 <div class="container">
   <div class="top-nav">
     <div class="nav-links">
-      <a class="nav-pill" href="../index.html">🏠 Quay lại Dashboard Chính</a>
-      <a class="nav-pill primary" href="paper4_practice_bank.html">🏆 Mở Kho 87 Câu Paper 4</a>
-      <a class="nav-pill" href="textbook_python_tasks.html">📘 Bài Tập SGK Python</a>
+      <a class="nav-pill" href="../index.html">🏠 Dashboard Chính</a>
+      <a class="nav-pill" href="../practice/Cambridge_9618_SQL_DDL_DML_Master_Guide.html">🧪 Live SQL Sandbox</a>
+      <a class="nav-pill" href="../practice/Cambridge_9618_Pseudocode_Master_Syntax_Guide.html">🧭 Pseudocode vs Python</a>
+      <a class="nav-pill" href="python_cheatsheet.html">⚡ Python Cheatsheet</a>
+      <a class="nav-pill" href="day_1_exercises.html">🔥 Day 1 Drills</a>
     </div>
   </div>
 
   <header class="py-hero">
-    <h1>🐍 Trung Tâm Thực Hành Code Python Cambridge 9618 (Paper 4 &amp; SGK)</h1>
-    <div class="hero-sub">Tách riêng toàn bộ đề thi thực hành code Python chính thức 2021–2026, bài tập lập trình trong SGK Hodder, 44 file dữ liệu <code style="background:rgba(255,255,255,0.18);padding:1px 6px;border-radius:4px;">.txt</code> tải trực tiếp và bộ code mẫu <code style="background:rgba(255,255,255,0.18);padding:1px 6px;border-radius:4px;">.py</code>.</div>
+    <h1>🐍 Trung Tâm Luyện Kỹ Năng Code &amp; Thuật Toán — Cambridge 9618 (2021–2026)</h1>
+    <div class="hero-sub">Tái sử dụng chung 1 bộ dữ liệu &amp; giao diện từ kho đề theo chương: lọc nhanh theo đúng kỹ năng cần luyện (<strong>Python Paper 4</strong> kèm <code>.txt</code> tải trực tiếp, <strong>Python SGK</strong>, <strong>SQL Paper 1</strong>, <strong>Pseudocode Paper 2</strong>).</div>
     <div class="hero-stats">
-      <span class="stat-tag">29 Đề Paper 4 (2021–2026)</span>
-      <span class="stat-tag">87 Câu Code Thực Chiến (2187 Marks)</span>
+      <span class="stat-tag">🐍 87 Câu Python P4 (2187 Marks)</span>
       <span class="stat-tag">⬇ 44 File .txt Sẵn Dữ Liệu</span>
-      <span class="stat-tag">44 Bài Tập SGK (Ch 14–27)</span>
+      <span class="stat-tag">📘 44 Bài Python SGK</span>
+      <span class="stat-tag">🗄️ 27 Câu SQL (P1)</span>
+      <span class="stat-tag">📐 188 Câu Pseudocode (P2)</span>
     </div>
   </header>
 
-  <h2 style="font-size:18px;color:#1e3a8a;margin-bottom:12px;">1. Hai Kho Luyện Code Python Chính (Full Coverage)</h2>
-  <div class="hub-grid">
-    <a class="hub-card" href="paper4_practice_bank.html" style="border-left:5px solid #059669;">
-      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="q-num">2021–2026</span><span class="q-marks">87 Câu • 2187 Marks</span></div>
-      <h3>🏆 Kho Đề Thi Thực Hành Paper 4 (29 Đề Chính Thức)</h3>
-      <p>Gom đủ 100% đề 9618/41–42–43 từ 2021 đến 2026: <strong>OOP (38)</strong>, <strong>ADTs (15)</strong>, <strong>Files &amp; Exceptions (9)</strong>, <strong>Arrays/Sort/Search (10)</strong>, <strong>Recursion (15)</strong> — kèm <strong>44 file .txt có sẵn value bấm tải trực tiếp</strong> và Python Mark Scheme thụt lề chuẩn.</p>
-      <span class="hub-cta">Vào làm 87 bài Paper 4 →</span>
-    </a>
-
-    <a class="hub-card" href="textbook_python_tasks.html" style="border-left:5px solid #2563eb;">
-      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="q-src">Hodder Textbook</span><span class="q-topic">44 Bài SGK</span></div>
-      <h3>📘 Bài Tập Thực Hành Code Python Theo SGK (Ch 14–27)</h3>
-      <p>Toàn bộ 40 Programming TASKs &amp; 5 bộ End-of-Chapter Exam Questions cho Ch 14 (Python Basics), Ch 23 (Algorithms &amp; ADTs), Ch 24 (Recursion), Ch 26 (Binary/Random Files &amp; Exceptions), Ch 27 (OOP).</p>
-      <span class="hub-cta">Mở bài tập SGK Python →</span>
-    </a>
+  <div class="skill-tabs" id="skillTabs">
+    <button class="skill-tab active" data-skill="python_p4" onclick="switchSkill('python_p4')">🐍 Python Paper 4 <span class="tab-cnt">87</span></button>
+    <button class="skill-tab" data-skill="python_sgk" onclick="switchSkill('python_sgk')">📘 Python SGK (Ch 14–27) <span class="tab-cnt">44</span></button>
+    <button class="skill-tab" data-skill="sql" onclick="switchSkill('sql')">🗄️ SQL (Paper 1 Ch 10) <span class="tab-cnt">27</span></button>
+    <button class="skill-tab" data-skill="pseudocode" onclick="switchSkill('pseudocode')">📐 Pseudocode (Paper 2) <span class="tab-cnt">188</span></button>
   </div>
 
-  <h2 style="font-size:18px;color:#1e3a8a;margin-bottom:12px;">2. Cẩm Nang Cú Pháp &amp; Đề Mẫu Có Sẵn File Starter/Solution (.py)</h2>
-  <div class="hub-grid">
-    <a class="hub-card" href="python_cheatsheet.html">
-      <h3>⚡ Python Cheatsheet Trọn Bộ 29 Chapters</h3>
-      <p>Tra cứu nhanh mọi cấu trúc Python tương đương Pseudocode Cambridge 9618, Big O, OOP và ADT.</p>
-      <span class="hub-cta">Mở Cheatsheet →</span>
-    </a>
-    <a class="hub-card" href="day_1_exercises.html">
-      <h3>🔥 30 Days of Python — Bài Tập Nền Tảng Day 1</h3>
-      <p>Chuỗi bài tập khởi động luyện tư duy biến, vòng lặp, danh sách và xử lý chuỗi Python.</p>
-      <span class="hub-cta">Mở Day 1 Exercises →</span>
-    </a>
-    <div class="hub-card">
-      <h3>📄 9618/41/O/N/22 Q1 — File &amp; Bubble Sort</h3>
-      <p>Đọc <code style="font-family:monospace;">IntegerData.txt</code>, đếm số lần xuất hiện và sắp xếp Bubble Sort chuẩn Paper 4.</p>
-      <div class="nav-links" style="margin-top:4px;">
-        <a class="pdf-link" href="cambridge_q1_starter.py" download>📥 Starter .py</a>
-        <a class="pdf-link" href="cambridge_q1_solution.py" target="_blank">✅ Solution .py</a>
-        <a class="pdf-link" href="IntegerData.txt" target="_blank">📄 Data .txt</a>
-      </div>
+  <div class="toolbar">
+    <div class="tb-group">
+      <select id="primaryFilter" class="tb-select" onchange="applySkillFilters()"></select>
+      <select id="secondaryFilter" class="tb-select" onchange="applySkillFilters()"></select>
+      <input id="kwSearch" class="tb-input" type="text" placeholder="🔍 Lọc theo từ khóa, tên file .txt, lớp..." oninput="applySkillFilters()">
     </div>
-    <div class="hub-card">
-      <h3>🧬 9618/41/O/N/22 Q2 — OOP Character Class</h3>
-      <p>Thiết kế Class Character, phương thức Getter/Setter, đổi tọa độ &amp; vòng lặp kiểm tra hợp lệ.</p>
-      <div class="nav-links" style="margin-top:4px;">
-        <a class="pdf-link" href="cambridge_q2_starter.py" download>📥 Starter .py</a>
-        <a class="pdf-link" href="cambridge_q2_solution.py" target="_blank">✅ Solution .py</a>
-      </div>
-    </div>
-    <div class="hub-card">
-      <h3>🛡️ Đề Thực Hành Log Analyzer &amp; Security</h3>
-      <p>Bài tập File I/O &amp; Dictionary phân tích <code style="font-family:monospace;">server_logs.txt</code> xuất báo cáo bảo mật.</p>
-      <div class="nav-links" style="margin-top:4px;">
-        <a class="pdf-link" href="procedural_starter.py" download>📥 Starter .py</a>
-        <a class="pdf-link" href="procedural_solution.py" target="_blank">✅ Solution .py</a>
-        <a class="pdf-link" href="server_logs.txt" target="_blank">📄 Logs .txt</a>
-      </div>
-    </div>
-    <div class="hub-card">
-      <h3>🏗️ OOP Fleet Management Capstone</h3>
-      <p>Dự án tổng hợp Encapsulation, Inheritance, <code style="font-family:monospace;">vehicles_input.txt</code> &amp; báo cáo kiểm định.</p>
-      <div class="nav-links" style="margin-top:4px;">
-        <a class="pdf-link" href="capstone_starter.py" download>📥 Starter .py</a>
-        <a class="pdf-link" href="capstone_solution.py" target="_blank">✅ Solution .py</a>
-        <a class="pdf-link" href="vehicles_input.txt" target="_blank">📄 Input .txt</a>
-      </div>
+    <div class="tb-group">
+      <span id="skillTimer" class="timer-pill">00:00:00</span>
+      <button id="timerToggleBtn" class="tb-btn" onclick="toggleTimer(this)">▶ Bấm giờ</button>
+      <button class="tb-btn" onclick="resetTimer()">↺</button>
+      <button class="tb-btn" id="toggleAllMsBtn" onclick="toggleAllMs(this)">👁️ Hiện toàn bộ Đáp Án</button>
+      <button class="tb-btn export" onclick="exportSkillWork()">📥 Xuất bài làm</button>
     </div>
   </div>
+
+  <div class="filter-info" id="visibleStats">Đang tải ngân hàng bài tập...</div>
+  <div id="cardsContainer"></div>
+
+  <section class="tools-strip">
+    <h2>📦 Bộ File Code Mẫu `.py` &amp; Công Cụ Bổ Trợ Cũ</h2>
+    <div class="hub-grid">
+      <div class="hub-card">
+        <h3>📄 9618/41/O/N/22 Q1 — Bubble Sort</h3>
+        <p>Đọc IntegerData.txt, đếm số lần xuất hiện và sắp xếp Bubble Sort.</p>
+        <div class="nav-links">
+          <a class="pdf-link" href="cambridge_q1_starter.py" download>📥 Starter .py</a>
+          <a class="pdf-link" href="cambridge_q1_solution.py" target="_blank">✅ Solution .py</a>
+          <a class="pdf-link" href="IntegerData.txt" target="_blank">📄 Data .txt</a>
+        </div>
+      </div>
+      <div class="hub-card">
+        <h3>🧬 9618/41/O/N/22 Q2 — OOP Character</h3>
+        <p>Thiết kế Class Character, Getter/Setter và di chuyển tọa độ.</p>
+        <div class="nav-links">
+          <a class="pdf-link" href="cambridge_q2_starter.py" download>📥 Starter .py</a>
+          <a class="pdf-link" href="cambridge_q2_solution.py" target="_blank">✅ Solution .py</a>
+        </div>
+      </div>
+      <div class="hub-card">
+        <h3>🛡️ Log Analyzer &amp; Security Drill</h3>
+        <p>Bài tập File I/O &amp; Dictionary phân tích server_logs.txt.</p>
+        <div class="nav-links">
+          <a class="pdf-link" href="procedural_starter.py" download>📥 Starter .py</a>
+          <a class="pdf-link" href="procedural_solution.py" target="_blank">✅ Solution .py</a>
+          <a class="pdf-link" href="server_logs.txt" target="_blank">📄 Logs .txt</a>
+        </div>
+      </div>
+      <div class="hub-card">
+        <h3>🏗️ OOP Fleet Capstone</h3>
+        <p>Dự án Encapsulation, Inheritance &amp; vehicles_input.txt.</p>
+        <div class="nav-links">
+          <a class="pdf-link" href="capstone_starter.py" download>📥 Starter .py</a>
+          <a class="pdf-link" href="capstone_solution.py" target="_blank">✅ Solution .py</a>
+          <a class="pdf-link" href="vehicles_input.txt" target="_blank">📄 Input .txt</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
+
+<script src="../question_bank/skill_bank_data.js"></script>
+<script>
+const SKILL_DB = window.SKILL_BANK_DATA || { python_p4: [], python_sgk: [], sql: [], pseudocode: [], txt_manifest: {} };
+let currentSkill = 'python_p4';
+let allMsVisible = false;
+let timerSec = 0;
+let timerHandle = null;
+
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+    });
+  }
+}
+
+function escHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function formatQuestionBody(raw) {
+  const lines = String(raw || '').split(/\r?\n/);
+  const out = [];
+  let inCode = false;
+  const codeRe = /^(?:DECLARE|CONSTANT|TYPE|ENDTYPE|CLASS|ENDCLASS|PUBLIC|PRIVATE|PROCEDURE|ENDPROCEDURE|FUNCTION|ENDFUNCTION|IF\s+.*\s+THEN|ENDIF|ELSE|FOR\s+.*\s+TO|NEXT\s+|WHILE\s+|ENDWHILE|REPEAT|UNTIL|CASE\s+OF|ENDCASE|OPENFILE|READFILE|WRITEFILE|CLOSEFILE|CALL\s+|RETURN\s+|OUTPUT\s+|INPUT\s+|TRY|EXCEPT|CATCH|FINALLY|def\s+|class\s+|for\s+|while\s+|if\s+|import\s+|SELECT\s+|FROM\s+|WHERE\s+|CREATE\s+TABLE|INSERT\s+INTO|ALTER\s+TABLE|UPDATE\s+)/;
+  for (const ln of lines) {
+    const s = ln.trim();
+    if (!s) {
+      if (inCode) { out.push('</pre>'); inCode = false; }
+      continue;
+    }
+    const isCode = codeRe.test(s) || s.includes('←') || s.includes('<--') || /^\s{4,}/.test(ln);
+    if (isCode) {
+      if (!inCode) { out.push('<pre class="q-code">'); inCode = true; }
+      out.push(escHtml(ln));
+    } else {
+      if (inCode) { out.push('</pre>'); inCode = false; }
+      let esc = escHtml(s);
+      esc = esc.replace(/^(\([a-z]+\)|\([ivx]+\))/i, '<strong class="q-part">$1</strong>');
+      esc = esc.replace(/\[(\d{1,2})\]/g, '<span class="q-marks-inline">[$1]</span>');
+      out.push(`<p>${esc}</p>`);
+    }
+  }
+  if (inCode) out.push('</pre>');
+  return out.join('\n');
+}
+
+function renderTxtBadgesAndDrawer(paperId, txtFiles) {
+  if (!txtFiles || !txtFiles.length) return { badges: '', drawer: '', btn: '' };
+  const filesMap = (SKILL_DB.txt_manifest && SKILL_DB.txt_manifest.files) || {};
+  const outOnly = new Set((SKILL_DB.txt_manifest && SKILL_DB.txt_manifest.output_only) || []);
+  const badges = [];
+  const items = [];
+
+  for (const fn of txtFiles) {
+    const key = `${paperId}/${fn}`;
+    if (filesMap[key]) {
+      const meta = filesMap[key];
+      const href = meta.rel_path;
+      const blankNote = meta.is_blank ? ' (trống)' : '';
+      badges.push(`<a class="q-file-dl" href="${escHtml(href)}" download="${escHtml(fn)}" title="Tải file dữ liệu ${escHtml(fn)} (${meta.lines} dòng)">⬇ ${escHtml(fn)}${blankNote}</a>`);
+      const preBody = meta.is_blank ? '(File trống sẵn để chương trình Python của bạn ghi dữ liệu vào)' : (meta.preview || '');
+      items.push(`<div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 ${escHtml(fn)} • ${meta.lines} dòng • ${meta.bytes} bytes</span><a class="q-file-dl" href="${escHtml(href)}" download="${escHtml(fn)}">⬇ Tải ${escHtml(fn)}</a></div><pre class="txt-pre">${escHtml(preBody)}</pre></div>`);
+    } else if (outOnly.has(key)) {
+      badges.push(`<span class="q-file-out" title="File đầu ra do code của bạn tự tạo khi chạy">📤 Output: ${escHtml(fn)}</span>`);
+      items.push(`<div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📤 ${escHtml(fn)} — File Output (tự tạo khi chạy code Python)</span></div></div>`);
+    } else {
+      badges.push(`<span class="q-file-out">📄 ${escHtml(fn)}</span>`);
+    }
+  }
+  return {
+    badges: badges.join(''),
+    btn: `<button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (${txtFiles.length})</button>`,
+    drawer: `<div class="txt-drawer" data-cnt="${txtFiles.length}">${items.join('')}</div>`
+  };
+}
+
+function renderMsDrawerHtml(item) {
+  if (currentSkill === 'python_p4') {
+    const parts = item.ms_parts || [];
+    if (!parts.length) return '<div class="ms-empty">Xem hướng dẫn chi tiết trong MS PDF gốc ở nút góc trên.</div>';
+    return parts.map(p => {
+      const crit = (p.criteria || []).map(c => escHtml(c)).join('<br>');
+      const critBox = crit ? `<div class="ms-crit">${crit}</div>` : '';
+      const py = (p.python_code || []).join('\n').trim();
+      const pyBox = py ? `<pre class="py-ms-code">${escHtml(py)}</pre>` : '<div style="font-size:12.5px;color:#475569;"><em>(Ảnh chụp kết quả test / mô tả — xem MS PDF gốc)</em></div>';
+      return `<div class="ms-part-box"><div class="ms-part-head"><span>Part ${escHtml(p.part)}</span><span>[${escHtml(p.marks || '—')} marks]</span></div>${critBox}${pyBox}</div>`;
+    }).join('');
+  }
+  const entries = item.ms_entries || [];
+  if (!entries.length) return '<div class="ms-empty">Xem hướng dẫn đáp án chi tiết trong file MS PDF hoặc Chương Review tương ứng.</div>';
+  const rows = entries.map(e => {
+    const lines = (e.lines || []).map(l => escHtml(l)).join('<br>') || '<em>Xem MS PDF gốc</em>';
+    return `<tr><td class="ms-part">${escHtml(e.part)}</td><td>${lines}</td><td class="ms-mk">${escHtml(e.marks || '—')}</td></tr>`;
+  }).join('');
+  return `<div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:12%">Part</th><th>Mark Scheme Answer &amp; Scoring Points</th><th style="width:10%">Marks</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function populateSkillFilters(skill) {
+  const items = SKILL_DB[skill] || [];
+  const pSel = document.getElementById('primaryFilter');
+  const sSel = document.getElementById('secondaryFilter');
+  document.getElementById('kwSearch').value = '';
+
+  if (skill === 'python_p4') {
+    const topics = ['OOP', 'ADTs', 'Recursion', 'Files & Exceptions', 'Arrays, Search & Sort'];
+    pSel.innerHTML = `<option value="ALL">Tất cả Chủ Đề (${items.length} câu)</option>` +
+      topics.map(t => `<option value="${escHtml(t)}">${escHtml(t)} (${items.filter(x => x.topic === t).length})</option>`).join('');
+    const yrs = [...new Set(items.map(x => x.year))].sort((a, b) => b - a);
+    sSel.innerHTML = `<option value="ALL">Tất cả năm (2021–2026)</option>` +
+      yrs.map(y => `<option value="${y}">Năm ${y}</option>`).join('');
+  } else if (skill === 'python_sgk') {
+    const chs = [...new Set(items.map(x => x.ch))].sort((a, b) => a - b);
+    pSel.innerHTML = `<option value="ALL">Tất cả chương SGK (${items.length} bài)</option>` +
+      chs.map(c => `<option value="${c}">Chapter ${String(c).padStart(2, '0')}</option>`).join('');
+    sSel.innerHTML = `<option value="ALL">Tất cả loại bài</option><option value="TASK">Programming TASKs</option><option value="EXAM_STYLE">Exam-style SGK</option>`;
+  } else if (skill === 'sql') {
+    pSel.innerHTML = `<option value="ALL">Tất cả dạng SQL (${items.length} câu)</option><option value="DDL">DDL (CREATE/ALTER/KEY)</option><option value="DML">DML (SELECT/JOIN/COUNT)</option>`;
+    const yrs = [...new Set(items.map(x => x.year))].sort((a, b) => b - a);
+    sSel.innerHTML = `<option value="ALL">Tất cả năm</option>` + yrs.map(y => `<option value="${y}">Năm ${y}</option>`).join('');
+  } else {
+    const chs = [...new Set(items.map(x => x.ch))].sort((a, b) => a - b);
+    pSel.innerHTML = `<option value="ALL">Tất cả chương P2 (${items.length} câu)</option>` +
+      chs.map(c => `<option value="${c}">Chapter ${String(c).padStart(2, '0')}</option>`).join('');
+    const yrs = [...new Set(items.map(x => x.year))].sort((a, b) => b - a);
+    sSel.innerHTML = `<option value="ALL">Tất cả năm</option>` + yrs.map(y => `<option value="${y}">Năm ${y}</option>`).join('');
+  }
+}
+
+function renderActiveSkillCards() {
+  const items = SKILL_DB[currentSkill] || [];
+  const box = document.getElementById('cardsContainer');
+  allMsVisible = false;
+  document.getElementById('toggleAllMsBtn').textContent = '👁️ Hiện toàn bộ Đáp Án';
+
+  const html = items.map((it, idx) => {
+    if (currentSkill === 'python_sgk') {
+      const qid = `BK_CH${String(it.ch).padStart(2, '0')}_${it.id.replace(/\s+/g, '_')}`;
+      const pdfHref = '../' + it.pdf_rel + '#page=' + it.page;
+      const revHref = '../' + it.review_href;
+      const revsHref = '../' + it.revision_href;
+      const bCls = it.kind === 'TASK' ? 'q-topic' : 'q-marks';
+      const kLbl = it.kind === 'TASK' ? '📘 Programming TASK' : '📝 Exam-style SGK';
+      return `<article class="q-card" data-p="${it.ch}" data-s="${it.kind}" data-marks="0">
+        <div class="q-head">
+          <div class="q-badges">
+            <span class="q-num">#${idx + 1}</span>
+            <span class="q-src">${escHtml(it.id)} (Ch ${String(it.ch).padStart(2, '0')} • p.${it.page})</span>
+            <span class="${bCls}">${kLbl}</span>
+          </div>
+          <div class="q-pdf-links">
+            <a class="pdf-link" href="${pdfHref}" target="_blank">📕 SGK PDF (p.${it.page})</a>
+            <a class="pdf-link" href="${revHref}" target="_blank">📖 Review</a>
+            <a class="pdf-link" href="${revsHref}" target="_blank">🧠 Revision</a>
+          </div>
+        </div>
+        <div class="q-body">${formatQuestionBody(it.body)}</div>
+        <div class="q-work">
+          <div class="editor-label"><span>🐍 Code Python của bạn (${escHtml(qid)} • Tab = 4 spaces • Tự lưu)</span></div>
+          <textarea class="q-textarea code-dark" data-qid="${escHtml(qid)}" placeholder="# Viết code Python cho ${escHtml(it.id)} tại đây..."></textarea>
+        </div>
+      </article>`;
+    }
+
+    const qid = `${it.paper_id}_Q${it.qnum}`;
+    const qpHref = '../' + it.qp_pdf + '#page=' + it.start_page;
+    const msHref = '../' + it.ms_pdf;
+    const isPy = currentSkill === 'python_p4';
+    const isSql = currentSkill === 'sql';
+    const txtInfo = isPy ? renderTxtBadgesAndDrawer(it.paper_id, it.txt_files) : { badges: '', btn: '', drawer: '' };
+    const topicBadge = isPy
+      ? `<span class="q-topic">${escHtml(it.topic)}</span>`
+      : (isSql ? `<span class="q-topic">${escHtml(it.sql_kind)}</span>` : `<span class="q-topic">Ch ${String(it.ch).padStart(2, '0')}</span>`);
+    const pVal = isPy ? it.topic : (isSql ? it.sql_kind : String(it.ch));
+    const sVal = String(it.year);
+    const taCls = isPy ? 'q-textarea code-dark' : 'q-textarea';
+    const msBtnLbl = isPy ? '🐍 Xem Đáp Án & Python Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+    const placeholder = isPy ? `# Viết lời giải Python 3 cho ${qid} tại đây...` : (isSql ? `-- Viết câu lệnh SQL cho ${qid} tại đây...` : `// Viết Pseudocode Cambridge 9618 cho ${qid} tại đây...`);
+
+    return `<article class="q-card" data-p="${escHtml(pVal)}" data-s="${escHtml(sVal)}" data-marks="${it.marks || 0}">
+      <div class="q-head">
+        <div class="q-badges">
+          <span class="q-num">Bài ${idx + 1}</span>
+          <span class="q-src">${escHtml(it.paper_id)} • Q${it.qnum} (${escHtml(it.season_name)} ${it.year} • P${it.paper}${it.variant})</span>
+          ${topicBadge}
+          <span class="q-marks">[${it.marks || 0} marks]</span>
+          ${txtInfo.badges}
+        </div>
+        <div class="q-pdf-links">
+          <a class="pdf-link" href="${qpHref}" target="_blank">📄 QP PDF (p.${it.start_page})</a>
+          <a class="pdf-link" href="${msHref}" target="_blank">🔑 MS PDF</a>
+        </div>
+      </div>
+      <div class="q-body">${formatQuestionBody(it.text)}</div>
+      <div class="q-work">
+        <div class="editor-label"><span>✍️ Bài làm (${escHtml(qid)} • Tab = 4 spaces • Tự lưu)</span></div>
+        <textarea class="${taCls}" data-qid="${escHtml(qid)}" placeholder="${escHtml(placeholder)}"></textarea>
+      </div>
+      <div class="q-foot">
+        <div class="q-foot-actions">
+          <button class="ms-toggle-btn" onclick="toggleMs(this)">${msBtnLbl}</button>
+          ${txtInfo.btn}
+        </div>
+        <span style="font-size:12px;color:#64748b;">Trang QP ${it.start_page}–${it.end_page} • ${it.marks || 0} marks</span>
+      </div>
+      ${txtInfo.drawer}
+      <div class="ms-drawer">${renderMsDrawerHtml(it)}</div>
+    </article>`;
+  }).join('');
+
+  box.innerHTML = html;
+  setupEditors(`cs9618_skill_${currentSkill}_`);
+  applySkillFilters();
+  renderAllMath();
+}
+
+function applySkillFilters() {
+  const pv = document.getElementById('primaryFilter').value;
+  const sv = document.getElementById('secondaryFilter').value;
+  const kw = document.getElementById('kwSearch').value.trim().toLowerCase();
+  const cards = document.querySelectorAll('.q-card');
+  let shown = 0, mk = 0;
+  cards.forEach(c => {
+    const cp = c.getAttribute('data-p');
+    const cs = c.getAttribute('data-s');
+    const okP = (pv === 'ALL' || cp === pv || (currentSkill === 'sql' && cp === 'BOTH'));
+    const okS = (sv === 'ALL' || cs === sv);
+    const okK = (!kw || c.textContent.toLowerCase().includes(kw));
+    if (okP && okS && okK) {
+      c.style.display = ''; shown++; mk += parseInt(c.getAttribute('data-marks') || '0', 10);
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  const mkTxt = currentSkill === 'python_sgk' ? '' : ` (${mk} marks)`;
+  document.getElementById('visibleStats').textContent = `Đang hiển thị ${shown} / ${cards.length} bài${mkTxt}`;
+}
+
+function switchSkill(skill) {
+  if (!SKILL_DB[skill]) skill = 'python_p4';
+  currentSkill = skill;
+  document.querySelectorAll('.skill-tab').forEach(t => {
+    t.classList.toggle('active', t.getAttribute('data-skill') === skill);
+  });
+  if (history.replaceState) history.replaceState(null, '', '#' + skill);
+  populateSkillFilters(skill);
+  renderActiveSkillCards();
+}
+
+function setupEditors(prefix) {
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const key = prefix + ta.getAttribute('data-qid');
+    const saved = localStorage.getItem(key);
+    if (saved) ta.value = saved;
+    ta.addEventListener('input', () => localStorage.setItem(key, ta.value));
+    ta.addEventListener('keydown', e => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const st = ta.selectionStart, en = ta.selectionEnd;
+        ta.value = ta.value.substring(0, st) + '    ' + ta.value.substring(en);
+        ta.selectionStart = ta.selectionEnd = st + 4;
+        localStorage.setItem(key, ta.value);
+      }
+    });
+  });
+}
+
+function toggleMs(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.ms-drawer');
+  drawer.classList.toggle('open');
+  const lbl = currentSkill === 'python_p4' ? '🐍 Xem Đáp Án & Python Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Đáp Án' : lbl;
+}
+
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
+}
+
+function toggleAllMs(btn) {
+  allMsVisible = !allMsVisible;
+  document.querySelectorAll('.ms-drawer').forEach(d => d.classList.toggle('open', allMsVisible));
+  document.querySelectorAll('.ms-toggle-btn').forEach(b => {
+    const lbl = currentSkill === 'python_p4' ? '🐍 Xem Đáp Án & Python Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+    b.textContent = allMsVisible ? '🙈 Ẩn Đáp Án' : lbl;
+  });
+  btn.textContent = allMsVisible ? '🙈 Ẩn toàn bộ Đáp Án' : '👁️ Hiện toàn bộ Đáp Án';
+}
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return h + ':' + m + ':' + sec;
+}
+function toggleTimer(btn) {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; btn.textContent = '▶ Tiếp tục'; }
+  else {
+    timerHandle = setInterval(() => {
+      timerSec++;
+      document.getElementById('skillTimer').textContent = formatTime(timerSec);
+    }, 1000);
+    btn.textContent = '⏸ Tạm dừng';
+  }
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0;
+  document.getElementById('skillTimer').textContent = '00:00:00';
+  document.getElementById('timerToggleBtn').textContent = '▶ Bấm giờ';
+}
+
+function exportSkillWork() {
+  const out = [`# Cambridge 9618 Skill Practice (${currentSkill})`, `# Elapsed: ${document.getElementById('skillTimer').textContent}`, ''];
+  let cnt = 0;
+  document.querySelectorAll('.q-textarea').forEach(ta => {
+    const val = ta.value.trim();
+    if (val) {
+      cnt++;
+      out.push(`# === ${ta.getAttribute('data-qid')} ===`);
+      out.push(val);
+      out.push('');
+    }
+  });
+  if (!cnt) { alert('Bạn chưa nhập bài làm nào.'); return; }
+  const ext = currentSkill.startsWith('python') ? 'py' : (currentSkill === 'sql' ? 'sql' : 'txt');
+  const blob = new Blob([out.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Cambridge_9618_${currentSkill}_Practice.${ext}`;
+  a.click();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const h = (window.location.hash || '').replace('#', '');
+  const initSkill = SKILL_DB[h] ? h : 'python_p4';
+  switchSkill(initSkill);
+});
+window.addEventListener('hashchange', () => {
+  const h = (window.location.hash || '').replace('#', '');
+  if (SKILL_DB[h] && h !== currentSkill) switchSkill(h);
+});
+</script>
 </body>
 </html>

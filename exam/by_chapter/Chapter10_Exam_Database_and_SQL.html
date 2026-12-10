@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -252,9 +115,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_11_Q4" placeholder="Nhập bài làm của bạn cho 9618_s26_11_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 18 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for each correct point<br>•<br>CUSTOMER BORROW is a one-to-many relationship // 1:M<br>•<br>TOY_INSTANCE to TOY is a many-to-one relationship // M:1<br>•<br>Identifying the correct Primary Key and matching Foreign Key in both relationships<br>•<br>Stating how the keys form the relationship<br>4 CustomerID needs the</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for each correct point<br>table reference<br>•<br>Selecting the contact name, customer ID and totalling the number of days   - needs all 3<br>•<br>Accept any correct method<br>Using an appropriate name<br>of joining the tables, but no<br>•<br>Linking or joining the correct tables<br>mix and match between<br>•<br>Grouping the results<br>methods<br>Example 1:<br>SELECT CUSTOMER.ContactFirstName, CUSTOMER.CustomerID,<br>SUM(NumberDays)<br>MP1<br>AS TotalDays<br>MP2<br>FROM BORROW, CUSTOMER<br>WHERE CUSTOMER.CustomerID = BORROW.CustomerID<br>MP3<br>GROUP BY CUSTOMER.CustomerID;<br>MP4<br>Example 2:<br>SELECT CUSTOMER.ContactFirstName, CUSTOMER.CustomerID,<br>SUM(NumberDays)<br>MP1<br>AS TotalDays<br>MP2<br>FROM BORROW, INNER JOIN CUSTOMER<br>ON CUSTOMER.CustomerID = BORROW.CustomerID<br>MP3<br>GROUP BY CUSTOMER.CustomerID;<br>MP4</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">1 mark for each correct statement<br>2 Award just 1 mark if<br>statements are in the<br>•<br>wrong order or if there are<br>Altering the correct table<br>any additional statements<br>•<br>Adding an appropriately named field with an appropriate data type<br>Accept any sensible field<br>ALTER TABLE BORROW<br>name<br>accept VARCHAR/CHAR(3)/BOOL<br>ADD Returned BOOLEAN;</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">1 mark for each correct statement<br>3 Award a maximum of 2<br>marks if statements are in<br>•<br>the wrong order or if there<br>Updating the correct table<br>are any additional<br>•<br>Setting the additional field to the correct data<br>data type must match 4(c)(i)<br>statements<br>•<br>Where clause<br>Example:<br>UPDATE BORROW<br>SET Returned = &quot;Yes&quot;<br>WHERE BorrowID = &quot;A2226&quot;;</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">4(d)(i)</td><td class="ms-ans">1 mark for each correct point to max 4<br>4 Accept a type of validation<br>for MP1 BOD or a type of<br>•<br>verification for MP3 BOD<br>Validation only ensures that data meets certain criteria<br>but not for both<br>•<br>Validation prevents the input of inappropriate data<br>•<br>Verification makes sure that the data that is entered matches the original data / the data<br>that was intended to be entered<br>•<br>Verification prevents data being accidentally changed from the original<br>•<br>Any example of validation/verification in practice e.g. entering a password twice</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">4(d)(ii)</td><td class="ms-ans">1 mark for a correct answer<br>1 User error is TV<br>•<br>The original data was incorrect<br>// the same wrong data was entered twice, and the wrong data was also valid<br>// by example</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -351,9 +218,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_12_Q3" placeholder="Nhập bài làm của bạn cho 9618_s26_12_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–9 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each correct relationship<br>2 The second option in each case needs<br>both ‘halves’<br>•<br>The relationship between PLAYER and CHARACTER is one to many /1:M<br>Accept a m:m relationship between<br>// one player can have many characters, but each character can only be<br>PLAYER and GROUP<br>created by one player<br>Accept user for player<br>•<br>The relationship between GROUP and CHARACTER is many to many / M:M<br>Mark the writing first, but accept accurate<br>// one group can have many characters, and one character can be in many<br>E-R diagram(s), if needed for clarification<br>groups</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(b)(i)</td><td class="ms-ans">1 mark for each correct line number and the appropriate correction<br>4 Ignore extra NOT NULL on line 02 but not<br>on line 05 or line 08<br>•<br>Line 02<br>•<br>CharacterID VARCHAR, // CharacterID VARCHAR(5),<br>•<br>Line 05<br>•<br>Level INT,<br>•<br>Line 08<br>•<br>PRIMARY KEY(CharacterID)<br>•<br>Line 09<br>•<br>FOREIGN KEY(PlayerID) REFERENCES PLAYER(PlayerID)</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(b)(ii)</td><td class="ms-ans">1 mark for each correct point<br>5 Accept any correct method of joining the<br>tables, but no mix and match between<br>•<br>methods<br>Selecting the player’s name and counting a field<br>•<br>Using an appropriate name<br>The only attribute that needs a table<br>•<br>Linking or joining the correct tables<br>reference is the PlayerID.  Ignore other<br>•<br>Grouping the results<br>table references as long as the correct<br>•<br>Ordering in descending order by player ID<br>table is used<br>Example 1:<br>Take care with the DESC<br>SELECT PlayerName, COUNT(CHARACTER.CharacterID) MP1<br>AS TotalCharacters<br>MP2<br>FROM CHARACTER, PLAYER<br>WHERE CHARACTER.PlayerID = PLAYER.PlayerID<br>MP3<br>GROUP BY PlayerName<br>MP4<br>ORDER BY PLAYER.PlayerID DESC;<br>MP5<br>Example 2:<br>SELECT PlayerName, COUNT(CharacterID)<br>MP1<br>AS TotalCharacters<br>MP2<br>FROM CHARACTER INNER JOIN PLAYER<br>ON CHARACTER.PlayerID = PLAYER.PlayerID<br>MP3<br>GROUP BY PlayerName<br>MP4<br>MP5<br>ORDER BY PLAYER.PlayerID DESC;</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">1 mark for two data dictionary examples<br>5 Mark the first answer in each space<br>For example:<br>Do not accept table names or field names<br>•<br>or relationships, they are given in the<br>data types of individual fields/attributes<br>question<br>•<br>type of validation<br>•<br>primary key<br>There are many answers for the<br>•<br>foreign key<br>examples, the list is suggestions only<br>1 mark for each remaining term (4 marks)<br>Do not accept metadata as an example or<br>instead of data dictionary<br>•<br>data dictionary<br>•<br>logical<br>Just ‘key’ is NE for primary or foreign<br>•<br>access rights<br>keys<br>•<br>developer interface<br>Just data type is TV for the second<br>The data dictionary stores data about the data in the database. The table<br>example<br>names, field names and relationships will be stored. Two other examples that<br>will be stored are example 1 and example 2<br>When designing a database, the logical schema is the design of the database<br>tables, fields and relationships independent of any Database Management<br>System (DBMS).<br>A DBMS provides security features to protect the data. Access rights are<br>used to give user accounts permission to read data, some to read and write<br>data and others may be unable to read the data.<br>When creating a database a developer interface provides tools to create<br>visual components for example forms and reports.</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -448,9 +319,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_13_Q4" placeholder="Nhập bài làm của bạn cho 9618_s26_13_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–10 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark each<br>6 Allow composite primary key for<br>Borrow table.<br>•<br>3 tables with suitable names e.g. Student, Book, Borrow<br>Borrow table must contain<br>•<br>All tables given have a suitable PK<br>sensible linking related fields<br>•<br>Book has fields: author, title, category, number of pages<br>Do not accept Title or Name as<br>•<br>Student has fields: Fname LName, class<br>PKs.<br>•<br>Borrow has fields: book PK, student PK, date borrowed, field to identify book is late<br>Allow alternatives to late e.g.<br>•<br>FKs in borrow are clearly identified as the Book PK and the Student PK<br>DateBorrowed, DateDueBack,<br>DateReturned.<br>e.g.<br>Book(BID, Author, Title, Category, Pages)<br>Student(SID, FName, LName, Class)<br>Borrow(BwID, StudentID, BookID, DateBorrowed, Late)</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Ensure consistency of data // up-to-date // not redundant data<br>•<br>Ensure relationships between data remain valid and prevent orphaned records<br>•<br>If a change is made in one place it is made everywhere else // cascading<br>updates/deletes<br>•<br>Every foreign key has a corresponding primary key</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">1 mark for each error line and correction<br>•<br>Line 01<br>CREATE DATABASE SCHOOLDATA;<br>•<br>Line 03<br>SubjectCode VARCHAR NOT NULL,<br>Do not award mark for Line 04 if<br>•<br>Line 04<br>extra Not Null has been added<br>SubjectName VARCHAR,<br>•<br>Line 07<br>FOREIGN KEY (DepartmentID) REFERENCES DEPARTMENT(DepartmentID)</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">1 mark for each correct point<br>•<br>Selecting department name and counting subject code …<br>Accept == for =<br>•<br>Using suitable field name<br>•<br>From statement where with join / other join method<br>Accept any correct method of<br>•<br>Grouping by department name / department ID<br>joining the tables, but no mix<br>•<br>Ordering by department name in ascending order<br>and match between methods<br>Example 1:<br>In example 1 the join mark<br>SELECT DepartmentName, COUNT(SubjectCode)<br>(MP1)<br>needs correct FROM and<br>AS “NumberSubjectCodes”<br>(MP2)<br>WHERE clauses<br>FROM DEPARTMENT, SUBJECT<br>WHERE DEPARTMENT.DepartmentID = SUBJECT.DepartmentID<br>(MP3)<br>GROUP BY (DepartmentID)<br>MP4)<br>ORDER BY DepartmentName;<br>(MP5)<br>Example 2:<br>In example 2 the join mark<br>SELECT DepartmentName, Count(Subject.SubjectCode)<br>(MP1)<br>needs correct FROM… JOIN<br>AS CountOfSubjectCode<br>(MP2)<br>and ON clauses<br>FROM DEPARTMENT (INNER) JOIN SUBJECT<br>ON DEPARTMENT.DepartmentID = SUBJECT.DepartmentID<br>(MP3)<br>GROUP BY DEPARTMENT.DepartmentName<br>(MP4)<br>ORDER BY (DEPARTMENT.DepartmentName) ASC;<br>(MP5)<br>Please note that these two lines are equivalent to MP1 and MP2<br>SELECT DepartmentName,<br>NumberSubjectCodes = Count(SUBJECT.subjectcode)<br>MP1: SELECT DepartmentName,and a correct COUNT function<br>MP2: CountOfSubject =</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -492,9 +367,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_11_Q4" placeholder="Nhập bài làm của bạn cho 9618_s25_11_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark each to max 4<br>e.g.<br>•<br>Uses image recognition / facial recognition<br>•<br>Measures the distance between facial features of the customer<br>•<br>and stores the values in a database of user information<br>•<br>An image is captured using the digital camera<br>•<br>the AI identifies that the image is a face<br>•<br>by analysing the pixels to find patterns<br>•<br>the distance between features is calculated and compared to those in<br>database</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for sensor, 1 mark for corresponding use<br>e.g.<br>Sensor<br>Use<br>Pressure<br>Detects when the pressure of an item is removed<br>from a shelf / put back on a shelf<br>Infrared<br>Detects when the beam is broken for an item<br>removed / added</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -550,9 +429,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_11_Q5" placeholder="Nhập bài làm của bạn cho 9618_s25_11_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each relationship. Max 2 if any extra</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for:<br>CardNumber</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">1 mark per row to max 2<br>Table<br>Foreign key<br>ORDER_ITEM<br>OrderID<br>ORDER<br>CustomerID<br>CUSTOMER_CARD_DATA CustomerID</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(d)</td><td class="ms-ans">1 mark each to max 3<br>e.g.<br>•<br>Each order would only be able to have one item<br>•<br>or the database would not be normalised<br>•<br>it would not be in 1NF<br>•<br>due to repeated groups of attributes<br>•<br>in the ORDER table</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(e)</td><td class="ms-ans">1 mark each<br>•<br>Selecting the customer ID, customer name and sum of TotalCost with<br>appropriate identifier<br>•<br>FROM clause with suitable join of tables (ON or WHERE)<br>•<br>ORDER.Paid = FALSE condition (with correct key word)<br>•<br>GROUP BY condition<br>e.g.<br>SELECT CUSTOMER.CustomerID, CUSTOMER.Name,<br>Sum(ORDER.TotalCost) AS TotalOwed<br>FROM CUSTOMER INNER JOIN ORDER<br>ON CUSTOMER.CustomerID = ORDER.CustomerID<br>WHERE ORDER.Paid = FALSE<br>GROUP BY CUSTOMER.CustomerID;<br>Alternative JOIN Statement<br>SELECT CUSTOMER.CustomerID, CUSTOMER.Name,<br>Sum(ORDER.TotalCost) AS TotalOwed<br>FROM CUSTOMER,ORDER<br>WHERE CUSTOMER.CustomerID = ORDER.CustomerID<br>AND ORDER.Paid = FALSE<br>GROUP BY CUSTOMER.CustomerID;</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -627,9 +510,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_12_Q5" placeholder="Nhập bài làm của bạn cho 9618_s25_12_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–11 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark each to max 2<br>•<br>To remove the many-to-many relationship<br>•<br>between CHARACTER and ITEM tables<br>•<br>To allow each character to have many items // to allow each item to be<br>purchased for many characters<br>•<br>by creating a linking table<br>•<br>between the characters and the items purchased for each one</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for the three single Primary Keys<br>1 mark for the composite key<br>USER(Username, Password, DateOfBirth)<br>CHARACTER(CharacterName, CharacterID, Username, Level, Money)<br>ITEM(ItemName, MinimumLevel, Cost)<br>CHARACTER_ITEM(CharacterID, ItemName)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(c)(i)</td><td class="ms-ans">1 mark for method 1 mark for matching explanation<br>e.g.<br>•<br>Access rights<br>•<br>appropriate permissions for the table USER are needed to read or edit<br>the data<br>•<br>A password for the database or the USER table<br>•<br>prevents users without the password from accessing the data<br>•<br>Encrypting the database<br>•<br>stops users without the decryption key from decoding / understanding the<br>data<br>•<br>Views<br>•<br>users can be given a view to the database that does not include the data<br>in the table USER</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(c)(ii)</td><td class="ms-ans">1 mark each to max 2<br>e.g.<br>•<br>Validation<br>•<br>Enforce referential integrity<br>•<br>Cascade update / delete<br>•<br>Ensuring the database is normalised</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(d)(i)</td><td class="ms-ans">1 mark for each point<br>•<br>Select COUNT<br>•<br>FROM (using correct tables) and joining<br>•<br>WHERE (or AND) condition for correct username<br>Example 1:<br>SELECT COUNT(ItemName)<br>FROM CHARACTER_ITEM INNER JOIN CHARACTER<br>ON CHARACTER.CharacterID = CHARACTER_ITEM.CharacterID<br>WHERE CHARACTER.Username = &quot;KAT123&quot;;<br>Example 2:<br>SELECT COUNT(ItemName)<br>FROM CHARACTER_ITEM, CHARACTER<br>WHERE CHARACTER.CharacterID = CHARACTER_ITEM.CharacterID<br>AND CHARACTER.Username = &quot;KAT123&quot;;</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(d)(ii)</td><td class="ms-ans">1 mark for each point<br>•<br>UPDATE character<br>•<br>SET level and money<br>•<br>WHERE condition<br>e.g.<br>UPDATE CHARACTER<br>SET Level = 3, Money = 10000.00<br>WHERE CharacterID = &quot;0002&quot;;</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -705,9 +592,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_13_Q6" placeholder="Nhập bài làm của bạn cho 9618_s25_13_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 14–17 • 18 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark for each correct relationship<br>ORDER<br>CUSTOMER<br>ORDER_PRODUCT<br>SUPPLIER<br>PRODUCT</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark each<br>•<br>INSERT INTO PRODUCT<br>•<br>VALUES with opening and closing brackets<br>•<br>Inserting ProductID, ProductName and SupplierID correctly as strings<br>including quotation marks into correct fields<br>•<br>Inserting quantity and cost correctly into correct fields<br>Example 1:<br>INSERT INTO PRODUCT<br>VALUES (&quot;002323&quot;, &quot;Blue ball point 2 mm&quot;, 50, 5.00, &quot;SFX223&quot;);<br>Example 2:<br>INSERT INTO PRODUCT (ProductID, ProductName, QuantityInBox, Cost,<br>SupplierID)<br>VALUES (&quot;002323&quot;, &quot;Blue ball point 2 mm&quot;, 50, 5.00, &quot;SFX223&quot;);</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(c)</td><td class="ms-ans">1 mark each<br>•<br>Selection of customer name and counting any field from ORDER as an<br>appropriate identifier<br>•<br>Joining tables ORDER and CUSTOMER<br>•<br>AND (or WHERE) clause:  Collected = FALSE<br>•<br>Grouping by customer ID or customer name<br>Example 1:<br>SELECT CustomerName, COUNT(OrderID) AS NotCollected<br>FROM ORDER, CUSTOMER<br>WHERE ORDER.CustomerID = CUSTOMER.CustomerID<br>AND Collected = FALSE<br>GROUP BY CUSTOMER.CustomerID<br>Example 2:<br>SELECT CustomerName, COUNT(OrderID) AS NotCollected<br>FROM ORDER INNER JOIN CUSTOMER<br>ON ORDER.CustomerID = CUSTOMER.CustomerID<br>WHERE Collected = FALSE<br>GROUP BY CUSTOMER.CustomerID</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(d)(i)</td><td class="ms-ans">1 mark each to max 3<br>e.g.<br>•<br>Relationships<br>•<br>Views<br>•<br>Data types<br>•<br>Validation rules</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(d)(ii)</td><td class="ms-ans">1 mark each to max 3<br>e.g.<br>•<br>To create / modify / delete database objects<br>•<br>To create a form for data input<br>•<br>To add tools to a form<br>•<br>for example, drop-down boxes / buttons etc.<br>•<br>To design a report to show the output in an organised manner<br>•<br>To add a menu to enable users to choose different actions / run different<br>queries</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -776,9 +667,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_11_Q2" placeholder="Nhập bài làm của bạn cho 9618_w25_11_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–7 • 13 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each correct relationship, max 2 marks</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>There are no repeating groups of attributes<br>•<br>There are no many-to-many relationships<br>•<br>There are no partial key dependencies // no non-key dependencies // no<br>transitive dependencies</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)(i)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>DELETE FROM and correct table<br>•<br>Correct condition<br>Example answer:<br>DELETE FROM PLACEMENT<br>WHERE Complete = TRUE;</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)(ii)</td><td class="ms-ans">1 mark per bullet point, max 4 marks<br>•<br>SELECT COUNT any appropriate field<br>•<br>AS and an appropriate name<br>•<br>FROM and correct table and WHERE and one correct condition<br>•<br>Two AND clauses with the other two correct conditions<br>Example answer:<br>SELECT COUNT (CompanyID)<br>AS TotalPlacements<br>FROM PLACEMENT<br>WHERE CompanyID = &quot;NEAM&quot;<br>AND StudentID = &quot;LDEA01&quot;<br>AND Complete = TRUE;</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(d)</td><td class="ms-ans">1 mark per bullet point, max 3 marks<br>Generic mark points (max 2)<br>•<br>Referential integrity ensures that related data is consistent<br>•<br>Referential integrity ensures that every foreign key has a corresponding<br>primary key<br>•<br>Referential integrity provides for cascading update / delete<br>•<br>Referential integrity ensures that if a primary key is deleted or modified all<br>linked records in foreign table will be deleted or modified // Referential<br>integrity stops &quot;orphaned records&quot;—records in a table that point to an<br>entry in another table that no longer exists<br>Specific mark points (max 2) for good examples<br>e.g.<br>•<br>CompanyID is a foreign key in PLACEMENT table and is dependent on<br>the primary key CompanyID in COMPANY table<br>•<br>If a record is deleted from the STUDENT table, then all records with the<br>same StudentID will be deleted from the PLACEMENT table<br>•<br>If a CompanyID is modified in the company table, all records with that<br>CompanyID in the placement table will also be modified</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -818,9 +713,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_12_Q4" placeholder="Nhập bài làm của bạn cho 9618_w25_12_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>The relationship between SHIP and CONTAINER is one-to-many (1:M)<br>•<br>The primary key ShipID in the SHIP table is linked to the foreign key<br>ShipID in the CONTAINER table</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>ALTER TABLE statement<br>•<br>Including the additional field with a suitable field name and suitable field<br>type<br>Example answer<br>ALTER TABLE CONTAINER<br>ADD InspectionDate DATE;</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">1 mark per bullet point, max 4 marks<br>•<br>SELECT COUNT statement<br>•<br>Using the correct tables<br>•<br>Joining the tables<br>•<br>The condition for the name<br>Example Answer 1:<br>SELECT COUNT(ContainerID)<br>FROM CONTAINER, SHIP<br>WHERE CONTAINER.ShipID = SHIP.ShipID<br>AND ShipName = &quot;Caledonia&quot;;<br>Example Answer 2:<br>SELECT COUNT(ContainerID)<br>FROM CONTAINER INNER JOIN SHIP<br>ON CONTAINER.ShipID = SHIP.ShipID<br>WHERE ShipName = &quot;Caledonia&quot;;</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">1 mark per bullet point, max 2 marks<br>•<br>To allow the user to create / modify / delete tables // maintain the<br>database<br>•<br>To allow the user to set up / modify relationships<br>•<br>To allow the user to create a form for data input<br>•<br>To allow a user to add tools to a form // for example, drop-down boxes /<br>buttons etc.<br>•<br>To allow a user to design a report (to show the output in an organised<br>manner)<br>•<br>To allow a user to add a menu to enable a choice of different actions<br>•<br>To allow a user to inspect the database contents and metadata<br>•<br>... by creating and/or running different SQL queries</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -871,9 +770,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_13_Q4" placeholder="Nhập bài làm của bạn cho 9618_w25_13_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for each benefit, max 3<br>•<br>Devices can be more mobile as no physical connection is required<br>•<br>No cabling is needed so easier to set up<br>•<br>Easier to add additional devices<br>•<br>Multiple different device types can be connected</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for a drawback<br>•<br>Can be less secure<br>•<br>Transmission speed can be slow<br>•<br>Interference is possible<br>•<br>The signal degrades quickly without repeaters/boosters</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">One mark for each correct row<br>Description<br>Memory<br>Technology<br>A read only memory where the contents<br>EEPROM<br>can be erased using a voltage pulse. The<br>contents can be changed multiple times<br>without physically removing the memory.<br>A read only memory where the contents<br>EPROM<br>are erased using ultraviolet (UV) light. The<br>memory must be physically removed to be<br>reprogrammed.<br>A read only memory where the contents<br>PROM<br>can be written only once after manufacture.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -932,9 +835,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w25_13_Q5" placeholder="Nhập bài làm của bạn cho 9618_w25_13_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–10 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each correct relationship, max 3 marks</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark per bullet point, max 4 marks<br>•<br>Create table with opening and closing brackets and commas separating<br>the attributes<br>•<br>Appropriate data types for StaffFirstName, StaffLastName and<br>Department<br>•<br>Appropriate data types for StaffID and RemoteWorker<br>•<br>Primary key correctly defined<br>Example Answer 1:<br>CREATE TABLE STAFF(<br>StaffID INTEGER,<br>StaffFirstName VARCHAR,<br>StaffLastName VARCHAR,<br>Department CHAR,<br>RemoteWorker BOOLEAN,<br>PRIMARY KEY (StaffID)<br>);<br>Example Answer 2:<br>CREATE TABLE STAFF(<br>StaffID INTEGER NOT NULL PRIMARY KEY,<br>StaffFirstName VARCHAR,<br>StaffLastName VARCHAR,<br>Department CHAR,<br>RemoteWorker BOOLEAN<br>);</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">1 mark per bullet point, max 5 marks<br>•<br>SELECT and the correct attributes<br>•<br>FROM and the correct tables<br>•<br>Tables joined correctly<br>•<br>Correct condition for the rating<br>•<br>Correct ORDER BY clause<br>Example Answer 1<br>SELECT PRODUCT.ProductID, ProductName, ComplaintDetails<br>FROM PRODUCT, COMPLAINT<br>WHERE PRODUCT.ProductID = COMPLAINT.ProductID<br>AND Rating &lt;=5<br>ORDER BY Rating DESC;<br>Example Answer 2<br>SELECT PRODUCT.ProductID, ProductName, ComplaintDetails<br>FROM PRODUCT INNER JOIN COMPLAINT<br>ON PRODUCT.ProductID = COMPLAINT.ProductID<br>WHERE Rating &lt;=5<br>ORDER BY Rating DESC;</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">5(d)</td><td class="ms-ans">One mark for identification of method one mark for corresponding description<br>max 4 marks<br>•<br>Authentication methods / passwords / biometrics / 2-factor authentication<br>can be implemented<br>•<br>... which prevents unauthorised access to the customer’s data<br>•<br>Access rights / privileges can be set<br>•<br>... so that only those with correct permissions can read / edit customer’s<br>data<br>•<br>Regular backups can be scheduled<br>•<br>... so that a second copy of the customer’s data is available in case of<br>loss/damage<br>•<br>The data can be encrypted<br>•<br>... so that the customer’s data cannot be understood by anyone who<br>gains unauthorized access<br>•<br>Different views can be created<br>•<br>... so that not everyone can see the customer’s data</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1004,9 +911,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_11_Q6" placeholder="Nhập bài làm của bạn cho 9618_s24_11_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 13–15 • 15 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark each:<br>•<br>User table with the username as the Primary Key<br>•<br>… containing at least email address, date of birth / age and rating<br>•<br>Quiz table with Quiz ID or date or file name as the Primary Key.<br>•<br>… containing at least the other field(s) not used as the PK<br>•<br>A joining table with an appropriate name including at least fields for user<br>identification, quiz identification and score<br>•<br>… with an appropriate Primary Key<br>•<br>... and Foreign Keys matching the Primary Keys of the other two tables<br>USER(Username, Email, DateOfBirth, Rating)<br>QUIZ(QuizID, Date, Filename)<br>USER_QUIZ(Username, QuizID, Score)</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark each to max 2 for data dictionary and max 2 for logical schema:<br>Data dictionary:<br>•<br>Data about the data in the database // metadata<br>•<br>Identifies the characteristics of the data that will be stored<br>•<br>Appropriate example e.g. field names, table name, validation rules, data<br>types, primary / foreign keys, relationships etc.<br>Logical schema:<br>•<br>Conceptual design<br>•<br>Platform/database independent overview of the database<br>•<br>Is used to design the physical structure<br>•<br>Appropriate example e.g. Design of entities / E-R diagram / views</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(c)(i)</td><td class="ms-ans">1 mark for each correct clause:<br>•<br>Alter table EVENT<br>•<br>Adding foreign key as PlayerID referencing correct table<br>ALTER TABLE EVENT<br>ADD FOREIGN KEY(PlayerID)REFERENCES PLAYER(PlayerID);</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(c)(ii)</td><td class="ms-ans">1 mark each:<br>•<br>Selecting PlayerID from EVENT<br>•<br>Counting EventID<br>•<br>Grouping by the PlayerID<br>Example:<br>SELECT PlayerID, COUNT(EventID)<br>FROM EVENT<br>GROUP BY PlayerID;</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1069,9 +980,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_12_Q3" placeholder="Nhập bài làm của bạn cho 9618_s24_12_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–7 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)(i)</td><td class="ms-ans">1 mark for security measure<br>1 mark each to max 2 for how the chosen measure works:<br>•<br>Firewall<br>•<br>Checks incoming connections<br>•<br>... against criteria<br>•<br>Blocks data from entering specific ports<br>•<br>Blocks data that does not meet whitelist that meets blacklist<br>•<br>Proxy server<br>•<br>Prevents devices accessing the web server directly<br>•<br>Intercepts any requests<br>•<br>Forwards the request using its own IP address<br>•<br>Screens returning data before sending it to the user</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(a)(ii)</td><td class="ms-ans">1 mark for security measure<br>1 mark each to max 2 for description of the chosen measure:<br>•<br>Encryption<br>•<br>Encodes/scrambles data<br>•<br>... so if it is intercepted it cannot be understood<br>•<br>Algorithm/key is required to decode the data</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for characteristic<br>1 mark for description of application to examination software:<br>Thin-client characteristic<br>Description of use in this software<br>Data is not stored on the<br>Exam papers are stored on the server and<br>client computer<br>not on the examiner’s computer // exam<br>papers are not permanently stored on the<br>examiners’ computers<br>Client computer is reliant on<br>Examiners cannot mark if their device<br>access to server<br>cannot access the server / the server ‘goes<br>down’<br>Client computer heavily<br>The marking software will not operate<br>reliant on network/internet<br>without network/internet access<br>connection<br>Client computer requires few<br>Examiners can use devices with low<br>local resources/memory<br>resources and the marking software will still<br>function<br>Client computer performs<br>The marking software transmits requests,<br>minimal functions/processes<br>the server responds and sends the<br>response to the user</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">3(c)(i)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>Receives packets from internet<br>•<br>Analyses the destination IP address of each packet<br>•<br>Forwards the packet towards its destination<br>•<br>... using the routing table<br>•<br>Maintains/updates the routing table<br>•<br>Finds the most efficient route to the destination</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(c)(ii)</td><td class="ms-ans">1 mark each to max 2:<br>•<br>The PSTN consists of many different types of communication lines<br>•<br>… therefore the digital data may need to be converted into a different<br>form/analogue signal<br>•<br>Data is transmitted in both directions at the same time // duplex data<br>transmission<br>•<br>Using a PSTN the communication passes through different switching<br>centres/ISPs</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1121,9 +1036,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_12_Q4" placeholder="Nhập bài làm của bạn cho 9618_s24_12_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–10 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for:<br>1-to-many</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark each:<br>•<br>Creating table EXAM with opening and closing brackets<br>•<br>All fields with appropriate data types and commas at end of lines<br>•<br>ExamID as primary key<br>Example:<br>CREATE TABLE EXAM(<br>ExamID varchar NOT NULL,<br>Subject varchar,<br>Level int,<br>TotalMarks int,<br>PRIMARY KEY(ExamID)<br>);</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">1 mark each:<br>•<br>Altering table EXAM_QUESTION<br>•<br>Linking ExamID to ExamID in EXAM<br>Example.<br>ALTER TABLE EXAM_QUESTION<br>ADD FOREIGN KEY (ExamID) REFERENCES EXAM(ExamID);</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">1 mark each to max 5:<br>•<br>STUDENT table identified with suitable Primary Key<br>•<br>A linking table between STUDENT and EXAM with suitable Primary Key<br>and appropriate name<br>•<br>… that includes the Primary Key of the STUDENT table as a Foreign Key<br>to join with STUDENT<br>•<br>... and includes the Primary Key of the EXAM table as a Foreign Key to<br>join with EXAM<br>•<br>A linking table between STUDENT and EXAM_QUESTION with suitable<br>Primary Key and appropriate name<br>•<br>… that includes the Primary Key of Table 2 as a Foreign Key to join with<br>Table 2<br>•<br>… that stores the ExamQuestionID and the mark for that question</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -1180,9 +1099,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s24_13_Q4" placeholder="Nhập bài làm của bạn cho 9618_s24_13_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for:<br>many to 1 // there are many performances of each show</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark each for:<br>•<br>Creating table PERFORMANCE with opening and closing brackets<br>•<br>Setting all four attributes with appropriate data types<br>•<br>Setting PerformanceID as primary key<br>•<br>Setting ShowID as foreign key referencing SHOW table<br>Example:<br>CREATE TABLE PERFORMANCE(<br>PerformanceID varchar NOT NULL,<br>ShowID varchar,<br>ShowDate Date,<br>StartTime Time,<br>PRIMARY KEY(PerformanceID),<br>FOREIGN KEY(ShowID) REFERENCES SHOW(ShowID)<br>);</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">1 mark each for:<br>•<br>Selecting COUNT of an attribute in PERFORMANCE table with suitable name<br>•<br>FROM clause<br>•<br>Joining tables<br>•<br>Grouping by the title and selecting the title<br>Example 1:<br>SELECT SHOW.Title, Count(PERFORMANCE.PerformanceID)<br>AS NumberOfShowings<br>FROM PERFORMANCE, SHOW<br>WHERE PERFORMANCE.ShowID = SHOW.ShowID<br>GROUP BY SHOW.Title;<br>Example 2:<br>SELECT SHOW.Title, Count(PERFORMANCE.PerformanceID)<br>AS NumberOfShowings<br>FROM PERFORMANCE INNER JOIN SHOW<br>ON PERFORMANCE.ShowID = SHOW.ShowID<br>GROUP BY SHOW.Title;</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">1 mark each to max 5:<br>e.g.<br>•<br>CUSTOMER table identified with suitable Primary Key and appropriate<br>name<br>•<br>… and other suitable fields including name and email<br>•<br>BOOKING TABLE identified with suitable Primary Key and appropriate<br>name<br>•<br>… that stores the Primary Key of the CUSTOMER table as a Foreign Key<br>to join with CUSTOMER table<br>•<br>… and stores the Primary Key of the PERFORMANCE table as a Foreign<br>Key to join with PERFORMANCE table<br>•<br>A linking table between Table 2 and SEAT with suitable Primary Key and<br>appropriate name<br>•<br>… that includes the Primary Key of Table 2 as a Foreign Key to join with<br>Table 2<br>•<br>… that stores the SeatID.</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -1269,9 +1192,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_11_Q2" placeholder="Nhập bài làm của bạn cho 9618_w24_11_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–7 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for limitation and 2 marks for corresponding explanation<br>e.g.<br>Data redundancy // data duplication<br>•<br>Separate linked tables are used<br>•<br>Data items are stored once so reduces data duplication / data<br>redundancy<br>Data inconsistency / Poor data integrity<br>•<br>Data changed once in one place will automatically update elsewhere<br>•<br>Linked data cannot be entered differently in two tables<br>•<br>Referential integrity can be enforced<br>The data structure used depends on the application<br>•<br>Changes to the data structure are managed by the DBMS<br>•<br>… and queries are not dependent on the structure of the data<br>•<br>… and changes to the data do not require programs to be re-written</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">1 mark for each correct relation</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">1 mark for each bullet point<br>•<br>Create table REPAIR_PART with opening and closing brackets, all<br>statements inside the brackets<br>•<br>PartID and RepairNumber as varchar (or equivalent)<br>•<br>Quantity as integer<br>•<br>At least 1 appropriate constraint<br>•<br>Dual primary key<br>For example:<br>CREATE TABLE REPAIR_PART(<br>PartID VARCHAR(20) NOT NULL,<br>RepairNumber VARCHAR(4) NOT NULL,<br>Quantity INT NOT NULL,<br>PRIMARY KEY (PartID, RepairNumber)<br>);</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">2(b)(iii)</td><td class="ms-ans">1 mark for each bullet point<br>•<br>Select SUM of AmountDue<br>•<br>From the correct table and one correct condition<br>•<br>Second correct condition<br>SELECT SUM(AmountDue)<br>FROM INVOICE<br>WHERE SupplierID = &quot;JK675&quot; AND Paid = FALSE;</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark for each correct definition<br>Database Term<br>Definition<br>All duplicate entries of data between tables are<br>Referential Integrity<br>consistent // all foreign keys are matched to an<br>appropriate primary key<br>A field that could be a primary key but is not // an<br>Candidate Key<br>attribute or smallest set of attributes in a table where<br>no tuple has the same value<br>A row / record in a table // one instance of an entity in<br>Tuple<br>a table</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1328,9 +1255,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_12_Q6" placeholder="Nhập bài làm của bạn cho 9618_w24_12_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–10 • 12 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark each to max 3<br>e.g.<br>•<br>There is reduced data redundancy // less repeated data<br>•<br>… because each item of data is only stored once<br>•<br>Data consistency is maintained // Data integrity is improved<br>•<br>… changes in one table will automatically update in another<br>•<br>... linked data cannot be entered differently in two tables<br>•<br>Program-data independence is ensured<br>•<br>… changes to the data do not require programs to be re-written // queries<br>are not dependent on the structure of the data<br>•<br>Complex queries are easier to run<br>•<br>Different views can be provided<br>•<br>…. so users can only see specific aspects of the database<br>•<br>Multiple concurrent access is possible<br>•<br>... through record locking</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)(i)</td><td class="ms-ans">1 mark each to max 6<br>•<br>CUSTOMER to JOB is 1 to many<br>•<br>… implemented by Primary Key in CUSTOMER is Foreign Key in JOB<br>•<br>EMPLOYEE to LOGIN_DATA is 1 to 1<br>•<br>… implemented by Primary Key in EMPLOYEE is Foreign Key in<br>LOGIN_DATA<br>•<br>JOB to JOB_EMPLOYEE is 1 to many<br>•<br>… implemented by Primary Key in JOB is Foreign Key in<br>JOB_EMPLOYEE<br>•<br>EMPLOYEE to JOB_EMPLOYEE is 1 to many<br>•<br>… implemented by Primary Key in EMPLOYEE is Foreign Key in<br>JOB_EMPLOYEE</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">6(b)(ii)</td><td class="ms-ans">1 mark each<br>•<br>Select SUM of Amount<br>•<br>From the correct table and one correct condition<br>•<br>Remaining correct condition<br>Example:<br>SELECT SUM(Amount)<br>FROM INVOICE<br>WHERE Paid = &quot;Y&quot;<br>AND DateSent &gt;= #01/01/2023# AND DateSent &lt;=<br>#31/12/2023#</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1408,9 +1339,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w24_13_Q4" placeholder="Nhập bài làm của bạn cho 9618_w24_13_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–9 • 19 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark each:<br>•<br>Foreign key: BatchID, table BATCH<br>•<br>Foreign key: CustomerID, table CUSTOMER</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark each:<br>•<br>SELECT SUM(Quantity)<br>•<br>FROM SALE WHERE and one correct condition<br>•<br>AND with remainder correct conditions<br>e.g.<br>SELECT SUM(Quantity)<br>FROM SALE<br>WHERE CustomerID = &quot;0034E&quot;<br>AND Date &gt;= #01/01/2023# AND Date &lt;= #31/12/2023#;</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">1 mark for each bullet point<br>•<br>Create table BATCH with opening and closing brackets, all statements<br>within brackets<br>•<br>BatchID, Type and Flavour as varchar or equivalent<br>•<br>…with suitable constraint(s)<br>•<br>Size as decimal, SellingPrice as currency, EndDate as date (or<br>equivalent)<br>•<br>Primary key identified as BatchID<br>e.g.<br>CREATE TABLE BATCH(<br>BatchID VARCHAR(6) NOT NULL,<br>Type VARCHAR (20) NOT NULL,<br>Flavour VARCHAR (20) NOT NULL,<br>Size FLOAT,<br>SellingPrice CURRENCY,<br>EndDate DATE,<br>PRIMARY KEY(BatchID)<br>);</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">1 mark for each bullet point each (max 4)<br>e.g.<br>•<br>Ice cream table with an appropriate name<br>•<br>… containing type, flavour, size, selling price<br>•<br>… with suitable primary key<br>•<br>… foreign key identified in BATCH that links to the primary key in<br>ICECREAM<br>Example table definitions – not example answer:<br>BATCH(BatchID, IceCreamID, EndDate)<br>ICE_CREAM(IceCreamID, Type, Flavour, Size,<br>SellingPrice)</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">1 mark for each definition<br>Entity:<br>•<br>A real-life object that is represented as a table<br>Attribute:<br>•<br>An item of data about an entity</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(e)</td><td class="ms-ans">1 mark for each bullet point each (max 3)<br>•<br>Referential integrity is enforced<br>•<br>… such as cascade update/delete // if the data is changed in one place it<br>is updated in every other place<br>•<br>... and ensures each foreign key has a corresponding primary key</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1520,9 +1455,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_11_Q2" placeholder="Nhập bài làm của bạn cho 9618_s23_11_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)(i)</td><td class="ms-ans">1 mark for definition:<br>•<br>Data about the data in the database // data about the structure of the<br>database // metadata for a database<br>1 mark for a suitable example<br>Examples:<br>•<br>table names<br>•<br>data types<br>•<br>field names</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(a)(ii)</td><td class="ms-ans">1 mark for definition<br>•<br>Methods of making sure the data is consistent<br>1 mark for example<br>Examples:<br>•<br>Enforcing referential integrity<br>•<br>If data in one table is deleted/edited all tables are updated // cascading<br>update/delete<br>•<br>Validation/verification rules</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">1 mark for each field name and table<br>Foreign key<br>Database table<br>BirdID<br>BIRD_SEEN<br>PersonID<br>BIRD_SEEN</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans">1 mark for all 3 correct lines<br>Normal Form<br>Definition<br>First Normal Form<br>All fields are fully<br>(1NF)<br>dependent on the primary<br>key.<br>Second Normal<br>There are no repeating<br>Form (2NF)<br>groups of attributes.<br>Third Normal Form<br>There are no partial<br>(3NF)<br>dependencies.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(b)(iii)</td><td class="ms-ans">1 mark each<br>•<br>CREATE TABLE start and end bracket<br>•<br>Bird ID as CHAR/VARCHAR<br>•<br>Name and size as VARCHAR/CHAR<br>•<br>Bird ID as primary key<br>Example answer:<br>CREATE TABLE BIRD_TYPE(<br>BirdID CHAR(4) NOT NULL,<br>Name VARCHAR(9),<br>Size VARCHAR(6),<br>PRIMARY KEY (BirdID)<br>);</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)(iv)</td><td class="ms-ans">1 mark for each correctly completed space<br>SELECT BIRD_TYPE.Size, COUNT(BIRD_TYPE.BirdID) AS<br>NumberOfBirds<br>FROM BIRD_TYPE, BIRD_SEEN<br>WHERE BIRD_SEEN.PersonID = &quot;J_123&quot;<br>AND BIRD_TYPE.BirdID = BIRD_SEEN.BirdID<br>GROUP BY BIRD_TYPE.Size;</td><td class="ms-mk">5</td></tr></tbody></table></div>
   </div>
@@ -1596,9 +1535,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_12_Q2" placeholder="Nhập bài làm của bạn cho 9618_s23_12_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–8 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each correct feature or description<br>Feature<br>Description<br>Data dictionary<br>Data about the data in the database // data<br>about the structure of the database //<br>metadata for a database<br>Query processor<br>Software that allows the user to enter<br>criteria, then finds and returns the<br>appropriate result // software that<br>processes and executes queries written in<br>SQL<br>Logical schema<br>A model of a database that is not specific<br>to one DBMS<br>Developer interface<br>A software tool that allows the user to<br>create items such as tables, forms and<br>reports</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark each to max 3<br>•<br>Referential Integrity makes sure data is consistent<br>•<br>Referential Integrity makes sure all data is up-to-date<br>•<br>Referential integrity ensures that every foreign key has a corresponding<br>primary key<br>•<br>Referential Integrity prevents records from being added / deleted /<br>modified incorrectly<br>•<br>Referential Integrity makes sure that if data is changed in one place the<br>change is reflected in all related records<br>•<br>Referential Integrity makes sure any queries return accurate and complete<br>results</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(c)(i)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Presence check to make sure that the (rider level) is entered<br>•<br>Look-up / Existence check to make sure the rider level is only Beginner,<br>Intermediate or Advanced<br>•<br>Length check to make sure the rider level entered is either 8 or 12<br>characters<br>•<br>Type check to make sure the rider level is alphanumeric</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(c)(ii)</td><td class="ms-ans">1 mark each<br>•<br>SELECT field Name<br>•<br>FROM table HORSE<br>•<br>WHERE with Intermediate / Beginner<br>•<br>OR with Beginner / Intermediate<br>Example answer:<br>SELECT Name<br>FROM HORSE<br>WHERE HorseLevel = &quot;Intermediate&quot;<br>OR HorseLevel = &quot;Beginner&quot;;</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(c)(iii)</td><td class="ms-ans">1 mark each<br>•<br>SUM should be COUNT // SELECT COUNT(STUDENT.RiderLevel)<br>•<br>The WHERE statement needs the table names before each field name<br>// WHERE STUDENT.StudentID = LESSON.StudentID<br>•<br>The OR should be AND // AND Date = #09/09/2023#<br>•<br>Beginner is missing the speech marks // STUDENT.RiderLevel =<br>&quot;Beginner&quot;;</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1679,9 +1622,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_13_Q4" placeholder="Nhập bài làm của bạn cho 9618_s23_13_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–10 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for each bullet point. Mark in pairs. Max 2 for each description.<br>•<br>Reduces data redundancy<br>•<br>... because linked tables mean that each data item is stored only once<br>•<br>Reduces program-data dependency<br>•<br>... because the data is separate from the software so changes to the<br>data do not require programs to be re-written<br>•<br>Reduces data inconsistency // improves data integrity<br>•<br>... because by only storing data once it only needs to be updated once //<br>changes in one table will automatically update in another // linked data<br>cannot be entered differently in two tables<br>•<br>Complex queries are easier to run<br>•<br>Can provide different views<br>•<br>….so users can only see specific aspects of the database</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark each<br>Term<br>Description<br>Entity<br>An object that data is stored about.<br>Tuple<br>A row of data in a table about one<br>instance of an object.<br>Secondary key<br>An additional/alternative key used as well<br>as the primary key to locate specific data<br>// a candidate key that has not been<br>chosen as a primary key.<br>Foreign key<br>A field in one table that is linked to a primary<br>key in another table.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(c)</td><td class="ms-ans">1 mark each<br>•<br>Only 3 tables with appropriate identifiers (i.e. one table for customer,<br>one for booking and one for car)<br>•<br>Appropriate Primary key in each table underlined<br>•<br>Booking table includes Primary key from car and Primary key from<br>customer as Foreign keys<br>•<br>All original fields are in correct tables<br>Example answer:<br>BOOKING(BookingID, CarRegistration, CustomerID,<br>StartDate, EndDate)<br>CAR(CarRegistration, CarModel, CarColour)<br>CUSTOMER(CustomerID, CustomerFirstName,<br>CustomerLastName, EmailAddress, TelephoneNumber)</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(d)(i)</td><td class="ms-ans">1 mark each to max 2<br>•<br>Length check: the registration number must be 6 characters long<br>•<br>Format check: the registration number must be in the format letter-<br>digit-digit-digit-letter-letter<br>•<br>Type check: the registration number must be alphanumeric</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(d)(ii)</td><td class="ms-ans">1 mark each<br>•<br>Visual check: Manually compare the registration number entered with<br>the source document<br>•<br>Double entry: Enter the registration number twice and the computer<br>compares to check they are the same</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(d)(iii)</td><td class="ms-ans">The registration number on the original document might be in the correct<br>format but may be the incorrect registration number for that car.</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -1714,9 +1661,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s23_13_Q6" placeholder="Nhập bài làm của bạn cho 9618_s23_13_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–12 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">1 mark each to max 5<br>•<br>The sender hashes the document<br>•<br>... to produce a digest<br>•<br>The sender encrypts the digest to create the digital signature<br>•<br>The message and the signature are sent to the receiver<br>•<br>The receiver decrypts the signature to reproduce the digest<br>•<br>The receiver uses the same hashing algorithm on the document<br>received to produce a second digest<br>•<br>The receiver compares this digest with the one from the digital<br>signature<br>•<br>If both of the receiver’s digests are the same the document is authentic</td><td class="ms-mk">5</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark each for identification and appropriate description of 2 pieces of<br>software, max 2<br>Type of<br>Description<br>software<br>•<br>Antivirus<br>scans the computer for viruses and checks against<br>a stored database of viruses, that needs to be<br>updated regularly and then deletes / quarantines<br>them<br>•<br>compares downloaded files to a database of known<br>viruses and prevents the download continuing<br>Antispyware •<br>scans the computer for spyware and checks<br>against a stored database of viruses, that needs to<br>be updated regularly and then deletes / quarantines<br>them<br>•<br>compares downloaded files to a database of known<br>spyware and prevents the download continuing.<br>•<br>Firewall<br>monitors incoming and outgoing traffic and<br>compares it to criteria that are set by the user such<br>as through a whitelist/blacklist/identifying allowed /<br>blocked IP addresses<br>•<br>compares incoming and outgoing traffic to criteria<br>blocks those that do not match criteria<br>Antimalware •<br>scans the computer for viruses and checks against<br>a stored database of viruses, that needs to be<br>updated regularly and then deletes / quarantines<br>them<br>•<br>compares downloaded files to a database of known<br>viruses and prevents the download continuing</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1771,9 +1722,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_11_Q3" placeholder="Nhập bài làm của bạn cho 9618_w23_11_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">1 mark for each correct relationship or relationships<br>•<br>1:M between CUSTOMER and SHOP_ORDER<br>•<br>1:M between SUPPLIER and ITEM<br>•<br>1:M between SHOP_ORDER and ORDER_ITEM and M:1 between<br>ORDER_ITEM and ITEM<br>SHOP_ORDER<br>CUSTOMER<br>ORDER_ITEM<br>SUPPLIER<br>ITEM</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">1 mark for each bullet point (max 3)<br>•<br>Reduced data redundancy<br>•<br>Improved data integrity / consistency / referential integrity<br>•<br>Allows for views / improved privacy<br>•<br>Allows for program-data independence<br>•<br>Complex queries can be executed</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(c)(i)</td><td class="ms-ans">1 mark for<br>CREATE DATABASE SHOP;</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)(ii)</td><td class="ms-ans">1 mark for each line (max 4)<br>Either:<br>SELECT SUM(Quantity)<br>FROM ORDER_ITEM, SHOP_ORDER<br>WHERE ORDER_ITEM.OrderNo = SHOP_ORDER.OrderNo<br>AND SHOP_ORDER.CustomerID = &#x27;HJ231&#x27;;<br>OR<br>SELECT SUM(Quantity)<br>FROM ORDER_ITEM (INNER) JOIN SHOP_ORDER<br>ON ORDER_ITEM.OrderNo = SHOP_ORDER.OrderNo<br>WHERE SHOP_ORDER.CustomerID = &#x27;HJ231&#x27;;</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1831,9 +1786,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w23_12_Q2" placeholder="Nhập bài làm của bạn cho 9618_w23_12_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each term (max 3)<br>Entity:<br>•<br>An object about which data can be stored<br>Primary key:<br>•<br>The unique attribute / combination of attributes used to identify the<br>record / tuple<br>Referential integrity:<br>•<br>Makes sure that if data is changed in one place the change is reflected in<br>all related records - cascading update/delete<br>•<br>Makes sure that data that does not exist cannot be referenced<br>•<br>Ensures that every foreign key has a corresponding primary key<br>// A logical dependency of a foreign key on a primary key<br>•<br>Ensures that the data in the database is consistent / up to date<br>•<br>Prevents records from being added/deleted/modified incorrectly<br>•<br>Makes sure any queries return accurate and complete results</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">1 mark for each bullet point (max 4)<br>Max 2 if no descriptions<br>•<br>Backup / recovery procedures<br>•<br>… automatically takes copies of the database and store off site on a<br>regular basis / weekly, etc.<br>•<br>... so that the data can be recovered if lost<br>•<br>Use of access rights<br>•<br>… some users are given different access permissions to different tables<br>•<br>...  read/write, read only, full access, etc.<br>•<br>Views<br>•<br>… different users are able to see different parts of the database<br>•<br>... only see what users need to see // by example<br>•<br>Record and table locking<br>•<br>… prevents simultaneous access to data<br>•<br>... so updates are not lost // data is not overwritten<br>•<br>Encryption<br>•<br>... the data is turned into ciphertext<br>•<br>... so it cannot be understood without a decryption key</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark for each bullet point (max 4)<br>•<br>Identify repeating groups of attributes ...<br>•<br>... Subject and SubjectCode<br>•<br>Ensure each field is atomic<br>•<br>... StudentName should be split into e.g. FirstName and LastName<br>•<br>Identify the primary key for the table</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1907,9 +1866,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_11_Q4" placeholder="Nhập bài làm của bạn cho 9618_w22_11_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–10 • 15 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">1 mark for each correct relationship:<br>•<br>1:M between CUSTOMER and PARTY<br>•<br>1:M between PARTY and PHOTO_DATA<br>•<br>1:M between CAMERA_DATA and PHOTO_DATA<br>CUSTOMER<br>PARTY<br>PHOTO_DATA<br>CAMERA_DATA</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">1 mark for each bullet point (max 3):<br>•<br>no repeating groups of attributes // data is atomic<br>•<br>no partial key dependencies<br>•<br>no non-key dependencies // no transitive dependencies</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">1 mark for the definition, 1 mark for the example:<br>•<br>definition: a single row in a table<br>•<br>example: from the PHOTO_DATA table</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">1 mark for each correctly completed empty space:<br>•<br>COUNT<br>•<br>PhotoID<br>•<br>PHOTO_DATA<br>•<br>&#x27;CAN*&#x27; // ‘CAN%’<br>SELECT COUNT(PhotoID)<br>FROM PHOTO_DATA<br>WHERE CameraID LIKE &#x27;CAN*&#x27;; // WHERE CameraID LIKE<br>&#x27;CAN%&#x27;;</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(d)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>ALTER TABLE CAMERA_DATA<br>•<br>ADD NumberStored INTEGER<br>•<br>, LastUsed DATE;<br>ALTER TABLE CAMERA_DATA<br>ADD NumberStored INTEGER, LastUsed DATE;</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1958,9 +1921,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_12_Q5" placeholder="Nhập bài làm của bạn cho 9618_w22_12_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–9 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for each bullet point (max 3):<br>Solution 1:<br>•<br>removing the many-to-many relationship between Owner and Tree<br>•<br>... by removing TreeID and TreePosition from the Owner table<br>•<br>... and creating a linking table between Owner and Tree<br>•<br>... that contains OwnerID, TreeID and TreePosition<br>•<br>... (composite) primary key of the linking table should be OwnerID and<br>TreeID // insert a named new primary key in the linking table<br>Solution 2:<br>•<br>removing the many-to-many relationship between Owner and Tree<br>•<br>move TreePosition into TREE table<br>•<br>... put OwnerID into TREE table<br>•<br>create a new table with suitable name (for the species of tree)<br>•<br>... containing ScientificName, MaxHeight and FastGrowing<br>•<br>... with ScientificName as primary key // or another suitable primary key</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>INSERT INTO TREE<br>•<br>VALUES ( ) and correct values<br>•<br>Values in correct order<br>Option 1:<br>INSERT INTO<br>TREE(TreeID, ScientificName, MaxHeight, FastGrowing)<br>VALUES(&#x27;LOW_1276&#x27;, &#x27;Salix_Alba&#x27;, 30.00, TRUE);<br>Option 2:<br>INSERT INTO<br>TREE<br>VALUES(&#x27;LOW_1276&#x27;, &#x27;Salix_Alba&#x27;, 30.00, TRUE);</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(c)</td><td class="ms-ans">1 mark for:<br>An attribute / field (or set of attributes / fields) that could be a primary key</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">5(d)(i)</td><td class="ms-ans">1 mark for description<br>•<br>stores metadata about the database<br>1 mark for a correct example<br>For example:<br>•<br>field / attribute names<br>•<br>table name<br>•<br>validation rules<br>•<br>data types<br>•<br>primary keys // foreign keys<br>•<br>relationships</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(d)(ii)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>the overview of a database structure<br>•<br>models the problem / situation<br>•<br>... by using methods such as an ER diagram<br>•<br>independent of any particular DBMS</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2026,9 +1993,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w22_13_Q2" placeholder="Nhập bài làm của bạn cho 9618_w22_13_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">1 mark for each correct answer.<br>Item<br>CompanyID<br>a suitable field for the primary key in COMPANY<br>SerialNumber //<br>a candidate key in TELESCOPE<br>TelescopeID<br>the degree of relationship between TELESCOPE<br>1:M / 1 to many<br>and PHOTOGRAPH</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">Logical schema</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">1 mark for each correctly completed missing part:<br>SELECT COUNT (TelescopeID)<br>FROM TELESCOPE<br>WHERE CompanyID LIKE &#x27;HW%&#x27;;</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">2(d)</td><td class="ms-ans">1 mark for each bullet point:<br>•<br>ALTER TABLE PHOTOGRAPH<br>•<br>ADD Resolution TEXT;<br>ALTER TABLE PHOTOGRAPH<br>ADD Resolution TEXT / VARCHAR(11);</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(e)</td><td class="ms-ans">1 mark for each correctly completed term;<br>The bit depth of a bitmap image is the number of bits that are used to store<br>each pixel.<br>Metadata about the image is stored in the header of the file.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(f)</td><td class="ms-ans">1 mark for each bullet point (max 2):<br>•<br>allows the user to enter criteria<br>•<br>searches for the data that meets the entered criteria<br>•<br>organises the results to be displayed to the user</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2089,9 +2060,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_11_Q7" placeholder="Nhập bài làm của bạn cho 9618_s21_11_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 15–16 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark per bullet point to max 3<br>•<br>Flat-file has more data redundancy<br>•<br>… because the same data is stored many times // data is stored in<br>different tables which are linked<br>•<br>There is program-data dependence with flat-files<br>•<br>... because any changes to the structure of the data means the programs<br>that access that data have to be re-written<br>•<br>Flat-file has more data inconsistency // worse data integrity<br>•<br>... because duplicated data might be stored differently //…because when<br>data is updated in one place, it is not updated everywhere<br>•<br>It is not easy to perform complex searches /queries<br>•<br>… because a new program has to be written each time<br>•<br>Flat files could have a lack of privacy<br>•<br>… as user views cannot easily be implemented</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">1 mark for each correct example<br>one-to-one<br>•<br>e.g. customer to payment details // customer to login details<br>one-to-many<br>•<br>e.g. customer to order<br>many-to-many<br>•<br>e.g. order to product // customer to product</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">1 mark<br>Relationship<br>Tick ()<br>one-to-one<br>one-to-many<br><br>many-to-many</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)(iii)</td><td class="ms-ans">1 mark<br>CREATE DATABASE SHOPORDERS;</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark per item to max 3<br>•<br>table name<br>•<br>field name // attribute<br>•<br>data type<br>•<br>type of validation<br>•<br>Primary Key<br>•<br>Foreign Key<br>•<br>relationships</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2164,9 +2139,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_12_Q1" placeholder="Nhập bài làm của bạn cho 9618_s21_12_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">1 mark for definition, 1 mark for appropriate example in each<br>Term<br>Definition and example<br>A column/attribute in a table<br>Field<br>e.g. CustomerID in the table CUSTOMER<br>Anything that data can be stored about<br>Entity<br>e.g. A customer or a house<br>A field in one table that is linked to a Primary Key in another<br>Foreign<br>table e.g. CustomerID / HouseID in table RENTAL<br>Key</td><td class="ms-mk">6</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">1 mark per bullet point to max 2<br>•<br>All fields in all tables are dependant fully on the PK and on no other fields<br>•<br>for example all fields in Customer table are fully dependent on<br>CustomerID</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">1 mark for each correctly completed line<br>CREATE TABLE RENTAL(<br>RentalID INTEGER NOT NULL,<br>CustomerID INTEGER NOT NULL,<br>HouseID VARCHAR (5) NOT NULL,<br>MonthlyCost REAL/CURRENCY NOT NULL,<br>DepositPaid BOOLEAN NOT NULL,<br>PRIMARY KEY (RentalID)<br>);</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Select FirstName and LastName<br>•<br>From both tables<br>•<br>Where DepositPaid = No<br>•<br>Joining tables (either AND, or INNER JOIN)<br>Example script:<br>SELECT FirstName, LastName<br>FROM CUSTOMER, RENTAL<br>WHERE DepositPaid = No<br>AND RENTAL.CustomerID = CUSTOMER.CustomerID;</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -2227,9 +2206,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s21_13_Q7" placeholder="Nhập bài làm của bạn cho 9618_s21_13_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 15–16 • 11 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">1 mark per bullet point to max 3<br>•<br>Flat-file has more data redundancy<br>•<br>… because the same data is stored many times // data is stored in<br>different tables which are linked<br>•<br>There is program-data dependence with flat-files<br>•<br>... because any changes to the structure of the data means the programs<br>that access that data have to be re-written<br>•<br>Flat-file has more data inconsistency // worse data integrity<br>•<br>... because duplicated data might be stored differently //…because when<br>data is updated in one place, it is not updated everywhere<br>•<br>It is not easy to perform complex searches /queries<br>•<br>… because a new program has to be written each time<br>•<br>Flat files could have a lack of privacy<br>•<br>… as user views cannot easily be implemented</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">1 mark for each correct example<br>one-to-one<br>•<br>e.g. customer to payment details // customer to login details<br>one-to-many<br>•<br>e.g. customer to order<br>many-to-many<br>•<br>e.g. order to product // customer to product</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">1 mark<br>Relationship<br>Tick ()<br>one-to-one<br>one-to-many<br><br>many-to-many</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(b)(iii)</td><td class="ms-ans">1 mark<br>CREATE DATABASE SHOPORDERS;</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">7(c)</td><td class="ms-ans">1 mark per item to max 3<br>•<br>table name<br>•<br>field name // attribute<br>•<br>data type<br>•<br>type of validation<br>•<br>Primary Key<br>•<br>Foreign Key<br>•<br>relationships</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2296,9 +2279,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_11_Q5" placeholder="Nhập bài làm của bạn cho 9618_w21_11_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–11 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for 2 or 3 correct ticks, 2 marks for 4 correct ticks<br>Primary<br>Foreign<br>Table<br>Field name<br>Key (PK)<br>Key (FK)<br><br>MANAGER<br>ManagerID<br><br>SHOP<br>ManagerID<br><br>CAR<br>RegistrationNumber<br><br>CAR<br>ShopID</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Access rights give managers / himself access to different elements<br>•<br>… by having different accounts / logins<br>•<br>… which have different access rights e.g. read only // no access / read /<br>write<br>•<br>Specific views can be assigned to himself and to the managers<br>•<br>… e.g. managers can only see the data for their own shop(s)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(c)(i)</td><td class="ms-ans">1 mark per correctly completed statement<br>SELECT COUNT(RegistrationNumber)<br>FROM CAR<br>GROUP BY ShopID</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(c)(ii)</td><td class="ms-ans">1 mark for each correct statement<br>INSERT INTO CAR<br>VALUES (&quot;123AA&quot;,&quot;Tiger&quot;,&quot;Lioness&quot;,10500,&quot;12BSTREET&quot;)</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2374,9 +2361,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_12_Q6" placeholder="Nhập bài làm của bạn cho 9618_w21_12_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 15 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)(i)</td><td class="ms-ans">1 mark for 1 tick in the correct place<br>2 marks for all 3 ticks correct<br>Normalisation stage<br>Task<br>0NF to<br>1NF to<br>2NF to<br>1NF<br>2NF<br>3NF<br><br>Remove any partial key dependencies<br><br>Remove any repeating groups of attributes<br><br>Remove any non-key dependencies</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">6(a)(ii)</td><td class="ms-ans">1 mark for each correct relationship<br>PLANT<br>CUSTOMER<br>PURCHASE_ITEM<br>PURCHASE</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">1 mark for description of purpose<br>•<br>Stores metadata about the database<br>1 mark for each example of contents to max 2<br>e.g.<br>•<br>field / attribute names<br>•<br>table name<br>•<br>validation rules<br>•<br>data types<br>•<br>primary keys // foreign keys<br>•<br>relationships</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(c)(i)</td><td class="ms-ans">1 mark for each correctly completed space<br>SELECT SUM(Quantity)<br>FROM PURCHASE_ITEM<br>WHERE PurchaseID = &quot;3011A&quot;;</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">6(c)(ii)</td><td class="ms-ans">1 mark per bullet point<br>•<br>ALTER TABLE PURCHASE<br>•<br>ADD OrderDate<br>•<br>Suitable data type, e.g. DATE<br>ALTER TABLE PURCHASE<br>ADD OrderDate DATE;</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2443,9 +2434,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_w21_13_Q5" placeholder="Nhập bài làm của bạn cho 9618_w21_13_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–11 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">1 mark for 2 or 3 correct ticks, 2 marks for 4 correct ticks<br>Primary<br>Foreign<br>Table<br>Field name<br>Key (PK)<br>Key (FK)<br><br>MANAGER<br>ManagerID<br><br>SHOP<br>ManagerID<br><br>CAR<br>RegistrationNumber<br><br>CAR<br>ShopID</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">1 mark per bullet point<br>•<br>Access rights give managers / himself access to different elements<br>•<br>… by having different accounts / logins<br>•<br>… which have different access rights e.g. read only // no access / read /<br>write<br>•<br>Specific views can be assigned to himself and to the managers<br>•<br>… e.g. managers can only see the data for their own shop(s)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(c)(i)</td><td class="ms-ans">1 mark per correctly completed statement<br>SELECT COUNT(RegistrationNumber)<br>FROM CAR<br>GROUP BY ShopID</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(c)(ii)</td><td class="ms-ans">1 mark for each correct statement<br>INSERT INTO CAR<br>VALUES (&quot;123AA&quot;,&quot;Tiger&quot;,&quot;Lioness&quot;,10500,&quot;12BSTREET&quot;)</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2503,6 +2498,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {

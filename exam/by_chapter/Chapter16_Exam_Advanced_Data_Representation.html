@@ -7,147 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/exam_shared.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
-<style>
-
-:root {
-  --primary: #1e3a8a;
-  --accent: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  overflow-x: clip;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.62;
-}
-body { padding: 18px 16px 60px; }
-.container { max-width: 1080px; margin: 0 auto; }
-
-.top-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  text-decoration: none; font-weight: 600; font-size: 12.5px;
-  background: #ffffff; color: #1e293b; border: 1px solid var(--border); transition: all 0.15s;
-}
-.nav-pill:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.nav-pill.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.nav-pill.primary:hover { background: #1d4ed8; }
-
-header.exam-hero {
-  color: #ffffff; padding: 26px 28px; border-radius: 14px; margin-bottom: 18px;
-  box-shadow: 0 8px 24px rgba(15,23,42,0.14);
-}
-header.exam-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-.hero-sub { font-size: 14px; color: rgba(255,255,255,0.92); margin-bottom: 12px; }
-.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
-.stat-tag { background: rgba(255,255,255,0.18); color: #ffffff; padding: 4px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
-
-/* CONTROL TOOLBAR */
-.toolbar {
-  position: sticky; top: 8px; z-index: 90;
-  background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-  margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06);
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-}
-.tb-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tb-select, .tb-input {
-  padding: 7px 11px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
-}
-.tb-input { min-width: 190px; }
-.tb-btn {
-  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
-  background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 700;
-  cursor: pointer; transition: all 0.15s;
-}
-.tb-btn:hover { background: #eff6ff; border-color: var(--accent); color: #1d4ed8; }
-.tb-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-.tb-btn.export { background: var(--success); color: #ffffff; border-color: var(--success); }
-.tb-btn.export:hover { background: #047857; }
-.timer-pill {
-  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
-  background: #0f172a; color: #38bdf8; padding: 6px 12px; border-radius: 8px;
-}
-
-.filter-info { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
-
-/* QUESTION CARDS */
-.q-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-}
-.q-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0;
-}
-.q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.q-num { background: #1e3a8a; color: #ffffff; padding: 3px 9px; border-radius: 6px; font-size: 12.5px; font-weight: 800; }
-.q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-.q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-diag { background: #fae8ff; color: #86198f; border: 1px solid #f0abfc; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
-.pdf-link {
-  font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
-  background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1;
-}
-.pdf-link:hover { background: #e2e8f0; }
-
-.q-body p { margin: 5px 0; font-size: 14px; color: #0f172a; }
-.q-part { color: #1e3a8a; }
-.q-marks-inline { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #b45309; }
-pre.q-code {
-  background: #0f172a; color: #f8fafc; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; line-height: 1.5; padding: 12px 14px; border-radius: 8px;
-  overflow-x: auto; margin: 10px 0; white-space: pre-wrap;
-}
-
-.q-work { margin-top: 12px; }
-.q-textarea {
-  width: 100%; min-height: 78px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
-  font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13px; color: #0f172a; background: #f8fafc;
-  resize: vertical;
-}
-.q-textarea:focus { outline: 2px solid #2563eb; background: #ffffff; }
-
-.q-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ms-toggle-btn {
-  padding: 6px 13px; border-radius: 7px; border: 1px solid #059669; background: #ecfdf5;
-  color: #065f46; font-weight: 700; font-size: 12.5px; cursor: pointer;
-}
-.ms-toggle-btn:hover { background: #d1fae5; }
-.ms-drawer { display: none; margin-top: 12px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
-.ms-drawer.open { display: block; }
-
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
-table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
-table.ms-table th { background: #064e3b; color: #ffffff; padding: 8px 11px; text-align: left; border: 1px solid #047857; }
-table.ms-table td { padding: 8px 11px; border: 1px solid #cbd5e1; vertical-align: top; color: #0f172a; }
-table.ms-table tr:nth-child(even) { background: #f8fafc; }
-.ms-part { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #065f46; }
-.ms-mk { text-align: center; font-weight: 800; color: #047857; }
-.ms-empty { padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e; }
-
-@media (max-width: 640px) {
-  body { padding: 12px 10px 40px; }
-  header.exam-hero { padding: 18px; }
-  header.exam-hero h1 { font-size: 20px; }
-  .q-card { padding: 15px; }
-  .tb-input { min-width: 140px; flex: 1; }
-}
-
-</style>
 </head>
 <body>
 <div class="container">
@@ -227,9 +90,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_31_Q1" placeholder="Nhập bài làm của bạn cho 9618_s26_31_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per correct data type (Max 2)<br>2 Do not allow record.<br>set<br>class / object</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">A user-defined data type that is used to reference a memory location<br>1 Do not allow point/pointer as the<br>purpose.</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 TYPE Word<br>MP2 = ^STRING<br>Example answer:<br>TYPE Word = ^STRING<br>Guidance</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -276,9 +143,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_31_Q3" placeholder="Nhập bài làm của bạn cho 9618_s26_31_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>3 Allow other methods of working<br>MP1<br>correct method to find the binary number<br>MP2<br>correct use of exponent<br>MP3<br>correct answer in the space provided<br>Working:<br>–10.8125 converted to binary positive binary version of 10.8125 = 01010.1101 //<br>two’s complement version - bits flipped and 1 added = 10101.0011<br>// -8+2+0.5+0.25+0.0625 // -16+4+1+0.125+0.0625.<br>Movement of binary point by 4 places<br>Mantissa<br>Exponent<br>1<br>0<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>0<br>0<br>1<br>0<br>0</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">Two marks for working (Max 2)<br>3 Allow other methods of working<br>• correct application of exponent seen<br>• correct method to find the final answer<br>Working:<br>10100001.11 (moving bp 7 places to right)<br>Evaluation of two’s complement −128 +32 + 1 + 0.5 + 0.25<br>One mark for correct answer (Max 1)<br>Denary value: −94.25 // −941/4</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -316,9 +187,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_32_Q1" placeholder="Nhập bài làm của bạn cho 9618_s26_32_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–2 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>2 Only allow equals sign<br>MP1 TYPE Animals =<br>Do not allow quotation marks around<br>data elements.<br>MP2 (Alpaca, Chicken, Donkey, Duck, Goat, Pony, Sheep)<br>The order of the elements must be<br>correct.<br>Example answer<br>Do not allow extra punctuation, such as<br>TYPE Animals = (Alpaca, Chicken, Donkey, Duck, Goat, Pony,<br>underscore, between elements, or when<br>Sheep)<br>going onto the next line.</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">Enumerated</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">One mark per mark point (Max 2)<br>2 Do not allow chronological order for MP2<br>MP1 The list is complete / contains all possible values // Cannot change<br>values of list after it is defined/declared // The list is of fixed length<br>MP2 The list is ordinal / ordered / in alphabetical order<br>MP3 Elements are unique / not repeated</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -359,9 +234,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_32_Q3" placeholder="Nhập bài làm của bạn cho 9618_s26_32_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">Two marks for working (Max 2)<br>3 Allow other methods of working.<br>• correct use of exponent seen<br>• correct conversion method from binary to denary<br>One mark for correct answer (Max 1)<br>Working:<br>1011010.00110 (moving bp 6 places to right) // multiply by 64 / 26<br>Evaluation of two’s complement −64 +16 + 8 + 2 + 0.125 + 0.0625<br>// −64 +16 + 8 + 2 + 1/8 + 1/16<br>// 32 + 4 + 1 + 0.5 + 0.25 + 0.0625<br>// 32 + 4 + 1 + 1/2 + 1/4 + 1/16<br>// –1 + 1/4 + 1/8 + 1/32 + 1/512 + 1/1024 x 64<br>Answer:<br>−37.8125 // −3713/16</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 When a calculation is performed on a normalised floating-point number //<br>allow a specific example<br>MP2 … so that the result obtained is less than the lowest possible value that<br>can be stored in the system an underflow will occur // the exponent is too<br>small / too negative for the number of bits in the mantissa, so the result<br>becomes zero<br>Guidance</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -391,9 +270,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_33_Q1" placeholder="Nhập bài làm của bạn cho 9618_s26_33_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–2 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>The programmer may require a data type for their application that<br>doesn’t exist within the programming language<br>MP2<br>… to represent a particular set/group of data / custom data structure<br>MP3<br>… under a single identifier<br>MP4<br>They may wish to extend those data types that are already there using<br>composite data types<br>MP5<br>… to make the code easier to understand / read<br>MP6<br>To produce a data type that exactly matches a program’s<br>requirements.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>2 Do not allow quotation marks around data<br>MP1 TYPE Fibonacci =<br>elements.<br>MP2  (0, 1, 2, 3, 5, 8, 13, 21)<br>The order of the elements must be<br>correct.<br>Example answer<br>TYPE Fibonacci = (0, 1, 2, 3, 5, 8, 13, 21)</td><td class="ms-mk">—</td></tr></tbody></table></div>
   </div>
@@ -433,9 +316,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s26_33_Q5" placeholder="Nhập bài làm của bạn cho 9618_s26_33_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–7 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per mark point for working (Max 2)<br>4 Allow alternative methods of working.<br>• number converted to binary e.g., positive binary version of 18.5625 =<br>010010.100100<br>• two’s complement version<br>bits flipped and 1 added = 101101.011100<br>One mark per mark point (Max 2)<br>• correct mantissa<br>• correct exponent<br>Mantissa<br>Exponent<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>0<br>1</td><td class="ms-mk">—</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>If the two numbers were added together, the value would be 214.75<br>MP2<br>This value exceeds the highest/largest number that can be stored in<br>this system with an exponent of 7, (which is 127.9375)<br>MP3<br>An exponent of 8 would be required to increase the range of possible<br>numbers beyond 128<br>MP4<br>Overflow would occur</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -476,9 +363,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_31_Q1" placeholder="Nhập bài làm của bạn cho 9618_s25_31_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point<br>MP1<br>TYPE Vehicle =<br>MP2<br>(M100, M230, T101, T102, T120, T150)<br>Example answer:<br>TYPE Vehicle = (M100, M230, T101, T102, T120, T150)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point<br>MP1<br>TYPE Booking and ENDTYPE correct<br>MP2<br>Declare used correctly for every field in the response<br>MP3<br>Any four fields correct<br>MP4<br>Remaining fields correct<br>Example answer:<br>TYPE Booking<br>DECLARE BookingNumber : STRING<br>DECLARE Destination : STRING<br>DECLARE ClientName : STRING<br>DECLARE ClientTelephone : STRING<br>DECLARE DateOfDeparture : DATE<br>DECLARE PickupAddress : STRING<br>DECLARE TaxiUsed : Vehicle<br>ENDTYPE</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -521,9 +412,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_31_Q2" placeholder="Nhập bài làm của bạn cho 9618_s25_31_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark per mark point<br>MP1 Correct mantissa<br>MP2 Correct exponent<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>0<br>1<br>0</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point for working (Max 2)<br>• number converted to binary e.g., positive binary version of 25.3125 = (0)11001.0101<br>• two’s complement version<br>bits flipped and 1 added = 100110.1011<br>• -32 + 4 + 2 + 0.5 + 0.125 + 0.0625 // -32 + 4 + 2 + 1/2 + 1/8 + 1/16<br>• movement of binary point seen (5 places)<br>One mark per mark point<br>• correct mantissa<br>• correct exponent<br>Mantissa<br>Exponent<br>1<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>0<br>1<br>0<br>1</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -548,9 +443,13 @@ table.ms-table tr:nth-child(even) { background: #f8fafc; }
     <textarea class="q-textarea" data-qid="9618_s25_31_Q6" placeholder="Nhập bài làm của bạn cho 9618_s25_31_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–8 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6</td><td class="ms-ans">One mark for each mark point (Max 4)<br>MP1 The interpreter translates the source code one line at a time<br>MP2 If the line is syntax error free it is executed<br>MP3 It is not stored in executable format<br>MP4 If an error is found, the program halts with an error message<br>MP5 Each line must be translated every time it is run, including lines running multiple times for example in loops</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -611,9 +510,13 @@ DECLARE Flight1 : Departure
     <textarea class="q-textarea" data-qid="9618_s25_32_Q1" placeholder="Nhập bài làm của bạn cho 9618_s25_32_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark for each mark point<br>MP1<br>Use of correct Flight1 variable with given field names<br>MP2<br>Correct assignments of four string data values<br>MP3<br>Correct assignment of date data value<br>Example answer<br>Flight1.FlightNumber  &quot;SB2789&quot;<br>Flight1.Destination  &quot;Dublin&quot;<br>Flight1.FlightDate  30/07/2025<br>Flight1.Gate  &quot;N03&quot;<br>Flight1.Airline  &quot;Cambridge Airways&quot;</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">One mark per mark point<br>MP1<br>TYPE GateID =<br>MP2<br>(N01, N02, N03, W01, W02, W03, W04)<br>Example answer<br>TYPE GateID = (N01, N02, N03, W01, W02, W03, W04)<br>DECLARE Gate : GateID</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -660,9 +563,13 @@ DECLARE Flight1 : Departure
     <textarea class="q-textarea" data-qid="9618_s25_32_Q2" placeholder="Nhập bài làm của bạn cho 9618_s25_32_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">Two marks for working<br>•<br>number converted to binary (0)1111100.0111<br>•<br>use of exponent = 7 // Moving binary point the correct number (7) of<br>places<br>One mark for correct answer<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>1<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">Two marks for working<br>• correct use of exponent seen<br>• correct conversion method from binary to denary<br>One mark for correct answer<br>Working:<br>1010001.01011 // moving bp 6 places to right<br>Evaluation of two’s complement −64 +16 + 1 + 0.25 + 0.0625 + 0.03125   //<br>−64 + 16 + 1 + 1/4 + 1/16 + 1/32 // Converting two’s complement back and<br>evaluating positive binary number 32 + 8 + 4 + 2 + 0.5 + 0.125 + 0.03125 // 32<br>+ 8 + 4 + 2 + 1/2 + 1/8 + 1/32<br>Fractions methods - award both working marks for either<br>(– 2048 + 512 + 32 + 8 + 2 + 1) / 2048 x 26 = -1493 / 32<br>OR<br>– 1 + 1/4 + 1/64 + 1/ 256 + 1/1024 + 1/2048 x 26 = -1493 / 32<br>Answer:<br>−46.65625 // −4621/32</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -704,9 +611,13 @@ DECLARE Flight1 : Departure
     <textarea class="q-textarea" data-qid="9618_s25_33_Q1" placeholder="Nhập bài làm của bạn cho 9618_s25_33_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point<br>MP1<br>TYPE VideoLibrary and ENDTYPE correct<br>MP2<br>Declare used correctly for every field in the response<br>MP3<br>All Three STRING fields correct (shaded)<br>MP4<br>Remaining Three fields correct (unshaded)<br>Example answer<br>TYPE VideoLibrary<br>DECLARE VideoID : STRING<br>DECLARE Title : STRING<br>DECLARE ReleaseYear : INTEGER<br>DECLARE PurchaseDate : DATE<br>DECLARE VideoFormat : STRING<br>DECLARE RunningTime : INTEGER<br>ENDTYPE</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for identification of field and one mark for reason<br>VideoFormat<br>This field can have a fixed range of possible values</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -752,9 +663,13 @@ DECLARE Flight1 : Departure
     <textarea class="q-textarea" data-qid="9618_s25_33_Q2" placeholder="Nhập bài làm của bạn cho 9618_s25_33_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark for two’s complement version and one mark for denary version<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>1<br>1<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>1<br>1<br>1<br>1<br>127  2120   //  0.9921875 x 2127  //  127/128 x 2127</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point for working (Max 2)<br>• number converted to binary e.g., positive binary version of 3.59375 = (0)11.10011<br>• negative two’s complement version -<br>bits flipped and 1 added = 100.01101<br>• -4 + 1/4 + 1/8 + 1/32 // -4 + 025 +0.125 + 0.03125 // -(64 + 32 + 16 + 2 + 1)/32<br>• -22 + 2-2 + 2-3 + 2-5<br>• 22 (- 20 + 2-4 + 2-5 + 2-7)<br>One mark per mark point<br>• correct mantissa<br>• correct exponent, with working seen.<br>Mantissa<br>Exponent<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>0</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -816,9 +731,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w25_31_Q1" placeholder="Nhập bài làm của bạn cho 9618_w25_31_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">DECLARE Member1 : ClubMember</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">One mark for each correct answer<br>Example answer<br>Member1.Code  984632<br>Member1.FeesPaid  TRUE</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>TYPE Activity=<br>MP2<br>(Badminton, Football, Golf, Snooker, Swimming, Tennis)<br>Example answer<br>TYPE Activity = (Badminton, Football, Golf, Snooker, Swimming,<br>Tennis)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans">DECLARE Choice : Activity<br>Guidance</td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -861,9 +780,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w25_31_Q2" placeholder="Nhập bài làm của bạn cho 9618_w25_31_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Correct mantissa<br>MP2<br>Correct exponent<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>0<br>1</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>correct method to find the binary number<br>MP2<br>additional working towards binary number<br>MP3<br>correct use of exponent<br>MP4<br>correct answer in the space provided<br>Two from:<br>e.g.<br>76.1875 = 64+8+4+0.125+0.0625<br>(0)1001100.0011<br>–76.1875 = –128+32+16+2+1+0.5+0.25+0.0625<br>10110011.11 01<br>One mark<br>movement of binary point by 7 places // 1.011001111 01 x 27<br>One mark<br>Mantissa<br>Exponent<br>1<br>0<br>1<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>Guidance</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -922,9 +845,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w25_32_Q1" placeholder="Nhập bài làm của bạn cho 9618_w25_32_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">DECLARE Car1 : Car</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">One mark for each correct answer<br>Example answer<br>Car1.Colour  &quot;Blue&quot;<br>Car1.IntoStock  21/10/2025</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(i)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>TYPE Body =<br>MP2<br>(Convertible, Hatchback, Saloon, SUV)<br>Example answer<br>TYPE Body = (Convertible, Hatchback, Saloon, SUV)<br>DECLARE BodyStyle : Body</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)(ii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr></tbody></table></div>
   </div>
@@ -971,9 +898,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w25_32_Q2" placeholder="Nhập bài làm của bạn cho 9618_w25_32_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">Two marks for working<br>•<br>correct calculation/application of exponent seen<br>•<br>correct method to find the final answer<br>Working:<br>Exponent = 8 + 2 + 1 = 11<br>// =0.111100101 x 211<br>// =11110010100.0 (moving bp 11 places to right)<br>Method to find the answer<br>// 1024 + 512 + 256 + 128 + 16 + 4<br>One mark for correct answer<br>Denary value: 1940<br>Example of solution using fractions:</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>correct method to find the binary number<br>MP2<br>correct use of exponent<br>MP3<br>correct answer in the space provided<br>Working:<br>26.6875 converted to binary (0)11010.1011 // 16+8+2+0.5+0.125+0.0625 movement of binary point by 5 places<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>0<br>0<br>0<br>1<br>0<br>1</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1028,9 +959,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w25_33_Q1" placeholder="Nhập bài làm của bạn cho 9618_w25_33_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>TYPE Spectrum =<br>MP2<br>(Red, Orange, Yellow, Green, Blue, Indigo, Violet)<br>Example answer<br>TYPE Spectrum = (Red, Orange, Yellow, Green, Blue,<br>Indigo, Violet)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>the list is ordered/ordinal<br>MP2<br>the list contains all possible values<br>MP3<br>no duplicate values in list<br>MP4<br>all values are the same data type</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for TYPE ColourData and ENDTYPE correct<br>One mark for correct use of DECLARE in all declarations<br>One mark for correct use of Spectrum in declaration<br>One mark for remaining four declarations correct (STRING, INTEGER,<br>REAL, BOOLEAN)<br>Example answer<br>TYPE ColourData<br>DECLARE ColourCode : STRING<br>DECLARE Colour : Spectrum<br>DECLARE Wavelength : INTEGER<br>DECLARE Frequency : REAL<br>DECLARE PrimaryColour : BOOLEAN<br>ENDTYPE</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1064,9 +999,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w25_33_Q2" placeholder="Nhập bài làm của bạn cho 9618_w25_33_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>the precision of the number stored in the mantissa will be reduced<br>MP2<br>the number of bits available for the exponent will increase to 6<br>MP3<br>… this will increase the range of numbers that can be stored.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">2(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>a process involving a calculation / the multiplication of two large<br>numbers could take place<br>MP2<br>the result might be outside of the range of values possible to store<br>in the given system<br>MP3<br>… leading to the most significant bits of the mantissa/exponent<br>being lost (which is an overflow).<br>Guidance</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1113,9 +1052,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s24_31_Q1" placeholder="Nhập bài làm của bạn cho 9618_s24_31_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>conversion of exponent 001001 to 9<br>MP2<br>application of exponent to mantissa to go from 0.100111100 to 100111100 // 256 + 32 + 16 + 8 + 4 seen // 64/128<br>+ 8/128 + 4/128 + 2/128 + 1/128 = 79/128 // 1/2 + 1/16 + 1/32 + 1/64 + 1/128 = 79/128<br>MP3<br>correct answer = 316</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>number converted to binary 10011001.01 // number converted to positive 102.75, reversed bits and 1 added.<br>(0)1100110.11  10011001.00  10011001.01 // -128 + 16 + 8 + 1 + 0.25 = –102.75<br>MP2<br>exponent = 7 // Moving binary point the correct number of places<br>MP3<br>correct answer<br>Mantissa<br>Exponent<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>1</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1149,9 +1092,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s24_31_Q3" placeholder="Nhập bài làm của bạn cho 9618_s24_31_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>non-composite data types<br>MP1<br>Non-composite data types can both be user-defined or primitive<br>MP2<br>Non-composite data types do not refer to other data types in their definition / contain one data type in their<br>definition<br>MP3<br>Non-composite data types can be primitive/enumerated/pointer<br>One mark per mark point (Max 2)<br>composite data types<br>MP4<br>Composite data types can be user-defined or primitive<br>MP5<br>Composite data types refer to other data types in their definition/contain more than one data type in their<br>definition<br>MP6<br>Composite data types can be record/set/class</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for TYPE FootballClub and ENDTYPE correct<br>One mark for every two correct declarations<br>Example answer<br>TYPE FootballClub<br>DECLARE TeamName : STRING<br>DECLARE DateOfJoining : DATE<br>DECLARE MainTelephone : STRING<br>DECLARE ManagerName : STRING<br>DECLARE NumberOfMembers : INTEGER<br>DECLARE LeaguePosition : INTEGER<br>ENDTYPE</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1188,9 +1135,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s24_32_Q1" placeholder="Nhập bài làm của bạn cho 9618_s24_32_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>When the number of bits in the mantissa is raised, the precision / accuracy of the number represented increases //<br>when the number of bits in the mantissa is lowered, the precision / accuracy of the number represented reduces.<br>MP2<br>When the number of bits in the exponent is reduced, the range of numbers that can be represented is reduced //<br>when the number of bits in the exponent is increased, the range of possible numbers that can be represented<br>increases.<br>MP3<br>When the range increases the accuracy decreases // When the range decreases the accuracy increases.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>•<br>number converted to binary e.g. 54.8125 = 00110110.1101 // Fractions method 1/2 + 1/4 + 1/16 + 1/32 + 1/128 + 1/256<br>+ 1/1024 = 877/1024 // 32 + 16 + 4 + 2 + 0.5 + 0.25 + 0.0625 / (1/2 + 1/4 + 1/16)<br>•<br>exponent = 6 // Moving binary point the correct number of places<br>•<br>correct answer<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1223,9 +1174,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s24_32_Q3" placeholder="Nhập bài làm của bạn cho 9618_s24_32_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>A data type that is defined without referencing another data type.<br>MP2<br>It can be a primitive data type found in a programming language or a user-defined data type.<br>MP3<br>Example – enumerated data type / pointer data type / allow a correct example of an enumerated or pointer data<br>type declaration.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark per mark point (Max 4)<br>MP1<br>Type statement fully correct<br>MP2<br>DEFINE EvenNumbers<br>MP3<br>Correct list of values in brackets<br>MP4<br>: &lt;set identifier&gt; from Type statement used<br>Example answer<br>TYPE Numbers = SET OF INTEGER<br>DEFINE EvenNumbers (2, 4, 6, 8, 10, 12): Numbers</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1260,9 +1215,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s24_32_Q7" placeholder="Nhập bài làm của bạn cho 9618_s24_32_Q7 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–9 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">7(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Direct access allows a record to be found in a file without other records being read.<br>MP2<br>Records are found by using the key field of the target record // the location of the record is found using a<br>hashing algorithm.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(i)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>In sequential files, an index of all key fields is kept<br>MP2<br>The index is searched for the address of the file location where the target record is stored.</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">7(b)(ii)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>A hashing algorithm is used on the key field of the record<br>MP2<br>… to calculate the address of the memory location where the target record is expected to be stored.<br>MP3<br>Method to find a record if it is not at the expected location e.g. linear probing, search overflow area etc.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1309,9 +1268,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s24_33_Q1" placeholder="Nhập bài làm của bạn cho 9618_s24_33_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>conversion of exponent 001001 to 9<br>MP2<br>application of exponent to mantissa to go from 0.100111100 to 100111100 // 256 + 32 + 16 + 8 + 4 seen // 64/128<br>+ 8/128 + 4/128 + 2/128 + 1/128 = 79/128 // 1/2 + 1/16 + 1/32 + 1/64 + 1/128 = 79/128<br>MP3<br>correct answer = 316</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>number converted to binary 10011001.01 // number converted to positive 102.75, reversed bits and 1 added.<br>(0)1100110.11  10011001.00  10011001.01 // -128 + 16 + 8 + 1 + 0.25 = –102.75<br>MP2<br>exponent = 7 // Moving binary point the correct number of places<br>MP3<br>correct answer<br>Mantissa<br>Exponent<br>1<br>0<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>1</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1345,9 +1308,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s24_33_Q3" placeholder="Nhập bài làm của bạn cho 9618_s24_33_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>non-composite data types<br>MP1<br>Non-composite data types can both be user-defined or primitive<br>MP2<br>Non-composite data types do not refer to other data types in their definition / contain one data type in their<br>definition<br>MP3<br>Non-composite data types can be primitive/enumerated/pointer<br>One mark per mark point (Max 2)<br>composite data types<br>MP4<br>Composite data types can be user-defined or primitive<br>MP5<br>Composite data types refer to other data types in their definition/contain more than one data type in their<br>definition<br>MP6<br>Composite data types can be record/set/class</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for TYPE FootballClub and ENDTYPE correct<br>One mark for every two correct declarations<br>Example answer<br>TYPE FootballClub<br>DECLARE TeamName : STRING<br>DECLARE DateOfJoining : DATE<br>DECLARE MainTelephone : STRING<br>DECLARE ManagerName : STRING<br>DECLARE NumberOfMembers : INTEGER<br>DECLARE LeaguePosition : INTEGER<br>ENDTYPE</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1394,9 +1361,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w24_31_Q1" placeholder="Nhập bài làm của bạn cho 9618_w24_31_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point (Max 1)<br>•<br>correct answer<br>•<br>statement regarding number losing precision/rounding error<br>One mark per mark point for working (Max 2)<br>•<br>number converted to binary 201.125 = 11001001.001<br>// 128 + 64 + 8 + 1 + 0.125 / 1/8 seen<br>•<br>use of the exponent e.g. moving the binary point 8 places /  28.<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>0</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>application of exponent to go from 1.010110011 to 101011.0011 // x 25 // movement of binary point 5 places seen<br>•<br>–32 + 8 + 2 + 1 + .125 + .0625 // –32 + 8 + 2 + 1 + 1/8 + 1/16 seen<br>// –1 + ¼ + 1/16 + 1/32 + 1/256 + 1/512 // –1 + 179/512 // –333/512<br>One mark for correct answer (Max 1)<br>•<br>–20.8125 //<br>–2013/16</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1429,9 +1400,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w24_31_Q5" placeholder="Nhập bài làm của bạn cho 9618_w24_31_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 A hashing algorithm is used in direct access methods on random and sequential files<br>MP2 It is a mathematical formula<br>MP3 … used to perform a calculation applied to the key field of the record being searched / stored<br>MP4 The result of the calculation gives the address where the record should be found / stored.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 The record is stored in the next free memory space after the one identified by the hashing algorithm // Use<br>linear progression<br>MP2 An overflow area is set up and the record is stored in the next free memory space in the overflow area.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1460,9 +1435,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w24_31_Q6" placeholder="Nhập bài làm của bạn cho 9618_w24_31_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 A set user-defined data type is a composite data type<br>MP2 … which includes a list of unordered elements<br>MP3 Set theory operations, such as intersection and union, can be applied to these elements<br>MP4 A set data type includes the type of data/data type it uses as part of its definition<br>MP5 All the elements are of the same data type.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for each mark point (Max 4)<br>MP1 TYPE SymbolSet/Operators =<br>MP2 SET OF CHAR<br>MP3 DEFINE Operators/SymbolSet<br>MP4 (&#x27;+&#x27;, &#x27;–&#x27;, &#x27;*&#x27;, &#x27;/&#x27;, &#x27;^&#x27;)<br>MP5 : SymbolSet/Operators<br>Example answers<br>TYPE SymbolSet = SET OF CHAR<br>DEFINE Operators (&#x27;+&#x27;, &#x27;–&#x27;, &#x27;*&#x27;, &#x27;/&#x27;, &#x27;^&#x27;) : SymbolSet<br>TYPE Operators = SET OF CHAR<br>DEFINE SymbolSet (&#x27;+&#x27;, &#x27;–&#x27;, &#x27;*&#x27;, &#x27;/&#x27;, &#x27;^&#x27;) : Operators</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1494,9 +1473,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w24_32_Q3" placeholder="Nhập bài làm của bạn cho 9618_w24_32_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 A user-defined record data type is a composite data type<br>MP2 It uses other data types in its definition to form a single new data type<br>MP3 The data types referenced may be primitive data types from a programming language or they may be other user-<br>defined data types.<br>MP4 Includes related items<br>MP5 Includes a fixed number of items.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for TYPE Order and ENDTYPE correct<br>One mark for correct use of DECLARE in all declarations seen<br>One mark for the two shaded declarations<br>One mark for the two unshaded declarations<br>Example answer<br>TYPE Order<br>DECLARE AccountNumber : INTEGER<br>DECLARE OrderNumber : INTEGER<br>DECLARE OrderPrice : REAL<br>DECLARE OrderDate : DATE<br>ENDTYPE</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1543,9 +1526,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w24_32_Q4" placeholder="Nhập bài làm của bạn cho 9618_w24_32_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark for working<br>•<br>application of exponent to mantissa to go from 0.10001110111 to 01000111.0111 //<br>moving the binary point 7 places //<br>multiplying by 27/128 in the fractions method //<br>64 + 4 + 2 +1 + .25+ .125 + .0625 seen<br>One mark for correct answer<br>• 71.4375<br>// 717/16</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>• correct mantissa – exact answer only<br>• correct exponent – exact answer only<br>Mantissa<br>Exponent<br>1<br>0<br>0<br>1<br>1<br>1<br>0<br>1<br>1<br>0<br>1<br>0<br>0<br>1<br>1<br>0<br>One mark per mark point for working (Max 2)<br>•<br>number converted to binary e.g., positive binary version of 49.1875 = 0110001.0011 //<br>two’s complement version bits flipped and 1 added = 1001110.1101 //<br>–64 + 8 + 4 + 2 + .5 + .25 + .0625 //<br>–64 + 14.8125<br>• use of the exponent e.g. moving the binary point 6 places /  26.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1592,9 +1579,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w24_33_Q1" placeholder="Nhập bài làm của bạn cho 9618_w24_33_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point (Max 1)<br>•<br>correct answer<br>•<br>statement regarding number losing precision/rounding error<br>One mark per mark point for working (Max 2)<br>•<br>number converted to binary 201.125 = 11001001.001<br>// 128 + 64 + 8 + 1 + 0.125 / 1/8 seen<br>•<br>use of the exponent e.g. moving the binary point 8 places /  28.<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>0<br>0<br>1<br>0<br>0<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>0</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>application of exponent to go from 1.010110011 to 101011.0011 // x 25 // movement of binary point 5 places seen<br>•<br>–32 + 8 + 2 + 1 + .125 + .0625 // –32 + 8 + 2 + 1 + 1/8 + 1/16 seen<br>// –1 + ¼ + 1/16 + 1/32 + 1/256 + 1/512 // –1 + 179/512 // –333/512<br>One mark for correct answer (Max 1)<br>•<br>–20.8125 //<br>–2013/16</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1627,9 +1618,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w24_33_Q5" placeholder="Nhập bài làm của bạn cho 9618_w24_33_Q5 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">5(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 A hashing algorithm is used in direct access methods on random and sequential files<br>MP2 It is a mathematical formula<br>MP3 … used to perform a calculation applied to the key field of the record being searched / stored<br>MP4 The result of the calculation gives the address where the record should be found / stored.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">5(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1 The record is stored in the next free memory space after the one identified by the hashing algorithm // Use<br>linear progression<br>MP2 An overflow area is set up and the record is stored in the next free memory space in the overflow area.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1658,9 +1653,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w24_33_Q6" placeholder="Nhập bài làm của bạn cho 9618_w24_33_Q6 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–6 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">6(a)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1 A set user-defined data type is a composite data type<br>MP2 … which includes a list of unordered elements<br>MP3 Set theory operations, such as intersection and union, can be applied to these elements<br>MP4 A set data type includes the type of data/data type it uses as part of its definition<br>MP5 All the elements are of the same data type.</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">6(b)</td><td class="ms-ans">One mark for each mark point (Max 4)<br>MP1 TYPE SymbolSet/Operators =<br>MP2 SET OF CHAR<br>MP3 DEFINE Operators/SymbolSet<br>MP4 (&#x27;+&#x27;, &#x27;–&#x27;, &#x27;*&#x27;, &#x27;/&#x27;, &#x27;^&#x27;)<br>MP5 : SymbolSet/Operators<br>Example answers<br>TYPE SymbolSet = SET OF CHAR<br>DEFINE Operators (&#x27;+&#x27;, &#x27;–&#x27;, &#x27;*&#x27;, &#x27;/&#x27;, &#x27;^&#x27;) : SymbolSet<br>TYPE Operators = SET OF CHAR<br>DEFINE SymbolSet (&#x27;+&#x27;, &#x27;–&#x27;, &#x27;*&#x27;, &#x27;/&#x27;, &#x27;^&#x27;) : Operators</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1709,9 +1708,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s23_31_Q1" placeholder="Nhập bài làm của bạn cho 9618_s23_31_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point (Max 4)<br>• conversion of 113.75 to binary seen 1110001.11<br>• exponent for normalisation 7 converted to binary 111 // evidence of binary<br>point moved 7 places // evidence of finding exponent = 7<br>• system 1 answer<br>• system 2 answer showing correct version from system 1<br>System 1<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>System 2<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>0<br>0<br>0<br>1<br>1<br>1</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>• the mantissa in system 2 does not have enough bits to store the whole<br>binary number // 10 bits required and only 8 bits available<br>• so precision is lost / the number is truncated</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1741,9 +1744,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s23_31_Q4" placeholder="Nhập bài làm của bạn cho 9618_s23_31_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–5 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>TYPE Prime<br>•<br>= (2, 3, 5, 7, 11, 13, 17, 19)<br>Example answer<br>TYPE Prime = (2, 3, 5, 7, 11, 13, 17, 19)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>TYPE TDayPointer<br>•<br>= ^STRING //^DayOfWeek<br>Example answer<br>TYPE TDayPointer = ^STRING // ^DayOfWeek</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1787,9 +1794,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s23_32_Q1" placeholder="Nhập bài làm của bạn cho 9618_s23_32_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point<br>•<br>correct mantissa<br>•<br>correct exponent with associated working<br>Mantissa<br>Exponent<br>0<br>1<br>0<br>1<br>0<br>1<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>0<br>Working<br>exponent = 6 (movement of 6 bicimal places seen to find what exponent should<br>be)<br>calculation of denary 6 to binary (000)110</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>the mantissa of the number would need to be 0.101011111001 / 13<br>bits / digits<br>MP2<br>… it can only store 10 bits / digits<br>MP3<br>The 3 least significant digits would be truncated<br>MP4<br>…causing a loss of precision</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -1838,9 +1849,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s23_33_Q1" placeholder="Nhập bài làm của bạn cho 9618_s23_33_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point (Max 4)<br>• conversion of 113.75 to binary seen 1110001.11<br>• exponent for normalisation 7 converted to binary 111 // evidence of binary<br>point moved 7 places // evidence of finding exponent = 7<br>• system 1 answer<br>• system 2 answer showing correct version from system 1<br>System 1<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>1<br>1<br>System 2<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>1<br>0<br>0<br>0<br>1<br>0<br>0<br>0<br>0<br>0<br>1<br>1<br>1</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>• the mantissa in system 2 does not have enough bits to store the whole<br>binary number // 10 bits required and only 8 bits available<br>• so precision is lost / the number is truncated</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1870,9 +1885,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s23_33_Q4" placeholder="Nhập bài làm của bạn cho 9618_s23_33_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–5 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>TYPE Prime<br>•<br>= (2, 3, 5, 7, 11, 13, 17, 19)<br>Example answer<br>TYPE Prime = (2, 3, 5, 7, 11, 13, 17, 19)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>•<br>TYPE TDayPointer<br>•<br>= ^STRING //^DayOfWeek<br>Example answer<br>TYPE TDayPointer = ^STRING // ^DayOfWeek</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1909,9 +1928,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w23_31_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_31_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark for working (Max 1)<br>•<br>conversion of 65.25 to binary seen e.g. 1000001.01 = 65.25 //<br>64 + 1 + 0.25 / ¼<br>One mark per mark point (Max 2)<br>•<br>correct mantissa<br>•<br>correct exponent<br>Mantissa                                         Exponent<br>0<br>1<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>the decimal fraction 0.20 cannot be represented exactly (the closest<br>is 0.25 / 0.1875)<br>MP2<br>therefore, there will be a loss of precision due to a rounding<br>error/truncation</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -1940,9 +1963,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w23_31_Q3" placeholder="Nhập bài làm của bạn cho 9618_w23_31_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3</td><td class="ms-ans">One mark per mark point – enumerated type (Max 2)<br>MP1<br>A user-defined non-composite (data type) (only award once)<br>MP2<br>…with a list of all possible values<br>MP3<br>…that is ordered.<br>One mark per mark point – pointer type (Max 2)<br>MP4<br>A user-defined non-composite (data type) (only award once)<br>MP5<br>…that stores addresses/memory locations only<br>MP6<br>…and indicates the type of data stored in the memory location.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -1973,9 +2000,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w23_31_Q4" placeholder="Nhập bài làm của bạn cho 9618_w23_31_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–4 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark per mark point – sequential (Max 2)<br>MP1<br>Records (in the file) are ordered<br>MP2<br>…based on the key field<br>MP3<br>A new version (of the file) has to be created to update the file<br>One mark per mark point – random (Max 2)<br>MP4<br>Records are stored in no particular order within the file // There is no<br>sequencing in the placement of the records<br>MP5<br>There is a relationship between the key of the record and its location<br>within the file // a hashing algorithm is used to find the location of the<br>record<br>MP6<br>Updates to the file can be carried out directly.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Start at the beginning of the file<br>MP2<br>…check records linearly<br>MP3<br>…until the desired record is found // … processing / updating records<br>as required //… EOF found.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2014,9 +2045,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w23_32_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_32_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark per mark point (Max 1)<br>•<br>conversion of −96.75 to binary e.g., positive 96.75, flip the bits + 1 to give<br>10011111.01<br>// –128 + 16 + 8 + 4 + 2 + 1 + 0.25 / ¼ seen<br>One mark per mark point (Max 2)<br>•<br>correct mantissa<br>•<br>correct exponent<br>Mantissa                                                Exponent<br>1<br>0<br>0<br>1<br>1<br>1<br>1<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 3)<br>MP1<br>Real numbers (can) have a fractional part (such as 1/3 and ½) / (such<br>as 0.4 and 0.25)<br>MP2<br>The fixed length of the storage means that you can’t store very large /<br>very small numbers<br>MP3<br>Binary numbers represent numbers based on powers of 2, with limited<br>fractional representations such as 1/2, 1/4, 1/8, 1/16, etc.<br>MP4<br>It isn’t possible to store all fractions with the level of precision provided<br>by this system<br>MP5<br>…the fractional part of the number is as close as possible within these<br>constraints.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2045,9 +2080,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w23_32_Q2" placeholder="Nhập bài làm của bạn cho 9618_w23_32_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–3 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2</td><td class="ms-ans">One mark per mark point – composite (Max 2)<br>MP1<br>A (user defined) data type that is a collection of data that can consist<br>of multiple elements<br>MP2<br>…of different or the same data types<br>MP3<br>…grouped under a single identifier.<br>One mark per mark point – non-composite (Max 2)<br>MP4<br>It can be defined without referencing another data type.<br>MP5<br>It can be a primitive type available in a programming language, or a<br>user- defined type.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -2084,9 +2123,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w23_33_Q1" placeholder="Nhập bài làm của bạn cho 9618_w23_33_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 5 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">One mark for working (Max 1)<br>•<br>conversion of 65.25 to binary seen e.g. 1000001.01 = 65.25 //<br>64 + 1 + 0.25 / ¼<br>One mark per mark point (Max 2)<br>•<br>correct mantissa<br>•<br>correct exponent<br>Mantissa                                         Exponent<br>0<br>1<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>1<br>0<br>0<br>0<br>1<br>1<br>1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>the decimal fraction 0.20 cannot be represented exactly (the closest<br>is 0.25 / 0.1875)<br>MP2<br>therefore, there will be a loss of precision due to a rounding<br>error/truncation</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2115,9 +2158,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w23_33_Q3" placeholder="Nhập bài làm của bạn cho 9618_w23_33_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3</td><td class="ms-ans">One mark per mark point – enumerated type (Max 2)<br>MP1<br>A user-defined non-composite (data type) (only award once)<br>MP2<br>…with a list of all possible values<br>MP3<br>…that is ordered.<br>One mark per mark point – pointer type (Max 2)<br>MP4<br>A user-defined non-composite (data type) (only award once)<br>MP5<br>…that stores addresses/memory locations only<br>MP6<br>…and indicates the type of data stored in the memory location.</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -2148,9 +2195,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w23_33_Q4" placeholder="Nhập bài làm của bạn cho 9618_w23_33_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–4 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">One mark per mark point – sequential (Max 2)<br>MP1<br>Records (in the file) are ordered<br>MP2<br>…based on the key field<br>MP3<br>A new version (of the file) has to be created to update the file<br>One mark per mark point – random (Max 2)<br>MP4<br>Records are stored in no particular order within the file // There is no<br>sequencing in the placement of the records<br>MP5<br>There is a relationship between the key of the record and its location<br>within the file // a hashing algorithm is used to find the location of the<br>record<br>MP6<br>Updates to the file can be carried out directly.</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark per mark point (Max 2)<br>MP1<br>Start at the beginning of the file<br>MP2<br>…check records linearly<br>MP3<br>…until the desired record is found // … processing / updating records<br>as required //… EOF found.</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2209,9 +2260,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w22_31_Q1" placeholder="Nhập bài làm của bạn cho 9618_w22_31_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">Two marks for working<br>One mark for correct answer<br>Working:<br>Conversion to binary + 202 = 11001010 // repeated division by 2 // 128 + 64 + 8 + 2<br>Appropriate shifting of binary point for + 202 = 0.1100101  28 // exponent = 8<br>Answer:<br>= 01100101 00001000 (stored as mantissa and exponent)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">Two marks for working<br>One mark for correct answer<br>Working:<br>•<br>Appropriate method of conversion e.g.<br>= 10011010 (one’s complement of 8-bit mantissa)<br>= 10011011 (two’s complement of 8-bit mantissa)<br>–256 + 32 + 16 + 4 +2<br>•<br>Realisation that the exponent doesn’t change // value of exponent = 8 // appropriate shifting of binary point<br>Answer:<br>= 10011011 00001000 (stored as mantissa and exponent)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">The mantissa does not begin with 01/10 (as its most significant bits)<br>// the mantissa begins with 00 // first two digits are the same.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans">One mark for each point:<br>•<br>Correct mantissa<br>•<br>Correct exponent<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>1<br>1<br>0</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2265,9 +2320,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w22_31_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_31_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">A (user-defined non-composite) data type with an ordered list of possible values.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">A user-defined non-composite data type used to reference a memory location.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">Marks as shown in the square brackets:<br>TYPE Quarter1 = (January, February, March)<br>TYPE Quarter1 = [1]<br>(January, February, March) [1]<br>DECLARE Pet1 : Pet</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(d)(i)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(d)(ii)</td><td class="ms-ans">One mark for each point:<br>•<br>Correct assignment of all string data values<br>•<br>Correct assignment of char data value<br>•<br>Correct assignment of integer data value<br>Example answer:<br>Pet1.PetName  &quot;Tibbles&quot;<br>Pet1.AnimalType  &quot;Cat&quot;<br>Pet1.PetAge  8<br>Pet1.PetGender  &#x27;M&#x27;<br>Pet1.OwnerName  &quot;Jasmine Smith&quot;</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2312,9 +2371,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w22_32_Q1" placeholder="Nhập bài làm của bạn cho 9618_w22_32_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 6 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">Mantissa<br>Exponent<br>0<br>1<br>1<br>1<br>1<br>1<br>1<br>1<br>1<br>1<br>1<br>0<br>1<br>1<br>1<br>1</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">Two marks for working<br>•<br>correct calculation of exponent seen<br>•<br>correct application of exponent to mantissa seen<br>One mark for correct answer<br>Working:<br>= 1.0110010011  29 //exponent = 9<br>= 1011001001.1 (moving bp 9 places to right) // evaluate two’s complement<br>For example:  –512 + 128 + 64 + 8 + 1 + 0.5<br>Answer:<br>–310.5 // –3101/2</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">One mark per point<br>•<br>Following an arithmetic/logical operation<br>•<br>… the result is too small to be precisely represented in the available system // When the number of bits is not enough /<br>too small for the computer’s allocated word size / to represent the binary number</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2368,9 +2431,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w22_32_Q4" placeholder="Nhập bài làm của bạn cho 9618_w22_32_Q4 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 10 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">4(a)</td><td class="ms-ans">Marks as shown in the square brackets:<br>TYPE Aircraft = (C300, C350, D242, E757, X380)<br>TYPE Aircraft = [1]<br>(C300, C350, D242, E757, X380) [1]</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">4(b)</td><td class="ms-ans">One mark for each point (Max 4)<br>•<br>TYPE Flight and ENDTYPE correct<br>•<br>DECLARE FlightNumber and DECLARE Destination as STRING<br>•<br>DECLARE DepartureDate as DATE<br>•<br>DECLARE AircraftType as Aircraft (correct data type from part 4(a))<br>Example answer:<br>TYPE Flight<br>DECLARE FlightNumber : STRING<br>DECLARE Destination : STRING<br>DECLARE DepartureDate : DATE<br>DECLARE AircraftType : Aircraft<br>ENDTYPE</td><td class="ms-mk">4</td></tr><tr><td class="ms-part">4(c)(i)</td><td class="ms-ans">Example answer:<br>DECLARE Flight1 : Flight</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">4(c)(ii)</td><td class="ms-ans">One mark for each point (Max 3)<br>•<br>Correct assignments of both string data values<br>•<br>Correct assignments of date data value<br>•<br>Correct assignments of enumerated data value<br>Example answer:<br>Flight1.FlightNumber  &quot;XA782&quot;<br>Flight1.Destination  &quot;Cambridge&quot;<br>Flight1.DepartureDate  12/12/2022<br>Flight1.AircraftType  C350</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2429,9 +2496,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w22_33_Q1" placeholder="Nhập bài làm của bạn cho 9618_w22_33_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 9 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">Two marks for working<br>One mark for correct answer<br>Working:<br>Conversion to binary + 202 = 11001010 // repeated division by 2 // 128 + 64 + 8 + 2<br>Appropriate shifting of binary point for + 202 = 0.1100101  28 // exponent = 8<br>Answer:<br>= 01100101 00001000 (stored as mantissa and exponent)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">Two marks for working<br>One mark for correct answer<br>Working:<br>•<br>Appropriate method of conversion e.g.<br>= 10011010 (one’s complement of 8-bit mantissa)<br>= 10011011 (two’s complement of 8-bit mantissa)<br>–256 + 32 + 16 + 4 +2<br>•<br>Realisation that the exponent doesn’t change // value of exponent = 8 // appropriate shifting of binary point<br>Answer:<br>= 10011011 00001000 (stored as mantissa and exponent)</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)(i)</td><td class="ms-ans">The mantissa does not begin with 01/10 (as its most significant bits)<br>// the mantissa begins with 00 // first two digits are the same.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">1(c)(ii)</td><td class="ms-ans">One mark for each point:<br>•<br>Correct mantissa<br>•<br>Correct exponent<br>Mantissa<br>Exponent<br>0<br>1<br>1<br>1<br>1<br>0<br>0<br>0<br>0<br>0<br>0<br>1<br>0<br>1<br>1<br>0</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2485,9 +2556,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w22_33_Q3" placeholder="Nhập bài làm của bạn cho 9618_w22_33_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">A (user-defined non-composite) data type with an ordered list of possible values.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">A user-defined non-composite data type used to reference a memory location.</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(c)</td><td class="ms-ans">Marks as shown in the square brackets:<br>TYPE Quarter1 = (January, February, March)<br>TYPE Quarter1 = [1]<br>(January, February, March) [1]<br>DECLARE Pet1 : Pet</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(d)(i)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">3(d)(ii)</td><td class="ms-ans">One mark for each point:<br>•<br>Correct assignment of all string data values<br>•<br>Correct assignment of char data value<br>•<br>Correct assignment of integer data value<br>Example answer:<br>Pet1.PetName  &quot;Tibbles&quot;<br>Pet1.AnimalType  &quot;Cat&quot;<br>Pet1.PetAge  8<br>Pet1.PetGender  &#x27;M&#x27;<br>Pet1.OwnerName  &quot;Jasmine Smith&quot;</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2558,9 +2633,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s21_31_Q1" placeholder="Nhập bài làm của bạn cho 9618_s21_31_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">Working: one mark for calculation of the mantissa and one mark for<br>calculation or use of the exponent<br>Exponent: one from:<br>= 0.11101 × 23 // 0.11101 × 211 //  0.11101 × 103 //  0.11101 × 1011<br>= 1.00011 × 23 // 1.00011 × 211 //  1.00011 × 103 //  1.00011 × 1011<br>= appropriate shifting of binary point for +7.25<br>Mantissa: one from:<br>= 111.01 (conversion to binary +7.25 – 10 bits)<br>= 0111010000 (mantissa 10 bits for +7.25<br>= 1000101111(one’s complement mantissa for –7.25)<br>= 1000110000 (two’s complement mantissa for –7.25)<br>Correct Answer (Max 1)<br>Mantissa                                  Exponent<br>1 0 0 0 1 1 0 0 0 0<br>0 0 0 0 1 1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for working out the exponent<br>One mark for working out the mantissa<br>One mark for the correct answer<br>Example answers<br>•<br>=1.011000111 × 27 (exponent is 7)<br>•<br>=10110001.11 // –128 + 32 + 16 + 1 + 0.5 + 0.25 // convert to positive<br>01001110.01 (and add a minus sign to the answer)<br>•<br>–78.25</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">One mark for working<br>One mark for correct mantissa<br>One mark for correct exponent<br>Example answers<br>Number of places added to exponent for normalisation −6 for number to<br>retain its value // mantissa moved 6 places left<br>Mantissa<br>0 1 1 1 0 0 0 0 0 0<br>Exponent<br>1 0 0 0 0 1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(d)(i)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>Requires 11 bits / more than 10 bits to store (accurately) / reference to<br>maximum (positive) number that can be stored = 511<br>•<br>Denary 513 in binary is 1000000001 // Normalised: 0.1000000001<br>•<br>Results in overflow</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(d)(ii)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>The number of bits for the mantissa must be increased<br>•<br>11/12 bits mantissa and 5/4 bits exponent</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2604,9 +2683,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s21_31_Q2" placeholder="Nhập bài làm của bạn cho 9618_s21_31_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>To create a new data type (from existing data types)<br>•<br>To allow data types not available in a programming language to be<br>constructed // To extend the flexibility of the programming language</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">TYPE SchoolDay = (Monday, Tuesday, Wednesday, Thursday,<br>Friday)<br>TYPE WeekEnd = (Saturday, Sunday)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">One mark for each marking point (Max 4)<br>•<br>TYPE ClubMeet and ENDTYPE correct<br>•<br>DECLARE FirstName and DECLARE LastName included with correct<br>data types<br>•<br>DECLARE Schoolday included with correct data types from part 2(b)(i)<br>•<br>DECLARE Weekend included with correct data types from part 2(b)(ii)<br>Example answer<br>TYPE ClubMeet<br>DECLARE FirstName : STRING<br>DECLARE LastName : STRING<br>DECLARE Schoolday : SchoolDay<br>DECLARE Weekend : WeekEnd<br>ENDTYPE</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -2677,9 +2760,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s21_32_Q1" placeholder="Nhập bài làm của bạn cho 9618_s21_32_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">Working: one mark for calculation of the mantissa and one mark for<br>calculation or use of the exponent<br>Exponent: one from:<br>= 0.11101 × 23 // 0.11101 × 211 //  0.11101 × 103 //  0.11101 × 1011<br>= 1.00011 × 23 // 1.00011 × 211 //  1.00011 × 103 //  1.00011 × 1011<br>= appropriate shifting of binary point for +7.25<br>Mantissa: one from:<br>= 111.01 (conversion to binary +7.25 – 10 bits)<br>= 0111010000 (mantissa 10 bits for +7.25<br>= 1000101111(one’s complement mantissa for –7.25)<br>= 1000110000 (two’s complement mantissa for –7.25)<br>Correct Answer (Max 1)<br>Mantissa                                  Exponent<br>1 0 0 0 1 1 0 0 0 0<br>0 0 0 0 1 1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for working out the exponent<br>One mark for working out the mantissa<br>One mark for the correct answer<br>Example answers<br>•<br>=1.011000111 × 27 (exponent is 7)<br>•<br>=10110001.11 // –128 + 32 + 16 + 1 + 0.5 + 0.25 // convert to positive<br>01001110.01 (and add a minus sign to the answer)<br>•<br>–78.25</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">One mark for working<br>One mark for correct mantissa<br>One mark for correct exponent<br>Example answers<br>Number of places added to exponent for normalisation −6 for number to<br>retain its value // mantissa moved 6 places left<br>Mantissa<br>0 1 1 1 0 0 0 0 0 0<br>Exponent<br>1 0 0 0 0 1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(d)(i)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>Requires 11 bits / more than 10 bits to store (accurately) / reference to<br>maximum (positive) number that can be stored = 511<br>•<br>Denary 513 in binary is 1000000001 // Normalised: 0.1000000001<br>•<br>Results in overflow</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(d)(ii)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>The number of bits for the mantissa must be increased<br>•<br>11/12 bits mantissa and 5/4 bits exponent</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2723,9 +2810,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s21_32_Q2" placeholder="Nhập bài làm của bạn cho 9618_s21_32_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>To create a new data type (from existing data types)<br>•<br>To allow data types not available in a programming language to be<br>constructed // To extend the flexibility of the programming language</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">TYPE SchoolDay = (Monday, Tuesday, Wednesday, Thursday,<br>Friday)<br>TYPE WeekEnd = (Saturday, Sunday)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">One mark for each marking point (Max 4)<br>•<br>TYPE ClubMeet and ENDTYPE correct<br>•<br>DECLARE FirstName and DECLARE LastName included with correct<br>data types<br>•<br>DECLARE Schoolday included with correct data types from part 2(b)(i)<br>•<br>DECLARE Weekend included with correct data types from part 2(b)(ii)<br>Example answer<br>TYPE ClubMeet<br>DECLARE FirstName : STRING<br>DECLARE LastName : STRING<br>DECLARE Schoolday : SchoolDay<br>DECLARE Weekend : WeekEnd<br>ENDTYPE</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -2796,9 +2887,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s21_33_Q1" placeholder="Nhập bài làm của bạn cho 9618_s21_33_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)</td><td class="ms-ans">Working: one mark for calculation of the mantissa and one mark for<br>calculation or use of the exponent<br>Exponent: one from:<br>= 0.11101 × 23 // 0.11101 × 211 //  0.11101 × 103 //  0.11101 × 1011<br>= 1.00011 × 23 // 1.00011 × 211 //  1.00011 × 103 //  1.00011 × 1011<br>= appropriate shifting of binary point for +7.25<br>Mantissa: one from:<br>= 111.01 (conversion to binary +7.25 – 10 bits)<br>= 0111010000 (mantissa 10 bits for +7.25<br>= 1000101111(one’s complement mantissa for –7.25)<br>= 1000110000 (two’s complement mantissa for –7.25)<br>Correct Answer (Max 1)<br>Mantissa                                  Exponent<br>1 0 0 0 1 1 0 0 0 0<br>0 0 0 0 1 1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for working out the exponent<br>One mark for working out the mantissa<br>One mark for the correct answer<br>Example answers<br>•<br>=1.011000111 × 27 (exponent is 7)<br>•<br>=10110001.11 // –128 + 32 + 16 + 1 + 0.5 + 0.25 // convert to positive<br>01001110.01 (and add a minus sign to the answer)<br>•<br>–78.25</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(c)</td><td class="ms-ans">One mark for working<br>One mark for correct mantissa<br>One mark for correct exponent<br>Example answers<br>Number of places added to exponent for normalisation −6 for number to<br>retain its value // mantissa moved 6 places left<br>Mantissa<br>0 1 1 1 0 0 0 0 0 0<br>Exponent<br>1 0 0 0 0 1</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(d)(i)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>Requires 11 bits / more than 10 bits to store (accurately) / reference to<br>maximum (positive) number that can be stored = 511<br>•<br>Denary 513 in binary is 1000000001 // Normalised: 0.1000000001<br>•<br>Results in overflow</td><td class="ms-mk">3</td></tr><tr><td class="ms-part">1(d)(ii)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>The number of bits for the mantissa must be increased<br>•<br>11/12 bits mantissa and 5/4 bits exponent</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2842,9 +2937,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_s21_33_Q2" placeholder="Nhập bài làm của bạn cho 9618_s21_33_Q2 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–5 • 8 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">2(a)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>To create a new data type (from existing data types)<br>•<br>To allow data types not available in a programming language to be<br>constructed // To extend the flexibility of the programming language</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">2(b)(i)</td><td class="ms-ans">TYPE SchoolDay = (Monday, Tuesday, Wednesday, Thursday,<br>Friday)<br>TYPE WeekEnd = (Saturday, Sunday)</td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(b)(ii)</td><td class="ms-ans"><em>Xem MS PDF gốc</em></td><td class="ms-mk">1</td></tr><tr><td class="ms-part">2(c)</td><td class="ms-ans">One mark for each marking point (Max 4)<br>•<br>TYPE ClubMeet and ENDTYPE correct<br>•<br>DECLARE FirstName and DECLARE LastName included with correct<br>data types<br>•<br>DECLARE Schoolday included with correct data types from part 2(b)(i)<br>•<br>DECLARE Weekend included with correct data types from part 2(b)(ii)<br>Example answer<br>TYPE ClubMeet<br>DECLARE FirstName : STRING<br>DECLARE LastName : STRING<br>DECLARE Schoolday : SchoolDay<br>DECLARE Weekend : WeekEnd<br>ENDTYPE</td><td class="ms-mk">4</td></tr></tbody></table></div>
   </div>
@@ -2888,9 +2987,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w21_31_Q1" placeholder="Nhập bài làm của bạn cho 9618_w21_31_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>010111000110 (correct mantissa)<br>•<br>0111 (correct exponent)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">One mark for each correct consequence<br>One mark for each correct justification<br>Consequence<br>•<br>The precision/accuracy of the number would be reduced<br>Justification<br>•<br>… because the least significant bits of the original number have been<br>truncated/lost // the original number had 13 bits / 14 bits with sign but the<br>mantissa can only store 12 bits</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>To store the maximum range of numbers in the minimum number of bytes<br>/ bits<br>•<br>Normalisation minimises the number of leading zeros/ones represented<br>•<br>Maximising the number of significant bits // maximising the (potential)<br>precision / accuracy of the number for the given number of bits<br>•<br>… enables very large / small numbers to be stored with accuracy.<br>•<br>Avoids the possibility of many numbers having multiple representations.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -2921,9 +3024,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w21_31_Q3" placeholder="Nhập bài làm của bạn cho 9618_w21_31_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark for each marking point (Max 2)<br>•<br>TYPE Parts =<br>•<br>(Monitor, CPU, SSD, HDD, LaserPrinter, Keyboard,<br>Mouse)<br>Complete answer<br>TYPE Parts = (Monitor, CPU, SSD, HDD, LaserPrinter,<br>Keyboard, Mouse)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for each marking point (Max 2)<br>•<br>TYPE SelectParts = ^<br>•<br>correct data type chosen Parts<br>Complete answer<br>TYPE SelectParts = ^Parts</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -2967,9 +3074,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w21_32_Q1" placeholder="Nhập bài làm của bạn cho 9618_w21_32_Q1 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–3 • 7 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">1(a)(i)</td><td class="ms-ans">One mark for each correct marking point (Max 2)<br>•<br>010111000110 (correct mantissa)<br>•<br>0111 (correct exponent)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(a)(ii)</td><td class="ms-ans">One mark for each correct consequence<br>One mark for each correct justification<br>Consequence<br>•<br>The precision/accuracy of the number would be reduced<br>Justification<br>•<br>… because the least significant bits of the original number have been<br>truncated/lost // the original number had 13 bits / 14 bits with sign but the<br>mantissa can only store 12 bits</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">1(b)</td><td class="ms-ans">One mark for each correct marking point (Max 3)<br>•<br>To store the maximum range of numbers in the minimum number of bytes<br>/ bits<br>•<br>Normalisation minimises the number of leading zeros/ones represented<br>•<br>Maximising the number of significant bits // maximising the (potential)<br>precision / accuracy of the number for the given number of bits<br>•<br>… enables very large / small numbers to be stored with accuracy.<br>•<br>Avoids the possibility of many numbers having multiple representations.</td><td class="ms-mk">3</td></tr></tbody></table></div>
   </div>
@@ -3000,9 +3111,13 @@ ENDTYPE
     <textarea class="q-textarea" data-qid="9618_w21_32_Q3" placeholder="Nhập bài làm của bạn cho 9618_w21_32_Q3 (tự động lưu cục bộ)..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">👁️ Xem Mark Scheme chính thức</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 3–4 • 4 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="table-scroll"><table class="ms-table"><thead><tr><th style="width:90px;">Part</th><th>Cambridge Official Mark Scheme</th><th style="width:70px;">Marks</th></tr></thead><tbody><tr><td class="ms-part">3(a)</td><td class="ms-ans">One mark for each marking point (Max 2)<br>•<br>TYPE Parts =<br>•<br>(Monitor, CPU, SSD, HDD, LaserPrinter, Keyboard,<br>Mouse)<br>Complete answer<br>TYPE Parts = (Monitor, CPU, SSD, HDD, LaserPrinter,<br>Keyboard, Mouse)</td><td class="ms-mk">2</td></tr><tr><td class="ms-part">3(b)</td><td class="ms-ans">One mark for each marking point (Max 2)<br>•<br>TYPE SelectParts = ^<br>•<br>correct data type chosen Parts<br>Complete answer<br>TYPE SelectParts = ^Parts</td><td class="ms-mk">2</td></tr></tbody></table></div>
   </div>
@@ -3060,6 +3175,13 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Mark Scheme' : '👁️ Xem Mark Scheme chính thức';
+}
+function toggleTxtDrawer(btn) {
+  const drawer = btn.closest('.q-card').querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 
 function toggleAllMs(btn) {
