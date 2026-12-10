@@ -93,7 +93,35 @@ header.py-hero h1 { font-size: 25px; font-weight: 800; margin-bottom: 6px; line-
 .q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
 .q-topic { background: #f3e8ff; color: #6d28d9; border: 1px solid #ddd6fe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
 .q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-file { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-file-dl {
+  display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+  background: #ecfdf5; color: #065f46; border: 1px solid #10b981;
+  padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
+  font-family: 'JetBrains Mono', monospace; transition: all 0.14s; max-width: 100%;
+}
+.q-file-dl:hover { background: #d1fae5; border-color: #059669; color: #064e3b; transform: translateY(-1px); }
+.q-file-out {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;
+  padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+  font-family: 'JetBrains Mono', monospace; max-width: 100%;
+}
+.q-foot-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.txt-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #2563eb; background: #eff6ff;
+  color: #1e40af; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.txt-toggle-btn:hover { background: #dbeafe; }
+.txt-drawer { display: none; margin-top: 12px; border-top: 2px dashed #bfdbfe; padding-top: 12px; }
+.txt-drawer.open { display: block; }
+.txt-item { border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #f8fafc; }
+.txt-item-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.txt-item-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #1e3a8a; }
+pre.txt-pre {
+  background: #0f172a; color: #e2e8f0; font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; line-height: 1.5; padding: 10px 13px; border-radius: 8px;
+  overflow-x: auto; margin: 0; white-space: pre; border: 1px solid #334155;
+}
 .q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
 .pdf-link {
   font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
@@ -171,6 +199,7 @@ pre.py-ms-code { color: #e2e8f0; border-left: 4px solid #10b981; }
       <span class="stat-tag">29 Đề Paper 4 (2021–2026)</span>
       <span class="stat-tag">87 Câu Thực Hành Python</span>
       <span class="stat-tag">Tổng 2187 Marks</span>
+      <span class="stat-tag">⬇ 44 File .txt Dữ Liệu Tải Về</span>
       <span class="stat-tag">87/87 Kèm Code Python MS</span>
     </div>
   </header>
@@ -289,9 +318,13 @@ pre.py-ms-code { color: #e2e8f0; border-left: 4px solid #10b981; }
     <textarea class="q-textarea" data-qid="9618_s26_41_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s26_41_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–5 • 26 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[3 marks]</span></div>
@@ -368,7 +401,7 @@ for x in range(4):
       <span class="q-src">9618_s26_41 • Q2 (May/June 2026 • P41)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[28 marks]</span>
-      <span class="q-file">📄 SelectedToys.txt</span><span class="q-file">📄 Toys.txt</span>
+      <span class="q-file-out" title="File đầu ra do code Python của bạn tự tạo khi chạy">📤 Output: SelectedToys.txt</span><a class="q-file-dl" href="source_files/9618_s26_41/Toys.txt" download="Toys.txt" title="Tải file dữ liệu Toys.txt (16 dòng)">⬇ Toys.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_41.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
@@ -465,9 +498,28 @@ for x in range(4):
     <textarea class="q-textarea" data-qid="9618_s26_41_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s26_41_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (2)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–8 • 28 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="2"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📤 SelectedToys.txt — File Output (tự tạo khi chạy code Python)</span></div></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Toys.txt • 16 dòng • 541 bytes</span><a class="q-file-dl" href="source_files/9618_s26_41/Toys.txt" download="Toys.txt">⬇ Tải Toys.txt</a></div><pre class="txt-pre">Fire Station,3981,Expert,Town
+Space Shuttle,2354,Expert,Space
+Police Car,294,Beginner,Town
+Medieval Castle,4210,Expert,History
+Forest Cabin,820,Intermediate,Nature
+Racing Jet,1150,Intermediate,Vehicles
+Ocean Submarine,640,Intermediate,Ocean
+Steam Train,1890,Expert,Town
+Corner Bakery,1520,Intermediate,Town
+Robot Explorer,412,Beginner,Space
+Pirate Ship,2680,Expert,Play
+Harbour Crane,1290,Intermediate,Town
+Botanical Garden,3120,Expert,Display
+Taxi Cab,145,Beginner,Town
+Moon Rover,780,Intermediate,Space
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[2 marks]</span></div>
@@ -662,9 +714,13 @@ WriteToys(SelectedToys)</pre>
     <textarea class="q-textarea" data-qid="9618_s26_41_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s26_41_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 21 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)(i)</span><span>[4 marks]</span></div>
@@ -820,9 +876,13 @@ print(Path1.ReturnPath())</pre>
     <textarea class="q-textarea" data-qid="9618_s26_42_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s26_42_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 18 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[2 marks]</span></div>
@@ -896,7 +956,7 @@ print(TheData)</pre>
       <span class="q-src">9618_s26_42 • Q2 (May/June 2026 • P42)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[30 marks]</span>
-      <span class="q-file">📄 AvatarFile.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s26_42/AvatarFile.txt" download="AvatarFile.txt" title="Tải file dữ liệu AvatarFile.txt (30 dòng)">⬇ AvatarFile.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_42.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
@@ -1000,9 +1060,28 @@ print(TheData)</pre>
     <textarea class="q-textarea" data-qid="9618_s26_42_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s26_42_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 30 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 AvatarFile.txt • 30 dòng • 572 bytes</span><a class="q-file-dl" href="source_files/9618_s26_42/AvatarFile.txt" download="AvatarFile.txt">⬇ Tải AvatarFile.txt</a></div><pre class="txt-pre">Kit True blonde 21
+Alex False blonde 19
+Sam True brown 22
+Jude False pink 25
+Maya True red 28
+Leo False green 31
+Chloe True black 34
+Evan False blonde 37
+Nora True brown 40
+Owen False pink 43
+Ruby True red 46
+Theo False green 49
+Zoe True black 17
+Finn False blonde 20
+Iris True brown 23
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[4 marks]</span></div>
@@ -1205,9 +1284,13 @@ if len(OptionAvatars) &gt; 0:
     <textarea class="q-textarea" data-qid="9618_s26_42_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s26_42_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 27 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[5 marks]</span></div>
@@ -1415,9 +1498,13 @@ PrintEmptyList()</pre>
     <textarea class="q-textarea" data-qid="9618_s26_43_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s26_43_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 21 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[1 marks]</span></div>
@@ -1496,7 +1583,7 @@ OutputArray()</pre>
       <span class="q-src">9618_s26_43 • Q2 (May/June 2026 • P43)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[29 marks]</span>
-      <span class="q-file">📄 Characters.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s26_43/Characters.txt" download="Characters.txt" title="Tải file dữ liệu Characters.txt (15 dòng)">⬇ Characters.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2026/9618_s26_qp_43.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
@@ -1605,9 +1692,27 @@ OutputArray()</pre>
     <textarea class="q-textarea" data-qid="9618_s26_43_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s26_43_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–10 • 29 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Characters.txt • 15 dòng • 329 bytes</span><a class="q-file-dl" href="source_files/9618_s26_43/Characters.txt" download="Characters.txt">⬇ Tải Characters.txt</a></div><pre class="txt-pre">Jet,Black,Yes,No,No
+Blaze,Red,Yes,Yes,No
+Echo,Blue,No,Yes,Yes
+Terra,Green,Yes,No,No
+Nova,Gold,No,Yes,No
+Shadow,Black,No,No,Yes
+Volt,Yellow,Yes,Yes,No
+Frost,White,No,No,Yes
+Viper,Green,Yes,No,Yes
+Solaris,Gold,Yes,Yes,No
+Mist,White,No,Yes,Yes
+Titan,Red,Yes,No,No
+Zephyr,Blue,No,Yes,No
+Onyx,Black,Yes,No,Yes
+Prism,Silver,No,Yes,Yes</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[4 marks]</span></div>
@@ -1856,9 +1961,13 @@ OutputCharacters(CharacterOptions)</pre>
     <textarea class="q-textarea" data-qid="9618_s26_43_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s26_43_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–16 • 25 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[3 marks]</span></div>
@@ -2016,9 +2125,13 @@ OutputArray()</pre>
     <textarea class="q-textarea" data-qid="9618_s25_41_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s25_41_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 20 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[2 marks]</span></div>
@@ -2102,7 +2215,7 @@ print(NextValue)</pre>
       <span class="q-src">9618_s25_41 • Q2 (May/June 2025 • P41)</span>
       <span class="q-topic">Files &amp; Exceptions</span>
       <span class="q-marks">[25 marks]</span>
-      <span class="q-file">📄 Blue.txt</span><span class="q-file">📄 Green.txt</span><span class="q-file">📄 Orange.txt</span><span class="q-file">📄 Pink.txt</span><span class="q-file">📄 Red.txt</span><span class="q-file">📄 TheData.txt</span><span class="q-file">📄 Yellow.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s25_41/Blue.txt" download="Blue.txt" title="Tải file dữ liệu Blue.txt (0 dòng)">⬇ Blue.txt (trống)</a><a class="q-file-dl" href="source_files/9618_s25_41/Green.txt" download="Green.txt" title="Tải file dữ liệu Green.txt (0 dòng)">⬇ Green.txt (trống)</a><a class="q-file-dl" href="source_files/9618_s25_41/Orange.txt" download="Orange.txt" title="Tải file dữ liệu Orange.txt (0 dòng)">⬇ Orange.txt (trống)</a><a class="q-file-dl" href="source_files/9618_s25_41/Pink.txt" download="Pink.txt" title="Tải file dữ liệu Pink.txt (0 dòng)">⬇ Pink.txt (trống)</a><a class="q-file-dl" href="source_files/9618_s25_41/Red.txt" download="Red.txt" title="Tải file dữ liệu Red.txt (0 dòng)">⬇ Red.txt (trống)</a><a class="q-file-dl" href="source_files/9618_s25_41/TheData.txt" download="TheData.txt" title="Tải file dữ liệu TheData.txt (72 dòng)">⬇ TheData.txt</a><a class="q-file-dl" href="source_files/9618_s25_41/Yellow.txt" download="Yellow.txt" title="Tải file dữ liệu Yellow.txt (0 dòng)">⬇ Yellow.txt (trống)</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_41.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
@@ -2179,9 +2292,28 @@ print(NextValue)</pre>
     <textarea class="q-textarea" data-qid="9618_s25_41_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s25_41_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (7)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–6 • 25 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="7"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Blue.txt • 0 dòng • 0 bytes</span><a class="q-file-dl" href="source_files/9618_s25_41/Blue.txt" download="Blue.txt">⬇ Tải Blue.txt</a></div><pre class="txt-pre">(File trống sẵn để chương trình Python của bạn ghi dữ liệu vào)</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Green.txt • 0 dòng • 0 bytes</span><a class="q-file-dl" href="source_files/9618_s25_41/Green.txt" download="Green.txt">⬇ Tải Green.txt</a></div><pre class="txt-pre">(File trống sẵn để chương trình Python của bạn ghi dữ liệu vào)</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Orange.txt • 0 dòng • 0 bytes</span><a class="q-file-dl" href="source_files/9618_s25_41/Orange.txt" download="Orange.txt">⬇ Tải Orange.txt</a></div><pre class="txt-pre">(File trống sẵn để chương trình Python của bạn ghi dữ liệu vào)</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Pink.txt • 0 dòng • 0 bytes</span><a class="q-file-dl" href="source_files/9618_s25_41/Pink.txt" download="Pink.txt">⬇ Tải Pink.txt</a></div><pre class="txt-pre">(File trống sẵn để chương trình Python của bạn ghi dữ liệu vào)</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Red.txt • 0 dòng • 0 bytes</span><a class="q-file-dl" href="source_files/9618_s25_41/Red.txt" download="Red.txt">⬇ Tải Red.txt</a></div><pre class="txt-pre">(File trống sẵn để chương trình Python của bạn ghi dữ liệu vào)</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 TheData.txt • 72 dòng • 616 bytes</span><a class="q-file-dl" href="source_files/9618_s25_41/TheData.txt" download="TheData.txt">⬇ Tải TheData.txt</a></div><pre class="txt-pre">10,red
+45,green
+63,blue
+60,orange
+72,yellow
+69,pink
+70,red
+33,green
+37,blue
+29,orange
+64,yellow
+19,pink
+73,red
+5,green
+87,blue
+... (còn nữa)</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Yellow.txt • 0 dòng • 0 bytes</span><a class="q-file-dl" href="source_files/9618_s25_41/Yellow.txt" download="Yellow.txt">⬇ Tải Yellow.txt</a></div><pre class="txt-pre">(File trống sẵn để chương trình Python của bạn ghi dữ liệu vào)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[7 marks]</span></div>
@@ -2383,9 +2515,13 @@ SplitData(DataFromFile)</pre>
     <textarea class="q-textarea" data-qid="9618_s25_41_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s25_41_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–12 • 30 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)(i)</span><span>[4 marks]</span></div>
@@ -2494,7 +2630,7 @@ OutputInOrder(MyTree.GetRootNode())</pre>
       <span class="q-src">9618_s25_42 • Q1 (May/June 2025 • P42)</span>
       <span class="q-topic">ADTs</span>
       <span class="q-marks">[27 marks]</span>
-      <span class="q-file">📄 SecondStack.txt</span><span class="q-file">📄 StackData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s25_42/SecondStack.txt" download="SecondStack.txt" title="Tải file dữ liệu SecondStack.txt (11 dòng)">⬇ SecondStack.txt</a><a class="q-file-dl" href="source_files/9618_s25_42/StackData.txt" download="StackData.txt" title="Tải file dữ liệu StackData.txt (7 dòng)">⬇ StackData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_42.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
@@ -2595,9 +2731,29 @@ OutputInOrder(MyTree.GetRootNode())</pre>
     <textarea class="q-textarea" data-qid="9618_s25_42_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s25_42_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (2)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 27 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="2"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 SecondStack.txt • 11 dòng • 22 bytes</span><a class="q-file-dl" href="source_files/9618_s25_42/SecondStack.txt" download="SecondStack.txt">⬇ Tải SecondStack.txt</a></div><pre class="txt-pre">4
++
+3
+*
+2
+-
+1
++
+2
+^
+2</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 StackData.txt • 7 dòng • 14 bytes</span><a class="q-file-dl" href="source_files/9618_s25_42/StackData.txt" download="StackData.txt">⬇ Tải StackData.txt</a></div><pre class="txt-pre">1
++
+2
+*
+3
++
+2</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[2 marks]</span></div>
@@ -2702,7 +2858,7 @@ print(ReturnValue)</pre>
       <span class="q-src">9618_s25_42 • Q2 (May/June 2025 • P42)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[22 marks]</span>
-      <span class="q-file">📄 HashData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s25_42/HashData.txt" download="HashData.txt" title="Tải file dữ liệu HashData.txt (120 dòng)">⬇ HashData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_42.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
@@ -2798,9 +2954,28 @@ print(ReturnValue)</pre>
     <textarea class="q-textarea" data-qid="9618_s25_42_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s25_42_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–9 • 22 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 HashData.txt • 120 dòng • 1309 bytes</span><a class="q-file-dl" href="source_files/9618_s25_42/HashData.txt" download="HashData.txt">⬇ Tải HashData.txt</a></div><pre class="txt-pre">646,12,568
+246,45,310
+846,19,402
+446,77,129
+522,77,590
+463,16,964
+629,98,567
+894,43,633
+117,1,418
+445,88,667
+456,60,555
+260,62,785
+466,21,825
+286,14,887
+420,52,656
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[2 marks]</span></div>
@@ -3028,9 +3203,13 @@ PrintSpare()</pre>
     <textarea class="q-textarea" data-qid="9618_s25_42_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s25_42_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–12 • 26 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)(i)</span><span>[4 marks]</span></div>
@@ -3118,7 +3297,7 @@ print(Animal3.Description())</pre>
       <span class="q-src">9618_s25_43 • Q1 (May/June 2025 • P43)</span>
       <span class="q-topic">ADTs</span>
       <span class="q-marks">[26 marks]</span>
-      <span class="q-file">📄 QueueData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s25_43/QueueData.txt" download="QueueData.txt" title="Tải file dữ liệu QueueData.txt (35 dòng)">⬇ QueueData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2025/9618_s25_qp_43.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
@@ -3185,9 +3364,28 @@ print(Animal3.Description())</pre>
     <textarea class="q-textarea" data-qid="9618_s25_43_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s25_43_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 26 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 QueueData.txt • 35 dòng • 100 bytes</span><a class="q-file-dl" href="source_files/9618_s25_43/QueueData.txt" download="QueueData.txt">⬇ Tải QueueData.txt</a></div><pre class="txt-pre">81
+52
+50
+42
+66
+38
+16
+89
+52
+90
+7
+53
+24
+11
+64
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[3 marks]</span></div>
@@ -3353,9 +3551,13 @@ print(&quot;The total is&quot;, Total)</pre>
     <textarea class="q-textarea" data-qid="9618_s25_43_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s25_43_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–7 • 20 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[1 marks]</span></div>
@@ -3560,9 +3762,13 @@ else:
     <textarea class="q-textarea" data-qid="9618_s25_43_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s25_43_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 7–12 • 29 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)(i)</span><span>[4 marks]</span></div>
@@ -3718,9 +3924,13 @@ ReturnValue2 = (CreateList.Traverse())</pre>
     <textarea class="q-textarea" data-qid="9618_w25_41_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w25_41_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 20 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[2 marks]</span></div>
@@ -3925,9 +4135,13 @@ TopOfStack = -1</pre>
     <textarea class="q-textarea" data-qid="9618_w25_41_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w25_41_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–9 • 30 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[4 marks]</span></div>
@@ -4023,7 +4237,7 @@ print(NorthStation.GetTrains())</pre>
       <span class="q-src">9618_w25_41 • Q3 (October/November 2025 • P41)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[25 marks]</span>
-      <span class="q-file">📄 HashTableData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w25_41/HashTableData.txt" download="HashTableData.txt" title="Tải file dữ liệu HashTableData.txt (200 dòng)">⬇ HashTableData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_41.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
@@ -4130,9 +4344,28 @@ print(NorthStation.GetTrains())</pre>
     <textarea class="q-textarea" data-qid="9618_w25_41_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w25_41_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–12 • 25 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 HashTableData.txt • 200 dòng • 2734 bytes</span><a class="q-file-dl" href="source_files/9618_w25_41/HashTableData.txt" download="HashTableData.txt">⬇ Tải HashTableData.txt</a></div><pre class="txt-pre">528,permission
+787,algorithm
+320,compiler
+445,database
+499,encryption
+286,function
+985,hardware
+822,interface
+359,protocol
+840,register
+438,semaphore
+572,topology
+463,variable
+767,abstract
+773,boolean
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[2 marks]</span></div>
@@ -4311,9 +4544,13 @@ for x in range(5):
     <textarea class="q-textarea" data-qid="9618_w25_42_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w25_42_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 28 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)(i)</span><span>[4 marks]</span></div>
@@ -4497,9 +4734,13 @@ print(SecondBird.GetSpecies(), &quot;is currently at&quot;, SecondBird.GetPositi
     <textarea class="q-textarea" data-qid="9618_w25_42_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w25_42_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–10 • 26 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[3 marks]</span></div>
@@ -4580,7 +4821,7 @@ else:
       <span class="q-src">9618_w25_42 • Q3 (October/November 2025 • P42)</span>
       <span class="q-topic">ADTs</span>
       <span class="q-marks">[21 marks]</span>
-      <span class="q-file">📄 Tree.txt</span><span class="q-file">📄 TreeData.txt</span>
+      <span class="q-file-out" title="File đầu ra do code Python của bạn tự tạo khi chạy">📤 Output: Tree.txt</span><a class="q-file-dl" href="source_files/9618_w25_42/TreeData.txt" download="TreeData.txt" title="Tải file dữ liệu TreeData.txt (50 dòng)">⬇ TreeData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_42.pdf#page=10" target="_blank">📄 QP PDF (p.10)</a>
@@ -4658,9 +4899,28 @@ else:
     <textarea class="q-textarea" data-qid="9618_w25_42_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w25_42_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (2)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–12 • 21 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="2"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📤 Tree.txt — File Output (tự tạo khi chạy code Python)</span></div></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 TreeData.txt • 50 dòng • 173 bytes</span><a class="q-file-dl" href="source_files/9618_w25_42/TreeData.txt" download="TreeData.txt">⬇ Tải TreeData.txt</a></div><pre class="txt-pre">125
+135
+140
+195
+7
+133
+151
+187
+137
+138
+178
+128
+108
+104
+61
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[3 marks]</span></div>
@@ -4921,9 +5181,13 @@ str(TreeArray[x][2]) + &quot;\n&quot;
     <textarea class="q-textarea" data-qid="9618_w25_43_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w25_43_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–9 • 31 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)(i)</span><span>[5 marks]</span></div>
@@ -5034,7 +5298,7 @@ str(GuessObject.GetValue()))</pre>
       <span class="q-src">9618_w25_43 • Q2 (October/November 2025 • P43)</span>
       <span class="q-topic">ADTs</span>
       <span class="q-marks">[24 marks]</span>
-      <span class="q-file">📄 BinaryData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w25_43/BinaryData.txt" download="BinaryData.txt" title="Tải file dữ liệu BinaryData.txt (42 dòng)">⬇ BinaryData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2025/9618_w25_qp_43.pdf#page=9" target="_blank">📄 QP PDF (p.9)</a>
@@ -5122,9 +5386,28 @@ str(GuessObject.GetValue()))</pre>
     <textarea class="q-textarea" data-qid="9618_w25_43_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w25_43_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 9–12 • 24 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 BinaryData.txt • 42 dòng • 84 bytes</span><a class="q-file-dl" href="source_files/9618_w25_43/BinaryData.txt" download="BinaryData.txt">⬇ Tải BinaryData.txt</a></div><pre class="txt-pre">1
+1
+0
+0
+0
+1
+0
+1
+1
+1
+1
+0
+0
+1
+1
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[2 marks]</span></div>
@@ -5301,9 +5584,13 @@ print(NewString)</pre>
     <textarea class="q-textarea" data-qid="9618_w25_43_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w25_43_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 20 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)(i)</span><span>[6 marks]</span></div>
@@ -5469,9 +5756,13 @@ for x in range(4):
     <textarea class="q-textarea" data-qid="9618_s24_41_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s24_41_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 27 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[1 marks]</span></div>
@@ -5564,7 +5855,7 @@ print(BinarySearch(Search))</pre>
       <span class="q-src">9618_s24_41 • Q2 (May/June 2024 • P41)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[31 marks]</span>
-      <span class="q-file">📄 Trees.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s24_41/Trees.txt" download="Trees.txt" title="Tải file dữ liệu Trees.txt (9 dòng)">⬇ Trees.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_41.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
@@ -5697,9 +5988,21 @@ print(BinarySearch(Search))</pre>
     <textarea class="q-textarea" data-qid="9618_s24_41_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s24_41_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–11 • 31 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Trees.txt • 9 dòng • 193 bytes</span><a class="q-file-dl" href="source_files/9618_s24_41/Trees.txt" download="Trees.txt">⬇ Tải Trees.txt</a></div><pre class="txt-pre">Beech,30,400,200,No
+Oak,25,600,350,No
+Scots Pine,35,500,250,Yes
+Silver Birch,45,350,150,No
+Holly,20,300,180,Yes
+Maple,40,420,220,No
+Cypress,50,480,140,Yes
+Rowan,35,320,160,No
+Yew,15,280,210,Yes</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[4 marks]</span></div>
@@ -5905,9 +6208,13 @@ Item.GetEvergreen():
     <textarea class="q-textarea" data-qid="9618_s24_41_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s24_41_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–16 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[1 marks]</span></div>
@@ -6001,7 +6308,7 @@ else:
       <span class="q-src">9618_s24_42 • Q1 (May/June 2024 • P42)</span>
       <span class="q-topic">Files &amp; Exceptions</span>
       <span class="q-marks">[22 marks]</span>
-      <span class="q-file">📄 Easy.txt</span><span class="q-file">📄 Hard.txt</span><span class="q-file">📄 Medium.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s24_42/Easy.txt" download="Easy.txt" title="Tải file dữ liệu Easy.txt (15 dòng)">⬇ Easy.txt</a><a class="q-file-dl" href="source_files/9618_s24_42/Hard.txt" download="Hard.txt" title="Tải file dữ liệu Hard.txt (22 dòng)">⬇ Hard.txt</a><a class="q-file-dl" href="source_files/9618_s24_42/Medium.txt" download="Medium.txt" title="Tải file dữ liệu Medium.txt (17 dòng)">⬇ Medium.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_42.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
@@ -6083,9 +6390,57 @@ else:
     <textarea class="q-textarea" data-qid="9618_s24_42_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s24_42_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (3)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 22 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="3"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Easy.txt • 15 dòng • 66 bytes</span><a class="q-file-dl" href="source_files/9618_s24_42/Easy.txt" download="Easy.txt">⬇ Tải Easy.txt</a></div><pre class="txt-pre">house
+hoe
+hoes
+hos
+hose
+hue
+hues
+ohs
+ose
+she
+sho
+shoe
+sou
+sue
+use</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Hard.txt • 22 dòng • 114 bytes</span><a class="q-file-dl" href="source_files/9618_s24_42/Hard.txt" download="Hard.txt">⬇ Tải Hard.txt</a></div><pre class="txt-pre">computer
+come
+cop
+cope
+core
+court
+crop
+cup
+cute
+more
+mope
+out
+poem
+poet
+port
+... (còn nữa)</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Medium.txt • 17 dòng • 83 bytes</span><a class="q-file-dl" href="source_files/9618_s24_42/Medium.txt" download="Medium.txt">⬇ Tải Medium.txt</a></div><pre class="txt-pre">garden
+age
+aged
+and
+are
+danger
+dare
+darn
+dear
+ear
+earn
+end
+era
+near
+range
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[6 marks]</span></div>
@@ -6325,9 +6680,13 @@ if Correct &lt; 100:
     <textarea class="q-textarea" data-qid="9618_s24_42_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s24_42_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–10 • 30 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[4 marks]</span></div>
@@ -6553,9 +6912,13 @@ TheTree.OutputTree()</pre>
     <textarea class="q-textarea" data-qid="9618_s24_42_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s24_42_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–16 • 23 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[1 marks]</span></div>
@@ -6761,9 +7124,13 @@ else:
     <textarea class="q-textarea" data-qid="9618_s24_43_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s24_43_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 27 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[1 marks]</span></div>
@@ -6856,7 +7223,7 @@ print(BinarySearch(Search))</pre>
       <span class="q-src">9618_s24_43 • Q2 (May/June 2024 • P43)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[31 marks]</span>
-      <span class="q-file">📄 Trees.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s24_43/Trees.txt" download="Trees.txt" title="Tải file dữ liệu Trees.txt (9 dòng)">⬇ Trees.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2024/9618_s24_qp_43.pdf#page=6" target="_blank">📄 QP PDF (p.6)</a>
@@ -6989,9 +7356,21 @@ print(BinarySearch(Search))</pre>
     <textarea class="q-textarea" data-qid="9618_s24_43_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s24_43_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–11 • 31 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Trees.txt • 9 dòng • 193 bytes</span><a class="q-file-dl" href="source_files/9618_s24_43/Trees.txt" download="Trees.txt">⬇ Tải Trees.txt</a></div><pre class="txt-pre">Beech,30,400,200,No
+Oak,25,600,350,No
+Scots Pine,35,500,250,Yes
+Silver Birch,45,350,150,No
+Holly,20,300,180,Yes
+Maple,40,420,220,No
+Cypress,50,480,140,Yes
+Rowan,35,320,160,No
+Yew,15,280,210,Yes</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[4 marks]</span></div>
@@ -7197,9 +7576,13 @@ Item.GetEvergreen():
     <textarea class="q-textarea" data-qid="9618_s24_43_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s24_43_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 11–16 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[1 marks]</span></div>
@@ -7293,7 +7676,7 @@ else:
       <span class="q-src">9618_w24_41 • Q1 (October/November 2024 • P41)</span>
       <span class="q-topic">Files &amp; Exceptions</span>
       <span class="q-marks">[22 marks]</span>
-      <span class="q-file">📄 Data.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w24_41/Data.txt" download="Data.txt" title="Tải file dữ liệu Data.txt (45 dòng)">⬇ Data.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_41.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
@@ -7373,9 +7756,28 @@ else:
     <textarea class="q-textarea" data-qid="9618_w24_41_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w24_41_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 22 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Data.txt • 45 dòng • 274 bytes</span><a class="q-file-dl" href="source_files/9618_w24_41/Data.txt" download="Data.txt">⬇ Tải Data.txt</a></div><pre class="txt-pre">red
+blue
+green
+yellow
+orange
+purple
+pink
+black
+white
+silver
+gold
+brown
+grey
+crimson
+indigo
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[6 marks]</span></div>
@@ -7616,9 +8018,13 @@ print(FormatArray(BubbleSorted))</pre>
     <textarea class="q-textarea" data-qid="9618_w24_41_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w24_41_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–12 • 34 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[4 marks]</span></div>
@@ -7838,9 +8244,13 @@ print(Horses[Winner].GetName(), &quot; has the highest average chance of success
     <textarea class="q-textarea" data-qid="9618_w24_41_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w24_41_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 19 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[2 marks]</span></div>
@@ -8099,9 +8509,13 @@ OutputLinkedList()</pre>
     <textarea class="q-textarea" data-qid="9618_w24_42_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w24_42_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–8 • 29 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)(i)</span><span>[4 marks]</span></div>
@@ -8321,9 +8735,13 @@ else:
     <textarea class="q-textarea" data-qid="9618_w24_42_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w24_42_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 29 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[3 marks]</span></div>
@@ -8434,7 +8852,7 @@ print(ReturnAllData(TheQueue))</pre>
       <span class="q-src">9618_w24_42 • Q3 (October/November 2024 • P42)</span>
       <span class="q-topic">Files &amp; Exceptions</span>
       <span class="q-marks">[17 marks]</span>
-      <span class="q-file">📄 HighScoreTable.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w24_42/HighScoreTable.txt" download="HighScoreTable.txt" title="Tải file dữ liệu HighScoreTable.txt (21 dòng)">⬇ HighScoreTable.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_42.pdf#page=12" target="_blank">📄 QP PDF (p.12)</a>
@@ -8517,9 +8935,28 @@ print(ReturnAllData(TheQueue))</pre>
     <textarea class="q-textarea" data-qid="9618_w24_42_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w24_42_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 17 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 HighScoreTable.txt • 21 dòng • 70 bytes</span><a class="q-file-dl" href="source_files/9618_w24_42/HighScoreTable.txt" download="HighScoreTable.txt">⬇ Tải HighScoreTable.txt</a></div><pre class="txt-pre">GHEH
+3
+10
+RERR
+4
+19
+GFED
+5
+25
+PPTR
+3
+15
+HJKM
+4
+21
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[2 marks]</span></div>
@@ -8593,7 +9030,7 @@ OutputHighScores(HighScores)</pre>
       <span class="q-src">9618_w24_43 • Q1 (October/November 2024 • P43)</span>
       <span class="q-topic">Files &amp; Exceptions</span>
       <span class="q-marks">[22 marks]</span>
-      <span class="q-file">📄 Data.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w24_43/Data.txt" download="Data.txt" title="Tải file dữ liệu Data.txt (45 dòng)">⬇ Data.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2024/9618_w24_qp_43.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
@@ -8673,9 +9110,28 @@ OutputHighScores(HighScores)</pre>
     <textarea class="q-textarea" data-qid="9618_w24_43_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w24_43_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 22 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Data.txt • 45 dòng • 274 bytes</span><a class="q-file-dl" href="source_files/9618_w24_43/Data.txt" download="Data.txt">⬇ Tải Data.txt</a></div><pre class="txt-pre">red
+blue
+green
+yellow
+orange
+purple
+pink
+black
+white
+silver
+gold
+brown
+grey
+crimson
+indigo
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[6 marks]</span></div>
@@ -8916,9 +9372,13 @@ print(FormatArray(BubbleSorted))</pre>
     <textarea class="q-textarea" data-qid="9618_w24_43_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w24_43_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–12 • 34 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[4 marks]</span></div>
@@ -9138,9 +9598,13 @@ print(Horses[Winner].GetName(), &quot; has the highest average chance of success
     <textarea class="q-textarea" data-qid="9618_w24_43_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w24_43_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 12–16 • 19 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[2 marks]</span></div>
@@ -9246,7 +9710,7 @@ OutputLinkedList()</pre>
       <span class="q-src">9618_s23_41 • Q1 (May/June 2023 • P41)</span>
       <span class="q-topic">Files &amp; Exceptions</span>
       <span class="q-marks">[18 marks]</span>
-      <span class="q-file">📄 Data.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s23_41/Data.txt" download="Data.txt" title="Tải file dữ liệu Data.txt (25 dòng)">⬇ Data.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_41.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
@@ -9310,9 +9774,28 @@ OutputLinkedList()</pre>
     <textarea class="q-textarea" data-qid="9618_s23_41_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s23_41_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 18 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Data.txt • 25 dòng • 70 bytes</span><a class="q-file-dl" href="source_files/9618_s23_41/Data.txt" download="Data.txt">⬇ Tải Data.txt</a></div><pre class="txt-pre">10
+4
+5
+13
+25
+13
+42
+7
+19
+13
+88
+5
+31
+64
+10
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)(i)</span><span>[1 marks]</span></div>
@@ -9499,9 +9982,13 @@ print(&quot;The number&quot;, DataToFind, &quot;is found&quot;, NumberTimes, &qu
     <textarea class="q-textarea" data-qid="9618_s23_41_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s23_41_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 32 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[5 marks]</span></div>
@@ -9613,7 +10100,7 @@ Heli1.OutputCurrentPosition()</pre>
       <span class="q-src">9618_s23_41 • Q3 (May/June 2023 • P41)</span>
       <span class="q-topic">ADTs</span>
       <span class="q-marks">[25 marks]</span>
-      <span class="q-file">📄 AnimalData.txt</span><span class="q-file">📄 ColourData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s23_41/AnimalData.txt" download="AnimalData.txt" title="Tải file dữ liệu AnimalData.txt (10 dòng)">⬇ AnimalData.txt</a><a class="q-file-dl" href="source_files/9618_s23_41/ColourData.txt" download="ColourData.txt" title="Tải file dữ liệu ColourData.txt (10 dòng)">⬇ ColourData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_41.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
@@ -9715,9 +10202,31 @@ Heli1.OutputCurrentPosition()</pre>
     <textarea class="q-textarea" data-qid="9618_s23_41_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s23_41_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (2)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 25 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="2"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 AnimalData.txt • 10 dòng • 73 bytes</span><a class="q-file-dl" href="source_files/9618_s23_41/AnimalData.txt" download="AnimalData.txt">⬇ Tải AnimalData.txt</a></div><pre class="txt-pre">giraffe
+elephant
+tiger
+penguin
+dolphin
+kangaroo
+cheetah
+zebra
+lion
+horse</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 ColourData.txt • 10 dòng • 59 bytes</span><a class="q-file-dl" href="source_files/9618_s23_41/ColourData.txt" download="ColourData.txt">⬇ Tải ColourData.txt</a></div><pre class="txt-pre">red
+blue
+green
+yellow
+orange
+white
+brown
+grey
+purple
+black</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[3 marks]</span></div>
@@ -9920,9 +10429,13 @@ OutputItem()</pre>
     <textarea class="q-textarea" data-qid="9618_s23_42_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s23_42_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–5 • 14 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[2 marks]</span></div>
@@ -10061,9 +10574,13 @@ for X in range(0, 10):
     <textarea class="q-textarea" data-qid="9618_s23_42_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s23_42_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–8 • 28 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[2 marks]</span></div>
@@ -10165,7 +10682,7 @@ for x in range(0, 5):
       <span class="q-src">9618_s23_42 • Q3 (May/June 2023 • P42)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[33 marks]</span>
-      <span class="q-file">📄 Employees.txt</span><span class="q-file">📄 HoursWeek1.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s23_42/Employees.txt" download="Employees.txt" title="Tải file dữ liệu Employees.txt (27 dòng)">⬇ Employees.txt</a><a class="q-file-dl" href="source_files/9618_s23_42/HoursWeek1.txt" download="HoursWeek1.txt" title="Tải file dữ liệu HoursWeek1.txt (16 dòng)">⬇ HoursWeek1.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_42.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
@@ -10301,9 +10818,43 @@ for x in range(0, 5):
     <textarea class="q-textarea" data-qid="9618_s23_42_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s23_42_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (2)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 33 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="2"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Employees.txt • 27 dòng • 242 bytes</span><a class="q-file-dl" href="source_files/9618_s23_42/Employees.txt" download="Employees.txt">⬇ Tải Employees.txt</a></div><pre class="txt-pre">15.22
+12452
+Junior Developer
+18.50
+21548
+Senior Developer
+22.50
+02586
+5.25
+Interface Manager
+16.75
+34109
+QA Analyst
+28.00
+45821
+... (còn nữa)</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 HoursWeek1.txt • 16 dòng • 88 bytes</span><a class="q-file-dl" href="source_files/9618_s23_42/HoursWeek1.txt" download="HoursWeek1.txt">⬇ Tải HoursWeek1.txt</a></div><pre class="txt-pre">21548
+50.0
+12452
+38.5
+02586
+42.0
+34109
+37.5
+45821
+45.0
+51234
+40.0
+67902
+41.5
+78315
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)(i)</span><span>[— marks]</span></div>
@@ -10420,7 +10971,7 @@ for(Y in range(0, 8):
       <span class="q-src">9618_s23_43 • Q1 (May/June 2023 • P43)</span>
       <span class="q-topic">Files &amp; Exceptions</span>
       <span class="q-marks">[18 marks]</span>
-      <span class="q-file">📄 Data.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s23_43/Data.txt" download="Data.txt" title="Tải file dữ liệu Data.txt (25 dòng)">⬇ Data.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_43.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
@@ -10484,9 +11035,28 @@ for(Y in range(0, 8):
     <textarea class="q-textarea" data-qid="9618_s23_43_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s23_43_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 18 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Data.txt • 25 dòng • 70 bytes</span><a class="q-file-dl" href="source_files/9618_s23_43/Data.txt" download="Data.txt">⬇ Tải Data.txt</a></div><pre class="txt-pre">10
+4
+5
+13
+25
+13
+42
+7
+19
+13
+88
+5
+31
+64
+10
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)(i)</span><span>[1 marks]</span></div>
@@ -10673,9 +11243,13 @@ print(&quot;The number&quot;, DataToFind, &quot;is found&quot;, NumberTimes, &qu
     <textarea class="q-textarea" data-qid="9618_s23_43_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s23_43_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 32 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[5 marks]</span></div>
@@ -10787,7 +11361,7 @@ Heli1.OutputCurrentPosition()</pre>
       <span class="q-src">9618_s23_43 • Q3 (May/June 2023 • P43)</span>
       <span class="q-topic">ADTs</span>
       <span class="q-marks">[25 marks]</span>
-      <span class="q-file">📄 AnimalData.txt</span><span class="q-file">📄 ColourData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s23_43/AnimalData.txt" download="AnimalData.txt" title="Tải file dữ liệu AnimalData.txt (10 dòng)">⬇ AnimalData.txt</a><a class="q-file-dl" href="source_files/9618_s23_43/ColourData.txt" download="ColourData.txt" title="Tải file dữ liệu ColourData.txt (10 dòng)">⬇ ColourData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2023/9618_s23_qp_43.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
@@ -10889,9 +11463,31 @@ Heli1.OutputCurrentPosition()</pre>
     <textarea class="q-textarea" data-qid="9618_s23_43_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s23_43_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (2)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 25 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="2"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 AnimalData.txt • 10 dòng • 73 bytes</span><a class="q-file-dl" href="source_files/9618_s23_43/AnimalData.txt" download="AnimalData.txt">⬇ Tải AnimalData.txt</a></div><pre class="txt-pre">giraffe
+elephant
+tiger
+penguin
+dolphin
+kangaroo
+cheetah
+zebra
+lion
+horse</pre></div><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 ColourData.txt • 10 dòng • 59 bytes</span><a class="q-file-dl" href="source_files/9618_s23_43/ColourData.txt" download="ColourData.txt">⬇ Tải ColourData.txt</a></div><pre class="txt-pre">red
+blue
+green
+yellow
+orange
+white
+brown
+grey
+purple
+black</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[3 marks]</span></div>
@@ -11094,9 +11690,13 @@ OutputItem()</pre>
     <textarea class="q-textarea" data-qid="9618_w23_41_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w23_41_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)(i)</span><span>[5 marks]</span></div>
@@ -11153,7 +11753,7 @@ FirstCharacter == &#x27;u&#x27;:
       <span class="q-src">9618_w23_41 • Q2 (October/November 2023 • P41)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[29 marks]</span>
-      <span class="q-file">📄 QueueData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w23_41/QueueData.txt" download="QueueData.txt" title="Tải file dữ liệu QueueData.txt (35 dòng)">⬇ QueueData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_41.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
@@ -11274,9 +11874,28 @@ FirstCharacter == &#x27;u&#x27;:
     <textarea class="q-textarea" data-qid="9618_w23_41_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w23_41_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 29 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 QueueData.txt • 35 dòng • 175 bytes</span><a class="q-file-dl" href="source_files/9618_w23_41/QueueData.txt" download="QueueData.txt">⬇ Tải QueueData.txt</a></div><pre class="txt-pre">1234
+5678
+9012
+1234
+3456
+7890
+5678
+1234
+2345
+6789
+9012
+1122
+3456
+1234
+4455
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[2 marks]</span></div>
@@ -11525,9 +12144,13 @@ while HeadPointer != TailPointer:
     <textarea class="q-textarea" data-qid="9618_w23_41_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w23_41_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 30 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)(i)</span><span>[4 marks]</span></div>
@@ -11638,7 +12261,7 @@ print(&quot;Karla&#x27;s new position is X =&quot;, Karla.GetXPosition(), &quot;
       <span class="q-src">9618_w23_42 • Q1 (October/November 2023 • P42)</span>
       <span class="q-topic">ADTs</span>
       <span class="q-marks">[27 marks]</span>
-      <span class="q-file">📄 StackData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w23_42/StackData.txt" download="StackData.txt" title="Tải file dữ liệu StackData.txt (100 dòng)">⬇ StackData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_42.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
@@ -11725,9 +12348,28 @@ print(&quot;Karla&#x27;s new position is X =&quot;, Karla.GetXPosition(), &quot;
     <textarea class="q-textarea" data-qid="9618_w23_42_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w23_42_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 27 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 StackData.txt • 100 dòng • 200 bytes</span><a class="q-file-dl" href="source_files/9618_w23_42/StackData.txt" download="StackData.txt">⬇ Tải StackData.txt</a></div><pre class="txt-pre">n
+x
+q
+z
+m
+q
+m
+n
+l
+c
+r
+y
+a
+z
+a
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)(i)</span><span>[2 marks]</span></div>
@@ -11926,9 +12568,13 @@ print(Letters)</pre>
     <textarea class="q-textarea" data-qid="9618_w23_42_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w23_42_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–10 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[5 marks]</span></div>
@@ -12104,9 +12750,13 @@ print(Letters)</pre>
     <textarea class="q-textarea" data-qid="9618_w23_42_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w23_42_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 10–16 • 31 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)(i)</span><span>[5 marks]</span></div>
@@ -12278,9 +12928,13 @@ FirstMagic.GetIntelligence())</pre>
     <textarea class="q-textarea" data-qid="9618_w23_43_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w23_43_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 16 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)(i)</span><span>[5 marks]</span></div>
@@ -12337,7 +12991,7 @@ FirstCharacter == &#x27;u&#x27;:
       <span class="q-src">9618_w23_43 • Q2 (October/November 2023 • P43)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[29 marks]</span>
-      <span class="q-file">📄 QueueData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w23_43/QueueData.txt" download="QueueData.txt" title="Tải file dữ liệu QueueData.txt (35 dòng)">⬇ QueueData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2023/9618_w23_qp_43.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
@@ -12458,9 +13112,28 @@ FirstCharacter == &#x27;u&#x27;:
     <textarea class="q-textarea" data-qid="9618_w23_43_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w23_43_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 29 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 QueueData.txt • 35 dòng • 175 bytes</span><a class="q-file-dl" href="source_files/9618_w23_43/QueueData.txt" download="QueueData.txt">⬇ Tải QueueData.txt</a></div><pre class="txt-pre">1234
+5678
+9012
+1234
+3456
+7890
+5678
+1234
+2345
+6789
+9012
+1122
+3456
+1234
+4455
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[2 marks]</span></div>
@@ -12709,9 +13382,13 @@ while HeadPointer != TailPointer:
     <textarea class="q-textarea" data-qid="9618_w23_43_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w23_43_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 30 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)(i)</span><span>[4 marks]</span></div>
@@ -12822,7 +13499,7 @@ print(&quot;Karla&#x27;s new position is X =&quot;, Karla.GetXPosition(), &quot;
       <span class="q-src">9618_w22_41 • Q1 (October/November 2022 • P41)</span>
       <span class="q-topic">Files &amp; Exceptions</span>
       <span class="q-marks">[23 marks]</span>
-      <span class="q-file">📄 IntegerData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w22_41/IntegerData.txt" download="IntegerData.txt" title="Tải file dữ liệu IntegerData.txt (100 dòng)">⬇ IntegerData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_41.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
@@ -12871,9 +13548,28 @@ print(&quot;Karla&#x27;s new position is X =&quot;, Karla.GetXPosition(), &quot;
     <textarea class="q-textarea" data-qid="9618_w22_41_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w22_41_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 23 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 IntegerData.txt • 100 dòng • 297 bytes</span><a class="q-file-dl" href="source_files/9618_w22_41/IntegerData.txt" download="IntegerData.txt">⬇ Tải IntegerData.txt</a></div><pre class="txt-pre">37
+81
+70
+29
+32
+81
+75
+12
+62
+43
+24
+20
+86
+13
+33
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[2 marks]</span></div>
@@ -13061,9 +13757,13 @@ print(DataArray)</pre>
     <textarea class="q-textarea" data-qid="9618_w22_41_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w22_41_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 31 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[5 marks]</span></div>
@@ -13279,9 +13979,13 @@ else:
     <textarea class="q-textarea" data-qid="9618_w22_41_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w22_41_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 21 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[3 marks]</span></div>
@@ -13427,9 +14131,13 @@ PostOrder(ArrayNodes[RootPointer])</pre>
     <textarea class="q-textarea" data-qid="9618_w22_42_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w22_42_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–5 • 23 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[3 marks]</span></div>
@@ -13514,7 +14222,7 @@ PrintArray()</pre>
       <span class="q-src">9618_w22_42 • Q2 (October/November 2022 • P42)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[31 marks]</span>
-      <span class="q-file">📄 Characters.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w22_42/Characters.txt" download="Characters.txt" title="Tải file dữ liệu Characters.txt (30 dòng)">⬇ Characters.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_42.pdf#page=5" target="_blank">📄 QP PDF (p.5)</a>
@@ -13612,9 +14320,28 @@ PrintArray()</pre>
     <textarea class="q-textarea" data-qid="9618_w22_42_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w22_42_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 5–8 • 31 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Characters.txt • 30 dòng • 110 bytes</span><a class="q-file-dl" href="source_files/9618_w22_42/Characters.txt" download="Characters.txt">⬇ Tải Characters.txt</a></div><pre class="txt-pre">Amal
+0
+2
+Thomas
+12
+45
+Qui
+82
+0
+Tariq
+35
+18
+Xander
+64
+71
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[4 marks]</span></div>
@@ -13775,9 +14502,13 @@ str(Characters[Position].GetY()))</pre>
     <textarea class="q-textarea" data-qid="9618_w22_42_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w22_42_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 21 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[3 marks]</span></div>
@@ -13838,7 +14569,7 @@ else:
       <span class="q-src">9618_w22_43 • Q1 (October/November 2022 • P43)</span>
       <span class="q-topic">Files &amp; Exceptions</span>
       <span class="q-marks">[23 marks]</span>
-      <span class="q-file">📄 IntegerData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w22_43/IntegerData.txt" download="IntegerData.txt" title="Tải file dữ liệu IntegerData.txt (100 dòng)">⬇ IntegerData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2022/9618_w22_qp_43.pdf#page=2" target="_blank">📄 QP PDF (p.2)</a>
@@ -13887,9 +14618,28 @@ else:
     <textarea class="q-textarea" data-qid="9618_w22_43_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w22_43_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 23 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 IntegerData.txt • 100 dòng • 297 bytes</span><a class="q-file-dl" href="source_files/9618_w22_43/IntegerData.txt" download="IntegerData.txt">⬇ Tải IntegerData.txt</a></div><pre class="txt-pre">37
+81
+70
+29
+32
+81
+75
+12
+62
+43
+24
+20
+86
+13
+33
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[2 marks]</span></div>
@@ -14077,9 +14827,13 @@ print(DataArray)</pre>
     <textarea class="q-textarea" data-qid="9618_w22_43_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w22_43_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 31 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)(i)</span><span>[5 marks]</span></div>
@@ -14295,9 +15049,13 @@ else:
     <textarea class="q-textarea" data-qid="9618_w22_43_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w22_43_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 21 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[3 marks]</span></div>
@@ -14439,9 +15197,13 @@ PostOrder(ArrayNodes[RootPointer])</pre>
     <textarea class="q-textarea" data-qid="9618_s21_41_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s21_41_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 24 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[2 marks]</span></div>
@@ -14580,9 +15342,13 @@ outputNodes(linkedList, startPointer)</pre>
     <textarea class="q-textarea" data-qid="9618_s21_41_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s21_41_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 20 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[2 marks]</span></div>
@@ -14633,7 +15399,7 @@ else:
       <span class="q-src">9618_s21_41 • Q3 (May/June 2021 • P41)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[31 marks]</span>
-      <span class="q-file">📄 TreasureChestData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s21_41/TreasureChestData.txt" download="TreasureChestData.txt" title="Tải file dữ liệu TreasureChestData.txt (15 dòng)">⬇ TreasureChestData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_41.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
@@ -14740,9 +15506,27 @@ else:
     <textarea class="q-textarea" data-qid="9618_s21_41_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s21_41_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 31 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 TreasureChestData.txt • 15 dòng • 57 bytes</span><a class="q-file-dl" href="source_files/9618_s21_41/TreasureChestData.txt" download="TreasureChestData.txt">⬇ Tải TreasureChestData.txt</a></div><pre class="txt-pre">2*2
+4
+10
+12+15
+27
+15
+100-37
+63
+20
+9*6
+54
+25
+144/12
+12
+30</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[5 marks]</span></div>
@@ -14906,9 +15690,13 @@ if choice &gt; 0 and choice &lt; 6:
     <textarea class="q-textarea" data-qid="9618_s21_42_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s21_42_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 24 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[2 marks]</span></div>
@@ -15047,9 +15835,13 @@ outputNodes(linkedList, startPointer)</pre>
     <textarea class="q-textarea" data-qid="9618_s21_42_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s21_42_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 20 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[2 marks]</span></div>
@@ -15100,7 +15892,7 @@ else:
       <span class="q-src">9618_s21_42 • Q3 (May/June 2021 • P42)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[31 marks]</span>
-      <span class="q-file">📄 TreasureChestData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s21_42/TreasureChestData.txt" download="TreasureChestData.txt" title="Tải file dữ liệu TreasureChestData.txt (15 dòng)">⬇ TreasureChestData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_42.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
@@ -15207,9 +15999,27 @@ else:
     <textarea class="q-textarea" data-qid="9618_s21_42_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s21_42_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 31 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 TreasureChestData.txt • 15 dòng • 57 bytes</span><a class="q-file-dl" href="source_files/9618_s21_42/TreasureChestData.txt" download="TreasureChestData.txt">⬇ Tải TreasureChestData.txt</a></div><pre class="txt-pre">2*2
+4
+10
+12+15
+27
+15
+100-37
+63
+20
+9*6
+54
+25
+144/12
+12
+30</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[5 marks]</span></div>
@@ -15373,9 +16183,13 @@ if choice &gt; 0 and choice &lt; 6:
     <textarea class="q-textarea" data-qid="9618_s21_43_Q1" placeholder="# Viết lời giải Python 3 cho 9618_s21_43_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–6 • 24 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[2 marks]</span></div>
@@ -15514,9 +16328,13 @@ outputNodes(linkedList, startPointer)</pre>
     <textarea class="q-textarea" data-qid="9618_s21_43_Q2" placeholder="# Viết lời giải Python 3 cho 9618_s21_43_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 6–8 • 20 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[2 marks]</span></div>
@@ -15567,7 +16385,7 @@ else:
       <span class="q-src">9618_s21_43 • Q3 (May/June 2021 • P43)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[31 marks]</span>
-      <span class="q-file">📄 TreasureChestData.txt</span>
+      <a class="q-file-dl" href="source_files/9618_s21_43/TreasureChestData.txt" download="TreasureChestData.txt" title="Tải file dữ liệu TreasureChestData.txt (15 dòng)">⬇ TreasureChestData.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2021/9618_s21_qp_43.pdf#page=8" target="_blank">📄 QP PDF (p.8)</a>
@@ -15674,9 +16492,27 @@ else:
     <textarea class="q-textarea" data-qid="9618_s21_43_Q3" placeholder="# Viết lời giải Python 3 cho 9618_s21_43_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 31 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 TreasureChestData.txt • 15 dòng • 57 bytes</span><a class="q-file-dl" href="source_files/9618_s21_43/TreasureChestData.txt" download="TreasureChestData.txt">⬇ Tải TreasureChestData.txt</a></div><pre class="txt-pre">2*2
+4
+10
+12+15
+27
+15
+100-37
+63
+20
+9*6
+54
+25
+144/12
+12
+30</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[5 marks]</span></div>
@@ -15830,9 +16666,13 @@ if choice &gt; 0 and choice &lt; 6:
     <textarea class="q-textarea" data-qid="9618_w21_41_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w21_41_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[3 marks]</span></div>
@@ -15900,7 +16740,7 @@ print(str(IterativeUnknown(15, 10)))</pre>
       <span class="q-src">9618_w21_41 • Q2 (October/November 2021 • P41)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[30 marks]</span>
-      <span class="q-file">📄 Pictures.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w21_41/Pictures.txt" download="Pictures.txt" title="Tải file dữ liệu Pictures.txt (64 dòng)">⬇ Pictures.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_41.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
@@ -15998,9 +16838,28 @@ print(str(IterativeUnknown(15, 10)))</pre>
     <textarea class="q-textarea" data-qid="9618_w21_41_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w21_41_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 30 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Pictures.txt • 64 dòng • 391 bytes</span><a class="q-file-dl" href="source_files/9618_w21_41/Pictures.txt" download="Pictures.txt">⬇ Tải Pictures.txt</a></div><pre class="txt-pre">Flowers
+45
+50
+black
+Sunset Beach
+80
+60
+black
+Mountain Peak
+90
+75
+silver
+City Bridge
+20
+25
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[5 marks]</span></div>
@@ -16218,9 +17077,13 @@ str(PictureArray[Z].GetHeight()))</pre>
     <textarea class="q-textarea" data-qid="9618_w21_41_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w21_41_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 34 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[4 marks]</span></div>
@@ -16371,9 +17234,13 @@ PrintAll(ArrayNodes)</pre>
     <textarea class="q-textarea" data-qid="9618_w21_42_Q1" placeholder="# Viết lời giải Python 3 cho 9618_w21_42_Q1 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 2–4 • 17 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 1(a)</span><span>[3 marks]</span></div>
@@ -16441,7 +17308,7 @@ print(str(IterativeUnknown(15, 10)))</pre>
       <span class="q-src">9618_w21_42 • Q2 (October/November 2021 • P42)</span>
       <span class="q-topic">OOP</span>
       <span class="q-marks">[30 marks]</span>
-      <span class="q-file">📄 Pictures.txt</span>
+      <a class="q-file-dl" href="source_files/9618_w21_42/Pictures.txt" download="Pictures.txt" title="Tải file dữ liệu Pictures.txt (64 dòng)">⬇ Pictures.txt</a>
     </div>
     <div class="q-pdf-links">
       <a class="pdf-link" href="../question%20paper%20%26%20mark%20scheme/2021/9618_w21_qp_42.pdf#page=4" target="_blank">📄 QP PDF (p.4)</a>
@@ -16539,9 +17406,28 @@ print(str(IterativeUnknown(15, 10)))</pre>
     <textarea class="q-textarea" data-qid="9618_w21_42_Q2" placeholder="# Viết lời giải Python 3 cho 9618_w21_42_Q2 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      <button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt (1)</button>
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 4–8 • 30 marks</span>
   </div>
+  <div class="txt-drawer" data-cnt="1"><div class="txt-item"><div class="txt-item-head"><span class="txt-item-meta">📄 Pictures.txt • 64 dòng • 391 bytes</span><a class="q-file-dl" href="source_files/9618_w21_42/Pictures.txt" download="Pictures.txt">⬇ Tải Pictures.txt</a></div><pre class="txt-pre">Flowers
+45
+50
+black
+Sunset Beach
+80
+60
+black
+Mountain Peak
+90
+75
+silver
+City Bridge
+20
+25
+... (còn nữa)</pre></div></div>
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 2(a)</span><span>[5 marks]</span></div>
@@ -16759,9 +17645,13 @@ str(PictureArray[Z].GetHeight()))</pre>
     <textarea class="q-textarea" data-qid="9618_w21_42_Q3" placeholder="# Viết lời giải Python 3 cho 9618_w21_42_Q3 tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP 8–12 • 34 marks</span>
   </div>
+  
   <div class="ms-drawer">
     <div class="ms-part-box">
   <div class="ms-part-head"><span>Part 3(a)</span><span>[4 marks]</span></div>
@@ -16890,6 +17780,14 @@ function toggleMs(btn) {
   const drawer = card.querySelector('.ms-drawer');
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Python Mark Scheme' : '🐍 Xem Đáp Án & Python Mark Scheme';
+}
+function toggleTxtDrawer(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
 }
 function toggleAllMs(btn) {
   allMsVisible = !allMsVisible;

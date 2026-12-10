@@ -21,6 +21,7 @@ WORKSPACE = os.path.dirname(SCRIPT_DIR)
 sys.path.insert(0, SCRIPT_DIR)
 
 from build_chapter_exams import extract_qp_questions, clean_pdf_text
+from generate_p4_source_files import generate_all as generate_p4_sources
 
 MASTER_JSON = os.path.join(WORKSPACE, "question_bank", "json", "question_bank_master.json")
 OUT_JSON = os.path.join(WORKSPACE, "question_bank", "json", "python_practice_index.json")
@@ -353,7 +354,35 @@ header.py-hero h1 { font-size: 25px; font-weight: 800; margin-bottom: 6px; line-
 .q-src { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
 .q-topic { background: #f3e8ff; color: #6d28d9; border: 1px solid #ddd6fe; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; }
 .q-marks { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 800; }
-.q-file { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.q-file-dl {
+  display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+  background: #ecfdf5; color: #065f46; border: 1px solid #10b981;
+  padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
+  font-family: 'JetBrains Mono', monospace; transition: all 0.14s; max-width: 100%;
+}
+.q-file-dl:hover { background: #d1fae5; border-color: #059669; color: #064e3b; transform: translateY(-1px); }
+.q-file-out {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;
+  padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+  font-family: 'JetBrains Mono', monospace; max-width: 100%;
+}
+.q-foot-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.txt-toggle-btn {
+  padding: 6px 13px; border-radius: 7px; border: 1px solid #2563eb; background: #eff6ff;
+  color: #1e40af; font-weight: 700; font-size: 12.5px; cursor: pointer;
+}
+.txt-toggle-btn:hover { background: #dbeafe; }
+.txt-drawer { display: none; margin-top: 12px; border-top: 2px dashed #bfdbfe; padding-top: 12px; }
+.txt-drawer.open { display: block; }
+.txt-item { border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #f8fafc; }
+.txt-item-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.txt-item-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #1e3a8a; }
+pre.txt-pre {
+  background: #0f172a; color: #e2e8f0; font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; line-height: 1.5; padding: 10px 13px; border-radius: 8px;
+  overflow-x: auto; margin: 0; white-space: pre; border: 1px solid #334155;
+}
 .q-pdf-links { display: flex; gap: 6px; flex-wrap: wrap; }
 .pdf-link {
   font-size: 12px; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 6px;
@@ -447,6 +476,14 @@ function toggleMs(btn) {
   drawer.classList.toggle('open');
   btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn Python Mark Scheme' : '🐍 Xem Đáp Án & Python Mark Scheme';
 }
+function toggleTxtDrawer(btn) {
+  const card = btn.closest('.q-card');
+  const drawer = card.querySelector('.txt-drawer');
+  if (!drawer) return;
+  drawer.classList.toggle('open');
+  const cnt = drawer.getAttribute('data-cnt') || '1';
+  btn.textContent = drawer.classList.contains('open') ? '🙈 Ẩn dữ liệu .txt' : `📄 Xem trước dữ liệu .txt (${cnt})`;
+}
 function toggleAllMs(btn) {
   allMsVisible = !allMsVisible;
   document.querySelectorAll('.ms-drawer').forEach(d => {
@@ -528,7 +565,58 @@ def format_p4_ms_html(parts: list) -> str:
     return "\n".join(blocks)
 
 
-def build_paper4_bank(p4_papers: list):
+def build_txt_drawer_html(paper_id: str, txt_files: list, manifest: dict) -> tuple[str, str, int]:
+    """Return (top_badge_html, footer_drawer_html, downloadable_count)."""
+    if not txt_files:
+        return "", "", 0
+    badges = []
+    preview_items = []
+    dl_count = 0
+    files_map = manifest.get("files", {})
+    out_only = set(manifest.get("output_only", []))
+
+    for fn in txt_files:
+        key = f"{paper_id}/{fn}"
+        if key in files_map:
+            meta = files_map[key]
+            href = meta["rel_path"]
+            dl_count += 1
+            blank_note = " (trống)" if meta.get("is_blank") else ""
+            badges.append(
+                f'<a class="q-file-dl" href="{html_lib.escape(href)}" download="{html_lib.escape(fn)}" '
+                f'title="Tải file dữ liệu {html_lib.escape(fn)} ({meta["lines"]} dòng)">⬇ {html_lib.escape(fn)}{blank_note}</a>'
+            )
+            pre_body = (
+                "(File trống sẵn để chương trình Python của bạn ghi dữ liệu vào)"
+                if meta.get("is_blank")
+                else meta.get("preview", "")
+            )
+            preview_items.append(
+                f'<div class="txt-item">'
+                f'<div class="txt-item-head">'
+                f'<span class="txt-item-meta">📄 {html_lib.escape(fn)} • {meta["lines"]} dòng • {meta["bytes"]} bytes</span>'
+                f'<a class="q-file-dl" href="{html_lib.escape(href)}" download="{html_lib.escape(fn)}">⬇ Tải {html_lib.escape(fn)}</a>'
+                f'</div>'
+                f'<pre class="txt-pre">{html_lib.escape(pre_body)}</pre>'
+                f'</div>'
+            )
+        elif key in out_only:
+            badges.append(f'<span class="q-file-out" title="File đầu ra do code Python của bạn tự tạo khi chạy">📤 Output: {html_lib.escape(fn)}</span>')
+            preview_items.append(
+                f'<div class="txt-item">'
+                f'<div class="txt-item-head">'
+                f'<span class="txt-item-meta">📤 {html_lib.escape(fn)} — File Output (tự tạo khi chạy code Python)</span>'
+                f'</div>'
+                f'</div>'
+            )
+        else:
+            badges.append(f'<span class="q-file-out">📄 {html_lib.escape(fn)}</span>')
+
+    drawer_html = f'<div class="txt-drawer" data-cnt="{len(txt_files)}">{"".join(preview_items)}</div>' if preview_items else ""
+    return "".join(badges), drawer_html, dl_count
+
+
+def build_paper4_bank(p4_papers: list, manifest: dict):
     all_qs = []
     for p in p4_papers:
         qs = extract_qp_questions(os.path.join(WORKSPACE, p["qp_pdf"]))
@@ -541,8 +629,8 @@ def build_paper4_bank(p4_papers: list):
             marks = q["marks"]
             if marks == 0 and parts:
                 marks = sum(int(x) for pt in parts for x in re.findall(r"\d+", pt["marks"]))
-            # Source .txt files specifically mentioned in this question text (or paper fallback)
-            txt_files = sorted(set(re.findall(r"\b[A-Za-z0-9_]+\.txt\b", q["text"])))
+            # Source .txt files specifically mentioned in this question text
+            txt_files = sorted(set(re.findall(r"\b[A-Za-z0-9_-]+\.txt\b", q["text"])))
             all_qs.append({
                 "paper_id": p["id"],
                 "year": p["year"],
@@ -575,12 +663,18 @@ def build_paper4_bank(p4_papers: list):
     )
     var_opts = '<option value="ALL">Tất cả Variants (41/42/43)</option><option value="41">Paper 41</option><option value="42">Paper 42</option><option value="43">Paper 43</option>'
 
+    total_txt_files = len(manifest.get("files", {}))
+
     cards = []
     for n, q in enumerate(all_qs, 1):
         qid = f"{q['paper_id']}_Q{q['qnum']}"
         qp_href = "../" + url_for_root(q["qp_pdf"]) + f"#page={q['start_page']}"
         ms_href = "../" + url_for_root(q["ms_pdf"])
-        file_badges = "".join(f'<span class="q-file">📄 {html_lib.escape(fn)}</span>' for fn in q["txt_files"])
+        file_badges, txt_drawer_html, dl_cnt = build_txt_drawer_html(q["paper_id"], q["txt_files"], manifest)
+        txt_btn = (
+            f'<button class="txt-toggle-btn" onclick="toggleTxtDrawer(this)">📄 Xem trước dữ liệu .txt ({len(q["txt_files"])})</button>'
+            if q["txt_files"] else ""
+        )
         cards.append(f'''<article class="q-card" data-year="{q['year']}" data-topic="{html_lib.escape(q['topic'])}" data-var="4{q['variant']}" data-marks="{q['marks']}">
   <div class="q-head">
     <div class="q-badges">
@@ -603,9 +697,13 @@ def build_paper4_bank(p4_papers: list):
     <textarea class="q-textarea" data-qid="{html_lib.escape(qid)}" placeholder="# Viết lời giải Python 3 cho {html_lib.escape(qid)} tại đây..."></textarea>
   </div>
   <div class="q-foot">
-    <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+    <div class="q-foot-actions">
+      <button class="ms-toggle-btn" onclick="toggleMs(this)">🐍 Xem Đáp Án &amp; Python Mark Scheme</button>
+      {txt_btn}
+    </div>
     <span style="font-size:12px;color:#64748b;">Trang QP {q['start_page']}–{q['end_page']} • {q['marks']} marks</span>
   </div>
+  {txt_drawer_html}
   <div class="ms-drawer">
     {format_p4_ms_html(q['ms_parts'])}
   </div>
@@ -662,6 +760,7 @@ function filterP4() {
       <span class="stat-tag">29 Đề Paper 4 (2021–2026)</span>
       <span class="stat-tag">{total_q} Câu Thực Hành Python</span>
       <span class="stat-tag">Tổng {total_marks} Marks</span>
+      <span class="stat-tag">⬇ {total_txt_files} File .txt Dữ Liệu Tải Về</span>
       <span class="stat-tag">{total_q}/{total_q} Kèm Code Python MS</span>
     </div>
   </header>
@@ -703,6 +802,7 @@ setupPythonEditors('cs9618_p4py_');
         "paper_count": len(p4_papers),
         "question_count": total_q,
         "total_marks": total_marks,
+        "source_txt_count": total_txt_files,
         "topic_counts": topic_counts,
         "papers": [{"id": p["id"], "year": p["year"], "season": p["season_name"], "variant": p["variant"]} for p in p4_papers],
     }
@@ -852,10 +952,11 @@ def build_python_index(p4_meta: dict, book_count: int):
 
   <header class="py-hero">
     <h1>🐍 Trung Tâm Thực Hành Code Python Cambridge 9618 (Paper 4 &amp; SGK)</h1>
-    <div class="hero-sub">Tách riêng toàn bộ đề thi thực hành code Python chính thức 2021–2026, bài tập lập trình trong SGK Hodder và bộ file code mẫu `.py`.</div>
+    <div class="hero-sub">Tách riêng toàn bộ đề thi thực hành code Python chính thức 2021–2026, bài tập lập trình trong SGK Hodder, 44 file dữ liệu <code style="background:rgba(255,255,255,0.18);padding:1px 6px;border-radius:4px;">.txt</code> tải trực tiếp và bộ code mẫu <code style="background:rgba(255,255,255,0.18);padding:1px 6px;border-radius:4px;">.py</code>.</div>
     <div class="hero-stats">
       <span class="stat-tag">29 Đề Paper 4 (2021–2026)</span>
       <span class="stat-tag">{p4_meta['question_count']} Câu Code Thực Chiến ({p4_meta['total_marks']} Marks)</span>
+      <span class="stat-tag">⬇ {p4_meta['source_txt_count']} File .txt Sẵn Dữ Liệu</span>
       <span class="stat-tag">{book_count} Bài Tập SGK (Ch 14–27)</span>
     </div>
   </header>
@@ -865,7 +966,7 @@ def build_python_index(p4_meta: dict, book_count: int):
     <a class="hub-card" href="paper4_practice_bank.html" style="border-left:5px solid #059669;">
       <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="q-num">2021–2026</span><span class="q-marks">{p4_meta['question_count']} Câu • {p4_meta['total_marks']} Marks</span></div>
       <h3>🏆 Kho Đề Thi Thực Hành Paper 4 (29 Đề Chính Thức)</h3>
-      <p>Gom đủ 100% đề 9618/41–42–43 từ 2021 đến 2026: <strong>OOP ({tc['OOP']})</strong>, <strong>ADTs ({tc['ADTs']})</strong>, <strong>Files &amp; Exceptions ({tc['Files & Exceptions']})</strong>, <strong>Arrays/Sort/Search ({tc['Arrays, Search & Sort']})</strong>, <strong>Recursion ({tc['Recursion']})</strong> — kèm Python Mark Scheme thụt lề chuẩn.</p>
+      <p>Gom đủ 100% đề 9618/41–42–43 từ 2021 đến 2026: <strong>OOP ({tc['OOP']})</strong>, <strong>ADTs ({tc['ADTs']})</strong>, <strong>Files &amp; Exceptions ({tc['Files & Exceptions']})</strong>, <strong>Arrays/Sort/Search ({tc['Arrays, Search & Sort']})</strong>, <strong>Recursion ({tc['Recursion']})</strong> — kèm <strong>{p4_meta['source_txt_count']} file .txt có sẵn value bấm tải trực tiếp</strong> và Python Mark Scheme thụt lề chuẩn.</p>
       <span class="hub-cta">Vào làm 87 bài Paper 4 →</span>
     </a>
 
@@ -934,11 +1035,12 @@ def build_python_index(p4_meta: dict, book_count: int):
 
 
 def main():
+    manifest = generate_p4_sources()
     with open(MASTER_JSON, encoding="utf-8") as f:
         papers = json.load(f)
     p4_papers = [p for p in papers if p["paper"] == 4]
     print(f"Processing {len(p4_papers)} Paper 4 papers (2021-2026)...")
-    p4_meta = build_paper4_bank(p4_papers)
+    p4_meta = build_paper4_bank(p4_papers, manifest)
 
     book_items = extract_textbook_python_tasks()
     print(f"Extracted {len(book_items)} Hodder Textbook Python items (TASKs + Exam-style).")
