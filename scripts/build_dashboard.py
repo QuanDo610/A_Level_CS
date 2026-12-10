@@ -55,13 +55,12 @@ chapter_reviews = [
     {"ch": "Ch 04", "num": 4, "paper": "P1", "level": "AS Level", "score": "96% (A*)", "title": "Logic Gates & Logic Circuits", "vi": "6 cổng Logic cơ bản (AND, OR, NOT, NAND, NOR, XOR), Bảng chân trị 8 hàng & Biểu thức Boolean", "href": url_for("chapter_reviews/Chapter4_Review_Logic_Gates_and_Circuits.html"), "pdf": url_for("book/chapter4.pdf")},
     {"ch": "Ch 05", "num": 5, "paper": "P1", "level": "AS Level", "score": "90% (A*)", "title": "Processor Fundamentals", "vi": "Kiến trúc Von Neumann, Thanh ghi (PC, MAR, MDR, CIR, ACC, IX, SR), Chu kỳ F-E (RTN) & Ngắt ISR", "href": url_for("chapter_reviews/Chapter5_Review_Processor_Fundamentals.html"), "pdf": url_for("book/chapter5.pdf")},
     {"ch": "Ch 06", "num": 6, "paper": "P1", "level": "AS Level", "score": "90% (A*)", "title": "Assembly Language Programming", "vi": "Two-Pass Assembler, 5 chế độ định địa chỉ (LDM, LDD, LDI, LDX, LDR), Bit Masking & Dịch bit", "href": url_for("chapter_reviews/Chapter6_Review_Assembly_Language.html"), "pdf": url_for("book/chapter6.pdf")},
-    {"ch": "Ch 07", "num": 7, "paper": "P1", "level": "AS Level", "score": "96% (A*)", "title": "System Software", "vi": "Chức năng Hệ điều hành OS, Utility Software (Defragmenter, Backup), Thư viện DLL & Trình dịch", "href": url_for("chapter_reviews/Chapter7_Review_System_Software.html"), "pdf": url_for("book/chapter7.pdf")},
-    {"ch": "Ch 08", "num": 8, "paper": "P1", "level": "AS Level", "score": "96% (A*)", "title": "Data Security, Privacy & Integrity", "vi": "Mối đe dọa mạng, Firewall, Mã hóa, Xác thực sinh trắc học, Parity Check/Block & Checksum", "href": url_for("chapter_reviews/Chapter8_Review_Data_Security.html"), "pdf": url_for("book/chapter8.pdf")},
-    {"ch": "Ch 09", "num": 9, "paper": "P1", "level": "AS Level", "score": "72% (B)", "title": "Ethics and Ownership", "vi": "Đạo đức nghề nghiệp IEEE/ACM, Bản quyền phần mềm, 4 loại Giấy phép (Commercial, Open Source, Shareware, Freeware) & AI", "href": url_for("chapter_reviews/Chapter9_Review_Ethics_and_Ownership.html"), "pdf": url_for("book/chapter9.pdf")},
-    {"ch": "Ch 10", "num": 10, "paper": "P1", "level": "AS Level", "score": "100% SQL", "title": "Database & Data Modelling", "vi": "CSDL quan hệ, Thực thể ER, Chuẩn hóa 1NF–3NF, Data Dictionary, Ngôn ngữ SQL DDL & DML", "href": url_for("chapter_reviews/Chapter10_Review_Database_and_Data_Modelling.html"), "pdf": url_for("book/chapter10.pdf")},
-    {"ch": "Ch 11", "num": 11, "paper": "P2", "level": "AS Level", "score": "100% (A*)", "title": "Algorithm Design & Problem-Solving (Part 1)", "vi": "Tư duy máy tính, Trừu tượng hóa (Abstraction), Phân rã bài toán (Decomposition), Lưu đồ & Pseudocode", "href": url_for("chapter_reviews/Chapter11_Review_Algorithm_Design.html"), "pdf": url_for("book/chapter11.pdf")},
-    {"ch": "Ch 12A", "num": 12, "paper": "P2", "level": "AS Level", "score": "100% (A*)", "title": "Stepwise Refinement & Trace Tables", "vi": "Thiết kế thuật toán nâng cao, Làm mịn từng bước, Dry-run bảng truy vết Trace Table chuẩn Cambridge", "href": url_for("chapter_reviews/Chapter12_Review_Algorithm_Design.html"), "pdf": url_for("book/chapter12.pdf")},
-    {"ch": "Ch 12B", "num": 12, "paper": "P2", "level": "AS Level", "score": "100% (A*)", "title": "Modular Design & Subroutines", "vi": "Chương trình con Procedures vs Functions, Truyền tham số BYVAL vs BYREF & Sơ đồ Structure Charts", "href": url_for("chapter_reviews/Chapter12_Review_Modular_Design.html"), "pdf": url_for("book/chapter12.pdf")},
+    {"ch": "Ch 07", "num": 7, "paper": "P1", "level": "AS Level", "score": "96% (A*)", "title": "System Software", "vi": "Chức năng Hệ điều hành OS, Utility Software (Defragmenter, Backup), Thư viện DLL & Trình dịch", "href": url_for("chapter_reviews/Chapter7_Review_System_Software.html"), "pdf": url_for("book/chapter8.pdf")},
+    {"ch": "Ch 08", "num": 8, "paper": "P1", "level": "AS Level", "score": "96% (A*)", "title": "Data Security, Privacy & Integrity", "vi": "Mối đe dọa mạng, Firewall, Mã hóa, Xác thực sinh trắc học, Parity Check/Block & Checksum", "href": url_for("chapter_reviews/Chapter8_Review_Data_Security.html"), "pdf": url_for("book/chapter9.pdf")},
+    {"ch": "Ch 09", "num": 9, "paper": "P1", "level": "AS Level", "score": "72% (B)", "title": "Ethics and Ownership", "vi": "Đạo đức nghề nghiệp IEEE/ACM, Bản quyền phần mềm, 4 loại Giấy phép (Commercial, Open Source, Shareware, Freeware) & AI", "href": url_for("chapter_reviews/Chapter9_Review_Ethics_and_Ownership.html"), "pdf": url_for("book/chapter10.pdf")},
+    {"ch": "Ch 10", "num": 10, "paper": "P1", "level": "AS Level", "score": "100% SQL", "title": "Database & Data Modelling", "vi": "CSDL quan hệ, Thực thể ER, Chuẩn hóa 1NF–3NF, Data Dictionary, Ngôn ngữ SQL DDL & DML", "href": url_for("chapter_reviews/Chapter10_Review_Database_and_Data_Modelling.html"), "pdf": url_for("book/chapter11.pdf")},
+    {"ch": "Ch 11", "num": 11, "paper": "P2", "level": "AS Level", "score": "100% (A*)", "title": "Algorithm Design & Problem-Solving (Part 1)", "vi": "Tư duy máy tính, Trừu tượng hóa (Abstraction), Phân rã bài toán (Decomposition), Lưu đồ & Pseudocode", "href": url_for("chapter_reviews/Chapter11_Review_Algorithm_Design.html"), "pdf": url_for("book/chapter12.pdf")},
+    {"ch": "Ch 12", "num": 12, "paper": "P2", "level": "AS Level", "score": "100% (A*)", "title": "Stepwise Refinement, Trace Tables & Modular Design", "vi": "Làm mịn từng bước, ISO Flowcharts, Structure Charts, Trace Table, Procedures vs Functions & BYVAL vs BYREF", "href": url_for("chapter_reviews/Chapter12_Review_Modular_Design.html"), "pdf": url_for("book/chapter12.pdf")},
     {"ch": "Ch 13", "num": 13, "paper": "P2", "level": "AS Level", "score": "100% (A*)", "title": "Data Types and Structures", "vi": "Bản ghi TYPE...ENDTYPE, Mảng 1D & 2D, Xử lý tệp văn bản tuần tự & Cấu trúc trừu tượng Stack, Queue, Linked List", "href": url_for("chapter_reviews/Chapter13_Review_Data_Structures.html"), "pdf": url_for("book/chapter13.pdf")},
     {"ch": "Ch 14", "num": 14, "paper": "P2", "level": "AS Level", "score": "77% (A)", "title": "Programming & Built-in Functions", "vi": "Toán tử DIV/MOD, Hàm xử lý chuỗi chuẩn Cambridge (LEFT, RIGHT, MID, LENGTH, LCASE, CHR, ASC) & Cấu trúc lặp", "href": url_for("chapter_reviews/Chapter14_Review_Programming.html"), "pdf": url_for("book/chapter14.pdf")},
     {"ch": "Ch 15", "num": 15, "paper": "P2", "level": "AS Level", "score": "77% (A)", "title": "Software Development (PDLC & Testing)", "vi": "Vòng đời PDLC (Waterfall, Iterative, RAD), 3 loại lỗi, White/Black-box Testing, Test Data & 3 dạng Bảo trì", "href": url_for("chapter_reviews/Chapter15_Review_Software_Development.html"), "pdf": url_for("book/chapter15.pdf")},
@@ -1461,10 +1460,10 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
       <div class="sb-item-wrap expanded" id="sb-group-reviews">
         <button class="sb-btn" data-tab="reviews" onclick="toggleGroupAndTab('sb-group-reviews', 'reviews', 'ALL')">
           <span class="sb-btn-left"><span>📖</span><span>Chapter Reviews</span></span>
-          <span class="sb-btn-right"><span class="sb-count">30</span><span class="sb-caret">▶</span></span>
+          <span class="sb-btn-right"><span class="sb-count">29</span><span class="sb-caret">▶</span></span>
         </button>
         <div class="sb-submenu">
-          <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'ALL', this)">Tất cả 30 bài (Ch 1–29)</button>
+          <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'ALL', this)">Tất cả 29 chương (Ch 1–29)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'P1', this)">AS Paper 1 (Ch 1–10)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'P2', this)">AS Paper 2 (Ch 11–15)</button>
           <button class="sb-sub-btn" onclick="jumpFilter('reviews', 'P3', this)">A2 Paper 3 (Ch 16–23)</button>
@@ -1631,7 +1630,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <div>
               <div class="hero-pill">🎓 CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL COMPUTER SCIENCE (9618)</div>
               <h1>Hệ Thống Tài Liệu Giảng Dạy &amp; Theo Dõi Luyện Thi</h1>
-              <p>Slidebar bên trái tổ chức mạch lạc trọn bộ <strong>29 chương hết SGK</strong>: <strong>30 Chapter Reviews</strong>, <strong>29 Chapter Revisions (4 Tab Sáng)</strong>, <strong>29 Đề Kho Câu Hỏi 2021–2026 + 30 Mocks</strong>, <strong>15 Labs &amp; Playbooks</strong> và <strong>20 Đợt báo cáo chấm điểm</strong>.</p>
+              <p>Slidebar bên trái tổ chức mạch lạc trọn bộ <strong>29 chương hết SGK</strong>: <strong>29 Chapter Reviews</strong>, <strong>29 Chapter Revisions (4 Tab Sáng)</strong>, <strong>29 Đề Kho Câu Hỏi 2021–2026 + 30 Mocks</strong>, <strong>15 Labs &amp; Playbooks</strong> và <strong>20 Đợt báo cáo chấm điểm</strong>.</p>
             </div>
             <div class="hero-milestone">
               <div class="hero-milestone-label">Thành tích AS Level (P1 + P2)</div>
@@ -1664,7 +1663,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         <div class="kpi-grid">
           <div class="kpi-card" onclick="switchTab('reviews')">
             <div class="kpi-top"><span class="kpi-label">Chapter Reviews</span><span class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);">📖</span></div>
-            <div class="kpi-val">30 Bài</div>
+            <div class="kpi-val">29 Chương</div>
             <div class="kpi-foot">Trọn bộ Ch 1 – Ch 29 + SGK PDF →</div>
           </div>
           <div class="kpi-card" onclick="switchTab('revisions')">
@@ -1706,7 +1705,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
             <span class="pill pill-p1" style="width:fit-content;">PHÂN HỆ 1 • COURSEBOOK</span>
             <h3>📖 Chapter Reviews (Ch 1–29)</h3>
             <p>Bài giảng chi tiết trọn bộ 29 chương SGK Cambridge 9618, sơ đồ SVG sắc nét, công thức KaTeX và nút mở SGK PDF.</p>
-            <span class="hub-card-cta">Mở 30 bài Chapter Review →</span>
+            <span class="hub-card-cta">Mở 29 bài Chapter Review →</span>
           </div>
           <div class="hub-card" onclick="switchTab('revisions')">
             <span class="pill pill-p2" style="width:fit-content;">PHÂN HỆ 2 • CHAPTER REVISIONS</span>
@@ -1764,11 +1763,11 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
         <div class="section-head">
           <div>
             <div class="section-title">📖 Hệ Thống Bài Giảng Chuyên Sâu (Chapter Reviews)</div>
-            <div class="section-sub">30 bài giảng trọn bộ Chapter 1 đến Chapter 29 — bấm "Xem ngay" để dạy/đọc trực tiếp cạnh Slidebar</div>
+            <div class="section-sub">29 bài giảng trọn bộ Chapter 1 đến Chapter 29 — bấm "Xem ngay" để dạy/đọc trực tiếp cạnh Slidebar</div>
           </div>
         </div>
         <div class="filter-bar" id="reviewFilters">
-          <button class="filter-btn active" data-filter="ALL" onclick="filterReviews('ALL', this)">Tất cả (30)</button>
+          <button class="filter-btn active" data-filter="ALL" onclick="filterReviews('ALL', this)">Tất cả (29)</button>
           <button class="filter-btn" data-filter="P1" onclick="filterReviews('P1', this)">Paper 1 • AS Theory (Ch 1–10)</button>
           <button class="filter-btn" data-filter="P2" onclick="filterReviews('P2', this)">Paper 2 • AS Prog (Ch 11–15)</button>
           <button class="filter-btn" data-filter="P3" onclick="filterReviews('P3', this)">Paper 3 • A2 Theory (Ch 16–23)</button>
@@ -1939,7 +1938,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
 
   const TAB_BREADCRUMBS = {
     overview: '🏠 Tổng Quan Học Tập & Giảng Dạy',
-    reviews: '📖 Chapter Reviews (30 Bài • Ch 1–29)',
+    reviews: '📖 Chapter Reviews (29 Chương • Ch 1–29)',
     revisions: '🧠 Chapter Revisions (29 Chương • P1–P4)',
     exams: '📝 Đề Thi Theo Chương (29) & Full Mocks',
     labs: '🛠️ Labs, Simulators & Bài Tập (15)',

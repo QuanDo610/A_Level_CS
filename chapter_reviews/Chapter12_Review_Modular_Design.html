@@ -6,8 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cambridge AS Level 9618 - Chapter 12 Coursebook Review: Modular Design & Subroutines</title>
-<!-- KaTeX LaTeX Formula Rendering Library -->
+<title>Cambridge AS Level 9618 - Chapter 12 Review: Stepwise Refinement, Trace Tables &amp; Modular Design</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderAllMath()"></script>
@@ -25,9 +24,10 @@
   --border: #e2e8f0;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+html, body { overflow-x: clip; }
 body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
-.container { max-width: 1000px; margin: 0 auto; }
+.container { max-width: 1050px; margin: 0 auto; width: 100%; }
 
 /* HEADER */
 header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: white; padding: 30px; border-radius: 14px; margin-bottom: 24px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
@@ -35,17 +35,27 @@ h1 { font-size: 26px; margin-bottom: 8px; font-weight: 800; }
 .header-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13.5px; opacity: 0.95; }
 .meta-tag { background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 6px; }
 
+/* TOC */
+.toc-box { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; }
+.toc-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 15px; }
+.toc-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc-list li a { text-decoration: none; color: #0369a1; font-weight: 600; font-size: 13.5px; background: #eff6ff; padding: 5px 11px; border-radius: 6px; border: 1px solid #bfdbfe; transition: 0.2s; display: inline-block; }
+.toc-list li a:hover { background: #2563eb; color: white; }
+
 /* CARDS */
-.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+.card { background: var(--card-bg); border-radius: 12px; padding: 26px; margin-bottom: 24px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03); max-width: 100%; overflow-wrap: break-word; }
 h2 { font-size: 20px; color: var(--primary); margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
 h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 
-/* HIGHLIGHTS */
+/* HIGHLIGHTS & CALLOUTS */
 .kw-red { color: var(--accent-red); font-weight: 800; }
 .kw-green { color: var(--accent-green); font-weight: 800; }
 .kw-blue { color: var(--primary-light); font-weight: 800; }
 .highlight-term { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
 .ms-point { background: #d1fae5; color: #065f46; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 13.5px; }
+.callout-tip { background: #ecfdf5; border-left: 5px solid var(--accent-green); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-rule { background: #fffbeb; border-left: 5px solid var(--accent-amber); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+.callout-warn { background: #fef2f2; border-left: 5px solid var(--accent-red); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
 
 /* CHECKLIST */
 .checklist-item { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 14.5px; }
@@ -56,81 +66,27 @@ h3 { font-size: 16px; color: #1e293b; margin: 18px 0 8px 0; }
 .we-title { font-weight: 800; color: #166534; font-size: 15px; margin-bottom: 8px; }
 
 /* CODE BOX */
-.code-block { background: #0f172a; color: #38bdf8; font-family: monospace; font-size: 13.5px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.5; white-space: pre-wrap; }
+.code-box, .code-block { background: #0f172a; color: #38bdf8; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 13px; padding: 14px; border-radius: 6px; margin: 10px 0; line-height: 1.5; white-space: pre-wrap; overflow-x: auto; max-width: 100%; }
+code { font-family: 'JetBrains Mono', ui-monospace, monospace; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; color: #0f172a; }
 
-/* MINI KNOWLEDGE-CHECK */
-.kc-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 8px; padding: 18px; margin: 18px 0; }
-.kc-title { font-weight: 800; color: #1e40af; font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-.kc-toggle-btn { background: #2563eb; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
-.kc-answer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #93c5fd; font-size: 14px; color: #1e3a8a; }
+/* MINI KNOWLEDGE-CHECK & QUIZ */
+.kc-box, .quiz-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 8px; padding: 18px; margin: 18px 0; }
+.kc-title, .quiz-q { font-weight: 800; color: #1e40af; font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kc-toggle-btn, .toggle-btn { background: #2563eb; color: white; border: none; padding: 5px 12px; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.kc-answer, .quiz-ans { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #93c5fd; font-size: 14px; color: #1e3a8a; }
 
-/* TABLE */
-.review-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+/* TABLES */
+.table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; border-radius: 8px; }
+.review-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 500px; }
 .review-table th { background: #1e293b; color: white; text-align: left; padding: 12px; border: 1px solid #334155; }
 .review-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
 .review-table tr:nth-child(even) { background: #f8fafc; }
-</style>
-<style data-cs9618-polish="v1">
-html, body {
-  overflow-x: hidden;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-}
-*, *::before, *::after {
-  font-family: inherit;
-}
-code, pre, .code-box, .code-block, .code-content, .mono {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-}
-svg {
-  max-width: 100%;
-  height: auto;
-}
-svg text {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-}
-ul:not(.toc-list):not(.nav-list), ol {
-  padding-left: 22px;
-  margin-top: 6px;
-  margin-bottom: 10px;
-}
-li {
-  margin-bottom: 4px;
-}
-.card, .section-card, .callout, .callout-rule, .callout-tip, .callout-warn,
-.callout-ms, .callout-trap, .callout-purple, .worked-example, .kc-box,
-.case-card, .flashcard, .key-box, .warn-box, .tip-box, .ans-box, .drill-card {
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-  max-width: 100%;
-}
-pre, .code-box, .code-block, .code-content {
-  overflow-x: auto;
-  max-width: 100%;
-  -webkit-overflow-scrolling: touch;
-}
-.katex-display {
-  overflow-x: auto;
-  overflow-y: hidden;
-  max-width: 100%;
-  padding: 4px 0;
-}
-.table-scroll {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin: 14px 0;
-  border-radius: 8px;
-}
-.table-scroll > table {
-  margin: 0 !important;
-  min-width: 520px;
-}
-.toc-list a {
-  color: #0369a1 !important;
-}
+ul:not(.toc-list), ol { padding-left: 22px; margin: 6px 0 10px; }
+li { margin-bottom: 4px; }
 @media (max-width: 720px) {
   body { padding: 14px 10px !important; }
-  .card, .section-card { padding: 18px 14px !important; }
+  .card { padding: 18px 14px !important; }
+  header { padding: 20px; }
 }
 </style>
 </head>
@@ -139,29 +95,69 @@ pre, .code-box, .code-block, .code-content {
 <div class="container">
   <header>
     <h1>📖 Cambridge AS Level 9618: Coursebook Chapter Review</h1>
-    <div style="font-size: 17px; font-weight: 600; margin-bottom: 8px;">Chapter 12: Modular Design & Subroutines</div>
+    <div style="font-size: 17px; font-weight: 600; margin-bottom: 10px;">Chapter 12: Stepwise Refinement, Trace Tables &amp; Modular Design (Paper 2)</div>
     <div class="header-meta">
-      <span class="meta-tag">📚 Paper 2 Foundation</span>
-      <span class="meta-tag">⚙️ Stepwise Refinement & BYVAL/BYREF</span>
-      <span class="meta-tag">💡 Interactive Self-Check Questions</span>
-      <span class="meta-tag">🎯 Syllabus 9618 Target Checklist</span>
+      <span class="meta-tag">🏛️ Hodder Textbook: Chapter 12</span>
+      <span class="meta-tag">🧠 Stepwise Refinement &amp; Decomposition</span>
+      <span class="meta-tag">📊 ISO Flowcharts, Structure Charts &amp; Trace Tables</span>
+      <span class="meta-tag">⚙️ Subroutines: BYVAL vs BYREF &amp; Scope</span>
     </div>
   </header>
 
-  <!-- ==================== LEARNING OBJECTIVES ==================== -->
-  <div class="card">
-    <h2>🎯 Learning Objectives Checklist (Self-Evaluation)</h2>
-    <label class="checklist-item"><input type="checkbox"> Describe the process of Stepwise Refinement (Top-Down Design) to break problems into manageable modules.</label>
-    <label class="checklist-item"><input type="checkbox"> Contrast Procedures and Functions, including parameter lists and return values.</label>
-    <label class="checklist-item"><input type="checkbox"> Master Parameter Passing: Passing by Value (<code>BYVAL</code>) vs Passing by Reference (<code>BYREF</code>).</label>
-    <label class="checklist-item"><input type="checkbox"> Distinguish between Local Variables and Global Variables, evaluating their lifespan and scope.</label>
-    <label class="checklist-item"><input type="checkbox"> Explain the software engineering advantages of modular programming (code reusability, easier debugging, teamwork).</label>
+  <div class="toc-box">
+    <div class="toc-title">📑 Quick Navigation Index:</div>
+    <ul class="toc-list">
+      <li><a href="#sec-objectives">Objectives</a></li>
+      <li><a href="#sec-computational">1. Stepwise Refinement &amp; Computational Thinking</a></li>
+      <li><a href="#sec-flowcharts">2. ISO 5807 Flowcharts</a></li>
+      <li><a href="#sec-structure">3. Structure Charts</a></li>
+      <li><a href="#sec-subroutines">4. Procedures vs Functions</a></li>
+      <li><a href="#sec-parameters">5. BYVAL vs BYREF &amp; Scope</a></li>
+      <li><a href="#sec-trace">6. Trace Tables</a></li>
+      <li><a href="#sec-glossary">7. Glossary</a></li>
+    </ul>
   </div>
 
-  <!-- ==================== SECTION 1: STEPWISE REFINEMENT ==================== -->
-  <div class="card">
-    <h2>1. Stepwise Refinement (Top-Down Design)</h2>
-    <p><strong>Stepwise Refinement</strong> is a top-down design methodology in which an overarching, complex problem is systematically broken down into progressively smaller, simpler sub-tasks until each sub-task is simple enough to be coded as an individual, self-contained subroutine.</p>
+  <!-- LEARNING OBJECTIVES -->
+  <div class="card" id="sec-objectives">
+    <h2>🎯 Learning Objectives Checklist (Self-Evaluation)</h2>
+    <label class="checklist-item"><input type="checkbox"> Apply Abstraction, Decomposition, and Stepwise Refinement (Top-Down Design) to break problems into manageable sub-tasks.</label>
+    <label class="checklist-item"><input type="checkbox"> Draw and interpret standard ISO 5807 Flowcharts and Cambridge Structure Charts (data parameters, control flags, selection, iteration).</label>
+    <label class="checklist-item"><input type="checkbox"> Contrast Procedures and Functions, including parameter lists and return values.</label>
+    <label class="checklist-item"><input type="checkbox"> Master Parameter Passing: Passing by Value (<code>BYVAL</code>) vs Passing by Reference (<code>BYREF</code>).</label>
+    <label class="checklist-item"><input type="checkbox"> Distinguish between Local Variables and Global Variables, evaluating their lifespan, scope, and side-effect risk.</label>
+    <label class="checklist-item"><input type="checkbox"> Dry-run algorithms systematically using Cambridge-standard Trace Tables.</label>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="card" id="sec-computational">
+    <h2>1. Computational Thinking &amp; Stepwise Refinement (Top-Down Design)</h2>
+    <p>Before writing pseudocode or program code, software engineers decompose overarching problems using structured top-down design:</p>
+
+    <div class="table-scroll">
+      <table class="review-table">
+        <tr>
+          <th style="width: 24%;">Concept</th>
+          <th style="width: 46%;">Cambridge Definition</th>
+          <th style="width: 30%;">Exam Marking Keyword</th>
+        </tr>
+        <tr>
+          <td><strong>Abstraction</strong></td>
+          <td>Filtering out unnecessary or irrelevant details from a problem and focusing solely on the <strong>essential characteristics</strong>.</td>
+          <td><code>Reduces complexity</code>, <code>filters irrelevant details</code></td>
+        </tr>
+        <tr>
+          <td><strong>Decomposition</strong></td>
+          <td>Breaking down a complex problem into <strong>smaller, manageable, self-contained sub-problems</strong> that can be solved independently.</td>
+          <td><code>Smaller sub-tasks</code>, <code>independent testing</code>, <code>team development</code></td>
+        </tr>
+        <tr>
+          <td><strong>Stepwise Refinement</strong></td>
+          <td>Repeatedly decomposing a high-level task into successive levels of finer detail until each step is directly translatable into code statements.</td>
+          <td><code>Successive levels of detail</code>, <code>top-down approach</code></td>
+        </tr>
+      </table>
+    </div>
 
     <div class="worked-example">
       <div class="we-title">📐 The 3 Levels of Stepwise Refinement</div>
@@ -171,153 +167,247 @@ pre, .code-box, .code-block, .code-content {
         <li><strong>Level 3 (Elementary Steps):</strong> Refine each sub-task into atomic code statements (e.g. <code>GrossPay &larr; Hours * HourlyRate</code>).</li>
       </ul>
     </div>
-  </div>
 
-  <!-- ==================== SECTION 2: PROCEDURES VS FUNCTIONS ==================== -->
-  <div class="card">
-    <h2>2. Procedures vs Functions</h2>
-
-    <div class="table-scroll">
-<table class="review-table">
-      <tr>
-        <th>Subroutine Type</th>
-        <th>Return Value</th>
-        <th>Cambridge Pseudocode Header Syntax</th>
-        <th>Invocation / Calling Syntax</th>
-      </tr>
-      <tr>
-        <td><strong>PROCEDURE</strong></td>
-        <td><span class="kw-red">Does NOT return a value</span></td>
-        <td>
-          <div class="code-block" style="margin:0; padding:8px;">PROCEDURE DisplayMessage(Msg : STRING)
-    OUTPUT Msg
-ENDPROCEDURE</div>
-        </td>
-        <td>Called as an independent statement with <code>CALL</code>:<br><code>CALL DisplayMessage("Done")</code></td>
-      </tr>
-      <tr>
-        <td><strong>FUNCTION</strong></td>
-        <td><span class="kw-green">MUST return a single value</span></td>
-        <td>
-          <div class="code-block" style="margin:0; padding:8px;">FUNCTION CalcVAT(Amount : REAL) RETURNS REAL
-    RETURN Amount * 0.20
-ENDFUNCTION</div>
-        </td>
-        <td>Called as part of an expression or variable assignment:<br><code>Tax &larr; CalcVAT(150.00)</code></td>
-      </tr>
-    </table>
-</div>
-  </div>
-
-  <!-- ==================== SECTION 3: BYVAL VS BYREF ==================== -->
-  <div class="card">
-    <h2>3. Parameter Passing: Passing by Value vs Passing by Reference</h2>
-
-    <div class="table-scroll">
-<table class="review-table">
-      <tr>
-        <th>Passing Mechanism</th>
-        <th>What is Transferred</th>
-        <th>Effect on Original Argument in Calling Code</th>
-        <th>Typical Use Case</th>
-      </tr>
-      <tr>
-        <td><strong>Passing by Value (<code>BYVAL</code>)</strong></td>
-        <td>A <span class="ms-point">copy of the data value</span> is passed into the subroutine.</td>
-        <td><span class="kw-green">Original variable remains unchanged</span>; changes made inside the subroutine only affect the local copy.</td>
-        <td>Used for read-only calculations (e.g. calculating tax, mathematical functions).</td>
-      </tr>
-      <tr>
-        <td><strong>Passing by Reference (<code>BYREF</code>)</strong></td>
-        <td>The <span class="ms-point">memory address (pointer)</span> of the original variable is passed.</td>
-        <td><span class="kw-red">Original variable IS modified directly</span>; any changes in the subroutine alter the caller's variable in RAM.</td>
-        <td>Used when a procedure needs to return multiple updated values (e.g. <code>Swap(X, Y)</code>).</td>
-      </tr>
-    </table>
-</div>
-
-    <div class="kc-box">
-      <div class="kc-title">
-        <span>💡 Review Question 1: Why Swap() Fails with BYVAL</span>
-        <button class="kc-toggle-btn" onclick="toggleAnswer('kc1')">Show Explanation</button>
+    <div class="quiz-box">
+      <div class="quiz-q">
+        <span>❓ Knowledge Check: Why does decomposition accelerate commercial software development?</span>
+        <button class="toggle-btn" onclick="toggleAns('ans-c1')">Show Cambridge Mark Scheme</button>
       </div>
-      <p><strong>Question:</strong> A programmer writes a procedure to swap two integers: <code>PROCEDURE Swap(A : INTEGER, B : INTEGER)</code>. Explain why this procedure will fail to swap the variables in the main program.</p>
-      <div class="kc-answer" id="kc1">
-        <strong>Answer & Explanation:</strong><br>
-        1. By default, parameters are passed by value (<code>BYVAL</code>), meaning only <span class="ms-point">local copies</span> of the values are transferred to the procedure [1].<br>
-        2. Swapping local variables inside the procedure leaves the <span class="kw-red">original variables in the calling program completely unchanged</span> [1].<br>
-        3. To fix this, both parameters must be explicitly declared as <strong><code>BYREF</code></strong>: <code>PROCEDURE Swap(BYREF A : INTEGER, BYREF B : INTEGER)</code> [1].
+      <div id="ans-c1" class="quiz-ans">
+        <strong>Mark Scheme points:</strong><br>
+        1. Different modules can be assigned to different programmers/teams concurrently [1].<br>
+        2. Modules can be tested and debugged in isolation before integration [1].<br>
+        3. Promotes reuse of existing tested library routines [1].
       </div>
     </div>
   </div>
 
-  <!-- ==================== SECTION 4: LOCAL VS GLOBAL VARIABLES ==================== -->
-  <div class="card">
-    <h2>4. Variable Scope: Local vs Global Variables</h2>
+  <!-- SECTION 2 -->
+  <div class="card" id="sec-flowcharts">
+    <h2>2. ISO Standard Flowcharts (ISO 5807)</h2>
+    <p>In Cambridge 9618 Paper 2, candidates must accurately identify and draw standard ISO flowchart symbols:</p>
 
     <div class="table-scroll">
-<table class="review-table">
-      <tr>
-        <th>Attribute</th>
-        <th>Local Variable</th>
-        <th>Global Variable</th>
-      </tr>
-      <tr>
-        <td><strong>Where Declared</strong></td>
-        <td>Inside a specific procedure or function.</td>
-        <td>At the top of the program outside all subroutines.</td>
-      </tr>
-      <tr>
-        <td><strong>Scope (Visibility)</strong></td>
-        <td>Accessible <span class="kw-blue">only within the subroutine</span> in which it is declared.</td>
-        <td>Accessible <span class="kw-blue">by all modules throughout the entire program</span>.</td>
-      </tr>
-      <tr>
-        <td><strong>Lifespan (Memory)</strong></td>
-        <td>Created when the subroutine is called; destroyed and RAM released when the subroutine ends.</td>
-        <td>Exists continuously in memory for the entire execution lifespan of the program.</td>
-      </tr>
-      <tr>
-        <td><strong>Software Engineering Risk</strong></td>
-        <td><span class="kw-green">Safe: no side-effects</span>; prevents accidental overwriting by other modules.</td>
-        <td><span class="kw-red">High risk of side-effects</span>; difficult to trace which module corrupted the variable.</td>
-      </tr>
-    </table>
-</div>
+      <table class="review-table">
+        <tr>
+          <th>Shape</th>
+          <th>Symbol Name</th>
+          <th>Permitted Operations &amp; Rules</th>
+        </tr>
+        <tr>
+          <td><strong>Oval / Pill shape</strong></td>
+          <td>Terminator</td>
+          <td>Marks the <strong>START</strong> or <strong>STOP</strong> of an algorithm or subroutine.</td>
+        </tr>
+        <tr>
+          <td><strong>Parallelogram</strong></td>
+          <td>Input / Output</td>
+          <td>Reading input from user (e.g. <code>INPUT Age</code>) or writing output to screen (e.g. <code>OUTPUT "Total"</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Rectangle</strong></td>
+          <td>Process</td>
+          <td>Internal calculations, variable assignments (e.g. <code>Count &larr; Count + 1</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Diamond</strong></td>
+          <td>Decision</td>
+          <td>Conditional evaluation yielding Boolean outcomes (must have two labeled exit lines: <strong>TRUE / FALSE</strong> or <strong>YES / NO</strong>).</td>
+        </tr>
+        <tr>
+          <td><strong>Double-sided Rectangle</strong></td>
+          <td>Predefined Process / Subroutine</td>
+          <td>Indicates a modular call to an external procedure or function.</td>
+        </tr>
+      </table>
+    </div>
   </div>
 
-  <!-- ==================== VOCABULARY GLOSSARY ==================== -->
-  <div class="card">
-    <h2>📚 Chapter 12 Vocabulary & Glossary</h2>
+  <!-- SECTION 3 -->
+  <div class="card" id="sec-structure">
+    <h2>3. Structure Charts &amp; Interface Conventions</h2>
+    <p>A structure chart visualizes the hierarchical decomposition of a software system into modules and shows how data parameters and control signals flow between them.</p>
+
+    <div class="callout-rule">
+      <strong>📌 CAMBRIDGE 9618 STRUCTURE CHART RULES:</strong><br>
+      • <strong>Module Box:</strong> Represents a subroutine (procedure/function).<br>
+      • <strong>Open Circle Arrow (&cir;&rarr;):</strong> <em>Data Parameter</em> (raw variable value passed between modules).<br>
+      • <strong>Solid/Filled Circle Arrow (&bull;&rarr;):</strong> <em>Control Flag</em> (boolean/status signal such as <code>Valid</code>, <code>Found</code>, <code>EOF</code> that controls execution flow).<br>
+      • <strong>Diamond at Module Base:</strong> <em>Selection</em> (conditional branch determining which sub-module is invoked).<br>
+      • <strong>Curved Circular Arrow:</strong> <em>Iteration</em> (repeated execution / loop calling child modules).
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="card" id="sec-subroutines">
+    <h2>4. Modular Subroutines: Procedures vs Functions</h2>
+
     <div class="table-scroll">
-<table class="review-table">
-      <tr>
-        <th>Term</th>
-        <th>Official CAIE Definition</th>
-      </tr>
-      <tr>
-        <td><strong>Subroutine</strong></td>
-        <td>A self-contained named block of code within a larger program that performs a specific task and can be executed whenever called.</td>
-      </tr>
-      <tr>
-        <td><strong>Parameter</strong></td>
-        <td>A variable defined in the header of a subroutine that receives an input value passed from the calling program.</td>
-      </tr>
-      <tr>
-        <td><strong>Scope</strong></td>
-        <td>The region of a computer program within which a declared identifier (variable, constant, subroutine) is recognized and accessible.</td>
-      </tr>
-    </table>
-</div>
+      <table class="review-table">
+        <tr>
+          <th>Subroutine Type</th>
+          <th>Return Value</th>
+          <th>Cambridge Pseudocode Header Syntax</th>
+          <th>Invocation / Calling Syntax</th>
+        </tr>
+        <tr>
+          <td><strong>PROCEDURE</strong></td>
+          <td><span class="kw-red">Does NOT return a value directly</span></td>
+          <td>
+            <div class="code-block" style="margin:0; padding:8px;">PROCEDURE DisplayMessage(Msg : STRING)
+    OUTPUT Msg
+ENDPROCEDURE</div>
+          </td>
+          <td>Called as an independent statement with <code>CALL</code>:<br><code>CALL DisplayMessage("Done")</code></td>
+        </tr>
+        <tr>
+          <td><strong>FUNCTION</strong></td>
+          <td><span class="kw-green">MUST return a single value</span></td>
+          <td>
+            <div class="code-block" style="margin:0; padding:8px;">FUNCTION CalcVAT(Amount : REAL) RETURNS REAL
+    RETURN Amount * 0.20
+ENDFUNCTION</div>
+          </td>
+          <td>Called inside an expression or assignment:<br><code>Tax &larr; CalcVAT(150.00)</code></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="card" id="sec-parameters">
+    <h2>5. Parameter Passing (BYVAL vs BYREF) &amp; Variable Scope</h2>
+
+    <div class="callout-warn">
+      ⚠️ <strong>HIGH-FREQUENCY EXAM TRAP (BYVAL vs BYREF):</strong><br>
+      In Cambridge 9618 pseudocode, the default mechanism (or explicit <code>BYVAL</code>) passes a local copy. Only <code>BYREF</code> passes the memory address so updates mutate the caller's original variable.
+    </div>
+
+    <div class="table-scroll">
+      <table class="review-table">
+        <tr>
+          <th>Mechanism</th>
+          <th>What is Transferred</th>
+          <th>Effect on Caller's Original Variable</th>
+          <th>Typical Use Case</th>
+        </tr>
+        <tr>
+          <td><strong>Passing by Value (<code>BYVAL</code>)</strong></td>
+          <td>A <span class="ms-point">copy of the data value</span> is passed.</td>
+          <td><span class="kw-green">Original variable remains unchanged</span> after subroutine exit.</td>
+          <td>Read-only calculations (tax, validation checks).</td>
+        </tr>
+        <tr>
+          <td><strong>Passing by Reference (<code>BYREF</code>)</strong></td>
+          <td>The <span class="ms-point">memory address (pointer)</span> of the original variable is passed.</td>
+          <td><span class="kw-red">Original variable IS modified directly</span> in RAM.</td>
+          <td>Procedures needing to update/return multiple values (<code>Swap(X, Y)</code>).</td>
+        </tr>
+      </table>
+    </div>
+
+    <h3>Classic Swap Routine Case:</h3>
+    <div class="code-box">// Fails if parameters are BYVAL:
+PROCEDURE Swap(BYREF X : INTEGER, BYREF Y : INTEGER)
+    DECLARE Temp : INTEGER
+    Temp &larr; X
+    X &larr; Y
+    Y &larr; Temp
+ENDPROCEDURE</div>
+
+    <div class="kc-box">
+      <div class="kc-title">
+        <span>💡 Review Question: Why Swap() Fails with BYVAL</span>
+        <button class="kc-toggle-btn" onclick="toggleAnswer('kc1')">Show Explanation</button>
+      </div>
+      <p><strong>Question:</strong> A programmer writes: <code>PROCEDURE Swap(A : INTEGER, B : INTEGER)</code>. Explain why this procedure fails to swap the variables in the main program.</p>
+      <div class="kc-answer" id="kc1">
+        <strong>Answer &amp; Explanation:</strong><br>
+        1. Parameters default to <code>BYVAL</code>, so only <span class="ms-point">local copies</span> are passed [1].<br>
+        2. Swapping local copies leaves the <span class="kw-red">original caller variables completely unchanged</span> [1].<br>
+        3. Fix: declare both parameters as <strong><code>BYREF</code></strong>: <code>PROCEDURE Swap(BYREF A : INTEGER, BYREF B : INTEGER)</code> [1].
+      </div>
+    </div>
+
+    <h3>Variable Scope: Local vs Global Variables</h3>
+    <div class="table-scroll">
+      <table class="review-table">
+        <tr>
+          <th>Attribute</th>
+          <th>Local Variable</th>
+          <th>Global Variable</th>
+        </tr>
+        <tr>
+          <td><strong>Where Declared</strong></td>
+          <td>Inside a specific procedure or function.</td>
+          <td>At the top of the program outside all subroutines.</td>
+        </tr>
+        <tr>
+          <td><strong>Scope (Visibility)</strong></td>
+          <td>Accessible <span class="kw-blue">only within its declaring subroutine</span>.</td>
+          <td>Accessible <span class="kw-blue">by all modules throughout the program</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Lifespan (RAM)</strong></td>
+          <td>Created on call; destroyed and memory released on exit.</td>
+          <td>Exists in memory for the entire program runtime.</td>
+        </tr>
+        <tr>
+          <td><strong>Engineering Risk</strong></td>
+          <td><span class="kw-green">Safe: prevents side-effects</span> and accidental overwriting.</td>
+          <td><span class="kw-red">High risk of side-effects</span>; hard to debug unexpected changes.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="card" id="sec-trace">
+    <h2>6. Dry-Running &amp; Trace Tables</h2>
+    <p>A trace table is a structured dry-run technique tracking variable values step-by-step through iterative/modular algorithms to detect logic errors and verify boundary conditions.</p>
+
+    <div class="callout-tip">
+      💡 <strong>EXAM TECHNIQUE FOR TRACE TABLES:</strong><br>
+      1. Record variable updates <strong>only when their values actually change</strong> (move to a new row cleanly when a loop restarts or output occurs).<br>
+      2. Record Boolean conditions clearly as <code>TRUE</code> or <code>FALSE</code> when asked.<br>
+      3. Track exact screen outputs in the dedicated <code>OUTPUT</code> column in chronological order.
+    </div>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="card" id="sec-glossary">
+    <h2>7. Chapter 12 Vocabulary &amp; Glossary</h2>
+    <div class="table-scroll">
+      <table class="review-table">
+        <tr>
+          <th>Term</th>
+          <th>Official CAIE Definition</th>
+        </tr>
+        <tr>
+          <td><strong>Subroutine</strong></td>
+          <td>A self-contained named block of code within a larger program that performs a specific task and can be executed whenever called.</td>
+        </tr>
+        <tr>
+          <td><strong>Parameter</strong></td>
+          <td>A variable defined in the header of a subroutine that receives an input value or reference passed from the calling program.</td>
+        </tr>
+        <tr>
+          <td><strong>Scope</strong></td>
+          <td>The region of a computer program within which a declared identifier (variable, constant, subroutine) is recognized and accessible.</td>
+        </tr>
+      </table>
+    </div>
   </div>
 </div>
 
 <script>
-function toggleAnswer(id) {
+function toggleAns(id) {
   const el = document.getElementById(id);
   el.style.display = (el.style.display === 'block') ? 'none' : 'block';
 }
-
+function toggleAnswer(id) {
+  toggleAns(id);
+}
 function renderAllMath() {
   if (window.renderMathInElement) {
     renderMathInElement(document.body, {
@@ -332,7 +422,6 @@ function renderAllMath() {
     });
   }
 }
-
 document.addEventListener("DOMContentLoaded", function() {
   setTimeout(renderAllMath, 200);
 });

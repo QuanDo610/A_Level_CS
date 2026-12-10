@@ -20,10 +20,10 @@
 ## 🗂️ Cấu Trúc Dự Án & Giao Diện Left Slidebar (`index.html`)
 
 1. **`index.html` — Dashboard với Left Slidebar Menu & Embedded Reader:**
-   - **Slidebar Menu bên trái** đóng/mở linh hoạt (hỗ trợ cả Desktop full-screen giảng dạy & Mobile drawer), phân cấp 6 khu vực rõ ràng trọn bộ 29 chương: **Chapter Reviews (30)**, **Chapter Revisions (29 — P1–P4)**, **Bài Thi Exam (29 đề theo chương + 30 Mocks/Legacy)**, **Labs, Simulators & Bài Tập (15)**, **Báo Cáo Chấm Bài (20)**, **Kho Đề & Python**, kèm danh sách **Mở Nhanh Chương 1–29** (chuyển đổi tức thì 3 chế độ Review / Revision / Đề chương).
+   - **Slidebar Menu bên trái** đóng/mở linh hoạt (hỗ trợ cả Desktop full-screen giảng dạy & Mobile drawer), phân cấp 6 khu vực rõ ràng trọn bộ 29 chương: **Chapter Reviews (29)**, **Chapter Revisions (29 — P1–P4)**, **Bài Thi Exam (29 đề theo chương + 30 Mocks/Legacy)**, **Labs, Simulators & Bài Tập (15)**, **Báo Cáo Chấm Bài (20)**, **Kho Đề & Python**, kèm danh sách **Mở Nhanh Chương 1–29** (chuyển đổi tức thì 3 chế độ Review / Revision / Đề chương).
    - **Embedded Reader:** Mở bài giảng, Revision, Đề thi hoặc Báo cáo ngay cạnh thanh Slidebar với nút chuyển **Bài trước / Bài kế tiếp**.
    - Biểu đồ phong độ qua **20 đợt kiểm tra**, tìm kiếm tức thì (`/`), chế độ Sáng/Tối (Light/Dark Mode) và trình đọc Markdown/TXT tích hợp.
-2. **[`chapter_reviews/`](./chapter_reviews/) — Bài Giảng Chuyên Sâu Từng Chương (30 bài HTML):**
+2. **[`chapter_reviews/`](./chapter_reviews/) — Bài Giảng Chuyên Sâu Từng Chương (29 bài HTML):**
    - Bao phủ **trọn bộ từ Chapter 1 đến Chapter 29** (hết SGK Hodder Cambridge 9618), chia đều theo **Paper 1–4**, chuẩn hóa font `Inter`/`JetBrains Mono`, độ tương phản WCAG, bảng cuộn ngang responsive và sơ đồ SVG rõ nét.
 3. **[`revisions/by_chapter/`](./revisions/by_chapter/) — Chapter Revisions Riêng Từng Chương (29 bộ 4-Tab Light Theme):**
    - Tách toàn bộ từ **Chapter 01** đến **Chapter 29** (chia theo **Paper 1–4** y hệt Chapter Reviews), thống nhất 100% giao diện Sáng học thuật với 4 tab chuẩn: **Core Blueprint & Keywords**, **Matrices/Formulas/Visuals**, **Examiner Traps & Case Studies**, và **Oral Flashcards** tương tác. Các file gốc theo cặp chương cũ vẫn được giữ nguyên tại [`revisions/`](./revisions/).
